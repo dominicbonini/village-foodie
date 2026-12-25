@@ -21,5 +21,6 @@
   "printed": "imprimé {when}",
   "testId": "TEST",
   "testName": "Ticket de test",
-  "testItem": "Ticket de test"
+  "testItem": "Ticket de test",
+  "loyaltySuffix": "{quantity}x {name} (FIDÉLITÉ)"
 }

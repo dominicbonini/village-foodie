@@ -21,5 +21,6 @@
   "printed": "odštampano {when}",
   "testId": "TEST",
   "testName": "Probni bon",
-  "testItem": "Probni bon"
+  "testItem": "Probni bon",
+  "loyaltySuffix": "{quantity}x {name} (NAGRADA)"
 }

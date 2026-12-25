@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Yetkazib berish",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Sodiqlik kartalari",
+      "many": "yes"
     }
   }
 }

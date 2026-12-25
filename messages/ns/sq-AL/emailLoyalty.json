@@ -1,0 +1,5 @@
+{
+  "subject": "Shpërblimi juaj nga food truck-u {truck} është gati",
+  "body": "Keni fituar: {reward}. Ju pret herën tjetër që porosisni me këtë email.",
+  "useBy": "Përdoreni deri më {date}."
+}

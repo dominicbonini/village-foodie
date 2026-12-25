@@ -44,5 +44,14 @@
   "preferredCollection": "Retiro preferido: {time}",
   "willConfirmTime": "{truck} confirmará tu horario de retiro cuando acepte tu pedido.",
   "dealSave": "ahorrá {amount}",
-  "cardFallback": "No hemos podido iniciar el pago con tarjeta, así que tu pedido se pagará al retirar. Tu pedido está hecho y no se te ha cobrado nada."
+  "cardFallback": "No hemos podido iniciar el pago con tarjeta, así que tu pedido se pagará al retirar. Tu pedido está hecho y no se te ha cobrado nada.",
+  "loyalty": {
+    "alreadyEarned": "Ya tenés un sello por esta visita.",
+    "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitás cuenta.",
+    "boxTitle": "Tenés un premio: {reward}",
+    "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
+    "chooseDish": "Elegí cualquier plato de hasta {price}",
+    "addApple": "Agregar a Apple Wallet",
+    "addGoogle": "Agregar a Google Wallet"
+  }
 }

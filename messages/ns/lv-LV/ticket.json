@@ -21,5 +21,6 @@
   "printed": "izdrukāts {when}",
   "testId": "TESTS",
   "testName": "Testa čeks",
-  "testItem": "Testa čeks"
+  "testItem": "Testa čeks",
+  "loyaltySuffix": "{quantity}x {name} (BALVA)"
 }

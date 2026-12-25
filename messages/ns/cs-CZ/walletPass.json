@@ -1,0 +1,10 @@
+{
+  "stamps": "RAZÍTKA",
+  "stampsValue": "{n} z {target}",
+  "reward": "ODMĚNA",
+  "toGo": "ZBÝVÁ",
+  "toGoValue": "ještě {left}",
+  "ready": "PŘIPRAVENÁ",
+  "useBy": "využijte do {date}",
+  "readyNoExpiry": "připravená k použití"
+}

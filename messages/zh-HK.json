@@ -170,7 +170,30 @@
     "noteHeading": "有其他要求嗎？<muted>（選填）</muted>",
     "notePlaceholder": "例如：走洋蔥、加脆",
     "kitchenHeading": "此廚房處理的致敏原",
-    "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。"
+    "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。",
+    "loyalty": {
+      "cardTitle": "{truck} 印花卡",
+      "willEarn": "領取此訂單後，你會獲得 1 個印花。",
+      "alreadyEarned": "你今次光顧已獲得印花。",
+      "progressFree": "{n, plural, other {# 個印花}} · 再集 {left} 個即可免費享用 {dish}",
+      "progressMoney": "{n, plural, other {# 個印花}} · 再集 {left} 個即可減 {amount}",
+      "progressOther": "{n, plural, other {# 個印花}} · 再集 {left} 個 · 獎賞：{reward}",
+      "perVisit": "每次光顧可得 1 個印花",
+      "ready": "你的獎賞已準備好：{reward}",
+      "linked": "你的印花卡已與你的電郵地址連結，毋須開立帳戶。",
+      "boxTitle": "你有一份獎賞：{reward}",
+      "boxFrom": "來自你的 {truck} 印花卡",
+      "useIt": "使用",
+      "soldOut": "{dish} 已售罄，你的獎賞會保留至下次使用。",
+      "promoClash": "獎賞不能與優惠碼同時使用。",
+      "rewardLine": "{reward}（印花卡獎賞）",
+      "chooseDish": "可選擇任何 {price} 或以下的菜式",
+      "stampAlt": "印花",
+      "stampEmptyAlt": "未集印花",
+      "remove": "移除",
+      "addApple": "加入 Apple Wallet",
+      "addGoogle": "加入 Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "計劃及功能",
@@ -757,7 +780,9 @@
     "delivery_details": "請填寫你的地址和電話號碼。",
     "delivery_outside_address": "抱歉，我們不送遞到這個地址。",
     "delivery_address_not_found": "找不到這個地址。請檢查後再試一次。",
-    "delivery_lookup_down_address": "暫時未能查詢地址，請稍後再試。"
+    "delivery_lookup_down_address": "暫時未能查詢地址，請稍後再試。",
+    "loyalty_reward_unavailable": "你的獎賞不適用於此訂單。請檢查訂單後再試一次。",
+    "loyalty_promo_clash": "獎賞不能與優惠碼同時使用。"
   },
   "deals": {
     "back": "← 返回",
@@ -982,7 +1007,8 @@
       "subject": "訂單 #{id} 已更新",
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
-    "offlineRejectReason": "美食車的網絡連線中斷，因此未能確認此訂單。"
+    "offlineRejectReason": "美食車的網絡連線中斷，因此未能確認此訂單。",
+    "loyaltyLine": "{reward}（印花卡獎賞）"
   },
   "eventCard": {
     "live": "營業中",
@@ -1226,7 +1252,8 @@
     "printed": "打印於 {when}",
     "testId": "測試",
     "testName": "測試單",
-    "testItem": "測試單"
+    "testItem": "測試單",
+    "loyaltySuffix": "{quantity}x {name} (獎賞)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "標記已付款及已取餐",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {稅項、費用及小費} tax_tip {稅項及小費} fees_tip {費用及小費} fees {費用} other {稅項及費用}}",
-    "reverted": "訂單 #{id} 已還原"
+    "reverted": "訂單 #{id} 已還原",
+    "loyaltyBadge": "獎賞"
   },
   "addOrder": {
     "catClosed": "{cat} 在此活動已停止接受網上訂單，顧客不會看到。你仍可為現場顧客加入，屆時須確認。",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "找不到這個固定出車，請重新載入頁面。",
     "pitch_date_not_skipped": "這個日期不是這個固定出車已略過的日期。",
     "pitch_date_past": "這個日期已經過去。",
-    "pitch_date_after_end": "這個日期在這個固定出車的最後一個日期之後。"
+    "pitch_date_after_end": "這個日期在這個固定出車的最後一個日期之後。",
+    "loyalty_reward_dish": "{n, plural, other {有 # 位顧客}}的獎賞是此項目。請改為在餐牌中隱藏此項目。"
   },
   "tradeArea": {
     "country_missing": "請選擇你的美食車所在的國家。",
@@ -4078,7 +4107,8 @@
       "schedule": "出車時間表",
       "qrCode": "QR 碼",
       "autoReplies": "自動回覆",
-      "accountDeletion": "刪除帳戶"
+      "accountDeletion": "刪除帳戶",
+      "loyalty": "會員獎賞"
     },
     "walkthrough": {
       "title": "初次使用 HatchGrab？",
@@ -4357,6 +4387,57 @@
       "timingHelp": "於訂單標示為已取餐或已送達之後計算。深夜不會發送任何電郵：會等到早上才發送。",
       "limits": "每位顧客每 60 日最多只會收到一次邀請，已取消或已退款的訂單一律不會發送，而顧客可隨時取消訂閱。",
       "saveFailed": "未能儲存。請再試一次。"
+    },
+    "loyalty": {
+      "title": "印花卡",
+      "badge": "Pro 及無上限",
+      "subtitle": "每次光顧一個印花。顧客以電郵地址累積印花。",
+      "switchLabel": "開啟或關閉印花卡",
+      "locked": "適用於 Pro 及無上限計劃",
+      "stampsLabel": "換領獎賞所需印花",
+      "stampsHelp": "如更改此設定，已開始累積印花的顧客會保留其目前目標。",
+      "fewer": "減少印花",
+      "more": "增加印花",
+      "rewardLabel": "獎賞",
+      "freeItem": "免費項目",
+      "moneyOff": "現金折扣",
+      "pickDish": "選擇菜式",
+      "amountLabel": "折扣金額",
+      "customerText": "顧客看到的文字（已為你填寫）",
+      "autoFree": "免費 {dish}",
+      "autoMoney": "減 {amount}",
+      "lastsLabel": "獎賞有效期",
+      "months3": "3 個月",
+      "months6": "6 個月",
+      "months12": "12 個月",
+      "noExpiry": "永不過期",
+      "stampsShow": "印花圖案",
+      "yourLogo": "你的標誌",
+      "moreIcons": "更多",
+      "icon": {
+        "pizza": "薄餅",
+        "burger": "漢堡包",
+        "coffee": "咖啡",
+        "taco": "墨西哥夾餅",
+        "icecream": "雪糕",
+        "noodles": "麵",
+        "cake": "蛋糕",
+        "star": "星星",
+        "heart": "心形",
+        "flame": "火焰"
+      },
+      "logoFallback": "你的標誌在這麼小的尺寸下效果欠佳，所以我們改用了圖示。你可以更改。",
+      "previewTitle": "顧客看到的內容",
+      "previewNote": "印花由你開啟印花卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
+      "needReward": "開啟印花卡前，請先選擇獎賞。",
+      "saved": "已儲存印花卡",
+      "previewCardTitle": "{truck} 印花卡",
+      "previewFree": "再集 {left} 個即可免費享用 {dish}",
+      "previewMoney": "再集 {left} 個即可減 {amount}",
+      "previewOther": "再集 {left} 個 · 獎賞：{reward}",
+      "stampAlt": "印花",
+      "stampEmptyAlt": "未集印花",
+      "saveFailed": "未能儲存印花卡，請再試一次。"
     }
   },
   "manageReports": {
@@ -6523,6 +6604,10 @@
       "delivery": {
         "name": "送遞",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "印花卡",
+        "many": "no"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "身在{country}？",
     "link": "查看當地價格 →",
     "close": "關閉"
+  },
+  "emailLoyalty": {
+    "subject": "你在 {truck} 的獎賞已準備好",
+    "body": "你已獲得：{reward}。下次以此電郵地址落單時即可使用。",
+    "useBy": "請於 {date} 或之前使用。"
+  },
+  "walletPass": {
+    "stamps": "印花",
+    "stampsValue": "{n}/{target}",
+    "reward": "獎賞",
+    "toGo": "尚欠",
+    "toGoValue": "{left} 個",
+    "ready": "可使用",
+    "useBy": "使用期限：{date}",
+    "readyNoExpiry": "隨時可用"
   }
 }

@@ -170,7 +170,30 @@
     "noteHeading": "Einhverjar óskir? <muted>— valfrjálst</muted>",
     "notePlaceholder": "t.d. enginn laukur, vel stökkt",
     "kitchenHeading": "Ofnæmisvaldar sem eru notaðir í þessu eldhúsi",
-    "kitchenNote": "Hver réttur sýnir ofnæmisvaldana í uppskrift sinni. Við getum ekki ábyrgst að neinn réttur sé laus við snefil af þeim."
+    "kitchenNote": "Hver réttur sýnir ofnæmisvaldana í uppskrift sinni. Við getum ekki ábyrgst að neinn réttur sé laus við snefil af þeim.",
+    "loyalty": {
+      "cardTitle": "Stimpilkort — {truck}",
+      "willEarn": "Þú færð 1 stimpil þegar þú sækir þessa pöntun.",
+      "alreadyEarned": "Þú hefur þegar fengið stimpil fyrir þessa heimsókn.",
+      "progressFree": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót og þú færð {dish} ókeypis",
+      "progressMoney": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót og þú færð {amount} afslátt",
+      "progressOther": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót · Verðlaun: {reward}",
+      "perVisit": "1 stimpill í hverri heimsókn",
+      "ready": "Verðlaunin þín eru tilbúin: {reward}",
+      "linked": "Stimpilkortið þitt er tengt netfanginu þínu. Enginn aðgangur nauðsynlegur.",
+      "boxTitle": "Þú átt verðlaun: {reward}",
+      "boxFrom": "Af stimpilkortinu þínu — {truck}",
+      "useIt": "Nota",
+      "soldOut": "Uppselt: {dish}. Verðlaunin þín geymast til næsta skiptis.",
+      "promoClash": "Ekki er hægt að nota verðlaun með afsláttarkóða.",
+      "rewardLine": "{reward} (verðlaun af stimpilkorti)",
+      "chooseDish": "Veldu hvaða rétt sem er upp að {price}",
+      "stampAlt": "Stimpill",
+      "stampEmptyAlt": "Stimpill eftir",
+      "remove": "Fjarlægja",
+      "addApple": "Bæta við Apple Wallet",
+      "addGoogle": "Bæta við Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Verðleiðir og eiginleikar",
@@ -757,7 +780,9 @@
     "delivery_details": "Fylltu út heimilisfang og símanúmer.",
     "delivery_outside_address": "Því miður sendum við ekki heim á þetta heimilisfang.",
     "delivery_address_not_found": "Við fundum ekki þetta heimilisfang. Athugaðu það og reyndu aftur.",
-    "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega."
+    "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega.",
+    "loyalty_reward_unavailable": "Ekki er hægt að nota verðlaunin þín á þessa pöntun. Farðu yfir pöntunina og reyndu aftur.",
+    "loyalty_promo_clash": "Ekki er hægt að nota verðlaun með afsláttarkóða."
   },
   "deals": {
     "back": "← Til baka",
@@ -982,7 +1007,8 @@
       "subject": "Pöntun nr. {id} uppfærð",
       "subjectSlotMoved": "Pöntunin þín nr. {id} hefur verið uppfærð"
     },
-    "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun."
+    "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun.",
+    "loyaltyLine": "{reward} (verðlaun af stimpilkorti)"
   },
   "eventCard": {
     "live": "Í loftinu",
@@ -1226,7 +1252,8 @@
     "printed": "prentað {when}",
     "testId": "PRÓF",
     "testName": "Prófunarmiði",
-    "testItem": "Prófunarmiði"
+    "testItem": "Prófunarmiði",
+    "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Merkja greitt og sótt",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Skattur, gjöld og þjórfé} tax_tip {Skattur og þjórfé} fees_tip {Gjöld og þjórfé} fees {Gjöld} other {Skattur og gjöld}}",
-    "reverted": "Pöntun nr. {id} afturkölluð"
+    "reverted": "Pöntun nr. {id} afturkölluð",
+    "loyaltyBadge": "VERÐLAUN"
   },
   "addOrder": {
     "catClosed": "{cat}: lokað fyrir netpantanir á þessum viðburði — falið viðskiptavinum. Þú getur samt bætt við pöntun á staðnum en þarft þá að staðfesta það.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Þessi fasti sölustaður fannst ekki. Endurhlaðaðu síðunni.",
     "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
     "pitch_date_past": "Þessi dagsetning er liðin.",
-    "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar."
+    "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar.",
+    "loyalty_reward_dish": "{n, plural, one {# viðskiptavinur á} other {# viðskiptavinir eiga}} þennan rétt sem verðlaun. Feldu hann frekar á matseðlinum."
   },
   "tradeArea": {
     "country_missing": "Veldu landið þar sem vagninn þinn er staðsettur.",
@@ -4078,7 +4107,8 @@
       "schedule": "Dagskrá",
       "qrCode": "QR-kóði",
       "autoReplies": "Sjálfvirk svör",
-      "accountDeletion": "Eyðing aðgangs"
+      "accountDeletion": "Eyðing aðgangs",
+      "loyalty": "Vildarkerfi"
     },
     "walkthrough": {
       "title": "Nýr hjá HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Eftir að pöntunin er merkt sótt eða afhent. Ekkert er sent seint á kvöldin: pósturinn bíður til morguns.",
       "limits": "Hver viðskiptavinur er í mesta lagi beðinn einu sinni á 60 daga fresti, aldrei vegna afpantaðra eða endurgreiddra pantana, og getur afskráð sig hvenær sem er.",
       "saveFailed": "Ekki tókst að vista. Reyndu aftur."
+    },
+    "loyalty": {
+      "title": "Stimpilkort",
+      "badge": "Pro og Ótakmarkað",
+      "subtitle": "Einn stimpill fyrir hverja heimsókn. Viðskiptavinir safna þeim með netfanginu sínu.",
+      "switchLabel": "Kveikt eða slökkt á stimpilkorti",
+      "locked": "Í boði í Pro og Ótakmarkað",
+      "stampsLabel": "Stimplar fyrir verðlaun",
+      "stampsHelp": "Ef þú breytir þessu halda viðskiptavinir sem eru byrjaðir að safna sínu núverandi markmiði.",
+      "fewer": "Færri stimplar",
+      "more": "Fleiri stimplar",
+      "rewardLabel": "Verðlaun",
+      "freeItem": "Ókeypis vara",
+      "moneyOff": "Afsláttur",
+      "pickDish": "Veldu rétt",
+      "amountLabel": "Upphæð afsláttar",
+      "customerText": "Það sem viðskiptavinir sjá (fyllt út fyrir þig)",
+      "autoFree": "Ókeypis {dish}",
+      "autoMoney": "{amount} afsláttur",
+      "lastsLabel": "Gildistími verðlauna",
+      "months3": "3 mánuðir",
+      "months6": "6 mánuðir",
+      "months12": "12 mánuðir",
+      "noExpiry": "Renna ekki út",
+      "stampsShow": "Á stimplunum er",
+      "yourLogo": "Merkið þitt",
+      "moreIcons": "Fleiri",
+      "icon": {
+        "pizza": "Pítsa",
+        "burger": "Borgari",
+        "coffee": "Kaffi",
+        "taco": "Taco",
+        "icecream": "Ís",
+        "noodles": "Núðlur",
+        "cake": "Kaka",
+        "star": "Stjarna",
+        "heart": "Hjarta",
+        "flame": "Logi"
+      },
+      "logoFallback": "Merkið þitt nýtur sín ekki í svona lítilli stærð, svo við notuðum tákn í staðinn. Þú getur breytt því.",
+      "previewTitle": "Það sem viðskiptavinir sjá",
+      "previewNote": "Stimplar teljast frá deginum sem þú kveikir á kortinu. Afpantaðar eða endurgreiddar pantanir teljast ekki með. Ef þú slekkur á því koma engir nýir stimplar; verðlaun sem þegar hafa unnist er enn hægt að nota.",
+      "needReward": "Veldu verðlaun áður en þú kveikir á stimpilkortinu.",
+      "saved": "Stimpilkort vistað",
+      "previewCardTitle": "Stimpilkort — {truck}",
+      "previewFree": "{left} í viðbót og þú færð {dish} ókeypis",
+      "previewMoney": "{left} í viðbót og þú færð {amount} afslátt",
+      "previewOther": "{left} í viðbót · Verðlaun: {reward}",
+      "stampAlt": "Stimpill",
+      "stampEmptyAlt": "Stimpill eftir",
+      "saveFailed": "Ekki tókst að vista stimpilkortið. Reyndu aftur."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Heimsending",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Stimpilkort",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Landið þitt: {country}?",
     "link": "Sjá staðbundið verð →",
     "close": "Loka"
+  },
+  "emailLoyalty": {
+    "subject": "Verðlaunin þín frá vagninum {truck} eru tilbúin",
+    "body": "Þú hefur unnið þér inn: {reward}. Verðlaunin bíða þín næst þegar þú pantar með þessu netfangi.",
+    "useBy": "Notist fyrir {date}."
+  },
+  "walletPass": {
+    "stamps": "STIMPLAR",
+    "stampsValue": "{n} af {target}",
+    "reward": "VERÐLAUN",
+    "toGo": "EFTIR",
+    "toGoValue": "{left} í viðbót",
+    "ready": "TILBÚIN",
+    "useBy": "gildir til {date}",
+    "readyNoExpiry": "tilbúin til notkunar"
   }
 }

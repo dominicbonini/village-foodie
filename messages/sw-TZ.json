@@ -170,7 +170,30 @@
     "noteHeading": "Una ombi lolote? <muted>— si lazima</muted>",
     "notePlaceholder": "mf. bila kitunguu, iive zaidi",
     "kitchenHeading": "Viambato vinavyosababisha mzio vinavyotumika jikoni hapa",
-    "kitchenNote": "Kila chakula kinaonyesha viambato vinavyosababisha mzio vilivyo kwenye mapishi yake. Hatuwezi kuhakikisha kwamba chakula chochote hakina chembechembe zake."
+    "kitchenNote": "Kila chakula kinaonyesha viambato vinavyosababisha mzio vilivyo kwenye mapishi yake. Hatuwezi kuhakikisha kwamba chakula chochote hakina chembechembe zake.",
+    "loyalty": {
+      "cardTitle": "Kadi ya mihuri ya {truck}",
+      "willEarn": "Utapata muhuri mmoja utakapochukua oda hii.",
+      "alreadyEarned": "Tayari umepata muhuri kwa ziara hii.",
+      "progressFree": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi ili upate {dish} bila malipo",
+      "progressMoney": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi ili upate punguzo la {amount}",
+      "progressOther": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi · Zawadi: {reward}",
+      "perVisit": "Muhuri mmoja kwa kila ziara",
+      "ready": "Zawadi yako iko tayari: {reward}",
+      "linked": "Kadi yako ya mihuri imeunganishwa na barua pepe yako. Huhitaji akaunti.",
+      "boxTitle": "Una zawadi: {reward}",
+      "boxFrom": "Kutoka kwenye kadi yako ya mihuri ya {truck}",
+      "useIt": "Itumie",
+      "soldOut": "Imeisha: {dish}. Zawadi yako imehifadhiwa kwa wakati ujao.",
+      "promoClash": "Zawadi haziwezi kutumika pamoja na msimbo wa punguzo.",
+      "rewardLine": "{reward} (zawadi ya kadi ya mihuri)",
+      "chooseDish": "Chagua chakula chochote hadi {price}",
+      "stampAlt": "Muhuri",
+      "stampEmptyAlt": "Muhuri uliobaki",
+      "remove": "Ondoa",
+      "addApple": "Ongeza kwenye Apple Wallet",
+      "addGoogle": "Ongeza kwenye Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Vifurushi na huduma",
@@ -757,7 +780,9 @@
     "delivery_details": "Tafadhali jaza anwani yako na namba yako ya simu.",
     "delivery_outside_address": "Samahani, hatusafirishi kwenda anwani hii.",
     "delivery_address_not_found": "Hatukuipata anwani hiyo. Ikague kisha ujaribu tena.",
-    "delivery_lookup_down_address": "Hatuwezi kukagua anwani kwa sasa. Jaribu tena baada ya muda mfupi."
+    "delivery_lookup_down_address": "Hatuwezi kukagua anwani kwa sasa. Jaribu tena baada ya muda mfupi.",
+    "loyalty_reward_unavailable": "Zawadi yako haiwezi kutumika kwenye oda hii. Tafadhali angalia oda yako kisha ujaribu tena.",
+    "loyalty_promo_clash": "Zawadi haziwezi kutumika pamoja na msimbo wa punguzo."
   },
   "deals": {
     "back": "← Rudi",
@@ -982,7 +1007,8 @@
       "subject": "Oda #{id} imesasishwa",
       "subjectSlotMoved": "Oda yako #{id} imesasishwa"
     },
-    "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa."
+    "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa.",
+    "loyaltyLine": "{reward} (zawadi ya kadi ya mihuri)"
   },
   "eventCard": {
     "live": "Linaendelea",
@@ -1226,7 +1252,8 @@
     "printed": "imechapishwa {when}",
     "testId": "JARIBIO",
     "testName": "Tiketi ya majaribio",
-    "testItem": "Tiketi ya majaribio"
+    "testItem": "Tiketi ya majaribio",
+    "loyaltySuffix": "{quantity}x {name} (ZAWADI)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Weka imelipwa na imechukuliwa",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Kodi, ada na bakshishi} tax_tip {Kodi na bakshishi} fees_tip {Ada na bakshishi} fees {Ada} other {Kodi na ada}}",
-    "reverted": "Oda #{id} imerudishwa ilivyokuwa"
+    "reverted": "Oda #{id} imerudishwa ilivyokuwa",
+    "loyaltyBadge": "ZAWADI"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} imefungwa kwa oda za mtandaoni kwenye tukio hili — imefichwa kwa wateja. Bado unaweza kuongeza kwa ajili ya oda za dirishani; utaombwa kuthibitisha.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Kituo hicho cha kudumu hakikupatikana. Pakia ukurasa upya.",
     "pitch_date_not_skipped": "Tarehe hiyo si mojawapo ya tarehe zilizorukwa za kituo hiki cha kudumu.",
     "pitch_date_past": "Tarehe hiyo imeshapita.",
-    "pitch_date_after_end": "Tarehe hiyo iko baada ya tarehe ya mwisho ya kituo hiki cha kudumu."
+    "pitch_date_after_end": "Tarehe hiyo iko baada ya tarehe ya mwisho ya kituo hiki cha kudumu.",
+    "loyalty_reward_dish": "{n, plural, one {Mteja # ana} other {Wateja # wana}} chakula hiki kama zawadi. Badala yake, kifiche kwenye menyu."
   },
   "tradeArea": {
     "country_missing": "Chagua nchi ambako food truck yako iko.",
@@ -4078,7 +4107,8 @@
       "schedule": "Ratiba",
       "qrCode": "Msimbo wa QR",
       "autoReplies": "Majibu ya kiotomatiki",
-      "accountDeletion": "Kufuta akaunti"
+      "accountDeletion": "Kufuta akaunti",
+      "loyalty": "Mpango wa uaminifu"
     },
     "walkthrough": {
       "title": "Mgeni kwenye HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Baada ya oda kuwekwa kuwa imechukuliwa au imeletwa. Hakuna kinachotumwa usiku sana: kinasubiri hadi asubuhi.",
       "limits": "Kila mteja huombwa si zaidi ya mara moja kila siku 60, kamwe si kwa oda zilizoghairiwa au ambazo pesa zake zimerejeshwa, na anaweza kujiondoa wakati wowote.",
       "saveFailed": "Imeshindikana kuhifadhi. Tafadhali jaribu tena."
+    },
+    "loyalty": {
+      "title": "Kadi ya mihuri",
+      "badge": "Pro na Bila kikomo",
+      "subtitle": "Muhuri mmoja kwa kila ziara. Wateja huikusanya kwa barua pepe yao.",
+      "switchLabel": "Washa au zima kadi ya mihuri",
+      "locked": "Inapatikana kwenye vifurushi vya Pro na Bila kikomo",
+      "stampsLabel": "Mihuri inayohitajika kwa zawadi",
+      "stampsHelp": "Ukibadilisha hili, wateja ambao tayari wameanza kukusanya wataendelea na lengo lao la sasa.",
+      "fewer": "Punguza mihuri",
+      "more": "Ongeza mihuri",
+      "rewardLabel": "Zawadi",
+      "freeItem": "Bidhaa bila malipo",
+      "moneyOff": "Punguzo la pesa",
+      "pickDish": "Chagua chakula",
+      "amountLabel": "Kiasi cha punguzo",
+      "customerText": "Kile wateja wanachoona (tumekujazia)",
+      "autoFree": "{dish} bila malipo",
+      "autoMoney": "Punguzo la {amount}",
+      "lastsLabel": "Muda wa zawadi",
+      "months3": "Miezi 3",
+      "months6": "Miezi 6",
+      "months12": "Miezi 12",
+      "noExpiry": "Haina mwisho wa muda",
+      "stampsShow": "Mihuri inaonyesha",
+      "yourLogo": "Nembo yako",
+      "moreIcons": "Zaidi",
+      "icon": {
+        "pizza": "Piza",
+        "burger": "Baga",
+        "coffee": "Kahawa",
+        "taco": "Taco",
+        "icecream": "Aiskrimu",
+        "noodles": "Tambi",
+        "cake": "Keki",
+        "star": "Nyota",
+        "heart": "Moyo",
+        "flame": "Mwali wa moto"
+      },
+      "logoFallback": "Nembo yako haionekani vizuri ikiwa ndogo hivi, kwa hiyo tumetumia aikoni. Unaweza kuibadilisha.",
+      "previewTitle": "Kile wateja wanachoona",
+      "previewNote": "Mihuri inahesabiwa kuanzia siku utakapoiwasha. Oda zilizoghairiwa au zilizorejeshewa pesa hazihesabiwi. Ukiizima, mihuri mipya haitolewi tena; zawadi ambazo tayari zimepatikana bado zinaweza kutumika.",
+      "needReward": "Chagua zawadi kabla ya kuwasha kadi ya mihuri.",
+      "saved": "Kadi ya mihuri imehifadhiwa",
+      "previewCardTitle": "Kadi ya mihuri ya {truck}",
+      "previewFree": "{left} zaidi ili upate {dish} bila malipo",
+      "previewMoney": "{left} zaidi ili upate punguzo la {amount}",
+      "previewOther": "{left} zaidi · Zawadi: {reward}",
+      "stampAlt": "Muhuri",
+      "stampEmptyAlt": "Muhuri uliobaki",
+      "saveFailed": "Hatukuweza kuhifadhi kadi ya mihuri. Tafadhali jaribu tena."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Usafirishaji wa oda",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Kadi za mihuri",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Uko {country}?",
     "link": "Tazama bei za ndani →",
     "close": "Funga"
+  },
+  "emailLoyalty": {
+    "subject": "Zawadi yako kutoka {truck} iko tayari",
+    "body": "Umepata: {reward}. Itakuwa tayari wakati ujao utakapoagiza kwa barua pepe hii.",
+    "useBy": "Itumie hadi {date}."
+  },
+  "walletPass": {
+    "stamps": "MIHURI",
+    "stampsValue": "{n} kati ya {target}",
+    "reward": "ZAWADI",
+    "toGo": "BADO",
+    "toGoValue": "{left} zaidi",
+    "ready": "TAYARI",
+    "useBy": "tumia hadi {date}",
+    "readyNoExpiry": "tayari kutumika"
   }
 }

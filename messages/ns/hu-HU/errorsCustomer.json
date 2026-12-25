@@ -45,5 +45,7 @@
   "delivery_details": "Kérjük, adja meg a címét és a telefonszámát.",
   "delivery_outside_address": "Sajnáljuk, erre a címre nem szállítunk ki.",
   "delivery_address_not_found": "Nem találjuk ezt a címet. Ellenőrizze, és próbálja újra.",
-  "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később."
+  "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később.",
+  "loyalty_reward_unavailable": "A jutalma nem használható ehhez a rendeléshez. Kérjük, ellenőrizze a rendelését, és próbálja újra.",
+  "loyalty_promo_clash": "A jutalmak nem használhatók kuponkóddal együtt."
 }

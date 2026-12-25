@@ -246,5 +246,6 @@
   "pitch_not_found": "Toto pravidelné místo se nenašlo. Načtěte stránku znovu.",
   "pitch_date_not_skipped": "Toto datum nepatří mezi vynechaná data tohoto pravidelného místa.",
   "pitch_date_past": "Toto datum už uplynulo.",
-  "pitch_date_after_end": "Toto datum je po posledním datu tohoto pravidelného místa."
+  "pitch_date_after_end": "Toto datum je po posledním datu tohoto pravidelného místa.",
+  "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci mají} many {# zákazníka má} other {# zákazníků má}} tuto položku jako odměnu. Místo toho ji v jídelním lístku skryjte."
 }

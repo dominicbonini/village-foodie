@@ -72,6 +72,7 @@
     "react-dom": "19.2.3",
     "react-leaflet": "^5.0.0",
     "rrule": "^2.8.1",
+    "sharp": "0.35.6",
     "stripe": "^22.4.0"
   },
   "devDependencies": {

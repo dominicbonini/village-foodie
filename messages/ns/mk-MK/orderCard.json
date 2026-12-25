@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Означи платено и подигнато",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Данок, надоместоци и бакшиш} tax_tip {Данок и бакшиш} fees_tip {Надоместоци и бакшиш} fees {Надоместоци} other {Данок и надоместоци}}",
-  "reverted": "Промените на нарачката #{id} се поништени"
+  "reverted": "Промените на нарачката #{id} се поништени",
+  "loyaltyBadge": "НАГРАДА"
 }

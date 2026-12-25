@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Marcar pagado y recogido",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Impuestos, gastos y propina} tax_tip {Impuestos y propina} fees_tip {Gastos y propina} fees {Gastos} other {Impuestos y gastos}}",
-  "reverted": "Pedido #{id} revertido"
+  "reverted": "Pedido #{id} revertido",
+  "loyaltyBadge": "PREMIO"
 }

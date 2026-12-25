@@ -170,7 +170,30 @@
     "noteHeading": "Ndonjë kërkesë? <muted>— opsionale</muted>",
     "notePlaceholder": "p.sh. pa qepë, më krokante",
     "kitchenHeading": "Alergjenët që përdoren në këtë kuzhinë",
-    "kitchenNote": "Çdo pjatë tregon alergjenët e recetës së saj. Nuk mund të garantojmë që ndonjë pjatë është pa gjurmë alergjenësh."
+    "kitchenNote": "Çdo pjatë tregon alergjenët e recetës së saj. Nuk mund të garantojmë që ndonjë pjatë është pa gjurmë alergjenësh.",
+    "loyalty": {
+      "cardTitle": "Karta e besnikërisë — {truck}",
+      "willEarn": "Do të fitoni 1 vulë kur të merrni këtë porosi.",
+      "alreadyEarned": "E keni marrë tashmë një vulë për këtë vizitë.",
+      "progressFree": "{n, plural, one {# vulë} other {# vula}} · edhe {left} dhe merrni falas: {dish}",
+      "progressMoney": "{n, plural, one {# vulë} other {# vula}} · edhe {left} dhe merrni {amount} zbritje",
+      "progressOther": "{n, plural, one {# vulë} other {# vula}} · edhe {left} · Shpërblimi: {reward}",
+      "perVisit": "1 vulë për çdo vizitë",
+      "ready": "Shpërblimi juaj është gati: {reward}",
+      "linked": "Karta juaj e besnikërisë është e lidhur me email-in tuaj. Nuk nevojitet llogari.",
+      "boxTitle": "Keni një shpërblim: {reward}",
+      "boxFrom": "Nga karta juaj e besnikërisë te food truck-u {truck}",
+      "useIt": "Përdoreni",
+      "soldOut": "{dish}: mbaroi. Shpërblimi juaj ruhet për herën tjetër.",
+      "promoClash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional.",
+      "rewardLine": "{reward} (shpërblim nga karta e besnikërisë)",
+      "chooseDish": "Zgjidhni çdo pjatë deri në {price}",
+      "stampAlt": "Vulë",
+      "stampEmptyAlt": "Vulë që mungon",
+      "remove": "Hiq",
+      "addApple": "Shto në Apple Wallet",
+      "addGoogle": "Shto në Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Paketat dhe funksionet",
@@ -757,7 +780,9 @@
     "delivery_details": "Ju lutemi plotësoni adresën dhe numrin e telefonit.",
     "delivery_outside_address": "Na vjen keq, nuk bëjmë dorëzim në këtë adresë.",
     "delivery_address_not_found": "Nuk e gjetëm këtë adresë. Kontrollojeni dhe provoni sërish.",
-    "delivery_lookup_down_address": "Tani për tani nuk mund të kontrollojmë adresat. Provoni sërish pak më vonë."
+    "delivery_lookup_down_address": "Tani për tani nuk mund të kontrollojmë adresat. Provoni sërish pak më vonë.",
+    "loyalty_reward_unavailable": "Shpërblimi juaj nuk mund të përdoret në këtë porosi. Ju lutemi kontrolloni porosinë dhe provoni sërish.",
+    "loyalty_promo_clash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional."
   },
   "deals": {
     "back": "← Kthehu",
@@ -982,7 +1007,8 @@
       "subject": "Porosia #{id} u përditësua",
       "subjectSlotMoved": "Porosia juaj #{id} është përditësuar"
     },
-    "offlineRejectReason": "Furgoni humbi lidhjen me internetin, ndaj kjo porosi nuk mund të konfirmohej."
+    "offlineRejectReason": "Furgoni humbi lidhjen me internetin, ndaj kjo porosi nuk mund të konfirmohej.",
+    "loyaltyLine": "{reward} (shpërblim nga karta e besnikërisë)"
   },
   "eventCard": {
     "live": "Aktiv",
@@ -1226,7 +1252,8 @@
     "printed": "printuar: {when}",
     "testId": "PROVË",
     "testName": "Tiketë prove",
-    "testItem": "Tiketë prove"
+    "testItem": "Tiketë prove",
+    "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Shëno si të paguar dhe marrë",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Taksa, tarifat dhe bakshishi} tax_tip {Taksa dhe bakshishi} fees_tip {Tarifat dhe bakshishi} fees {Tarifat} other {Taksa dhe tarifat}}",
-    "reverted": "Porosia #{id} u kthye pas"
+    "reverted": "Porosia #{id} u kthye pas",
+    "loyaltyBadge": "BESNIKËRI"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} është e mbyllur për porositë online në këtë event — e fshehur për klientët. Mund të shtoni ende porosi në sportel; do t’ju kërkohet konfirmim.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Ky vend i rregullt nuk u gjet. Ringarkoni faqen.",
     "pitch_date_not_skipped": "Kjo datë nuk është ndër datat e kapërcyera të këtij vendi të rregullt.",
     "pitch_date_past": "Kjo datë ka kaluar.",
-    "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt."
+    "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt.",
+    "loyalty_reward_dish": "{n, plural, one {# klient e ka} other {# klientë e kanë}} këtë artikull si shpërblim. Në vend të kësaj, fshiheni nga menuja."
   },
   "tradeArea": {
     "country_missing": "Zgjidhni vendin ku ka bazën food truck-u juaj.",
@@ -4078,7 +4107,8 @@
       "schedule": "Orari",
       "qrCode": "Kodi QR",
       "autoReplies": "Përgjigjet automatike",
-      "accountDeletion": "Fshirja e llogarisë"
+      "accountDeletion": "Fshirja e llogarisë",
+      "loyalty": "Besnikëria"
     },
     "walkthrough": {
       "title": "I ri në HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Pasi porosia shënohet si e marrë ose e dorëzuar. Natën vonë nuk dërgohet asgjë: pritet deri në mëngjes.",
       "limits": "Çdo klienti i kërkohet të shumtën një herë në 60 ditë, asnjëherë për porosi të anuluara ose të rimbursuara, dhe mund të çregjistrohet në çdo kohë.",
       "saveFailed": "Nuk u ruajt dot. Ju lutemi provoni sërish."
+    },
+    "loyalty": {
+      "title": "Karta e besnikërisë",
+      "badge": "Pro dhe Pa limit",
+      "subtitle": "Një vulë për çdo vizitë. Klientët i mbledhin me email-in e tyre.",
+      "switchLabel": "Aktivizo ose çaktivizo kartën e besnikërisë",
+      "locked": "E disponueshme në paketat Pro dhe Pa limit",
+      "stampsLabel": "Vula për një shpërblim",
+      "stampsHelp": "Nëse e ndryshoni këtë, klientët që kanë filluar të mbledhin e ruajnë objektivin e tyre aktual.",
+      "fewer": "Më pak vula",
+      "more": "Më shumë vula",
+      "rewardLabel": "Shpërblimi",
+      "freeItem": "Një artikull falas",
+      "moneyOff": "Zbritje në para",
+      "pickDish": "Zgjidhni një pjatë",
+      "amountLabel": "Shuma e zbritjes",
+      "customerText": "Çfarë shohin klientët (e plotësuar për ju)",
+      "autoFree": "{dish} falas",
+      "autoMoney": "{amount} zbritje",
+      "lastsLabel": "Vlefshmëria e shpërblimit",
+      "months3": "3 muaj",
+      "months6": "6 muaj",
+      "months12": "12 muaj",
+      "noExpiry": "Pa afat",
+      "stampsShow": "Pamja e vulave",
+      "yourLogo": "Logoja juaj",
+      "moreIcons": "Më shumë",
+      "icon": {
+        "pizza": "Pica",
+        "burger": "Burger",
+        "coffee": "Kafe",
+        "taco": "Tako",
+        "icecream": "Akullore",
+        "noodles": "Petë",
+        "cake": "Tortë",
+        "star": "Yll",
+        "heart": "Zemër",
+        "flame": "Flakë"
+      },
+      "logoFallback": "Logoja juaj nuk duket mirë në një madhësi kaq të vogël, prandaj përdorëm një ikonë. Mund ta ndryshoni.",
+      "previewTitle": "Çfarë shohin klientët",
+      "previewNote": "Vulat numërohen nga dita kur e aktivizoni kartën. Porositë e anuluara ose të rimbursuara nuk numërohen. Kur e çaktivizoni, nuk jepen më vula të reja; shpërblimet e fituara tashmë mund të përdoren ende.",
+      "needReward": "Zgjidhni një shpërblim përpara se të aktivizoni kartën e besnikërisë.",
+      "saved": "Karta e besnikërisë u ruajt",
+      "previewCardTitle": "Karta e besnikërisë — {truck}",
+      "previewFree": "Edhe {left} dhe merrni falas: {dish}",
+      "previewMoney": "Edhe {left} dhe merrni {amount} zbritje",
+      "previewOther": "Edhe {left} · Shpërblimi: {reward}",
+      "stampAlt": "Vulë",
+      "stampEmptyAlt": "Vulë që mungon",
+      "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Dorëzimi",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Kartat e besnikërisë",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Vendi juaj: {country}?",
     "link": "Shikoni çmimet vendore →",
     "close": "Mbyll"
+  },
+  "emailLoyalty": {
+    "subject": "Shpërblimi juaj nga food truck-u {truck} është gati",
+    "body": "Keni fituar: {reward}. Ju pret herën tjetër që porosisni me këtë email.",
+    "useBy": "Përdoreni deri më {date}."
+  },
+  "walletPass": {
+    "stamps": "VULA",
+    "stampsValue": "{n} nga {target}",
+    "reward": "SHPËRBLIMI",
+    "toGo": "MBETEN",
+    "toGoValue": "edhe {left}",
+    "ready": "GATI",
+    "useBy": "përdoreni deri më {date}",
+    "readyNoExpiry": "gati për përdorim"
   }
 }

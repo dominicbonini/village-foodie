@@ -21,5 +21,6 @@
   "printed": "បានបោះពុម្ព {when}",
   "testId": "សាកល្បង",
   "testName": "បង្កាន់ដៃសាកល្បង",
-  "testItem": "បង្កាន់ដៃសាកល្បង"
+  "testItem": "បង្កាន់ដៃសាកល្បង",
+  "loyaltySuffix": "{quantity}x {name} (រង្វាន់)"
 }

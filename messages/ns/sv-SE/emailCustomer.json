@@ -135,5 +135,6 @@
     "subject": "Beställning #{id} ändrad",
     "subjectSlotMoved": "Din beställning #{id} har ändrats"
   },
-  "offlineRejectReason": "Foodtrucken tappade internetanslutningen, så beställningen kunde inte bekräftas."
+  "offlineRejectReason": "Foodtrucken tappade internetanslutningen, så beställningen kunde inte bekräftas.",
+  "loyaltyLine": "{reward} (belöning från stämpelkort)"
 }

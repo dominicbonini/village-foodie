@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Dostava",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Kartice zvestobe",
+      "many": "yes"
     }
   }
 }

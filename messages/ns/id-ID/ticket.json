@@ -21,5 +21,6 @@
   "printed": "dicetak {when}",
   "testId": "TES",
   "testName": "Tiket tes",
-  "testItem": "Tiket tes"
+  "testItem": "Tiket tes",
+  "loyaltySuffix": "{quantity}x {name} (HADIAH)"
 }

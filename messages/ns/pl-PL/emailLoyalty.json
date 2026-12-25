@@ -1,0 +1,5 @@
+{
+  "subject": "Twoja nagroda od food trucka {truck} czeka",
+  "body": "Twoja nagroda: {reward}. Czeka na ciebie przy następnym zamówieniu z tym adresem e-mail.",
+  "useBy": "Ważna do {date}."
+}

@@ -45,5 +45,7 @@
   "delivery_details": "Ju lutemi plotësoni adresën dhe numrin e telefonit.",
   "delivery_outside_address": "Na vjen keq, nuk bëjmë dorëzim në këtë adresë.",
   "delivery_address_not_found": "Nuk e gjetëm këtë adresë. Kontrollojeni dhe provoni sërish.",
-  "delivery_lookup_down_address": "Tani për tani nuk mund të kontrollojmë adresat. Provoni sërish pak më vonë."
+  "delivery_lookup_down_address": "Tani për tani nuk mund të kontrollojmë adresat. Provoni sërish pak më vonë.",
+  "loyalty_reward_unavailable": "Shpërblimi juaj nuk mund të përdoret në këtë porosi. Ju lutemi kontrolloni porosinë dhe provoni sërish.",
+  "loyalty_promo_clash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional."
 }

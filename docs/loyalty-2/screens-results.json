@@ -1,0 +1,526 @@
+{
+ "pass": 130,
+ "fail": 0,
+ "results": [
+  {
+   "name": "390 logo: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 logo: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 logo: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "390 logo: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"Stamps for a reward\" − 8 + with the note beside it",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"Reward\": A free item (chosen) / Money off, the dish picker on Margherita",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"What customers see (filled in for you)\" with \"Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"Reward lasts\": 3 months / 6 months / 12 months (chosen) / No expiry",
+   "ok": true
+  },
+  {
+   "name": "390 logo: \"Stamps show\": Your logo / Pizza / Coffee / Star / More ▾",
+   "ok": true
+  },
+  {
+   "name": "390 logo: the preview — \"WHAT CUSTOMERS SEE\", the card in the truck's colour, 8 circles (5 earned, 3 to go), \"3 more for a free Margherita\", the note",
+   "ok": true
+  },
+  {
+   "name": "390 logo: earned = a black mark on a white circle; to go = a faint (28%) white mark in a dashed circle",
+   "ok": true
+  },
+  {
+   "name": "390 logo: the \"Your logo\" chip carries the mini logo, and the stamps use it",
+   "ok": true
+  },
+  {
+   "name": "390 logo: no fallback line",
+   "ok": true
+  },
+  {
+   "name": "390 +: 9 saved, the preview has 9 circles",
+   "ok": true
+  },
+  {
+   "name": "390 No expiry chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "390 more: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 more: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 More ▾: the other seven icons",
+   "ok": true
+  },
+  {
+   "name": "390 Flame chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "390 money: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 money: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 Money off: £2.50, the words follow (\"£2.50 off\"), the preview \"3 more for £2.50 off\"",
+   "ok": true
+  },
+  {
+   "name": "390: the preview sits under the settings on a phone",
+   "ok": true
+  },
+  {
+   "name": "390 logo: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Stamps for a reward\" − 8 + with the note beside it",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Reward\": A free item (chosen) / Money off, the dish picker on Margherita",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"What customers see (filled in for you)\" with \"Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Reward lasts\": 3 months / 6 months / 12 months (chosen) / No expiry",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Stamps show\": Your logo / Pizza / Coffee / Star / More ▾",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: the preview — \"WHAT CUSTOMERS SEE\", the card in the truck's colour, 8 circles (5 earned, 3 to go), \"3 more for a free Margherita\", the note",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: earned = a black mark on a white circle; to go = a faint (28%) white mark in a dashed circle",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: \"Your logo doesn’t work well this small, so we’ve used an icon. You can change it.\"",
+   "ok": true
+  },
+  {
+   "name": "390 fallback: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 payg: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "390 payg: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "390 payg: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "390 payg: locked — \"Available on Pro and Unlimited\", the switch off and greyed, no settings",
+   "ok": true
+  },
+  {
+   "name": "390 payg: nothing saved",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 no ready reward: nothing at all is shown (and the lookup was asked once)",
+   "ok": true
+  },
+  {
+   "name": "390 box: nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 box: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 box: \"You have a reward: Free Margherita\" / \"From your Pizza Kitchen stamp card\" / \"Use it\"",
+   "ok": true
+  },
+  {
+   "name": "390 Use it: \"Margherita (stamp card reward)\" at £0.00 in the order, the total still £3.50",
+   "ok": true
+  },
+  {
+   "name": "390 Use it: the count includes the free dish (\"2 items\")",
+   "ok": true
+  },
+  {
+   "name": "390 Remove: the free line is gone, the box offers \"Use it\" again",
+   "ok": true
+  },
+  {
+   "name": "390 checkout: nothing was posted but the lookup",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: \"Pizza Kitchen stamp card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: below the card, \"Your stamp card is linked to your email. No account needed.\"",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: the free dish reads \"Margherita (stamp card reward)\"",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation: the card is in the truck's colour",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation (ready): nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 confirmation (ready): no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 ready: \"You’ve already got a stamp for this visit.\" and \"Your reward is ready: Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "390 customer: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"Stamps for a reward\" − 8 + with the note beside it",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"Reward\": A free item (chosen) / Money off, the dish picker on Margherita",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"What customers see (filled in for you)\" with \"Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"Reward lasts\": 3 months / 6 months / 12 months (chosen) / No expiry",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: \"Stamps show\": Your logo / Pizza / Coffee / Star / More ▾",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: the preview — \"WHAT CUSTOMERS SEE\", the card in the truck's colour, 8 circles (5 earned, 3 to go), \"3 more for a free Margherita\", the note",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: earned = a black mark on a white circle; to go = a faint (28%) white mark in a dashed circle",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: the \"Your logo\" chip carries the mini logo, and the stamps use it",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: no fallback line",
+   "ok": true
+  },
+  {
+   "name": "1280 +: 9 saved, the preview has 9 circles",
+   "ok": true
+  },
+  {
+   "name": "1280 No expiry chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "1280 more: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 more: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 More ▾: the other seven icons",
+   "ok": true
+  },
+  {
+   "name": "1280 Flame chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "1280 money: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 money: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 Money off: £2.50, the words follow (\"£2.50 off\"), the preview \"3 more for £2.50 off\"",
+   "ok": true
+  },
+  {
+   "name": "1280: the preview sits on the right on a laptop",
+   "ok": true
+  },
+  {
+   "name": "1280 logo: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Stamps for a reward\" − 8 + with the note beside it",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Reward\": A free item (chosen) / Money off, the dish picker on Margherita",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"What customers see (filled in for you)\" with \"Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Reward lasts\": 3 months / 6 months / 12 months (chosen) / No expiry",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Stamps show\": Your logo / Pizza / Coffee / Star / More ▾",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: the preview — \"WHAT CUSTOMERS SEE\", the card in the truck's colour, 8 circles (5 earned, 3 to go), \"3 more for a free Margherita\", the note",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: earned = a black mark on a white circle; to go = a faint (28%) white mark in a dashed circle",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: \"Your logo doesn’t work well this small, so we’ve used an icon. You can change it.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 fallback: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: the section is shown, titled \"Loyalty\", with the jump-bar entry",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: the title text is exactly \"Stamp card\"",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: locked — \"Available on Pro and Unlimited\", the switch off and greyed, no settings",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: nothing saved",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 no ready reward: nothing at all is shown (and the lookup was asked once)",
+   "ok": true
+  },
+  {
+   "name": "1280 box: nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 box: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 box: \"You have a reward: Free Margherita\" / \"From your Pizza Kitchen stamp card\" / \"Use it\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Use it: \"Margherita (stamp card reward)\" at £0.00 in the order, the total still £3.50",
+   "ok": true
+  },
+  {
+   "name": "1280 Use it: the count includes the free dish (\"2 items\")",
+   "ok": true
+  },
+  {
+   "name": "1280 Remove: the free line is gone, the box offers \"Use it\" again",
+   "ok": true
+  },
+  {
+   "name": "1280 checkout: nothing was posted but the lookup",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: \"Pizza Kitchen stamp card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: below the card, \"Your stamp card is linked to your email. No account needed.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: the free dish reads \"Margherita (stamp card reward)\"",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation: the card is in the truck's colour",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation (ready): nothing sticks out of its box or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmation (ready): no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 ready: \"You’ve already got a stamp for this visit.\" and \"Your reward is ready: Free Margherita\"",
+   "ok": true
+  },
+  {
+   "name": "1280 customer: no page error",
+   "ok": true
+  }
+ ]
+}

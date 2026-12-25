@@ -1,0 +1,10 @@
+{
+  "stamps": "ШТАМПИ",
+  "stampsValue": "{n} з {target}",
+  "reward": "НАГОРОДА",
+  "toGo": "ЗАЛИШИЛОСЯ",
+  "toGoValue": "ще {left}",
+  "ready": "ГОТОВО",
+  "useBy": "діє до {date}",
+  "readyNoExpiry": "можна використати"
+}

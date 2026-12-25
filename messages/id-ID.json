@@ -170,7 +170,30 @@
     "noteHeading": "Ada permintaan? <muted>— opsional</muted>",
     "notePlaceholder": "mis. tanpa bawang, ekstra garing",
     "kitchenHeading": "Alergen yang dipakai di dapur ini",
-    "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen."
+    "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen.",
+    "loyalty": {
+      "cardTitle": "Kartu stempel {truck}",
+      "willEarn": "Anda akan mendapat 1 stempel saat mengambil pesanan ini.",
+      "alreadyEarned": "Anda sudah mendapat stempel untuk kunjungan ini.",
+      "progressFree": "{n, plural, other {# stempel}} · {left} lagi untuk {dish} gratis",
+      "progressMoney": "{n, plural, other {# stempel}} · {left} lagi untuk potongan {amount}",
+      "progressOther": "{n, plural, other {# stempel}} · {left} lagi · Hadiah: {reward}",
+      "perVisit": "1 stempel per kunjungan",
+      "ready": "Hadiah Anda sudah siap: {reward}",
+      "linked": "Kartu stempel Anda terhubung ke email Anda. Tidak perlu akun.",
+      "boxTitle": "Anda punya hadiah: {reward}",
+      "boxFrom": "Dari kartu stempel {truck} Anda",
+      "useIt": "Gunakan",
+      "soldOut": "{dish} sudah habis. Hadiah Anda disimpan untuk lain kali.",
+      "promoClash": "Hadiah tidak bisa digunakan bersama kode promo.",
+      "rewardLine": "{reward} (hadiah kartu stempel)",
+      "chooseDish": "Pilih hidangan apa saja hingga {price}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Stempel kosong",
+      "remove": "Hapus",
+      "addApple": "Tambahkan ke Apple Wallet",
+      "addGoogle": "Tambahkan ke Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Paket dan fitur",
@@ -757,7 +780,9 @@
     "delivery_details": "Isi alamat dan nomor HP Anda.",
     "delivery_outside_address": "Maaf, kami tidak mengantar ke alamat ini.",
     "delivery_address_not_found": "Alamat itu tidak kami temukan. Cek lalu coba lagi.",
-    "delivery_lookup_down_address": "Kami belum bisa mengecek alamat saat ini. Coba lagi sebentar lagi."
+    "delivery_lookup_down_address": "Kami belum bisa mengecek alamat saat ini. Coba lagi sebentar lagi.",
+    "loyalty_reward_unavailable": "Hadiah Anda tidak bisa digunakan untuk pesanan ini. Periksa kembali pesanan Anda dan coba lagi.",
+    "loyalty_promo_clash": "Hadiah tidak bisa digunakan bersama kode promo."
   },
   "deals": {
     "back": "← Kembali",
@@ -982,7 +1007,8 @@
       "subject": "Pesanan #{id} diperbarui",
       "subjectSlotMoved": "Pesanan #{id} telah diperbarui"
     },
-    "offlineRejectReason": "Kendaraan kehilangan koneksi internet, jadi pesanan ini tidak bisa dikonfirmasi."
+    "offlineRejectReason": "Kendaraan kehilangan koneksi internet, jadi pesanan ini tidak bisa dikonfirmasi.",
+    "loyaltyLine": "{reward} (hadiah kartu stempel)"
   },
   "eventCard": {
     "live": "Berlangsung",
@@ -1226,7 +1252,8 @@
     "printed": "dicetak {when}",
     "testId": "TES",
     "testName": "Tiket tes",
-    "testItem": "Tiket tes"
+    "testItem": "Tiket tes",
+    "loyaltySuffix": "{quantity}x {name} (HADIAH)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Tandai lunas & diambil",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Pajak, biaya & tip} tax_tip {Pajak & tip} fees_tip {Biaya & tip} fees {Biaya} other {Pajak & biaya}}",
-    "reverted": "Pesanan #{id} dikembalikan"
+    "reverted": "Pesanan #{id} dikembalikan",
+    "loyaltyBadge": "HADIAH"
   },
   "addOrder": {
     "catClosed": "Kategori {cat} ditutup untuk pesanan online di acara ini — disembunyikan dari pelanggan. Anda tetap bisa menambahkannya untuk pesanan langsung di truk; Anda akan diminta mengonfirmasi.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Lokasi rutin itu tidak ditemukan. Muat ulang halaman.",
     "pitch_date_not_skipped": "Tanggal itu tidak termasuk tanggal yang dilewati di lokasi rutin ini.",
     "pitch_date_past": "Tanggal itu sudah lewat.",
-    "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini."
+    "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini.",
+    "loyalty_reward_dish": "{n, plural, other {# pelanggan memiliki}} hidangan ini sebagai hadiah. Sembunyikan saja dari menu."
   },
   "tradeArea": {
     "country_missing": "Pilih negara tempat truk Anda berbasis.",
@@ -4078,7 +4107,8 @@
       "schedule": "Jadwal",
       "qrCode": "Kode QR",
       "autoReplies": "Balasan otomatis",
-      "accountDeletion": "Penghapusan akun"
+      "accountDeletion": "Penghapusan akun",
+      "loyalty": "Loyalitas"
     },
     "walkthrough": {
       "title": "Baru di HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Setelah pesanan ditandai sudah diambil atau sudah diantar. Tidak ada yang dikirim larut malam: email menunggu sampai pagi.",
       "limits": "Setiap pelanggan diminta paling banyak sekali setiap 60 hari, tidak pernah untuk pesanan yang dibatalkan atau dikembalikan dananya, dan bisa berhenti berlangganan kapan saja.",
       "saveFailed": "Gagal menyimpan. Silakan coba lagi."
+    },
+    "loyalty": {
+      "title": "Kartu stempel",
+      "badge": "Pro dan Tanpa batas",
+      "subtitle": "Satu stempel per kunjungan. Pelanggan mengumpulkannya dengan email mereka.",
+      "switchLabel": "Kartu stempel aktif atau nonaktif",
+      "locked": "Tersedia di paket Pro dan Tanpa batas",
+      "stampsLabel": "Stempel untuk satu hadiah",
+      "stampsHelp": "Jika Anda mengubah ini, pelanggan yang sedang mengumpulkan tetap memakai target lama mereka.",
+      "fewer": "Kurangi stempel",
+      "more": "Tambah stempel",
+      "rewardLabel": "Hadiah",
+      "freeItem": "Item gratis",
+      "moneyOff": "Potongan harga",
+      "pickDish": "Pilih hidangan",
+      "amountLabel": "Jumlah potongan",
+      "customerText": "Yang dilihat pelanggan (sudah diisikan untuk Anda)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "Potongan {amount}",
+      "lastsLabel": "Masa berlaku hadiah",
+      "months3": "3 bulan",
+      "months6": "6 bulan",
+      "months12": "12 bulan",
+      "noExpiry": "Tanpa batas waktu",
+      "stampsShow": "Gambar stempel",
+      "yourLogo": "Logo Anda",
+      "moreIcons": "Lainnya",
+      "icon": {
+        "pizza": "Piza",
+        "burger": "Burger",
+        "coffee": "Kopi",
+        "taco": "Taco",
+        "icecream": "Es krim",
+        "noodles": "Mi",
+        "cake": "Kue",
+        "star": "Bintang",
+        "heart": "Hati",
+        "flame": "Api"
+      },
+      "logoFallback": "Logo Anda kurang jelas di ukuran sekecil ini, jadi kami memakai ikon. Anda bisa menggantinya.",
+      "previewTitle": "Yang dilihat pelanggan",
+      "previewNote": "Stempel dihitung sejak hari Anda mengaktifkannya. Pesanan yang dibatalkan atau dananya dikembalikan tidak dihitung. Menonaktifkannya menghentikan stempel baru; hadiah yang sudah didapat tetap bisa digunakan.",
+      "needReward": "Pilih hadiah sebelum mengaktifkan kartu stempel.",
+      "saved": "Kartu stempel disimpan",
+      "previewCardTitle": "Kartu stempel {truck}",
+      "previewFree": "{left} lagi untuk {dish} gratis",
+      "previewMoney": "{left} lagi untuk potongan {amount}",
+      "previewOther": "{left} lagi · Hadiah: {reward}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Stempel kosong",
+      "saveFailed": "Kartu stempel tidak bisa disimpan. Silakan coba lagi."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Pesan antar",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Kartu stempel",
+        "many": "no"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Di {country}?",
     "link": "Lihat harga lokal →",
     "close": "Tutup"
+  },
+  "emailLoyalty": {
+    "subject": "Hadiah Anda dari {truck} sudah siap",
+    "body": "Anda mendapatkan: {reward}. Hadiah ini siap digunakan saat Anda memesan lagi dengan email ini.",
+    "useBy": "Gunakan sebelum {date}."
+  },
+  "walletPass": {
+    "stamps": "STEMPEL",
+    "stampsValue": "{n} dari {target}",
+    "reward": "HADIAH",
+    "toGo": "SISA",
+    "toGoValue": "{left} lagi",
+    "ready": "SIAP",
+    "useBy": "gunakan hingga {date}",
+    "readyNoExpiry": "siap digunakan"
   }
 }

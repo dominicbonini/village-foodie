@@ -169,5 +169,28 @@
   "noteHeading": "Masz jakieś życzenia? <muted>— opcjonalnie</muted>",
   "notePlaceholder": "np. bez cebuli, bardzo chrupiące",
   "kitchenHeading": "Alergeny używane w tej kuchni",
-  "kitchenNote": "Przy każdym daniu podajemy alergeny z jego przepisu. Nie możemy zagwarantować, że żadne danie nie zawiera śladów."
+  "kitchenNote": "Przy każdym daniu podajemy alergeny z jego przepisu. Nie możemy zagwarantować, że żadne danie nie zawiera śladów.",
+  "loyalty": {
+    "cardTitle": "Karta lojalnościowa — {truck}",
+    "willEarn": "Za odbiór tego zamówienia dostaniesz 1 pieczątkę.",
+    "alreadyEarned": "Masz już pieczątkę za tę wizytę.",
+    "progressFree": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} i dostajesz gratis: {dish}",
+    "progressMoney": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} i dostajesz {amount} zniżki",
+    "progressOther": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} · Nagroda: {reward}",
+    "perVisit": "1 pieczątka za wizytę",
+    "ready": "Twoja nagroda czeka: {reward}",
+    "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem. Nie potrzebujesz konta.",
+    "boxTitle": "Masz nagrodę: {reward}",
+    "boxFrom": "Z twojej karty lojalnościowej food trucka {truck}",
+    "useIt": "Wykorzystaj",
+    "soldOut": "Pozycja {dish} jest wyprzedana. Twoja nagroda czeka na następny raz.",
+    "promoClash": "Nagród nie można łączyć z kodem promocyjnym.",
+    "rewardLine": "{reward} (nagroda z karty lojalnościowej)",
+    "chooseDish": "Wybierz dowolne danie do {price}",
+    "stampAlt": "Pieczątka",
+    "stampEmptyAlt": "Brakująca pieczątka",
+    "remove": "Usuń",
+    "addApple": "Dodaj do Apple Wallet",
+    "addGoogle": "Dodaj do Google Wallet"
+  }
 }

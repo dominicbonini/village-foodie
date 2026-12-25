@@ -121,6 +121,10 @@
     "delivery": {
       "name": "送遞",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "印花卡",
+      "many": "no"
     }
   }
 }

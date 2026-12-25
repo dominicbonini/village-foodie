@@ -1,0 +1,10 @@
+{
+  "stamps": "STEMPEL",
+  "stampsValue": "{n} dari {target}",
+  "reward": "HADIAH",
+  "toGo": "SISA",
+  "toGoValue": "{left} lagi",
+  "ready": "SIAP",
+  "useBy": "gunakan hingga {date}",
+  "readyNoExpiry": "siap digunakan"
+}

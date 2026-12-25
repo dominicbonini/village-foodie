@@ -22,5 +22,6 @@
   "delivery_window_full": "Ese horario de entrega está completo. Elegí otro horario.",
   "delivery_details": "Completá tu dirección y tu teléfono.",
   "delivery_address_not_found": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
-  "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
+  "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato.",
+  "loyalty_reward_unavailable": "Tu premio no se puede usar en este pedido. Revisá tu pedido y volvé a intentarlo."
 }

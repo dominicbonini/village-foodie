@@ -1,0 +1,10 @@
+{
+  "stamps": "MUHRLAR",
+  "stampsValue": "{target} tadan {n} ta",
+  "reward": "MUKOFOT",
+  "toGo": "QOLDI",
+  "toGoValue": "yana {left} ta",
+  "ready": "TAYYOR",
+  "useBy": "muddati: {date}",
+  "readyNoExpiry": "foydalanishga tayyor"
+}

@@ -1,0 +1,10 @@
+{
+  "stamps": "點數",
+  "stampsValue": "{n}/{target}",
+  "reward": "獎勵",
+  "toGo": "還差",
+  "toGoValue": "{left} 點",
+  "ready": "可兌換",
+  "useBy": "使用期限 {date}",
+  "readyNoExpiry": "隨時可用"
+}

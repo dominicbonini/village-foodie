@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Η παράδοση",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Οι κάρτες σφραγίδων",
+      "many": "yes"
     }
   }
 }

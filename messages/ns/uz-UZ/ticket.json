@@ -21,5 +21,6 @@
   "printed": "chop etildi: {when}",
   "testId": "TEST",
   "testName": "Test cheki",
-  "testItem": "Test cheki"
+  "testItem": "Test cheki",
+  "loyaltySuffix": "{quantity}x {name} (MUKOFOT)"
 }

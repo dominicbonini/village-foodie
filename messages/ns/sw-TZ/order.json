@@ -169,5 +169,28 @@
   "noteHeading": "Una ombi lolote? <muted>— si lazima</muted>",
   "notePlaceholder": "mf. bila kitunguu, iive zaidi",
   "kitchenHeading": "Viambato vinavyosababisha mzio vinavyotumika jikoni hapa",
-  "kitchenNote": "Kila chakula kinaonyesha viambato vinavyosababisha mzio vilivyo kwenye mapishi yake. Hatuwezi kuhakikisha kwamba chakula chochote hakina chembechembe zake."
+  "kitchenNote": "Kila chakula kinaonyesha viambato vinavyosababisha mzio vilivyo kwenye mapishi yake. Hatuwezi kuhakikisha kwamba chakula chochote hakina chembechembe zake.",
+  "loyalty": {
+    "cardTitle": "Kadi ya mihuri ya {truck}",
+    "willEarn": "Utapata muhuri mmoja utakapochukua oda hii.",
+    "alreadyEarned": "Tayari umepata muhuri kwa ziara hii.",
+    "progressFree": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi ili upate {dish} bila malipo",
+    "progressMoney": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi ili upate punguzo la {amount}",
+    "progressOther": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi · Zawadi: {reward}",
+    "perVisit": "Muhuri mmoja kwa kila ziara",
+    "ready": "Zawadi yako iko tayari: {reward}",
+    "linked": "Kadi yako ya mihuri imeunganishwa na barua pepe yako. Huhitaji akaunti.",
+    "boxTitle": "Una zawadi: {reward}",
+    "boxFrom": "Kutoka kwenye kadi yako ya mihuri ya {truck}",
+    "useIt": "Itumie",
+    "soldOut": "Imeisha: {dish}. Zawadi yako imehifadhiwa kwa wakati ujao.",
+    "promoClash": "Zawadi haziwezi kutumika pamoja na msimbo wa punguzo.",
+    "rewardLine": "{reward} (zawadi ya kadi ya mihuri)",
+    "chooseDish": "Chagua chakula chochote hadi {price}",
+    "stampAlt": "Muhuri",
+    "stampEmptyAlt": "Muhuri uliobaki",
+    "remove": "Ondoa",
+    "addApple": "Ongeza kwenye Apple Wallet",
+    "addGoogle": "Ongeza kwenye Google Wallet"
+  }
 }

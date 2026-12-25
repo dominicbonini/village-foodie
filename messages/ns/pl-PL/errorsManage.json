@@ -246,5 +246,6 @@
   "pitch_not_found": "Nie znaleziono tego stałego miejsca. Odśwież stronę.",
   "pitch_date_not_skipped": "Ta data nie jest jedną z pominiętych dat tego stałego miejsca.",
   "pitch_date_past": "Ta data już minęła.",
-  "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca."
+  "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca.",
+  "loyalty_reward_dish": "{n, plural, one {# klient ma} few {# klientów ma} many {# klientów ma} other {# klienta ma}} tę pozycję jako nagrodę. Zamiast tego ukryj ją w menu."
 }

@@ -45,5 +45,7 @@
   "delivery_details": "Palun sisesta oma aadress ja telefoninumber.",
   "delivery_outside_address": "Vabandust, me ei too sellele aadressile kohale.",
   "delivery_address_not_found": "Me ei leidnud seda aadressi. Kontrolli seda ja proovi uuesti.",
-  "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti."
+  "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti.",
+  "loyalty_reward_unavailable": "Sinu preemiat ei saa selle tellimuse puhul kasutada. Palun kontrolli tellimust ja proovi uuesti.",
+  "loyalty_promo_clash": "Preemiaid ei saa kasutada koos sooduskoodiga."
 }

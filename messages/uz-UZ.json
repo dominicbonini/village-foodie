@@ -170,7 +170,30 @@
     "noteHeading": "Istaklaringiz bormi? <muted>— ixtiyoriy</muted>",
     "notePlaceholder": "masalan, piyozsiz, qarsildoqroq",
     "kitchenHeading": "Bu oshxonada ishlatiladigan allergenlar",
-    "kitchenNote": "Har bir taomda uning retseptidagi allergenlar koʻrsatilgan. Hech bir taomda allergen izlari yoʻqligiga kafolat bera olmaymiz."
+    "kitchenNote": "Har bir taomda uning retseptidagi allergenlar koʻrsatilgan. Hech bir taomda allergen izlari yoʻqligiga kafolat bera olmaymiz.",
+    "loyalty": {
+      "cardTitle": "{truck} sodiqlik kartasi",
+      "willEarn": "Bu buyurtmani olib ketganingizda 1 ta muhr olasiz.",
+      "alreadyEarned": "Bu tashrif uchun muhrni allaqachon olgansiz.",
+      "progressFree": "{n, plural, one {# ta muhr} other {# ta muhr}} · bepul {dish} uchun yana {left} ta",
+      "progressMoney": "{n, plural, one {# ta muhr} other {# ta muhr}} · {amount} chegirma uchun yana {left} ta",
+      "progressOther": "{n, plural, one {# ta muhr} other {# ta muhr}} · yana {left} ta · Mukofot: {reward}",
+      "perVisit": "Har bir tashrif uchun 1 ta muhr",
+      "ready": "Mukofotingiz tayyor: {reward}",
+      "linked": "Sodiqlik kartangiz e-pochtangizga bogʻlangan. Hisob ochish shart emas.",
+      "boxTitle": "Sizda mukofot bor: {reward}",
+      "boxFrom": "{truck} sodiqlik kartangizdan",
+      "useIt": "Foydalanish",
+      "soldOut": "Tugadi: {dish}. Mukofotingiz keyingi safar uchun saqlab qoʻyildi.",
+      "promoClash": "Mukofotlarni promokod bilan birga ishlatib boʻlmaydi.",
+      "rewardLine": "{reward} (sodiqlik kartasi mukofoti)",
+      "chooseDish": "Narxi {price} gacha boʻlgan istalgan taomni tanlang",
+      "stampAlt": "Muhr",
+      "stampEmptyAlt": "Qolgan muhr",
+      "remove": "Olib tashlash",
+      "addApple": "Apple Wallet ilovasiga qoʻshish",
+      "addGoogle": "Google Wallet ilovasiga qoʻshish"
+    }
   },
   "plansPdf": {
     "title": "Tariflar va imkoniyatlar",
@@ -757,7 +780,9 @@
     "delivery_details": "Iltimos, manzilingiz va telefon raqamingizni kiriting.",
     "delivery_outside_address": "Kechirasiz, bu manzilga yetkazib bermaymiz.",
     "delivery_address_not_found": "Bu manzil topilmadi. Tekshirib, qayta urinib koʻring.",
-    "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring."
+    "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+    "loyalty_reward_unavailable": "Mukofotingizni bu buyurtmaga qoʻllab boʻlmaydi. Buyurtmani tekshirib, qaytadan urinib koʻring.",
+    "loyalty_promo_clash": "Mukofotlarni promokod bilan birga ishlatib boʻlmaydi."
   },
   "deals": {
     "back": "← Ortga",
@@ -982,7 +1007,8 @@
       "subject": "Buyurtma #{id} yangilandi",
       "subjectSlotMoved": "Buyurtmangiz #{id} yangilandi"
     },
-    "offlineRejectReason": "Furgon internet aloqasini yoʻqotdi, shuning uchun bu buyurtmani tasdiqlab boʻlmadi."
+    "offlineRejectReason": "Furgon internet aloqasini yoʻqotdi, shuning uchun bu buyurtmani tasdiqlab boʻlmadi.",
+    "loyaltyLine": "{reward} (sodiqlik kartasi mukofoti)"
   },
   "eventCard": {
     "live": "Faol",
@@ -1226,7 +1252,8 @@
     "printed": "chop etildi: {when}",
     "testId": "TEST",
     "testName": "Test cheki",
-    "testItem": "Test cheki"
+    "testItem": "Test cheki",
+    "loyaltySuffix": "{quantity}x {name} (MUKOFOT)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Toʻlandi va olib ketildi",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Soliq, yigʻimlar va choychaqa} tax_tip {Soliq va choychaqa} fees_tip {Yigʻimlar va choychaqa} fees {Yigʻimlar} other {Soliq va yigʻimlar}}",
-    "reverted": "Buyurtma #{id}: oʻzgarish bekor qilindi"
+    "reverted": "Buyurtma #{id}: oʻzgarish bekor qilindi",
+    "loyaltyBadge": "MUKOFOT"
   },
   "addOrder": {
     "catClosed": "{cat}: bu tadbirda onlayn buyurtmalar uchun yopiq — mijozlardan yashirilgan. Siz baribir sotuv oynasi uchun buyurtma qoʻsha olasiz; tasdiqlash soʻraladi.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Bu doimiy joy topilmadi. Sahifani qayta yuklang.",
     "pitch_date_not_skipped": "Bu sana ushbu doimiy joyning oʻtkazib yuborilgan sanalari orasida yoʻq.",
     "pitch_date_past": "Bu sana oʻtib ketgan.",
-    "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin."
+    "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin.",
+    "loyalty_reward_dish": "{n, plural, one {# ta mijozda} other {# ta mijozda}} bu taom mukofot sifatida turibdi. Uning oʻrniga taomni menyudan yashiring."
   },
   "tradeArea": {
     "country_missing": "Fudtrakingiz joylashgan mamlakatni tanlang.",
@@ -4078,7 +4107,8 @@
       "schedule": "Jadval",
       "qrCode": "QR-kod",
       "autoReplies": "Avtojavoblar",
-      "accountDeletion": "Hisobni oʻchirish"
+      "accountDeletion": "Hisobni oʻchirish",
+      "loyalty": "Sodiqlik"
     },
     "walkthrough": {
       "title": "HatchGrab bilan endi tanishyapsizmi?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Buyurtma olib ketilgan yoki yetkazib berilgan deb belgilangandan keyin. Kechasi hech narsa yuborilmaydi: xat ertalabgacha kutadi.",
       "limits": "Har bir mijozdan 60 kunda koʻpi bilan bir marta soʻraladi, bekor qilingan yoki puli qaytarilgan buyurtmalar uchun hech qachon soʻralmaydi, mijoz esa istalgan vaqtda obunani bekor qilishi mumkin.",
       "saveFailed": "Saqlab boʻlmadi. Qayta urinib koʻring."
+    },
+    "loyalty": {
+      "title": "Sodiqlik kartasi",
+      "badge": "Pro va Cheksiz",
+      "subtitle": "Har bir tashrif uchun bitta muhr. Mijozlar ularni oʻz e-pochtasi orqali yigʻadi.",
+      "switchLabel": "Sodiqlik kartasini yoqish yoki oʻchirish",
+      "locked": "Pro va Cheksiz tariflarida mavjud",
+      "stampsLabel": "Mukofot uchun kerakli muhrlar",
+      "stampsHelp": "Buni oʻzgartirsangiz, yigʻishni boshlagan mijozlar joriy maqsadini saqlab qoladi.",
+      "fewer": "Kamroq muhr",
+      "more": "Koʻproq muhr",
+      "rewardLabel": "Mukofot",
+      "freeItem": "Bepul taom",
+      "moneyOff": "Pul chegirmasi",
+      "pickDish": "Taomni tanlang",
+      "amountLabel": "Chegirma miqdori",
+      "customerText": "Mijozlar koʻradigan matn (siz uchun toʻldirildi)",
+      "autoFree": "Bepul {dish}",
+      "autoMoney": "{amount} chegirma",
+      "lastsLabel": "Mukofotning amal qilish muddati",
+      "months3": "3 oy",
+      "months6": "6 oy",
+      "months12": "12 oy",
+      "noExpiry": "Muddatsiz",
+      "stampsShow": "Muhrdagi rasm",
+      "yourLogo": "Logotipingiz",
+      "moreIcons": "Yana",
+      "icon": {
+        "pizza": "Pitsa",
+        "burger": "Burger",
+        "coffee": "Qahva",
+        "taco": "Tako",
+        "icecream": "Muzqaymoq",
+        "noodles": "Lagʻmon",
+        "cake": "Tort",
+        "star": "Yulduz",
+        "heart": "Yurak",
+        "flame": "Alanga"
+      },
+      "logoFallback": "Logotipingiz bunchalik kichik oʻlchamda yaxshi koʻrinmaydi, shuning uchun belgi qoʻydik. Uni oʻzgartirishingiz mumkin.",
+      "previewTitle": "Mijozlar nimani koʻradi",
+      "previewNote": "Muhrlar kartani yoqqan kuningizdan boshlab hisoblanadi. Bekor qilingan yoki puli qaytarilgan buyurtmalar hisobga olinmaydi. Oʻchirib qoʻysangiz, yangi muhrlar berilmaydi; allaqachon olingan mukofotlardan baribir foydalanish mumkin.",
+      "needReward": "Sodiqlik kartasini yoqishdan oldin mukofotni tanlang.",
+      "saved": "Sodiqlik kartasi saqlandi",
+      "previewCardTitle": "{truck} sodiqlik kartasi",
+      "previewFree": "Bepul {dish} uchun yana {left} ta",
+      "previewMoney": "{amount} chegirma uchun yana {left} ta",
+      "previewOther": "Yana {left} ta · Mukofot: {reward}",
+      "stampAlt": "Muhr",
+      "stampEmptyAlt": "Qolgan muhr",
+      "saveFailed": "Sodiqlik kartasini saqlab boʻlmadi. Qaytadan urinib koʻring."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Yetkazib berish",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Sodiqlik kartalari",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Mamlakatingiz: {country}?",
     "link": "Mahalliy narxlarni koʻrish →",
     "close": "Yopish"
+  },
+  "emailLoyalty": {
+    "subject": "Mukofotingiz tayyor — {truck}",
+    "body": "Siz qoʻlga kiritdingiz: {reward}. Keyingi safar shu e-pochta bilan buyurtma berganingizda foydalanishingiz mumkin.",
+    "useBy": "Amal qilish muddati: {date}."
+  },
+  "walletPass": {
+    "stamps": "MUHRLAR",
+    "stampsValue": "{target} tadan {n} ta",
+    "reward": "MUKOFOT",
+    "toGo": "QOLDI",
+    "toGoValue": "yana {left} ta",
+    "ready": "TAYYOR",
+    "useBy": "muddati: {date}",
+    "readyNoExpiry": "foydalanishga tayyor"
   }
 }

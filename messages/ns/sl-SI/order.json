@@ -169,5 +169,28 @@
   "noteHeading": "Imate posebne želje? <muted>— neobvezno</muted>",
   "notePlaceholder": "npr. brez čebule, bolj hrustljavo",
   "kitchenHeading": "Alergeni, ki se uporabljajo v tej kuhinji",
-  "kitchenNote": "Pri vsaki jedi so navedeni alergeni iz njenega recepta. Ne moremo zagotoviti, da nobena jed ne vsebuje sledi."
+  "kitchenNote": "Pri vsaki jedi so navedeni alergeni iz njenega recepta. Ne moremo zagotoviti, da nobena jed ne vsebuje sledi.",
+  "loyalty": {
+    "cardTitle": "Kartica zvestobe — {truck}",
+    "willEarn": "Ko prevzamete to naročilo, dobite 1 žig.",
+    "alreadyEarned": "Za ta obisk ste žig že dobili.",
+    "progressFree": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} in {dish} dobite brezplačno",
+    "progressMoney": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} in dobite {amount} popusta",
+    "progressOther": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} · Nagrada: {reward}",
+    "perVisit": "1 žig na obisk",
+    "ready": "Vaša nagrada je pripravljena: {reward}",
+    "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom. Račun ni potreben.",
+    "boxTitle": "Imate nagrado: {reward}",
+    "boxFrom": "Z vaše kartice zvestobe food trucka {truck}",
+    "useIt": "Uporabi",
+    "soldOut": "{dish}: razprodano. Vaša nagrada ostane shranjena za naslednjič.",
+    "promoClash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo.",
+    "rewardLine": "{reward} (nagrada s kartice zvestobe)",
+    "chooseDish": "Izberite katero koli jed do {price}",
+    "stampAlt": "Žig",
+    "stampEmptyAlt": "Manjkajoči žig",
+    "remove": "Odstrani",
+    "addApple": "Dodaj v Apple Wallet",
+    "addGoogle": "Dodaj v Google Wallet"
+  }
 }

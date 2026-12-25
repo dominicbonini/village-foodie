@@ -21,5 +21,6 @@
   "printed": "надруковано {when}",
   "testId": "ТЕСТ",
   "testName": "Тестовий чек",
-  "testItem": "Тестовий чек"
+  "testItem": "Тестовий чек",
+  "loyaltySuffix": "{quantity}x {name} (НАГОРОДА)"
 }

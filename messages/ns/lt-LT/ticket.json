@@ -21,5 +21,6 @@
   "printed": "atspausdinta {when}",
   "testId": "TESTAS",
   "testName": "Bandomasis kvitas",
-  "testItem": "Bandomasis kvitas"
+  "testItem": "Bandomasis kvitas",
+  "loyaltySuffix": "{quantity}x {name} (DOVANA)"
 }

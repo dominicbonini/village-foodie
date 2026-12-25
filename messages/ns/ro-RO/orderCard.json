@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Marcați plătită și ridicată",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Taxe, comisioane și bacșiș} tax_tip {Taxe și bacșiș} fees_tip {Comisioane și bacșiș} fees {Comisioane} other {Taxe și comisioane}}",
-  "reverted": "Comanda #{id}: modificare anulată"
+  "reverted": "Comanda #{id}: modificare anulată",
+  "loyaltyBadge": "FIDELITATE"
 }

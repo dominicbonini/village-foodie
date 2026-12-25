@@ -121,6 +121,10 @@
     "delivery": {
       "name": "ማድረስ",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "የማህተም ካርዶች",
+      "many": "yes"
     }
   }
 }

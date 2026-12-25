@@ -462,6 +462,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
     NEW_WORDING[`landingNew.upload.${k}`] = 'demo-email: the upload pop-up\'s optional email and ready screen'
 }
 
+// ⚠️ RE-PINNED (loyalty-2, 25 December 2026, docs/loyalty-2-report.md): stamp cards — Dominic's exact English from the loyalty-2 brief
+// (the order confirmation card, the checkout reward box, Manage › Settings › Loyalty, the kitchen / ticket badge, the reward-ready
+// email, the Wallet badges' alt text and the Wallet pass labels). All new keys; the list is docs/loyalty-2/strings-en.json, and
+// scripts/loyalty-2.cjs §18 holds every key in every enabled base.
+{
+  const why = 'loyalty-2: stamp cards (Dominic\'s exact English from the loyalty-2 brief; new keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/loyalty-2/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

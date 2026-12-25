@@ -9,9 +9,62 @@
 //   • An order later cancelled (or rejected) or FULLY refunded loses its stamp (loyalty_reverse_stamp). A partial refund keeps it.
 // The customer is the SAME salted hash reviews-weather-1 uses (lib/reviews/model.ts: sha256 of the truck id and the trimmed,
 // lower-cased email), so one customer is one key per truck across reviews and loyalty; the address itself is never stored.
+// loyalty-2 (25 December 2026, docs/loyalty-2-report.md) — Dominic's rules for the UI build, on top of the above:
+//   • Pro and Unlimited only ('loyalty' in lib/features.ts); on a downgrade or with the truck's switch off no NEW stamps, earned
+//     rewards still work.
+//   • A stamp is earned when the order is COLLECTED — or, for a delivery (whose "out for delivery" IS the collected step), once its
+//     promised time has passed too: the same rule as review requests (lib/reviews/model.ts completionOf). Partial refunds change
+//     nothing; a full refund or a cancellation removes the stamp.
+//   • AT MOST ONE STAMP PER CUSTOMER PER VISIT: the order's scheduled event (e:<event id>); an order with no event counts per
+//     truck-local calendar day (d:YYYY-MM-DD) — supabase migration 20261186 (loyalty_apply_stamp_2) enforces it.
+//   • The card keeps the target it started with if the truck raises it; a lowered target applies at once (one reward per stamp).
+//   • A reward copies the terms when it is earned (type, dish, amount, the dish's price then, the words) and lasts 3 / 6 / 12 months
+//     or for ever (reward_expiry).
 import { emailHash, normaliseEmail } from '@/lib/reviews/model'
+import { STAMP_ICONS, type StampIcon } from './icons'
 
 export { emailHash, normaliseEmail }
+
+export const EXPIRIES = ['3m', '6m', '12m', 'none'] as const
+export type Expiry = (typeof EXPIRIES)[number]
+export const DEFAULT_EXPIRY: Expiry = '12m'
+export const expiryOf = (v: unknown): Expiry => ((EXPIRIES as readonly string[]).includes(v as string) ? (v as Expiry) : DEFAULT_EXPIRY)
+export const EXPIRY_MONTHS: Record<Expiry, number | null> = { '3m': 3, '6m': 6, '12m': 12, none: null }
+/** The use-by date of a reward earned at `fromIso` (null = no expiry): calendar months, as Postgres' interval arithmetic. */
+export function useByOf(fromIso: string, expiry: Expiry): string | null {
+  const m = EXPIRY_MONTHS[expiry]
+  if (m === null) return null
+  const d = new Date(fromIso)
+  const day = d.getUTCDate()
+  d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + m)
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()
+  d.setUTCDate(Math.min(day, last))
+  return d.toISOString()
+}
+
+export type StampStyle = 'logo' | StampIcon
+export const STAMP_STYLES: readonly StampStyle[] = ['logo', ...STAMP_ICONS]
+export const isStampStyle = (v: unknown): v is StampStyle => typeof v === 'string' && (STAMP_STYLES as readonly string[]).includes(v)
+
+/** The visit a stamp counts for: the scheduled event, else the truck-local calendar day of completion. */
+export function visitKeyOf(eventId: string | null | undefined, completedAtIso: string, timeZone: string): string {
+  const id = String(eventId ?? '').trim()
+  if (/^[0-9A-Za-z_-]{1,64}$/.test(id)) return `e:${id}`
+  let day: string
+  try { day = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(completedAtIso)) }
+  catch { day = completedAtIso.slice(0, 10) }
+  return `d:${day}`
+}
+
+/** The stamps a card needs now: its own target, or today's setting if that is lower (raised settings wait for the next card). */
+export const targetOf = (cardTarget: number | null | undefined, stampsRequired: number): number =>
+  Math.min(Number.isInteger(cardTarget) ? Number(cardTarget) : stampsRequired, stampsRequired)
+/** "{n} stamps · {left} more": never below 1 more (a lowered target with enough stamps rewards at the next stamp). */
+export function progressOf(cardStamps: number, cardTarget: number | null | undefined, stampsRequired: number): { stamps: number; target: number; left: number } {
+  const target = targetOf(cardTarget, stampsRequired)
+  const stamps = Math.max(0, Math.min(cardStamps, target))
+  return { stamps, target, left: Math.max(1, target - cardStamps) }
+}
 
 /** How far back the job looks for collected orders it has not stamped (older ones: the backfill, a launch decision). */
 export const STAMP_LOOKBACK_DAYS = 7
@@ -35,6 +88,9 @@ export interface LoyaltySettings {
   rewardAmountMinor: number | null
   rewardLabel: string | null
   rewardExpiresDays: number | null
+  /** loyalty-2 */
+  rewardExpiry: Expiry
+  stampStyle: StampStyle | null
 }
 
 /** The order facts a stamp decision needs (orders + its payment ledger rows). */
@@ -51,11 +107,24 @@ export interface StampOrder {
   /** Succeeded charges and refunds, minor units. */
   chargedMinor: number
   refundedMinor: number
+  /** loyalty-2: the visit and the delivery rule. */
+  eventId?: string | null
+  orderType?: string | null
+  deliveryDueAt?: string | null
 }
 
 export type StampDecision =
   | { stamp: true; customerKey: string; stampedAt: string }
-  | { stamp: false; reason: 'loyalty_off' | 'demo_truck' | 'not_collected' | 'no_time' | 'before_enabled' | 'no_email' | 'zero_total' | 'test_mode' | 'cancelled' | 'refunded' }
+  | { stamp: false; reason: 'loyalty_off' | 'demo_truck' | 'not_collected' | 'no_time' | 'before_enabled' | 'no_email' | 'zero_total' | 'test_mode' | 'cancelled' | 'refunded' | 'not_delivered_yet' }
+
+/** When the order counts as complete: collected_at; for a delivery the later of collected_at and its promised time (reviews' rule). */
+export function completedAtOf(o: Pick<StampOrder, 'collectedAt' | 'orderType' | 'deliveryDueAt'>): string | null {
+  if (!o.collectedAt || Number.isNaN(Date.parse(o.collectedAt))) return null
+  if (o.orderType === 'delivery' && o.deliveryDueAt && Number.isFinite(Date.parse(o.deliveryDueAt)) && Date.parse(o.deliveryDueAt) > Date.parse(o.collectedAt)) {
+    return new Date(Date.parse(o.deliveryDueAt)).toISOString()
+  }
+  return o.collectedAt
+}
 
 /** Fully refunded: the ledger says so (payment_status 'refunded'), or the succeeded refunds cover the succeeded charges. */
 export function fullyRefunded(o: Pick<StampOrder, 'paymentStatus' | 'chargedMinor' | 'refundedMinor'>): boolean {
@@ -64,19 +133,21 @@ export function fullyRefunded(o: Pick<StampOrder, 'paymentStatus' | 'chargedMino
 const CANCELLED = new Set(['cancelled', 'rejected'])
 
 /** Should this order earn a stamp on this truck? `isDemo` is lib/demo.ts isDemoIdentifier. */
-export function stampDecision(o: StampOrder, s: Pick<LoyaltySettings, 'enabled' | 'enabledAt'>, isDemo: (truckId: string) => boolean): StampDecision {
+export function stampDecision(o: StampOrder, s: Pick<LoyaltySettings, 'enabled' | 'enabledAt'>, isDemo: (truckId: string) => boolean, nowIso?: string): StampDecision {
   if (!s.enabled || !s.enabledAt) return { stamp: false, reason: 'loyalty_off' }
   if (isDemo(o.truckId)) return { stamp: false, reason: 'demo_truck' }
   if (CANCELLED.has(String(o.status ?? ''))) return { stamp: false, reason: 'cancelled' }
   if (o.status !== 'collected') return { stamp: false, reason: 'not_collected' }
   if (!o.collectedAt || Number.isNaN(Date.parse(o.collectedAt))) return { stamp: false, reason: 'no_time' }
   if (Date.parse(o.collectedAt) < Date.parse(s.enabledAt)) return { stamp: false, reason: 'before_enabled' }
+  const completedAt = completedAtOf(o) ?? o.collectedAt
+  if (nowIso && Date.parse(completedAt) > Date.parse(nowIso)) return { stamp: false, reason: 'not_delivered_yet' }   // loyalty-2: out for delivery, not yet due
   const email = normaliseEmail(o.customerEmail)
   if (!email) return { stamp: false, reason: 'no_email' }
   if (!(Number(o.total) > 0)) return { stamp: false, reason: 'zero_total' }
   if (o.testMode) return { stamp: false, reason: 'test_mode' }
   if (fullyRefunded(o)) return { stamp: false, reason: 'refunded' }
-  return { stamp: true, customerKey: emailHash(o.truckId, email), stampedAt: o.collectedAt }
+  return { stamp: true, customerKey: emailHash(o.truckId, email), stampedAt: completedAt }
 }
 
 /** Should a stamped order lose its stamp? 'cancelled' (cancelled or rejected), 'refunded' (fully), or null (it stands). */
@@ -89,7 +160,8 @@ export function reversalOf(o: Pick<StampOrder, 'status' | 'paymentStatus' | 'cha
 // ── settings ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type SettingsProblem =
   | 'stamps_required' | 'reward_type' | 'reward_menu_item' | 'reward_amount' | 'reward_label' | 'reward_expires_days' | 'enabled_without_reward'
-export type SettingsInput = Partial<Pick<LoyaltySettings, 'enabled' | 'stampsRequired' | 'rewardType' | 'rewardMenuItemId' | 'rewardAmountMinor' | 'rewardLabel' | 'rewardExpiresDays'>>
+  | 'reward_expiry' | 'stamp_style'
+export type SettingsInput = Partial<Pick<LoyaltySettings, 'enabled' | 'stampsRequired' | 'rewardType' | 'rewardMenuItemId' | 'rewardAmountMinor' | 'rewardLabel' | 'rewardExpiresDays' | 'rewardExpiry' | 'stampStyle'>>
 
 const int = (v: unknown): number | null => (typeof v === 'number' && Number.isSafeInteger(v) ? v : null)
 
@@ -97,7 +169,7 @@ const int = (v: unknown): number | null => (typeof v === 'number' && Number.isSa
  *  item must be one of this truck's dishes (`itemBelongs`). `enabledAt` is set when loyalty is switched ON (every time it is). */
 export function nextSettings(truckId: string, current: LoyaltySettings | null, input: SettingsInput, nowIso: string, itemBelongs: (id: string) => boolean):
   { ok: true; value: LoyaltySettings } | { ok: false; problems: SettingsProblem[] } {
-  const base: LoyaltySettings = current ?? { truckId, enabled: false, enabledAt: null, stampsRequired: STAMPS_DEFAULT, rewardType: null, rewardMenuItemId: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null }
+  const base: LoyaltySettings = current ?? { truckId, enabled: false, enabledAt: null, stampsRequired: STAMPS_DEFAULT, rewardType: null, rewardMenuItemId: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null, rewardExpiry: DEFAULT_EXPIRY, stampStyle: null }
   const v: LoyaltySettings = { ...base, ...Object.fromEntries(Object.entries(input).filter(([, x]) => x !== undefined)), truckId }
   const problems: SettingsProblem[] = []
   const stamps = int(v.stampsRequired)
@@ -118,7 +190,10 @@ export function nextSettings(truckId: string, current: LoyaltySettings | null, i
     if (!l || l.length > LABEL_MAX) problems.push('reward_label'); else v.rewardLabel = l
   }
   if (v.rewardExpiresDays !== null) { const d = int(v.rewardExpiresDays); if (d === null || d < 1 || d > EXPIRES_MAX_DAYS) problems.push('reward_expires_days') }
+  if (!(EXPIRIES as readonly string[]).includes(v.rewardExpiry)) problems.push('reward_expiry')
+  if (v.stampStyle !== null && !isStampStyle(v.stampStyle)) problems.push('stamp_style')
   if (v.enabled === true && v.rewardType === null) problems.push('enabled_without_reward')
+  if (v.enabled === true && v.rewardType !== null && !v.rewardLabel && !problems.includes('reward_label')) problems.push('reward_label')   // loyalty-2: customers see these words
   if (problems.length) return { ok: false, problems }
   v.enabled = v.enabled === true
   if (v.enabled && !base.enabled) v.enabledAt = nowIso      // switched on now: only orders collected from here earn stamps
@@ -126,7 +201,18 @@ export function nextSettings(truckId: string, current: LoyaltySettings | null, i
 }
 
 // ── rewards ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-export interface Reward { id: string; cardId: string; earnedAt: string; expiresAt: string | null; redeemedAt: string | null; voidedAt: string | null }
+export interface Reward { id: string; cardId: string; earnedAt: string; expiresAt: string | null; redeemedAt: string | null; voidedAt: string | null
+  /** loyalty-2: the terms copied when it was earned (null on a loyalty-1 reward: the truck's settings then apply), and a checkout's hold. */
+  terms?: RewardTerms | null
+  claimedAt?: string | null
+  claimRef?: string | null
+}
+/** What an earned reward gives — fixed when it is earned. `valueMinor` is the dish's price then (the cap if the dish is later hidden). */
+export interface RewardTerms { type: RewardType; menuItemId: string | null; itemName: string | null; amountMinor: number | null; valueMinor: number | null; label: string }
+export const CLAIM_MINUTES = 30
+/** Held by another checkout right now? */
+export const heldElsewhere = (r: Pick<Reward, 'claimedAt' | 'claimRef'>, ref: string | null, nowIso: string): boolean =>
+  !!r.claimedAt && Date.parse(r.claimedAt) > Date.parse(nowIso) - CLAIM_MINUTES * 60_000 && r.claimRef !== ref
 /** A reward the customer can still use: not redeemed, not voided, not expired. */
 export const isAvailable = (r: Reward, nowIso: string): boolean =>
   !r.redeemedAt && !r.voidedAt && (!r.expiresAt || Date.parse(r.expiresAt) > Date.parse(nowIso))

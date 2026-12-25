@@ -169,5 +169,28 @@
   "noteHeading": "Bir isteğiniz var mı? <muted>— isteğe bağlı</muted>",
   "notePlaceholder": "ör. soğansız, ekstra çıtır",
   "kitchenHeading": "Bu mutfakta kullanılan alerjenler",
-  "kitchenNote": "Her üründe, tarifindeki alerjenler gösterilir. Hiçbir ürünün eser miktarda alerjen içermediğini garanti edemeyiz."
+  "kitchenNote": "Her üründe, tarifindeki alerjenler gösterilir. Hiçbir ürünün eser miktarda alerjen içermediğini garanti edemeyiz.",
+  "loyalty": {
+    "cardTitle": "{truck} damga kartı",
+    "willEarn": "Bu siparişi teslim aldığınızda 1 damga kazanacaksınız.",
+    "alreadyEarned": "Bu ziyaret için zaten bir damga aldınız.",
+    "progressFree": "{n, plural, one {# damga} other {# damga}} · ücretsiz {dish} için {left} damga daha",
+    "progressMoney": "{n, plural, one {# damga} other {# damga}} · {amount} indirim için {left} damga daha",
+    "progressOther": "{n, plural, one {# damga} other {# damga}} · {left} damga daha · Ödül: {reward}",
+    "perVisit": "Her ziyarette 1 damga",
+    "ready": "Ödülünüz hazır: {reward}",
+    "linked": "Damga kartınız e-posta adresinize bağlı. Hesap gerekmez.",
+    "boxTitle": "Bir ödülünüz var: {reward}",
+    "boxFrom": "{truck} damga kartınızdan",
+    "useIt": "Kullan",
+    "soldOut": "{dish} tükendi. Ödülünüz bir sonraki sefer için saklanıyor.",
+    "promoClash": "Ödüller promosyon koduyla birlikte kullanılamaz.",
+    "rewardLine": "{reward} (damga kartı ödülü)",
+    "chooseDish": "{price} tutarına kadar istediğiniz bir yemeği seçin",
+    "stampAlt": "Damga",
+    "stampEmptyAlt": "Kalan damga",
+    "remove": "Kaldır",
+    "addApple": "Apple Wallet’a ekle",
+    "addGoogle": "Google Wallet’a ekle"
+  }
 }

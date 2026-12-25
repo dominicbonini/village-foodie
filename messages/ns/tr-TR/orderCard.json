@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Ödendi ve teslim alındı",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Vergi, ücretler ve bahşiş} tax_tip {Vergi ve bahşiş} fees_tip {Ücretler ve bahşiş} fees {Ücretler} other {Vergi ve ücretler}}",
-  "reverted": "Sipariş #{id} geri alındı"
+  "reverted": "Sipariş #{id} geri alındı",
+  "loyaltyBadge": "ÖDÜL"
 }

@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Los pedidos a domicilio",
       "many": "yes"
+    },
+    "loyalty": {
+      "name": "Las tarjetas de sellos",
+      "many": "yes"
     }
   }
 }

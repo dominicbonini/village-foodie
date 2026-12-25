@@ -246,5 +246,6 @@
   "pitch_not_found": "Fant ikke den faste standplassen. Last inn siden på nytt.",
   "pitch_date_not_skipped": "Den datoen er ikke blant datoene som hoppes over for denne faste standplassen.",
   "pitch_date_past": "Den datoen har allerede vært.",
-  "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen."
+  "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen.",
+  "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne retten som belønning. Skjul den på menyen i stedet."
 }

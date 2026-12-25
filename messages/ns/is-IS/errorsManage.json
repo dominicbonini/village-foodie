@@ -246,5 +246,6 @@
   "pitch_not_found": "Þessi fasti sölustaður fannst ekki. Endurhlaðaðu síðunni.",
   "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
   "pitch_date_past": "Þessi dagsetning er liðin.",
-  "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar."
+  "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar.",
+  "loyalty_reward_dish": "{n, plural, one {# viðskiptavinur á} other {# viðskiptavinir eiga}} þennan rétt sem verðlaun. Feldu hann frekar á matseðlinum."
 }

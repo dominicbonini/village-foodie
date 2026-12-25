@@ -45,5 +45,7 @@
   "delivery_details": "እባክዎ አድራሻዎን እና ስልክ ቁጥርዎን ይሙሉ።",
   "delivery_outside_address": "ይቅርታ፣ ወደዚህ አድራሻ አናደርስም።",
   "delivery_address_not_found": "ያንን አድራሻ ማግኘት አልቻልንም። ያረጋግጡትና እንደገና ይሞክሩ።",
-  "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።"
+  "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "loyalty_reward_unavailable": "ሽልማትዎን በዚህ ትዕዛዝ ላይ መጠቀም አይቻልም። እባክዎ ትዕዛዝዎን ያረጋግጡና እንደገና ይሞክሩ።",
+  "loyalty_promo_clash": "ሽልማቶችን ከቅናሽ ኮድ ጋር መጠቀም አይቻልም።"
 }

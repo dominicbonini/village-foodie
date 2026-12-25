@@ -1,0 +1,10 @@
+{
+  "stamps": "ŽIGI",
+  "stampsValue": "{n} od {target}",
+  "reward": "NAGRADA",
+  "toGo": "ŠE MANJKA",
+  "toGoValue": "še {left}",
+  "ready": "PRIPRAVLJENO",
+  "useBy": "velja do {date}",
+  "readyNoExpiry": "pripravljena za uporabo"
+}

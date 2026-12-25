@@ -121,6 +121,10 @@
     "delivery": {
       "name": "배달",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "스탬프 카드",
+      "many": "no"
     }
   }
 }

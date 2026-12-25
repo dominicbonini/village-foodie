@@ -21,5 +21,6 @@
   "printed": "хэвлэсэн: {when}",
   "testId": "ТУРШИЛТ",
   "testName": "Туршилтын тасалбар",
-  "testItem": "Туршилтын тасалбар"
+  "testItem": "Туршилтын тасалбар",
+  "loyaltySuffix": "{quantity}x {name} (БЭЛЭГ)"
 }

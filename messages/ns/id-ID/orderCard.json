@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Tandai lunas & diambil",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Pajak, biaya & tip} tax_tip {Pajak & tip} fees_tip {Biaya & tip} fees {Biaya} other {Pajak & biaya}}",
-  "reverted": "Pesanan #{id} dikembalikan"
+  "reverted": "Pesanan #{id} dikembalikan",
+  "loyaltyBadge": "HADIAH"
 }

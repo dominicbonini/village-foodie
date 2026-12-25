@@ -170,7 +170,30 @@
     "noteHeading": "有其他需求嗎？<muted>（選填）</muted>",
     "notePlaceholder": "例如：不要洋蔥、炸酥一點",
     "kitchenHeading": "本廚房使用的過敏原",
-    "kitchenNote": "每道餐點都會標示其食譜中的過敏原。我們無法保證任何餐點完全不含微量過敏原。"
+    "kitchenNote": "每道餐點都會標示其食譜中的過敏原。我們無法保證任何餐點完全不含微量過敏原。",
+    "loyalty": {
+      "cardTitle": "{truck} 集點卡",
+      "willEarn": "取餐後，你將獲得 1 點。",
+      "alreadyEarned": "你這次消費已經獲得點數了。",
+      "progressFree": "{n, plural, other {已集 # 點}} · 再集 {left} 點即可免費兌換 {dish}",
+      "progressMoney": "{n, plural, other {已集 # 點}} · 再集 {left} 點即可折抵 {amount}",
+      "progressOther": "{n, plural, other {已集 # 點}} · 再集 {left} 點 · 獎勵：{reward}",
+      "perVisit": "每次消費集 1 點",
+      "ready": "你的獎勵已可兌換：{reward}",
+      "linked": "你的集點卡已綁定你的電子郵件，不需註冊帳號。",
+      "boxTitle": "你有一項獎勵：{reward}",
+      "boxFrom": "來自你的 {truck} 集點卡",
+      "useIt": "使用",
+      "soldOut": "{dish} 已售完，你的獎勵會保留到下次使用。",
+      "promoClash": "獎勵無法與優惠碼同時使用。",
+      "rewardLine": "{reward}（集點卡獎勵）",
+      "chooseDish": "可選擇 {price} 以內的任一餐點",
+      "stampAlt": "已集點",
+      "stampEmptyAlt": "未集點",
+      "remove": "移除",
+      "addApple": "加入 Apple Wallet",
+      "addGoogle": "新增至 Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "方案與功能",
@@ -757,7 +780,9 @@
     "delivery_details": "請填寫你的地址和電話號碼。",
     "delivery_outside_address": "抱歉，我們不外送到這個地址。",
     "delivery_address_not_found": "找不到這個地址。請檢查後再試一次。",
-    "delivery_lookup_down_address": "目前無法查詢地址，請稍後再試。"
+    "delivery_lookup_down_address": "目前無法查詢地址，請稍後再試。",
+    "loyalty_reward_unavailable": "你的獎勵無法用於這筆訂單。請檢查訂單後再試一次。",
+    "loyalty_promo_clash": "獎勵無法與優惠碼同時使用。"
   },
   "deals": {
     "back": "← 返回",
@@ -982,7 +1007,8 @@
       "subject": "訂單 #{id} 已更新",
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
-    "offlineRejectReason": "車輛的網路連線中斷，因此無法確認這筆訂單。"
+    "offlineRejectReason": "車輛的網路連線中斷，因此無法確認這筆訂單。",
+    "loyaltyLine": "{reward}（集點卡獎勵）"
   },
   "eventCard": {
     "live": "營業中",
@@ -1226,7 +1252,8 @@
     "printed": "列印於 {when}",
     "testId": "測試",
     "testName": "測試廚房單",
-    "testItem": "測試廚房單"
+    "testItem": "測試廚房單",
+    "loyaltySuffix": "{quantity}x {name} (獎勵)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "標示已付款並取餐",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {稅金、費用與小費} tax_tip {稅金與小費} fees_tip {費用與小費} fees {費用} other {稅金與費用}}",
-    "reverted": "訂單 #{id} 已還原"
+    "reverted": "訂單 #{id} 已還原",
+    "loyaltyBadge": "獎勵"
   },
   "addOrder": {
     "catClosed": "此活動的線上點餐已關閉分類：{cat}（顧客看不到）。你仍可以為現場點餐加入，系統會請你確認。",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "找不到這個固定出攤，請重新載入頁面。",
     "pitch_date_not_skipped": "這個日期不在這個固定出攤已略過的日期中。",
     "pitch_date_past": "這個日期已經過了。",
-    "pitch_date_after_end": "這個日期在這個固定出攤的最後一個日期之後。"
+    "pitch_date_after_end": "這個日期在這個固定出攤的最後一個日期之後。",
+    "loyalty_reward_dish": "{n, plural, other {有 # 位顧客}}的獎勵是這個品項。請改為在菜單中隱藏它。"
   },
   "tradeArea": {
     "country_missing": "請選擇你的餐車所在的國家。",
@@ -4078,7 +4107,8 @@
       "schedule": "行程",
       "qrCode": "QR code",
       "autoReplies": "自動回覆",
-      "accountDeletion": "刪除帳號"
+      "accountDeletion": "刪除帳號",
+      "loyalty": "集點"
     },
     "walkthrough": {
       "title": "第一次使用 HatchGrab？",
@@ -4357,6 +4387,57 @@
       "timingHelp": "從訂單標示為已取餐或已送達後起算。深夜不會寄送任何郵件：會等到早上再寄出。",
       "limits": "每位顧客每 60 天最多只會收到一次邀請，已取消或已退款的訂單絕不會寄送，顧客也可隨時取消訂閱。",
       "saveFailed": "無法儲存。請再試一次。"
+    },
+    "loyalty": {
+      "title": "集點卡",
+      "badge": "Pro 與無限制",
+      "subtitle": "每次消費集一點。顧客用自己的電子郵件累積點數。",
+      "switchLabel": "開啟或關閉集點卡",
+      "locked": "Pro 與無限制方案提供",
+      "stampsLabel": "兌換獎勵所需點數",
+      "stampsHelp": "如果變更此設定，已開始集點的顧客會維持目前的目標。",
+      "fewer": "減少點數",
+      "more": "增加點數",
+      "rewardLabel": "獎勵",
+      "freeItem": "免費品項",
+      "moneyOff": "金額折抵",
+      "pickDish": "選擇餐點",
+      "amountLabel": "折抵金額",
+      "customerText": "顧客看到的文字（已為你填好）",
+      "autoFree": "免費 {dish}",
+      "autoMoney": "折抵 {amount}",
+      "lastsLabel": "獎勵有效期限",
+      "months3": "3 個月",
+      "months6": "6 個月",
+      "months12": "12 個月",
+      "noExpiry": "無期限",
+      "stampsShow": "點數圖案",
+      "yourLogo": "你的標誌",
+      "moreIcons": "更多",
+      "icon": {
+        "pizza": "披薩",
+        "burger": "漢堡",
+        "coffee": "咖啡",
+        "taco": "塔可",
+        "icecream": "冰淇淋",
+        "noodles": "麵",
+        "cake": "蛋糕",
+        "star": "星星",
+        "heart": "愛心",
+        "flame": "火焰"
+      },
+      "logoFallback": "你的標誌在這麼小的尺寸下效果不佳，所以我們改用圖示。你可以更改。",
+      "previewTitle": "顧客看到的畫面",
+      "previewNote": "點數從你開啟當天開始計算。已取消或已退款的訂單不計入。關閉後不再發放新點數；已獲得的獎勵仍可使用。",
+      "needReward": "開啟集點卡前，請先選擇獎勵。",
+      "saved": "已儲存集點卡",
+      "previewCardTitle": "{truck} 集點卡",
+      "previewFree": "再集 {left} 點即可免費兌換 {dish}",
+      "previewMoney": "再集 {left} 點即可折抵 {amount}",
+      "previewOther": "再集 {left} 點 · 獎勵：{reward}",
+      "stampAlt": "已集點",
+      "stampEmptyAlt": "未集點",
+      "saveFailed": "無法儲存集點卡，請再試一次。"
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "外送",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "集點卡",
+        "many": "no"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "在{country}嗎？",
     "link": "查看當地價格 →",
     "close": "關閉"
+  },
+  "emailLoyalty": {
+    "subject": "你在 {truck} 的獎勵已可兌換",
+    "body": "你已獲得：{reward}。下次使用這個電子郵件點餐時即可使用。",
+    "useBy": "請於 {date} 前使用。"
+  },
+  "walletPass": {
+    "stamps": "點數",
+    "stampsValue": "{n}/{target}",
+    "reward": "獎勵",
+    "toGo": "還差",
+    "toGoValue": "{left} 點",
+    "ready": "可兌換",
+    "useBy": "使用期限 {date}",
+    "readyNoExpiry": "隨時可用"
   }
 }

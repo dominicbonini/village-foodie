@@ -43,5 +43,6 @@
   "markPaidAndCollected": "ተከፍሎ እንደተወሰደ ምልክት ያድርጉ",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {ታክስ፣ የአገልግሎት ክፍያዎች እና ጉርሻ} tax_tip {ታክስ እና ጉርሻ} fees_tip {የአገልግሎት ክፍያዎች እና ጉርሻ} fees {የአገልግሎት ክፍያዎች} other {ታክስ እና የአገልግሎት ክፍያዎች}}",
-  "reverted": "ትዕዛዝ #{id} ወደ ቀድሞው ተመልሷል"
+  "reverted": "ትዕዛዝ #{id} ወደ ቀድሞው ተመልሷል",
+  "loyaltyBadge": "ታማኝነት"
 }

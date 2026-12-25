@@ -169,5 +169,28 @@
   "noteHeading": "Några önskemål? <muted>— valfritt</muted>",
   "notePlaceholder": "t.ex. ingen lök, extra krispig",
   "kitchenHeading": "Allergener som hanteras i det här köket",
-  "kitchenNote": "Varje rätt visar allergenerna i sitt recept. Vi kan inte garantera att någon rätt är fri från spår."
+  "kitchenNote": "Varje rätt visar allergenerna i sitt recept. Vi kan inte garantera att någon rätt är fri från spår.",
+  "loyalty": {
+    "cardTitle": "Stämpelkort hos {truck}",
+    "willEarn": "Du får 1 stämpel när du hämtar den här beställningen.",
+    "alreadyEarned": "Du har redan fått en stämpel för det här besöket.",
+    "progressFree": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till för gratis {dish}",
+    "progressMoney": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till för {amount} i rabatt",
+    "progressOther": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till · Belöning: {reward}",
+    "perVisit": "1 stämpel per besök",
+    "ready": "Din belöning är klar: {reward}",
+    "linked": "Ditt stämpelkort är kopplat till din e-postadress. Inget konto behövs.",
+    "boxTitle": "Du har en belöning: {reward}",
+    "boxFrom": "Från ditt stämpelkort hos {truck}",
+    "useIt": "Använd den",
+    "soldOut": "{dish} är slutsåld. Din belöning sparas till nästa gång.",
+    "promoClash": "Belöningar kan inte användas tillsammans med en rabattkod.",
+    "rewardLine": "{reward} (belöning från stämpelkort)",
+    "chooseDish": "Välj valfri rätt för upp till {price}",
+    "stampAlt": "Stämpel",
+    "stampEmptyAlt": "Stämpel kvar att få",
+    "remove": "Ta bort",
+    "addApple": "Lägg till i Apple Wallet",
+    "addGoogle": "Lägg till i Google Wallet"
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "stamps": "МӨРЛЕР",
+  "stampsValue": "{n} / {target}",
+  "reward": "СЫЙЛЫҚ",
+  "toGo": "ҚАЛДЫ",
+  "toGoValue": "тағы {left}",
+  "ready": "ДАЙЫН",
+  "useBy": "{date} дейін пайдаланыңыз",
+  "readyNoExpiry": "пайдалануға дайын"
+}

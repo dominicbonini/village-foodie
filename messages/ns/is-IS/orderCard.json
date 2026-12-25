@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Merkja greitt og sótt",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Skattur, gjöld og þjórfé} tax_tip {Skattur og þjórfé} fees_tip {Gjöld og þjórfé} fees {Gjöld} other {Skattur og gjöld}}",
-  "reverted": "Pöntun nr. {id} afturkölluð"
+  "reverted": "Pöntun nr. {id} afturkölluð",
+  "loyaltyBadge": "VERÐLAUN"
 }

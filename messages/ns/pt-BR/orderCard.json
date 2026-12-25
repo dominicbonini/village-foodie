@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Marcar como pago e retirado",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Tributos, taxas e gorjeta} tax_tip {Tributos e gorjeta} fees_tip {Taxas e gorjeta} fees {Taxas} other {Tributos e taxas}}",
-  "reverted": "Pedido nº {id} revertido"
+  "reverted": "Pedido nº {id} revertido",
+  "loyaltyBadge": "FIDELIDADE"
 }

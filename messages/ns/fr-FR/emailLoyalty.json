@@ -1,0 +1,5 @@
+{
+  "subject": "Votre récompense chez {truck} est prête",
+  "body": "Vous avez gagné : {reward}. Elle vous attend lors de votre prochaine commande avec cet e-mail.",
+  "useBy": "À utiliser avant le {date}."
+}

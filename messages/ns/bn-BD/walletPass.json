@@ -1,0 +1,10 @@
+{
+  "stamps": "স্ট্যাম্প",
+  "stampsValue": "{target}টির মধ্যে {n}টি",
+  "reward": "রিওয়ার্ড",
+  "toGo": "বাকি",
+  "toGoValue": "আর {left}টি",
+  "ready": "রেডি",
+  "useBy": "{date}-এর মধ্যে ব্যবহার করুন",
+  "readyNoExpiry": "ব্যবহারের জন্য রেডি"
+}

@@ -169,5 +169,28 @@
   "noteHeading": "Nogen ønsker? <muted>– valgfrit</muted>",
   "notePlaceholder": "f.eks. uden løg, ekstra sprød",
   "kitchenHeading": "Allergener, der håndteres i dette køkken",
-  "kitchenNote": "Hver ret viser allergenerne i sin opskrift. Vi kan ikke garantere, at nogen ret er fri for spor."
+  "kitchenNote": "Hver ret viser allergenerne i sin opskrift. Vi kan ikke garantere, at nogen ret er fri for spor.",
+  "loyalty": {
+    "cardTitle": "Stempelkort hos {truck}",
+    "willEarn": "Du får 1 stempel, når du henter denne bestilling.",
+    "alreadyEarned": "Du har allerede fået et stempel for dette besøg.",
+    "progressFree": "{n, plural, one {# stempel} other {# stempler}} · {left} mere til gratis {dish}",
+    "progressMoney": "{n, plural, one {# stempel} other {# stempler}} · {left} mere til {amount} i rabat",
+    "progressOther": "{n, plural, one {# stempel} other {# stempler}} · {left} mere · Belønning: {reward}",
+    "perVisit": "1 stempel pr. besøg",
+    "ready": "Din belønning er klar: {reward}",
+    "linked": "Dit stempelkort er knyttet til din e-mail. Du behøver ingen konto.",
+    "boxTitle": "Du har en belønning: {reward}",
+    "boxFrom": "Fra dit stempelkort hos {truck}",
+    "useIt": "Brug den",
+    "soldOut": "{dish} er udsolgt. Din belønning gemmes til næste gang.",
+    "promoClash": "Belønninger kan ikke bruges sammen med en rabatkode.",
+    "rewardLine": "{reward} (belønning fra stempelkort)",
+    "chooseDish": "Vælg en valgfri ret til op til {price}",
+    "stampAlt": "Stempel",
+    "stampEmptyAlt": "Manglende stempel",
+    "remove": "Fjern",
+    "addApple": "Føj til Apple Wallet",
+    "addGoogle": "Tilføj til Google Wallet"
+  }
 }

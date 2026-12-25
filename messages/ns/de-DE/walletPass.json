@@ -1,0 +1,10 @@
+{
+  "stamps": "STEMPEL",
+  "stampsValue": "{n} von {target}",
+  "reward": "PRÄMIE",
+  "toGo": "OFFEN",
+  "toGoValue": "noch {left}",
+  "ready": "BEREIT",
+  "useBy": "einlösbar bis {date}",
+  "readyNoExpiry": "jetzt einlösbar"
+}

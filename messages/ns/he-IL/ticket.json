@@ -21,5 +21,6 @@
   "printed": "הודפס: {when}",
   "testId": "בדיקה",
   "testName": "בון בדיקה",
-  "testItem": "בון בדיקה"
+  "testItem": "בון בדיקה",
+  "loyaltySuffix": "{quantity}x {name} (הטבה)"
 }

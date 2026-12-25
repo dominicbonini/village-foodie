@@ -1,0 +1,10 @@
+{
+  "stamps": "חותמות",
+  "stampsValue": "{n} מתוך {target}",
+  "reward": "הטבה",
+  "toGo": "נותרו",
+  "toGoValue": "עוד {left}",
+  "ready": "מוכנה",
+  "useBy": "לשימוש עד {date}",
+  "readyNoExpiry": "מוכנה לשימוש"
+}

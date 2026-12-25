@@ -21,5 +21,6 @@
   "printed": "印刷：{when}",
   "testId": "テスト",
   "testName": "テスト伝票",
-  "testItem": "テスト伝票"
+  "testItem": "テスト伝票",
+  "loyaltySuffix": "{quantity}x {name} (特典)"
 }

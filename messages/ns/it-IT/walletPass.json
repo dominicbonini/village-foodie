@@ -1,0 +1,10 @@
+{
+  "stamps": "TIMBRI",
+  "stampsValue": "{n} di {target}",
+  "reward": "PREMIO",
+  "toGo": "MANCANTI",
+  "toGoValue": "ancora {left}",
+  "ready": "PRONTO",
+  "useBy": "usalo entro il {date}",
+  "readyNoExpiry": "pronto da usare"
+}

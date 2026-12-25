@@ -170,7 +170,30 @@
     "noteHeading": "Richieste particolari? <muted>— facoltativo</muted>",
     "notePlaceholder": "es. senza cipolla, extra croccante",
     "kitchenHeading": "Allergeni usati in questa cucina",
-    "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce."
+    "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce.",
+    "loyalty": {
+      "cardTitle": "Carta timbri di {truck}",
+      "willEarn": "Riceverai 1 timbro quando ritiri questo ordine.",
+      "alreadyEarned": "Hai già ricevuto un timbro per questa visita.",
+      "progressFree": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per {dish} gratis",
+      "progressMoney": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per uno sconto di {amount}",
+      "progressOther": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} · Premio: {reward}",
+      "perVisit": "1 timbro per visita",
+      "ready": "Il tuo premio è pronto: {reward}",
+      "linked": "La tua carta timbri è collegata alla tua email. Non serve un account.",
+      "boxTitle": "Hai un premio: {reward}",
+      "boxFrom": "Dalla tua carta timbri di {truck}",
+      "useIt": "Usalo",
+      "soldOut": "{dish} non è più disponibile. Il tuo premio resta salvato per la prossima volta.",
+      "promoClash": "I premi non si possono usare con un codice promozionale.",
+      "rewardLine": "{reward} (premio carta timbri)",
+      "chooseDish": "Scegli un piatto qualsiasi fino a {price}",
+      "stampAlt": "Timbro",
+      "stampEmptyAlt": "Timbro mancante",
+      "remove": "Rimuovi",
+      "addApple": "Aggiungi a Apple Wallet",
+      "addGoogle": "Aggiungi a Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Piani e funzionalità",
@@ -757,7 +780,9 @@
     "delivery_details": "Inserisci il tuo indirizzo e il numero di telefono.",
     "delivery_outside_address": "Spiacenti, non consegniamo a questo indirizzo.",
     "delivery_address_not_found": "Non abbiamo trovato questo indirizzo. Controllalo e riprova.",
-    "delivery_lookup_down_address": "Al momento non possiamo verificare gli indirizzi. Riprova tra poco."
+    "delivery_lookup_down_address": "Al momento non possiamo verificare gli indirizzi. Riprova tra poco.",
+    "loyalty_reward_unavailable": "Il tuo premio non può essere usato per questo ordine. Controlla l’ordine e riprova.",
+    "loyalty_promo_clash": "I premi non si possono usare con un codice promozionale."
   },
   "deals": {
     "back": "← Indietro",
@@ -982,7 +1007,8 @@
       "subject": "Ordine #{id} aggiornato",
       "subjectSlotMoved": "Il tuo ordine #{id} è stato aggiornato"
     },
-    "offlineRejectReason": "Il food truck ha perso la connessione a internet, quindi non è stato possibile confermare questo ordine."
+    "offlineRejectReason": "Il food truck ha perso la connessione a internet, quindi non è stato possibile confermare questo ordine.",
+    "loyaltyLine": "{reward} (premio carta timbri)"
   },
   "eventCard": {
     "live": "In corso",
@@ -1226,7 +1252,8 @@
     "printed": "stampato {when}",
     "testId": "PROVA",
     "testName": "Comanda di prova",
-    "testItem": "Comanda di prova"
+    "testItem": "Comanda di prova",
+    "loyaltySuffix": "{quantity}x {name} (PREMIO)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Segna pagato e ritirato",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {IVA, costi di servizio e mancia} tax_tip {IVA e mancia} fees_tip {Costi di servizio e mancia} fees {Costi di servizio} other {IVA e costi di servizio}}",
-    "reverted": "Ordine #{id} ripristinato"
+    "reverted": "Ordine #{id} ripristinato",
+    "loyaltyBadge": "PREMIO"
   },
   "addOrder": {
     "catClosed": "La categoria {cat} è chiusa agli ordini online per questo evento — nascosta ai clienti. Puoi comunque aggiungere articoli per il banco; ti verrà chiesto di confermare.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Postazione fissa non trovata. Ricarica la pagina.",
     "pitch_date_not_skipped": "Quella data non è tra le date saltate di questa postazione fissa.",
     "pitch_date_past": "Quella data è già passata.",
-    "pitch_date_after_end": "Quella data è dopo l’ultima data di questa postazione fissa."
+    "pitch_date_after_end": "Quella data è dopo l’ultima data di questa postazione fissa.",
+    "loyalty_reward_dish": "{n, plural, one {# cliente ha} many {# clienti hanno} other {# clienti hanno}} questo piatto come premio. Nascondilo dal menu, invece."
   },
   "tradeArea": {
     "country_missing": "Scegli il paese in cui ha sede il tuo food truck.",
@@ -4078,7 +4107,8 @@
       "schedule": "Calendario",
       "qrCode": "Codice QR",
       "autoReplies": "Risposte automatiche",
-      "accountDeletion": "Eliminazione account"
+      "accountDeletion": "Eliminazione account",
+      "loyalty": "Fedeltà"
     },
     "walkthrough": {
       "title": "Sei nuovo su HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Dopo che l’ordine è stato segnato come ritirato o consegnato. Di notte non viene inviato nulla: l’email aspetta fino al mattino.",
       "limits": "A ogni cliente viene chiesto al massimo una volta ogni 60 giorni, mai per ordini annullati o rimborsati, e può annullare l’iscrizione in qualsiasi momento.",
       "saveFailed": "Impossibile salvare. Riprova."
+    },
+    "loyalty": {
+      "title": "Carta timbri",
+      "badge": "Pro e Illimitato",
+      "subtitle": "Un timbro per visita. I clienti li raccolgono con la loro email.",
+      "switchLabel": "Carta timbri attiva o disattivata",
+      "locked": "Disponibile con Pro e Illimitato",
+      "stampsLabel": "Timbri per un premio",
+      "stampsHelp": "Se lo cambi, i clienti che hanno già iniziato a raccogliere mantengono il loro obiettivo attuale.",
+      "fewer": "Meno timbri",
+      "more": "Più timbri",
+      "rewardLabel": "Premio",
+      "freeItem": "Un prodotto gratis",
+      "moneyOff": "Uno sconto",
+      "pickDish": "Scegli un piatto",
+      "amountLabel": "Importo dello sconto",
+      "customerText": "Cosa vedono i clienti (compilato per te)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "{amount} di sconto",
+      "lastsLabel": "Validità del premio",
+      "months3": "3 mesi",
+      "months6": "6 mesi",
+      "months12": "12 mesi",
+      "noExpiry": "Senza scadenza",
+      "stampsShow": "Sui timbri",
+      "yourLogo": "Il tuo logo",
+      "moreIcons": "Altro",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Hamburger",
+        "coffee": "Caffè",
+        "taco": "Taco",
+        "icecream": "Gelato",
+        "noodles": "Noodles",
+        "cake": "Torta",
+        "star": "Stella",
+        "heart": "Cuore",
+        "flame": "Fiamma"
+      },
+      "logoFallback": "Il tuo logo non si vede bene così piccolo, quindi abbiamo usato un’icona. Puoi cambiarla.",
+      "previewTitle": "Cosa vedono i clienti",
+      "previewNote": "I timbri si contano dal giorno in cui la attivi. Gli ordini annullati o rimborsati non contano. Disattivandola non si ricevono più nuovi timbri; i premi già ottenuti si possono ancora usare.",
+      "needReward": "Scegli un premio prima di attivare la carta timbri.",
+      "saved": "Carta timbri salvata",
+      "previewCardTitle": "Carta timbri di {truck}",
+      "previewFree": "Ancora {left} per {dish} gratis",
+      "previewMoney": "Ancora {left} per uno sconto di {amount}",
+      "previewOther": "Ancora {left} · Premio: {reward}",
+      "stampAlt": "Timbro",
+      "stampEmptyAlt": "Timbro mancante",
+      "saveFailed": "Impossibile salvare la carta timbri. Riprova."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "La consegna",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Le carte timbri",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Il tuo Paese: {country}?",
     "link": "Vedi i prezzi locali →",
     "close": "Chiudi"
+  },
+  "emailLoyalty": {
+    "subject": "Il tuo premio di {truck} è pronto",
+    "body": "Hai ottenuto: {reward}. Ti aspetta la prossima volta che ordini con questa email.",
+    "useBy": "Da usare entro il {date}."
+  },
+  "walletPass": {
+    "stamps": "TIMBRI",
+    "stampsValue": "{n} di {target}",
+    "reward": "PREMIO",
+    "toGo": "MANCANTI",
+    "toGoValue": "ancora {left}",
+    "ready": "PRONTO",
+    "useBy": "usalo entro il {date}",
+    "readyNoExpiry": "pronto da usare"
   }
 }

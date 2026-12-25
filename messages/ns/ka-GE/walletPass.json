@@ -1,0 +1,10 @@
+{
+  "stamps": "შტამპები",
+  "stampsValue": "{n} / {target}",
+  "reward": "ჯილდო",
+  "toGo": "დარჩა",
+  "toGoValue": "კიდევ {left}",
+  "ready": "მზადაა",
+  "useBy": "გამოიყენეთ {date}-მდე",
+  "readyNoExpiry": "მზადაა გამოსაყენებლად"
+}

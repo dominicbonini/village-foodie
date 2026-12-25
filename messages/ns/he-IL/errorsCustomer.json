@@ -45,5 +45,7 @@
   "delivery_details": "נא למלא כתובת ומספר טלפון.",
   "delivery_outside_address": "מצטערים, אנחנו לא שולחים לכתובת הזו.",
   "delivery_address_not_found": "לא מצאנו את הכתובת הזו. בדקו אותה ונסו שוב.",
-  "delivery_lookup_down_address": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב."
+  "delivery_lookup_down_address": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב.",
+  "loyalty_reward_unavailable": "אי אפשר לממש את ההטבה בהזמנה הזו. בדקו את ההזמנה ונסו שוב.",
+  "loyalty_promo_clash": "אי אפשר לממש הטבות יחד עם קוד קופון."
 }

@@ -135,5 +135,6 @@
     "subject": "Tilaus #{id} päivitetty",
     "subjectSlotMoved": "Tilaustasi #{id} on päivitetty"
   },
-  "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa."
+  "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa.",
+  "loyaltyLine": "{reward} (leimakortin palkinto)"
 }

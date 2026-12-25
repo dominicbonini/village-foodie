@@ -170,7 +170,30 @@
     "noteHeading": "Bir isteğiniz var mı? <muted>— isteğe bağlı</muted>",
     "notePlaceholder": "ör. soğansız, ekstra çıtır",
     "kitchenHeading": "Bu mutfakta kullanılan alerjenler",
-    "kitchenNote": "Her üründe, tarifindeki alerjenler gösterilir. Hiçbir ürünün eser miktarda alerjen içermediğini garanti edemeyiz."
+    "kitchenNote": "Her üründe, tarifindeki alerjenler gösterilir. Hiçbir ürünün eser miktarda alerjen içermediğini garanti edemeyiz.",
+    "loyalty": {
+      "cardTitle": "{truck} damga kartı",
+      "willEarn": "Bu siparişi teslim aldığınızda 1 damga kazanacaksınız.",
+      "alreadyEarned": "Bu ziyaret için zaten bir damga aldınız.",
+      "progressFree": "{n, plural, one {# damga} other {# damga}} · ücretsiz {dish} için {left} damga daha",
+      "progressMoney": "{n, plural, one {# damga} other {# damga}} · {amount} indirim için {left} damga daha",
+      "progressOther": "{n, plural, one {# damga} other {# damga}} · {left} damga daha · Ödül: {reward}",
+      "perVisit": "Her ziyarette 1 damga",
+      "ready": "Ödülünüz hazır: {reward}",
+      "linked": "Damga kartınız e-posta adresinize bağlı. Hesap gerekmez.",
+      "boxTitle": "Bir ödülünüz var: {reward}",
+      "boxFrom": "{truck} damga kartınızdan",
+      "useIt": "Kullan",
+      "soldOut": "{dish} tükendi. Ödülünüz bir sonraki sefer için saklanıyor.",
+      "promoClash": "Ödüller promosyon koduyla birlikte kullanılamaz.",
+      "rewardLine": "{reward} (damga kartı ödülü)",
+      "chooseDish": "{price} tutarına kadar istediğiniz bir yemeği seçin",
+      "stampAlt": "Damga",
+      "stampEmptyAlt": "Kalan damga",
+      "remove": "Kaldır",
+      "addApple": "Apple Wallet’a ekle",
+      "addGoogle": "Google Wallet’a ekle"
+    }
   },
   "plansPdf": {
     "title": "Paketler ve özellikler",
@@ -757,7 +780,9 @@
     "delivery_details": "Lütfen adresinizi ve telefon numaranızı girin.",
     "delivery_outside_address": "Üzgünüz, bu adrese teslimat yapmıyoruz.",
     "delivery_address_not_found": "Bu adresi bulamadık. Kontrol edip tekrar deneyin.",
-    "delivery_lookup_down_address": "Şu anda adresleri kontrol edemiyoruz. Biraz sonra tekrar deneyin."
+    "delivery_lookup_down_address": "Şu anda adresleri kontrol edemiyoruz. Biraz sonra tekrar deneyin.",
+    "loyalty_reward_unavailable": "Ödülünüz bu siparişte kullanılamıyor. Lütfen siparişinizi kontrol edip tekrar deneyin.",
+    "loyalty_promo_clash": "Ödüller promosyon koduyla birlikte kullanılamaz."
   },
   "deals": {
     "back": "← Geri",
@@ -982,7 +1007,8 @@
       "subject": "Sipariş #{id} güncellendi",
       "subjectSlotMoved": "Sipariş #{id} güncellendi"
     },
-    "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı."
+    "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı.",
+    "loyaltyLine": "{reward} (damga kartı ödülü)"
   },
   "eventCard": {
     "live": "Canlı",
@@ -1226,7 +1252,8 @@
     "printed": "basıldı: {when}",
     "testId": "TEST",
     "testName": "Test fişi",
-    "testItem": "Test fişi"
+    "testItem": "Test fişi",
+    "loyaltySuffix": "{quantity}x {name} (ÖDÜL)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Ödendi ve teslim alındı",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Vergi, ücretler ve bahşiş} tax_tip {Vergi ve bahşiş} fees_tip {Ücretler ve bahşiş} fees {Ücretler} other {Vergi ve ücretler}}",
-    "reverted": "Sipariş #{id} geri alındı"
+    "reverted": "Sipariş #{id} geri alındı",
+    "loyaltyBadge": "ÖDÜL"
   },
   "addOrder": {
     "catClosed": "{cat} bu etkinlikte online siparişlere kapalı — müşterilerden gizlendi. Tezgâhtaki siparişler için yine de ekleyebilirsiniz; onaylamanız istenecek.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Bu düzenli nokta bulunamadı. Sayfayı yeniden yükleyin.",
     "pitch_date_not_skipped": "Bu tarih, bu düzenli noktanın atlanan tarihlerinden biri değil.",
     "pitch_date_past": "Bu tarih geçti.",
-    "pitch_date_after_end": "Bu tarih, bu düzenli noktanın son tarihinden sonra."
+    "pitch_date_after_end": "Bu tarih, bu düzenli noktanın son tarihinden sonra.",
+    "loyalty_reward_dish": "{n, plural, one {# müşterinin} other {# müşterinin}} ödülü bu yemek. Bunun yerine yemeği menüden gizleyin."
   },
   "tradeArea": {
     "country_missing": "Food truck’ınızın bulunduğu ülkeyi seçin.",
@@ -4078,7 +4107,8 @@
       "schedule": "Program",
       "qrCode": "QR kod",
       "autoReplies": "Otomatik yanıtlar",
-      "accountDeletion": "Hesap silme"
+      "accountDeletion": "Hesap silme",
+      "loyalty": "Sadakat"
     },
     "walkthrough": {
       "title": "HatchGrab’de yeni misiniz?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Sipariş teslim alındı veya teslim edildi olarak işaretlendikten sonra. Gece geç saatte hiçbir şey gönderilmez: sabahı bekler.",
       "limits": "Her müşteriye en fazla 60 günde bir sorulur, iptal edilen veya iade edilen siparişler için asla sorulmaz ve müşteri istediği zaman abonelikten çıkabilir.",
       "saveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
+    },
+    "loyalty": {
+      "title": "Damga kartı",
+      "badge": "Pro ve Sınırsız",
+      "subtitle": "Her ziyarette bir damga. Müşteriler damgaları e-posta adresleriyle biriktirir.",
+      "switchLabel": "Damga kartını aç veya kapat",
+      "locked": "Pro ve Sınırsız paketlerinde kullanılabilir",
+      "stampsLabel": "Ödül için gereken damga",
+      "stampsHelp": "Bunu değiştirirseniz, biriktirmeye başlamış müşteriler mevcut hedeflerini korur.",
+      "fewer": "Daha az damga",
+      "more": "Daha fazla damga",
+      "rewardLabel": "Ödül",
+      "freeItem": "Ücretsiz bir ürün",
+      "moneyOff": "Tutar indirimi",
+      "pickDish": "Bir yemek seçin",
+      "amountLabel": "İndirim tutarı",
+      "customerText": "Müşterilerin gördüğü metin (sizin için dolduruldu)",
+      "autoFree": "Ücretsiz {dish}",
+      "autoMoney": "{amount} indirim",
+      "lastsLabel": "Ödülün geçerlilik süresi",
+      "months3": "3 ay",
+      "months6": "6 ay",
+      "months12": "12 ay",
+      "noExpiry": "Süresiz",
+      "stampsShow": "Damgada görünen",
+      "yourLogo": "Logonuz",
+      "moreIcons": "Diğer",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Kahve",
+        "taco": "Tako",
+        "icecream": "Dondurma",
+        "noodles": "Erişte",
+        "cake": "Pasta",
+        "star": "Yıldız",
+        "heart": "Kalp",
+        "flame": "Alev"
+      },
+      "logoFallback": "Logonuz bu kadar küçük boyutta iyi görünmüyor, bu yüzden bir simge kullandık. Değiştirebilirsiniz.",
+      "previewTitle": "Müşterilerin gördüğü",
+      "previewNote": "Damgalar, kartı açtığınız günden itibaren sayılır. İptal edilen veya iade edilen siparişler sayılmaz. Kapattığınızda yeni damga verilmez; kazanılmış ödüller yine de kullanılabilir.",
+      "needReward": "Damga kartını açmadan önce bir ödül seçin.",
+      "saved": "Damga kartı kaydedildi",
+      "previewCardTitle": "{truck} damga kartı",
+      "previewFree": "Ücretsiz {dish} için {left} damga daha",
+      "previewMoney": "{amount} indirim için {left} damga daha",
+      "previewOther": "{left} damga daha · Ödül: {reward}",
+      "stampAlt": "Damga",
+      "stampEmptyAlt": "Kalan damga",
+      "saveFailed": "Damga kartı kaydedilemedi. Lütfen tekrar deneyin."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Teslimat",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Damga kartları",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Ülkeniz: {country}?",
     "link": "Yerel fiyatları görün →",
     "close": "Kapat"
+  },
+  "emailLoyalty": {
+    "subject": "Ödülünüz hazır — {truck}",
+    "body": "Kazandınız: {reward}. Bu e-posta adresiyle bir sonraki siparişinizde kullanıma hazır.",
+    "useBy": "Son kullanma tarihi: {date}."
+  },
+  "walletPass": {
+    "stamps": "DAMGA",
+    "stampsValue": "{n}/{target}",
+    "reward": "ÖDÜL",
+    "toGo": "KALAN",
+    "toGoValue": "{left} daha",
+    "ready": "HAZIR",
+    "useBy": "son kullanma: {date}",
+    "readyNoExpiry": "kullanıma hazır"
   }
 }

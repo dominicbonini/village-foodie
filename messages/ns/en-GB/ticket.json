@@ -21,5 +21,6 @@
   "printed": "printed {when}",
   "testId": "TEST",
   "testName": "Test ticket",
-  "testItem": "Test ticket"
+  "testItem": "Test ticket",
+  "loyaltySuffix": "{quantity}x {name} (LOYALTY)"
 }

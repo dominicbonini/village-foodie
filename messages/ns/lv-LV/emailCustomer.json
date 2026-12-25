@@ -135,5 +135,6 @@
     "subject": "Pasūtījums #{id} mainīts",
     "subjectSlotMoved": "Jūsu pasūtījums #{id} ir mainīts"
   },
-  "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt."
+  "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt.",
+  "loyaltyLine": "{reward} (zīmogu kartes balva)"
 }

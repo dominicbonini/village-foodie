@@ -45,5 +45,7 @@
   "delivery_details": "Preencha a sua morada e o seu número de telefone.",
   "delivery_outside_address": "Lamentamos, não fazemos entregas nesta morada.",
   "delivery_address_not_found": "Não encontrámos essa morada. Verifique-a e tente novamente.",
-  "delivery_lookup_down_address": "De momento não conseguimos verificar moradas. Tente novamente daqui a pouco."
+  "delivery_lookup_down_address": "De momento não conseguimos verificar moradas. Tente novamente daqui a pouco.",
+  "loyalty_reward_unavailable": "Não é possível usar a sua recompensa nesta encomenda. Verifique a encomenda e tente novamente.",
+  "loyalty_promo_clash": "As recompensas não podem ser usadas com um código promocional."
 }

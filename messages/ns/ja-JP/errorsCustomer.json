@@ -45,5 +45,7 @@
   "delivery_details": "住所と電話番号を入力してください。",
   "delivery_outside_address": "申し訳ありません。この住所へは配達しておりません。",
   "delivery_address_not_found": "その住所が見つかりませんでした。ご確認のうえ、もう一度お試しください。",
-  "delivery_lookup_down_address": "現在、住所を確認できません。しばらくしてからもう一度お試しください。"
+  "delivery_lookup_down_address": "現在、住所を確認できません。しばらくしてからもう一度お試しください。",
+  "loyalty_reward_unavailable": "この注文には特典をご利用いただけません。注文内容をご確認のうえ、もう一度お試しください。",
+  "loyalty_promo_clash": "特典はプロモコードと併用できません。"
 }

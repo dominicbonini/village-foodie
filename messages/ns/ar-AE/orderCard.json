@@ -43,5 +43,6 @@
   "markPaidAndCollected": "تسجيل كمدفوع ومستلَم",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {الضريبة والرسوم والإكرامية} tax_tip {الضريبة والإكرامية} fees_tip {الرسوم والإكرامية} fees {الرسوم} other {الضريبة والرسوم}}",
-  "reverted": "تمت إعادة الطلب #{id} إلى حالته السابقة"
+  "reverted": "تمت إعادة الطلب #{id} إلى حالته السابقة",
+  "loyaltyBadge": "ولاء"
 }

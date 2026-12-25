@@ -1,0 +1,10 @@
+{
+  "stamps": "MÖHÜRLƏR",
+  "stampsValue": "{n}/{target}",
+  "reward": "MÜKAFAT",
+  "toGo": "QALIB",
+  "toGoValue": "daha {left}",
+  "ready": "HAZIR",
+  "useBy": "{date} tarixinədək istifadə edin",
+  "readyNoExpiry": "istifadəyə hazır"
+}

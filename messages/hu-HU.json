@@ -170,7 +170,30 @@
     "noteHeading": "Kérése van? <muted>— nem kötelező</muted>",
     "notePlaceholder": "pl. hagyma nélkül, extra ropogós",
     "kitchenHeading": "Ebben a konyhában előforduló allergének",
-    "kitchenNote": "Minden ételnél a receptjében lévő allergének szerepelnek. Nem garantálhatjuk, hogy egyik étel sem tartalmaz nyomokban allergéneket."
+    "kitchenNote": "Minden ételnél a receptjében lévő allergének szerepelnek. Nem garantálhatjuk, hogy egyik étel sem tartalmaz nyomokban allergéneket.",
+    "loyalty": {
+      "cardTitle": "{truck} pecsétgyűjtő kártyája",
+      "willEarn": "1 pecsétet kap, amikor átveszi ezt a rendelést.",
+      "alreadyEarned": "Ezért a látogatásért már kapott pecsétet.",
+      "progressFree": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: ingyenes {dish}",
+      "progressMoney": "{n, plural, one {# pecsét} other {# pecsét}} · még {left}, és {amount} kedvezményt kap",
+      "progressOther": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: {reward}",
+      "perVisit": "Látogatásonként 1 pecsét",
+      "ready": "Elkészült a jutalma: {reward}",
+      "linked": "Pecsétgyűjtő kártyája az e-mail-címéhez kapcsolódik. Nincs szükség fiókra.",
+      "boxTitle": "Jutalma van: {reward}",
+      "boxFrom": "Pecsétgyűjtő kártyájáról — {truck}",
+      "useIt": "Beváltás",
+      "soldOut": "Elfogyott: {dish}. A jutalmát megőrizzük a következő alkalomra.",
+      "promoClash": "A jutalmak nem használhatók kuponkóddal együtt.",
+      "rewardLine": "{reward} (pecsétgyűjtő kártya jutalma)",
+      "chooseDish": "Válasszon bármelyik ételt legfeljebb {price} értékben",
+      "stampAlt": "Pecsét",
+      "stampEmptyAlt": "Hiányzó pecsét",
+      "remove": "Eltávolítás",
+      "addApple": "Hozzáadás az Apple Wallethez",
+      "addGoogle": "Hozzáadás a Google Wallethez"
+    }
   },
   "plansPdf": {
     "title": "Csomagok és funkciók",
@@ -757,7 +780,9 @@
     "delivery_details": "Kérjük, adja meg a címét és a telefonszámát.",
     "delivery_outside_address": "Sajnáljuk, erre a címre nem szállítunk ki.",
     "delivery_address_not_found": "Nem találjuk ezt a címet. Ellenőrizze, és próbálja újra.",
-    "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később."
+    "delivery_lookup_down_address": "Most nem tudjuk ellenőrizni a címeket. Próbálja újra kicsit később.",
+    "loyalty_reward_unavailable": "A jutalma nem használható ehhez a rendeléshez. Kérjük, ellenőrizze a rendelését, és próbálja újra.",
+    "loyalty_promo_clash": "A jutalmak nem használhatók kuponkóddal együtt."
   },
   "deals": {
     "back": "← Vissza",
@@ -982,7 +1007,8 @@
       "subject": "#{id} rendelés módosult",
       "subjectSlotMoved": "Rendelése (#{id}) módosult"
     },
-    "offlineRejectReason": "A food truck elvesztette az internetkapcsolatot, ezért ezt a rendelést nem lehetett megerősíteni."
+    "offlineRejectReason": "A food truck elvesztette az internetkapcsolatot, ezért ezt a rendelést nem lehetett megerősíteni.",
+    "loyaltyLine": "{reward} (pecsétgyűjtő kártya jutalma)"
   },
   "eventCard": {
     "live": "Élő",
@@ -1226,7 +1252,8 @@
     "printed": "nyomtatva: {when}",
     "testId": "TESZT",
     "testName": "Tesztjegy",
-    "testItem": "Tesztjegy"
+    "testItem": "Tesztjegy",
+    "loyaltySuffix": "{quantity}x {name} (JUTALOM)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Fizetve és átvéve",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Adó, díjak és borravaló} tax_tip {Adó és borravaló} fees_tip {Díjak és borravaló} fees {Díjak} other {Adó és díjak}}",
-    "reverted": "#{id} rendelés visszaállítva"
+    "reverted": "#{id} rendelés visszaállítva",
+    "loyaltyBadge": "JUTALOM"
   },
   "addOrder": {
     "catClosed": "{cat}: ennél az eseménynél nem fogad online rendelést — a vásárlók nem látják. A pultnál felvett rendeléshez még hozzáadhatja; megerősítést fogunk kérni.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Ez az állandó helyszín nem található. Töltse újra az oldalt.",
     "pitch_date_not_skipped": "Ez a dátum nem tartozik az állandó helyszín kihagyott dátumai közé.",
     "pitch_date_past": "Ez a dátum már elmúlt.",
-    "pitch_date_after_end": "Ez a dátum az állandó helyszín utolsó dátuma utáni."
+    "pitch_date_after_end": "Ez a dátum az állandó helyszín utolsó dátuma utáni.",
+    "loyalty_reward_dish": "{n, plural, one {# vásárlónak} other {# vásárlónak}} ez az étel a jutalma. Inkább rejtse el az étlapról."
   },
   "tradeArea": {
     "country_missing": "Válassza ki, melyik országban működik a food truckja.",
@@ -4078,7 +4107,8 @@
       "schedule": "Menetrend",
       "qrCode": "QR-kód",
       "autoReplies": "Automatikus válaszok",
-      "accountDeletion": "Fiók törlése"
+      "accountDeletion": "Fiók törlése",
+      "loyalty": "Törzsvásárlók"
     },
     "walkthrough": {
       "title": "Új a HatchGrabben?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Miután a rendelést átvettnek vagy kiszállítottnak jelölték. Késő este semmi sem megy ki: az e-mail reggelig vár.",
       "limits": "Minden vásárlót legfeljebb 60 naponta egyszer kérünk meg, lemondott vagy visszatérített rendelés után soha, és bármikor leiratkozhat.",
       "saveFailed": "Nem sikerült menteni. Kérjük, próbálja újra."
+    },
+    "loyalty": {
+      "title": "Pecsétgyűjtő kártya",
+      "badge": "Pro és Korlátlan",
+      "subtitle": "Látogatásonként egy pecsét. A vásárlók az e-mail-címükkel gyűjtik.",
+      "switchLabel": "Pecsétgyűjtő kártya be- vagy kikapcsolása",
+      "locked": "A Pro és a Korlátlan csomagban érhető el",
+      "stampsLabel": "Pecsétek egy jutalomhoz",
+      "stampsHelp": "Ha ezt módosítja, a gyűjtést már elkezdett vásárlók megtartják a jelenlegi céljukat.",
+      "fewer": "Kevesebb pecsét",
+      "more": "Több pecsét",
+      "rewardLabel": "Jutalom",
+      "freeItem": "Egy ingyenes tétel",
+      "moneyOff": "Pénzbeli kedvezmény",
+      "pickDish": "Étel kiválasztása",
+      "amountLabel": "Kedvezmény összege",
+      "customerText": "Amit a vásárlók látnak (kitöltöttük Ön helyett)",
+      "autoFree": "Ingyenes {dish}",
+      "autoMoney": "{amount} kedvezmény",
+      "lastsLabel": "A jutalom érvényessége",
+      "months3": "3 hónap",
+      "months6": "6 hónap",
+      "months12": "12 hónap",
+      "noExpiry": "Nem jár le",
+      "stampsShow": "A pecséteken látható",
+      "yourLogo": "Az Ön logója",
+      "moreIcons": "Továbbiak",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Kávé",
+        "taco": "Taco",
+        "icecream": "Fagylalt",
+        "noodles": "Tészta",
+        "cake": "Torta",
+        "star": "Csillag",
+        "heart": "Szív",
+        "flame": "Láng"
+      },
+      "logoFallback": "A logója ilyen kis méretben nem mutat jól, ezért egy ikont használtunk. Ezt módosíthatja.",
+      "previewTitle": "Amit a vásárlók látnak",
+      "previewNote": "A pecsétek a bekapcsolás napjától számítanak. A lemondott vagy visszatérített rendelések nem számítanak. Kikapcsolás után nem jár új pecsét; a már megszerzett jutalmak továbbra is beválthatók.",
+      "needReward": "Válasszon jutalmat, mielőtt bekapcsolja a pecsétgyűjtő kártyát.",
+      "saved": "Pecsétgyűjtő kártya mentve",
+      "previewCardTitle": "{truck} pecsétgyűjtő kártyája",
+      "previewFree": "Még {left} · Jutalom: ingyenes {dish}",
+      "previewMoney": "Még {left}, és {amount} kedvezményt kap",
+      "previewOther": "Még {left} · Jutalom: {reward}",
+      "stampAlt": "Pecsét",
+      "stampEmptyAlt": "Hiányzó pecsét",
+      "saveFailed": "Nem sikerült menteni a pecsétgyűjtő kártyát. Kérjük, próbálja újra."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "A kiszállítás",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "A pecsétgyűjtő kártyák",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Az Ön országa: {country}?",
     "link": "Helyi árak megtekintése →",
     "close": "Bezárás"
+  },
+  "emailLoyalty": {
+    "subject": "Elkészült a jutalma — {truck}",
+    "body": "Ezt szerezte meg: {reward}. A következő alkalommal várja, amikor ezzel az e-mail-címmel rendel.",
+    "useBy": "Beváltható eddig: {date}."
+  },
+  "walletPass": {
+    "stamps": "PECSÉTEK",
+    "stampsValue": "{n}/{target}",
+    "reward": "JUTALOM",
+    "toGo": "HÁTRAVAN",
+    "toGoValue": "még {left}",
+    "ready": "KÉSZ",
+    "useBy": "felhasználható eddig: {date}",
+    "readyNoExpiry": "felhasználható"
   }
 }

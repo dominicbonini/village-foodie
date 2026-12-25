@@ -43,5 +43,6 @@
   "markPaidAndCollected": "ගෙවා ලබා ගත් ලෙස සලකුණු කරන්න",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {බදු, ගාස්තු සහ ටිප්} tax_tip {බදු සහ ටිප්} fees_tip {ගාස්තු සහ ටිප්} fees {ගාස්තු} other {බදු සහ ගාස්තු}}",
-  "reverted": "ඇණවුම #{id} ආපසු හැරෙව්වා"
+  "reverted": "ඇණවුම #{id} ආපසු හැරෙව්වා",
+  "loyaltyBadge": "ලෝයල්ටි"
 }

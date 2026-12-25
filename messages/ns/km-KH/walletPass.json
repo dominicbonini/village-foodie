@@ -1,0 +1,10 @@
+{
+  "stamps": "ត្រា",
+  "stampsValue": "{n} ក្នុងចំណោម {target}",
+  "reward": "រង្វាន់",
+  "toGo": "នៅសល់",
+  "toGoValue": "{left} ទៀត",
+  "ready": "រួចរាល់",
+  "useBy": "ប្រើបានដល់ {date}",
+  "readyNoExpiry": "រួចរាល់សម្រាប់ប្រើ"
+}

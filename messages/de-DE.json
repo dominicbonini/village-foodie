@@ -170,7 +170,30 @@
     "noteHeading": "Besondere Wünsche? <muted>– optional</muted>",
     "notePlaceholder": "z. B. ohne Zwiebeln, extra knusprig",
     "kitchenHeading": "In dieser Küche verwendete Allergene",
-    "kitchenNote": "Bei jedem Gericht stehen die Allergene aus seinem Rezept. Wir können nicht garantieren, dass ein Gericht frei von Spuren ist."
+    "kitchenNote": "Bei jedem Gericht stehen die Allergene aus seinem Rezept. Wir können nicht garantieren, dass ein Gericht frei von Spuren ist.",
+    "loyalty": {
+      "cardTitle": "Stempelkarte von {truck}",
+      "willEarn": "Sie erhalten 1 Stempel, wenn Sie diese Bestellung abholen.",
+      "alreadyEarned": "Für diesen Besuch haben Sie bereits einen Stempel.",
+      "progressFree": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} bis zur Prämie: {dish} gratis",
+      "progressMoney": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} bis zu {amount} Rabatt",
+      "progressOther": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} · Prämie: {reward}",
+      "perVisit": "1 Stempel pro Besuch",
+      "ready": "Ihre Prämie ist bereit: {reward}",
+      "linked": "Ihre Stempelkarte ist mit Ihrer E-Mail-Adresse verknüpft. Kein Konto nötig.",
+      "boxTitle": "Sie haben eine Prämie: {reward}",
+      "boxFrom": "Von Ihrer Stempelkarte bei {truck}",
+      "useIt": "Einlösen",
+      "soldOut": "{dish} ist ausverkauft. Ihre Prämie bleibt für das nächste Mal gespeichert.",
+      "promoClash": "Prämien können nicht zusammen mit einem Aktionscode eingelöst werden.",
+      "rewardLine": "{reward} (Prämie der Stempelkarte)",
+      "chooseDish": "Wählen Sie ein beliebiges Gericht bis {price}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Noch offener Stempel",
+      "remove": "Entfernen",
+      "addApple": "Zu Apple Wallet hinzufügen",
+      "addGoogle": "Zu Google Wallet hinzufügen"
+    }
   },
   "plansPdf": {
     "title": "Tarife und Funktionen",
@@ -757,7 +780,9 @@
     "delivery_details": "Bitte geben Sie Ihre Adresse und Telefonnummer an.",
     "delivery_outside_address": "Leider liefern wir nicht an diese Adresse.",
     "delivery_address_not_found": "Wir konnten diese Adresse nicht finden. Prüfen Sie sie und versuchen Sie es erneut.",
-    "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal."
+    "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+    "loyalty_reward_unavailable": "Ihre Prämie kann für diese Bestellung nicht eingelöst werden. Bitte prüfen Sie Ihre Bestellung und versuchen Sie es erneut.",
+    "loyalty_promo_clash": "Prämien können nicht zusammen mit einem Aktionscode eingelöst werden."
   },
   "deals": {
     "back": "← Zurück",
@@ -982,7 +1007,8 @@
       "subject": "Bestellung #{id} geändert",
       "subjectSlotMoved": "Ihre Bestellung #{id} wurde geändert"
     },
-    "offlineRejectReason": "Der Foodtruck hatte keine Internetverbindung, daher konnte diese Bestellung nicht bestätigt werden."
+    "offlineRejectReason": "Der Foodtruck hatte keine Internetverbindung, daher konnte diese Bestellung nicht bestätigt werden.",
+    "loyaltyLine": "{reward} (Prämie der Stempelkarte)"
   },
   "eventCard": {
     "live": "Live",
@@ -1226,7 +1252,8 @@
     "printed": "gedruckt {when}",
     "testId": "TEST",
     "testName": "Testbon",
-    "testItem": "Testbon"
+    "testItem": "Testbon",
+    "loyaltySuffix": "{quantity}x {name} (PRÄMIE)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Bezahlt & abgeholt",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {MwSt., Gebühren & Trinkgeld} tax_tip {MwSt. & Trinkgeld} fees_tip {Gebühren & Trinkgeld} fees {Gebühren} other {MwSt. & Gebühren}}",
-    "reverted": "Bestellung #{id} zurückgesetzt"
+    "reverted": "Bestellung #{id} zurückgesetzt",
+    "loyaltyBadge": "PRÄMIE"
   },
   "addOrder": {
     "catClosed": "{cat} ist bei diesem Event für Online-Bestellungen geschlossen – für Kunden ausgeblendet. Für Bestellungen vor Ort können Sie es weiterhin hinzufügen; Sie werden um Bestätigung gebeten.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Dieser feste Standort wurde nicht gefunden. Laden Sie die Seite neu.",
     "pitch_date_not_skipped": "Dieser Termin gehört nicht zu den ausgelassenen Terminen dieses festen Standorts.",
     "pitch_date_past": "Dieser Termin ist schon vorbei.",
-    "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts."
+    "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts.",
+    "loyalty_reward_dish": "{n, plural, one {# Kunde hat} other {# Kunden haben}} dieses Gericht als Prämie. Blenden Sie es stattdessen in der Speisekarte aus."
   },
   "tradeArea": {
     "country_missing": "Wählen Sie das Land, in dem Ihr Foodtruck ansässig ist.",
@@ -4078,7 +4107,8 @@
       "schedule": "Termine",
       "qrCode": "QR-Code",
       "autoReplies": "Automatische Antworten",
-      "accountDeletion": "Konto löschen"
+      "accountDeletion": "Konto löschen",
+      "loyalty": "Kundenbindung"
     },
     "walkthrough": {
       "title": "Neu bei HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Nachdem die Bestellung als abgeholt oder geliefert markiert wurde. Spätabends wird nichts gesendet: Die E-Mail wartet bis zum Morgen.",
       "limits": "Jeder Kunde wird höchstens einmal alle 60 Tage gefragt, nie bei stornierten oder erstatteten Bestellungen, und kann sich jederzeit abmelden.",
       "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "loyalty": {
+      "title": "Stempelkarte",
+      "badge": "Pro und Unlimited",
+      "subtitle": "Ein Stempel pro Besuch. Kunden sammeln sie mit ihrer E-Mail-Adresse.",
+      "switchLabel": "Stempelkarte ein oder aus",
+      "locked": "Verfügbar in Pro und Unlimited",
+      "stampsLabel": "Stempel für eine Prämie",
+      "stampsHelp": "Wenn Sie das ändern, behalten Kunden, die schon sammeln, ihr bisheriges Ziel.",
+      "fewer": "Weniger Stempel",
+      "more": "Mehr Stempel",
+      "rewardLabel": "Prämie",
+      "freeItem": "Ein Gratis-Artikel",
+      "moneyOff": "Rabatt",
+      "pickDish": "Gericht auswählen",
+      "amountLabel": "Rabattbetrag",
+      "customerText": "Das sehen Kunden (für Sie vorausgefüllt)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "{amount} Rabatt",
+      "lastsLabel": "Prämie gültig für",
+      "months3": "3 Monate",
+      "months6": "6 Monate",
+      "months12": "12 Monate",
+      "noExpiry": "Unbegrenzt gültig",
+      "stampsShow": "Stempel zeigen",
+      "yourLogo": "Ihr Logo",
+      "moreIcons": "Mehr",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Kaffee",
+        "taco": "Taco",
+        "icecream": "Eis",
+        "noodles": "Nudeln",
+        "cake": "Kuchen",
+        "star": "Stern",
+        "heart": "Herz",
+        "flame": "Flamme"
+      },
+      "logoFallback": "Ihr Logo wirkt in dieser Größe nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern.",
+      "previewTitle": "Das sehen Kunden",
+      "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Stempelkarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
+      "needReward": "Wählen Sie eine Prämie, bevor Sie die Stempelkarte einschalten.",
+      "saved": "Stempelkarte gespeichert",
+      "previewCardTitle": "Stempelkarte von {truck}",
+      "previewFree": "Noch {left} bis zur Prämie: {dish} gratis",
+      "previewMoney": "Noch {left} bis zu {amount} Rabatt",
+      "previewOther": "Noch {left} · Prämie: {reward}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Noch offener Stempel",
+      "saveFailed": "Die Stempelkarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Die Lieferung",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Stempelkarten",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Ihr Land: {country}?",
     "link": "Lokale Preise ansehen →",
     "close": "Schließen"
+  },
+  "emailLoyalty": {
+    "subject": "Ihre Prämie vom Foodtruck {truck} ist bereit",
+    "body": "Sie haben sich verdient: {reward}. Die Prämie wartet bei Ihrer nächsten Bestellung mit dieser E-Mail-Adresse auf Sie.",
+    "useBy": "Einlösbar bis {date}."
+  },
+  "walletPass": {
+    "stamps": "STEMPEL",
+    "stampsValue": "{n} von {target}",
+    "reward": "PRÄMIE",
+    "toGo": "OFFEN",
+    "toGoValue": "noch {left}",
+    "ready": "BEREIT",
+    "useBy": "einlösbar bis {date}",
+    "readyNoExpiry": "jetzt einlösbar"
   }
 }

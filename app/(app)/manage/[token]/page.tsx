@@ -50,6 +50,7 @@ import { formatRateMilli } from '@/lib/order-charge-lines'   // france-vat-1: th
 import { BusinessDetailsCard } from '@/components/manage/BusinessDetailsCard'   // france-records-1
 import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard'   // delivery-1
 import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // reviews-1
+import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2
 import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
@@ -461,6 +462,8 @@ const SETTINGS_SECTIONS: { id: string; label: string }[] = [
   { id: 'order-settings', label: 'Order settings' },
   // delivery-1: drawn (tab and section) only where the truck's country offers delivery — the spy skips a section that is not mounted.
   { id: 'delivery', label: 'Delivery' },
+  // loyalty-2: drawn only while loyalty is on platform-wide (or the local override in development) — the section asks the server.
+  { id: 'loyalty', label: 'Loyalty' },
   { id: 'truck-settings', label: 'Truck settings' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'qr-code', label: 'QR code' },
@@ -12588,10 +12591,13 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   const SETTINGS_SECTION_KEYS = {
     'truck-details': 'truckDetails', contact: 'contact', 'order-settings': 'orderSettings', 'truck-settings': 'truckSettings',
     schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',
+    loyalty: 'loyalty',
   } as const
   const { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight } = jump
   // delivery-1: Settings › Delivery only where the truck's country offers it (country_settings.delivery_available).
   const deliveryShown = deliveryCountry.deliveryAvailable === true
+  // loyalty-2: Settings › Loyalty only while loyalty is on platform-wide (the card asks get_loyalty_settings once and says).
+  const [loyaltyShown, setLoyaltyShown] = useState(false)
 
   return (
     <div className="space-y-6">
@@ -12623,7 +12629,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           page, which is this screen's own behaviour and not something the shared bar knows about.
           The shared bar's own scroll-into-view runs once, when the node mounts. */}
       <SubTabBar label={t('sections.barLabel')} barRef={barRef}>
-          {SETTINGS_SECTIONS.filter(sec => sec.id !== 'delivery' || deliveryShown).map(sec => (
+          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown)).map(sec => (
             <button
               key={sec.id}
               role="tab"
@@ -13307,6 +13313,17 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           <DeliverySettingsCard truck={truck} api={api} showToast={showToast} onTruckUpdate={onTruckUpdate} onSetUpCard={() => onSwitchTab('payments')} />
         </section>
       )}
+      {/* ══ SECTION: Loyalty — the stamp card (loyalty-2, 25 December 2026) — mounted always so it can ask; shown only when available ══ */}
+      <section
+        id="loyalty"
+        ref={el => { if (el && loyaltyShown) sectionEls.current.set('loyalty', el); else sectionEls.current.delete('loyalty') }}
+        style={{ scrollMarginTop: pinnedTop }}
+        className={`scroll-mt-0 space-y-6 ${loyaltyShown ? '' : 'hidden'}`}
+        data-settings-loyalty=""
+      >
+        <h2 className="text-lg font-black text-slate-900">{t('sections.loyalty')}</h2>
+        <LoyaltySettings api={api} showToast={showToast} onAvailable={setLoyaltyShown} />
+      </section>
       {/* ══ SECTION: Truck settings ══ */}
       <section
         id="truck-settings"

@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Shëno si të paguar dhe marrë",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Taksa, tarifat dhe bakshishi} tax_tip {Taksa dhe bakshishi} fees_tip {Tarifat dhe bakshishi} fees {Tarifat} other {Taksa dhe tarifat}}",
-  "reverted": "Porosia #{id} u kthye pas"
+  "reverted": "Porosia #{id} u kthye pas",
+  "loyaltyBadge": "BESNIKËRI"
 }

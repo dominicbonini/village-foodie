@@ -1,0 +1,10 @@
+{
+  "stamps": "스탬프",
+  "stampsValue": "{target}개 중 {n}개",
+  "reward": "리워드",
+  "toGo": "남은 스탬프",
+  "toGoValue": "{left}개 더",
+  "ready": "사용 가능",
+  "useBy": "{date}까지 사용",
+  "readyNoExpiry": "바로 사용 가능"
+}

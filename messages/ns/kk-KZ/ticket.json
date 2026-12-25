@@ -21,5 +21,6 @@
   "printed": "басылды: {when}",
   "testId": "ТЕСТ",
   "testName": "Тест чегі",
-  "testItem": "Тест чегі"
+  "testItem": "Тест чегі",
+  "loyaltySuffix": "{quantity}x {name} (СЫЙЛЫҚ)"
 }

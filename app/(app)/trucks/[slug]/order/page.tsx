@@ -55,6 +55,7 @@ import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { useT, useTruckLocale, useAppLocale } from '@/lib/i18n/use-t'
 import { demoBannerLabel } from '@/lib/demo-banner'
 import { errorText, type CustomerErrorParams } from '@/lib/i18n/customer-errors'
+import { OrderStampCard, type OrderLoyaltyView } from '@/components/loyalty/OrderStampCard'   // loyalty-2
 import '@/lib/i18n/catalog/order'
 import '@/lib/i18n/catalog/errorsCustomer'
 import '@/lib/i18n/catalog/deals'
@@ -88,6 +89,9 @@ interface Bundle {
   deal_slots?: ClientDealSlot[]
 }
 interface DiscountCode { code: string; type: 'pct' | 'fixed'; value: number; active: boolean }
+// loyalty-2: a ready stamp card reward (the lookup's whole answer) and how it is being used on this order.
+interface LoyaltyOffer { type: 'free_item' | 'amount_off'; label: string; dish: { name: string; price: number; visible: boolean } | null; amountMinor: number | null; capMinor: number | null }
+interface LoyaltyUsed { dish: string | null; converted: BasketItem | null }
 interface ModifierOption { id: string; name: string; price_adjustment: number; available?: boolean; allergens?: string[]; dietary?: string[]; stock_count?: number | null }
 interface ModifierGroup { id: string; name: string; hide_name?: boolean; options: ModifierOption[]; is_required?: boolean; min_choices?: number; max_choices?: number }
 interface TruckMenu { categories?: Array<{ id: string; name: string; prep_secs?: number | null; batch_size?: number | null; allowNotes?: boolean; modifierGroups?: ModifierGroup[]; subcategories?: Array<{ id: string; name: string; sort_order?: number }> }>; items: MenuItem[]; upsell_rules: UpsellRule[]; bundles: Bundle[] }
@@ -529,6 +533,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   /** Set when the order was placed but the card step could not start. NEVER silent — see the confirmation. */
   const [cardFallbackNotice, setCardFallbackNotice] = useState(false)
   const [submittedOrderId, setSubmittedOrderId] = useState<string | null>(null)
+  // loyalty-2: the in-memory confirmation's stamp card, read from the order's own link once it is placed.
+  const [submittedOrderKey, setSubmittedOrderKey] = useState<string | null>(null)
+  const [submittedLoyalty, setSubmittedLoyalty] = useState<OrderLoyaltyView | null>(null)
   const [submittedAutoAccepted, setSubmittedAutoAccepted] = useState(false)
   const [submittedConfirmedSlot, setSubmittedConfirmedSlot] = useState<string | null>(null)
   const [submittedRequestedSlot, setSubmittedRequestedSlot] = useState<string | null>(null)
@@ -759,6 +766,16 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const [appliedCode, setAppliedCode] = useState<DiscountCode | null>(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  // ── loyalty-2 (25 December 2026): A STAMP CARD REWARD AT CHECKOUT (docs/loyalty-2-report.md) ─────────────────────────────────────
+  // Asked of /api/orders/loyalty-reward once the email is valid: it answers ONLY a ready reward (never a stamp count or whether a card
+  // exists), and nothing at all is shown without one. `loyaltyRef` is this checkout's random id: the server holds the reward for it
+  // (30 minutes), so a retry is the same claim. "Use it" adds the dish at no charge, or makes one plain unit already in the basket free
+  // (put back as a paid unit if the reward is removed); a money-off reward comes off the total. One reward per order.
+  const loyaltyRef = useRef<string>('')
+  const [loyaltyOffer, setLoyaltyOffer] = useState<LoyaltyOffer | null>(null)
+  const [loyaltyUsed, setLoyaltyUsed] = useState<LoyaltyUsed | null>(null)
+  const [loyaltyMsg, setLoyaltyMsg] = useState<string | null>(null)
+  const [loyaltyPicking, setLoyaltyPicking] = useState(false)
   const [phone, setPhone] = useState('')
   const [slotHour, setSlotHour] = useState('')
   const [slotMinute, setSlotMinute] = useState('')
@@ -1689,6 +1706,115 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   }
 
 
+  // loyalty-2: a money-off reward prices as a fixed discount (the server does the same; a promo code never applies with it).
+  const loyaltyDiscount = useMemo<DiscountCode | null>(() =>
+    loyaltyUsed && loyaltyOffer?.type === 'amount_off' && loyaltyOffer.amountMinor
+      ? { code: 'LOYALTY', type: 'fixed', value: loyaltyOffer.amountMinor / Math.pow(10, minorDigits(truck?.money?.currency ?? 'GBP')), active: true } : null,
+    [loyaltyUsed, loyaltyOffer, truck?.money?.currency])
+
+  // loyalty-2: ask for a ready reward once the email is valid (and again if it changes) — a changed email drops a reward in use.
+  useEffect(() => {
+    if (isDemo || !truck?.id || submitted) return
+    const address = email.trim()
+    if (!isValidEmail(address)) { const clear = setTimeout(() => setLoyaltyOffer(null), 0); return () => clearTimeout(clear) }
+    if (!loyaltyRef.current) {
+      const rnd = typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function'
+        ? Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')
+        : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`
+      loyaltyRef.current = rnd
+    }
+    let live = true
+    const timer = setTimeout(() => {
+      fetch('/api/orders/loyalty-reward', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ truckId: truck.id, email: address, ref: loyaltyRef.current }) })
+        .then(r => r.ok ? r.json() : null)
+        .then((d: { reward?: LoyaltyOffer | null } | null) => { if (live) setLoyaltyOffer(d?.reward ?? null) })
+        .catch(() => { if (live) setLoyaltyOffer(null) })
+    }, 600)
+    return () => { live = false; clearTimeout(timer) }
+  }, [email, truck?.id, isDemo, submitted])
+  // loyalty-2: the in-memory confirmation asks the order's own link for its stamp card (nothing when loyalty is off or there's no email).
+  useEffect(() => {
+    if (!submittedOrderKey || isDemo || !email.trim()) return
+    let live = true
+    fetch(`/api/orders/${encodeURIComponent(submittedOrderKey)}?truck=${encodeURIComponent(slug)}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (live && d?.loyalty) setSubmittedLoyalty(d.loyalty as OrderLoyaltyView) })
+      .catch(() => {})
+    return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per placed order
+  }, [submittedOrderKey])
+  // A reward in use goes when the offer does (a different email).
+  // Never after the order is placed: the confirmation shows the basket as it was sent.
+  useEffect(() => {
+    if (!loyaltyOffer && loyaltyUsed && !submitted) removeLoyalty()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the offer changes
+  }, [loyaltyOffer])
+
+  /** The menu's own word on a dish: on this menu, and orderable now? */
+  const loyaltyDishState = (name: string): 'ok' | 'soldOut' => {
+    const m = (menu?.items ?? []).find(i => i.name === name)
+    return !m || m.available === false || m.stock_remaining === 0 ? 'soldOut' : 'ok'
+  }
+  const applyLoyalty = (dishName?: string) => {
+    if (!loyaltyOffer || loyaltyUsed) return
+    setLoyaltyMsg(null)
+    if (appliedCode) { setLoyaltyMsg(tOrder('loyalty.promoClash')); return }
+    if (loyaltyOffer.type === 'amount_off') { setLoyaltyUsed({ dish: null, converted: null }); return }
+    const offered = loyaltyOffer.dish
+    if (!offered) return
+    if (!offered.visible && !dishName) { setLoyaltyPicking(true); return }
+    const name = dishName ?? offered.name
+    if (loyaltyDishState(name) === 'soldOut') { setLoyaltyMsg(tOrder('loyalty.soldOut', { dish: name })); return }
+    // Already in the basket as a plain unit? That one becomes the free one.
+    const plain = basket.find(b => b.menuItem.name === name && b.modifiers.length === 0 && !b.specialInstructions)
+    if (plain) setBasket(prev => prev.flatMap(b => b.cartKey !== plain.cartKey ? [b] : b.quantity > 1 ? [{ ...b, quantity: b.quantity - 1 }] : []))
+    setLoyaltyUsed({ dish: name, converted: plain ? { ...plain, quantity: 1 } : null })
+    setLoyaltyPicking(false)
+  }
+  function removeLoyalty() {
+    setLoyaltyUsed(prev => {
+      if (prev?.converted) {
+        const back = prev.converted
+        setBasket(b => b.some(x => x.cartKey === back.cartKey) ? b.map(x => x.cartKey === back.cartKey ? { ...x, quantity: x.quantity + 1 } : x) : [...b, back])
+      }
+      return null
+    })
+    setLoyaltyPicking(false)
+  }
+  const loyaltyBox = () => {
+    const capMajor = loyaltyOffer?.capMinor != null ? loyaltyOffer.capMinor / Math.pow(10, minorDigits(truck?.money?.currency ?? 'GBP')) : 0
+    const choices = loyaltyPicking ? (menu?.items ?? []).filter(i => i.available !== false && i.stock_remaining !== 0 && i.price <= capMajor + 1e-9) : []
+    return (
+      <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 space-y-2" data-loyalty-box="">
+        {loyaltyOffer && (
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-slate-900">{tOrder('loyalty.boxTitle', { reward: loyaltyOffer.label })}</p>
+              <p className="text-xs text-slate-600">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>
+            </div>
+            {loyaltyUsed ? (
+              <button type="button" onClick={removeLoyalty} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700" data-loyalty-remove="">{tOrder('loyalty.remove')}</button>
+            ) : (
+              <button type="button" onClick={() => applyLoyalty()} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white" data-loyalty-use="">{tOrder('loyalty.useIt')}</button>
+            )}
+          </div>
+        )}
+        {loyaltyPicking && !loyaltyUsed && (
+          <div className="space-y-1.5" data-loyalty-pick="">
+            <p className="text-xs font-semibold text-slate-700">{tOrder('loyalty.chooseDish', { price: amount(capMajor) })}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {choices.map(i => (
+                <button key={i.name} type="button" onClick={() => applyLoyalty(i.name)} className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800">{i.name}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        {loyaltyMsg && <p className="text-xs font-semibold text-slate-700" data-loyalty-msg="">{loyaltyMsg}</p>}
+      </div>
+    )
+  }
+
   // ── Totals ──────────────────────────────────────────────────────────────────
   const { itemsTotal, dealsTotal, dealSavings, subtotal, discountAmt, total } = useMemo(() => {
     return calculateOrderTotal(
@@ -1699,9 +1825,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       })),
       appliedDeals.map(d => ({ bundle: d.bundle, slots: d.slots, modifierExtra: d.modifierExtra })),
       menu?.items || [],
-      appliedCode
+      appliedCode ?? loyaltyDiscount
     )
-  }, [basket, appliedDeals, appliedCode, menu])
+  }, [basket, appliedDeals, appliedCode, loyaltyDiscount, menu])
 
   /* ── 🔴 PHASE 3 SCREENS — WHAT THE CUSTOMER WILL PAY, FROM THE SERVER'S OWN ENGINE ──────────────────
    * `total` above is the FOOD (after any code). Where the truck's country adds tax at checkout, tips are
@@ -1750,7 +1876,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const delivFreeShort = delivOn && delivTerms ? freeDeliveryShortfall(foodMinor, delivTerms) : null
   const grandTotal = pageCharges ? pageCharges.totalMinor / 10 ** minorDp : (delivOn ? total + deliveryFeeMinor / 10 ** minorDp : total)
 
-  const hasItems = basket.length > 0 || appliedDeals.length > 0
+  const hasItems = basket.length > 0 || appliedDeals.length > 0 || !!loyaltyUsed?.dish   // loyalty-2: a reward dish alone is still an order
   const totalItems = basket.reduce((s, b) => s + b.quantity, 0)
   // ── A2 FIX: THE LAST CATEGORY MUST ALWAYS REACH THE TOP ─────────────────────────────────────────
   // 🔴 THE OLD RULE WAS RIGHT FOR TABS AND WRONG FOR ONE LIST. It was
@@ -1843,9 +1969,16 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           </div>
         ))
       })()}
+      {/* loyalty-2: the free dish — its own line at 0, never folded into a discount. */}
+      {loyaltyUsed?.dish && (
+        <div className="flex justify-between text-xs" data-loyalty-line="">
+          <span className="text-slate-700">{tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish })}</span>
+          <span className="text-slate-700 font-medium">{amount(0)}</span>
+        </div>
+      )}
       {discountAmt > 0 && (
         <div className="flex justify-between text-xs">
-          <span className="text-green-600">{tOrder('code', { code: appliedCode?.code ?? '' })}</span>
+          <span className="text-green-600">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { reward: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>
           <span className="text-green-600 font-medium">-{amount(discountAmt)}</span>
         </div>
       )}
@@ -2426,12 +2559,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     d: appliedDeals.map(d => [d.bundle.name, d.slots, d.slotModifiers, d.slotNotes]),
     s: asapChosen ? null : (selectedSlot || null),
     c: appliedCode?.code || null,
+    ...(loyaltyUsed ? { l: loyaltyUsed.dish ?? 'amount' } : {}),   // loyalty-2: only when a reward is used (otherwise unchanged)
     t: Math.round(total * 100),
     e: event?.id ?? null,
     // Phase 3 screens: a different tip is a different amount to authorise. Only where checkout rules
     // apply, so a UK fingerprint is unchanged.
     ...(checkout ? { g: Math.round(grandTotal * 100), tip: showTip ? tipChoice : null } : {}),
-  }), [basket, appliedDeals, asapChosen, selectedSlot, appliedCode, total, event?.id, checkout, grandTotal, showTip, tipChoice])
+  }), [basket, appliedDeals, asapChosen, selectedSlot, appliedCode, loyaltyUsed, total, event?.id, checkout, grandTotal, showTip, tipChoice])
   // delivery-1: a delivery basket is authorised for its address and charge too — a change means a fresh authorisation. A pickup
   // basket's fingerprint is exactly as before.
   const basketFingerprint = basketFingerprintBase + (delivFingerprint ? `|${delivFingerprint}` : '')
@@ -2500,6 +2634,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           })),
           deals: appliedDeals.map(d => ({ name: d.bundle.name, slots: d.slots, slotModifiers: d.slotModifiers, slotNotes: d.slotNotes, price: d.bundle.bundle_price })),
           discountCode: appliedCode?.code || null,
+          // loyalty-2: "use my reward" — an intent; the server decides the reward from the customer's own card.
+          ...(loyaltyUsed && !isDemo ? { loyaltyReward: { use: true, dish: loyaltyUsed.dish, ref: loyaltyRef.current } } : {}),
           subtotal: subtotal, discountAmt: discountAmt, total, notes: notes || null,
           upsellEvents: extra.upsellEvents || [],
           // ── 🔴 THE ONE CONFIRMATION VALUE THE SERVER CANNOT COMPUTE ────────────────────────────
@@ -2562,6 +2698,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       // Out of stock (409, atomic guard): non-destructive HARD STOP — cap the basket to what's
       // actually left, refresh availability, show a warning, and let the customer re-submit.
       // Mirrors the pause-423 pattern (keep basket, never page-replacing). Customer can't exceed.
+      // loyalty-2: the reward can't be used after all (gone, used elsewhere, a promo code) — take it off, keep the basket, say why.
+      if (res.status === 409 && data?.loyalty) {
+        removeLoyalty()
+        setLoyaltyOffer(null)
+        setLoyaltyMsg(errorText(tErr, data, tOrder('loyalty.promoClash')))
+        return
+      }
       if (res.status === 409 && data?.stock) {
         const shortItems: { name: string; remaining: number }[] = Array.isArray(data.items) ? data.items : []
         // ⚠️ capBasketToRemaining IS STILL WHAT CAPS THE ITEMS — this wraps it to take out a DEAL whose
@@ -2653,6 +2796,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       }
 
       setSubmittedOrderId(data.orderId)
+      if (typeof data.orderKey === 'string') setSubmittedOrderKey(data.orderKey)   // loyalty-2
       // Phase 3 screens: the server's lines and grand total, for the confirmation. Absent for a UK order.
       if (data.charges) { setSubmittedCharges(data.charges); setSubmittedTotal(typeof data.total === 'number' ? data.total : null) }
       setSubmittedAutoAccepted(!!data.autoAccepted)
@@ -2752,7 +2896,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         preferredSlot={confirmOrder.slot ?? null}
         lines={(confirmOrder.items ?? []).map((it: any, i: number) => ({
           key: `${it?.name ?? 'item'}-${i}`,
-          name: String(it?.name ?? ''),
+          // loyalty-2: the free dish reads "{dish} (stamp card reward)" at 0.
+          name: it?.loyalty === true ? tOrder('loyalty.rewardLine', { reward: String(it?.name ?? '') }) : String(it?.name ?? ''),
           quantity: Number(it?.quantity ?? 0),
           // Stored `unit_price` already INCLUDES modifiers (the repo-wide convention), so basePrice is
           // reconstructed by subtracting them — the same relationship the in-memory path builds forwards.
@@ -2786,6 +2931,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         // the "we couldn't start the card payment" notice cannot be true for them.
         cardFallbackNotice={false}
         money={confirmOrder.money ?? null}
+        loyalty={(confirmOrder.loyalty ?? null) as OrderLoyaltyView | null}
         time={confirmOrder.time ?? null}
         // delivery-1: only a delivery order's response carries `delivery`; 'collected' is "Out for delivery".
         delivery={confirmOrder.order_type === 'delivery' && confirmOrder.delivery ? {
@@ -2850,7 +2996,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       slotChanged={submittedSlotChanged}
       asapEstimate={submittedAsapEstimate}
       preferredSlot={selectedSlot || null}
-      lines={basket.map(b => ({
+      lines={[...basket.map(b => ({
         key: b.cartKey,
         name: b.menuItem.name,
         quantity: b.quantity,
@@ -2858,7 +3004,9 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         basePrice: b.menuItem.price,
         modifiers: b.modifiers,
         specialInstructions: b.specialInstructions,
-      }))}
+      })),
+        // loyalty-2: the free dish, "{dish} (stamp card reward)" at 0.
+        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}
       deals={appliedDeals.map(deal => {
         const origPrice = calcDealOriginalPrice(deal, menu?.items || [])
         return {
@@ -2878,6 +3026,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       cardFallbackNotice={cardFallbackNotice}
       money={truck?.money ?? null}
       time={pageTs}
+      loyalty={submittedLoyalty}
     />
   )
 
@@ -4028,7 +4177,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                     className="w-full flex items-center justify-between group"
                   >
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wide">
-                      {(() => { const n = totalItems + appliedDeals.length; return tOrder('itemCount', { n, count: String(n) }) })()}
+                      {(() => { const n = totalItems + appliedDeals.length + (loyaltyUsed?.dish ? 1 : 0); return tOrder('itemCount', { n, count: String(n) }) })()}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span className="font-black text-slate-900 text-sm">{amount(grandTotal)}</span>
@@ -4268,6 +4417,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             <Fld label={tOrder('nameLabel')} required={!isDemo}><input type="text" value={name} onChange={e => setName(e.target.value)} autoComplete={isDemo ? 'off' : 'name'} placeholder={isDemo ? tWalk('namePlaceholder') : tOrder('namePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
             {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}
             {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
+            {/* loyalty-2: the stamp card reward — shown ONLY when this email has a ready reward. */}
+            {!isDemo && (loyaltyOffer || loyaltyMsg) && loyaltyBox()}
             <Fld label={tOrder('phoneLabel')} required={delivOn} note={delivOn ? undefined : tOrder('optional')}><input type="tel" value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder={phonePlaceholder(pagePhone) && tOrder('phonePlaceholder', { example: phonePlaceholder(pagePhone) })} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${phoneError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{phoneError && <p className="text-red-500 text-xs mt-1">{phoneErrorMessage('mobile', pagePhone, pageLocale)}</p>}</Fld>
             <Fld label={tOrder('notesLabel')} note={tOrder('optional')}><textarea
                 value={notes}
@@ -4481,7 +4632,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 className="w-full flex items-center justify-between mb-2 group"
               >
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wide">
-                  {(() => { const n = totalItems + appliedDeals.length; return tOrder('itemCount', { n, count: String(n) }) })()}
+                  {(() => { const n = totalItems + appliedDeals.length + (loyaltyUsed?.dish ? 1 : 0); return tOrder('itemCount', { n, count: String(n) }) })()}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="font-black text-slate-900 text-sm">{amount(grandTotal)}</span>
@@ -4879,7 +5030,7 @@ export interface ConfirmationDeal {
 function OrderConfirmation({
   slug, truck, truckName, orderId, autoAccepted,
   confirmedSlot, requestedSlot, slotChanged, asapEstimate, preferredSlot,
-  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time, delivery = null,
+  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time, delivery = null, loyalty = null,
 }: {
   slug: string
   truck: TruckData | null
@@ -4908,6 +5059,8 @@ function OrderConfirmation({
   time: TimeSettings | null | undefined
   /** delivery-1: a delivery order — the address, the delivery minutes, and whether it is out for delivery. */
   delivery?: { address: DeliveryAddress | null; lines?: string[] | null; mins: number; out: boolean } | null
+  /** loyalty-2: the stamp card (only when the server sent one). */
+  loyalty?: OrderLoyaltyView | null
 }) {
   const t = useT('order')
   const tDel = useT('delivery')
@@ -5078,6 +5231,8 @@ function OrderConfirmation({
             </div>
           )}
 
+          {/* loyalty-2: the stamp card — only when loyalty is on and the order has an email (the server decides). */}
+          {loyalty && <OrderStampCard loyalty={loyalty} money={money} />}
           {email && <p className="text-slate-400 text-xs mb-6">{t('confirmationSentTo', { email })}</p>}
           {/* Slug-based truck route (Manual s.7). Targets the truck's own order/menu
              page, the only customer route that resolves by slug for a HatchGrab truck

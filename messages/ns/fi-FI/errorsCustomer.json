@@ -45,5 +45,7 @@
   "delivery_details": "Täytä osoitteesi ja puhelinnumerosi.",
   "delivery_outside_address": "Valitettavasti emme toimita tähän osoitteeseen.",
   "delivery_address_not_found": "Emme löytäneet tätä osoitetta. Tarkista se ja yritä uudelleen.",
-  "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen."
+  "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen.",
+  "loyalty_reward_unavailable": "Palkintoasi ei voi käyttää tässä tilauksessa. Tarkista tilauksesi ja yritä uudelleen.",
+  "loyalty_promo_clash": "Palkintoja ei voi käyttää yhdessä alennuskoodin kanssa."
 }

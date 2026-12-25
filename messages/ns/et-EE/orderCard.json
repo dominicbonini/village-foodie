@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Makstud ja kätte antud",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Maks, tasud ja jootraha} tax_tip {Maks ja jootraha} fees_tip {Tasud ja jootraha} fees {Tasud} other {Maks ja tasud}}",
-  "reverted": "Tellimus #{id} ennistatud"
+  "reverted": "Tellimus #{id} ennistatud",
+  "loyaltyBadge": "PREEMIA"
 }

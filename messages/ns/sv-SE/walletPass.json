@@ -1,0 +1,10 @@
+{
+  "stamps": "STÄMPLAR",
+  "stampsValue": "{n} av {target}",
+  "reward": "BELÖNING",
+  "toGo": "KVAR",
+  "toGoValue": "{left} till",
+  "ready": "KLAR",
+  "useBy": "använd senast {date}",
+  "readyNoExpiry": "klar att använda"
+}

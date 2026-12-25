@@ -170,7 +170,30 @@
     "noteHeading": "요청 사항 <muted>— 선택</muted>",
     "notePlaceholder": "예: 양파 빼기, 더 바삭하게",
     "kitchenHeading": "이 주방에서 취급하는 알레르기 유발물질",
-    "kitchenNote": "각 메뉴에는 레시피에 들어가는 알레르기 유발물질이 표시됩니다. 어떤 메뉴도 미량 혼입이 없다고 보장할 수는 없습니다."
+    "kitchenNote": "각 메뉴에는 레시피에 들어가는 알레르기 유발물질이 표시됩니다. 어떤 메뉴도 미량 혼입이 없다고 보장할 수는 없습니다.",
+    "loyalty": {
+      "cardTitle": "{truck} 스탬프 카드",
+      "willEarn": "이 주문을 픽업하면 스탬프 1개가 적립돼요.",
+      "alreadyEarned": "이번 방문 스탬프는 이미 적립됐어요.",
+      "progressFree": "{n, plural, other {스탬프 #개}} · {left}개 더 모으면 {dish} 무료",
+      "progressMoney": "{n, plural, other {스탬프 #개}} · {left}개 더 모으면 {amount} 할인",
+      "progressOther": "{n, plural, other {스탬프 #개}} · {left}개 더 · 리워드: {reward}",
+      "perVisit": "방문 1회당 스탬프 1개",
+      "ready": "리워드가 준비됐어요: {reward}",
+      "linked": "스탬프 카드는 이메일에 연결돼 있어요. 계정은 필요 없어요.",
+      "boxTitle": "리워드가 있어요: {reward}",
+      "boxFrom": "{truck} 스탬프 카드 리워드",
+      "useIt": "사용하기",
+      "soldOut": "{dish} 메뉴가 품절이에요. 리워드는 다음 방문을 위해 저장돼요.",
+      "promoClash": "리워드는 프로모션 코드와 함께 사용할 수 없어요.",
+      "rewardLine": "{reward} (스탬프 카드 리워드)",
+      "chooseDish": "{price} 이하 메뉴 중 원하는 것을 골라 주세요",
+      "stampAlt": "스탬프",
+      "stampEmptyAlt": "남은 스탬프",
+      "remove": "삭제",
+      "addApple": "Apple Wallet에 추가",
+      "addGoogle": "Google Wallet에 추가"
+    }
   },
   "plansPdf": {
     "title": "요금제 및 기능",
@@ -757,7 +780,9 @@
     "delivery_details": "주소와 전화번호를 입력해 주세요.",
     "delivery_outside_address": "죄송해요, 이 주소로는 배달하지 않아요.",
     "delivery_address_not_found": "해당 주소를 찾지 못했어요. 확인 후 다시 시도해 주세요.",
-    "delivery_lookup_down_address": "지금은 주소를 확인할 수 없어요. 잠시 후 다시 시도해 주세요."
+    "delivery_lookup_down_address": "지금은 주소를 확인할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "loyalty_reward_unavailable": "이 주문에는 리워드를 사용할 수 없어요. 주문 내용을 확인한 뒤 다시 시도해 주세요.",
+    "loyalty_promo_clash": "리워드는 프로모션 코드와 함께 사용할 수 없어요."
   },
   "deals": {
     "back": "← 뒤로",
@@ -982,7 +1007,8 @@
       "subject": "주문 #{id} 변경",
       "subjectSlotMoved": "주문 #{id} 건이 변경되었어요"
     },
-    "offlineRejectReason": "푸드트럭의 인터넷 연결이 끊겨 이 주문을 확정할 수 없었어요."
+    "offlineRejectReason": "푸드트럭의 인터넷 연결이 끊겨 이 주문을 확정할 수 없었어요.",
+    "loyaltyLine": "{reward} (스탬프 카드 리워드)"
   },
   "eventCard": {
     "live": "영업 중",
@@ -1226,7 +1252,8 @@
     "printed": "출력: {when}",
     "testId": "테스트",
     "testName": "테스트 주문서",
-    "testItem": "테스트 주문서"
+    "testItem": "테스트 주문서",
+    "loyaltySuffix": "{quantity}x {name} (리워드)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "결제 및 픽업 완료",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {세금, 수수료 및 팁} tax_tip {세금 및 팁} fees_tip {수수료 및 팁} fees {수수료} other {세금 및 수수료}}",
-    "reverted": "주문 #{id} 되돌림"
+    "reverted": "주문 #{id} 되돌림",
+    "loyaltyBadge": "리워드"
   },
   "addOrder": {
     "catClosed": "{cat} 카테고리는 이번 영업 일정에서 온라인 주문이 마감되어 손님에게 숨겨져 있습니다. 현장 주문으로는 계속 추가할 수 있으며, 확인 요청이 표시됩니다.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "해당 정기 영업을 찾을 수 없습니다. 페이지를 새로고침하세요.",
     "pitch_date_not_skipped": "해당 날짜는 이 정기 영업의 건너뛴 날짜가 아닙니다.",
     "pitch_date_past": "해당 날짜는 이미 지났습니다.",
-    "pitch_date_after_end": "해당 날짜는 이 정기 영업의 마지막 날짜 이후입니다."
+    "pitch_date_after_end": "해당 날짜는 이 정기 영업의 마지막 날짜 이후입니다.",
+    "loyalty_reward_dish": "손님 {n, plural, other {#명}}이 이 메뉴를 리워드로 보유하고 있습니다. 대신 메뉴에서 숨기세요."
   },
   "tradeArea": {
     "country_missing": "푸드트럭이 있는 나라를 선택하세요.",
@@ -4078,7 +4107,8 @@
       "schedule": "일정",
       "qrCode": "QR 코드",
       "autoReplies": "자동 응답",
-      "accountDeletion": "계정 삭제"
+      "accountDeletion": "계정 삭제",
+      "loyalty": "단골 혜택"
     },
     "walkthrough": {
       "title": "HatchGrab이 처음이신가요?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "주문이 픽업 완료 또는 배달 완료로 표시된 후 기준입니다. 늦은 밤에는 보내지 않고 아침까지 기다립니다.",
       "limits": "손님 한 명당 60일에 최대 한 번만 요청하며, 취소되거나 환불된 주문에는 요청하지 않습니다. 손님은 언제든지 수신을 거부할 수 있습니다.",
       "saveFailed": "저장하지 못했습니다. 다시 시도하세요."
+    },
+    "loyalty": {
+      "title": "스탬프 카드",
+      "badge": "Pro 및 무제한",
+      "subtitle": "방문 1회당 스탬프 1개. 손님은 이메일로 스탬프를 모읍니다.",
+      "switchLabel": "스탬프 카드 켜기/끄기",
+      "locked": "Pro 및 무제한 요금제에서 이용 가능",
+      "stampsLabel": "리워드까지 필요한 스탬프",
+      "stampsHelp": "변경해도 이미 모으고 있는 손님은 기존 목표가 유지됩니다.",
+      "fewer": "스탬프 줄이기",
+      "more": "스탬프 늘리기",
+      "rewardLabel": "리워드",
+      "freeItem": "무료 메뉴",
+      "moneyOff": "금액 할인",
+      "pickDish": "메뉴 선택",
+      "amountLabel": "할인 금액",
+      "customerText": "손님에게 보이는 문구(자동 입력됨)",
+      "autoFree": "{dish} 무료",
+      "autoMoney": "{amount} 할인",
+      "lastsLabel": "리워드 유효 기간",
+      "months3": "3개월",
+      "months6": "6개월",
+      "months12": "12개월",
+      "noExpiry": "기한 없음",
+      "stampsShow": "스탬프 모양",
+      "yourLogo": "내 로고",
+      "moreIcons": "더 보기",
+      "icon": {
+        "pizza": "피자",
+        "burger": "버거",
+        "coffee": "커피",
+        "taco": "타코",
+        "icecream": "아이스크림",
+        "noodles": "면",
+        "cake": "케이크",
+        "star": "별",
+        "heart": "하트",
+        "flame": "불꽃"
+      },
+      "logoFallback": "로고가 이렇게 작은 크기에서는 잘 보이지 않아 아이콘을 사용했습니다. 변경할 수 있습니다.",
+      "previewTitle": "손님에게 보이는 화면",
+      "previewNote": "스탬프는 켠 날부터 적립됩니다. 취소되거나 환불된 주문은 적립되지 않습니다. 끄면 새 스탬프는 적립되지 않지만, 이미 받은 리워드는 계속 사용할 수 있습니다.",
+      "needReward": "스탬프 카드를 켜기 전에 리워드를 선택하세요.",
+      "saved": "스탬프 카드를 저장했습니다",
+      "previewCardTitle": "{truck} 스탬프 카드",
+      "previewFree": "{left}개 더 모으면 {dish} 무료",
+      "previewMoney": "{left}개 더 모으면 {amount} 할인",
+      "previewOther": "{left}개 더 · 리워드: {reward}",
+      "stampAlt": "스탬프",
+      "stampEmptyAlt": "남은 스탬프",
+      "saveFailed": "스탬프 카드를 저장하지 못했습니다. 다시 시도해 주세요."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "배달",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "스탬프 카드",
+        "many": "no"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "{country}에 계신가요?",
     "link": "현지 요금 보기 →",
     "close": "닫기"
+  },
+  "emailLoyalty": {
+    "subject": "{truck} 리워드가 준비됐어요",
+    "body": "리워드를 받았어요: {reward}. 다음에 이 이메일로 주문할 때 사용할 수 있어요.",
+    "useBy": "{date}까지 사용 가능"
+  },
+  "walletPass": {
+    "stamps": "스탬프",
+    "stampsValue": "{target}개 중 {n}개",
+    "reward": "리워드",
+    "toGo": "남은 스탬프",
+    "toGoValue": "{left}개 더",
+    "ready": "사용 가능",
+    "useBy": "{date}까지 사용",
+    "readyNoExpiry": "바로 사용 가능"
   }
 }

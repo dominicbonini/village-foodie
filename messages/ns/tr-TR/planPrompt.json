@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Teslimat",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Damga kartları",
+      "many": "yes"
     }
   }
 }

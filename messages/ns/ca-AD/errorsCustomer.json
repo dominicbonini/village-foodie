@@ -45,5 +45,7 @@
   "delivery_details": "Omple la teva adreça i el teu número de telèfon.",
   "delivery_outside_address": "Ho sentim, no fem enviaments a aquesta adreça.",
   "delivery_address_not_found": "No hem trobat aquesta adreça. Comprova-la i torna-ho a provar.",
-  "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona."
+  "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona.",
+  "loyalty_reward_unavailable": "El teu premi no es pot fer servir en aquesta comanda. Revisa la comanda i torna-ho a provar.",
+  "loyalty_promo_clash": "Els premis no es poden fer servir amb un codi promocional."
 }

@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Les comandes a domicili",
       "many": "yes"
+    },
+    "loyalty": {
+      "name": "Les targetes de segells",
+      "many": "yes"
     }
   }
 }

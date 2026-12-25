@@ -135,5 +135,6 @@
     "subject": "Commande #{id} modifiée",
     "subjectSlotMoved": "Votre commande #{id} a été modifiée"
   },
-  "offlineRejectReason": "Le camion a perdu sa connexion Internet, cette commande n’a donc pas pu être confirmée."
+  "offlineRejectReason": "Le camion a perdu sa connexion Internet, cette commande n’a donc pas pu être confirmée.",
+  "loyaltyLine": "{reward} (récompense carte de fidélité)"
 }

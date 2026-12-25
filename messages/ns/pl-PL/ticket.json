@@ -21,5 +21,6 @@
   "printed": "wydrukowano {when}",
   "testId": "TEST",
   "testName": "Bon testowy",
-  "testItem": "Bon testowy"
+  "testItem": "Bon testowy",
+  "loyaltySuffix": "{quantity}x {name} (NAGRODA)"
 }

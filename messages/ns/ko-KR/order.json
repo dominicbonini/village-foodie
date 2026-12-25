@@ -169,5 +169,28 @@
   "noteHeading": "요청 사항 <muted>— 선택</muted>",
   "notePlaceholder": "예: 양파 빼기, 더 바삭하게",
   "kitchenHeading": "이 주방에서 취급하는 알레르기 유발물질",
-  "kitchenNote": "각 메뉴에는 레시피에 들어가는 알레르기 유발물질이 표시됩니다. 어떤 메뉴도 미량 혼입이 없다고 보장할 수는 없습니다."
+  "kitchenNote": "각 메뉴에는 레시피에 들어가는 알레르기 유발물질이 표시됩니다. 어떤 메뉴도 미량 혼입이 없다고 보장할 수는 없습니다.",
+  "loyalty": {
+    "cardTitle": "{truck} 스탬프 카드",
+    "willEarn": "이 주문을 픽업하면 스탬프 1개가 적립돼요.",
+    "alreadyEarned": "이번 방문 스탬프는 이미 적립됐어요.",
+    "progressFree": "{n, plural, other {스탬프 #개}} · {left}개 더 모으면 {dish} 무료",
+    "progressMoney": "{n, plural, other {스탬프 #개}} · {left}개 더 모으면 {amount} 할인",
+    "progressOther": "{n, plural, other {스탬프 #개}} · {left}개 더 · 리워드: {reward}",
+    "perVisit": "방문 1회당 스탬프 1개",
+    "ready": "리워드가 준비됐어요: {reward}",
+    "linked": "스탬프 카드는 이메일에 연결돼 있어요. 계정은 필요 없어요.",
+    "boxTitle": "리워드가 있어요: {reward}",
+    "boxFrom": "{truck} 스탬프 카드 리워드",
+    "useIt": "사용하기",
+    "soldOut": "{dish} 메뉴가 품절이에요. 리워드는 다음 방문을 위해 저장돼요.",
+    "promoClash": "리워드는 프로모션 코드와 함께 사용할 수 없어요.",
+    "rewardLine": "{reward} (스탬프 카드 리워드)",
+    "chooseDish": "{price} 이하 메뉴 중 원하는 것을 골라 주세요",
+    "stampAlt": "스탬프",
+    "stampEmptyAlt": "남은 스탬프",
+    "remove": "삭제",
+    "addApple": "Apple Wallet에 추가",
+    "addGoogle": "Google Wallet에 추가"
+  }
 }

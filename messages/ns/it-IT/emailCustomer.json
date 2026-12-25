@@ -135,5 +135,6 @@
     "subject": "Ordine #{id} aggiornato",
     "subjectSlotMoved": "Il tuo ordine #{id} è stato aggiornato"
   },
-  "offlineRejectReason": "Il food truck ha perso la connessione a internet, quindi non è stato possibile confermare questo ordine."
+  "offlineRejectReason": "Il food truck ha perso la connessione a internet, quindi non è stato possibile confermare questo ordine.",
+  "loyaltyLine": "{reward} (premio carta timbri)"
 }

@@ -246,5 +246,6 @@
   "pitch_not_found": "Postazione fissa non trovata. Ricarica la pagina.",
   "pitch_date_not_skipped": "Quella data non è tra le date saltate di questa postazione fissa.",
   "pitch_date_past": "Quella data è già passata.",
-  "pitch_date_after_end": "Quella data è dopo l’ultima data di questa postazione fissa."
+  "pitch_date_after_end": "Quella data è dopo l’ultima data di questa postazione fissa.",
+  "loyalty_reward_dish": "{n, plural, one {# cliente ha} many {# clienti hanno} other {# clienti hanno}} questo piatto come premio. Nascondilo dal menu, invece."
 }

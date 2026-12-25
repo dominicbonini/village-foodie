@@ -45,5 +45,7 @@
   "delivery_details": "Lütfen adresinizi ve telefon numaranızı girin.",
   "delivery_outside_address": "Üzgünüz, bu adrese teslimat yapmıyoruz.",
   "delivery_address_not_found": "Bu adresi bulamadık. Kontrol edip tekrar deneyin.",
-  "delivery_lookup_down_address": "Şu anda adresleri kontrol edemiyoruz. Biraz sonra tekrar deneyin."
+  "delivery_lookup_down_address": "Şu anda adresleri kontrol edemiyoruz. Biraz sonra tekrar deneyin.",
+  "loyalty_reward_unavailable": "Ödülünüz bu siparişte kullanılamıyor. Lütfen siparişinizi kontrol edip tekrar deneyin.",
+  "loyalty_promo_clash": "Ödüller promosyon koduyla birlikte kullanılamaz."
 }

@@ -1,0 +1,5 @@
+{
+  "subject": "Verðlaunin þín frá vagninum {truck} eru tilbúin",
+  "body": "Þú hefur unnið þér inn: {reward}. Verðlaunin bíða þín næst þegar þú pantar með þessu netfangi.",
+  "useBy": "Notist fyrir {date}."
+}

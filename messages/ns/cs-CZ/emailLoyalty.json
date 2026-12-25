@@ -1,0 +1,5 @@
+{
+  "subject": "Vaše odměna od food trucku {truck} je připravená",
+  "body": "Získali jste: {reward}. Bude na vás čekat, až příště objednáte s tímto e-mailem.",
+  "useBy": "Platí do {date}."
+}

@@ -5,7 +5,7 @@
 //     source stamp (the 5 unused bases untouched, as every round has left them);
 //   • lib/legal.ts — PRIVACY_UPDATED '25 December 2026', TERMS_VERSION '2026-12-25' and the newest line of TERMS_VERSION's doc comment.
 // Pairs [now, before] in scripts/fixtures/reviews-1-legal-edits.json give batch-2's 1f7dce0a text back byte for byte.
-// THE NEWEST LINK: CHAINED FIRST by scripts/_named-terms-version.cjs undoCode (newest change first), so every older `_named-*` chain
+// CHAINED FIRST by scripts/_named-terms-version.cjs undoCode (it chains scripts/_named-loyalty-2.cjs, the newest, first of all) (newest change first), so every older `_named-*` chain
 // includes it. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness module, like every scripts/*.cjs */
 'use strict'
@@ -13,6 +13,8 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/reviews-1-legal-edits.json')
 
 function undoCode(file, src) {
+  // loyalty-2 (25 December 2026): the newer stamp-card edits (scripts/_named-loyalty-2.cjs) are taken back FIRST — newest change first.
+  if (typeof src === 'string') { src = require('./_named-loyalty-2.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src

@@ -135,5 +135,6 @@
     "subject": "Zamówienie #{id} zmienione",
     "subjectSlotMoved": "Twoje zamówienie #{id} zostało zmienione"
   },
-  "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia."
+  "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia.",
+  "loyaltyLine": "{reward} (nagroda z karty lojalnościowej)"
 }

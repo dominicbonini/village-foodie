@@ -21,5 +21,6 @@
   "printed": "prentað {when}",
   "testId": "PRÓF",
   "testName": "Prófunarmiði",
-  "testItem": "Prófunarmiði"
+  "testItem": "Prófunarmiði",
+  "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)"
 }

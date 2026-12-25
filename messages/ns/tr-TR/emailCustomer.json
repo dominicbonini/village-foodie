@@ -135,5 +135,6 @@
     "subject": "Sipariş #{id} güncellendi",
     "subjectSlotMoved": "Sipariş #{id} güncellendi"
   },
-  "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı."
+  "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı.",
+  "loyaltyLine": "{reward} (damga kartı ödülü)"
 }

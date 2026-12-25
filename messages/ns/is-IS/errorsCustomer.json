@@ -45,5 +45,7 @@
   "delivery_details": "Fylltu út heimilisfang og símanúmer.",
   "delivery_outside_address": "Því miður sendum við ekki heim á þetta heimilisfang.",
   "delivery_address_not_found": "Við fundum ekki þetta heimilisfang. Athugaðu það og reyndu aftur.",
-  "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega."
+  "delivery_lookup_down_address": "Við getum ekki athugað heimilisföng núna. Reyndu aftur fljótlega.",
+  "loyalty_reward_unavailable": "Ekki er hægt að nota verðlaunin þín á þessa pöntun. Farðu yfir pöntunina og reyndu aftur.",
+  "loyalty_promo_clash": "Ekki er hægt að nota verðlaun með afsláttarkóða."
 }

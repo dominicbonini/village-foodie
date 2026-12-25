@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Dorëzimi",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Kartat e besnikërisë",
+      "many": "yes"
     }
   }
 }

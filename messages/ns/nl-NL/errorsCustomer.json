@@ -45,5 +45,7 @@
   "delivery_details": "Vul je adres en telefoonnummer in.",
   "delivery_outside_address": "Sorry, we bezorgen niet op dit adres.",
   "delivery_address_not_found": "We konden dat adres niet vinden. Controleer het en probeer het opnieuw.",
-  "delivery_lookup_down_address": "We kunnen adressen nu niet controleren. Probeer het zo opnieuw."
+  "delivery_lookup_down_address": "We kunnen adressen nu niet controleren. Probeer het zo opnieuw.",
+  "loyalty_reward_unavailable": "Je beloning kan niet worden gebruikt voor deze bestelling. Controleer je bestelling en probeer het opnieuw.",
+  "loyalty_promo_clash": "Beloningen kun je niet combineren met een kortingscode."
 }

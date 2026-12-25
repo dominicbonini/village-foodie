@@ -21,5 +21,6 @@
   "printed": "printuar: {when}",
   "testId": "PROVË",
   "testName": "Tiketë prove",
-  "testItem": "Tiketë prove"
+  "testItem": "Tiketë prove",
+  "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)"
 }

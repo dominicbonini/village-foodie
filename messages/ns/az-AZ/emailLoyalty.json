@@ -1,0 +1,5 @@
+{
+  "subject": "Mükafatınız hazırdır — {truck}",
+  "body": "Qazandınız: {reward}. Növbəti dəfə bu e-poçtla sifariş verəndə hazır olacaq.",
+  "useBy": "Son istifadə tarixi: {date}."
+}

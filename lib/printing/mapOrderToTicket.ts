@@ -124,6 +124,7 @@ export function mapOrderToTicket(input: MapTicketInput): TicketOrder {
       unit_price: it.unit_price,
       modifiers: it.modifiers?.map(m => ({ name: m.name, price: m.price })),
       specialInstructions: it.specialInstructions,
+      ...((it as { loyalty?: unknown }).loyalty === true ? { loyalty: true } : {}),   // loyalty-2: printed "(LOYALTY)" after the line
     })),
 
     // 🔴 slotModifiers / slotNotes carried through — a deal slot's "no peanuts" used to have nowhere to go.

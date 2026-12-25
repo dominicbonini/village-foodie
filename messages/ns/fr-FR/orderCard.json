@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Marquer payée et retirée",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Taxes, frais et pourboire} tax_tip {Taxes et pourboire} fees_tip {Frais et pourboire} fees {Frais} other {Taxes et frais}}",
-  "reverted": "Commande n° {id} : action annulée"
+  "reverted": "Commande n° {id} : action annulée",
+  "loyaltyBadge": "FIDÉLITÉ"
 }

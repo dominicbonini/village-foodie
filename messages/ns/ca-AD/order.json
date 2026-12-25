@@ -169,5 +169,28 @@
   "noteHeading": "Alguna petició? <muted>— opcional</muted>",
   "notePlaceholder": "p. ex. sense ceba, ben cruixent",
   "kitchenHeading": "Al·lèrgens que es manipulen en aquesta cuina",
-  "kitchenNote": "Cada plat mostra els al·lèrgens de la seva recepta. No podem garantir que cap plat estigui lliure de traces."
+  "kitchenNote": "Cada plat mostra els al·lèrgens de la seva recepta. No podem garantir que cap plat estigui lliure de traces.",
+  "loyalty": {
+    "cardTitle": "Targeta de segells — {truck}",
+    "willEarn": "Guanyaràs 1 segell quan recullis aquesta comanda.",
+    "alreadyEarned": "Ja tens un segell per aquesta visita.",
+    "progressFree": "{n, plural, one {# segell} other {# segells}} · {left} més per a {dish} gratis",
+    "progressMoney": "{n, plural, one {# segell} other {# segells}} · {left} més per a {amount} de descompte",
+    "progressOther": "{n, plural, one {# segell} other {# segells}} · {left} més · Premi: {reward}",
+    "perVisit": "1 segell per visita",
+    "ready": "El teu premi ja és a punt: {reward}",
+    "linked": "La teva targeta de segells està vinculada al teu correu electrònic. No cal cap compte.",
+    "boxTitle": "Tens un premi: {reward}",
+    "boxFrom": "De la teva targeta de segells — {truck}",
+    "useIt": "Fes-lo servir",
+    "soldOut": "S’ha esgotat: {dish}. El teu premi es guarda per a la propera vegada.",
+    "promoClash": "Els premis no es poden fer servir amb un codi promocional.",
+    "rewardLine": "{reward} (premi de la targeta de segells)",
+    "chooseDish": "Tria qualsevol plat de fins a {price}",
+    "stampAlt": "Segell",
+    "stampEmptyAlt": "Segell pendent",
+    "remove": "Elimina",
+    "addApple": "Afegeix a Apple Wallet",
+    "addGoogle": "Afegeix a Google Wallet"
+  }
 }

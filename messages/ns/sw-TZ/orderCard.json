@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Weka imelipwa na imechukuliwa",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Kodi, ada na bakshishi} tax_tip {Kodi na bakshishi} fees_tip {Ada na bakshishi} fees {Ada} other {Kodi na ada}}",
-  "reverted": "Oda #{id} imerudishwa ilivyokuwa"
+  "reverted": "Oda #{id} imerudishwa ilivyokuwa",
+  "loyaltyBadge": "ZAWADI"
 }

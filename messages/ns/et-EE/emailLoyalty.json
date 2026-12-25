@@ -1,0 +1,5 @@
+{
+  "subject": "Sinu preemia toiduautolt {truck} on valmis",
+  "body": "Oled teeninud: {reward}. See ootab sind järgmisel korral, kui tellid selle e-posti aadressiga.",
+  "useBy": "Kasuta hiljemalt {date}."
+}

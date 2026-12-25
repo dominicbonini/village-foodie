@@ -169,5 +169,28 @@
   "noteHeading": "Une demande ? <muted>— facultatif</muted>",
   "notePlaceholder": "ex. sans oignons, bien croustillant",
   "kitchenHeading": "Allergènes utilisés dans cette cuisine",
-  "kitchenNote": "Chaque plat indique les allergènes de sa recette. Nous ne pouvons pas garantir l’absence de traces dans nos plats."
+  "kitchenNote": "Chaque plat indique les allergènes de sa recette. Nous ne pouvons pas garantir l’absence de traces dans nos plats.",
+  "loyalty": {
+    "cardTitle": "Carte de fidélité {truck}",
+    "willEarn": "Vous gagnerez 1 tampon en retirant cette commande.",
+    "alreadyEarned": "Vous avez déjà un tampon pour cette visite.",
+    "progressFree": "{n, plural, one {# tampon} other {# tampons}} · encore {left} pour un plat offert : {dish}",
+    "progressMoney": "{n, plural, one {# tampon} other {# tampons}} · encore {left} pour {amount} de réduction",
+    "progressOther": "{n, plural, one {# tampon} other {# tampons}} · encore {left} · Récompense : {reward}",
+    "perVisit": "1 tampon par visite",
+    "ready": "Votre récompense est prête : {reward}",
+    "linked": "Votre carte de fidélité est liée à votre e-mail. Aucun compte nécessaire.",
+    "boxTitle": "Vous avez une récompense : {reward}",
+    "boxFrom": "De votre carte de fidélité {truck}",
+    "useIt": "L’utiliser",
+    "soldOut": "{dish} n’est plus disponible. Votre récompense est conservée pour la prochaine fois.",
+    "promoClash": "Les récompenses ne sont pas cumulables avec un code promotionnel.",
+    "rewardLine": "{reward} (récompense carte de fidélité)",
+    "chooseDish": "Choisissez un plat jusqu’à {price}",
+    "stampAlt": "Tampon",
+    "stampEmptyAlt": "Tampon à obtenir",
+    "remove": "Retirer",
+    "addApple": "Ajouter à Apple Wallet",
+    "addGoogle": "Ajouter à Google Wallet"
+  }
 }

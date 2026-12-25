@@ -50,6 +50,10 @@ export const FEATURES = [
   'forecasting',
   // delivery-1 (15 December 2026, 20261163): delivery orders. plan_features: OFF on Pay as you go; no row = ON elsewhere.
   'delivery',
+  // loyalty-2 (25 December 2026): stamp cards (Manage › Settings › Loyalty, the checkout reward, the order confirmation's card). On Pro
+  // and Unlimited only — plan_features payg = false (20261187, run after the deploy, as forecasting's 20261184). A truck without it
+  // earns no NEW stamps; rewards already earned can still be used. Never a pricing-card bullet; the /features "coming soon" row stays.
+  'loyalty',
 ] as const
 
 export type Feature = (typeof FEATURES)[number]

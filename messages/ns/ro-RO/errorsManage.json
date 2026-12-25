@@ -246,5 +246,6 @@
   "pitch_not_found": "Locația fixă nu a fost găsită. Reîncărcați pagina.",
   "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
   "pitch_date_past": "Data respectivă a trecut.",
-  "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe."
+  "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe.",
+  "loyalty_reward_dish": "{n, plural, one {# client are} few {# clienți au} other {# de clienți au}} acest produs ca recompensă. Ascundeți-l din meniu în schimb."
 }

@@ -170,7 +170,30 @@
     "noteHeading": "¿Alguna petición? <muted>(opcional)</muted>",
     "notePlaceholder": "p. ej. sin cebolla, extra crujiente",
     "kitchenHeading": "Alérgenos que se usan en esta cocina",
-    "kitchenNote": "Cada plato muestra los alérgenos de su receta. No podemos garantizar que ningún plato esté libre de trazas."
+    "kitchenNote": "Cada plato muestra los alérgenos de su receta. No podemos garantizar que ningún plato esté libre de trazas.",
+    "loyalty": {
+      "cardTitle": "Tarjeta de sellos de {truck}",
+      "willEarn": "Conseguirás 1 sello cuando recojas este pedido.",
+      "alreadyEarned": "Ya tienes un sello por esta visita.",
+      "progressFree": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} para {dish} gratis",
+      "progressMoney": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} para {amount} de descuento",
+      "progressOther": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} · Premio: {reward}",
+      "perVisit": "1 sello por visita",
+      "ready": "Tu premio está listo: {reward}",
+      "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitas cuenta.",
+      "boxTitle": "Tienes un premio: {reward}",
+      "boxFrom": "De tu tarjeta de sellos de {truck}",
+      "useIt": "Usarlo",
+      "soldOut": "{dish} se ha agotado. Guardamos tu premio para la próxima vez.",
+      "promoClash": "Los premios no se pueden usar con un código promocional.",
+      "rewardLine": "{reward} (premio de la tarjeta de sellos)",
+      "chooseDish": "Elige cualquier plato de hasta {price}",
+      "stampAlt": "Sello",
+      "stampEmptyAlt": "Sello pendiente",
+      "remove": "Quitar",
+      "addApple": "Añadir a Apple Wallet",
+      "addGoogle": "Añadir a Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Planes y funciones",
@@ -757,7 +780,9 @@
     "delivery_details": "Rellena tu dirección y tu teléfono.",
     "delivery_outside_address": "Lo sentimos, no hacemos envíos a esta dirección.",
     "delivery_address_not_found": "No hemos encontrado esa dirección. Compruébala e inténtalo de nuevo.",
-    "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Inténtalo de nuevo en un rato."
+    "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Inténtalo de nuevo en un rato.",
+    "loyalty_reward_unavailable": "Tu premio no se puede usar en este pedido. Revisa tu pedido y vuelve a intentarlo.",
+    "loyalty_promo_clash": "Los premios no se pueden usar con un código promocional."
   },
   "deals": {
     "back": "← Volver",
@@ -982,7 +1007,8 @@
       "subject": "Pedido #{id} actualizado",
       "subjectSlotMoved": "Tu pedido #{id} se ha actualizado"
     },
-    "offlineRejectReason": "El food truck perdió la conexión a internet, así que este pedido no se ha podido confirmar."
+    "offlineRejectReason": "El food truck perdió la conexión a internet, así que este pedido no se ha podido confirmar.",
+    "loyaltyLine": "{reward} (premio de la tarjeta de sellos)"
   },
   "eventCard": {
     "live": "En curso",
@@ -1226,7 +1252,8 @@
     "printed": "impresa {when}",
     "testId": "PRUEBA",
     "testName": "Comanda de prueba",
-    "testItem": "Comanda de prueba"
+    "testItem": "Comanda de prueba",
+    "loyaltySuffix": "{quantity}x {name} (PREMIO)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Marcar pagado y recogido",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Impuestos, gastos y propina} tax_tip {Impuestos y propina} fees_tip {Gastos y propina} fees {Gastos} other {Impuestos y gastos}}",
-    "reverted": "Pedido #{id} revertido"
+    "reverted": "Pedido #{id} revertido",
+    "loyaltyBadge": "PREMIO"
   },
   "addOrder": {
     "catClosed": "La categoría {cat} está cerrada a pedidos online en este evento (oculta para los clientes). Puedes añadirla igualmente para la ventanilla; se te pedirá confirmación.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "No se ha encontrado esa ubicación habitual. Vuelve a cargar la página.",
     "pitch_date_not_skipped": "Esa fecha no es una de las fechas saltadas de esta ubicación habitual.",
     "pitch_date_past": "Esa fecha ya ha pasado.",
-    "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual."
+    "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual.",
+    "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocúltalo de la carta."
   },
   "tradeArea": {
     "country_missing": "Elige el país donde tiene su base tu food truck.",
@@ -4078,7 +4107,8 @@
       "schedule": "Agenda",
       "qrCode": "Código QR",
       "autoReplies": "Respuestas automáticas",
-      "accountDeletion": "Eliminar cuenta"
+      "accountDeletion": "Eliminar cuenta",
+      "loyalty": "Fidelización"
     },
     "walkthrough": {
       "title": "¿Eres nuevo en HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Después de que el pedido se marque como recogido o entregado. No se envía nada a altas horas de la noche: el email espera hasta la mañana.",
       "limits": "A cada cliente se le pide como máximo una vez cada 60 días, nunca por pedidos cancelados o reembolsados, y puede darse de baja en cualquier momento.",
       "saveFailed": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "loyalty": {
+      "title": "Tarjeta de sellos",
+      "badge": "Pro e Ilimitado",
+      "subtitle": "Un sello por visita. Los clientes los acumulan con su email.",
+      "switchLabel": "Activar o desactivar la tarjeta de sellos",
+      "locked": "Disponible en Pro e Ilimitado",
+      "stampsLabel": "Sellos para un premio",
+      "stampsHelp": "Si lo cambias, los clientes que ya han empezado mantienen su objetivo actual.",
+      "fewer": "Menos sellos",
+      "more": "Más sellos",
+      "rewardLabel": "Premio",
+      "freeItem": "Un producto gratis",
+      "moneyOff": "Descuento en dinero",
+      "pickDish": "Elige un plato",
+      "amountLabel": "Importe del descuento",
+      "customerText": "Lo que ven los clientes (te lo rellenamos nosotros)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "{amount} de descuento",
+      "lastsLabel": "Validez del premio",
+      "months3": "3 meses",
+      "months6": "6 meses",
+      "months12": "12 meses",
+      "noExpiry": "Sin caducidad",
+      "stampsShow": "Los sellos muestran",
+      "yourLogo": "Tu logo",
+      "moreIcons": "Más",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Hamburguesa",
+        "coffee": "Café",
+        "taco": "Taco",
+        "icecream": "Helado",
+        "noodles": "Fideos",
+        "cake": "Tarta",
+        "star": "Estrella",
+        "heart": "Corazón",
+        "flame": "Llama"
+      },
+      "logoFallback": "Tu logo no se ve bien a un tamaño tan pequeño, así que hemos usado un icono. Puedes cambiarlo.",
+      "previewTitle": "Lo que ven los clientes",
+      "previewNote": "Los sellos cuentan desde el día en que la activas. Los pedidos cancelados o reembolsados no cuentan. Si la desactivas, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
+      "needReward": "Elige un premio antes de activar la tarjeta de sellos.",
+      "saved": "Tarjeta de sellos guardada",
+      "previewCardTitle": "Tarjeta de sellos de {truck}",
+      "previewFree": "Te faltan {left} para {dish} gratis",
+      "previewMoney": "Te faltan {left} para {amount} de descuento",
+      "previewOther": "Te faltan {left} · Premio: {reward}",
+      "stampAlt": "Sello",
+      "stampEmptyAlt": "Sello pendiente",
+      "saveFailed": "No se ha podido guardar la tarjeta de sellos. Inténtalo de nuevo."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Los pedidos a domicilio",
         "many": "yes"
+      },
+      "loyalty": {
+        "name": "Las tarjetas de sellos",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "¿Estás en {country}?",
     "link": "Ver precios locales →",
     "close": "Cerrar"
+  },
+  "emailLoyalty": {
+    "subject": "Tu premio de {truck} está listo",
+    "body": "Has conseguido: {reward}. Lo tendrás listo la próxima vez que pidas con este email.",
+    "useBy": "Úsalo antes del {date}."
+  },
+  "walletPass": {
+    "stamps": "SELLOS",
+    "stampsValue": "{n} de {target}",
+    "reward": "PREMIO",
+    "toGo": "FALTAN",
+    "toGoValue": "{left} más",
+    "ready": "LISTO",
+    "useBy": "úsalo hasta el {date}",
+    "readyNoExpiry": "listo para usar"
   }
 }

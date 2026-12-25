@@ -21,5 +21,6 @@
   "printed": "отпечатано {when}",
   "testId": "ТЕСТ",
   "testName": "Тестов бон",
-  "testItem": "Тестов бон"
+  "testItem": "Тестов бон",
+  "loyaltySuffix": "{quantity}x {name} (ЛОЯЛНОСТ)"
 }

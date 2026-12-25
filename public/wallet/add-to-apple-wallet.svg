@@ -1,0 +1,6 @@
+<svg width="160" height="50" viewBox="0 0 160 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- PLACEHOLDER (loyalty-2): replace with Apple's official US-English "Add to Apple Wallet" badge SVG from
+     developer.apple.com/wallet/add-to-apple-wallet-guidelines/ (needs an Apple Developer Program login). See docs/loyalty-2-report.md. -->
+<rect x="0.5" y="0.5" width="159" height="49" rx="8" fill="#000000" stroke="#A6A6A6"/>
+<text x="80" y="31" text-anchor="middle" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#FFFFFF">Add to Apple Wallet</text>
+</svg>

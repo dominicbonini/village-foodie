@@ -1,0 +1,5 @@
+{
+  "subject": "El teu premi del food truck {truck} ja és a punt",
+  "body": "Has guanyat: {reward}. El tindràs a punt la propera vegada que facis una comanda amb aquest correu electrònic.",
+  "useBy": "Fes-lo servir abans del {date}."
+}

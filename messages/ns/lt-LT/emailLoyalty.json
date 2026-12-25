@@ -1,0 +1,5 @@
+{
+  "subject": "Jūsų dovana paruošta — {truck}",
+  "body": "Jūs gavote: {reward}. Ji laukia jūsų kitą kartą, kai užsisakysite nurodydami šį el. paštą.",
+  "useBy": "Panaudokite iki {date}."
+}

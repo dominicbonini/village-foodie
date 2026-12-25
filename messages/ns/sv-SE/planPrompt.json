@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Leverans",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Stämpelkort",
+      "many": "no"
     }
   }
 }

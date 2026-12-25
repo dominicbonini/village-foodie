@@ -21,5 +21,6 @@
   "printed": "დაიბეჭდა: {when}",
   "testId": "ტესტი",
   "testName": "სატესტო ჩეკი",
-  "testItem": "სატესტო ჩეკი"
+  "testItem": "სატესტო ჩეკი",
+  "loyaltySuffix": "{quantity}x {name} (ჯილდო)"
 }

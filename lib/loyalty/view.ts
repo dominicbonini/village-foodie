@@ -1,0 +1,81 @@
+// lib/loyalty/view.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): WHAT A CUSTOMER SEES OF A TRUCK'S STAMP CARD — the
+// card's colour, what a stamp shows (the logo's mark or an icon) and the reward's words — for the order confirmation (and the Wallet
+// passes in stage 2). Server-side; one place, so every surface draws the same card.
+import 'server-only'
+import { createHash } from 'node:crypto'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { supabaseLoyaltyStore } from './store'
+import { cardForOrder, type OrderCardView } from './service'
+import { visitKeyOf, type LoyaltySettings } from './model'
+import { DEFAULT_CARD_COLOUR, markForLogo, resolveStampStyle } from './mark'
+import type { StampIcon } from './icons'
+import { loyaltySwitchOn } from './gate'
+import { walletOffer } from './wallet/config'
+import { truckCan } from '@/lib/plans'
+import { getPlanCatalog } from '@/lib/plans-server'
+import { truckTimeZone } from '@/lib/truck-time'
+import { resolveTruckLogo } from '@/lib/truck-logo'
+import { isDemoIdentifier } from '@/lib/demo'
+
+export type StampLook = { kind: 'logo'; url: string } | { kind: 'icon'; icon: StampIcon }
+export interface CardLook { truckName: string; colour: string; stamp: StampLook; logoFallback: boolean }
+export interface RewardWords { type: 'free_item' | 'amount_off'; label: string; dish: string | null; amountMinor: number | null }
+/** loyalty-2 stage 2: the "Add to … Wallet" links, each null when that platform isn't configured (or, for Google, not offered there). */
+export interface WalletLinks { apple: string | null; google: string | null }
+export interface OrderLoyalty extends CardLook { card: OrderCardView; reward: RewardWords; perVisit: true; wallet: WalletLinks }
+
+type Truck = Record<string, unknown> & { id: string; name?: string | null; logo_storage_path?: string | null; cuisine_type?: string | null; timezone?: string | null; country?: string | null }
+
+/** The mark route's URL for a truck's logo — keyed on the logo's path so a new logo is a new URL (long-lived caching is safe). */
+export const markUrl = (truckId: string, logoPath: string) =>
+  `/api/loyalty/mark/${encodeURIComponent(truckId)}?v=${createHash('sha256').update(logoPath).digest('hex').slice(0, 12)}`
+
+/** The card's colour and stamp for a truck (logo → mark, with the automatic fallback to an icon). */
+export async function cardLook(db: SupabaseClient, truck: Truck, settings: Pick<LoyaltySettings, 'stampStyle'>): Promise<CardLook> {
+  const logoUrl = truck.logo_storage_path ? await resolveTruckLogo(db, truck.id, truck.logo_storage_path) : null
+  const mark = logoUrl ? await markForLogo(logoUrl) : null   // read even with an icon chosen: the card's colour comes from the logo
+  const style = resolveStampStyle(settings.stampStyle, mark, truck.cuisine_type)
+  return {
+    truckName: String(truck.name ?? ''),
+    colour: mark?.colour ?? DEFAULT_CARD_COLOUR,
+    stamp: style.kind === 'logo' && truck.logo_storage_path ? { kind: 'logo', url: markUrl(truck.id, truck.logo_storage_path) } : { kind: 'icon', icon: style.kind === 'icon' ? style.icon : 'star' },
+    logoFallback: style.kind === 'icon' && style.fallback,
+  }
+}
+
+/** The reward's words for the card: its type, its label and (for a free dish) the dish's name. */
+export async function rewardWords(db: SupabaseClient, s: LoyaltySettings): Promise<RewardWords | null> {
+  if (!s.rewardType || !s.rewardLabel) return null
+  let dish: string | null = null
+  if (s.rewardType === 'free_item' && s.rewardMenuItemId) {
+    const { data } = await db.from('menu_items_db').select('name').eq('id', s.rewardMenuItemId).maybeSingle()
+    dish = (data as { name?: string } | null)?.name ?? null
+  }
+  return { type: s.rewardType, label: s.rewardLabel, dish, amountMinor: s.rewardAmountMinor }
+}
+
+/**
+ * The order confirmation's stamp card, or null. Shown ONLY when loyalty is on (the global switch — or the local override — the truck's
+ * switch and its plan) and the order has an email; never on a demo truck. Reached through the order's own link, for its own address.
+ */
+export async function loyaltyForOrder(db: SupabaseClient, req: { headers: { get(name: string): string | null } } | null,
+  o: { orderKey: string; truckId: string; email: string | null; eventId: string | null; at: string | null }): Promise<OrderLoyalty | null> {
+  if (!o.email || isDemoIdentifier(o.truckId)) return null
+  if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off
+  const store = supabaseLoyaltyStore(db)
+  const settings = await store.settings(o.truckId)
+  if (!settings?.enabled) return null
+  const { data: truck } = await db.from('trucks').select('*').eq('id', o.truckId).maybeSingle()
+  if (!truck || !truckCan(truck as never, await getPlanCatalog(), 'loyalty')) return null
+  const reward = await rewardWords(db, settings)
+  if (!reward) return null
+  const tz = await truckTimeZone({ timezone: (truck as Truck).timezone ?? null, country: (truck as Truck).country ?? 'GB' })
+  const card = await cardForOrder(store, { truckId: o.truckId, email: o.email, orderKey: o.orderKey, settings,
+    visitKey: visitKeyOf(o.eventId, o.at ?? new Date().toISOString(), tz) })
+  if (!card) return null
+  // loyalty-2 stage 2: a pass is made only when one of these is tapped (app/api/wallet/apple, app/api/wallet/google)
+  const offer = walletOffer((truck as Truck).country ?? null)
+  const q = `o=${encodeURIComponent(o.orderKey)}&t=${encodeURIComponent(String((truck as Truck & { slug?: string }).slug ?? o.truckId))}`
+  const wallet: WalletLinks = { apple: offer.apple ? `/api/wallet/apple?${q}` : null, google: offer.google ? `/api/wallet/google?${q}` : null }
+  return { ...(await cardLook(db, truck as Truck, settings)), card, reward, perVisit: true, wallet }
+}

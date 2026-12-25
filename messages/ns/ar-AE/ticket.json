@@ -21,5 +21,6 @@
   "printed": "طُبعت {when}",
   "testId": "تجربة",
   "testName": "تذكرة تجريبية",
-  "testItem": "تذكرة تجريبية"
+  "testItem": "تذكرة تجريبية",
+  "loyaltySuffix": "{quantity}x {name} (ولاء)"
 }

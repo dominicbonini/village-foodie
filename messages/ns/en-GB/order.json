@@ -169,5 +169,28 @@
   "noteHeading": "Any requests? <muted>— optional</muted>",
   "notePlaceholder": "e.g. no onions, extra crispy",
   "kitchenHeading": "Allergens handled in this kitchen",
-  "kitchenNote": "Each dish shows the allergens in its recipe. We can’t guarantee any dish is free from traces."
+  "kitchenNote": "Each dish shows the allergens in its recipe. We can’t guarantee any dish is free from traces.",
+  "loyalty": {
+    "cardTitle": "{truck} stamp card",
+    "willEarn": "You’ll earn 1 stamp when you collect this order.",
+    "alreadyEarned": "You’ve already got a stamp for this visit.",
+    "progressFree": "{n, plural, one {# stamp} other {# stamps}} · {left} more for a free {dish}",
+    "progressMoney": "{n, plural, one {# stamp} other {# stamps}} · {left} more for {amount} off",
+    "progressOther": "{n, plural, one {# stamp} other {# stamps}} · {left} more · Reward: {reward}",
+    "perVisit": "1 stamp per visit",
+    "ready": "Your reward is ready: {reward}",
+    "linked": "Your stamp card is linked to your email. No account needed.",
+    "boxTitle": "You have a reward: {reward}",
+    "boxFrom": "From your {truck} stamp card",
+    "useIt": "Use it",
+    "soldOut": "{dish} is sold out. Your reward is saved for next time.",
+    "promoClash": "Rewards can’t be used with a promo code.",
+    "rewardLine": "{reward} (stamp card reward)",
+    "chooseDish": "Choose any dish up to {price}",
+    "stampAlt": "Stamp",
+    "stampEmptyAlt": "Stamp to go",
+    "remove": "Remove",
+    "addApple": "Add to Apple Wallet",
+    "addGoogle": "Add to Google Wallet"
+  }
 }

@@ -21,5 +21,6 @@
   "printed": "utskriven {when}",
   "testId": "TEST",
   "testName": "Testbong",
-  "testItem": "Testbong"
+  "testItem": "Testbong",
+  "loyaltySuffix": "{quantity}x {name} (BELÖNING)"
 }

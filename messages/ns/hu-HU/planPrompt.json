@@ -121,6 +121,10 @@
     "delivery": {
       "name": "A kiszállítás",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "A pecsétgyűjtő kártyák",
+      "many": "yes"
     }
   }
 }

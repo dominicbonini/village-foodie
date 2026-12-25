@@ -3,8 +3,8 @@
 //     order's customer details are removed at 12 months, nothing in loyalty may still tie that order to a customer, so it DELETES:
 //       – every stamp stamped more than 12 months ago (the order ↔ customer-key link);
 //       – every reward redeemed, voided, or expired unused more than 12 months ago;
-//       – every card with no stamp for 12 months (its stamps and rewards go with it, ON DELETE CASCADE) — including an unused reward
-//         with no expiry date on it (a launch decision to confirm: the report's "privacy" section).
+//       – every card with no stamp and no redemption for 24 MONTHS (loyalty-2, Dominic 25 Dec 2026; it was 12 months with no stamp)
+//         — its stamps and rewards go with it, ON DELETE CASCADE, including an unused reward with no expiry date on it.
 //     Bounded like the rest of that job (batches, a cap per run) and idempotent: a deleted row is not there to delete twice.
 //   • deleteTruckLoyalty — called by account deletion (lib/account-deletion.ts): the truck's cards (cascading stamps and rewards) and
 //     its settings. The hard delete (lib/delete-truck.ts) needs nothing: every loyalty table cascades from trucks(id).
@@ -30,9 +30,22 @@ async function deleteWhere(db: SupabaseClient, table: 'loyalty_cards' | 'loyalty
   return deleted
 }
 
+/** The card rule's cutoff: 12 months before the job's 12-month cutoff, i.e. 24 months ago. */
+export const CARD_IDLE_MONTHS = 24
+export function cardCutoffOf(cutoffIso: string): string {
+  const d = new Date(cutoffIso)
+  d.setUTCMonth(d.getUTCMonth() - (CARD_IDLE_MONTHS - 12))
+  return d.toISOString()
+}
+
 export async function purgeOldLoyalty(db: SupabaseClient, cutoffIso: string, batch: number, max: number, failures: string[]): Promise<LoyaltyPurgeResult> {
-  const cards = await deleteWhere(db, 'loyalty_cards', q => q.lt('last_stamp_at', cutoffIso), batch, max, failures)
-    + await deleteWhere(db, 'loyalty_cards', q => q.is('last_stamp_at', null).lt('created_at', cutoffIso), batch, max, failures)
+  // loyalty-2 (Dominic, 25 Dec 2026, Q1 = A): a CARD goes after 24 months with no stamp AND no redemption — with any unused reward on
+  // it (no-expiry rewards included). Stamps still go at 12 months (the order ↔ customer link, in step with the orders' own 12 months),
+  // so a card older than that keeps its count but no longer says which orders earned it.
+  const cardCutoff = cardCutoffOf(cutoffIso)
+  const idle = (q: any) => q.or(`last_redeemed_at.is.null,last_redeemed_at.lt.${cardCutoff}`) // eslint-disable-line @typescript-eslint/no-explicit-any
+  const cards = await deleteWhere(db, 'loyalty_cards', q => idle(q.lt('last_stamp_at', cardCutoff)), batch, max, failures)
+    + await deleteWhere(db, 'loyalty_cards', q => idle(q.is('last_stamp_at', null).lt('created_at', cardCutoff)), batch, max, failures)
   const stamps = await deleteWhere(db, 'loyalty_stamps', q => q.lt('stamped_at', cutoffIso), batch, max, failures)
   const rewards = await deleteWhere(db, 'loyalty_rewards', q => q.lt('redeemed_at', cutoffIso), batch, max, failures)
     + await deleteWhere(db, 'loyalty_rewards', q => q.lt('voided_at', cutoffIso), batch, max, failures)

@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Toʻlandi va olib ketildi",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Soliq, yigʻimlar va choychaqa} tax_tip {Soliq va choychaqa} fees_tip {Yigʻimlar va choychaqa} fees {Yigʻimlar} other {Soliq va yigʻimlar}}",
-  "reverted": "Buyurtma #{id}: oʻzgarish bekor qilindi"
+  "reverted": "Buyurtma #{id}: oʻzgarish bekor qilindi",
+  "loyaltyBadge": "MUKOFOT"
 }

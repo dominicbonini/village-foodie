@@ -21,5 +21,6 @@
   "printed": "dicetak {when}",
   "testId": "UJIAN",
   "testName": "Tiket ujian",
-  "testItem": "Tiket ujian"
+  "testItem": "Tiket ujian",
+  "loyaltySuffix": "{quantity}x {name} (GANJARAN)"
 }

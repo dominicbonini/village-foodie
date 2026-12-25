@@ -21,5 +21,6 @@
   "printed": "εκτυπώθηκε {when}",
   "testId": "ΔΟΚΙΜΗ",
   "testName": "Δοκιμαστικό δελτίο",
-  "testItem": "Δοκιμαστικό δελτίο"
+  "testItem": "Δοκιμαστικό δελτίο",
+  "loyaltySuffix": "{quantity}x {name} (ΔΩΡΟ)"
 }

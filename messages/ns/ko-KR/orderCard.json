@@ -43,5 +43,6 @@
   "markPaidAndCollected": "결제 및 픽업 완료",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {세금, 수수료 및 팁} tax_tip {세금 및 팁} fees_tip {수수료 및 팁} fees {수수료} other {세금 및 수수료}}",
-  "reverted": "주문 #{id} 되돌림"
+  "reverted": "주문 #{id} 되돌림",
+  "loyaltyBadge": "리워드"
 }

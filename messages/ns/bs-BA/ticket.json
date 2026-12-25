@@ -21,5 +21,6 @@
   "printed": "štampano {when}",
   "testId": "TEST",
   "testName": "Testni listić",
-  "testItem": "Testni listić"
+  "testItem": "Testni listić",
+  "loyaltySuffix": "{quantity}x {name} (VJERNOST)"
 }

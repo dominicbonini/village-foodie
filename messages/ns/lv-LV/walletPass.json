@@ -1,0 +1,10 @@
+{
+  "stamps": "ZĪMOGI",
+  "stampsValue": "{n} no {target}",
+  "reward": "BALVA",
+  "toGo": "ATLIKUŠI",
+  "toGoValue": "vēl {left}",
+  "ready": "GATAVA",
+  "useBy": "izmantot līdz {date}",
+  "readyNoExpiry": "gatava lietošanai"
+}

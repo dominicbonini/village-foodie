@@ -1,0 +1,10 @@
+{
+  "stamps": "الأختام",
+  "stampsValue": "{n} من {target}",
+  "reward": "المكافأة",
+  "toGo": "المتبقي",
+  "toGoValue": "بقي {left}",
+  "ready": "جاهزة",
+  "useBy": "استخدمها حتى {date}",
+  "readyNoExpiry": "جاهزة للاستخدام"
+}

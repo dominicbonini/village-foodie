@@ -328,7 +328,9 @@ const BEFORE = '1f7dce0a'   // batch-2 just before reviews-1
   const staffList = route.slice(route.indexOf('const staffBlockedActions = ['), route.indexOf(']', route.indexOf("'set_menu_review',")))
   const demoList = route.slice(route.indexOf('const demoBlockedActions = ['), route.indexOf(']', route.indexOf('const demoBlockedActions = [')))
   t('the three actions are Settings actions (coded refusals); staff and demo identities cannot save or search', ['get_review_settings', 'update_review_settings', 'find_google_business'].every(a => tabSet.includes(`'${a}'`)) && ['update_review_settings', 'find_google_business'].every(a => staffList.includes(`'${a}'`) && demoList.includes(`'${a}'`)))
-  const act = route.slice(route.indexOf("if (action === 'get_review_settings')"), route.indexOf("return refuse('unknown_action', 400)"))
+  // ⚠️ RE-PINNED (loyalty-2, 25 Dec 2026): the review actions end where loyalty-2's Settings › Loyalty block starts (the stamp card IS plan-gated)
+  const actEnd = route.indexOf('/* ── loyalty-2 (25 December 2026): SETTINGS › LOYALTY')
+  const act = route.slice(route.indexOf("if (action === 'get_review_settings')"), actEnd > 0 ? actEnd : route.indexOf("return refuse('unknown_action', 400)"))
   t('every plan (no feature gate); searches rate-limited per truck (20 / 10 min) with the existing "Too many checks" refusal', !/gateFeature|truckCan/.test(act) && /reviewPlaceSearchRatelimit\.limit\(`review-place:\$\{truck\.id\}`\)/.test(act) && /refuse\('domain_too_many_checks', 429\)/.test(act) && /slidingWindow\(20, '10 m'\)/.test(read('lib/ratelimit.ts').split('reviewPlaceSearchRatelimit')[1] || ''))
 
   // ══ 8 ══

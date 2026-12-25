@@ -246,5 +246,6 @@
   "pitch_not_found": "Vakiopaikkaa ei löytynyt. Lataa sivu uudelleen.",
   "pitch_date_not_skipped": "Tämä päivä ei ole tämän vakiopaikan ohitettujen päivien joukossa.",
   "pitch_date_past": "Tämä päivä on jo mennyt.",
-  "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen."
+  "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen.",
+  "loyalty_reward_dish": "{n, plural, one {# asiakkaalla on} other {# asiakkaalla on}} tämä annos palkintona. Piilota se mieluummin ruokalistalta."
 }

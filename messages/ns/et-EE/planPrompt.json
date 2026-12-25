@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Kojuvedu",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Templikaardid",
+      "many": "yes"
     }
   }
 }

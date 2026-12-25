@@ -169,5 +169,28 @@
   "noteHeading": "Kādas vēlmes? <muted>— neobligāti</muted>",
   "notePlaceholder": "piem., bez sīpoliem, īpaši kraukšķīgs",
   "kitchenHeading": "Šajā virtuvē izmantotie alergēni",
-  "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu."
+  "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu.",
+  "loyalty": {
+    "cardTitle": "Zīmogu karte — {truck}",
+    "willEarn": "Saņemot šo pasūtījumu, jūs iegūsiet 1 zīmogu.",
+    "alreadyEarned": "Par šo apmeklējumu zīmogs jums jau ir piešķirts.",
+    "progressFree": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left}, un {dish} bez maksas",
+    "progressMoney": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} līdz {amount} atlaidei",
+    "progressOther": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} · Balva: {reward}",
+    "perVisit": "1 zīmogs par apmeklējumu",
+    "ready": "Jūsu balva ir gatava: {reward}",
+    "linked": "Jūsu zīmogu karte ir piesaistīta jūsu e-pastam. Konts nav vajadzīgs.",
+    "boxTitle": "Jums ir balva: {reward}",
+    "boxFrom": "No jūsu zīmogu kartes — {truck}",
+    "useIt": "Izmantot",
+    "soldOut": "{dish} ir izpārdots. Jūsu balva ir saglabāta nākamajai reizei.",
+    "promoClash": "Balvas nevar izmantot kopā ar promokodu.",
+    "rewardLine": "{reward} (zīmogu kartes balva)",
+    "chooseDish": "Izvēlieties jebkuru ēdienu līdz {price}",
+    "stampAlt": "Zīmogs",
+    "stampEmptyAlt": "Vēl nesaņemts zīmogs",
+    "remove": "Noņemt",
+    "addApple": "Pievienot Apple Wallet",
+    "addGoogle": "Pievienot Google Wallet"
+  }
 }

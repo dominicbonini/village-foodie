@@ -1,0 +1,5 @@
+{
+  "subject": "Ganjaran anda daripada {truck} sudah sedia",
+  "body": "Anda telah memperoleh: {reward}. Ia sedia untuk kali seterusnya anda membuat pesanan dengan e-mel ini.",
+  "useBy": "Sah sehingga {date}."
+}

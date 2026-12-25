@@ -56,7 +56,7 @@ async function bundleTree(root, tag, entry, { stubs = {}, patches = [] } = {}) {
   const res = await esbuild.build({
     stdin: { contents: entry, resolveDir: root, loader: 'tsx' }, bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', target: 'node20',
     logLevel: 'silent', alias: { '@': root }, loader: { '.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },
-    external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/server', 'puppeteer-core', '@sparticuz/chromium'],
+    external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/server', 'puppeteer-core', '@sparticuz/chromium', 'sharp'],   // loyalty-2: sharp stays outside the bundle, as Next keeps it (its ESM build calls createRequire(import.meta.url), which a CJS bundle can't)
     define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_PRICING_PUBLISHED': '"true"' },
     plugins: [{ name: 'fn1-stubs', setup(b) {
       b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'fn1' }))

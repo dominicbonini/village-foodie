@@ -121,6 +121,10 @@
     "delivery": {
       "name": "デリバリー",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "スタンプカード",
+      "many": "no"
     }
   }
 }

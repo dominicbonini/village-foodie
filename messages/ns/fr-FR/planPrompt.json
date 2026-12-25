@@ -121,6 +121,10 @@
     "delivery": {
       "name": "La livraison",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Les cartes de fidélité",
+      "many": "yes"
     }
   }
 }

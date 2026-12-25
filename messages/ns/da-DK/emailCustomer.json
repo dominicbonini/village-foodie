@@ -135,5 +135,6 @@
     "subject": "Bestilling #{id} er opdateret",
     "subjectSlotMoved": "Din bestilling #{id} er blevet opdateret"
   },
-  "offlineRejectReason": "Foodtrucken mistede forbindelsen til internettet, så bestillingen kunne ikke bekræftes."
+  "offlineRejectReason": "Foodtrucken mistede forbindelsen til internettet, så bestillingen kunne ikke bekræftes.",
+  "loyaltyLine": "{reward} (belønning fra stempelkort)"
 }

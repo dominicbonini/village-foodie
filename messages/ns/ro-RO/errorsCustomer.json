@@ -45,5 +45,7 @@
   "delivery_details": "Completați adresa și numărul de telefon.",
   "delivery_outside_address": "Ne pare rău, nu livrăm la această adresă.",
   "delivery_address_not_found": "Nu am găsit această adresă. Verificați-o și încercați din nou.",
-  "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând."
+  "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând.",
+  "loyalty_reward_unavailable": "Recompensa nu poate fi folosită pentru această comandă. Verificați comanda și încercați din nou.",
+  "loyalty_promo_clash": "Recompensele nu pot fi folosite împreună cu un cod promoțional."
 }

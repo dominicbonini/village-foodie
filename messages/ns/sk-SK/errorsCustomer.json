@@ -45,5 +45,7 @@
   "delivery_details": "Vyplňte, prosím, adresu a telefónne číslo.",
   "delivery_outside_address": "Prepáčte, na túto adresu nedoručujeme.",
   "delivery_address_not_found": "Túto adresu sme nenašli. Skontrolujte ju a skúste to znova.",
-  "delivery_lookup_down_address": "Adresy teraz nemôžeme overiť. Skúste to, prosím, o chvíľu."
+  "delivery_lookup_down_address": "Adresy teraz nemôžeme overiť. Skúste to, prosím, o chvíľu.",
+  "loyalty_reward_unavailable": "Vašu odmenu nemožno pri tejto objednávke použiť. Skontrolujte, prosím, objednávku a skúste to znova.",
+  "loyalty_promo_clash": "Odmeny nemožno kombinovať so zľavovým kódom."
 }

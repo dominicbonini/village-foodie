@@ -19,5 +19,11 @@
   "addItemsPrompt": "Añade productos del menú para hacer un pedido",
   "modalAdd": "Añadir al carrito · {amount}",
   "allergenCard": "📎 Ver la tabla de alérgenos (PDF/imagen)",
-  "slotTaken": "Alguien acaba de tomar tu horario de las {time}: esta es la siguiente hora disponible."
+  "slotTaken": "Alguien acaba de tomar tu horario de las {time}: esta es la siguiente hora disponible.",
+  "loyalty": {
+    "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
+    "chooseDish": "Elige cualquier platillo de hasta {price}",
+    "addApple": "Agregar a Apple Wallet",
+    "addGoogle": "Agregar a Google Wallet"
+  }
 }

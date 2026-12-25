@@ -135,5 +135,6 @@
     "subject": "Oda #{id} imesasishwa",
     "subjectSlotMoved": "Oda yako #{id} imesasishwa"
   },
-  "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa."
+  "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa.",
+  "loyaltyLine": "{reward} (zawadi ya kadi ya mihuri)"
 }

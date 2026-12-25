@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Առաքում",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Կնիքների քարտեր",
+      "many": "yes"
     }
   }
 }

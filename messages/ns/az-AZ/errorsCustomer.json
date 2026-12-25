@@ -45,5 +45,7 @@
   "delivery_details": "Zəhmət olmasa, ünvanınızı və telefon nömrənizi daxil edin.",
   "delivery_outside_address": "Təəssüf ki, bu ünvana çatdırmırıq.",
   "delivery_address_not_found": "Bu ünvanı tapa bilmədik. Yoxlayıb yenidən cəhd edin.",
-  "delivery_lookup_down_address": "Hazırda ünvanları yoxlaya bilmirik. Bir az sonra yenidən cəhd edin."
+  "delivery_lookup_down_address": "Hazırda ünvanları yoxlaya bilmirik. Bir az sonra yenidən cəhd edin.",
+  "loyalty_reward_unavailable": "Mükafatınızı bu sifarişdə istifadə etmək olmur. Zəhmət olmasa, sifarişinizi yoxlayıb yenidən cəhd edin.",
+  "loyalty_promo_clash": "Mükafatları promo kodu ilə birlikdə istifadə etmək olmaz."
 }

@@ -121,6 +121,10 @@
     "delivery": {
       "name": "外送",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "集點卡",
+      "many": "no"
     }
   }
 }

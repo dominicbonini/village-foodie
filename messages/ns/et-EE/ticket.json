@@ -21,5 +21,6 @@
   "printed": "prinditud {when}",
   "testId": "TEST",
   "testName": "Testtšekk",
-  "testItem": "Testtšekk"
+  "testItem": "Testtšekk",
+  "loyaltySuffix": "{quantity}x {name} (PREEMIA)"
 }

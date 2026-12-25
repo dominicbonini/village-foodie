@@ -246,5 +246,6 @@
   "pitch_not_found": "Ši nuolatinė vieta nerasta. Įkelkite puslapį iš naujo.",
   "pitch_date_not_skipped": "Ši data nėra tarp šios nuolatinės vietos praleistų datų.",
   "pitch_date_past": "Ši data jau praėjo.",
-  "pitch_date_after_end": "Ši data yra po šios nuolatinės vietos paskutinės datos."
+  "pitch_date_after_end": "Ši data yra po šios nuolatinės vietos paskutinės datos.",
+  "loyalty_reward_dish": "{n, plural, one {# klientas turi} few {# klientai turi} many {# kliento turi} other {# klientų turi}} šį patiekalą kaip dovaną. Verčiau paslėpkite jį meniu."
 }

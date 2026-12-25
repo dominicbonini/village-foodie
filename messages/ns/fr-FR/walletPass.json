@@ -1,0 +1,10 @@
+{
+  "stamps": "TAMPONS",
+  "stampsValue": "{n} sur {target}",
+  "reward": "RÉCOMPENSE",
+  "toGo": "À OBTENIR",
+  "toGoValue": "encore {left}",
+  "ready": "PRÊTE",
+  "useBy": "valable jusqu’au {date}",
+  "readyNoExpiry": "prête à utiliser"
+}

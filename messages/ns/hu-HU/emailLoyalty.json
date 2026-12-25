@@ -1,0 +1,5 @@
+{
+  "subject": "Elkészült a jutalma — {truck}",
+  "body": "Ezt szerezte meg: {reward}. A következő alkalommal várja, amikor ezzel az e-mail-címmel rendel.",
+  "useBy": "Beváltható eddig: {date}."
+}

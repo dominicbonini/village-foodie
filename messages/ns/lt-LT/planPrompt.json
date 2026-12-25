@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Pristatymas",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Antspaudų kortelė",
+      "many": "no"
     }
   }
 }

@@ -169,5 +169,28 @@
   "noteHeading": "Ndonjë kërkesë? <muted>— opsionale</muted>",
   "notePlaceholder": "p.sh. pa qepë, më krokante",
   "kitchenHeading": "Alergjenët që përdoren në këtë kuzhinë",
-  "kitchenNote": "Çdo pjatë tregon alergjenët e recetës së saj. Nuk mund të garantojmë që ndonjë pjatë është pa gjurmë alergjenësh."
+  "kitchenNote": "Çdo pjatë tregon alergjenët e recetës së saj. Nuk mund të garantojmë që ndonjë pjatë është pa gjurmë alergjenësh.",
+  "loyalty": {
+    "cardTitle": "Karta e besnikërisë — {truck}",
+    "willEarn": "Do të fitoni 1 vulë kur të merrni këtë porosi.",
+    "alreadyEarned": "E keni marrë tashmë një vulë për këtë vizitë.",
+    "progressFree": "{n, plural, one {# vulë} other {# vula}} · edhe {left} dhe merrni falas: {dish}",
+    "progressMoney": "{n, plural, one {# vulë} other {# vula}} · edhe {left} dhe merrni {amount} zbritje",
+    "progressOther": "{n, plural, one {# vulë} other {# vula}} · edhe {left} · Shpërblimi: {reward}",
+    "perVisit": "1 vulë për çdo vizitë",
+    "ready": "Shpërblimi juaj është gati: {reward}",
+    "linked": "Karta juaj e besnikërisë është e lidhur me email-in tuaj. Nuk nevojitet llogari.",
+    "boxTitle": "Keni një shpërblim: {reward}",
+    "boxFrom": "Nga karta juaj e besnikërisë te food truck-u {truck}",
+    "useIt": "Përdoreni",
+    "soldOut": "{dish}: mbaroi. Shpërblimi juaj ruhet për herën tjetër.",
+    "promoClash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional.",
+    "rewardLine": "{reward} (shpërblim nga karta e besnikërisë)",
+    "chooseDish": "Zgjidhni çdo pjatë deri në {price}",
+    "stampAlt": "Vulë",
+    "stampEmptyAlt": "Vulë që mungon",
+    "remove": "Hiq",
+    "addApple": "Shto në Apple Wallet",
+    "addGoogle": "Shto në Google Wallet"
+  }
 }

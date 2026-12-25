@@ -21,5 +21,6 @@
   "printed": "impresa {when}",
   "testId": "PRUEBA",
   "testName": "Comanda de prueba",
-  "testItem": "Comanda de prueba"
+  "testItem": "Comanda de prueba",
+  "loyaltySuffix": "{quantity}x {name} (PREMIO)"
 }

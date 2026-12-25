@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Livrarea",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Cardurile de fidelitate",
+      "many": "yes"
     }
   }
 }

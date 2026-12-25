@@ -1,0 +1,10 @@
+{
+  "stamps": "印花",
+  "stampsValue": "{n}/{target}",
+  "reward": "獎賞",
+  "toGo": "尚欠",
+  "toGoValue": "{left} 個",
+  "ready": "可使用",
+  "useBy": "使用期限：{date}",
+  "readyNoExpiry": "隨時可用"
+}

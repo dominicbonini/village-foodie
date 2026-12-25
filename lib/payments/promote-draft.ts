@@ -45,6 +45,7 @@
 // A failure between them leaves a real order whose capacity row is stale — which is EXACTLY the walk-up
 // path's existing behaviour, documented there as "reported, NOT rolled back", and self-heals on the next
 // rebuild. Losing the order would be far worse than a stale board.
+import { finaliseRedemption } from '@/lib/loyalty/checkout'   // loyalty-2
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { claimOrderDraft, erasePii, markPromotionFailed, markAuthorizationCancelled, type OrderDraftRow } from '@/lib/payments/order-drafts'
 import { cancelAuthorization, stripeAccountForTruck } from '@/lib/payments/authorize'
@@ -477,6 +478,9 @@ export async function promoteDraft(
       // P2: record today's split for the promoted order (best-effort, separate UPDATE; null on failure).
       if (batchReservationsOn && claimReservation) await writeReservationRecord(supabase, { truckId: draft.truck_id, orderKey, record: claimReservation })
       else await writeCookingReservation(supabase, { truckId: draft.truck_id, eventId: eventRow?.id ?? null, orderKey })
+
+      // loyalty-2: a stamp card reward the draft carries is redeemed against the new order (idempotent; never stops the promotion).
+      await finaliseRedemption(supabase, orderKey, draft.items, draft.discount_code)
 
       // france-records-1: the placement (a card order, promoted), in action_audit_log (best-effort — never stops the promotion).
       await logOrderEvent(supabase, { action: 'order_placed', truckId: draft.truck_id, orderKey, after: { ...(draft as unknown as Record<string, unknown>), status: (inserted as { status?: unknown } | null)?.status ?? null },

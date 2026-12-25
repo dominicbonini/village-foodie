@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Kotiinkuljetus",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Leimakortit",
+      "many": "yes"
     }
   }
 }

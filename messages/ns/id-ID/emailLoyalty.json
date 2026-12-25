@@ -1,0 +1,5 @@
+{
+  "subject": "Hadiah Anda dari {truck} sudah siap",
+  "body": "Anda mendapatkan: {reward}. Hadiah ini siap digunakan saat Anda memesan lagi dengan email ini.",
+  "useBy": "Gunakan sebelum {date}."
+}

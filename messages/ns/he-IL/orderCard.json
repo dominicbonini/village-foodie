@@ -43,5 +43,6 @@
   "markPaidAndCollected": "סימון כשולם ונאסף",
   "cashIcon": "💷",
   "chargesSummary": "{parts, select, tax_fees_tip {מס, דמי שירות וטיפ} tax_tip {מס וטיפ} fees_tip {דמי שירות וטיפ} fees {דמי שירות} other {מס ודמי שירות}}",
-  "reverted": "הזמנה #{id} הוחזרה למצב הקודם"
+  "reverted": "הזמנה #{id} הוחזרה למצב הקודם",
+  "loyaltyBadge": "הטבה"
 }

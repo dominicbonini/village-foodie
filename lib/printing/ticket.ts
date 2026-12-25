@@ -75,6 +75,8 @@ export interface TicketOrder {
     unit_price?: number | null
     modifiers?: { name: string; price?: number | null }[]
     specialInstructions?: string
+    /** loyalty-2: a stamp card reward — printed with "(LOYALTY)" after the line. */
+    loyalty?: boolean
   }[]
   /** 🔴 SLOT MODIFIERS AND SLOT NOTES ARE CARRIED, NOT DROPPED. A real `Order.deals[]` carries
    *  `slotModifiers` and `slotNotes` keyed by the SAME slot key as `slots`, and this type had nowhere to
@@ -391,7 +393,7 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
   // Prices are present because this follows the ORDERS TAB, not the cook view (see the header note).
   for (const it of order.items || []) {
     const b: TicketLine[] = []
-    const label = t('itemLine', { quantity: String(it.quantity), name: it.name })
+    const label = it.loyalty ? t('loyaltySuffix', { quantity: String(it.quantity), name: it.name }) : t('itemLine', { quantity: String(it.quantity), name: it.name })
     const lineTotal = it.unit_price != null ? fitted(label, it.unit_price * it.quantity) : ''
     // Only pad onto one line when both halves fit; otherwise wrap the name and put the price on its own
     // right-aligned line, so a long dish name never collides with its price.

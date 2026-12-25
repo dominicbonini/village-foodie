@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Төлж, авсан гэж тэмдэглэх",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Татвар, хураамж ба цайны мөнгө} tax_tip {Татвар ба цайны мөнгө} fees_tip {Хураамж ба цайны мөнгө} fees {Хураамж} other {Татвар ба хураамж}}",
-  "reverted": "Захиалга #{id} буцаагдлаа"
+  "reverted": "Захиалга #{id} буцаагдлаа",
+  "loyaltyBadge": "БЭЛЭГ"
 }

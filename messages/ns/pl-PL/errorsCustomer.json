@@ -45,5 +45,7 @@
   "delivery_details": "Podaj adres i numer telefonu.",
   "delivery_outside_address": "Przepraszamy, nie dowozimy pod ten adres.",
   "delivery_address_not_found": "Nie znaleźliśmy tego adresu. Sprawdź go i spróbuj ponownie.",
-  "delivery_lookup_down_address": "Nie możemy teraz sprawdzić adresów. Spróbuj ponownie za chwilę."
+  "delivery_lookup_down_address": "Nie możemy teraz sprawdzić adresów. Spróbuj ponownie za chwilę.",
+  "loyalty_reward_unavailable": "Nie można wykorzystać nagrody w tym zamówieniu. Sprawdź zamówienie i spróbuj ponownie.",
+  "loyalty_promo_clash": "Nagród nie można łączyć z kodem promocyjnym."
 }

@@ -45,5 +45,7 @@
   "delivery_details": "Lūdzu, ievadiet savu adresi un tālruņa numuru.",
   "delivery_outside_address": "Atvainojiet, uz šo adresi mēs nepiegādājam.",
   "delivery_address_not_found": "Mēs neatradām šo adresi. Pārbaudiet to un mēģiniet vēlreiz.",
-  "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz."
+  "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz.",
+  "loyalty_reward_unavailable": "Jūsu balvu nevar izmantot šim pasūtījumam. Lūdzu, pārbaudiet pasūtījumu un mēģiniet vēlreiz.",
+  "loyalty_promo_clash": "Balvas nevar izmantot kopā ar promokodu."
 }

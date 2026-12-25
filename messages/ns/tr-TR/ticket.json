@@ -21,5 +21,6 @@
   "printed": "basıldı: {when}",
   "testId": "TEST",
   "testName": "Test fişi",
-  "testItem": "Test fişi"
+  "testItem": "Test fişi",
+  "loyaltySuffix": "{quantity}x {name} (ÖDÜL)"
 }

@@ -135,5 +135,6 @@
     "subject": "ትዕዛዝ #{id} ተሻሽሏል",
     "subjectSlotMoved": "ትዕዛዝዎ #{id} ተሻሽሏል"
   },
-  "offlineRejectReason": "ተሽከርካሪው የኢንተርኔት ግንኙነቱን ስላጣ ይህ ትዕዛዝ ሊረጋገጥ አልቻለም።"
+  "offlineRejectReason": "ተሽከርካሪው የኢንተርኔት ግንኙነቱን ስላጣ ይህ ትዕዛዝ ሊረጋገጥ አልቻለም።",
+  "loyaltyLine": "{reward} (የማህተም ካርድ ሽልማት)"
 }

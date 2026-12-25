@@ -1,0 +1,10 @@
+{
+  "stamps": "ස්ටෑම්ප්",
+  "stampsValue": "{target}න් {n}",
+  "reward": "ත්‍යාගය",
+  "toGo": "ඉතිරි",
+  "toGoValue": "තව {left}",
+  "ready": "සූදානම්",
+  "useBy": "{date} දක්වා",
+  "readyNoExpiry": "භාවිතයට සූදානම්"
+}

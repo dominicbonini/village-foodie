@@ -169,5 +169,28 @@
   "noteHeading": "Nejaké želania? <muted>— nepovinné</muted>",
   "notePlaceholder": "napr. bez cibule, extra chrumkavé",
   "kitchenHeading": "Alergény používané v tejto kuchyni",
-  "kitchenNote": "Pri každom jedle sú uvedené alergény z jeho receptu. Nemôžeme zaručiť, že žiadne jedlo neobsahuje stopy."
+  "kitchenNote": "Pri každom jedle sú uvedené alergény z jeho receptu. Nemôžeme zaručiť, že žiadne jedlo neobsahuje stopy.",
+  "loyalty": {
+    "cardTitle": "Vernostná karta — {truck}",
+    "willEarn": "Za vyzdvihnutie tejto objednávky získate 1 pečiatku.",
+    "alreadyEarned": "Za túto návštevu už pečiatku máte.",
+    "progressFree": "{n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}} · ešte {left} a máte {dish} zadarmo",
+    "progressMoney": "{n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}} · ešte {left} a máte zľavu {amount}",
+    "progressOther": "{n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}} · ešte {left} · Odmena: {reward}",
+    "perVisit": "1 pečiatka za návštevu",
+    "ready": "Vaša odmena je pripravená: {reward}",
+    "linked": "Vaša vernostná karta je prepojená s vaším e-mailom. Účet netreba.",
+    "boxTitle": "Máte odmenu: {reward}",
+    "boxFrom": "Z vašej vernostnej karty food trucku {truck}",
+    "useIt": "Použiť",
+    "soldOut": "Položka {dish} je vypredaná. Vaša odmena zostáva uložená na nabudúce.",
+    "promoClash": "Odmeny nemožno kombinovať so zľavovým kódom.",
+    "rewardLine": "{reward} (odmena z vernostnej karty)",
+    "chooseDish": "Vyberte si ľubovoľné jedlo do {price}",
+    "stampAlt": "Pečiatka",
+    "stampEmptyAlt": "Chýbajúca pečiatka",
+    "remove": "Odstrániť",
+    "addApple": "Pridať do Apple Wallet",
+    "addGoogle": "Pridať do Google Wallet"
+  }
 }

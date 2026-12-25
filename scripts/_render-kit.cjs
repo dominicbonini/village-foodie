@@ -160,7 +160,7 @@ export const useServerInsertedHTML = () => {}   // country-detection-fixes: Loca
       bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', target: 'node20',
       logLevel: 'silent', alias: { '@': REPO },
       loader: { '.css': 'empty', '.module.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },   // faq-email-1: CSS modules (the new landing) too
-      external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/*', 'puppeteer-core', '@sparticuz/chromium'],
+      external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/*', 'puppeteer-core', '@sparticuz/chromium', 'sharp'],   // loyalty-2: sharp stays outside the bundle, as Next keeps it (its ESM build calls createRequire(import.meta.url), which a CJS bundle can't)
       define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_PRICING_PUBLISHED': '"true"', ...define },
       plugins: [plugin],
     })

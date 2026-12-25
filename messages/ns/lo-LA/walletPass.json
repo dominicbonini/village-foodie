@@ -1,0 +1,10 @@
+{
+  "stamps": "ສະແຕມ",
+  "stampsValue": "{n} ຈາກ {target}",
+  "reward": "ລາງວັນ",
+  "toGo": "ຍັງເຫຼືອ",
+  "toGoValue": "ອີກ {left}",
+  "ready": "ພ້ອມແລ້ວ",
+  "useBy": "ໃຊ້ໄດ້ຮອດ {date}",
+  "readyNoExpiry": "ພ້ອມໃຊ້"
+}

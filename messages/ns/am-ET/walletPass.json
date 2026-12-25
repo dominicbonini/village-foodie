@@ -1,0 +1,10 @@
+{
+  "stamps": "ማህተሞች",
+  "stampsValue": "ከ{target} {n}",
+  "reward": "ሽልማት",
+  "toGo": "የቀሩ",
+  "toGoValue": "{left} ቀርቷል",
+  "ready": "ዝግጁ",
+  "useBy": "እስከ {date} ይጠቀሙ",
+  "readyNoExpiry": "ለመጠቀም ዝግጁ"
+}

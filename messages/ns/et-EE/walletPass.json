@@ -1,0 +1,10 @@
+{
+  "stamps": "TEMPLID",
+  "stampsValue": "{n}/{target}",
+  "reward": "PREEMIA",
+  "toGo": "PUUDU",
+  "toGoValue": "veel {left}",
+  "ready": "VALMIS",
+  "useBy": "kasuta kuni {date}",
+  "readyNoExpiry": "kasutamiseks valmis"
+}

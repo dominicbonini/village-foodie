@@ -351,3 +351,13 @@ export const reviewPlaceSearchRatelimit = new Ratelimit({
   analytics: true,
   prefix: 'hg_rl_review_place_search',
 })
+
+// STAMP CARD REWARD LOOKUP — the checkout's "do you have a reward ready?" (loyalty-2, 25 December 2026). About 10 lookups per IP per
+// 10 minutes; past that the route silently answers "no reward" (never an error a script could count on). It only ever reveals a READY
+// reward — never stamps or whether a card exists. Fails OPEN (an Upstash outage must not hide a customer's reward).
+export const loyaltyLookupRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(10, '10 m'),
+  analytics: true,
+  prefix: 'hg_rl_loyalty_lookup',
+})

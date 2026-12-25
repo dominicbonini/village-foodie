@@ -121,6 +121,10 @@
     "delivery": {
       "name": "ການສົ່ງອາຫານ",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "ບັດສະສົມສະແຕມ",
+      "many": "yes"
     }
   }
 }

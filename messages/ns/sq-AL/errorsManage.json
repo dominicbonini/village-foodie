@@ -246,5 +246,6 @@
   "pitch_not_found": "Ky vend i rregullt nuk u gjet. Ringarkoni faqen.",
   "pitch_date_not_skipped": "Kjo datë nuk është ndër datat e kapërcyera të këtij vendi të rregullt.",
   "pitch_date_past": "Kjo datë ka kaluar.",
-  "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt."
+  "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt.",
+  "loyalty_reward_dish": "{n, plural, one {# klient e ka} other {# klientë e kanë}} këtë artikull si shpërblim. Në vend të kësaj, fshiheni nga menuja."
 }

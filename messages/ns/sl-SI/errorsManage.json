@@ -246,5 +246,6 @@
   "pitch_not_found": "Te stalne lokacije ni bilo mogoče najti. Znova naložite stran.",
   "pitch_date_not_skipped": "Ta datum ni med izpuščenimi datumi te stalne lokacije.",
   "pitch_date_past": "Ta datum je že mimo.",
-  "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije."
+  "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije.",
+  "loyalty_reward_dish": "{n, plural, one {# stranka ima} two {# stranki imata} few {# stranke imajo} other {# strank ima}} ta artikel za nagrado. Namesto tega ga skrijte na jedilniku."
 }

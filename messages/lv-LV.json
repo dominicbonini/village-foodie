@@ -170,7 +170,30 @@
     "noteHeading": "Kādas vēlmes? <muted>— neobligāti</muted>",
     "notePlaceholder": "piem., bez sīpoliem, īpaši kraukšķīgs",
     "kitchenHeading": "Šajā virtuvē izmantotie alergēni",
-    "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu."
+    "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu.",
+    "loyalty": {
+      "cardTitle": "Zīmogu karte — {truck}",
+      "willEarn": "Saņemot šo pasūtījumu, jūs iegūsiet 1 zīmogu.",
+      "alreadyEarned": "Par šo apmeklējumu zīmogs jums jau ir piešķirts.",
+      "progressFree": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left}, un {dish} bez maksas",
+      "progressMoney": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} līdz {amount} atlaidei",
+      "progressOther": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} · Balva: {reward}",
+      "perVisit": "1 zīmogs par apmeklējumu",
+      "ready": "Jūsu balva ir gatava: {reward}",
+      "linked": "Jūsu zīmogu karte ir piesaistīta jūsu e-pastam. Konts nav vajadzīgs.",
+      "boxTitle": "Jums ir balva: {reward}",
+      "boxFrom": "No jūsu zīmogu kartes — {truck}",
+      "useIt": "Izmantot",
+      "soldOut": "{dish} ir izpārdots. Jūsu balva ir saglabāta nākamajai reizei.",
+      "promoClash": "Balvas nevar izmantot kopā ar promokodu.",
+      "rewardLine": "{reward} (zīmogu kartes balva)",
+      "chooseDish": "Izvēlieties jebkuru ēdienu līdz {price}",
+      "stampAlt": "Zīmogs",
+      "stampEmptyAlt": "Vēl nesaņemts zīmogs",
+      "remove": "Noņemt",
+      "addApple": "Pievienot Apple Wallet",
+      "addGoogle": "Pievienot Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Plāni un funkcijas",
@@ -757,7 +780,9 @@
     "delivery_details": "Lūdzu, ievadiet savu adresi un tālruņa numuru.",
     "delivery_outside_address": "Atvainojiet, uz šo adresi mēs nepiegādājam.",
     "delivery_address_not_found": "Mēs neatradām šo adresi. Pārbaudiet to un mēģiniet vēlreiz.",
-    "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz."
+    "delivery_lookup_down_address": "Pašlaik nevaram pārbaudīt adreses. Drīz mēģiniet vēlreiz.",
+    "loyalty_reward_unavailable": "Jūsu balvu nevar izmantot šim pasūtījumam. Lūdzu, pārbaudiet pasūtījumu un mēģiniet vēlreiz.",
+    "loyalty_promo_clash": "Balvas nevar izmantot kopā ar promokodu."
   },
   "deals": {
     "back": "← Atpakaļ",
@@ -982,7 +1007,8 @@
       "subject": "Pasūtījums #{id} mainīts",
       "subjectSlotMoved": "Jūsu pasūtījums #{id} ir mainīts"
     },
-    "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt."
+    "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt.",
+    "loyaltyLine": "{reward} (zīmogu kartes balva)"
   },
   "eventCard": {
     "live": "Norisinās",
@@ -1226,7 +1252,8 @@
     "printed": "izdrukāts {when}",
     "testId": "TESTS",
     "testName": "Testa čeks",
-    "testItem": "Testa čeks"
+    "testItem": "Testa čeks",
+    "loyaltySuffix": "{quantity}x {name} (BALVA)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Apmaksāts un izsniegts",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Nodokļi, maksas un dzeramnauda} tax_tip {Nodokļi un dzeramnauda} fees_tip {Maksas un dzeramnauda} fees {Maksas} other {Nodokļi un maksas}}",
-    "reverted": "Pasūtījuma #{id} izmaiņa atsaukta"
+    "reverted": "Pasūtījuma #{id} izmaiņa atsaukta",
+    "loyaltyBadge": "BALVA"
   },
   "addOrder": {
     "catClosed": "{cat}: šajā pasākumā slēgts tiešsaistes pasūtījumiem — klientiem paslēpts. Jūs joprojām varat to pievienot pasūtījumam uz vietas; jums lūgs to apstiprināt.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Šī pastāvīgā vieta netika atrasta. Pārlādējiet lapu.",
     "pitch_date_not_skipped": "Šis datums nav starp šīs pastāvīgās vietas izlaistajiem datumiem.",
     "pitch_date_past": "Šis datums jau ir pagājis.",
-    "pitch_date_after_end": "Šis datums ir pēc šīs pastāvīgās vietas pēdējā datuma."
+    "pitch_date_after_end": "Šis datums ir pēc šīs pastāvīgās vietas pēdējā datuma.",
+    "loyalty_reward_dish": "{n, plural, zero {# klientiem šis ēdiens ir} one {# klientam šis ēdiens ir} other {# klientiem šis ēdiens ir}} balva. Tā vietā paslēpiet to ēdienkartē."
   },
   "tradeArea": {
     "country_missing": "Izvēlieties valsti, kurā atrodas jūsu food truck.",
@@ -4078,7 +4107,8 @@
       "schedule": "Grafiks",
       "qrCode": "QR kods",
       "autoReplies": "Automātiskās atbildes",
-      "accountDeletion": "Konta dzēšana"
+      "accountDeletion": "Konta dzēšana",
+      "loyalty": "Lojalitāte"
     },
     "walkthrough": {
       "title": "Pirmo reizi HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Pēc tam, kad pasūtījums ir atzīmēts kā izsniegts vai piegādāts. Vēlu vakarā nekas netiek sūtīts: e-pasts gaida līdz rītam.",
       "limits": "Katram klientam jautā ne biežāk kā reizi 60 dienās, nekad par atceltiem vai atmaksātiem pasūtījumiem, un klients var atrakstīties jebkurā laikā.",
       "saveFailed": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+    },
+    "loyalty": {
+      "title": "Zīmogu karte",
+      "badge": "Pro un Neierobežots",
+      "subtitle": "Viens zīmogs par apmeklējumu. Klienti tos krāj ar savu e-pastu.",
+      "switchLabel": "Zīmogu karte ieslēgta vai izslēgta",
+      "locked": "Pieejams plānos “Pro” un “Neierobežots”",
+      "stampsLabel": "Zīmogi līdz balvai",
+      "stampsHelp": "Ja to mainīsiet, klientiem, kas jau sākuši krāt, saglabāsies viņu pašreizējais mērķis.",
+      "fewer": "Mazāk zīmogu",
+      "more": "Vairāk zīmogu",
+      "rewardLabel": "Balva",
+      "freeItem": "Bezmaksas pozīcija",
+      "moneyOff": "Naudas atlaide",
+      "pickDish": "Izvēlieties ēdienu",
+      "amountLabel": "Atlaides summa",
+      "customerText": "Ko redz klienti (aizpildīts jūsu vietā)",
+      "autoFree": "Bezmaksas {dish}",
+      "autoMoney": "{amount} atlaide",
+      "lastsLabel": "Balva derīga",
+      "months3": "3 mēnešus",
+      "months6": "6 mēnešus",
+      "months12": "12 mēnešus",
+      "noExpiry": "Bez termiņa",
+      "stampsShow": "Zīmogos redzams",
+      "yourLogo": "Jūsu logotips",
+      "moreIcons": "Vairāk",
+      "icon": {
+        "pizza": "Pica",
+        "burger": "Burgers",
+        "coffee": "Kafija",
+        "taco": "Tako",
+        "icecream": "Saldējums",
+        "noodles": "Nūdeles",
+        "cake": "Kūka",
+        "star": "Zvaigzne",
+        "heart": "Sirds",
+        "flame": "Liesma"
+      },
+      "logoFallback": "Jūsu logotips tik mazā izmērā neizskatās labi, tāpēc izmantojām ikonu. Varat to nomainīt.",
+      "previewTitle": "Ko redz klienti",
+      "previewNote": "Zīmogi tiek skaitīti no dienas, kad to ieslēdzat. Atcelti vai atmaksāti pasūtījumi netiek skaitīti. Izslēdzot jauni zīmogi vairs netiek piešķirti; jau iegūtās balvas joprojām var izmantot.",
+      "needReward": "Pirms zīmogu kartes ieslēgšanas izvēlieties balvu.",
+      "saved": "Zīmogu karte saglabāta",
+      "previewCardTitle": "Zīmogu karte — {truck}",
+      "previewFree": "Vēl {left}, un {dish} bez maksas",
+      "previewMoney": "Vēl {left} līdz {amount} atlaidei",
+      "previewOther": "Vēl {left} · Balva: {reward}",
+      "stampAlt": "Zīmogs",
+      "stampEmptyAlt": "Vēl nesaņemts zīmogs",
+      "saveFailed": "Zīmogu karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Piegāde",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Zīmogu kartes",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Jūsu valsts: {country}?",
     "link": "Skatīt vietējās cenas →",
     "close": "Aizvērt"
+  },
+  "emailLoyalty": {
+    "subject": "Jūsu balva no food truck {truck} ir gatava",
+    "body": "Jums ir piešķirta balva: {reward}. Tā būs pieejama nākamreiz, kad pasūtīsiet ar šo e-pastu.",
+    "useBy": "Izmantojiet līdz {date}."
+  },
+  "walletPass": {
+    "stamps": "ZĪMOGI",
+    "stampsValue": "{n} no {target}",
+    "reward": "BALVA",
+    "toGo": "ATLIKUŠI",
+    "toGoValue": "vēl {left}",
+    "ready": "GATAVA",
+    "useBy": "izmantot līdz {date}",
+    "readyNoExpiry": "gatava lietošanai"
   }
 }

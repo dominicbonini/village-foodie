@@ -169,5 +169,28 @@
   "noteHeading": "Pageidavimai? <muted>— neprivaloma</muted>",
   "notePlaceholder": "pvz., be svogūnų, traškiau",
   "kitchenHeading": "Šioje virtuvėje naudojami alergenai",
-  "kitchenNote": "Prie kiekvieno patiekalo nurodyti jo recepto alergenai. Negalime garantuoti, kad patiekaluose nėra alergenų pėdsakų."
+  "kitchenNote": "Prie kiekvieno patiekalo nurodyti jo recepto alergenai. Negalime garantuoti, kad patiekaluose nėra alergenų pėdsakų.",
+  "loyalty": {
+    "cardTitle": "Antspaudų kortelė — {truck}",
+    "willEarn": "Atsiėmę šį užsakymą gausite 1 antspaudą.",
+    "alreadyEarned": "Už šį apsilankymą antspaudą jau gavote.",
+    "progressFree": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} ir {dish} nemokamai",
+    "progressMoney": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} iki {amount} nuolaidos",
+    "progressOther": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} · Dovana: {reward}",
+    "perVisit": "1 antspaudas už apsilankymą",
+    "ready": "Jūsų dovana paruošta: {reward}",
+    "linked": "Jūsų antspaudų kortelė susieta su jūsų el. paštu. Paskyros nereikia.",
+    "boxTitle": "Turite dovaną: {reward}",
+    "boxFrom": "Iš jūsų antspaudų kortelės — {truck}",
+    "useIt": "Panaudoti",
+    "soldOut": "{dish} išparduota. Jūsų dovana išsaugota kitam kartui.",
+    "promoClash": "Dovanų negalima naudoti kartu su nuolaidos kodu.",
+    "rewardLine": "{reward} (antspaudų kortelės dovana)",
+    "chooseDish": "Pasirinkite bet kurį patiekalą iki {price}",
+    "stampAlt": "Antspaudas",
+    "stampEmptyAlt": "Dar negautas antspaudas",
+    "remove": "Pašalinti",
+    "addApple": "Pridėti prie Apple Wallet",
+    "addGoogle": "Pridėti prie Google Wallet"
+  }
 }

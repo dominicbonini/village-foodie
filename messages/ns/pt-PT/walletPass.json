@@ -1,0 +1,10 @@
+{
+  "stamps": "CARIMBOS",
+  "stampsValue": "{n} de {target}",
+  "reward": "RECOMPENSA",
+  "toGo": "FALTAM",
+  "toGoValue": "mais {left}",
+  "ready": "PRONTA",
+  "useBy": "use até {date}",
+  "readyNoExpiry": "pronta para usar"
+}

@@ -170,7 +170,30 @@
     "noteHeading": "Alguna petició? <muted>— opcional</muted>",
     "notePlaceholder": "p. ex. sense ceba, ben cruixent",
     "kitchenHeading": "Al·lèrgens que es manipulen en aquesta cuina",
-    "kitchenNote": "Cada plat mostra els al·lèrgens de la seva recepta. No podem garantir que cap plat estigui lliure de traces."
+    "kitchenNote": "Cada plat mostra els al·lèrgens de la seva recepta. No podem garantir que cap plat estigui lliure de traces.",
+    "loyalty": {
+      "cardTitle": "Targeta de segells — {truck}",
+      "willEarn": "Guanyaràs 1 segell quan recullis aquesta comanda.",
+      "alreadyEarned": "Ja tens un segell per aquesta visita.",
+      "progressFree": "{n, plural, one {# segell} other {# segells}} · {left} més per a {dish} gratis",
+      "progressMoney": "{n, plural, one {# segell} other {# segells}} · {left} més per a {amount} de descompte",
+      "progressOther": "{n, plural, one {# segell} other {# segells}} · {left} més · Premi: {reward}",
+      "perVisit": "1 segell per visita",
+      "ready": "El teu premi ja és a punt: {reward}",
+      "linked": "La teva targeta de segells està vinculada al teu correu electrònic. No cal cap compte.",
+      "boxTitle": "Tens un premi: {reward}",
+      "boxFrom": "De la teva targeta de segells — {truck}",
+      "useIt": "Fes-lo servir",
+      "soldOut": "S’ha esgotat: {dish}. El teu premi es guarda per a la propera vegada.",
+      "promoClash": "Els premis no es poden fer servir amb un codi promocional.",
+      "rewardLine": "{reward} (premi de la targeta de segells)",
+      "chooseDish": "Tria qualsevol plat de fins a {price}",
+      "stampAlt": "Segell",
+      "stampEmptyAlt": "Segell pendent",
+      "remove": "Elimina",
+      "addApple": "Afegeix a Apple Wallet",
+      "addGoogle": "Afegeix a Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Plans i funcions",
@@ -757,7 +780,9 @@
     "delivery_details": "Omple la teva adreça i el teu número de telèfon.",
     "delivery_outside_address": "Ho sentim, no fem enviaments a aquesta adreça.",
     "delivery_address_not_found": "No hem trobat aquesta adreça. Comprova-la i torna-ho a provar.",
-    "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona."
+    "delivery_lookup_down_address": "Ara mateix no podem comprovar adreces. Torna-ho a provar d’aquí a una estona.",
+    "loyalty_reward_unavailable": "El teu premi no es pot fer servir en aquesta comanda. Revisa la comanda i torna-ho a provar.",
+    "loyalty_promo_clash": "Els premis no es poden fer servir amb un codi promocional."
   },
   "deals": {
     "back": "← Enrere",
@@ -982,7 +1007,8 @@
       "subject": "Comanda #{id} actualitzada",
       "subjectSlotMoved": "S’ha actualitzat la teva comanda #{id}"
     },
-    "offlineRejectReason": "El vehicle ha perdut la connexió a internet, així que aquesta comanda no s’ha pogut confirmar."
+    "offlineRejectReason": "El vehicle ha perdut la connexió a internet, així que aquesta comanda no s’ha pogut confirmar.",
+    "loyaltyLine": "{reward} (premi de la targeta de segells)"
   },
   "eventCard": {
     "live": "En curs",
@@ -1226,7 +1252,8 @@
     "printed": "imprès {when}",
     "testId": "PROVA",
     "testName": "Tiquet de prova",
-    "testItem": "Tiquet de prova"
+    "testItem": "Tiquet de prova",
+    "loyaltySuffix": "{quantity}x {name} (FIDELITAT)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Marca com a pagada i recollida",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Impostos, comissions i propina} tax_tip {Impostos i propina} fees_tip {Comissions i propina} fees {Comissions} other {Impostos i comissions}}",
-    "reverted": "S’ha desfet el canvi de la comanda #{id}"
+    "reverted": "S’ha desfet el canvi de la comanda #{id}",
+    "loyaltyBadge": "FIDELITAT"
   },
   "addOrder": {
     "catClosed": "Categoria tancada per a les comandes en línia en aquest esdeveniment: {cat}. Els clients no la veuen. Encara pots afegir-ne productes per a una comanda presencial; et demanarem que ho confirmis.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "No s’ha trobat aquesta parada habitual. Torna a carregar la pàgina.",
     "pitch_date_not_skipped": "Aquesta data no és una de les dates omeses d’aquesta parada habitual.",
     "pitch_date_past": "Aquesta data ja ha passat.",
-    "pitch_date_after_end": "Aquesta data és posterior a l’última data d’aquesta parada habitual."
+    "pitch_date_after_end": "Aquesta data és posterior a l’última data d’aquesta parada habitual.",
+    "loyalty_reward_dish": "{n, plural, one {# client té} other {# clients tenen}} aquest plat com a premi. En lloc d’això, amaga’l de la carta."
   },
   "tradeArea": {
     "country_missing": "Tria el país on té la base el teu food truck.",
@@ -4078,7 +4107,8 @@
       "schedule": "Calendari",
       "qrCode": "Codi QR",
       "autoReplies": "Respostes automàtiques",
-      "accountDeletion": "Supressió del compte"
+      "accountDeletion": "Supressió del compte",
+      "loyalty": "Fidelitat"
     },
     "walkthrough": {
       "title": "Ets nou a HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Després que la comanda es marqui com a recollida o lliurada. A altes hores de la nit no s’envia res: s’espera fins al matí.",
       "limits": "A cada client se li demana com a màxim un cop cada 60 dies, mai per comandes cancel·lades o reemborsades, i pot donar-se de baixa en qualsevol moment.",
       "saveFailed": "No s’ha pogut desar. Torna-ho a provar."
+    },
+    "loyalty": {
+      "title": "Targeta de segells",
+      "badge": "Pro i Il·limitat",
+      "subtitle": "Un segell per visita. Els clients els acumulen amb el seu correu electrònic.",
+      "switchLabel": "Activa o desactiva la targeta de segells",
+      "locked": "Disponible als plans Pro i Il·limitat",
+      "stampsLabel": "Segells per a un premi",
+      "stampsHelp": "Si ho canvies, els clients que ja han començat mantenen el seu objectiu actual.",
+      "fewer": "Menys segells",
+      "more": "Més segells",
+      "rewardLabel": "Premi",
+      "freeItem": "Un producte gratis",
+      "moneyOff": "Descompte en diners",
+      "pickDish": "Tria un plat",
+      "amountLabel": "Import del descompte",
+      "customerText": "El que veuen els clients (emplenat automàticament)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "{amount} de descompte",
+      "lastsLabel": "Durada del premi",
+      "months3": "3 mesos",
+      "months6": "6 mesos",
+      "months12": "12 mesos",
+      "noExpiry": "Sense caducitat",
+      "stampsShow": "Què mostren els segells",
+      "yourLogo": "El teu logotip",
+      "moreIcons": "Més",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Hamburguesa",
+        "coffee": "Cafè",
+        "taco": "Taco",
+        "icecream": "Gelat",
+        "noodles": "Fideus",
+        "cake": "Pastís",
+        "star": "Estrella",
+        "heart": "Cor",
+        "flame": "Flama"
+      },
+      "logoFallback": "El teu logotip no es veu bé tan petit, així que hem fet servir una icona. La pots canviar.",
+      "previewTitle": "El que veuen els clients",
+      "previewNote": "Els segells compten des del dia que l’activis. Les comandes cancel·lades o retornades no compten. Si la desactives, no es donen segells nous; els premis ja guanyats es poden continuar fent servir.",
+      "needReward": "Tria un premi abans d’activar la targeta de segells.",
+      "saved": "S’ha desat la targeta de segells",
+      "previewCardTitle": "Targeta de segells — {truck}",
+      "previewFree": "{left} més per a {dish} gratis",
+      "previewMoney": "{left} més per a {amount} de descompte",
+      "previewOther": "{left} més · Premi: {reward}",
+      "stampAlt": "Segell",
+      "stampEmptyAlt": "Segell pendent",
+      "saveFailed": "No s’ha pogut desar la targeta de segells. Torna-ho a provar."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Les comandes a domicili",
         "many": "yes"
+      },
+      "loyalty": {
+        "name": "Les targetes de segells",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "El teu país: {country}?",
     "link": "Mira els preus locals →",
     "close": "Tanca"
+  },
+  "emailLoyalty": {
+    "subject": "El teu premi del food truck {truck} ja és a punt",
+    "body": "Has guanyat: {reward}. El tindràs a punt la propera vegada que facis una comanda amb aquest correu electrònic.",
+    "useBy": "Fes-lo servir abans del {date}."
+  },
+  "walletPass": {
+    "stamps": "SEGELLS",
+    "stampsValue": "{n} de {target}",
+    "reward": "PREMI",
+    "toGo": "FALTEN",
+    "toGoValue": "{left} més",
+    "ready": "A PUNT",
+    "useBy": "fes-lo servir fins al {date}",
+    "readyNoExpiry": "a punt per fer servir"
   }
 }

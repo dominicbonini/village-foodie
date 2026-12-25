@@ -121,6 +121,10 @@
     "delivery": {
       "name": "التوصيل",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "بطاقات الأختام",
+      "many": "yes"
     }
   }
 }

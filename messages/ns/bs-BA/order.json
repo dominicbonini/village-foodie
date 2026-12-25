@@ -169,5 +169,28 @@
   "noteHeading": "Imate li posebne želje? <muted>— neobavezno</muted>",
   "notePlaceholder": "npr. bez luka, dodatno hrskavo",
   "kitchenHeading": "Alergeni s kojima se radi u ovoj kuhinji",
-  "kitchenNote": "Uz svako jelo su navedeni alergeni iz njegovog recepta. Ne možemo garantovati da nijedno jelo ne sadrži tragove."
+  "kitchenNote": "Uz svako jelo su navedeni alergeni iz njegovog recepta. Ne možemo garantovati da nijedno jelo ne sadrži tragove.",
+  "loyalty": {
+    "cardTitle": "Kartica s pečatima — {truck}",
+    "willEarn": "Dobit ćete 1 pečat kada preuzmete ovu narudžbu.",
+    "alreadyEarned": "Već ste dobili pečat za ovu posjetu.",
+    "progressFree": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} do besplatnog jela: {dish}",
+    "progressMoney": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} do popusta od {amount}",
+    "progressOther": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} · Nagrada: {reward}",
+    "perVisit": "1 pečat po posjeti",
+    "ready": "Vaša nagrada je spremna: {reward}",
+    "linked": "Vaša kartica s pečatima povezana je s vašim e-mailom. Račun nije potreban.",
+    "boxTitle": "Imate nagradu: {reward}",
+    "boxFrom": "S vaše kartice s pečatima — {truck}",
+    "useIt": "Iskoristi",
+    "soldOut": "Artikal {dish} je rasprodan. Vaša nagrada je sačuvana za sljedeći put.",
+    "promoClash": "Nagrade se ne mogu koristiti uz promo kod.",
+    "rewardLine": "{reward} (nagrada s kartice s pečatima)",
+    "chooseDish": "Odaberite bilo koje jelo do {price}",
+    "stampAlt": "Pečat",
+    "stampEmptyAlt": "Preostali pečat",
+    "remove": "Ukloni",
+    "addApple": "Dodaj u Apple Wallet",
+    "addGoogle": "Dodaj u Google Wallet"
+  }
 }

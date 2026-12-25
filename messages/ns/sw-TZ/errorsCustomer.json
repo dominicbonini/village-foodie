@@ -45,5 +45,7 @@
   "delivery_details": "Tafadhali jaza anwani yako na namba yako ya simu.",
   "delivery_outside_address": "Samahani, hatusafirishi kwenda anwani hii.",
   "delivery_address_not_found": "Hatukuipata anwani hiyo. Ikague kisha ujaribu tena.",
-  "delivery_lookup_down_address": "Hatuwezi kukagua anwani kwa sasa. Jaribu tena baada ya muda mfupi."
+  "delivery_lookup_down_address": "Hatuwezi kukagua anwani kwa sasa. Jaribu tena baada ya muda mfupi.",
+  "loyalty_reward_unavailable": "Zawadi yako haiwezi kutumika kwenye oda hii. Tafadhali angalia oda yako kisha ujaribu tena.",
+  "loyalty_promo_clash": "Zawadi haziwezi kutumika pamoja na msimbo wa punguzo."
 }

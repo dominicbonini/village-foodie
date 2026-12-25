@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Doručení",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Věrnostní karty",
+      "many": "yes"
     }
   }
 }

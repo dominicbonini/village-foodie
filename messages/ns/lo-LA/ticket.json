@@ -21,5 +21,6 @@
   "printed": "ພິມ: {when}",
   "testId": "ທົດສອບ",
   "testName": "ໃບອໍເດີ້ທົດສອບ",
-  "testItem": "ໃບອໍເດີ້ທົດສອບ"
+  "testItem": "ໃບອໍເດີ້ທົດສອບ",
+  "loyaltySuffix": "{quantity}x {name} (ລາງວັນ)"
 }

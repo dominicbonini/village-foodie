@@ -26,5 +26,14 @@
     "findFailed": "No se pudo buscar en Google en este momento. Inténtalo de nuevo o pega tu enlace.",
     "findBusy": "Demasiadas búsquedas en este momento. Inténtalo de nuevo en unos minutos.",
     "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
+  },
+  "loyalty": {
+    "pickDish": "Elige un platillo",
+    "stampsHelp": "Si lo cambias, los clientes que ya empezaron mantienen su objetivo actual.",
+    "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Puedes cambiarlo.",
+    "saveFailed": "No se pudo guardar la tarjeta de sellos. Inténtalo de nuevo.",
+    "icon": {
+      "cake": "Pastel"
+    }
   }
 }

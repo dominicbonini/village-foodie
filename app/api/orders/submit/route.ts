@@ -62,6 +62,7 @@ import { eventKitchenCapacity, placeOrderInSlotLocked } from '@/lib/orders/place
 import { resolveIntervalsFor } from '@/lib/slot-interval'
 // ── PHASE 2b: the card fork. See the block just above the event lock in POST. ──────────────────────
 import { newOrderKey, createOrderDraft, getOrderDraft, markAuthorizationCancelled } from '@/lib/payments/order-drafts'
+import { resolveCheckoutReward, finaliseRedemption, LOYALTY_LINE_FIELDS } from '@/lib/loyalty/checkout'   // loyalty-2
 import { authorizeDraft, cancelAuthorization, stripeAccountForTruck } from '@/lib/payments/authorize'
 import { captureOnConfirmation } from '@/lib/payments/capture'
 import { writeCookingReservation, writeReservationRecord } from '@/lib/orders/cooking-reservation'
@@ -248,6 +249,9 @@ export async function POST(req: NextRequest) {
       total,
       notes,
       upsellEvents,
+      // loyalty-2 (25 December 2026): `{ use: true, dish?, ref }` — "use my stamp card reward". An intent only: the reward, its dish
+      // and its value are decided by lib/loyalty/checkout.ts from the customer's own card, never from this body.
+      loyaltyReward,
       // ── 🔴 THE ONLY CONFIRMATION VALUE THE SERVER CANNOT COMPUTE ────────────────────────────────
       // The "Around HH:MM" estimate the customer was SHOWN before pressing Place order. It is derived
       // in the BROWSER from the slots fetch (`backwardAsap || asapSlot || customerAsapTime`) and there
@@ -466,7 +470,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const orderLines = normaliseOrderLines(items, deals)
+    // ── loyalty-2: A STAMP CARD REWARD (lib/loyalty/checkout.ts). Decided from the customer's own card and CLAIMED for this checkout
+    // before anything is booked; refused with its own sentence (a promo code, or no reward ready). A free dish is one more ORDINARY
+    // line (at 0), so the stock and closed-category guards below count it like any other.
+    const rewardDecision = await resolveCheckoutReward({ db: supabase, req, truck: { id: resolvedTruckId, currency: truck.currency ?? null },
+      email: customerEmail, discountCode, request: loyaltyReward })
+    if (!rewardDecision.ok) {
+      return NextResponse.json(customerErrorBody(locale, rewardDecision.code, {}, { loyalty: true }), { status: 409 })
+    }
+    const appliedReward = rewardDecision.reward
+    const orderLines = normaliseOrderLines(appliedReward?.freeLine ? [...(items || []), appliedReward.freeLine] : items, deals)
     /* 🔴 `catConfigs` IS NO LONGER BUILT HERE — IT IS BUILT ONCE THE VAN IS KNOWN. Prep, batch and
      * "counts toward capacity" are PER-VAN settings now, and this point in the route is before
      * `eventRow` is resolved (below), so the van is not yet known. Its ONLY consumer is
@@ -531,6 +544,8 @@ export async function POST(req: NextRequest) {
         .single()
       discountCodeData = data
     }
+    // loyalty-2: a money-off reward is a fixed discount (a promo code was refused above, so there is never both).
+    if (appliedReward?.discount) discountCodeData = appliedReward.discount as typeof discountCodeData
 
     // ── 🔴 SERVER-AUTHORITATIVE PRICING. THE CLIENT'S MONEY FIELDS DECIDE NOTHING. ─────────────────
     // What arrives in `items` / `deals` says WHAT was selected — dish name, modifier names, quantity,
@@ -569,6 +584,8 @@ export async function POST(req: NextRequest) {
        * someone has to remember. */
       delete copy.menu_price
       delete copy.price_basis
+      // loyalty-2: a reward line is the server's to write (below), never the customer's.
+      for (const k of LOYALTY_LINE_FIELDS) delete (copy as Record<string, unknown>)[k]
       return copy
     })
     // ── 🔴 THIS RUNS BEFORE THE STOCK GUARD, AND THAT IS ONLY SAFE FOR ONE REASON. ────────────────
@@ -753,6 +770,8 @@ export async function POST(req: NextRequest) {
           if (menu === undefined || basis === undefined) return line
           return { ...line, menu_price: menu, price_basis: basis }
         })
+    // loyalty-2: the free dish, appended AFTER pricing (it is not priced from the menu: it is 0 by the reward).
+    if (appliedReward?.freeLine) pricedItems = [...pricedItems, appliedReward.freeLine]
     let pricedDeals = repriced.deals
     // 🔴 FOOD AFTER THE DISCOUNT, in minor units — the base every Phase 3 charge is computed on, and the
     // stored food_minor. The GRAND total (serverTotalMinor) is decided below, once the event is known.
@@ -904,6 +923,12 @@ export async function POST(req: NextRequest) {
     // `total` (major units) is derived from it, so the two are the same number by construction.
     const serverTotalMinor = charges.totalMinor
     const serverTotal = fromMinor(serverTotalMinor, truck.currency)
+    // loyalty-2: a card can't be charged nothing — an order the reward makes wholly free can't go by card (pay at the truck, or add
+    // something). The claim is released so the reward is free again at once.
+    if (appliedReward && payByCard === true && serverTotalMinor <= 0) {
+      try { await supabase.rpc('loyalty_release_claim', { p_reward_id: appliedReward.rewardId, p_ref: appliedReward.ref }) } catch { /* it lapses in 30 minutes */ }
+      return NextResponse.json(customerErrorBody(locale, 'loyalty_reward_unavailable', {}, { loyalty: true }), { status: 409 })
+    }
 
     // ── Required-modifier completeness guard (A2, safety net) ──────────────────────────────
     // Belt-and-braces BEHIND the order modals: reject if a standalone line is missing a required
@@ -1137,7 +1162,7 @@ export async function POST(req: NextRequest) {
         items:         pricedItems,
         deals:         deals ? pricedDeals : null,
         notes:         notes ?? null,
-        discountCode:  discountCode ?? null,
+        discountCode:  appliedReward?.discountCode ?? discountCode ?? null,
         asapEstimate:  typeof asapEstimate === 'string' && asapEstimate.trim() ? asapEstimate.trim() : null,
         upsellEvents:  upsellEvents ?? null,
         subtotal:      serverSubtotal,
@@ -1427,7 +1452,7 @@ export async function POST(req: NextRequest) {
         // `deals ? … : null` and NOT `?? null` — an empty array must keep storing as [], exactly as
         // `deals ?? null` did, because [] ?? null is []. Only a null/absent deals array stores null.
         deals:          deals ? pricedDeals : null,
-        discount_code:  discountCode ?? null,
+        discount_code:  appliedReward?.discountCode ?? discountCode ?? null,
         subtotal:       serverSubtotal,
         discount_amt:   serverDiscountAmt,
         total:          serverTotal,
@@ -1480,6 +1505,8 @@ export async function POST(req: NextRequest) {
     if (!order) {
       return NextResponse.json(customerErrorBody(locale, 'save_failed'), { status: 500 })
     }
+    // loyalty-2: the reward this order used is redeemed against it now (the card path does this when the paid draft is promoted).
+    if (appliedReward) await finaliseRedemption(supabase, String(order.order_key), [appliedReward.freeLine].filter(Boolean), appliedReward.discountCode)
     // france-records-1: the placement (pay at the truck), in action_audit_log — after the event lock is released, so it never
     // lengthens it; best-effort, never stops the order.
     await logOrderEvent(supabase, { action: 'order_placed', truckId: resolvedTruckId, orderKey: String(order.order_key), after: placedForAudit,

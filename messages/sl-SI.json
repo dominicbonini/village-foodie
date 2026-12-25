@@ -170,7 +170,30 @@
     "noteHeading": "Imate posebne želje? <muted>— neobvezno</muted>",
     "notePlaceholder": "npr. brez čebule, bolj hrustljavo",
     "kitchenHeading": "Alergeni, ki se uporabljajo v tej kuhinji",
-    "kitchenNote": "Pri vsaki jedi so navedeni alergeni iz njenega recepta. Ne moremo zagotoviti, da nobena jed ne vsebuje sledi."
+    "kitchenNote": "Pri vsaki jedi so navedeni alergeni iz njenega recepta. Ne moremo zagotoviti, da nobena jed ne vsebuje sledi.",
+    "loyalty": {
+      "cardTitle": "Kartica zvestobe — {truck}",
+      "willEarn": "Ko prevzamete to naročilo, dobite 1 žig.",
+      "alreadyEarned": "Za ta obisk ste žig že dobili.",
+      "progressFree": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} in {dish} dobite brezplačno",
+      "progressMoney": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} in dobite {amount} popusta",
+      "progressOther": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} · Nagrada: {reward}",
+      "perVisit": "1 žig na obisk",
+      "ready": "Vaša nagrada je pripravljena: {reward}",
+      "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom. Račun ni potreben.",
+      "boxTitle": "Imate nagrado: {reward}",
+      "boxFrom": "Z vaše kartice zvestobe food trucka {truck}",
+      "useIt": "Uporabi",
+      "soldOut": "{dish}: razprodano. Vaša nagrada ostane shranjena za naslednjič.",
+      "promoClash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo.",
+      "rewardLine": "{reward} (nagrada s kartice zvestobe)",
+      "chooseDish": "Izberite katero koli jed do {price}",
+      "stampAlt": "Žig",
+      "stampEmptyAlt": "Manjkajoči žig",
+      "remove": "Odstrani",
+      "addApple": "Dodaj v Apple Wallet",
+      "addGoogle": "Dodaj v Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Paketi in funkcije",
@@ -757,7 +780,9 @@
     "delivery_details": "Vpišite naslov in telefonsko številko.",
     "delivery_outside_address": "Žal na ta naslov ne dostavljamo.",
     "delivery_address_not_found": "Tega naslova nismo našli. Preverite ga in poskusite znova.",
-    "delivery_lookup_down_address": "Naslovov trenutno ne moremo preveriti. Poskusite znova čez nekaj časa."
+    "delivery_lookup_down_address": "Naslovov trenutno ne moremo preveriti. Poskusite znova čez nekaj časa.",
+    "loyalty_reward_unavailable": "Vaše nagrade pri tem naročilu ni mogoče uporabiti. Preverite naročilo in poskusite znova.",
+    "loyalty_promo_clash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo."
   },
   "deals": {
     "back": "← Nazaj",
@@ -982,7 +1007,8 @@
       "subject": "Naročilo #{id} posodobljeno",
       "subjectSlotMoved": "Vaše naročilo #{id} je bilo posodobljeno"
     },
-    "offlineRejectReason": "Food truck je izgubil internetno povezavo, zato tega naročila ni bilo mogoče potrditi."
+    "offlineRejectReason": "Food truck je izgubil internetno povezavo, zato tega naročila ni bilo mogoče potrditi.",
+    "loyaltyLine": "{reward} (nagrada s kartice zvestobe)"
   },
   "eventCard": {
     "live": "V teku",
@@ -1226,7 +1252,8 @@
     "printed": "natisnjeno {when}",
     "testId": "TEST",
     "testName": "Testni listek",
-    "testItem": "Testni listek"
+    "testItem": "Testni listek",
+    "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Plačano in prevzeto",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Davek, pristojbine in napitnina} tax_tip {Davek in napitnina} fees_tip {Pristojbine in napitnina} fees {Pristojbine} other {Davek in pristojbine}}",
-    "reverted": "Naročilo #{id}: razveljavljeno"
+    "reverted": "Naročilo #{id}: razveljavljeno",
+    "loyaltyBadge": "ZVESTOBA"
   },
   "addOrder": {
     "catClosed": "Kategorija {cat} je za ta dogodek zaprta za spletna naročila — strankam je skrita. Za naročilo na mestu jo lahko še vedno dodate; pozvani boste k potrditvi.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Te stalne lokacije ni bilo mogoče najti. Znova naložite stran.",
     "pitch_date_not_skipped": "Ta datum ni med izpuščenimi datumi te stalne lokacije.",
     "pitch_date_past": "Ta datum je že mimo.",
-    "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije."
+    "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije.",
+    "loyalty_reward_dish": "{n, plural, one {# stranka ima} two {# stranki imata} few {# stranke imajo} other {# strank ima}} ta artikel za nagrado. Namesto tega ga skrijte na jedilniku."
   },
   "tradeArea": {
     "country_missing": "Izberite državo, v kateri ima vaš food truck sedež.",
@@ -4078,7 +4107,8 @@
       "schedule": "Urnik",
       "qrCode": "QR koda",
       "autoReplies": "Samodejni odgovori",
-      "accountDeletion": "Izbris računa"
+      "accountDeletion": "Izbris računa",
+      "loyalty": "Program zvestobe"
     },
     "walkthrough": {
       "title": "Prvič uporabljate HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Ko je naročilo označeno kot prevzeto ali dostavljeno. Pozno ponoči se nič ne pošlje: sporočilo počaka do jutra.",
       "limits": "Vsako stranko prosimo največ enkrat na 60 dni, nikoli za preklicana ali vrnjena naročila, odjavi pa se lahko kadar koli.",
       "saveFailed": "Shranjevanje ni uspelo. Poskusite znova."
+    },
+    "loyalty": {
+      "title": "Kartica zvestobe",
+      "badge": "Pro in Neomejeno",
+      "subtitle": "En žig na obisk. Stranke jih zbirajo s svojim e-poštnim naslovom.",
+      "switchLabel": "Vklop ali izklop kartice zvestobe",
+      "locked": "Na voljo v paketih Pro in Neomejeno",
+      "stampsLabel": "Število žigov za nagrado",
+      "stampsHelp": "Če to spremenite, stranke, ki že zbirajo, obdržijo svoj trenutni cilj.",
+      "fewer": "Manj žigov",
+      "more": "Več žigov",
+      "rewardLabel": "Nagrada",
+      "freeItem": "Brezplačen artikel",
+      "moneyOff": "Popust v denarju",
+      "pickDish": "Izberite jed",
+      "amountLabel": "Znesek popusta",
+      "customerText": "Kaj vidijo stranke (izpolnjeno namesto vas)",
+      "autoFree": "{dish} brezplačno",
+      "autoMoney": "{amount} popusta",
+      "lastsLabel": "Veljavnost nagrade",
+      "months3": "3 mesece",
+      "months6": "6 mesecev",
+      "months12": "12 mesecev",
+      "noExpiry": "Brez poteka",
+      "stampsShow": "Motiv žigov",
+      "yourLogo": "Vaš logotip",
+      "moreIcons": "Več",
+      "icon": {
+        "pizza": "Pica",
+        "burger": "Burger",
+        "coffee": "Kava",
+        "taco": "Taco",
+        "icecream": "Sladoled",
+        "noodles": "Rezanci",
+        "cake": "Torta",
+        "star": "Zvezda",
+        "heart": "Srce",
+        "flame": "Plamen"
+      },
+      "logoFallback": "Vaš logotip v tako majhni velikosti ni dobro viden, zato smo uporabili ikono. Lahko jo zamenjate.",
+      "previewTitle": "Kaj vidijo stranke",
+      "previewNote": "Žigi se štejejo od dneva, ko kartico vklopite. Preklicana ali vrnjena naročila se ne štejejo. Ko jo izklopite, novih žigov ni več; že pridobljene nagrade je še vedno mogoče uporabiti.",
+      "needReward": "Preden vklopite kartico zvestobe, izberite nagrado.",
+      "saved": "Kartica zvestobe je shranjena",
+      "previewCardTitle": "Kartica zvestobe — {truck}",
+      "previewFree": "Še {left} in {dish} dobite brezplačno",
+      "previewMoney": "Še {left} in dobite {amount} popusta",
+      "previewOther": "Še {left} · Nagrada: {reward}",
+      "stampAlt": "Žig",
+      "stampEmptyAlt": "Manjkajoči žig",
+      "saveFailed": "Kartice zvestobe ni bilo mogoče shraniti. Poskusite znova."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Dostava",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Kartice zvestobe",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Vaša država: {country}?",
     "link": "Oglejte si lokalne cene →",
     "close": "Zapri"
+  },
+  "emailLoyalty": {
+    "subject": "Vaša nagrada food trucka {truck} je pripravljena",
+    "body": "Prislužili ste si: {reward}. Čakala vas bo, ko boste naslednjič naročili s tem e-poštnim naslovom.",
+    "useBy": "Velja do {date}."
+  },
+  "walletPass": {
+    "stamps": "ŽIGI",
+    "stampsValue": "{n} od {target}",
+    "reward": "NAGRADA",
+    "toGo": "ŠE MANJKA",
+    "toGoValue": "še {left}",
+    "ready": "PRIPRAVLJENO",
+    "useBy": "velja do {date}",
+    "readyNoExpiry": "pripravljena za uporabo"
   }
 }

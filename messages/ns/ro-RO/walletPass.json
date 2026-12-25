@@ -1,0 +1,10 @@
+{
+  "stamps": "ȘTAMPILE",
+  "stampsValue": "{n} din {target}",
+  "reward": "RECOMPENSĂ",
+  "toGo": "RĂMASE",
+  "toGoValue": "încă {left}",
+  "ready": "GATA",
+  "useBy": "valabilă până la {date}",
+  "readyNoExpiry": "gata de folosit"
+}

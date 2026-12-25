@@ -135,5 +135,6 @@
     "subject": "Narudžba #{id} je izmijenjena",
     "subjectSlotMoved": "Vaša je narudžba #{id} izmijenjena"
   },
-  "offlineRejectReason": "Food truck je izgubio internetsku vezu, pa ova narudžba nije mogla biti potvrđena."
+  "offlineRejectReason": "Food truck je izgubio internetsku vezu, pa ova narudžba nije mogla biti potvrđena.",
+  "loyaltyLine": "{reward} (nagrada s kartice s pečatima)"
 }

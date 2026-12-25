@@ -21,5 +21,6 @@
   "printed": "vytištěno {when}",
   "testId": "TEST",
   "testName": "Testovací lístek",
-  "testItem": "Testovací lístek"
+  "testItem": "Testovací lístek",
+  "loyaltySuffix": "{quantity}x {name} (VĚRNOST)"
 }

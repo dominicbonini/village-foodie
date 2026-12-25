@@ -1,0 +1,10 @@
+{
+  "stamps": "STAMPS",
+  "stampsValue": "{n} of {target}",
+  "reward": "REWARD",
+  "toGo": "TO GO",
+  "toGoValue": "{left} more",
+  "ready": "READY",
+  "useBy": "use by {date}",
+  "readyNoExpiry": "ready to use"
+}

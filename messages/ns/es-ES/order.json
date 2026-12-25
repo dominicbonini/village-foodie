@@ -169,5 +169,28 @@
   "noteHeading": "¿Alguna petición? <muted>(opcional)</muted>",
   "notePlaceholder": "p. ej. sin cebolla, extra crujiente",
   "kitchenHeading": "Alérgenos que se usan en esta cocina",
-  "kitchenNote": "Cada plato muestra los alérgenos de su receta. No podemos garantizar que ningún plato esté libre de trazas."
+  "kitchenNote": "Cada plato muestra los alérgenos de su receta. No podemos garantizar que ningún plato esté libre de trazas.",
+  "loyalty": {
+    "cardTitle": "Tarjeta de sellos de {truck}",
+    "willEarn": "Conseguirás 1 sello cuando recojas este pedido.",
+    "alreadyEarned": "Ya tienes un sello por esta visita.",
+    "progressFree": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} para {dish} gratis",
+    "progressMoney": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} para {amount} de descuento",
+    "progressOther": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} · Premio: {reward}",
+    "perVisit": "1 sello por visita",
+    "ready": "Tu premio está listo: {reward}",
+    "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitas cuenta.",
+    "boxTitle": "Tienes un premio: {reward}",
+    "boxFrom": "De tu tarjeta de sellos de {truck}",
+    "useIt": "Usarlo",
+    "soldOut": "{dish} se ha agotado. Guardamos tu premio para la próxima vez.",
+    "promoClash": "Los premios no se pueden usar con un código promocional.",
+    "rewardLine": "{reward} (premio de la tarjeta de sellos)",
+    "chooseDish": "Elige cualquier plato de hasta {price}",
+    "stampAlt": "Sello",
+    "stampEmptyAlt": "Sello pendiente",
+    "remove": "Quitar",
+    "addApple": "Añadir a Apple Wallet",
+    "addGoogle": "Añadir a Google Wallet"
+  }
 }

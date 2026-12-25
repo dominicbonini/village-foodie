@@ -45,7 +45,16 @@
     "preferredCollection": "Retiro preferido: {time}",
     "willConfirmTime": "{truck} confirmará tu horario de retiro cuando acepte tu pedido.",
     "dealSave": "ahorrá {amount}",
-    "cardFallback": "No hemos podido iniciar el pago con tarjeta, así que tu pedido se pagará al retirar. Tu pedido está hecho y no se te ha cobrado nada."
+    "cardFallback": "No hemos podido iniciar el pago con tarjeta, así que tu pedido se pagará al retirar. Tu pedido está hecho y no se te ha cobrado nada.",
+    "loyalty": {
+      "alreadyEarned": "Ya tenés un sello por esta visita.",
+      "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitás cuenta.",
+      "boxTitle": "Tenés un premio: {reward}",
+      "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
+      "chooseDish": "Elegí cualquier plato de hasta {price}",
+      "addApple": "Agregar a Apple Wallet",
+      "addGoogle": "Agregar a Google Wallet"
+    }
   },
   "dashboard": {
     "toast": {
@@ -202,7 +211,8 @@
     "delivery_window_full": "Ese horario de entrega está completo. Elegí otro horario.",
     "delivery_details": "Completá tu dirección y tu teléfono.",
     "delivery_address_not_found": "No hemos encontrado esa dirección. Comprobala e intentalo de nuevo.",
-    "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato."
+    "delivery_lookup_down_address": "Ahora mismo no podemos comprobar direcciones. Intentalo de nuevo en un rato.",
+    "loyalty_reward_unavailable": "Tu premio no se puede usar en este pedido. Revisá tu pedido y volvé a intentarlo."
   },
   "deals": {
     "save": "Ahorrá {amount}",
@@ -1141,7 +1151,8 @@
     "paperwork_bad_details": "Algunos datos no son correctos. Revisalos e intentalo de nuevo.",
     "paperwork_send_limit": "Enviaste muchos enlaces en poco tiempo. Volvé a intentarlo dentro de una hora.",
     "paperwork_send_failed": "No se ha podido enviar el email. Intentalo de nuevo.",
-    "cost_invalid": "Ingresá un costo de 0 o más, o dejá el campo vacío."
+    "cost_invalid": "Ingresá un costo de 0 o más, o dejá el campo vacío.",
+    "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocultalo del menú."
   },
   "tradeArea": {
     "country_missing": "Elegí el país donde tiene su base tu food truck.",
@@ -1351,6 +1362,17 @@
       "findFailed": "No se pudo buscar en Google en este momento. Intentá de nuevo o pegá tu enlace.",
       "findBusy": "Demasiadas búsquedas en este momento. Intentá de nuevo en unos minutos.",
       "saveFailed": "No se pudo guardar. Intentá de nuevo."
+    },
+    "loyalty": {
+      "stampsHelp": "Si lo cambiás, los clientes que ya empezaron mantienen su objetivo actual.",
+      "pickDish": "Elegí un plato",
+      "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Podés cambiarlo.",
+      "previewNote": "Los sellos cuentan desde el día en que la activás. Los pedidos cancelados o reembolsados no cuentan. Si la desactivás, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
+      "needReward": "Elegí un premio antes de activar la tarjeta de sellos.",
+      "saveFailed": "No se pudo guardar la tarjeta de sellos. Intentá de nuevo.",
+      "icon": {
+        "cake": "Torta"
+      }
     }
   },
   "manageReports": {
@@ -2387,5 +2409,12 @@
   "demoExpiryReminder": {
     "body": "Tu menú ya está configurado en tu demo. Empezá gratis para conservarlo y empezar a recibir pedidos.",
     "openDemo": "O abrí tu demo"
+  },
+  "emailLoyalty": {
+    "body": "Conseguiste: {reward}. Lo vas a tener listo la próxima vez que pidas con este email.",
+    "useBy": "Usalo antes del {date}."
+  },
+  "walletPass": {
+    "useBy": "usalo hasta el {date}"
   }
 }

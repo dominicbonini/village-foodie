@@ -21,5 +21,6 @@
   "printed": "nyomtatva: {when}",
   "testId": "TESZT",
   "testName": "Tesztjegy",
-  "testItem": "Tesztjegy"
+  "testItem": "Tesztjegy",
+  "loyaltySuffix": "{quantity}x {name} (JUTALOM)"
 }

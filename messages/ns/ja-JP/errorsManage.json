@@ -246,5 +246,6 @@
   "pitch_not_found": "その定期出店が見つかりませんでした。ページを再読み込みしてください。",
   "pitch_date_not_skipped": "その日付は、この定期出店のスキップした日付ではありません。",
   "pitch_date_past": "その日付はすでに過ぎています。",
-  "pitch_date_after_end": "その日付は、この定期出店の最終日より後です。"
+  "pitch_date_after_end": "その日付は、この定期出店の最終日より後です。",
+  "loyalty_reward_dish": "{n, plural, other {#人のお客様}}がこの商品を特典として保有しています。代わりにメニューで非表示にしてください。"
 }

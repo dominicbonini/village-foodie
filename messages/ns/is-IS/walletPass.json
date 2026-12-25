@@ -1,0 +1,10 @@
+{
+  "stamps": "STIMPLAR",
+  "stampsValue": "{n} af {target}",
+  "reward": "VERÐLAUN",
+  "toGo": "EFTIR",
+  "toGoValue": "{left} í viðbót",
+  "ready": "TILBÚIN",
+  "useBy": "gildir til {date}",
+  "readyNoExpiry": "tilbúin til notkunar"
+}

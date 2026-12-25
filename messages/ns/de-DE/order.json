@@ -169,5 +169,28 @@
   "noteHeading": "Besondere Wünsche? <muted>– optional</muted>",
   "notePlaceholder": "z. B. ohne Zwiebeln, extra knusprig",
   "kitchenHeading": "In dieser Küche verwendete Allergene",
-  "kitchenNote": "Bei jedem Gericht stehen die Allergene aus seinem Rezept. Wir können nicht garantieren, dass ein Gericht frei von Spuren ist."
+  "kitchenNote": "Bei jedem Gericht stehen die Allergene aus seinem Rezept. Wir können nicht garantieren, dass ein Gericht frei von Spuren ist.",
+  "loyalty": {
+    "cardTitle": "Stempelkarte von {truck}",
+    "willEarn": "Sie erhalten 1 Stempel, wenn Sie diese Bestellung abholen.",
+    "alreadyEarned": "Für diesen Besuch haben Sie bereits einen Stempel.",
+    "progressFree": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} bis zur Prämie: {dish} gratis",
+    "progressMoney": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} bis zu {amount} Rabatt",
+    "progressOther": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} · Prämie: {reward}",
+    "perVisit": "1 Stempel pro Besuch",
+    "ready": "Ihre Prämie ist bereit: {reward}",
+    "linked": "Ihre Stempelkarte ist mit Ihrer E-Mail-Adresse verknüpft. Kein Konto nötig.",
+    "boxTitle": "Sie haben eine Prämie: {reward}",
+    "boxFrom": "Von Ihrer Stempelkarte bei {truck}",
+    "useIt": "Einlösen",
+    "soldOut": "{dish} ist ausverkauft. Ihre Prämie bleibt für das nächste Mal gespeichert.",
+    "promoClash": "Prämien können nicht zusammen mit einem Aktionscode eingelöst werden.",
+    "rewardLine": "{reward} (Prämie der Stempelkarte)",
+    "chooseDish": "Wählen Sie ein beliebiges Gericht bis {price}",
+    "stampAlt": "Stempel",
+    "stampEmptyAlt": "Noch offener Stempel",
+    "remove": "Entfernen",
+    "addApple": "Zu Apple Wallet hinzufügen",
+    "addGoogle": "Zu Google Wallet hinzufügen"
+  }
 }

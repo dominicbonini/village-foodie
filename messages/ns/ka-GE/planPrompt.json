@@ -121,6 +121,10 @@
     "delivery": {
       "name": "მიტანა",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "შტამპების ბარათები",
+      "many": "yes"
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "stamps": "PECSÉTEK",
+  "stampsValue": "{n}/{target}",
+  "reward": "JUTALOM",
+  "toGo": "HÁTRAVAN",
+  "toGoValue": "még {left}",
+  "ready": "KÉSZ",
+  "useBy": "felhasználható eddig: {date}",
+  "readyNoExpiry": "felhasználható"
+}

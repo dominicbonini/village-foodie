@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Նշել վճարված և վերցված",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Հարկ, վճարներ և թեյավճար} tax_tip {Հարկ և թեյավճար} fees_tip {Վճարներ և թեյավճար} fees {Վճարներ} other {Հարկ և վճարներ}}",
-  "reverted": "#{id} պատվերը վերադարձվեց նախկին վիճակին"
+  "reverted": "#{id} պատվերը վերադարձվեց նախկին վիճակին",
+  "loyaltyBadge": "ՊԱՐԳԵՎ"
 }

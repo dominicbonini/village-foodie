@@ -170,7 +170,30 @@
     "noteHeading": "Erisoove? <muted>— valikuline</muted>",
     "notePlaceholder": "nt ilma sibulata, eriti krõbe",
     "kitchenHeading": "Selles köögis kasutatavad allergeenid",
-    "kitchenNote": "Iga roa juures on näidatud selle retsepti allergeenid. Me ei saa tagada, et ükski roog ei sisalda jälgi."
+    "kitchenNote": "Iga roa juures on näidatud selle retsepti allergeenid. Me ei saa tagada, et ükski roog ei sisalda jälgi.",
+    "loyalty": {
+      "cardTitle": "Templikaart — {truck}",
+      "willEarn": "Saad 1 templi, kui selle tellimuse kätte saad.",
+      "alreadyEarned": "Selle külastuse eest oled templi juba saanud.",
+      "progressFree": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: tasuta {dish}",
+      "progressMoney": "{n, plural, one {# tempel} other {# templit}} · veel {left} ja saad {amount} soodustust",
+      "progressOther": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: {reward}",
+      "perVisit": "1 tempel külastuse kohta",
+      "ready": "Sinu preemia on valmis: {reward}",
+      "linked": "Sinu templikaart on seotud sinu e-posti aadressiga. Kontot pole vaja.",
+      "boxTitle": "Sul on preemia: {reward}",
+      "boxFrom": "Sinu templikaardilt — {truck}",
+      "useIt": "Kasuta",
+      "soldOut": "{dish} on otsas. Sinu preemia jääb järgmiseks korraks alles.",
+      "promoClash": "Preemiaid ei saa kasutada koos sooduskoodiga.",
+      "rewardLine": "{reward} (templikaardi preemia)",
+      "chooseDish": "Vali mis tahes roog hinnaga kuni {price}",
+      "stampAlt": "Tempel",
+      "stampEmptyAlt": "Puuduv tempel",
+      "remove": "Eemalda",
+      "addApple": "Lisa Apple Walletisse",
+      "addGoogle": "Lisa Google Walletisse"
+    }
   },
   "plansPdf": {
     "title": "Paketid ja funktsioonid",
@@ -757,7 +780,9 @@
     "delivery_details": "Palun sisesta oma aadress ja telefoninumber.",
     "delivery_outside_address": "Vabandust, me ei too sellele aadressile kohale.",
     "delivery_address_not_found": "Me ei leidnud seda aadressi. Kontrolli seda ja proovi uuesti.",
-    "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti."
+    "delivery_lookup_down_address": "Me ei saa praegu aadresse kontrollida. Proovi varsti uuesti.",
+    "loyalty_reward_unavailable": "Sinu preemiat ei saa selle tellimuse puhul kasutada. Palun kontrolli tellimust ja proovi uuesti.",
+    "loyalty_promo_clash": "Preemiaid ei saa kasutada koos sooduskoodiga."
   },
   "deals": {
     "back": "← Tagasi",
@@ -982,7 +1007,8 @@
       "subject": "Tellimust #{id} on muudetud",
       "subjectSlotMoved": "Sinu tellimust #{id} on muudetud"
     },
-    "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada."
+    "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada.",
+    "loyaltyLine": "{reward} (templikaardi preemia)"
   },
   "eventCard": {
     "live": "Käimas",
@@ -1226,7 +1252,8 @@
     "printed": "prinditud {when}",
     "testId": "TEST",
     "testName": "Testtšekk",
-    "testItem": "Testtšekk"
+    "testItem": "Testtšekk",
+    "loyaltySuffix": "{quantity}x {name} (PREEMIA)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Makstud ja kätte antud",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Maks, tasud ja jootraha} tax_tip {Maks ja jootraha} fees_tip {Tasud ja jootraha} fees {Tasud} other {Maks ja tasud}}",
-    "reverted": "Tellimus #{id} ennistatud"
+    "reverted": "Tellimus #{id} ennistatud",
+    "loyaltyBadge": "PREEMIA"
   },
   "addOrder": {
     "catClosed": "{cat}: sel üritusel veebitellimusteks suletud — klientide eest peidetud. Saad siiski lisada leti juures; sinult küsitakse kinnitust.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Seda püsikohta ei leitud. Laadi leht uuesti.",
     "pitch_date_not_skipped": "See kuupäev ei ole selle püsikoha vahele jäetud kuupäevade hulgas.",
     "pitch_date_past": "See kuupäev on möödas.",
-    "pitch_date_after_end": "See kuupäev on pärast selle püsikoha viimast kuupäeva."
+    "pitch_date_after_end": "See kuupäev on pärast selle püsikoha viimast kuupäeva.",
+    "loyalty_reward_dish": "{n, plural, one {# kliendil on} other {# kliendil on}} see roog preemiaks. Peida see hoopis menüüst."
   },
   "tradeArea": {
     "country_missing": "Vali riik, kus sinu toiduauto asub.",
@@ -4078,7 +4107,8 @@
       "schedule": "Ajakava",
       "qrCode": "QR-kood",
       "autoReplies": "Automaatvastused",
-      "accountDeletion": "Konto kustutamine"
+      "accountDeletion": "Konto kustutamine",
+      "loyalty": "Püsikliendid"
     },
     "walkthrough": {
       "title": "Esimest korda HatchGrabis?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Pärast seda, kui tellimus on märgitud kätte saaduks või kohale toimetatuks. Hilisõhtul midagi ei saadeta: e-kiri ootab hommikuni.",
       "limits": "Igalt kliendilt küsitakse kõige rohkem kord 60 päeva jooksul, mitte kunagi tühistatud ega tagastatud tellimuste kohta, ja ta saab igal ajal kirjadest loobuda.",
       "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
+    },
+    "loyalty": {
+      "title": "Templikaart",
+      "badge": "Pro ja Piiramatu",
+      "subtitle": "Üks tempel külastuse kohta. Kliendid koguvad neid oma e-posti aadressiga.",
+      "switchLabel": "Templikaart sees või väljas",
+      "locked": "Saadaval paketis Pro ja Piiramatu",
+      "stampsLabel": "Templeid preemia jaoks",
+      "stampsHelp": "Kui seda muudad, jääb juba kogumist alustanud klientidele nende praegune eesmärk.",
+      "fewer": "Vähem templeid",
+      "more": "Rohkem templeid",
+      "rewardLabel": "Preemia",
+      "freeItem": "Tasuta toode",
+      "moneyOff": "Rahaline soodustus",
+      "pickDish": "Vali roog",
+      "amountLabel": "Soodustuse summa",
+      "customerText": "Mida kliendid näevad (täidame sinu eest)",
+      "autoFree": "Tasuta {dish}",
+      "autoMoney": "{amount} soodustust",
+      "lastsLabel": "Preemia kehtib",
+      "months3": "3 kuud",
+      "months6": "6 kuud",
+      "months12": "12 kuud",
+      "noExpiry": "Tähtajatult",
+      "stampsShow": "Templi pilt",
+      "yourLogo": "Sinu logo",
+      "moreIcons": "Veel",
+      "icon": {
+        "pizza": "Pitsa",
+        "burger": "Burger",
+        "coffee": "Kohv",
+        "taco": "Tako",
+        "icecream": "Jäätis",
+        "noodles": "Nuudlid",
+        "cake": "Kook",
+        "star": "Täht",
+        "heart": "Süda",
+        "flame": "Leek"
+      },
+      "logoFallback": "Sinu logo ei näe nii väiksena hea välja, seega kasutasime ikooni. Saad seda muuta.",
+      "previewTitle": "Mida kliendid näevad",
+      "previewNote": "Templid hakkavad kogunema päevast, mil selle sisse lülitad. Tühistatud või tagasimakstud tellimusi ei arvestata. Väljalülitamisel uusi templeid enam ei anta; juba teenitud preemiaid saab endiselt kasutada.",
+      "needReward": "Vali preemia, enne kui templikaardi sisse lülitad.",
+      "saved": "Templikaart salvestatud",
+      "previewCardTitle": "Templikaart — {truck}",
+      "previewFree": "Veel {left} · Preemia: tasuta {dish}",
+      "previewMoney": "Veel {left} ja saad {amount} soodustust",
+      "previewOther": "Veel {left} · Preemia: {reward}",
+      "stampAlt": "Tempel",
+      "stampEmptyAlt": "Puuduv tempel",
+      "saveFailed": "Templikaarti ei õnnestunud salvestada. Palun proovi uuesti."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Kojuvedu",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Templikaardid",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Sinu riik: {country}?",
     "link": "Vaata kohalikke hindu →",
     "close": "Sulge"
+  },
+  "emailLoyalty": {
+    "subject": "Sinu preemia toiduautolt {truck} on valmis",
+    "body": "Oled teeninud: {reward}. See ootab sind järgmisel korral, kui tellid selle e-posti aadressiga.",
+    "useBy": "Kasuta hiljemalt {date}."
+  },
+  "walletPass": {
+    "stamps": "TEMPLID",
+    "stampsValue": "{n}/{target}",
+    "reward": "PREEMIA",
+    "toGo": "PUUDU",
+    "toGoValue": "veel {left}",
+    "ready": "VALMIS",
+    "useBy": "kasuta kuni {date}",
+    "readyNoExpiry": "kasutamiseks valmis"
   }
 }

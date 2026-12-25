@@ -1,0 +1,5 @@
+{
+  "subject": "Jūsu balva no food truck {truck} ir gatava",
+  "body": "Jums ir piešķirta balva: {reward}. Tā būs pieejama nākamreiz, kad pasūtīsiet ar šo e-pastu.",
+  "useBy": "Izmantojiet līdz {date}."
+}

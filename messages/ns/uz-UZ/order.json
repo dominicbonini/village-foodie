@@ -169,5 +169,28 @@
   "noteHeading": "Istaklaringiz bormi? <muted>— ixtiyoriy</muted>",
   "notePlaceholder": "masalan, piyozsiz, qarsildoqroq",
   "kitchenHeading": "Bu oshxonada ishlatiladigan allergenlar",
-  "kitchenNote": "Har bir taomda uning retseptidagi allergenlar koʻrsatilgan. Hech bir taomda allergen izlari yoʻqligiga kafolat bera olmaymiz."
+  "kitchenNote": "Har bir taomda uning retseptidagi allergenlar koʻrsatilgan. Hech bir taomda allergen izlari yoʻqligiga kafolat bera olmaymiz.",
+  "loyalty": {
+    "cardTitle": "{truck} sodiqlik kartasi",
+    "willEarn": "Bu buyurtmani olib ketganingizda 1 ta muhr olasiz.",
+    "alreadyEarned": "Bu tashrif uchun muhrni allaqachon olgansiz.",
+    "progressFree": "{n, plural, one {# ta muhr} other {# ta muhr}} · bepul {dish} uchun yana {left} ta",
+    "progressMoney": "{n, plural, one {# ta muhr} other {# ta muhr}} · {amount} chegirma uchun yana {left} ta",
+    "progressOther": "{n, plural, one {# ta muhr} other {# ta muhr}} · yana {left} ta · Mukofot: {reward}",
+    "perVisit": "Har bir tashrif uchun 1 ta muhr",
+    "ready": "Mukofotingiz tayyor: {reward}",
+    "linked": "Sodiqlik kartangiz e-pochtangizga bogʻlangan. Hisob ochish shart emas.",
+    "boxTitle": "Sizda mukofot bor: {reward}",
+    "boxFrom": "{truck} sodiqlik kartangizdan",
+    "useIt": "Foydalanish",
+    "soldOut": "Tugadi: {dish}. Mukofotingiz keyingi safar uchun saqlab qoʻyildi.",
+    "promoClash": "Mukofotlarni promokod bilan birga ishlatib boʻlmaydi.",
+    "rewardLine": "{reward} (sodiqlik kartasi mukofoti)",
+    "chooseDish": "Narxi {price} gacha boʻlgan istalgan taomni tanlang",
+    "stampAlt": "Muhr",
+    "stampEmptyAlt": "Qolgan muhr",
+    "remove": "Olib tashlash",
+    "addApple": "Apple Wallet ilovasiga qoʻshish",
+    "addGoogle": "Google Wallet ilovasiga qoʻshish"
+  }
 }

@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Төленді және алынды деп белгілеу",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Салық, алымдар және шайпұл} tax_tip {Салық және шайпұл} fees_tip {Алымдар және шайпұл} fees {Алымдар} other {Салық және алымдар}}",
-  "reverted": "#{id} тапсырысы бұрынғы күйіне қайтарылды"
+  "reverted": "#{id} тапсырысы бұрынғы күйіне қайтарылды",
+  "loyaltyBadge": "СЫЙЛЫҚ"
 }

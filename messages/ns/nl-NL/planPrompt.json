@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Bezorgen",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Spaarkaarten",
+      "many": "yes"
     }
   }
 }

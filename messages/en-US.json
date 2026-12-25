@@ -613,6 +613,9 @@
     },
     "qr": {
       "printHelp": "Print or display this code so customers can scan and pre-order. Place it at your window, on your truck, or share it online."
+    },
+    "loyalty": {
+      "previewNote": "Stamps count from the day you switch it on. Canceled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used."
     }
   },
   "manageReports": {

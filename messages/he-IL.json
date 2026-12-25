@@ -170,7 +170,30 @@
     "noteHeading": "בקשות מיוחדות? <muted>— לא חובה</muted>",
     "notePlaceholder": "לדוגמה: בלי בצל, קריספי במיוחד",
     "kitchenHeading": "אלרגנים שבשימוש במטבח הזה",
-    "kitchenNote": "בכל מנה מוצגים האלרגנים שבמתכון שלה. איננו יכולים להבטיח שמנה כלשהי נקייה משאריות של אלרגנים."
+    "kitchenNote": "בכל מנה מוצגים האלרגנים שבמתכון שלה. איננו יכולים להבטיח שמנה כלשהי נקייה משאריות של אלרגנים.",
+    "loyalty": {
+      "cardTitle": "כרטיסיית החותמות של {truck}",
+      "willEarn": "תקבלו חותמת אחת כשתאספו את ההזמנה הזו.",
+      "alreadyEarned": "כבר קיבלתם חותמת על הביקור הזה.",
+      "progressFree": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} · ההטבה: {dish} חינם",
+      "progressMoney": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} להנחה של {amount}",
+      "progressOther": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} · ההטבה: {reward}",
+      "perVisit": "חותמת אחת לכל ביקור",
+      "ready": "ההטבה שלכם מוכנה: {reward}",
+      "linked": "כרטיסיית החותמות מקושרת לאימייל שלכם. לא צריך חשבון.",
+      "boxTitle": "יש לכם הטבה: {reward}",
+      "boxFrom": "מכרטיסיית החותמות שלכם ב-{truck}",
+      "useIt": "למימוש",
+      "soldOut": "הפריט {dish} אזל. ההטבה שלכם נשמרת לפעם הבאה.",
+      "promoClash": "אי אפשר לממש הטבות יחד עם קוד קופון.",
+      "rewardLine": "{reward} (הטבה מכרטיסיית החותמות)",
+      "chooseDish": "בחרו כל מנה עד {price}",
+      "stampAlt": "חותמת",
+      "stampEmptyAlt": "חותמת שעוד חסרה",
+      "remove": "הסרה",
+      "addApple": "הוספה ל-Apple Wallet",
+      "addGoogle": "הוספה ל-Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "מסלולים ותכונות",
@@ -757,7 +780,9 @@
     "delivery_details": "נא למלא כתובת ומספר טלפון.",
     "delivery_outside_address": "מצטערים, אנחנו לא שולחים לכתובת הזו.",
     "delivery_address_not_found": "לא מצאנו את הכתובת הזו. בדקו אותה ונסו שוב.",
-    "delivery_lookup_down_address": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב."
+    "delivery_lookup_down_address": "אי אפשר לבדוק כתובות כרגע. נסו שוב בקרוב.",
+    "loyalty_reward_unavailable": "אי אפשר לממש את ההטבה בהזמנה הזו. בדקו את ההזמנה ונסו שוב.",
+    "loyalty_promo_clash": "אי אפשר לממש הטבות יחד עם קוד קופון."
   },
   "deals": {
     "back": "→ חזרה",
@@ -982,7 +1007,8 @@
       "subject": "הזמנה #{id} עודכנה",
       "subjectSlotMoved": "ההזמנה שלכם #{id} עודכנה"
     },
-    "offlineRejectReason": "הרכב איבד את החיבור לאינטרנט, ולכן לא ניתן היה לאשר את ההזמנה הזו."
+    "offlineRejectReason": "הרכב איבד את החיבור לאינטרנט, ולכן לא ניתן היה לאשר את ההזמנה הזו.",
+    "loyaltyLine": "{reward} (הטבה מכרטיסיית החותמות)"
   },
   "eventCard": {
     "live": "פעיל",
@@ -1226,7 +1252,8 @@
     "printed": "הודפס: {when}",
     "testId": "בדיקה",
     "testName": "בון בדיקה",
-    "testItem": "בון בדיקה"
+    "testItem": "בון בדיקה",
+    "loyaltySuffix": "{quantity}x {name} (הטבה)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "סימון כשולם ונאסף",
     "cashIcon": "💷",
     "chargesSummary": "{parts, select, tax_fees_tip {מס, דמי שירות וטיפ} tax_tip {מס וטיפ} fees_tip {דמי שירות וטיפ} fees {דמי שירות} other {מס ודמי שירות}}",
-    "reverted": "הזמנה #{id} הוחזרה למצב הקודם"
+    "reverted": "הזמנה #{id} הוחזרה למצב הקודם",
+    "loyaltyBadge": "הטבה"
   },
   "addOrder": {
     "catClosed": "הקטגוריה {cat} סגורה להזמנות אונליין באירוע הזה — היא מוסתרת מהלקוחות. עדיין אפשר להוסיף ממנה בהזמנה במקום; תתבקשו לאשר.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "המקום הקבוע הזה לא נמצא. טענו את הדף מחדש.",
     "pitch_date_not_skipped": "התאריך הזה אינו אחד מהתאריכים שדולגו במקום הקבוע הזה.",
     "pitch_date_past": "התאריך הזה כבר עבר.",
-    "pitch_date_after_end": "התאריך הזה אחרי התאריך האחרון של המקום הקבוע הזה."
+    "pitch_date_after_end": "התאריך הזה אחרי התאריך האחרון של המקום הקבוע הזה.",
+    "loyalty_reward_dish": "{n, plural, one {ללקוח אחד יש} two {לשני לקוחות יש} other {ל-# לקוחות יש}} את המנה הזו כהטבה. במקום זאת, הסתירו אותה מהתפריט."
   },
   "tradeArea": {
     "country_missing": "בחרו את המדינה שבה הפודטראק שלכם ממוקם.",
@@ -4078,7 +4107,8 @@
       "schedule": "לו״ז",
       "qrCode": "קוד QR",
       "autoReplies": "מענה אוטומטי",
-      "accountDeletion": "מחיקת החשבון"
+      "accountDeletion": "מחיקת החשבון",
+      "loyalty": "מועדון לקוחות"
     },
     "walkthrough": {
       "title": "חדשים ב-HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "אחרי שההזמנה מסומנת כנאספה או כנמסרה. שום דבר לא נשלח בשעות הלילה המאוחרות: המייל ממתין עד הבוקר.",
       "limits": "כל לקוח מתבקש לכל היותר פעם אחת ב-60 יום, אף פעם לא על הזמנות שבוטלו או שבוצע עליהן החזר כספי, והוא יכול להסיר את עצמו מהרשימה בכל עת.",
       "saveFailed": "לא הצלחנו לשמור. נסו שוב."
+    },
+    "loyalty": {
+      "title": "כרטיסיית חותמות",
+      "badge": "Pro וללא הגבלה",
+      "subtitle": "חותמת אחת לכל ביקור. הלקוחות צוברים אותן עם האימייל שלהם.",
+      "switchLabel": "הפעלה או כיבוי של כרטיסיית החותמות",
+      "locked": "זמין במסלולי Pro וללא הגבלה",
+      "stampsLabel": "חותמות להטבה",
+      "stampsHelp": "אם תשנו את זה, לקוחות שכבר התחילו לצבור ישמרו על היעד הנוכחי שלהם.",
+      "fewer": "פחות חותמות",
+      "more": "יותר חותמות",
+      "rewardLabel": "הטבה",
+      "freeItem": "פריט חינם",
+      "moneyOff": "הנחה בסכום",
+      "pickDish": "בחירת מנה",
+      "amountLabel": "סכום ההנחה",
+      "customerText": "מה הלקוחות רואים (מילאנו בשבילכם)",
+      "autoFree": "{dish} חינם",
+      "autoMoney": "הנחה של {amount}",
+      "lastsLabel": "תוקף ההטבה",
+      "months3": "3 חודשים",
+      "months6": "6 חודשים",
+      "months12": "12 חודשים",
+      "noExpiry": "ללא תפוגה",
+      "stampsShow": "מה מופיע בחותמות",
+      "yourLogo": "הלוגו שלכם",
+      "moreIcons": "עוד",
+      "icon": {
+        "pizza": "פיצה",
+        "burger": "המבורגר",
+        "coffee": "קפה",
+        "taco": "טאקו",
+        "icecream": "גלידה",
+        "noodles": "נודלס",
+        "cake": "עוגה",
+        "star": "כוכב",
+        "heart": "לב",
+        "flame": "להבה"
+      },
+      "logoFallback": "הלוגו שלכם לא נראה טוב בגודל כל כך קטן, אז השתמשנו בסמל. אפשר לשנות אותו.",
+      "previewTitle": "מה הלקוחות רואים",
+      "previewNote": "החותמות נספרות מהיום שבו תפעילו את הכרטיסייה. הזמנות שבוטלו או הוחזרו לא נספרות. כיבוי הכרטיסייה עוצר חותמות חדשות; הטבות שכבר נצברו עדיין אפשר לממש.",
+      "needReward": "בחרו הטבה לפני שמפעילים את כרטיסיית החותמות.",
+      "saved": "כרטיסיית החותמות נשמרה",
+      "previewCardTitle": "כרטיסיית החותמות של {truck}",
+      "previewFree": "עוד {left} · ההטבה: {dish} חינם",
+      "previewMoney": "עוד {left} להנחה של {amount}",
+      "previewOther": "עוד {left} · ההטבה: {reward}",
+      "stampAlt": "חותמת",
+      "stampEmptyAlt": "חותמת שעוד חסרה",
+      "saveFailed": "לא הצלחנו לשמור את כרטיסיית החותמות. נסו שוב."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "משלוחים",
         "many": "yes"
+      },
+      "loyalty": {
+        "name": "כרטיסיות חותמות",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "המדינה שלכם: {country}?",
     "link": "צפייה במחירים המקומיים ←",
     "close": "סגירה"
+  },
+  "emailLoyalty": {
+    "subject": "ההטבה שלכם מהפודטראק {truck} מוכנה",
+    "body": "צברתם: {reward}. היא תחכה לכם בפעם הבאה שתזמינו עם האימייל הזה.",
+    "useBy": "יש לממש עד {date}."
+  },
+  "walletPass": {
+    "stamps": "חותמות",
+    "stampsValue": "{n} מתוך {target}",
+    "reward": "הטבה",
+    "toGo": "נותרו",
+    "toGoValue": "עוד {left}",
+    "ready": "מוכנה",
+    "useBy": "לשימוש עד {date}",
+    "readyNoExpiry": "מוכנה לשימוש"
   }
 }

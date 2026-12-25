@@ -45,5 +45,7 @@
   "delivery_details": "Fyll i din adress och ditt telefonnummer.",
   "delivery_outside_address": "Tyvärr levererar vi inte till den här adressen.",
   "delivery_address_not_found": "Vi kunde inte hitta den adressen. Kontrollera den och försök igen.",
-  "delivery_lookup_down_address": "Vi kan inte kontrollera adresser just nu. Försök igen snart."
+  "delivery_lookup_down_address": "Vi kan inte kontrollera adresser just nu. Försök igen snart.",
+  "loyalty_reward_unavailable": "Din belöning kan inte användas för den här beställningen. Kontrollera beställningen och försök igen.",
+  "loyalty_promo_clash": "Belöningar kan inte användas tillsammans med en rabattkod."
 }

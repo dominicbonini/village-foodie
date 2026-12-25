@@ -246,5 +246,6 @@
   "pitch_not_found": "No se ha encontrado esa ubicación habitual. Vuelve a cargar la página.",
   "pitch_date_not_skipped": "Esa fecha no es una de las fechas saltadas de esta ubicación habitual.",
   "pitch_date_past": "Esa fecha ya ha pasado.",
-  "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual."
+  "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual.",
+  "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocúltalo de la carta."
 }

@@ -169,5 +169,28 @@
   "noteHeading": "有其他需求嗎？<muted>（選填）</muted>",
   "notePlaceholder": "例如：不要洋蔥、炸酥一點",
   "kitchenHeading": "本廚房使用的過敏原",
-  "kitchenNote": "每道餐點都會標示其食譜中的過敏原。我們無法保證任何餐點完全不含微量過敏原。"
+  "kitchenNote": "每道餐點都會標示其食譜中的過敏原。我們無法保證任何餐點完全不含微量過敏原。",
+  "loyalty": {
+    "cardTitle": "{truck} 集點卡",
+    "willEarn": "取餐後，你將獲得 1 點。",
+    "alreadyEarned": "你這次消費已經獲得點數了。",
+    "progressFree": "{n, plural, other {已集 # 點}} · 再集 {left} 點即可免費兌換 {dish}",
+    "progressMoney": "{n, plural, other {已集 # 點}} · 再集 {left} 點即可折抵 {amount}",
+    "progressOther": "{n, plural, other {已集 # 點}} · 再集 {left} 點 · 獎勵：{reward}",
+    "perVisit": "每次消費集 1 點",
+    "ready": "你的獎勵已可兌換：{reward}",
+    "linked": "你的集點卡已綁定你的電子郵件，不需註冊帳號。",
+    "boxTitle": "你有一項獎勵：{reward}",
+    "boxFrom": "來自你的 {truck} 集點卡",
+    "useIt": "使用",
+    "soldOut": "{dish} 已售完，你的獎勵會保留到下次使用。",
+    "promoClash": "獎勵無法與優惠碼同時使用。",
+    "rewardLine": "{reward}（集點卡獎勵）",
+    "chooseDish": "可選擇 {price} 以內的任一餐點",
+    "stampAlt": "已集點",
+    "stampEmptyAlt": "未集點",
+    "remove": "移除",
+    "addApple": "加入 Apple Wallet",
+    "addGoogle": "新增至 Google Wallet"
+  }
 }

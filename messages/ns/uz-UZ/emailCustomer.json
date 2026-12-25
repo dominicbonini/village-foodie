@@ -135,5 +135,6 @@
     "subject": "Buyurtma #{id} yangilandi",
     "subjectSlotMoved": "Buyurtmangiz #{id} yangilandi"
   },
-  "offlineRejectReason": "Furgon internet aloqasini yoʻqotdi, shuning uchun bu buyurtmani tasdiqlab boʻlmadi."
+  "offlineRejectReason": "Furgon internet aloqasini yoʻqotdi, shuning uchun bu buyurtmani tasdiqlab boʻlmadi.",
+  "loyaltyLine": "{reward} (sodiqlik kartasi mukofoti)"
 }

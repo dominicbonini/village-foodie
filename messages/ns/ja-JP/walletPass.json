@@ -1,0 +1,10 @@
+{
+  "stamps": "スタンプ",
+  "stampsValue": "{target}個中{n}個",
+  "reward": "特典",
+  "toGo": "残り",
+  "toGoValue": "あと{left}個",
+  "ready": "利用可能",
+  "useBy": "{date}まで有効",
+  "readyNoExpiry": "すぐに使えます"
+}

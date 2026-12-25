@@ -21,5 +21,6 @@
   "printed": "මුද්‍රණය කළේ: {when}",
   "testId": "පරීක්ෂණය",
   "testName": "පරීක්ෂණ ටිකට්පත",
-  "testItem": "පරීක්ෂණ ටිකට්පත"
+  "testItem": "පරීක්ෂණ ටිකට්පත",
+  "loyaltySuffix": "{quantity}x {name} (ලෝයල්ටි)"
 }

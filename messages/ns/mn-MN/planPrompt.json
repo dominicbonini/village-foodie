@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Хүргэлт",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Тамганы карт",
+      "many": "no"
     }
   }
 }

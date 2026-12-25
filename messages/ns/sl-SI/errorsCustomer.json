@@ -45,5 +45,7 @@
   "delivery_details": "Vpišite naslov in telefonsko številko.",
   "delivery_outside_address": "Žal na ta naslov ne dostavljamo.",
   "delivery_address_not_found": "Tega naslova nismo našli. Preverite ga in poskusite znova.",
-  "delivery_lookup_down_address": "Naslovov trenutno ne moremo preveriti. Poskusite znova čez nekaj časa."
+  "delivery_lookup_down_address": "Naslovov trenutno ne moremo preveriti. Poskusite znova čez nekaj časa.",
+  "loyalty_reward_unavailable": "Vaše nagrade pri tem naročilu ni mogoče uporabiti. Preverite naročilo in poskusite znova.",
+  "loyalty_promo_clash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo."
 }

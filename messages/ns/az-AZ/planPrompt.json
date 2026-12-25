@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Çatdırılma",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Möhür kartları",
+      "many": "yes"
     }
   }
 }

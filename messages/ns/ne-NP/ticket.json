@@ -21,5 +21,6 @@
   "printed": "प्रिन्ट: {when}",
   "testId": "परीक्षण",
   "testName": "परीक्षण टिकट",
-  "testItem": "परीक्षण टिकट"
+  "testItem": "परीक्षण टिकट",
+  "loyaltySuffix": "{quantity}x {name} (पुरस्कार)"
 }

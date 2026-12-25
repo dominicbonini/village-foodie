@@ -21,5 +21,6 @@
   "printed": "imechapishwa {when}",
   "testId": "JARIBIO",
   "testName": "Tiketi ya majaribio",
-  "testItem": "Tiketi ya majaribio"
+  "testItem": "Tiketi ya majaribio",
+  "loyaltySuffix": "{quantity}x {name} (ZAWADI)"
 }

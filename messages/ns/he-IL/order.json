@@ -169,5 +169,28 @@
   "noteHeading": "בקשות מיוחדות? <muted>— לא חובה</muted>",
   "notePlaceholder": "לדוגמה: בלי בצל, קריספי במיוחד",
   "kitchenHeading": "אלרגנים שבשימוש במטבח הזה",
-  "kitchenNote": "בכל מנה מוצגים האלרגנים שבמתכון שלה. איננו יכולים להבטיח שמנה כלשהי נקייה משאריות של אלרגנים."
+  "kitchenNote": "בכל מנה מוצגים האלרגנים שבמתכון שלה. איננו יכולים להבטיח שמנה כלשהי נקייה משאריות של אלרגנים.",
+  "loyalty": {
+    "cardTitle": "כרטיסיית החותמות של {truck}",
+    "willEarn": "תקבלו חותמת אחת כשתאספו את ההזמנה הזו.",
+    "alreadyEarned": "כבר קיבלתם חותמת על הביקור הזה.",
+    "progressFree": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} · ההטבה: {dish} חינם",
+    "progressMoney": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} להנחה של {amount}",
+    "progressOther": "{n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}} · עוד {left} · ההטבה: {reward}",
+    "perVisit": "חותמת אחת לכל ביקור",
+    "ready": "ההטבה שלכם מוכנה: {reward}",
+    "linked": "כרטיסיית החותמות מקושרת לאימייל שלכם. לא צריך חשבון.",
+    "boxTitle": "יש לכם הטבה: {reward}",
+    "boxFrom": "מכרטיסיית החותמות שלכם ב-{truck}",
+    "useIt": "למימוש",
+    "soldOut": "הפריט {dish} אזל. ההטבה שלכם נשמרת לפעם הבאה.",
+    "promoClash": "אי אפשר לממש הטבות יחד עם קוד קופון.",
+    "rewardLine": "{reward} (הטבה מכרטיסיית החותמות)",
+    "chooseDish": "בחרו כל מנה עד {price}",
+    "stampAlt": "חותמת",
+    "stampEmptyAlt": "חותמת שעוד חסרה",
+    "remove": "הסרה",
+    "addApple": "הוספה ל-Apple Wallet",
+    "addGoogle": "הוספה ל-Google Wallet"
+  }
 }

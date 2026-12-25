@@ -246,5 +246,6 @@
   "pitch_not_found": "Bu doimiy joy topilmadi. Sahifani qayta yuklang.",
   "pitch_date_not_skipped": "Bu sana ushbu doimiy joyning oʻtkazib yuborilgan sanalari orasida yoʻq.",
   "pitch_date_past": "Bu sana oʻtib ketgan.",
-  "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin."
+  "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin.",
+  "loyalty_reward_dish": "{n, plural, one {# ta mijozda} other {# ta mijozda}} bu taom mukofot sifatida turibdi. Uning oʻrniga taomni menyudan yashiring."
 }

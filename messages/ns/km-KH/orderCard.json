@@ -43,5 +43,6 @@
   "markPaidAndCollected": "សម្គាល់ថាបានបង់ និងបានទៅយក",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {ពន្ធ ថ្លៃសេវា និងទឹកតែ} tax_tip {ពន្ធ និងទឹកតែ} fees_tip {ថ្លៃសេវា និងទឹកតែ} fees {ថ្លៃសេវា} other {ពន្ធ និងថ្លៃសេវា}}",
-  "reverted": "ការកុម្ម៉ង់ #{id} ត្រូវបានត្រឡប់ទៅដូចដើមវិញ"
+  "reverted": "ការកុម្ម៉ង់ #{id} ត្រូវបានត្រឡប់ទៅដូចដើមវិញ",
+  "loyaltyBadge": "រង្វាន់"
 }

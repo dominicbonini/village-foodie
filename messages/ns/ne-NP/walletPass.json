@@ -1,0 +1,10 @@
+{
+  "stamps": "स्ट्याम्प",
+  "stampsValue": "{target} मध्ये {n}",
+  "reward": "पुरस्कार",
+  "toGo": "बाँकी",
+  "toGoValue": "अझै {left}",
+  "ready": "तयार",
+  "useBy": "{date} सम्म प्रयोग गर्नुहोस्",
+  "readyNoExpiry": "प्रयोगका लागि तयार"
+}

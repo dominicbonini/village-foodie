@@ -169,5 +169,28 @@
   "noteHeading": "Kérése van? <muted>— nem kötelező</muted>",
   "notePlaceholder": "pl. hagyma nélkül, extra ropogós",
   "kitchenHeading": "Ebben a konyhában előforduló allergének",
-  "kitchenNote": "Minden ételnél a receptjében lévő allergének szerepelnek. Nem garantálhatjuk, hogy egyik étel sem tartalmaz nyomokban allergéneket."
+  "kitchenNote": "Minden ételnél a receptjében lévő allergének szerepelnek. Nem garantálhatjuk, hogy egyik étel sem tartalmaz nyomokban allergéneket.",
+  "loyalty": {
+    "cardTitle": "{truck} pecsétgyűjtő kártyája",
+    "willEarn": "1 pecsétet kap, amikor átveszi ezt a rendelést.",
+    "alreadyEarned": "Ezért a látogatásért már kapott pecsétet.",
+    "progressFree": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: ingyenes {dish}",
+    "progressMoney": "{n, plural, one {# pecsét} other {# pecsét}} · még {left}, és {amount} kedvezményt kap",
+    "progressOther": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: {reward}",
+    "perVisit": "Látogatásonként 1 pecsét",
+    "ready": "Elkészült a jutalma: {reward}",
+    "linked": "Pecsétgyűjtő kártyája az e-mail-címéhez kapcsolódik. Nincs szükség fiókra.",
+    "boxTitle": "Jutalma van: {reward}",
+    "boxFrom": "Pecsétgyűjtő kártyájáról — {truck}",
+    "useIt": "Beváltás",
+    "soldOut": "Elfogyott: {dish}. A jutalmát megőrizzük a következő alkalomra.",
+    "promoClash": "A jutalmak nem használhatók kuponkóddal együtt.",
+    "rewardLine": "{reward} (pecsétgyűjtő kártya jutalma)",
+    "chooseDish": "Válasszon bármelyik ételt legfeljebb {price} értékben",
+    "stampAlt": "Pecsét",
+    "stampEmptyAlt": "Hiányzó pecsét",
+    "remove": "Eltávolítás",
+    "addApple": "Hozzáadás az Apple Wallethez",
+    "addGoogle": "Hozzáadás a Google Wallethez"
+  }
 }

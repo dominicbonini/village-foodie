@@ -21,5 +21,6 @@
   "printed": "печатено: {when}",
   "testId": "ТЕСТ",
   "testName": "Тест листиче",
-  "testItem": "Тест листиче"
+  "testItem": "Тест листиче",
+  "loyaltySuffix": "{quantity}x {name} (НАГРАДА)"
 }

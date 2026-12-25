@@ -21,5 +21,6 @@
   "printed": "natisnjeno {when}",
   "testId": "TEST",
   "testName": "Testni listek",
-  "testItem": "Testni listek"
+  "testItem": "Testni listek",
+  "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)"
 }

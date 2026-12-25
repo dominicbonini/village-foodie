@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Heimsending",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Stimpilkort",
+      "many": "yes"
     }
   }
 }

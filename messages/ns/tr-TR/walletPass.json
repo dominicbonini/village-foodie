@@ -1,0 +1,10 @@
+{
+  "stamps": "DAMGA",
+  "stampsValue": "{n}/{target}",
+  "reward": "ÖDÜL",
+  "toGo": "KALAN",
+  "toGoValue": "{left} daha",
+  "ready": "HAZIR",
+  "useBy": "son kullanma: {date}",
+  "readyNoExpiry": "kullanıma hazır"
+}

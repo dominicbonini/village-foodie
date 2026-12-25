@@ -135,5 +135,6 @@
     "subject": "Objednávka #{id} upravená",
     "subjectSlotMoved": "Vaša objednávka #{id} bola upravená"
   },
-  "offlineRejectReason": "Food truck stratil pripojenie na internet, preto túto objednávku nebolo možné potvrdiť."
+  "offlineRejectReason": "Food truck stratil pripojenie na internet, preto túto objednávku nebolo možné potvrdiť.",
+  "loyaltyLine": "{reward} (odmena z vernostnej karty)"
 }

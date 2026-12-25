@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Платено и взето",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Данъци, такси и бакшиш} tax_tip {Данъци и бакшиш} fees_tip {Такси и бакшиш} fees {Такси} other {Данъци и такси}}",
-  "reverted": "Поръчка №{id} е върната"
+  "reverted": "Поръчка №{id} е върната",
+  "loyaltyBadge": "ЛОЯЛНОСТ"
 }

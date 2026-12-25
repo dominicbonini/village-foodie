@@ -170,7 +170,30 @@
     "noteHeading": "Any requests? <muted>— optional</muted>",
     "notePlaceholder": "e.g. no onions, extra crispy",
     "kitchenHeading": "Allergens handled in this kitchen",
-    "kitchenNote": "Each dish shows the allergens in its recipe. We can’t guarantee any dish is free from traces."
+    "kitchenNote": "Each dish shows the allergens in its recipe. We can’t guarantee any dish is free from traces.",
+    "loyalty": {
+      "cardTitle": "{truck} stamp card",
+      "willEarn": "You’ll earn 1 stamp when you collect this order.",
+      "alreadyEarned": "You’ve already got a stamp for this visit.",
+      "progressFree": "{n, plural, one {# stamp} other {# stamps}} · {left} more for a free {dish}",
+      "progressMoney": "{n, plural, one {# stamp} other {# stamps}} · {left} more for {amount} off",
+      "progressOther": "{n, plural, one {# stamp} other {# stamps}} · {left} more · Reward: {reward}",
+      "perVisit": "1 stamp per visit",
+      "ready": "Your reward is ready: {reward}",
+      "linked": "Your stamp card is linked to your email. No account needed.",
+      "boxTitle": "You have a reward: {reward}",
+      "boxFrom": "From your {truck} stamp card",
+      "useIt": "Use it",
+      "soldOut": "{dish} is sold out. Your reward is saved for next time.",
+      "promoClash": "Rewards can’t be used with a promo code.",
+      "rewardLine": "{reward} (stamp card reward)",
+      "chooseDish": "Choose any dish up to {price}",
+      "stampAlt": "Stamp",
+      "stampEmptyAlt": "Stamp to go",
+      "remove": "Remove",
+      "addApple": "Add to Apple Wallet",
+      "addGoogle": "Add to Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Plans and features",
@@ -757,7 +780,9 @@
     "deal_pick_invalid": "Some {deal} choices aren’t available. Please choose again.",
     "delivery_outside_address": "Sorry, we don’t deliver to this address.",
     "delivery_address_not_found": "We couldn’t find that address. Check it and try again.",
-    "delivery_lookup_down_address": "We can’t check addresses right now. Try again soon."
+    "delivery_lookup_down_address": "We can’t check addresses right now. Try again soon.",
+    "loyalty_reward_unavailable": "Your reward can’t be used on this order. Please check your order and try again.",
+    "loyalty_promo_clash": "Rewards can’t be used with a promo code."
   },
   "deals": {
     "back": "← Back",
@@ -982,7 +1007,8 @@
       "subject": "Order #{id} updated",
       "subjectSlotMoved": "Your order #{id} has been updated"
     },
-    "offlineRejectReason": "The van lost its internet connection, so this order could not be confirmed."
+    "offlineRejectReason": "The van lost its internet connection, so this order could not be confirmed.",
+    "loyaltyLine": "{reward} (stamp card reward)"
   },
   "eventCard": {
     "live": "Live",
@@ -1226,7 +1252,8 @@
     "printed": "printed {when}",
     "testId": "TEST",
     "testName": "Test ticket",
-    "testItem": "Test ticket"
+    "testItem": "Test ticket",
+    "loyaltySuffix": "{quantity}x {name} (LOYALTY)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Mark paid & collected",
     "cashIcon": "💷",
     "chargesSummary": "{parts, select, tax_fees_tip {Tax, fees & tip} tax_tip {Tax & tip} fees_tip {Fees & tip} fees {Fees} other {Tax & fees}}",
-    "reverted": "Order #{id} reverted"
+    "reverted": "Order #{id} reverted",
+    "loyaltyBadge": "LOYALTY"
   },
   "addOrder": {
     "catClosed": "{cat} is closed for online orders this event — hidden from customers. You can still add for the hatch; you’ll be asked to confirm.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "That regular pitch wasn’t found. Reload the page.",
     "pitch_date_not_skipped": "That date isn’t one of this regular pitch’s skipped dates.",
     "pitch_date_past": "That date has passed.",
-    "pitch_date_after_end": "That date is after this regular pitch’s last date."
+    "pitch_date_after_end": "That date is after this regular pitch’s last date.",
+    "loyalty_reward_dish": "{n, plural, one {# customer has} other {# customers have}} this as a reward. Hide it from the menu instead."
   },
   "tradeArea": {
     "country_missing": "Choose the country your truck is based in.",
@@ -4078,7 +4107,8 @@
       "schedule": "Schedule",
       "qrCode": "QR code",
       "autoReplies": "Auto-replies",
-      "accountDeletion": "Account deletion"
+      "accountDeletion": "Account deletion",
+      "loyalty": "Loyalty"
     },
     "walkthrough": {
       "title": "New to HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "After the order is marked collected or delivered. Nothing is sent late at night: it waits until the morning.",
       "limits": "Each customer is asked at most once every 60 days, never for cancelled or refunded orders, and can unsubscribe at any time.",
       "saveFailed": "Couldn’t save. Please try again."
+    },
+    "loyalty": {
+      "title": "Stamp card",
+      "badge": "Pro and Unlimited",
+      "subtitle": "One stamp per visit. Customers collect them with their email.",
+      "switchLabel": "Stamp card on or off",
+      "locked": "Available on Pro and Unlimited",
+      "stampsLabel": "Stamps for a reward",
+      "stampsHelp": "If you change this, customers part-way through keep their current target.",
+      "fewer": "Fewer stamps",
+      "more": "More stamps",
+      "rewardLabel": "Reward",
+      "freeItem": "A free item",
+      "moneyOff": "Money off",
+      "pickDish": "Choose a dish",
+      "amountLabel": "Amount off",
+      "customerText": "What customers see (filled in for you)",
+      "autoFree": "Free {dish}",
+      "autoMoney": "{amount} off",
+      "lastsLabel": "Reward lasts",
+      "months3": "3 months",
+      "months6": "6 months",
+      "months12": "12 months",
+      "noExpiry": "No expiry",
+      "stampsShow": "Stamps show",
+      "yourLogo": "Your logo",
+      "moreIcons": "More",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Coffee",
+        "taco": "Taco",
+        "icecream": "Ice cream",
+        "noodles": "Noodles",
+        "cake": "Cake",
+        "star": "Star",
+        "heart": "Heart",
+        "flame": "Flame"
+      },
+      "logoFallback": "Your logo doesn’t work well this small, so we’ve used an icon. You can change it.",
+      "previewTitle": "What customers see",
+      "previewNote": "Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.",
+      "needReward": "Choose a reward before switching the stamp card on.",
+      "saved": "Stamp card saved",
+      "previewCardTitle": "{truck} stamp card",
+      "previewFree": "{left} more for a free {dish}",
+      "previewMoney": "{left} more for {amount} off",
+      "previewOther": "{left} more · Reward: {reward}",
+      "stampAlt": "Stamp",
+      "stampEmptyAlt": "Stamp to go",
+      "saveFailed": "Couldn’t save the stamp card. Please try again."
     }
   },
   "manageReports": {
@@ -6524,6 +6605,10 @@
       "delivery": {
         "name": "Delivery",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Stamp cards",
+        "many": "yes"
       }
     }
   },
@@ -8565,5 +8650,20 @@
     "question": "In {country}?",
     "link": "See local prices →",
     "close": "Close"
+  },
+  "emailLoyalty": {
+    "subject": "Your reward from {truck} is ready",
+    "body": "You’ve earned: {reward}. It’s ready next time you order with this email.",
+    "useBy": "Use by {date}."
+  },
+  "walletPass": {
+    "stamps": "STAMPS",
+    "stampsValue": "{n} of {target}",
+    "reward": "REWARD",
+    "toGo": "TO GO",
+    "toGoValue": "{left} more",
+    "ready": "READY",
+    "useBy": "use by {date}",
+    "readyNoExpiry": "ready to use"
   }
 }

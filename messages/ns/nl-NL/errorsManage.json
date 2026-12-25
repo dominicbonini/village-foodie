@@ -246,5 +246,6 @@
   "pitch_not_found": "Die vaste standplaats is niet gevonden. Laad de pagina opnieuw.",
   "pitch_date_not_skipped": "Die datum is geen overgeslagen datum van deze vaste standplaats.",
   "pitch_date_past": "Die datum is al voorbij.",
-  "pitch_date_after_end": "Die datum valt na de laatste datum van deze vaste standplaats."
+  "pitch_date_after_end": "Die datum valt na de laatste datum van deze vaste standplaats.",
+  "loyalty_reward_dish": "{n, plural, one {# klant heeft} other {# klanten hebben}} dit gerecht als beloning. Verberg het in plaats daarvan op de menukaart."
 }

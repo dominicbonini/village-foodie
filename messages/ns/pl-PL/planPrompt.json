@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Dostawa",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Karty lojalnościowe",
+      "many": "yes"
     }
   }
 }

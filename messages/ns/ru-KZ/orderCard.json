@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Оплачен и выдан",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Налоги, сборы и чаевые} tax_tip {Налоги и чаевые} fees_tip {Сборы и чаевые} fees {Сборы} other {Налоги и сборы}}",
-  "reverted": "Заказ №{id} возвращён в прежнее состояние"
+  "reverted": "Заказ №{id} возвращён в прежнее состояние",
+  "loyaltyBadge": "НАГРАДА"
 }

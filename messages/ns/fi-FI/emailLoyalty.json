@@ -1,0 +1,5 @@
+{
+  "subject": "Palkintosi ruokarekalta {truck} on valmis",
+  "body": "Olet ansainnut: {reward}. Se odottaa sinua, kun tilaat seuraavan kerran tällä sähköpostiosoitteella.",
+  "useBy": "Käytä viimeistään {date}."
+}

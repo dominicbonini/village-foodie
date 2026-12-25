@@ -64,7 +64,7 @@ async function bundleFrom(root, tag, entry) {
   const res = await esbuild.build({
     stdin: { contents: entry, resolveDir: root, loader: 'tsx' }, bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', target: 'node20',
     logLevel: 'silent', alias: { '@': root }, loader: { '.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },
-    external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/server', 'next/headers'], define: { 'process.env.NODE_ENV': '"development"' },
+    external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/server', 'next/headers', 'sharp'], define: { 'process.env.NODE_ENV': '"development"' },
     plugins: [{ name: 'frc1-stubs', setup(b) {
       b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'frc1' }))
       b.onResolve({ filter: /(^@\/|\/)lib\/supabase(\.ts)?$/ }, () => ({ path: 'db', namespace: 'frc1' }))

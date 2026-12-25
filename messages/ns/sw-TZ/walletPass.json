@@ -1,0 +1,10 @@
+{
+  "stamps": "MIHURI",
+  "stampsValue": "{n} kati ya {target}",
+  "reward": "ZAWADI",
+  "toGo": "BADO",
+  "toGoValue": "{left} zaidi",
+  "ready": "TAYARI",
+  "useBy": "tumia hadi {date}",
+  "readyNoExpiry": "tayari kutumika"
+}

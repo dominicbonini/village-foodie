@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Piegāde",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Zīmogu kartes",
+      "many": "yes"
     }
   }
 }

@@ -1,0 +1,10 @@
+{
+  "stamps": "SEGELLS",
+  "stampsValue": "{n} de {target}",
+  "reward": "PREMI",
+  "toGo": "FALTEN",
+  "toGoValue": "{left} més",
+  "ready": "A PUNT",
+  "useBy": "fes-lo servir fins al {date}",
+  "readyNoExpiry": "a punt per fer servir"
+}

@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Die Lieferung",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Stempelkarten",
+      "many": "yes"
     }
   }
 }

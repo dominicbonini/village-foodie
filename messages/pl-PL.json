@@ -170,7 +170,30 @@
     "noteHeading": "Masz jakieś życzenia? <muted>— opcjonalnie</muted>",
     "notePlaceholder": "np. bez cebuli, bardzo chrupiące",
     "kitchenHeading": "Alergeny używane w tej kuchni",
-    "kitchenNote": "Przy każdym daniu podajemy alergeny z jego przepisu. Nie możemy zagwarantować, że żadne danie nie zawiera śladów."
+    "kitchenNote": "Przy każdym daniu podajemy alergeny z jego przepisu. Nie możemy zagwarantować, że żadne danie nie zawiera śladów.",
+    "loyalty": {
+      "cardTitle": "Karta lojalnościowa — {truck}",
+      "willEarn": "Za odbiór tego zamówienia dostaniesz 1 pieczątkę.",
+      "alreadyEarned": "Masz już pieczątkę za tę wizytę.",
+      "progressFree": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} i dostajesz gratis: {dish}",
+      "progressMoney": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} i dostajesz {amount} zniżki",
+      "progressOther": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} · Nagroda: {reward}",
+      "perVisit": "1 pieczątka za wizytę",
+      "ready": "Twoja nagroda czeka: {reward}",
+      "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem. Nie potrzebujesz konta.",
+      "boxTitle": "Masz nagrodę: {reward}",
+      "boxFrom": "Z twojej karty lojalnościowej food trucka {truck}",
+      "useIt": "Wykorzystaj",
+      "soldOut": "Pozycja {dish} jest wyprzedana. Twoja nagroda czeka na następny raz.",
+      "promoClash": "Nagród nie można łączyć z kodem promocyjnym.",
+      "rewardLine": "{reward} (nagroda z karty lojalnościowej)",
+      "chooseDish": "Wybierz dowolne danie do {price}",
+      "stampAlt": "Pieczątka",
+      "stampEmptyAlt": "Brakująca pieczątka",
+      "remove": "Usuń",
+      "addApple": "Dodaj do Apple Wallet",
+      "addGoogle": "Dodaj do Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Plany i funkcje",
@@ -757,7 +780,9 @@
     "delivery_details": "Podaj adres i numer telefonu.",
     "delivery_outside_address": "Przepraszamy, nie dowozimy pod ten adres.",
     "delivery_address_not_found": "Nie znaleźliśmy tego adresu. Sprawdź go i spróbuj ponownie.",
-    "delivery_lookup_down_address": "Nie możemy teraz sprawdzić adresów. Spróbuj ponownie za chwilę."
+    "delivery_lookup_down_address": "Nie możemy teraz sprawdzić adresów. Spróbuj ponownie za chwilę.",
+    "loyalty_reward_unavailable": "Nie można wykorzystać nagrody w tym zamówieniu. Sprawdź zamówienie i spróbuj ponownie.",
+    "loyalty_promo_clash": "Nagród nie można łączyć z kodem promocyjnym."
   },
   "deals": {
     "back": "← Wstecz",
@@ -982,7 +1007,8 @@
       "subject": "Zamówienie #{id} zmienione",
       "subjectSlotMoved": "Twoje zamówienie #{id} zostało zmienione"
     },
-    "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia."
+    "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia.",
+    "loyaltyLine": "{reward} (nagroda z karty lojalnościowej)"
   },
   "eventCard": {
     "live": "Na żywo",
@@ -1226,7 +1252,8 @@
     "printed": "wydrukowano {when}",
     "testId": "TEST",
     "testName": "Bon testowy",
-    "testItem": "Bon testowy"
+    "testItem": "Bon testowy",
+    "loyaltySuffix": "{quantity}x {name} (NAGRODA)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Opłacone i odebrane",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Podatek, opłaty i napiwek} tax_tip {Podatek i napiwek} fees_tip {Opłaty i napiwek} fees {Opłaty} other {Podatek i opłaty}}",
-    "reverted": "Zamówienie #{id} cofnięte"
+    "reverted": "Zamówienie #{id} cofnięte",
+    "loyaltyBadge": "NAGRODA"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} jest zamknięta dla zamówień online na tym wydarzeniu — ukryta przed klientami. Nadal możesz dodać zamówienie na miejscu; poprosimy o potwierdzenie.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Nie znaleziono tego stałego miejsca. Odśwież stronę.",
     "pitch_date_not_skipped": "Ta data nie jest jedną z pominiętych dat tego stałego miejsca.",
     "pitch_date_past": "Ta data już minęła.",
-    "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca."
+    "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca.",
+    "loyalty_reward_dish": "{n, plural, one {# klient ma} few {# klientów ma} many {# klientów ma} other {# klienta ma}} tę pozycję jako nagrodę. Zamiast tego ukryj ją w menu."
   },
   "tradeArea": {
     "country_missing": "Wybierz kraj, w którym stacjonuje twój food truck.",
@@ -4078,7 +4107,8 @@
       "schedule": "Harmonogram",
       "qrCode": "Kod QR",
       "autoReplies": "Automatyczne odpowiedzi",
-      "accountDeletion": "Usuwanie konta"
+      "accountDeletion": "Usuwanie konta",
+      "loyalty": "Program lojalnościowy"
     },
     "walkthrough": {
       "title": "Pierwszy raz w HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Po oznaczeniu zamówienia jako odebrane lub dostarczone. Późno w nocy nic nie wysyłamy: e-mail czeka do rana.",
       "limits": "Każdego klienta prosimy najwyżej raz na 60 dni, nigdy w przypadku anulowanych lub zwróconych zamówień, a klient może w każdej chwili się wypisać.",
       "saveFailed": "Nie udało się zapisać. Spróbuj ponownie."
+    },
+    "loyalty": {
+      "title": "Karta lojalnościowa",
+      "badge": "Pro i Bez limitu",
+      "subtitle": "Jedna pieczątka za wizytę. Klienci zbierają je na swój e-mail.",
+      "switchLabel": "Włącz lub wyłącz kartę lojalnościową",
+      "locked": "Dostępne w planach Pro i Bez limitu",
+      "stampsLabel": "Liczba pieczątek do nagrody",
+      "stampsHelp": "Jeśli to zmienisz, klienci, którzy już zbierają, zachowają swój dotychczasowy cel.",
+      "fewer": "Mniej pieczątek",
+      "more": "Więcej pieczątek",
+      "rewardLabel": "Nagroda",
+      "freeItem": "Pozycja gratis",
+      "moneyOff": "Zniżka kwotowa",
+      "pickDish": "Wybierz danie",
+      "amountLabel": "Kwota zniżki",
+      "customerText": "Co widzą klienci (wypełnione za ciebie)",
+      "autoFree": "{dish} gratis",
+      "autoMoney": "{amount} zniżki",
+      "lastsLabel": "Ważność nagrody",
+      "months3": "3 miesiące",
+      "months6": "6 miesięcy",
+      "months12": "12 miesięcy",
+      "noExpiry": "Bezterminowo",
+      "stampsShow": "Wzór pieczątek",
+      "yourLogo": "Twoje logo",
+      "moreIcons": "Więcej",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Kawa",
+        "taco": "Taco",
+        "icecream": "Lody",
+        "noodles": "Makaron",
+        "cake": "Ciasto",
+        "star": "Gwiazdka",
+        "heart": "Serce",
+        "flame": "Płomień"
+      },
+      "logoFallback": "Twoje logo nie wygląda dobrze w tak małym rozmiarze, więc użyliśmy ikony. Możesz ją zmienić.",
+      "previewTitle": "Co widzą klienci",
+      "previewNote": "Pieczątki liczą się od dnia, w którym włączysz kartę. Anulowane lub zwrócone zamówienia się nie liczą. Po wyłączeniu karty nowe pieczątki przestają być przyznawane; zdobyte już nagrody nadal można wykorzystać.",
+      "needReward": "Zanim włączysz kartę lojalnościową, wybierz nagrodę.",
+      "saved": "Zapisano kartę lojalnościową",
+      "previewCardTitle": "Karta lojalnościowa — {truck}",
+      "previewFree": "Jeszcze {left} i dostajesz gratis: {dish}",
+      "previewMoney": "Jeszcze {left} i dostajesz {amount} zniżki",
+      "previewOther": "Jeszcze {left} · Nagroda: {reward}",
+      "stampAlt": "Pieczątka",
+      "stampEmptyAlt": "Brakująca pieczątka",
+      "saveFailed": "Nie udało się zapisać karty lojalnościowej. Spróbuj ponownie."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Dostawa",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Karty lojalnościowe",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Twój kraj: {country}?",
     "link": "Zobacz lokalne ceny →",
     "close": "Zamknij"
+  },
+  "emailLoyalty": {
+    "subject": "Twoja nagroda od food trucka {truck} czeka",
+    "body": "Twoja nagroda: {reward}. Czeka na ciebie przy następnym zamówieniu z tym adresem e-mail.",
+    "useBy": "Ważna do {date}."
+  },
+  "walletPass": {
+    "stamps": "PIECZĄTKI",
+    "stampsValue": "{n} z {target}",
+    "reward": "NAGRODA",
+    "toGo": "POZOSTAŁO",
+    "toGoValue": "jeszcze {left}",
+    "ready": "GOTOWE",
+    "useBy": "wykorzystaj do {date}",
+    "readyNoExpiry": "do wykorzystania"
   }
 }

@@ -21,5 +21,6 @@
   "printed": "พิมพ์เมื่อ {when}",
   "testId": "ทดสอบ",
   "testName": "ใบทดสอบ",
-  "testItem": "ใบทดสอบ"
+  "testItem": "ใบทดสอบ",
+  "loyaltySuffix": "{quantity}x {name} (รางวัล)"
 }

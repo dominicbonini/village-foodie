@@ -52,6 +52,7 @@ const USER_SENDERS = {
   'lib/operator-welcome.ts': 'the operator welcome email (Admin › create operator, resends)',
   'lib/paperwork/email.ts': 'paperwork share and reminder',
   'lib/reviews/email.ts': 'review request',
+  'lib/loyalty/email.ts': 'the stamp card\'s reward-ready email (loyalty-2, 25 Dec 2026 — ⚠️ RE-PINNED: a new user sender, its words in emailLoyalty)',
   'lib/billing/mailer.ts': 'billing emails (composed in lib/billing/emails.ts)',
   'lib/till/archive-mailer.ts': 'the till archive (composed in lib/till/archive-email.ts)',
   'app/api/auth/forgot-password/route.ts': 'password reset (composed in lib/account-emails.ts)',
@@ -76,7 +77,7 @@ const SMTP_SENDERS = ['lib/outreach-mail-deliver.ts', 'lib/outreach-mail-envelop
 /** Template files of the user emails (§2 scans them; the senders above that compose elsewhere point here). */
 const TEMPLATE_FILES = [
   'lib/email.ts', 'lib/email-signup.ts', 'lib/demo-link-email.ts', 'lib/demo-followup.ts', 'lib/operator-welcome.ts', 'lib/account-emails.ts',
-  'lib/paperwork/email.ts', 'lib/reviews/email.ts', 'lib/billing/emails.ts', 'lib/till/archive-email.ts', 'lib/custom-domain/copy.ts', 'lib/email-privacy.ts',
+  'lib/paperwork/email.ts', 'lib/reviews/email.ts', 'lib/loyalty/email.ts', 'lib/billing/emails.ts', 'lib/till/archive-email.ts', 'lib/custom-domain/copy.ts', 'lib/email-privacy.ts',
   'lib/orders/reject-order.ts', 'app/api/dashboard/action/route.ts', 'app/api/inbound-schedule/route.ts', 'app/api/orders/submit/route.ts', 'lib/payments/promote-draft.ts',
   'app/api/auth/forgot-password/route.ts', 'app/api/auth/change-email/route.ts', 'app/api/auth/resend-verification/route.ts', 'app/api/manage/route.ts',
   'app/api/demo/save-email/route.ts', 'app/api/account/request-deletion/route.ts', 'app/api/admin/create-operator/route.ts',

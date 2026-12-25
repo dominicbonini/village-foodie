@@ -121,6 +121,10 @@
     "delivery": {
       "name": "ডেলিভারি",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "স্ট্যাম্প কার্ড",
+      "many": "yes"
     }
   }
 }

@@ -1,0 +1,5 @@
+{
+  "subject": "Je beloning van {truck} staat klaar",
+  "body": "Je hebt verdiend: {reward}. Je kunt hem gebruiken wanneer je de volgende keer met dit e-mailadres bestelt.",
+  "useBy": "Te gebruiken tot en met {date}."
+}

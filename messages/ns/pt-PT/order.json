@@ -169,5 +169,28 @@
   "noteHeading": "Algum pedido? <muted>— opcional</muted>",
   "notePlaceholder": "ex.: sem cebola, bem estaladiço",
   "kitchenHeading": "Alergénios usados nesta cozinha",
-  "kitchenNote": "Cada prato indica os alergénios da sua receita. Não podemos garantir que algum prato esteja isento de vestígios."
+  "kitchenNote": "Cada prato indica os alergénios da sua receita. Não podemos garantir que algum prato esteja isento de vestígios.",
+  "loyalty": {
+    "cardTitle": "Cartão de fidelização — {truck}",
+    "willEarn": "Recebe 1 carimbo quando levantar esta encomenda.",
+    "alreadyEarned": "Já recebeu um carimbo nesta visita.",
+    "progressFree": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} e ganha {dish} grátis",
+    "progressMoney": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} e ganha {amount} de desconto",
+    "progressOther": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} · Recompensa: {reward}",
+    "perVisit": "1 carimbo por visita",
+    "ready": "A sua recompensa está pronta: {reward}",
+    "linked": "O seu cartão de fidelização fica associado ao seu e-mail. Não precisa de conta.",
+    "boxTitle": "Tem uma recompensa: {reward}",
+    "boxFrom": "Do seu cartão de fidelização do food truck {truck}",
+    "useIt": "Usar",
+    "soldOut": "{dish} esgotou. A sua recompensa fica guardada para a próxima vez.",
+    "promoClash": "As recompensas não podem ser usadas com um código promocional.",
+    "rewardLine": "{reward} (recompensa do cartão de fidelização)",
+    "chooseDish": "Escolha qualquer prato até {price}",
+    "stampAlt": "Carimbo",
+    "stampEmptyAlt": "Carimbo que falta",
+    "remove": "Remover",
+    "addApple": "Adicionar à Apple Wallet",
+    "addGoogle": "Adicionar à Google Wallet"
+  }
 }

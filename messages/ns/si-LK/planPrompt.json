@@ -121,6 +121,10 @@
     "delivery": {
       "name": "ඩිලිවරි",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "ස්ටෑම්ප් කාඩ්පත්",
+      "many": "yes"
     }
   }
 }

@@ -246,5 +246,6 @@
   "pitch_not_found": "Cet emplacement régulier est introuvable. Rechargez la page.",
   "pitch_date_not_skipped": "Cette date ne fait pas partie des dates sautées de cet emplacement régulier.",
   "pitch_date_past": "Cette date est passée.",
-  "pitch_date_after_end": "Cette date est postérieure à la dernière date de cet emplacement régulier."
+  "pitch_date_after_end": "Cette date est postérieure à la dernière date de cet emplacement régulier.",
+  "loyalty_reward_dish": "{n, plural, one {# client a} other {# clients ont}} ce plat en récompense. Masquez-le plutôt de la carte."
 }

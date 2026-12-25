@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Доставка",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Карти с печати",
+      "many": "yes"
     }
   }
 }

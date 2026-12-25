@@ -1,0 +1,10 @@
+{
+  "stamps": "VULA",
+  "stampsValue": "{n} nga {target}",
+  "reward": "SHPËRBLIMI",
+  "toGo": "MBETEN",
+  "toGoValue": "edhe {left}",
+  "ready": "GATI",
+  "useBy": "përdoreni deri më {date}",
+  "readyNoExpiry": "gati për përdorim"
+}

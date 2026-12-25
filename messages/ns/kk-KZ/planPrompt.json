@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Жеткізу",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Мөр карталары",
+      "many": "yes"
     }
   }
 }

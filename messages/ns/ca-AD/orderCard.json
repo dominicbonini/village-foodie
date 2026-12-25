@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Marca com a pagada i recollida",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Impostos, comissions i propina} tax_tip {Impostos i propina} fees_tip {Comissions i propina} fees {Comissions} other {Impostos i comissions}}",
-  "reverted": "S’ha desfet el canvi de la comanda #{id}"
+  "reverted": "S’ha desfet el canvi de la comanda #{id}",
+  "loyaltyBadge": "FIDELITAT"
 }

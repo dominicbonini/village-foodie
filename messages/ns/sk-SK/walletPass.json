@@ -1,0 +1,10 @@
+{
+  "stamps": "PEČIATKY",
+  "stampsValue": "{n} z {target}",
+  "reward": "ODMENA",
+  "toGo": "ZOSTÁVA",
+  "toGoValue": "ešte {left}",
+  "ready": "PRIPRAVENÉ",
+  "useBy": "platí do {date}",
+  "readyNoExpiry": "pripravená na použitie"
+}

@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Penghantaran",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Kad cop",
+      "many": "no"
     }
   }
 }

@@ -21,5 +21,6 @@
   "printed": "տպված է՝ {when}",
   "testId": "ԹԵՍՏ",
   "testName": "Թեստային կտրոն",
-  "testItem": "Թեստային կտրոն"
+  "testItem": "Թեստային կտրոն",
+  "loyaltySuffix": "{quantity}x {name} (ՊԱՐԳԵՎ)"
 }

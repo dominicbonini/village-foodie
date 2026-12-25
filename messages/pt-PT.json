@@ -170,7 +170,30 @@
     "noteHeading": "Algum pedido? <muted>— opcional</muted>",
     "notePlaceholder": "ex.: sem cebola, bem estaladiço",
     "kitchenHeading": "Alergénios usados nesta cozinha",
-    "kitchenNote": "Cada prato indica os alergénios da sua receita. Não podemos garantir que algum prato esteja isento de vestígios."
+    "kitchenNote": "Cada prato indica os alergénios da sua receita. Não podemos garantir que algum prato esteja isento de vestígios.",
+    "loyalty": {
+      "cardTitle": "Cartão de fidelização — {truck}",
+      "willEarn": "Recebe 1 carimbo quando levantar esta encomenda.",
+      "alreadyEarned": "Já recebeu um carimbo nesta visita.",
+      "progressFree": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} e ganha {dish} grátis",
+      "progressMoney": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} e ganha {amount} de desconto",
+      "progressOther": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} · Recompensa: {reward}",
+      "perVisit": "1 carimbo por visita",
+      "ready": "A sua recompensa está pronta: {reward}",
+      "linked": "O seu cartão de fidelização fica associado ao seu e-mail. Não precisa de conta.",
+      "boxTitle": "Tem uma recompensa: {reward}",
+      "boxFrom": "Do seu cartão de fidelização do food truck {truck}",
+      "useIt": "Usar",
+      "soldOut": "{dish} esgotou. A sua recompensa fica guardada para a próxima vez.",
+      "promoClash": "As recompensas não podem ser usadas com um código promocional.",
+      "rewardLine": "{reward} (recompensa do cartão de fidelização)",
+      "chooseDish": "Escolha qualquer prato até {price}",
+      "stampAlt": "Carimbo",
+      "stampEmptyAlt": "Carimbo que falta",
+      "remove": "Remover",
+      "addApple": "Adicionar à Apple Wallet",
+      "addGoogle": "Adicionar à Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Planos e funcionalidades",
@@ -757,7 +780,9 @@
     "delivery_details": "Preencha a sua morada e o seu número de telefone.",
     "delivery_outside_address": "Lamentamos, não fazemos entregas nesta morada.",
     "delivery_address_not_found": "Não encontrámos essa morada. Verifique-a e tente novamente.",
-    "delivery_lookup_down_address": "De momento não conseguimos verificar moradas. Tente novamente daqui a pouco."
+    "delivery_lookup_down_address": "De momento não conseguimos verificar moradas. Tente novamente daqui a pouco.",
+    "loyalty_reward_unavailable": "Não é possível usar a sua recompensa nesta encomenda. Verifique a encomenda e tente novamente.",
+    "loyalty_promo_clash": "As recompensas não podem ser usadas com um código promocional."
   },
   "deals": {
     "back": "← Voltar",
@@ -982,7 +1007,8 @@
       "subject": "Encomenda #{id} atualizada",
       "subjectSlotMoved": "A sua encomenda #{id} foi atualizada"
     },
-    "offlineRejectReason": "O food truck perdeu a ligação à internet, por isso não foi possível confirmar esta encomenda."
+    "offlineRejectReason": "O food truck perdeu a ligação à internet, por isso não foi possível confirmar esta encomenda.",
+    "loyaltyLine": "{reward} (recompensa do cartão de fidelização)"
   },
   "eventCard": {
     "live": "A decorrer",
@@ -1226,7 +1252,8 @@
     "printed": "impresso {when}",
     "testId": "TESTE",
     "testName": "Talão de teste",
-    "testItem": "Talão de teste"
+    "testItem": "Talão de teste",
+    "loyaltySuffix": "{quantity}x {name} (RECOMPENSA)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Marcar paga e levantada",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Impostos, taxas e gorjeta} tax_tip {Impostos e gorjeta} fees_tip {Taxas e gorjeta} fees {Taxas} other {Impostos e taxas}}",
-    "reverted": "Encomenda #{id} revertida"
+    "reverted": "Encomenda #{id} revertida",
+    "loyaltyBadge": "RECOMPENSA"
   },
   "addOrder": {
     "catClosed": "A categoria {cat} está fechada a encomendas online neste evento — oculta para os clientes. Pode adicionar na mesma para o balcão; terá de confirmar.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Esse local habitual não foi encontrado. Recarregue a página.",
     "pitch_date_not_skipped": "Essa data não é uma das datas saltadas deste local habitual.",
     "pitch_date_past": "Essa data já passou.",
-    "pitch_date_after_end": "Essa data é posterior à última data deste local habitual."
+    "pitch_date_after_end": "Essa data é posterior à última data deste local habitual.",
+    "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este artigo como recompensa. Em vez disso, oculte-o da ementa."
   },
   "tradeArea": {
     "country_missing": "Escolha o país onde o seu food truck está sediado.",
@@ -4078,7 +4107,8 @@
       "schedule": "Agenda",
       "qrCode": "Código QR",
       "autoReplies": "Respostas automáticas",
-      "accountDeletion": "Eliminar conta"
+      "accountDeletion": "Eliminar conta",
+      "loyalty": "Fidelização"
     },
     "walkthrough": {
       "title": "É novo no HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Depois de a encomenda ser marcada como levantada ou entregue. Nada é enviado tarde da noite: o envio aguarda até de manhã.",
       "limits": "Cada cliente recebe no máximo um pedido a cada 60 dias, nunca por encomendas canceladas ou reembolsadas, e pode cancelar a subscrição a qualquer momento.",
       "saveFailed": "Não foi possível guardar. Tente novamente."
+    },
+    "loyalty": {
+      "title": "Cartão de fidelização",
+      "badge": "Pro e Ilimitado",
+      "subtitle": "Um carimbo por visita. Os clientes juntam-nos com o e-mail deles.",
+      "switchLabel": "Ativar ou desativar o cartão de fidelização",
+      "locked": "Disponível nos planos Pro e Ilimitado",
+      "stampsLabel": "Carimbos para a recompensa",
+      "stampsHelp": "Se alterar isto, os clientes que já estão a juntar carimbos mantêm o objetivo atual.",
+      "fewer": "Menos carimbos",
+      "more": "Mais carimbos",
+      "rewardLabel": "Recompensa",
+      "freeItem": "Um artigo grátis",
+      "moneyOff": "Desconto em dinheiro",
+      "pickDish": "Escolha um prato",
+      "amountLabel": "Valor do desconto",
+      "customerText": "O que os clientes veem (já preenchido por si)",
+      "autoFree": "{dish} grátis",
+      "autoMoney": "{amount} de desconto",
+      "lastsLabel": "Validade da recompensa",
+      "months3": "3 meses",
+      "months6": "6 meses",
+      "months12": "12 meses",
+      "noExpiry": "Sem validade",
+      "stampsShow": "Desenho dos carimbos",
+      "yourLogo": "O seu logótipo",
+      "moreIcons": "Mais",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Hambúrguer",
+        "coffee": "Café",
+        "taco": "Taco",
+        "icecream": "Gelado",
+        "noodles": "Massa",
+        "cake": "Bolo",
+        "star": "Estrela",
+        "heart": "Coração",
+        "flame": "Chama"
+      },
+      "logoFallback": "O seu logótipo não fica bem num tamanho tão pequeno, por isso usámos um ícone. Pode alterá-lo.",
+      "previewTitle": "O que os clientes veem",
+      "previewNote": "Os carimbos contam a partir do dia em que ativar o cartão. Encomendas canceladas ou reembolsadas não contam. Ao desativar, deixam de ser dados novos carimbos; as recompensas já conquistadas continuam a poder ser usadas.",
+      "needReward": "Escolha uma recompensa antes de ativar o cartão de fidelização.",
+      "saved": "Cartão de fidelização guardado",
+      "previewCardTitle": "Cartão de fidelização — {truck}",
+      "previewFree": "Mais {left} e ganha {dish} grátis",
+      "previewMoney": "Mais {left} e ganha {amount} de desconto",
+      "previewOther": "Mais {left} · Recompensa: {reward}",
+      "stampAlt": "Carimbo",
+      "stampEmptyAlt": "Carimbo que falta",
+      "saveFailed": "Não foi possível guardar o cartão de fidelização. Tente novamente."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "As entregas",
         "many": "yes"
+      },
+      "loyalty": {
+        "name": "Os cartões de fidelização",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "O seu país: {country}?",
     "link": "Ver preços locais →",
     "close": "Fechar"
+  },
+  "emailLoyalty": {
+    "subject": "A sua recompensa do food truck {truck} está pronta",
+    "body": "Ganhou: {reward}. Estará disponível na sua próxima encomenda feita com este e-mail.",
+    "useBy": "Use até {date}."
+  },
+  "walletPass": {
+    "stamps": "CARIMBOS",
+    "stampsValue": "{n} de {target}",
+    "reward": "RECOMPENSA",
+    "toGo": "FALTAM",
+    "toGoValue": "mais {left}",
+    "ready": "PRONTA",
+    "useBy": "use até {date}",
+    "readyNoExpiry": "pronta para usar"
   }
 }

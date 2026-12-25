@@ -281,6 +281,9 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // reviews-1: Settings › Ask for Google reviews — refusals are existing `errorsManage` codes (invalid_url, settings_save_failed,
   // domain_too_many_checks for too many Find my business searches).
   'get_review_settings', 'update_review_settings', 'find_google_business',
+  // loyalty-2: Settings › Loyalty (the stamp card) — refusals are existing `errorsManage` codes (settings_save_failed,
+  // feature_not_on_plan / feature_switched_off) plus loyalty_reward_dish on delete_item / bulk_delete_items.
+  'get_loyalty_settings', 'update_loyalty_settings',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -594,6 +597,19 @@ export async function POST(req: NextRequest) {
     const r = clashRefusal(check, await truckTimeSettings(truck as { timezone?: string | null; country?: string | null }))
     return refuse(r.code, 409, r.params, { clash_dates: clashDates(check) })
   }
+  /** loyalty-2: how many unexpired earned rewards (unused) refer to these dishes — a delete is refused while any do. Fails open (0)
+   *  when the read fails, so the menu never gets stuck; loyalty-1 rewards without a dish reference never block. */
+  const loyaltyRewardsHolding = async (itemIds: string[]): Promise<number> => {
+    if (!itemIds.length) return 0
+    try {
+      const { supabaseLoyaltyStore } = await import('@/lib/loyalty/store')
+      const { openRewardsForItem } = await import('@/lib/loyalty/service')
+      const store = supabaseLoyaltyStore(supabase)
+      let n = 0
+      for (const id of itemIds) n += await openRewardsForItem(store, truck.id, id)
+      return n
+    } catch (e) { console.error('[loyalty] the reward-dish check failed (delete allowed):', e instanceof Error ? e.message : e); return 0 }
+  }
   const refusePitch = async (r: PitchRefusal) => r.code === 'van_clash' && r.clash ? refuseClash(r.clash) : refuse(r.code, 400, r.params ?? {})
   /** The truck's today in its own zone (Phase 2B) — regular pitches never touch a date before it. */
   const truckToday = async () => getLocalDateInTz(await truckTimeZone(truck))
@@ -664,6 +680,8 @@ export async function POST(req: NextRequest) {
     'set_menu_review',
     // reviews-1: switching review emails on (mail to customers on the truck's behalf) and the paid Google search behind it.
     'update_review_settings', 'find_google_business',
+    // loyalty-2: the stamp card's terms are an owner/manager decision.
+    'update_loyalty_settings',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -701,6 +719,8 @@ export async function POST(req: NextRequest) {
     'domain_preflight', 'domain_status', 'domain_check', 'domain_provision', 'domain_confirm', 'domain_send_instructions', 'domain_turn_off',
     // reviews-1: a paid Google Places search, and settings that send mail to customers — never from a demo identity.
     'update_review_settings', 'find_google_business',
+    // loyalty-2: never set up a stamp card from a demo identity.
+    'update_loyalty_settings',
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
@@ -836,6 +856,12 @@ export async function POST(req: NextRequest) {
 
   if (action === 'bulk_delete_items') {
     const { category_id } = body
+    // loyalty-2: a dish that customers have as an earned (unexpired) reward can't be deleted — hide it instead.
+    {
+      const { data: inCat } = await supabase.from('menu_items_db').select('id').eq('category_id', category_id).eq('truck_id', truck.id).eq('is_active', true)
+      const n = await loyaltyRewardsHolding((inCat ?? []).map((r: { id: string }) => r.id))
+      if (n > 0) return refuse('loyalty_reward_dish', 409, { n })
+    }
     await supabase
       .from('menu_items_db')
       .update({ is_active: false })
@@ -906,6 +932,7 @@ export async function POST(req: NextRequest) {
 
   if (action === 'delete_item') {
     const { id } = body
+    { const n = await loyaltyRewardsHolding([String(id ?? '')]); if (n > 0) return refuse('loyalty_reward_dish', 409, { n }) }   // loyalty-2
     await supabase.from('menu_items_db').update({ is_active: false }).eq('id', id).eq('truck_id', truck.id)
     return NextResponse.json({ success: true })
   }
@@ -4337,6 +4364,31 @@ export async function POST(req: NextRequest) {
     }
     const r = await findBusiness(typeof body.query === 'string' ? body.query : '', (truck as { country?: string | null }).country ?? null)
     return NextResponse.json(r.state === 'ok' ? r : { state: 'none', reason: r.reason, results: [] })
+  }
+
+  /* ── loyalty-2 (25 December 2026): SETTINGS › LOYALTY — THE STAMP CARD (lib/loyalty/settings.ts; docs/loyalty-2-report.md) ──────────────
+   * get_loyalty_settings → { available: false } while the global switch is off (the local override in development aside), else
+   * { available, planAllows, settings, items, look, logoMark, cuisineIcon }. update_loyalty_settings { enabled?, stampsRequired?,
+   * rewardType?, rewardMenuItemId?, rewardAmountMinor?, rewardLabel?, rewardExpiry?, stampStyle? } → { ok, settings, look } — Pro and
+   * Unlimited only (the 'loyalty' key; Pay as you go sees it locked); a bad field → settings_save_failed with `problems`. */
+  if (action === 'get_loyalty_settings') {
+    const { loyaltyPage } = await import('@/lib/loyalty/settings')
+    try {
+      return NextResponse.json(await loyaltyPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'loyalty' as Feature), req))
+    } catch (e) {
+      console.error('[loyalty] settings read failed:', e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+  if (action === 'update_loyalty_settings') {
+    const refused = await gateFeature('loyalty' as Feature)
+    if (refused) return refused
+    const { loyaltySwitchOn } = await import('@/lib/loyalty/gate')
+    if (!(await loyaltySwitchOn(supabase, req))) return refuse('unknown_action', 400)
+    const { saveLoyalty } = await import('@/lib/loyalty/settings')
+    const r = await saveLoyalty(supabase, truck as never, body, requestingUserId)
+    if (!r.ok) return refuse('settings_save_failed', 400, {}, { problems: r.problems })
+    return NextResponse.json(r)
   }
 
   return refuse('unknown_action', 400)

@@ -1,0 +1,10 @@
+{
+  "stamps": "LEIMAT",
+  "stampsValue": "{n}/{target}",
+  "reward": "PALKINTO",
+  "toGo": "PUUTTUU",
+  "toGoValue": "vielä {left}",
+  "ready": "VALMIS",
+  "useBy": "käytä viimeistään {date}",
+  "readyNoExpiry": "valmis käyttöön"
+}

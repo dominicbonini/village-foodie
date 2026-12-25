@@ -1,6 +1,7 @@
 // app/api/dashboard/action/route.ts
 
 // delivery-1
+import { isLoyaltyCode } from '@/lib/loyalty/checkout'   // loyalty-2
 import { deliverySettingsOf, addressOf, addressOneLine, formatPostcode, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, editedDeliveryFeeOf, windowHasRoom, lastReadyMins, deliveryTimeFor, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'
 import { eventKitchenCapacity, placeOrderInSlotLocked } from '@/lib/orders/place-in-slot'   // delivery-1c
 import { buildCatConfigs } from '@/lib/prep-utils'   // delivery-1c
@@ -978,7 +979,10 @@ export async function POST(req: NextRequest) {
       // that is what makes discount_amt mean "money deducted" on every path (see §4b).
       let discountCodeRow: DiscountCode | null = null
       const unresolvedDiscount: { kind: 'discount'; name: string; advisoryPrice: number }[] = []
-      if (order.discount_code) {
+      if (isLoyaltyCode(order.discount_code)) {
+        // loyalty-2: a stamp card's money-off reward — the amount promised at checkout, kept as a fixed discount (no code row exists).
+        discountCodeRow = { code: String(order.discount_code), type: 'fixed', value: Number(order.discount_amt) || 0 }
+      } else if (order.discount_code) {
         const { data: codeRow } = await supabase
           .from('discount_codes_db')
           .select('code, type, value')

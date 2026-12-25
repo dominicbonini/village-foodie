@@ -1,0 +1,10 @@
+{
+  "stamps": "COP",
+  "stampsValue": "{n} daripada {target}",
+  "reward": "GANJARAN",
+  "toGo": "BAKI",
+  "toGoValue": "{left} lagi",
+  "ready": "SEDIA",
+  "useBy": "guna sehingga {date}",
+  "readyNoExpiry": "sedia digunakan"
+}

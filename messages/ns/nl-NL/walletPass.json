@@ -1,0 +1,10 @@
+{
+  "stamps": "STEMPELS",
+  "stampsValue": "{n} van {target}",
+  "reward": "BELONING",
+  "toGo": "NOG TE GAAN",
+  "toGoValue": "nog {left}",
+  "ready": "KLAAR",
+  "useBy": "te gebruiken t/m {date}",
+  "readyNoExpiry": "klaar voor gebruik"
+}

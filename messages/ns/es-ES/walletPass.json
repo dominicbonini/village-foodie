@@ -1,0 +1,10 @@
+{
+  "stamps": "SELLOS",
+  "stampsValue": "{n} de {target}",
+  "reward": "PREMIO",
+  "toGo": "FALTAN",
+  "toGoValue": "{left} más",
+  "ready": "LISTO",
+  "useBy": "úsalo hasta el {date}",
+  "readyNoExpiry": "listo para usar"
+}

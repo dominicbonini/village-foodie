@@ -45,5 +45,7 @@
   "delivery_details": "Udfyld din adresse og dit telefonnummer.",
   "delivery_outside_address": "Beklager, vi leverer ikke til denne adresse.",
   "delivery_address_not_found": "Vi kunne ikke finde den adresse. Tjek den, og prøv igen.",
-  "delivery_lookup_down_address": "Vi kan ikke tjekke adresser lige nu. Prøv igen om lidt."
+  "delivery_lookup_down_address": "Vi kan ikke tjekke adresser lige nu. Prøv igen om lidt.",
+  "loyalty_reward_unavailable": "Din belønning kan ikke bruges på denne bestilling. Tjek din bestilling, og prøv igen.",
+  "loyalty_promo_clash": "Belønninger kan ikke bruges sammen med en rabatkode."
 }

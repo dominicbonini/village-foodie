@@ -170,7 +170,30 @@
     "noteHeading": "Noen ønsker? <muted>— valgfritt</muted>",
     "notePlaceholder": "f.eks. uten løk, ekstra sprø",
     "kitchenHeading": "Allergener som håndteres på dette kjøkkenet",
-    "kitchenNote": "Hver rett viser allergenene i oppskriften sin. Vi kan ikke garantere at noen rett er fri for spor."
+    "kitchenNote": "Hver rett viser allergenene i oppskriften sin. Vi kan ikke garantere at noen rett er fri for spor.",
+    "loyalty": {
+      "cardTitle": "Stempelkort hos {truck}",
+      "willEarn": "Du får 1 stempel når du henter denne bestillingen.",
+      "alreadyEarned": "Du har allerede fått et stempel for dette besøket.",
+      "progressFree": "{n, plural, one {# stempel} other {# stempler}} · {left} til, så får du gratis {dish}",
+      "progressMoney": "{n, plural, one {# stempel} other {# stempler}} · {left} til, så får du {amount} i rabatt",
+      "progressOther": "{n, plural, one {# stempel} other {# stempler}} · {left} til · Belønning: {reward}",
+      "perVisit": "1 stempel per besøk",
+      "ready": "Belønningen din er klar: {reward}",
+      "linked": "Stempelkortet ditt er knyttet til e-postadressen din. Du trenger ingen konto.",
+      "boxTitle": "Du har en belønning: {reward}",
+      "boxFrom": "Fra stempelkortet ditt hos {truck}",
+      "useIt": "Bruk den",
+      "soldOut": "{dish} er utsolgt. Belønningen din spares til neste gang.",
+      "promoClash": "Belønninger kan ikke brukes sammen med en rabattkode.",
+      "rewardLine": "{reward} (belønning fra stempelkort)",
+      "chooseDish": "Velg en hvilken som helst rett til opptil {price}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Manglende stempel",
+      "remove": "Fjern",
+      "addApple": "Legg til i Apple Wallet",
+      "addGoogle": "Legg til i Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Abonnementer og funksjoner",
@@ -757,7 +780,9 @@
     "delivery_details": "Fyll inn adressen og telefonnummeret ditt.",
     "delivery_outside_address": "Beklager, vi leverer ikke til denne adressen.",
     "delivery_address_not_found": "Vi fant ikke den adressen. Sjekk den og prøv igjen.",
-    "delivery_lookup_down_address": "Vi kan ikke sjekke adresser akkurat nå. Prøv igjen snart."
+    "delivery_lookup_down_address": "Vi kan ikke sjekke adresser akkurat nå. Prøv igjen snart.",
+    "loyalty_reward_unavailable": "Belønningen din kan ikke brukes på denne bestillingen. Sjekk bestillingen og prøv igjen.",
+    "loyalty_promo_clash": "Belønninger kan ikke brukes sammen med en rabattkode."
   },
   "deals": {
     "back": "← Tilbake",
@@ -982,7 +1007,8 @@
       "subject": "Bestilling #{id} er endret",
       "subjectSlotMoved": "Bestillingen din #{id} er endret"
     },
-    "offlineRejectReason": "Matbilen mistet internettforbindelsen, så bestillingen kunne ikke bekreftes."
+    "offlineRejectReason": "Matbilen mistet internettforbindelsen, så bestillingen kunne ikke bekreftes.",
+    "loyaltyLine": "{reward} (belønning fra stempelkort)"
   },
   "eventCard": {
     "live": "Åpent nå",
@@ -1226,7 +1252,8 @@
     "printed": "skrevet ut {when}",
     "testId": "TEST",
     "testName": "Testbong",
-    "testItem": "Testbong"
+    "testItem": "Testbong",
+    "loyaltySuffix": "{quantity}x {name} (LOJALITET)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Merk betalt og hentet",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Mva., gebyrer og tips} tax_tip {Mva. og tips} fees_tip {Gebyrer og tips} fees {Gebyrer} other {Mva. og gebyrer}}",
-    "reverted": "Bestilling #{id} tilbakestilt"
+    "reverted": "Bestilling #{id} tilbakestilt",
+    "loyaltyBadge": "LOJALITET"
   },
   "addOrder": {
     "catClosed": "{cat} er stengt for nettbestilling på dette arrangementet — skjult for kundene. Du kan fortsatt legge til i luka; du blir bedt om å bekrefte.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Fant ikke den faste standplassen. Last inn siden på nytt.",
     "pitch_date_not_skipped": "Den datoen er ikke blant datoene som hoppes over for denne faste standplassen.",
     "pitch_date_past": "Den datoen har allerede vært.",
-    "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen."
+    "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen.",
+    "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne retten som belønning. Skjul den på menyen i stedet."
   },
   "tradeArea": {
     "country_missing": "Velg landet matbilen din har base i.",
@@ -4078,7 +4107,8 @@
       "schedule": "Kalender",
       "qrCode": "QR-kode",
       "autoReplies": "Automatiske svar",
-      "accountDeletion": "Slett konto"
+      "accountDeletion": "Slett konto",
+      "loyalty": "Lojalitet"
     },
     "walkthrough": {
       "title": "Ny på HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Etter at bestillingen er merket som hentet eller levert. Ingenting sendes sent på kvelden: e-posten venter til morgenen.",
       "limits": "Hver kunde blir spurt høyst én gang hver 60. dag, aldri for avbestilte eller refunderte bestillinger, og kan melde seg av når som helst.",
       "saveFailed": "Kunne ikke lagre. Prøv igjen."
+    },
+    "loyalty": {
+      "title": "Stempelkort",
+      "badge": "Pro og Ubegrenset",
+      "subtitle": "Ett stempel per besøk. Kundene samler dem med e-postadressen sin.",
+      "switchLabel": "Stempelkort på eller av",
+      "locked": "Tilgjengelig i abonnementene Pro og Ubegrenset",
+      "stampsLabel": "Stempler for en belønning",
+      "stampsHelp": "Hvis du endrer dette, beholder kunder som allerede er i gang, sitt nåværende mål.",
+      "fewer": "Færre stempler",
+      "more": "Flere stempler",
+      "rewardLabel": "Belønning",
+      "freeItem": "En gratis vare",
+      "moneyOff": "Beløpsrabatt",
+      "pickDish": "Velg en rett",
+      "amountLabel": "Rabattbeløp",
+      "customerText": "Det kundene ser (fylt ut for deg)",
+      "autoFree": "Gratis {dish}",
+      "autoMoney": "{amount} i rabatt",
+      "lastsLabel": "Belønningen gjelder i",
+      "months3": "3 måneder",
+      "months6": "6 måneder",
+      "months12": "12 måneder",
+      "noExpiry": "Utløper ikke",
+      "stampsShow": "Stemplene viser",
+      "yourLogo": "Logoen din",
+      "moreIcons": "Flere",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Kaffe",
+        "taco": "Taco",
+        "icecream": "Is",
+        "noodles": "Nudler",
+        "cake": "Kake",
+        "star": "Stjerne",
+        "heart": "Hjerte",
+        "flame": "Flamme"
+      },
+      "logoFallback": "Logoen din fungerer dårlig i så liten størrelse, så vi har brukt et ikon. Du kan endre det.",
+      "previewTitle": "Det kundene ser",
+      "previewNote": "Stempler telles fra dagen du slår det på. Kansellerte eller refunderte bestillinger teller ikke. Slår du det av, gis det ingen nye stempler; belønninger som allerede er opptjent, kan fortsatt brukes.",
+      "needReward": "Velg en belønning før du slår på stempelkortet.",
+      "saved": "Stempelkortet er lagret",
+      "previewCardTitle": "Stempelkort hos {truck}",
+      "previewFree": "{left} til, så får du gratis {dish}",
+      "previewMoney": "{left} til, så får du {amount} i rabatt",
+      "previewOther": "{left} til · Belønning: {reward}",
+      "stampAlt": "Stempel",
+      "stampEmptyAlt": "Manglende stempel",
+      "saveFailed": "Kunne ikke lagre stempelkortet. Prøv igjen."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Levering",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Stempelkort",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "I {country}?",
     "link": "Se lokale priser →",
     "close": "Lukk"
+  },
+  "emailLoyalty": {
+    "subject": "Belønningen din fra {truck} er klar",
+    "body": "Du har opptjent: {reward}. Den er klar neste gang du bestiller med denne e-postadressen.",
+    "useBy": "Bruk den innen {date}."
+  },
+  "walletPass": {
+    "stamps": "STEMPLER",
+    "stampsValue": "{n} av {target}",
+    "reward": "BELØNNING",
+    "toGo": "IGJEN",
+    "toGoValue": "{left} til",
+    "ready": "KLAR",
+    "useBy": "bruk innen {date}",
+    "readyNoExpiry": "klar til bruk"
   }
 }

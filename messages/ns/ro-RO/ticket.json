@@ -21,5 +21,6 @@
   "printed": "tipărit {when}",
   "testId": "TEST",
   "testName": "Bon de test",
-  "testItem": "Bon de test"
+  "testItem": "Bon de test",
+  "loyaltySuffix": "{quantity}x {name} (FIDELITATE)"
 }

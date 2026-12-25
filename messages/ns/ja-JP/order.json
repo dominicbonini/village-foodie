@@ -169,5 +169,28 @@
   "noteHeading": "ご要望はありますか？<muted>（任意）</muted>",
   "notePlaceholder": "例：玉ねぎ抜き、カリカリに",
   "kitchenHeading": "このキッチンで扱うアレルゲン",
-  "kitchenNote": "各商品には、そのレシピに含まれるアレルゲンを表示しています。微量の混入がないことは保証できません。"
+  "kitchenNote": "各商品には、そのレシピに含まれるアレルゲンを表示しています。微量の混入がないことは保証できません。",
+  "loyalty": {
+    "cardTitle": "{truck}のスタンプカード",
+    "willEarn": "この注文の受け取り時にスタンプが1個たまります。",
+    "alreadyEarned": "今回のご来店分のスタンプはすでに押されています。",
+    "progressFree": "{n, plural, other {スタンプ#個}} · あと{left}個で{dish}が無料",
+    "progressMoney": "{n, plural, other {スタンプ#個}} · あと{left}個で{amount}引き",
+    "progressOther": "{n, plural, other {スタンプ#個}} · あと{left}個 · 特典：{reward}",
+    "perVisit": "ご来店1回につきスタンプ1個",
+    "ready": "特典をご利用いただけます：{reward}",
+    "linked": "スタンプカードはメールアドレスにひも付いています。アカウントは不要です。",
+    "boxTitle": "特典があります：{reward}",
+    "boxFrom": "{truck}のスタンプカードの特典です",
+    "useIt": "使う",
+    "soldOut": "{dish}は売り切れです。特典は次回まで保存されます。",
+    "promoClash": "特典はプロモコードと併用できません。",
+    "rewardLine": "{reward}（スタンプカード特典）",
+    "chooseDish": "{price}までの商品からお好きなものを1つお選びください",
+    "stampAlt": "スタンプ",
+    "stampEmptyAlt": "未獲得のスタンプ",
+    "remove": "削除",
+    "addApple": "Apple Walletに追加",
+    "addGoogle": "Google Walletに追加"
+  }
 }

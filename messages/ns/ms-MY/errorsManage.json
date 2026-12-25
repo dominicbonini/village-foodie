@@ -246,5 +246,6 @@
   "pitch_not_found": "Tapak tetap itu tidak ditemui. Muat semula halaman.",
   "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
   "pitch_date_past": "Tarikh itu sudah berlalu.",
-  "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini."
+  "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini.",
+  "loyalty_reward_dish": "{n, plural, other {# pelanggan}} mempunyai hidangan ini sebagai ganjaran. Sembunyikannya daripada menu sebaliknya."
 }

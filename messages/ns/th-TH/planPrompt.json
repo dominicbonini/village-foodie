@@ -121,6 +121,10 @@
     "delivery": {
       "name": "เดลิเวอรี",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "บัตรสะสมแต้ม",
+      "many": "no"
     }
   }
 }

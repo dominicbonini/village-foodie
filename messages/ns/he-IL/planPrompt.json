@@ -121,6 +121,10 @@
     "delivery": {
       "name": "משלוחים",
       "many": "yes"
+    },
+    "loyalty": {
+      "name": "כרטיסיות חותמות",
+      "many": "yes"
     }
   }
 }

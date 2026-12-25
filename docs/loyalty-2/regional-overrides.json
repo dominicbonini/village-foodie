@@ -1,0 +1,42 @@
+{
+ "es-AR/UY/PY": {
+  "order.loyalty.alreadyEarned": "Ya tenés un sello por esta visita.",
+  "order.loyalty.linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitás cuenta.",
+  "order.loyalty.boxTitle": "Tenés un premio: {reward}",
+  "order.loyalty.soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
+  "order.loyalty.chooseDish": "Elegí cualquier plato de hasta {price}",
+  "errorsCustomer.loyalty_reward_unavailable": "Tu premio no se puede usar en este pedido. Revisá tu pedido y volvé a intentarlo.",
+  "errorsManage.loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocultalo del menú.",
+  "manageSettings.loyalty.stampsHelp": "Si lo cambiás, los clientes que ya empezaron mantienen su objetivo actual.",
+  "manageSettings.loyalty.pickDish": "Elegí un plato",
+  "manageSettings.loyalty.logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Podés cambiarlo.",
+  "manageSettings.loyalty.previewNote": "Los sellos cuentan desde el día en que la activás. Los pedidos cancelados o reembolsados no cuentan. Si la desactivás, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
+  "manageSettings.loyalty.needReward": "Elegí un premio antes de activar la tarjeta de sellos.",
+  "manageSettings.loyalty.saveFailed": "No se pudo guardar la tarjeta de sellos. Intentá de nuevo.",
+  "manageSettings.loyalty.icon.cake": "Torta",
+  "emailLoyalty.body": "Conseguiste: {reward}. Lo vas a tener listo la próxima vez que pidas con este email.",
+  "emailLoyalty.useBy": "Usalo antes del {date}.",
+  "order.loyalty.addApple": "Agregar a Apple Wallet",
+  "order.loyalty.addGoogle": "Agregar a Google Wallet",
+  "walletPass.useBy": "usalo hasta el {date}"
+ },
+ "es-MX": {
+  "order.loyalty.soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
+  "errorsManage.loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este platillo como premio. Mejor ocúltalo del menú.",
+  "order.loyalty.chooseDish": "Elige cualquier platillo de hasta {price}",
+  "manageSettings.loyalty.pickDish": "Elige un platillo",
+  "manageSettings.loyalty.stampsHelp": "Si lo cambias, los clientes que ya empezaron mantienen su objetivo actual.",
+  "manageSettings.loyalty.logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Puedes cambiarlo.",
+  "manageSettings.loyalty.saveFailed": "No se pudo guardar la tarjeta de sellos. Inténtalo de nuevo.",
+  "manageSettings.loyalty.icon.cake": "Pastel",
+  "emailLoyalty.body": "Conseguiste: {reward}. Lo tendrás listo la próxima vez que pidas con este email.",
+  "order.loyalty.addApple": "Agregar a Apple Wallet",
+  "order.loyalty.addGoogle": "Agregar a Google Wallet"
+ },
+ "de-CH": {
+  "manageSettings.loyalty.logoFallback": "Ihr Logo wirkt in dieser Grösse nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern."
+ },
+ "en-US": {
+  "manageSettings.loyalty.previewNote": "Stamps count from the day you switch it on. Canceled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used."
+ }
+}

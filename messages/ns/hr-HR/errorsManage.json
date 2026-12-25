@@ -246,5 +246,6 @@
   "pitch_not_found": "Ta stalna lokacija nije pronađena. Ponovno učitajte stranicu.",
   "pitch_date_not_skipped": "Taj datum nije među preskočenim datumima ove stalne lokacije.",
   "pitch_date_past": "Taj je datum prošao.",
-  "pitch_date_after_end": "Taj je datum nakon zadnjeg datuma ove stalne lokacije."
+  "pitch_date_after_end": "Taj je datum nakon zadnjeg datuma ove stalne lokacije.",
+  "loyalty_reward_dish": "{n, plural, one {# kupac ima} few {# kupca imaju} other {# kupaca ima}} ovo jelo kao nagradu. Umjesto toga sakrijte ga s jelovnika."
 }

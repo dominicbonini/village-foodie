@@ -138,6 +138,9 @@ export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature
   // forecast-ui-1 (24 December 2026): the forecast is on Pro and Unlimited only (20261184, run after the deploy). It is never a pricing-card
   // bullet — the pricing and features pages stay as they are (Dominic); what they say about forecasting is an open item.
   { feature: 'forecasting', hidden: true },
+  // loyalty-2 (25 December 2026): stamp cards, Pro and Unlimited only (20261187 after the deploy). Never a pricing-card bullet — the
+  // pricing, features and landing pages are unchanged (Dominic); the loyalty_stamp_cards row keeps "coming soon".
+  { feature: 'loyalty', hidden: true },
   { feature: 'schedule_graphics' },
   { feature: 'event_types' },
 ]

@@ -45,5 +45,7 @@
   "delivery_details": "Veuillez indiquer votre adresse et votre numéro de téléphone.",
   "delivery_outside_address": "Désolé, nous ne livrons pas à cette adresse.",
   "delivery_address_not_found": "Nous n’avons pas trouvé cette adresse. Vérifiez-la et réessayez.",
-  "delivery_lookup_down_address": "Nous ne pouvons pas vérifier les adresses pour le moment. Réessayez dans un instant."
+  "delivery_lookup_down_address": "Nous ne pouvons pas vérifier les adresses pour le moment. Réessayez dans un instant.",
+  "loyalty_reward_unavailable": "Votre récompense ne peut pas être utilisée sur cette commande. Veuillez vérifier votre commande et réessayer.",
+  "loyalty_promo_clash": "Les récompenses ne sont pas cumulables avec un code promotionnel."
 }

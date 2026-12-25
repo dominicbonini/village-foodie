@@ -246,5 +246,6 @@
   "pitch_not_found": "Lokasi rutin itu tidak ditemukan. Muat ulang halaman.",
   "pitch_date_not_skipped": "Tanggal itu tidak termasuk tanggal yang dilewati di lokasi rutin ini.",
   "pitch_date_past": "Tanggal itu sudah lewat.",
-  "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini."
+  "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini.",
+  "loyalty_reward_dish": "{n, plural, other {# pelanggan memiliki}} hidangan ini sebagai hadiah. Sembunyikan saja dari menu."
 }

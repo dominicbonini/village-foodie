@@ -1,0 +1,5 @@
+{
+  "subject": "Din belöning från {truck} är klar",
+  "body": "Du har tjänat ihop: {reward}. Den väntar på dig nästa gång du beställer med den här e-postadressen.",
+  "useBy": "Använd den senast {date}."
+}

@@ -1,0 +1,10 @@
+{
+  "stamps": "ПЕЧАТИ",
+  "stampsValue": "{n} од {target}",
+  "reward": "НАГРАДА",
+  "toGo": "ПРЕОСТАНАТИ",
+  "toGoValue": "уште {left}",
+  "ready": "ПОДГОТВЕНА",
+  "useBy": "искористи до {date}",
+  "readyNoExpiry": "подготвена за користење"
+}

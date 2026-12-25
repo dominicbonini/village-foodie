@@ -170,7 +170,30 @@
     "noteHeading": "ልዩ ጥያቄ አለዎት? <muted>— አማራጭ</muted>",
     "notePlaceholder": "ለምሳሌ፦ ሽንኩርት አይጨመር፣ በደንብ የተጠበሰ",
     "kitchenHeading": "በዚህ ኩሽና ውስጥ የሚገኙ አለርጂ የሚያስከትሉ ንጥረ ነገሮች",
-    "kitchenNote": "እያንዳንዱ ምግብ በአዘገጃጀቱ ውስጥ ያሉትን አለርጂ የሚያስከትሉ ንጥረ ነገሮች ያሳያል። ማንኛውም ምግብ ከቅሪታቸው ፍጹም ነፃ መሆኑን ዋስትና መስጠት አንችልም።"
+    "kitchenNote": "እያንዳንዱ ምግብ በአዘገጃጀቱ ውስጥ ያሉትን አለርጂ የሚያስከትሉ ንጥረ ነገሮች ያሳያል። ማንኛውም ምግብ ከቅሪታቸው ፍጹም ነፃ መሆኑን ዋስትና መስጠት አንችልም።",
+    "loyalty": {
+      "cardTitle": "የማህተም ካርድ — {truck}",
+      "willEarn": "ይህን ትዕዛዝ ሲወስዱ 1 ማህተም ያገኛሉ።",
+      "alreadyEarned": "ለዚህ ጉብኝት ማህተም አስቀድመው አግኝተዋል።",
+      "progressFree": "{n, plural, one {# ማህተም} other {# ማህተሞች}} · ነፃ {dish} ለማግኘት {left} ቀርቷል",
+      "progressMoney": "{n, plural, one {# ማህተም} other {# ማህተሞች}} · {amount} ቅናሽ ለማግኘት {left} ቀርቷል",
+      "progressOther": "{n, plural, one {# ማህተም} other {# ማህተሞች}} · {left} ቀርቷል · ሽልማት፦ {reward}",
+      "perVisit": "በአንድ ጉብኝት 1 ማህተም",
+      "ready": "ሽልማትዎ ዝግጁ ነው፦ {reward}",
+      "linked": "የማህተም ካርድዎ ከኢሜይልዎ ጋር የተገናኘ ነው። አካውንት አያስፈልግም።",
+      "boxTitle": "ሽልማት አለዎት፦ {reward}",
+      "boxFrom": "ከማህተም ካርድዎ — {truck}",
+      "useIt": "ይጠቀሙበት",
+      "soldOut": "{dish} አልቋል። ሽልማትዎ ለሚቀጥለው ጊዜ ተቀምጧል።",
+      "promoClash": "ሽልማቶችን ከቅናሽ ኮድ ጋር መጠቀም አይቻልም።",
+      "rewardLine": "{reward} (የማህተም ካርድ ሽልማት)",
+      "chooseDish": "እስከ {price} ድረስ ማንኛውንም ምግብ ይምረጡ",
+      "stampAlt": "ማህተም",
+      "stampEmptyAlt": "የሚቀር ማህተም",
+      "remove": "ያስወግዱ",
+      "addApple": "ወደ Apple Wallet ያክሉ",
+      "addGoogle": "ወደ Google Wallet ያክሉ"
+    }
   },
   "plansPdf": {
     "title": "ፓኬጆችና አገልግሎቶች",
@@ -757,7 +780,9 @@
     "delivery_details": "እባክዎ አድራሻዎን እና ስልክ ቁጥርዎን ይሙሉ።",
     "delivery_outside_address": "ይቅርታ፣ ወደዚህ አድራሻ አናደርስም።",
     "delivery_address_not_found": "ያንን አድራሻ ማግኘት አልቻልንም። ያረጋግጡትና እንደገና ይሞክሩ።",
-    "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።"
+    "delivery_lookup_down_address": "አሁን አድራሻዎችን ማረጋገጥ አንችልም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+    "loyalty_reward_unavailable": "ሽልማትዎን በዚህ ትዕዛዝ ላይ መጠቀም አይቻልም። እባክዎ ትዕዛዝዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "loyalty_promo_clash": "ሽልማቶችን ከቅናሽ ኮድ ጋር መጠቀም አይቻልም።"
   },
   "deals": {
     "back": "← ወደ ኋላ",
@@ -982,7 +1007,8 @@
       "subject": "ትዕዛዝ #{id} ተሻሽሏል",
       "subjectSlotMoved": "ትዕዛዝዎ #{id} ተሻሽሏል"
     },
-    "offlineRejectReason": "ተሽከርካሪው የኢንተርኔት ግንኙነቱን ስላጣ ይህ ትዕዛዝ ሊረጋገጥ አልቻለም።"
+    "offlineRejectReason": "ተሽከርካሪው የኢንተርኔት ግንኙነቱን ስላጣ ይህ ትዕዛዝ ሊረጋገጥ አልቻለም።",
+    "loyaltyLine": "{reward} (የማህተም ካርድ ሽልማት)"
   },
   "eventCard": {
     "live": "በሂደት ላይ",
@@ -1226,7 +1252,8 @@
     "printed": "የታተመው፦ {when}",
     "testId": "ሙከራ",
     "testName": "የሙከራ ወረቀት",
-    "testItem": "የሙከራ ወረቀት"
+    "testItem": "የሙከራ ወረቀት",
+    "loyaltySuffix": "{quantity}x {name} (ታማኝነት)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "ተከፍሎ እንደተወሰደ ምልክት ያድርጉ",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {ታክስ፣ የአገልግሎት ክፍያዎች እና ጉርሻ} tax_tip {ታክስ እና ጉርሻ} fees_tip {የአገልግሎት ክፍያዎች እና ጉርሻ} fees {የአገልግሎት ክፍያዎች} other {ታክስ እና የአገልግሎት ክፍያዎች}}",
-    "reverted": "ትዕዛዝ #{id} ወደ ቀድሞው ተመልሷል"
+    "reverted": "ትዕዛዝ #{id} ወደ ቀድሞው ተመልሷል",
+    "loyaltyBadge": "ታማኝነት"
   },
   "addOrder": {
     "catClosed": "{cat} በዚህ ዝግጅት ለኦንላይን ትዕዛዞች ዝግ ነው — ከደንበኞች ተደብቋል። አሁንም በቦታው ለሚሰጥ ትዕዛዝ ማከል ይችላሉ፤ እንዲያረጋግጡ ይጠየቃሉ።",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "ያ ቋሚ ቦታ አልተገኘም። ገጹን እንደገና ይጫኑ።",
     "pitch_date_not_skipped": "ያ ቀን ከዚህ ቋሚ ቦታ የተዘለሉ ቀናት አንዱ አይደለም።",
     "pitch_date_past": "ያ ቀን አልፏል።",
-    "pitch_date_after_end": "ያ ቀን ከዚህ ቋሚ ቦታ የመጨረሻ ቀን በኋላ ነው።"
+    "pitch_date_after_end": "ያ ቀን ከዚህ ቋሚ ቦታ የመጨረሻ ቀን በኋላ ነው።",
+    "loyalty_reward_dish": "{n, plural, one {# ደንበኛ ይህን እንደ ሽልማት ይዟል} other {# ደንበኞች ይህን እንደ ሽልማት ይዘዋል}}። በምትኩ ከሜኑው ይደብቁት።"
   },
   "tradeArea": {
     "country_missing": "የምግብ መኪናዎ የሚገኝበትን አገር ይምረጡ።",
@@ -4078,7 +4107,8 @@
       "schedule": "የሥራ ፕሮግራም",
       "qrCode": "QR ኮድ",
       "autoReplies": "ራስ-ሰር ምላሽ",
-      "accountDeletion": "አካውንት መሰረዝ"
+      "accountDeletion": "አካውንት መሰረዝ",
+      "loyalty": "ታማኝነት"
     },
     "walkthrough": {
       "title": "HatchGrab ለእርስዎ አዲስ ነው?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "ትዕዛዙ እንደተወሰደ ወይም እንደደረሰ ምልክት ከተደረገበት በኋላ። ሌሊት ምንም ነገር አይላክም፤ እስከ ጠዋት ይጠብቃል።",
       "limits": "እያንዳንዱ ደንበኛ ቢበዛ በ60 ቀናት አንድ ጊዜ ብቻ ይጠየቃል፤ ለተሰረዙ ወይም ገንዘባቸው ለተመለሰ ትዕዛዞች በፍጹም አይጠየቅም፤ በማንኛውም ጊዜም ምዝገባ ማቋረጥ ይችላል።",
       "saveFailed": "ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "loyalty": {
+      "title": "የማህተም ካርድ",
+      "badge": "Pro እና ያልተገደበ",
+      "subtitle": "በአንድ ጉብኝት አንድ ማህተም። ደንበኞች በኢሜይላቸው ይሰበስቧቸዋል።",
+      "switchLabel": "የማህተም ካርድ ማብሪያ/ማጥፊያ",
+      "locked": "በPro እና በያልተገደበ ዕቅዶች ላይ ይገኛል",
+      "stampsLabel": "ለሽልማት የሚያስፈልጉ ማህተሞች",
+      "stampsHelp": "ይህን ከቀየሩ፣ በሂደት ላይ ያሉ ደንበኞች የአሁኑን ግባቸውን ይዘው ይቀጥላሉ።",
+      "fewer": "ያነሱ ማህተሞች",
+      "more": "ተጨማሪ ማህተሞች",
+      "rewardLabel": "ሽልማት",
+      "freeItem": "ነፃ ምግብ",
+      "moneyOff": "የገንዘብ ቅናሽ",
+      "pickDish": "ምግብ ይምረጡ",
+      "amountLabel": "የቅናሽ መጠን",
+      "customerText": "ደንበኞች የሚያዩት (ለእርስዎ ተሞልቷል)",
+      "autoFree": "ነፃ {dish}",
+      "autoMoney": "{amount} ቅናሽ",
+      "lastsLabel": "ሽልማቱ የሚቆይበት ጊዜ",
+      "months3": "3 ወር",
+      "months6": "6 ወር",
+      "months12": "12 ወር",
+      "noExpiry": "የጊዜ ገደብ የለውም",
+      "stampsShow": "ማህተሞቹ የሚያሳዩት",
+      "yourLogo": "አርማዎ",
+      "moreIcons": "ተጨማሪ",
+      "icon": {
+        "pizza": "ፒዛ",
+        "burger": "በርገር",
+        "coffee": "ቡና",
+        "taco": "ታኮ",
+        "icecream": "አይስ ክሬም",
+        "noodles": "ኑድል",
+        "cake": "ኬክ",
+        "star": "ኮከብ",
+        "heart": "ልብ",
+        "flame": "ነበልባል"
+      },
+      "logoFallback": "አርማዎ በዚህ ያህል ትንሽ መጠን በደንብ አይታይም፤ ስለዚህ ምልክት ተጠቅመናል። መቀየር ይችላሉ።",
+      "previewTitle": "ደንበኞች የሚያዩት",
+      "previewNote": "ማህተሞች የሚቆጠሩት ካበሩት ቀን ጀምሮ ነው። የተሰረዙ ወይም ተመላሽ የተደረጉ ትዕዛዞች አይቆጠሩም። ማጥፋቱ አዲስ ማህተሞችን ያቆማል፤ አስቀድመው የተገኙ ሽልማቶችን ግን አሁንም መጠቀም ይቻላል።",
+      "needReward": "የማህተም ካርዱን ከማብራትዎ በፊት ሽልማት ይምረጡ።",
+      "saved": "የማህተም ካርዱ ተቀምጧል",
+      "previewCardTitle": "የማህተም ካርድ — {truck}",
+      "previewFree": "ነፃ {dish} ለማግኘት {left} ቀርቷል",
+      "previewMoney": "{amount} ቅናሽ ለማግኘት {left} ቀርቷል",
+      "previewOther": "{left} ቀርቷል · ሽልማት፦ {reward}",
+      "stampAlt": "ማህተም",
+      "stampEmptyAlt": "የሚቀር ማህተም",
+      "saveFailed": "የማህተም ካርዱን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "ማድረስ",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "የማህተም ካርዶች",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "ሀገርዎ፦ {country}?",
     "link": "የአካባቢ ዋጋዎችን ይመልከቱ →",
     "close": "ይዝጉ"
+  },
+  "emailLoyalty": {
+    "subject": "ከምግብ መኪናው {truck} ያገኙት ሽልማት ዝግጁ ነው",
+    "body": "ያገኙት፦ {reward}። በሚቀጥለው ጊዜ በዚህ ኢሜይል ሲያዝዙ ዝግጁ ይሆናል።",
+    "useBy": "እስከ {date} ድረስ ይጠቀሙበት።"
+  },
+  "walletPass": {
+    "stamps": "ማህተሞች",
+    "stampsValue": "ከ{target} {n}",
+    "reward": "ሽልማት",
+    "toGo": "የቀሩ",
+    "toGoValue": "{left} ቀርቷል",
+    "ready": "ዝግጁ",
+    "useBy": "እስከ {date} ይጠቀሙ",
+    "readyNoExpiry": "ለመጠቀም ዝግጁ"
   }
 }

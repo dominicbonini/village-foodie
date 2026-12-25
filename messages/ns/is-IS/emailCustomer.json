@@ -135,5 +135,6 @@
     "subject": "Pöntun nr. {id} uppfærð",
     "subjectSlotMoved": "Pöntunin þín nr. {id} hefur verið uppfærð"
   },
-  "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun."
+  "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun.",
+  "loyaltyLine": "{reward} (verðlaun af stimpilkorti)"
 }

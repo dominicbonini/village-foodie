@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Bezahlt & abgeholt",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {MwSt., Gebühren & Trinkgeld} tax_tip {MwSt. & Trinkgeld} fees_tip {Gebühren & Trinkgeld} fees {Gebühren} other {MwSt. & Gebühren}}",
-  "reverted": "Bestellung #{id} zurückgesetzt"
+  "reverted": "Bestellung #{id} zurückgesetzt",
+  "loyaltyBadge": "PRÄMIE"
 }

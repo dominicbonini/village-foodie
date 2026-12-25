@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Usafirishaji wa oda",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Kadi za mihuri",
+      "many": "yes"
     }
   }
 }

@@ -21,5 +21,6 @@
   "printed": "প্রিন্ট: {when}",
   "testId": "টেস্ট",
   "testName": "টেস্ট টিকিট",
-  "testItem": "টেস্ট টিকিট"
+  "testItem": "টেস্ট টিকিট",
+  "loyaltySuffix": "{quantity}x {name} (লয়্যালটি)"
 }

@@ -21,5 +21,6 @@
   "printed": "የታተመው፦ {when}",
   "testId": "ሙከራ",
   "testName": "የሙከራ ወረቀት",
-  "testItem": "የሙከራ ወረቀት"
+  "testItem": "የሙከራ ወረቀት",
+  "loyaltySuffix": "{quantity}x {name} (ታማኝነት)"
 }

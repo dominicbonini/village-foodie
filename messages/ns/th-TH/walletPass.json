@@ -1,0 +1,10 @@
+{
+  "stamps": "แสตมป์",
+  "stampsValue": "{n} จาก {target}",
+  "reward": "รางวัล",
+  "toGo": "ยังขาด",
+  "toGoValue": "อีก {left}",
+  "ready": "พร้อมใช้",
+  "useBy": "ใช้ได้ถึง {date}",
+  "readyNoExpiry": "ใช้ได้ไม่มีวันหมดอายุ"
+}

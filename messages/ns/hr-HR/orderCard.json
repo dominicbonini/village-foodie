@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Označi plaćeno i preuzeto",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Porez, naknade i napojnica} tax_tip {Porez i napojnica} fees_tip {Naknade i napojnica} fees {Naknade} other {Porez i naknade}}",
-  "reverted": "Narudžba #{id} vraćena"
+  "reverted": "Narudžba #{id} vraćena",
+  "loyaltyBadge": "NAGRADA"
 }

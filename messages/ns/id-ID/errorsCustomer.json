@@ -45,5 +45,7 @@
   "delivery_details": "Isi alamat dan nomor HP Anda.",
   "delivery_outside_address": "Maaf, kami tidak mengantar ke alamat ini.",
   "delivery_address_not_found": "Alamat itu tidak kami temukan. Cek lalu coba lagi.",
-  "delivery_lookup_down_address": "Kami belum bisa mengecek alamat saat ini. Coba lagi sebentar lagi."
+  "delivery_lookup_down_address": "Kami belum bisa mengecek alamat saat ini. Coba lagi sebentar lagi.",
+  "loyalty_reward_unavailable": "Hadiah Anda tidak bisa digunakan untuk pesanan ini. Periksa kembali pesanan Anda dan coba lagi.",
+  "loyalty_promo_clash": "Hadiah tidak bisa digunakan bersama kode promo."
 }

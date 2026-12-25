@@ -1,0 +1,10 @@
+{
+  "stamps": "ԿՆԻՔՆԵՐ",
+  "stampsValue": "{n}՝ {target}-ից",
+  "reward": "ՊԱՐԳԵՎ",
+  "toGo": "ՄՆԱՑ",
+  "toGoValue": "ևս {left}",
+  "ready": "ՊԱՏՐԱՍՏ Է",
+  "useBy": "օգտագործել մինչև {date}",
+  "readyNoExpiry": "պատրաստ է օգտագործման"
+}

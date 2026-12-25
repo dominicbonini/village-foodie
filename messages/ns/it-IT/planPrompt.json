@@ -121,6 +121,10 @@
     "delivery": {
       "name": "La consegna",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Le carte timbri",
+      "many": "yes"
     }
   }
 }

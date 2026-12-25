@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { loyaltyForOrder } from '@/lib/loyalty/view'   // loyalty-2
 import { createClient } from '@supabase/supabase-js'
 import { resolveTruckLogo } from '@/lib/truck-logo'
 import { moneyFormatForOrder } from '@/lib/money-server'
@@ -68,6 +69,8 @@ export async function GET(
       created_at,
       vat_regime,
       line_notes,
+      event_id,
+      collected_at,
       trucks!truck_id (
         name,
         slug,
@@ -162,6 +165,11 @@ export async function GET(
     }
   }
   const money = await moneyFormatForOrder(order)
+  let loyalty: Awaited<ReturnType<typeof loyaltyForOrder>> = null
+  try {
+    loyalty = await loyaltyForOrder(supabase, req, { orderKey: id, truckId: String(order.truck_id), email: order.customer_email ?? null,
+      eventId: (order as { event_id?: string | null }).event_id ?? null, at: (order as { collected_at?: string | null }).collected_at ?? order.placed_at ?? order.created_at ?? null })
+  } catch (e) { console.error('[loyalty] the order confirmation card could not be built (left out):', e instanceof Error ? e.message : e) }
   const facts = await receiptForRow(order as never, truck, time, time?.locale ?? money.locale)
   const receipt = facts ? {
     ...(facts.receiptNo ? { receiptNo: facts.receiptNo } : {}),
@@ -206,5 +214,8 @@ export async function GET(
     ...(receipt && Object.keys(receipt).length ? { receipt } : {}),
     // delivery-1: only for a delivery order ('collected' status = out for delivery).
     ...(delivery ? { order_type: 'delivery', delivery } : {}),
+    // loyalty-2: the stamp card, only when loyalty is on and the order has an email (lib/loyalty/view.ts) — absent otherwise, so the
+    // answer is unchanged while loyalty is switched off.
+    ...(loyalty ? { loyalty } : {}),
   })
 }

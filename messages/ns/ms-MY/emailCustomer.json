@@ -135,5 +135,6 @@
     "subject": "Pesanan #{id} dikemas kini",
     "subjectSlotMoved": "Pesanan anda #{id} telah dikemas kini"
   },
-  "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan."
+  "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan.",
+  "loyaltyLine": "{reward} (ganjaran kad cop)"
 }

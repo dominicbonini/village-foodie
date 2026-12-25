@@ -170,7 +170,30 @@
     "noteHeading": "Ada permintaan? <muted>— pilihan</muted>",
     "notePlaceholder": "cth. tanpa bawang, lebih rangup",
     "kitchenHeading": "Alergen yang digunakan di dapur ini",
-    "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen."
+    "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen.",
+    "loyalty": {
+      "cardTitle": "Kad cop {truck}",
+      "willEarn": "Anda akan mendapat 1 cop apabila anda mengambil pesanan ini.",
+      "alreadyEarned": "Anda sudah mendapat cop untuk lawatan ini.",
+      "progressFree": "{n, plural, other {# cop}} · {left} lagi untuk {dish} percuma",
+      "progressMoney": "{n, plural, other {# cop}} · {left} lagi untuk potongan {amount}",
+      "progressOther": "{n, plural, other {# cop}} · {left} lagi · Ganjaran: {reward}",
+      "perVisit": "1 cop setiap lawatan",
+      "ready": "Ganjaran anda sudah sedia: {reward}",
+      "linked": "Kad cop anda dipautkan kepada e-mel anda. Tidak perlu akaun.",
+      "boxTitle": "Anda ada ganjaran: {reward}",
+      "boxFrom": "Daripada kad cop {truck} anda",
+      "useIt": "Guna",
+      "soldOut": "{dish} sudah habis dijual. Ganjaran anda disimpan untuk lain kali.",
+      "promoClash": "Ganjaran tidak boleh digunakan bersama kod promosi.",
+      "rewardLine": "{reward} (ganjaran kad cop)",
+      "chooseDish": "Pilih mana-mana hidangan sehingga {price}",
+      "stampAlt": "Cop",
+      "stampEmptyAlt": "Cop belum dikumpul",
+      "remove": "Buang",
+      "addApple": "Tambah ke Apple Wallet",
+      "addGoogle": "Tambah ke Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Pelan dan ciri",
@@ -757,7 +780,9 @@
     "delivery_details": "Sila isi alamat dan nombor telefon anda.",
     "delivery_outside_address": "Maaf, kami tidak menghantar ke alamat ini.",
     "delivery_address_not_found": "Kami tidak dapat menemui alamat itu. Semak dan cuba lagi.",
-    "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti."
+    "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti.",
+    "loyalty_reward_unavailable": "Ganjaran anda tidak boleh digunakan untuk pesanan ini. Sila semak pesanan anda dan cuba lagi.",
+    "loyalty_promo_clash": "Ganjaran tidak boleh digunakan bersama kod promosi."
   },
   "deals": {
     "back": "← Kembali",
@@ -982,7 +1007,8 @@
       "subject": "Pesanan #{id} dikemas kini",
       "subjectSlotMoved": "Pesanan anda #{id} telah dikemas kini"
     },
-    "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan."
+    "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan.",
+    "loyaltyLine": "{reward} (ganjaran kad cop)"
   },
   "eventCard": {
     "live": "Sedang berlangsung",
@@ -1226,7 +1252,8 @@
     "printed": "dicetak {when}",
     "testId": "UJIAN",
     "testName": "Tiket ujian",
-    "testItem": "Tiket ujian"
+    "testItem": "Tiket ujian",
+    "loyaltySuffix": "{quantity}x {name} (GANJARAN)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Tandakan dibayar & diambil",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Cukai, yuran & tip} tax_tip {Cukai & tip} fees_tip {Yuran & tip} fees {Yuran} other {Cukai & yuran}}",
-    "reverted": "Pesanan #{id} dikembalikan"
+    "reverted": "Pesanan #{id} dikembalikan",
+    "loyaltyBadge": "GANJARAN"
   },
   "addOrder": {
     "catClosed": "{cat} ditutup untuk pesanan dalam talian pada acara ini — disembunyikan daripada pelanggan. Anda masih boleh menambahnya untuk kaunter; anda akan diminta mengesahkan.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Tapak tetap itu tidak ditemui. Muat semula halaman.",
     "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
     "pitch_date_past": "Tarikh itu sudah berlalu.",
-    "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini."
+    "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini.",
+    "loyalty_reward_dish": "{n, plural, other {# pelanggan}} mempunyai hidangan ini sebagai ganjaran. Sembunyikannya daripada menu sebaliknya."
   },
   "tradeArea": {
     "country_missing": "Pilih negara tempat trak anda berpangkalan.",
@@ -4078,7 +4107,8 @@
       "schedule": "Jadual",
       "qrCode": "Kod QR",
       "autoReplies": "Balasan automatik",
-      "accountDeletion": "Pemadaman akaun"
+      "accountDeletion": "Pemadaman akaun",
+      "loyalty": "Kesetiaan"
     },
     "walkthrough": {
       "title": "Baru menggunakan HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Selepas pesanan ditandakan sebagai diambil atau dihantar. Tiada apa-apa dihantar lewat malam: e-mel akan menunggu hingga pagi.",
       "limits": "Setiap pelanggan ditanya paling banyak sekali setiap 60 hari, tidak sekali-kali untuk pesanan yang dibatalkan atau dibayar balik, dan boleh berhenti melanggan pada bila-bila masa.",
       "saveFailed": "Tidak dapat menyimpan. Sila cuba lagi."
+    },
+    "loyalty": {
+      "title": "Kad cop",
+      "badge": "Pro dan Tanpa had",
+      "subtitle": "Satu cop setiap lawatan. Pelanggan mengumpulnya dengan e-mel mereka.",
+      "switchLabel": "Kad cop hidup atau mati",
+      "locked": "Tersedia dalam pelan Pro dan Tanpa had",
+      "stampsLabel": "Bilangan cop untuk ganjaran",
+      "stampsHelp": "Jika anda menukar ini, pelanggan yang sedang mengumpul akan mengekalkan sasaran semasa mereka.",
+      "fewer": "Kurangkan cop",
+      "more": "Tambah cop",
+      "rewardLabel": "Ganjaran",
+      "freeItem": "Satu item percuma",
+      "moneyOff": "Potongan harga",
+      "pickDish": "Pilih hidangan",
+      "amountLabel": "Jumlah potongan",
+      "customerText": "Apa yang pelanggan lihat (diisi untuk anda)",
+      "autoFree": "{dish} percuma",
+      "autoMoney": "Potongan {amount}",
+      "lastsLabel": "Tempoh sah ganjaran",
+      "months3": "3 bulan",
+      "months6": "6 bulan",
+      "months12": "12 bulan",
+      "noExpiry": "Tiada tarikh luput",
+      "stampsShow": "Paparan cop",
+      "yourLogo": "Logo anda",
+      "moreIcons": "Lagi",
+      "icon": {
+        "pizza": "Piza",
+        "burger": "Burger",
+        "coffee": "Kopi",
+        "taco": "Taco",
+        "icecream": "Aiskrim",
+        "noodles": "Mi",
+        "cake": "Kek",
+        "star": "Bintang",
+        "heart": "Hati",
+        "flame": "Api"
+      },
+      "logoFallback": "Logo anda kurang jelas pada saiz sekecil ini, jadi kami menggunakan ikon. Anda boleh menukarnya.",
+      "previewTitle": "Apa yang pelanggan lihat",
+      "previewNote": "Cop dikira mulai hari anda menghidupkannya. Pesanan yang dibatalkan atau dibayar balik tidak dikira. Mematikannya menghentikan cop baharu; ganjaran yang sudah diperoleh masih boleh digunakan.",
+      "needReward": "Pilih ganjaran sebelum menghidupkan kad cop.",
+      "saved": "Kad cop disimpan",
+      "previewCardTitle": "Kad cop {truck}",
+      "previewFree": "{left} lagi untuk {dish} percuma",
+      "previewMoney": "{left} lagi untuk potongan {amount}",
+      "previewOther": "{left} lagi · Ganjaran: {reward}",
+      "stampAlt": "Cop",
+      "stampEmptyAlt": "Cop belum dikumpul",
+      "saveFailed": "Tidak dapat menyimpan kad cop. Sila cuba lagi."
     }
   },
   "manageReports": {
@@ -6523,6 +6604,10 @@
       "delivery": {
         "name": "Penghantaran",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Kad cop",
+        "many": "no"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Di {country}?",
     "link": "Lihat harga tempatan →",
     "close": "Tutup"
+  },
+  "emailLoyalty": {
+    "subject": "Ganjaran anda daripada {truck} sudah sedia",
+    "body": "Anda telah memperoleh: {reward}. Ia sedia untuk kali seterusnya anda membuat pesanan dengan e-mel ini.",
+    "useBy": "Sah sehingga {date}."
+  },
+  "walletPass": {
+    "stamps": "COP",
+    "stampsValue": "{n} daripada {target}",
+    "reward": "GANJARAN",
+    "toGo": "BAKI",
+    "toGoValue": "{left} lagi",
+    "ready": "SEDIA",
+    "useBy": "guna sehingga {date}",
+    "readyNoExpiry": "sedia digunakan"
   }
 }

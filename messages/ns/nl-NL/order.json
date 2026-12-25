@@ -169,5 +169,28 @@
   "noteHeading": "Nog wensen? <muted>— optioneel</muted>",
   "notePlaceholder": "bijv. geen ui, extra krokant",
   "kitchenHeading": "Allergenen die in deze keuken worden verwerkt",
-  "kitchenNote": "Bij elk gerecht staan de allergenen uit het recept. We kunnen niet garanderen dat een gerecht vrij is van sporen."
+  "kitchenNote": "Bij elk gerecht staan de allergenen uit het recept. We kunnen niet garanderen dat een gerecht vrij is van sporen.",
+  "loyalty": {
+    "cardTitle": "Spaarkaart van {truck}",
+    "willEarn": "Je krijgt 1 stempel als je deze bestelling afhaalt.",
+    "alreadyEarned": "Je hebt al een stempel voor dit bezoek.",
+    "progressFree": "{n, plural, one {# stempel} other {# stempels}} · nog {left} voor gratis {dish}",
+    "progressMoney": "{n, plural, one {# stempel} other {# stempels}} · nog {left} voor {amount} korting",
+    "progressOther": "{n, plural, one {# stempel} other {# stempels}} · nog {left} · Beloning: {reward}",
+    "perVisit": "1 stempel per bezoek",
+    "ready": "Je beloning staat klaar: {reward}",
+    "linked": "Je spaarkaart is gekoppeld aan je e-mailadres. Geen account nodig.",
+    "boxTitle": "Je hebt een beloning: {reward}",
+    "boxFrom": "Van je spaarkaart bij {truck}",
+    "useIt": "Gebruiken",
+    "soldOut": "{dish} is uitverkocht. Je beloning blijft bewaard voor de volgende keer.",
+    "promoClash": "Beloningen kun je niet combineren met een kortingscode.",
+    "rewardLine": "{reward} (beloning van spaarkaart)",
+    "chooseDish": "Kies een gerecht naar keuze tot {price}",
+    "stampAlt": "Stempel",
+    "stampEmptyAlt": "Nog te verdienen stempel",
+    "remove": "Verwijderen",
+    "addApple": "Voeg toe aan Apple Wallet",
+    "addGoogle": "Toevoegen aan Google Wallet"
+  }
 }

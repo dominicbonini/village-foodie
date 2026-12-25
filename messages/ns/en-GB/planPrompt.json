@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Delivery",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Stamp cards",
+      "many": "yes"
     }
   }
 }

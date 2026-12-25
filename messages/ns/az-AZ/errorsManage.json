@@ -246,5 +246,6 @@
   "pitch_not_found": "Bu daimi məkan tapılmadı. Səhifəni yeniləyin.",
   "pitch_date_not_skipped": "Bu tarix bu daimi məkanın buraxılmış tarixləri arasında deyil.",
   "pitch_date_past": "Bu tarix artıq keçib.",
-  "pitch_date_after_end": "Bu tarix bu daimi məkanın son tarixindən sonradır."
+  "pitch_date_after_end": "Bu tarix bu daimi məkanın son tarixindən sonradır.",
+  "loyalty_reward_dish": "{n, plural, one {# müştəri} other {# müştəri}} bunu mükafat olaraq qazanıb. Bunun əvəzinə onu menyuda gizlədin."
 }

@@ -135,5 +135,6 @@
     "subject": "Bestilling #{id} er endret",
     "subjectSlotMoved": "Bestillingen din #{id} er endret"
   },
-  "offlineRejectReason": "Matbilen mistet internettforbindelsen, så bestillingen kunne ikke bekreftes."
+  "offlineRejectReason": "Matbilen mistet internettforbindelsen, så bestillingen kunne ikke bekreftes.",
+  "loyaltyLine": "{reward} (belønning fra stempelkort)"
 }

@@ -169,5 +169,28 @@
   "noteHeading": "Richieste particolari? <muted>— facoltativo</muted>",
   "notePlaceholder": "es. senza cipolla, extra croccante",
   "kitchenHeading": "Allergeni usati in questa cucina",
-  "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce."
+  "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce.",
+  "loyalty": {
+    "cardTitle": "Carta timbri di {truck}",
+    "willEarn": "Riceverai 1 timbro quando ritiri questo ordine.",
+    "alreadyEarned": "Hai già ricevuto un timbro per questa visita.",
+    "progressFree": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per {dish} gratis",
+    "progressMoney": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per uno sconto di {amount}",
+    "progressOther": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} · Premio: {reward}",
+    "perVisit": "1 timbro per visita",
+    "ready": "Il tuo premio è pronto: {reward}",
+    "linked": "La tua carta timbri è collegata alla tua email. Non serve un account.",
+    "boxTitle": "Hai un premio: {reward}",
+    "boxFrom": "Dalla tua carta timbri di {truck}",
+    "useIt": "Usalo",
+    "soldOut": "{dish} non è più disponibile. Il tuo premio resta salvato per la prossima volta.",
+    "promoClash": "I premi non si possono usare con un codice promozionale.",
+    "rewardLine": "{reward} (premio carta timbri)",
+    "chooseDish": "Scegli un piatto qualsiasi fino a {price}",
+    "stampAlt": "Timbro",
+    "stampEmptyAlt": "Timbro mancante",
+    "remove": "Rimuovi",
+    "addApple": "Aggiungi a Apple Wallet",
+    "addGoogle": "Aggiungi a Google Wallet"
+  }
 }

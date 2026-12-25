@@ -1,0 +1,10 @@
+{
+  "stamps": "ANTSPAUDAI",
+  "stampsValue": "{n} iš {target}",
+  "reward": "DOVANA",
+  "toGo": "LIKO",
+  "toGoValue": "dar {left}",
+  "ready": "PARUOŠTA",
+  "useBy": "panaudoti iki {date}",
+  "readyNoExpiry": "paruošta naudoti"
+}

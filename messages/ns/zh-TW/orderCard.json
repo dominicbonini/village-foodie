@@ -43,5 +43,6 @@
   "markPaidAndCollected": "標示已付款並取餐",
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {稅金、費用與小費} tax_tip {稅金與小費} fees_tip {費用與小費} fees {費用} other {稅金與費用}}",
-  "reverted": "訂單 #{id} 已還原"
+  "reverted": "訂單 #{id} 已還原",
+  "loyaltyBadge": "獎勵"
 }

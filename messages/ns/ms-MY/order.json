@@ -169,5 +169,28 @@
   "noteHeading": "Ada permintaan? <muted>— pilihan</muted>",
   "notePlaceholder": "cth. tanpa bawang, lebih rangup",
   "kitchenHeading": "Alergen yang digunakan di dapur ini",
-  "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen."
+  "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen.",
+  "loyalty": {
+    "cardTitle": "Kad cop {truck}",
+    "willEarn": "Anda akan mendapat 1 cop apabila anda mengambil pesanan ini.",
+    "alreadyEarned": "Anda sudah mendapat cop untuk lawatan ini.",
+    "progressFree": "{n, plural, other {# cop}} · {left} lagi untuk {dish} percuma",
+    "progressMoney": "{n, plural, other {# cop}} · {left} lagi untuk potongan {amount}",
+    "progressOther": "{n, plural, other {# cop}} · {left} lagi · Ganjaran: {reward}",
+    "perVisit": "1 cop setiap lawatan",
+    "ready": "Ganjaran anda sudah sedia: {reward}",
+    "linked": "Kad cop anda dipautkan kepada e-mel anda. Tidak perlu akaun.",
+    "boxTitle": "Anda ada ganjaran: {reward}",
+    "boxFrom": "Daripada kad cop {truck} anda",
+    "useIt": "Guna",
+    "soldOut": "{dish} sudah habis dijual. Ganjaran anda disimpan untuk lain kali.",
+    "promoClash": "Ganjaran tidak boleh digunakan bersama kod promosi.",
+    "rewardLine": "{reward} (ganjaran kad cop)",
+    "chooseDish": "Pilih mana-mana hidangan sehingga {price}",
+    "stampAlt": "Cop",
+    "stampEmptyAlt": "Cop belum dikumpul",
+    "remove": "Buang",
+    "addApple": "Tambah ke Apple Wallet",
+    "addGoogle": "Tambah ke Google Wallet"
+  }
 }

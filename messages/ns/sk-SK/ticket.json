@@ -21,5 +21,6 @@
   "printed": "vytlačené {when}",
   "testId": "TEST",
   "testName": "Testovací bloček",
-  "testItem": "Testovací bloček"
+  "testItem": "Testovací bloček",
+  "loyaltySuffix": "{quantity}x {name} (VERNOSŤ)"
 }

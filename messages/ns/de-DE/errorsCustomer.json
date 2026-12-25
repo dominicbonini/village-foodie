@@ -45,5 +45,7 @@
   "delivery_details": "Bitte geben Sie Ihre Adresse und Telefonnummer an.",
   "delivery_outside_address": "Leider liefern wir nicht an diese Adresse.",
   "delivery_address_not_found": "Wir konnten diese Adresse nicht finden. Prüfen Sie sie und versuchen Sie es erneut.",
-  "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal."
+  "delivery_lookup_down_address": "Wir können Adressen gerade nicht prüfen. Bitte versuchen Sie es gleich noch einmal.",
+  "loyalty_reward_unavailable": "Ihre Prämie kann für diese Bestellung nicht eingelöst werden. Bitte prüfen Sie Ihre Bestellung und versuchen Sie es erneut.",
+  "loyalty_promo_clash": "Prämien können nicht zusammen mit einem Aktionscode eingelöst werden."
 }

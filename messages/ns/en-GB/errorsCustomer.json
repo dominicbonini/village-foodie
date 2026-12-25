@@ -45,5 +45,7 @@
   "deal_pick_invalid": "Some {deal} choices aren’t available. Please choose again.",
   "delivery_outside_address": "Sorry, we don’t deliver to this address.",
   "delivery_address_not_found": "We couldn’t find that address. Check it and try again.",
-  "delivery_lookup_down_address": "We can’t check addresses right now. Try again soon."
+  "delivery_lookup_down_address": "We can’t check addresses right now. Try again soon.",
+  "loyalty_reward_unavailable": "Your reward can’t be used on this order. Please check your order and try again.",
+  "loyalty_promo_clash": "Rewards can’t be used with a promo code."
 }

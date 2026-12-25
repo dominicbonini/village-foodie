@@ -169,5 +169,28 @@
   "noteHeading": "有其他要求嗎？<muted>（選填）</muted>",
   "notePlaceholder": "例如：走洋蔥、加脆",
   "kitchenHeading": "此廚房處理的致敏原",
-  "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。"
+  "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。",
+  "loyalty": {
+    "cardTitle": "{truck} 印花卡",
+    "willEarn": "領取此訂單後，你會獲得 1 個印花。",
+    "alreadyEarned": "你今次光顧已獲得印花。",
+    "progressFree": "{n, plural, other {# 個印花}} · 再集 {left} 個即可免費享用 {dish}",
+    "progressMoney": "{n, plural, other {# 個印花}} · 再集 {left} 個即可減 {amount}",
+    "progressOther": "{n, plural, other {# 個印花}} · 再集 {left} 個 · 獎賞：{reward}",
+    "perVisit": "每次光顧可得 1 個印花",
+    "ready": "你的獎賞已準備好：{reward}",
+    "linked": "你的印花卡已與你的電郵地址連結，毋須開立帳戶。",
+    "boxTitle": "你有一份獎賞：{reward}",
+    "boxFrom": "來自你的 {truck} 印花卡",
+    "useIt": "使用",
+    "soldOut": "{dish} 已售罄，你的獎賞會保留至下次使用。",
+    "promoClash": "獎賞不能與優惠碼同時使用。",
+    "rewardLine": "{reward}（印花卡獎賞）",
+    "chooseDish": "可選擇任何 {price} 或以下的菜式",
+    "stampAlt": "印花",
+    "stampEmptyAlt": "未集印花",
+    "remove": "移除",
+    "addApple": "加入 Apple Wallet",
+    "addGoogle": "加入 Google Wallet"
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "stamps": "ΣΦΡΑΓΙΔΕΣ",
+  "stampsValue": "{n} από {target}",
+  "reward": "ΕΠΙΒΡΑΒΕΥΣΗ",
+  "toGo": "ΑΠΟΜΕΝΟΥΝ",
+  "toGoValue": "ακόμη {left}",
+  "ready": "ΕΤΟΙΜΗ",
+  "useBy": "χρήση έως {date}",
+  "readyNoExpiry": "έτοιμη για χρήση"
+}

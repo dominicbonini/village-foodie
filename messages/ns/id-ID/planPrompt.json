@@ -121,6 +121,10 @@
     "delivery": {
       "name": "Pesan antar",
       "many": "no"
+    },
+    "loyalty": {
+      "name": "Kartu stempel",
+      "many": "no"
     }
   }
 }

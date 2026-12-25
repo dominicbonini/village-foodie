@@ -45,5 +45,7 @@
   "delivery_details": "Įveskite savo adresą ir telefono numerį.",
   "delivery_outside_address": "Atsiprašome, šiuo adresu nepristatome.",
   "delivery_address_not_found": "Neradome šio adreso. Patikrinkite jį ir bandykite dar kartą.",
-  "delivery_lookup_down_address": "Šiuo metu negalime patikrinti adresų. Netrukus bandykite dar kartą."
+  "delivery_lookup_down_address": "Šiuo metu negalime patikrinti adresų. Netrukus bandykite dar kartą.",
+  "loyalty_reward_unavailable": "Jūsų dovanos negalima panaudoti šiam užsakymui. Patikrinkite užsakymą ir bandykite dar kartą.",
+  "loyalty_promo_clash": "Dovanų negalima naudoti kartu su nuolaidos kodu."
 }

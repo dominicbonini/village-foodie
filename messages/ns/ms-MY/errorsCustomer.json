@@ -45,5 +45,7 @@
   "delivery_details": "Sila isi alamat dan nombor telefon anda.",
   "delivery_outside_address": "Maaf, kami tidak menghantar ke alamat ini.",
   "delivery_address_not_found": "Kami tidak dapat menemui alamat itu. Semak dan cuba lagi.",
-  "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti."
+  "delivery_lookup_down_address": "Kami tidak dapat menyemak alamat sekarang. Cuba lagi sebentar nanti.",
+  "loyalty_reward_unavailable": "Ganjaran anda tidak boleh digunakan untuk pesanan ini. Sila semak pesanan anda dan cuba lagi.",
+  "loyalty_promo_clash": "Ganjaran tidak boleh digunakan bersama kod promosi."
 }

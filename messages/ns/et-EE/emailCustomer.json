@@ -135,5 +135,6 @@
     "subject": "Tellimust #{id} on muudetud",
     "subjectSlotMoved": "Sinu tellimust #{id} on muudetud"
   },
-  "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada."
+  "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada.",
+  "loyaltyLine": "{reward} (templikaardi preemia)"
 }

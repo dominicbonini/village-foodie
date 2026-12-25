@@ -43,5 +43,6 @@
   "markPaidAndCollected": "Apmokėta ir atsiimta",
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Mokesčiai, priemokos ir arbatpinigiai} tax_tip {Mokesčiai ir arbatpinigiai} fees_tip {Priemokos ir arbatpinigiai} fees {Priemokos} other {Mokesčiai ir priemokos}}",
-  "reverted": "Užsakymas #{id}: pakeitimas atšauktas"
+  "reverted": "Užsakymas #{id}: pakeitimas atšauktas",
+  "loyaltyBadge": "DOVANA"
 }

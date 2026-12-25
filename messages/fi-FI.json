@@ -170,7 +170,30 @@
     "noteHeading": "Toiveita? <muted>— valinnainen</muted>",
     "notePlaceholder": "esim. ei sipulia, erityisen rapea",
     "kitchenHeading": "Tässä keittiössä käsiteltävät allergeenit",
-    "kitchenNote": "Jokaisen annoksen kohdalla näkyvät sen reseptin allergeenit. Emme voi taata, ettei mikään annos sisällä jäämiä."
+    "kitchenNote": "Jokaisen annoksen kohdalla näkyvät sen reseptin allergeenit. Emme voi taata, ettei mikään annos sisällä jäämiä.",
+    "loyalty": {
+      "cardTitle": "Leimakortti — {truck}",
+      "willEarn": "Saat 1 leiman, kun noudat tämän tilauksen.",
+      "alreadyEarned": "Olet jo saanut leiman tästä käynnistä.",
+      "progressFree": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: ilmainen {dish}",
+      "progressMoney": "{n, plural, one {# leima} other {# leimaa}} · vielä {left}, niin saat {amount} alennusta",
+      "progressOther": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: {reward}",
+      "perVisit": "1 leima per käynti",
+      "ready": "Palkintosi on valmis: {reward}",
+      "linked": "Leimakorttisi on yhdistetty sähköpostiisi. Tiliä ei tarvita.",
+      "boxTitle": "Sinulla on palkinto: {reward}",
+      "boxFrom": "Leimakortiltasi — {truck}",
+      "useIt": "Käytä",
+      "soldOut": "{dish} on loppunut. Palkintosi säästetään seuraavaan kertaan.",
+      "promoClash": "Palkintoja ei voi käyttää yhdessä alennuskoodin kanssa.",
+      "rewardLine": "{reward} (leimakortin palkinto)",
+      "chooseDish": "Valitse mikä tahansa annos, jonka hinta on enintään {price}",
+      "stampAlt": "Leima",
+      "stampEmptyAlt": "Puuttuva leima",
+      "remove": "Poista",
+      "addApple": "Lisää Apple Walletiin",
+      "addGoogle": "Lisää Google Walletiin"
+    }
   },
   "plansPdf": {
     "title": "Paketit ja ominaisuudet",
@@ -757,7 +780,9 @@
     "delivery_details": "Täytä osoitteesi ja puhelinnumerosi.",
     "delivery_outside_address": "Valitettavasti emme toimita tähän osoitteeseen.",
     "delivery_address_not_found": "Emme löytäneet tätä osoitetta. Tarkista se ja yritä uudelleen.",
-    "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen."
+    "delivery_lookup_down_address": "Emme voi tarkistaa osoitteita juuri nyt. Yritä pian uudelleen.",
+    "loyalty_reward_unavailable": "Palkintoasi ei voi käyttää tässä tilauksessa. Tarkista tilauksesi ja yritä uudelleen.",
+    "loyalty_promo_clash": "Palkintoja ei voi käyttää yhdessä alennuskoodin kanssa."
   },
   "deals": {
     "back": "← Takaisin",
@@ -982,7 +1007,8 @@
       "subject": "Tilaus #{id} päivitetty",
       "subjectSlotMoved": "Tilaustasi #{id} on päivitetty"
     },
-    "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa."
+    "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa.",
+    "loyaltyLine": "{reward} (leimakortin palkinto)"
   },
   "eventCard": {
     "live": "Käynnissä",
@@ -1226,7 +1252,8 @@
     "printed": "tulostettu {when}",
     "testId": "TESTI",
     "testName": "Testilappu",
-    "testItem": "Testilappu"
+    "testItem": "Testilappu",
+    "loyaltySuffix": "{quantity}x {name} (PALKINTO)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Merkitse maksetuksi ja noudetuksi",
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Verot, maksut ja juomaraha} tax_tip {Verot ja juomaraha} fees_tip {Maksut ja juomaraha} fees {Maksut} other {Verot ja maksut}}",
-    "reverted": "Tilaus #{id} palautettu"
+    "reverted": "Tilaus #{id} palautettu",
+    "loyaltyBadge": "PALKINTO"
   },
   "addOrder": {
     "catClosed": "{cat}: suljettu verkkotilauksilta tässä tapahtumassa — piilotettu asiakkailta. Voit silti lisätä tilauksen paikan päällä; sinua pyydetään vahvistamaan.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Vakiopaikkaa ei löytynyt. Lataa sivu uudelleen.",
     "pitch_date_not_skipped": "Tämä päivä ei ole tämän vakiopaikan ohitettujen päivien joukossa.",
     "pitch_date_past": "Tämä päivä on jo mennyt.",
-    "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen."
+    "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen.",
+    "loyalty_reward_dish": "{n, plural, one {# asiakkaalla on} other {# asiakkaalla on}} tämä annos palkintona. Piilota se mieluummin ruokalistalta."
   },
   "tradeArea": {
     "country_missing": "Valitse maa, jossa ruokarekkasi toimii.",
@@ -4078,7 +4107,8 @@
       "schedule": "Aikataulu",
       "qrCode": "QR-koodi",
       "autoReplies": "Automaattiset vastaukset",
-      "accountDeletion": "Tilin poistaminen"
+      "accountDeletion": "Tilin poistaminen",
+      "loyalty": "Kanta-asiakkaat"
     },
     "walkthrough": {
       "title": "Uusi HatchGrabin käyttäjä?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "Sen jälkeen, kun tilaus on merkitty noudetuksi tai toimitetuksi. Myöhään illalla ei lähetetä mitään: viesti odottaa aamuun.",
       "limits": "Kultakin asiakkaalta kysytään enintään kerran 60 päivässä, ei koskaan peruttujen tai hyvitettyjen tilausten osalta, ja asiakas voi perua viestit milloin tahansa.",
       "saveFailed": "Tallennus ei onnistunut. Yritä uudelleen."
+    },
+    "loyalty": {
+      "title": "Leimakortti",
+      "badge": "Pro ja Rajaton",
+      "subtitle": "Yksi leima per käynti. Asiakkaat keräävät leimoja sähköpostiosoitteellaan.",
+      "switchLabel": "Leimakortti päälle tai pois",
+      "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
+      "stampsLabel": "Leimoja palkintoon",
+      "stampsHelp": "Jos muutat tätä, keräämisen jo aloittaneet asiakkaat säilyttävät nykyisen tavoitteensa.",
+      "fewer": "Vähemmän leimoja",
+      "more": "Enemmän leimoja",
+      "rewardLabel": "Palkinto",
+      "freeItem": "Ilmainen tuote",
+      "moneyOff": "Rahallinen alennus",
+      "pickDish": "Valitse annos",
+      "amountLabel": "Alennuksen määrä",
+      "customerText": "Mitä asiakkaat näkevät (täytämme sen puolestasi)",
+      "autoFree": "Ilmainen {dish}",
+      "autoMoney": "{amount} alennusta",
+      "lastsLabel": "Palkinto on voimassa",
+      "months3": "3 kuukautta",
+      "months6": "6 kuukautta",
+      "months12": "12 kuukautta",
+      "noExpiry": "Ei vanhene",
+      "stampsShow": "Leiman kuva",
+      "yourLogo": "Oma logosi",
+      "moreIcons": "Lisää",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burgeri",
+        "coffee": "Kahvi",
+        "taco": "Taco",
+        "icecream": "Jäätelö",
+        "noodles": "Nuudelit",
+        "cake": "Kakku",
+        "star": "Tähti",
+        "heart": "Sydän",
+        "flame": "Liekki"
+      },
+      "logoFallback": "Logosi ei näy hyvin näin pienenä, joten käytimme kuvaketta. Voit vaihtaa sen.",
+      "previewTitle": "Mitä asiakkaat näkevät",
+      "previewNote": "Leimat lasketaan siitä päivästä, jona otat leimakortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
+      "needReward": "Valitse palkinto ennen kuin otat leimakortin käyttöön.",
+      "saved": "Leimakortti tallennettu",
+      "previewCardTitle": "Leimakortti — {truck}",
+      "previewFree": "Vielä {left} · Palkinto: ilmainen {dish}",
+      "previewMoney": "Vielä {left}, niin saat {amount} alennusta",
+      "previewOther": "Vielä {left} · Palkinto: {reward}",
+      "stampAlt": "Leima",
+      "stampEmptyAlt": "Puuttuva leima",
+      "saveFailed": "Leimakortin tallennus epäonnistui. Yritä uudelleen."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Kotiinkuljetus",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Leimakortit",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Maasi: {country}?",
     "link": "Katso paikalliset hinnat →",
     "close": "Sulje"
+  },
+  "emailLoyalty": {
+    "subject": "Palkintosi ruokarekalta {truck} on valmis",
+    "body": "Olet ansainnut: {reward}. Se odottaa sinua, kun tilaat seuraavan kerran tällä sähköpostiosoitteella.",
+    "useBy": "Käytä viimeistään {date}."
+  },
+  "walletPass": {
+    "stamps": "LEIMAT",
+    "stampsValue": "{n}/{target}",
+    "reward": "PALKINTO",
+    "toGo": "PUUTTUU",
+    "toGoValue": "vielä {left}",
+    "ready": "VALMIS",
+    "useBy": "käytä viimeistään {date}",
+    "readyNoExpiry": "valmis käyttöön"
   }
 }

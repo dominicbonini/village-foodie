@@ -1,0 +1,10 @@
+{
+  "stamps": "PIECZĄTKI",
+  "stampsValue": "{n} z {target}",
+  "reward": "NAGRODA",
+  "toGo": "POZOSTAŁO",
+  "toGoValue": "jeszcze {left}",
+  "ready": "GOTOWE",
+  "useBy": "wykorzystaj do {date}",
+  "readyNoExpiry": "do wykorzystania"
+}

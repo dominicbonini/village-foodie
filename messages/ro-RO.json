@@ -170,7 +170,30 @@
     "noteHeading": "Aveți cerințe? <muted>— opțional</muted>",
     "notePlaceholder": "ex.: fără ceapă, extra crocant",
     "kitchenHeading": "Alergeni folosiți în această bucătărie",
-    "kitchenNote": "Fiecare preparat afișează alergenii din rețeta sa. Nu putem garanta că vreun preparat nu conține urme."
+    "kitchenNote": "Fiecare preparat afișează alergenii din rețeta sa. Nu putem garanta că vreun preparat nu conține urme.",
+    "loyalty": {
+      "cardTitle": "Card de fidelitate — {truck}",
+      "willEarn": "Veți primi o ștampilă când ridicați această comandă.",
+      "alreadyEarned": "Ați primit deja o ștampilă pentru această vizită.",
+      "progressFree": "{n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}} · încă {left} și primiți gratuit: {dish}",
+      "progressMoney": "{n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}} · încă {left} și primiți o reducere de {amount}",
+      "progressOther": "{n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}} · încă {left} · Recompensă: {reward}",
+      "perVisit": "O ștampilă pe vizită",
+      "ready": "Recompensa dumneavoastră este gata: {reward}",
+      "linked": "Cardul de fidelitate este legat de adresa dumneavoastră de e-mail. Nu aveți nevoie de cont.",
+      "boxTitle": "Aveți o recompensă: {reward}",
+      "boxFrom": "De pe cardul de fidelitate al food truckului {truck}",
+      "useIt": "Folosiți-o",
+      "soldOut": "{dish} s-a epuizat. Recompensa rămâne păstrată pentru data viitoare.",
+      "promoClash": "Recompensele nu pot fi folosite împreună cu un cod promoțional.",
+      "rewardLine": "{reward} (recompensă de pe cardul de fidelitate)",
+      "chooseDish": "Alegeți orice preparat de până la {price}",
+      "stampAlt": "Ștampilă",
+      "stampEmptyAlt": "Ștampilă lipsă",
+      "remove": "Eliminați",
+      "addApple": "Adăugați în Apple Wallet",
+      "addGoogle": "Adăugați în Google Wallet"
+    }
   },
   "plansPdf": {
     "title": "Planuri și funcții",
@@ -757,7 +780,9 @@
     "delivery_details": "Completați adresa și numărul de telefon.",
     "delivery_outside_address": "Ne pare rău, nu livrăm la această adresă.",
     "delivery_address_not_found": "Nu am găsit această adresă. Verificați-o și încercați din nou.",
-    "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând."
+    "delivery_lookup_down_address": "Nu putem verifica acum adresele. Încercați din nou în curând.",
+    "loyalty_reward_unavailable": "Recompensa nu poate fi folosită pentru această comandă. Verificați comanda și încercați din nou.",
+    "loyalty_promo_clash": "Recompensele nu pot fi folosite împreună cu un cod promoțional."
   },
   "deals": {
     "back": "← Înapoi",
@@ -982,7 +1007,8 @@
       "subject": "Comanda #{id} a fost actualizată",
       "subjectSlotMoved": "Comanda dumneavoastră #{id} a fost actualizată"
     },
-    "offlineRejectReason": "Food truck-ul a pierdut conexiunea la internet, așa că această comandă nu a putut fi confirmată."
+    "offlineRejectReason": "Food truck-ul a pierdut conexiunea la internet, așa că această comandă nu a putut fi confirmată.",
+    "loyaltyLine": "{reward} (recompensă de pe cardul de fidelitate)"
   },
   "eventCard": {
     "live": "În desfășurare",
@@ -1226,7 +1252,8 @@
     "printed": "tipărit {when}",
     "testId": "TEST",
     "testName": "Bon de test",
-    "testItem": "Bon de test"
+    "testItem": "Bon de test",
+    "loyaltySuffix": "{quantity}x {name} (FIDELITATE)"
   },
   "printing": {
     "say": {
@@ -1746,7 +1773,8 @@
     "markPaidAndCollected": "Marcați plătită și ridicată",
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Taxe, comisioane și bacșiș} tax_tip {Taxe și bacșiș} fees_tip {Comisioane și bacșiș} fees {Comisioane} other {Taxe și comisioane}}",
-    "reverted": "Comanda #{id}: modificare anulată"
+    "reverted": "Comanda #{id}: modificare anulată",
+    "loyaltyBadge": "FIDELITATE"
   },
   "addOrder": {
     "catClosed": "Categoria {cat} este închisă pentru comenzi online la acest eveniment — ascunsă clienților. O puteți adăuga totuși pentru o comandă la food truck; vi se va cere confirmarea.",
@@ -3619,7 +3647,8 @@
     "pitch_not_found": "Locația fixă nu a fost găsită. Reîncărcați pagina.",
     "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
     "pitch_date_past": "Data respectivă a trecut.",
-    "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe."
+    "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe.",
+    "loyalty_reward_dish": "{n, plural, one {# client are} few {# clienți au} other {# de clienți au}} acest produs ca recompensă. Ascundeți-l din meniu în schimb."
   },
   "tradeArea": {
     "country_missing": "Alegeți țara în care își are sediul food truck-ul dumneavoastră.",
@@ -4078,7 +4107,8 @@
       "schedule": "Program",
       "qrCode": "Cod QR",
       "autoReplies": "Răspunsuri automate",
-      "accountDeletion": "Ștergerea contului"
+      "accountDeletion": "Ștergerea contului",
+      "loyalty": "Fidelitate"
     },
     "walkthrough": {
       "title": "Sunteți nou pe HatchGrab?",
@@ -4357,6 +4387,57 @@
       "timingHelp": "După ce comanda este marcată ca ridicată sau livrată. Nu se trimite nimic noaptea târziu: e-mailul așteaptă până dimineață.",
       "limits": "Fiecare client este întrebat cel mult o dată la 60 de zile, niciodată pentru comenzi anulate sau rambursate, și se poate dezabona oricând.",
       "saveFailed": "Nu s-a putut salva. Vă rugăm să încercați din nou."
+    },
+    "loyalty": {
+      "title": "Card de fidelitate",
+      "badge": "Pro și Nelimitat",
+      "subtitle": "O ștampilă pe vizită. Clienții le adună pe adresa lor de e-mail.",
+      "switchLabel": "Activați sau dezactivați cardul de fidelitate",
+      "locked": "Disponibil în planurile Pro și Nelimitat",
+      "stampsLabel": "Ștampile pentru o recompensă",
+      "stampsHelp": "Dacă schimbați acest număr, clienții care au început deja să adune își păstrează ținta actuală.",
+      "fewer": "Mai puține ștampile",
+      "more": "Mai multe ștampile",
+      "rewardLabel": "Recompensă",
+      "freeItem": "Un produs gratuit",
+      "moneyOff": "Reducere în bani",
+      "pickDish": "Alegeți un preparat",
+      "amountLabel": "Valoarea reducerii",
+      "customerText": "Ce văd clienții (completat pentru dumneavoastră)",
+      "autoFree": "{dish} gratuit",
+      "autoMoney": "Reducere de {amount}",
+      "lastsLabel": "Valabilitatea recompensei",
+      "months3": "3 luni",
+      "months6": "6 luni",
+      "months12": "12 luni",
+      "noExpiry": "Fără expirare",
+      "stampsShow": "Ce arată ștampilele",
+      "yourLogo": "Logoul dumneavoastră",
+      "moreIcons": "Mai multe",
+      "icon": {
+        "pizza": "Pizza",
+        "burger": "Burger",
+        "coffee": "Cafea",
+        "taco": "Taco",
+        "icecream": "Înghețată",
+        "noodles": "Tăiței",
+        "cake": "Tort",
+        "star": "Stea",
+        "heart": "Inimă",
+        "flame": "Flacără"
+      },
+      "logoFallback": "Logoul nu arată bine la o dimensiune atât de mică, așa că am folosit o pictogramă. O puteți schimba.",
+      "previewTitle": "Ce văd clienții",
+      "previewNote": "Ștampilele se numără din ziua în care activați cardul. Comenzile anulate sau rambursate nu se numără. Dacă îl dezactivați, nu se mai acordă ștampile noi; recompensele deja câștigate pot fi folosite în continuare.",
+      "needReward": "Alegeți o recompensă înainte de a activa cardul de fidelitate.",
+      "saved": "Cardul de fidelitate a fost salvat",
+      "previewCardTitle": "Card de fidelitate — {truck}",
+      "previewFree": "Încă {left} și primiți gratuit: {dish}",
+      "previewMoney": "Încă {left} și primiți o reducere de {amount}",
+      "previewOther": "Încă {left} · Recompensă: {reward}",
+      "stampAlt": "Ștampilă",
+      "stampEmptyAlt": "Ștampilă lipsă",
+      "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou."
     }
   },
   "manageReports": {
@@ -6551,6 +6632,10 @@
       "delivery": {
         "name": "Livrarea",
         "many": "no"
+      },
+      "loyalty": {
+        "name": "Cardurile de fidelitate",
+        "many": "yes"
       }
     }
   },
@@ -8569,5 +8654,20 @@
     "question": "Țara dumneavoastră: {country}?",
     "link": "Vedeți prețurile locale →",
     "close": "Închideți"
+  },
+  "emailLoyalty": {
+    "subject": "Recompensa de la food truckul {truck} este gata",
+    "body": "Ați câștigat: {reward}. Vă așteaptă data viitoare când comandați cu această adresă de e-mail.",
+    "useBy": "Valabilă până la {date}."
+  },
+  "walletPass": {
+    "stamps": "ȘTAMPILE",
+    "stampsValue": "{n} din {target}",
+    "reward": "RECOMPENSĂ",
+    "toGo": "RĂMASE",
+    "toGoValue": "încă {left}",
+    "ready": "GATA",
+    "useBy": "valabilă până la {date}",
+    "readyNoExpiry": "gata de folosit"
   }
 }

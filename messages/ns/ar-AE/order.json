@@ -169,5 +169,28 @@
   "noteHeading": "هل لديك طلبات خاصة؟ <muted>— اختياري</muted>",
   "notePlaceholder": "مثال: بدون بصل، مقرمش أكثر",
   "kitchenHeading": "مسببات الحساسية المستخدمة في هذا المطبخ",
-  "kitchenNote": "يعرض كل صنف مسببات الحساسية الموجودة في وصفته. لا يمكننا ضمان خلو أي صنف من آثارها."
+  "kitchenNote": "يعرض كل صنف مسببات الحساسية الموجودة في وصفته. لا يمكننا ضمان خلو أي صنف من آثارها.",
+  "loyalty": {
+    "cardTitle": "بطاقة الأختام من {truck}",
+    "willEarn": "ستحصل على ختم واحد عند استلام هذا الطلب.",
+    "alreadyEarned": "حصلت بالفعل على ختم عن هذه الزيارة.",
+    "progressFree": "{n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}} · بقي {left} للحصول على صنف مجاني: {dish}",
+    "progressMoney": "{n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}} · بقي {left} للحصول على خصم {amount}",
+    "progressOther": "{n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}} · بقي {left} · المكافأة: {reward}",
+    "perVisit": "ختم واحد لكل زيارة",
+    "ready": "مكافأتك جاهزة: {reward}",
+    "linked": "بطاقة الأختام مرتبطة ببريدك الإلكتروني. لا حاجة إلى حساب.",
+    "boxTitle": "لديك مكافأة: {reward}",
+    "boxFrom": "من بطاقة الأختام لدى {truck}",
+    "useIt": "استخدمها",
+    "soldOut": "نفدت كمية {dish}. مكافأتك محفوظة للمرة القادمة.",
+    "promoClash": "لا يمكن استخدام المكافآت مع رمز ترويجي.",
+    "rewardLine": "{reward} (مكافأة بطاقة الأختام)",
+    "chooseDish": "اختر أي صنف حتى {price}",
+    "stampAlt": "ختم",
+    "stampEmptyAlt": "ختم متبقٍّ",
+    "remove": "إزالة",
+    "addApple": "إضافة إلى Apple Wallet",
+    "addGoogle": "إضافة إلى Google Wallet"
+  }
 }

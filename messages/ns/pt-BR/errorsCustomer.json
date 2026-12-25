@@ -45,5 +45,7 @@
   "delivery_details": "Preencha seu endereço e seu telefone.",
   "delivery_outside_address": "Desculpe, não entregamos neste endereço.",
   "delivery_address_not_found": "Não encontramos esse endereço. Confira e tente de novo.",
-  "delivery_lookup_down_address": "No momento não conseguimos verificar endereços. Tente de novo daqui a pouco."
+  "delivery_lookup_down_address": "No momento não conseguimos verificar endereços. Tente de novo daqui a pouco.",
+  "loyalty_reward_unavailable": "Não é possível usar sua recompensa neste pedido. Confira seu pedido e tente de novo.",
+  "loyalty_promo_clash": "Recompensas não podem ser usadas com código promocional."
 }

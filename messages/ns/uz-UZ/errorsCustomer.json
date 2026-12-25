@@ -45,5 +45,7 @@
   "delivery_details": "Iltimos, manzilingiz va telefon raqamingizni kiriting.",
   "delivery_outside_address": "Kechirasiz, bu manzilga yetkazib bermaymiz.",
   "delivery_address_not_found": "Bu manzil topilmadi. Tekshirib, qayta urinib koʻring.",
-  "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring."
+  "delivery_lookup_down_address": "Hozir manzillarni tekshira olmaymiz. Birozdan soʻng qayta urinib koʻring.",
+  "loyalty_reward_unavailable": "Mukofotingizni bu buyurtmaga qoʻllab boʻlmaydi. Buyurtmani tekshirib, qaytadan urinib koʻring.",
+  "loyalty_promo_clash": "Mukofotlarni promokod bilan birga ishlatib boʻlmaydi."
 }

@@ -169,5 +169,28 @@
   "noteHeading": "Ada permintaan? <muted>— opsional</muted>",
   "notePlaceholder": "mis. tanpa bawang, ekstra garing",
   "kitchenHeading": "Alergen yang dipakai di dapur ini",
-  "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen."
+  "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen.",
+  "loyalty": {
+    "cardTitle": "Kartu stempel {truck}",
+    "willEarn": "Anda akan mendapat 1 stempel saat mengambil pesanan ini.",
+    "alreadyEarned": "Anda sudah mendapat stempel untuk kunjungan ini.",
+    "progressFree": "{n, plural, other {# stempel}} · {left} lagi untuk {dish} gratis",
+    "progressMoney": "{n, plural, other {# stempel}} · {left} lagi untuk potongan {amount}",
+    "progressOther": "{n, plural, other {# stempel}} · {left} lagi · Hadiah: {reward}",
+    "perVisit": "1 stempel per kunjungan",
+    "ready": "Hadiah Anda sudah siap: {reward}",
+    "linked": "Kartu stempel Anda terhubung ke email Anda. Tidak perlu akun.",
+    "boxTitle": "Anda punya hadiah: {reward}",
+    "boxFrom": "Dari kartu stempel {truck} Anda",
+    "useIt": "Gunakan",
+    "soldOut": "{dish} sudah habis. Hadiah Anda disimpan untuk lain kali.",
+    "promoClash": "Hadiah tidak bisa digunakan bersama kode promo.",
+    "rewardLine": "{reward} (hadiah kartu stempel)",
+    "chooseDish": "Pilih hidangan apa saja hingga {price}",
+    "stampAlt": "Stempel",
+    "stampEmptyAlt": "Stempel kosong",
+    "remove": "Hapus",
+    "addApple": "Tambahkan ke Apple Wallet",
+    "addGoogle": "Tambahkan ke Google Wallet"
+  }
 }

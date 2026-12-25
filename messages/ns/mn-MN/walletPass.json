@@ -1,0 +1,10 @@
+{
+  "stamps": "ТАМГА",
+  "stampsValue": "{n} / {target}",
+  "reward": "УРАМШУУЛАЛ",
+  "toGo": "ҮЛДСЭН",
+  "toGoValue": "дахиад {left}",
+  "ready": "БЭЛЭН",
+  "useBy": "{date} хүртэл ашиглана",
+  "readyNoExpiry": "ашиглахад бэлэн"
+}
