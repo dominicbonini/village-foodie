@@ -187,5 +187,87 @@
     "goods": "Varer",
     "total": "I alt",
     "noRate": "{n, plural, one {{count} bestilling uden momssats er ikke medtaget.} other {{count} bestillinger uden momssats er ikke medtaget.}}"
+  },
+  "accounting": {
+    "title": "Download til dit regnskabsprogram",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Til din revisor",
+    "line": "Én faktura pr. dag i programmets eget importformat. Bruger du FreeAgent? Giv din revisor den sidste fil.",
+    "qbHidden": "QuickBooks kan ikke importere fakturaer, når salgsmoms er sat op. Brug filen til din revisor, eller forbind QuickBooks under Indstillinger.",
+    "rangeFrom": "Fra",
+    "rangeTo": "Til",
+    "help": {
+      "xero": "I Xero skal du gå til Sales › Invoices › Import. Kreditnotaer ligger i samme fil.",
+      "quickbooks": "I QuickBooks skal du gå til Ny › Importér data › Fakturaer. Filen indeholder kun daglige fakturaer: indtast refunderinger og ændringer manuelt ud fra filen til din revisor.",
+      "sage": "I Sage skal du først oprette en kunde ved navn »HatchGrab daily sales« med referencen HATCHGRAB. Importér derefter filen under Salg › Hurtige posteringer."
+    },
+    "downloaded": "{n, plural, one {# dag downloadet} other {# dage downloadet}}",
+    "err": {
+      "noDays": "Ingen afsluttede salgsdage i denne periode endnu.",
+      "tooLong": "Vælg højst et år ad gangen.",
+      "qbTooMany": "QuickBooks importerer højst 100 dage ad gangen. Vælg en kortere periode.",
+      "sageRate": "Sage kan ikke importere salg med {rate}. Brug filen til din revisor.",
+      "failed": "Filen kunne ikke oprettes. Prøv igen."
+    },
+    "part": {
+      "sales": "Salg af mad og drikke",
+      "delivery": "Leveringsgebyrer",
+      "tips": "Drikkepenge",
+      "service": "Servicegebyrer"
+    },
+    "paid": "Betalt: {list}",
+    "pay": {
+      "online": "online med kort",
+      "cash": "i lugen, kontant",
+      "card": "i lugen, kort",
+      "unmarked": "i lugen, ikke markeret"
+    },
+    "col": {
+      "date": "Dato",
+      "reference": "Reference",
+      "orders": "Ordrer",
+      "onlineOrders": "Onlineordrer",
+      "walkupOrders": "Ordrer i lugen",
+      "currency": "Valuta",
+      "grossSales": "I alt inkl. moms",
+      "netSales": "I alt ekskl. moms",
+      "tax": "Moms",
+      "delivery": "Leveringsgebyrer",
+      "tips": "Drikkepenge",
+      "service": "Servicegebyrer",
+      "freeDishes": "Gratis belønningsretter",
+      "freeDishValue": "Gratis belønningsretter (menupris)",
+      "moneyOff": "Rabatbelønninger",
+      "promo": "Rabatkoder",
+      "paidOnline": "Betalt online med kort",
+      "paidCash": "Betalt i lugen — kontant",
+      "paidCard": "Betalt i lugen — kort",
+      "notMarked": "Betalt i lugen — ikke markeret",
+      "estimatedTax": "Indeholder anslået moms",
+      "events": "Arrangementer (ordrer · i alt)",
+      "adjReference": "Reguleringsreference",
+      "adjType": "Reguleringstype",
+      "adjNet": "Regulering ekskl. moms",
+      "adjTax": "Regulering moms",
+      "adjTotal": "Regulering i alt",
+      "adjOnline": "Regulering — online med kort",
+      "adjCash": "Regulering — kontant",
+      "adjCard": "Regulering — kort",
+      "adjNotMarked": "Regulering — ikke markeret",
+      "refundsToday": "Refunderinger givet denne dag"
+    },
+    "rateCol": {
+      "net": "Ekskl. moms ({rate})",
+      "tax": "Moms ({rate})",
+      "adjNet": "Regulering ekskl. moms ({rate})",
+      "adjTax": "Regulering moms ({rate})"
+    },
+    "noRate": "ingen moms",
+    "yes": "Ja",
+    "noEvent": "Intet arrangement",
+    "creditNote": "Kreditnota",
+    "extraInvoice": "Ekstra faktura"
   }
 }

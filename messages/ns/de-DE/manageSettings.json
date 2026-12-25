@@ -9,7 +9,8 @@
     "qrCode": "QR-Code",
     "autoReplies": "Automatische Antworten",
     "accountDeletion": "Konto löschen",
-    "loyalty": "Kundenbindung"
+    "loyalty": "Kundenbindung",
+    "accounting": "Buchhaltung"
   },
   "walkthrough": {
     "title": "Neu bei HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Noch offener Stempel",
     "saveFailed": "Die Stempelkarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+  },
+  "accounting": {
+    "title": "Buchhaltung",
+    "badge": "Pro und Unlimited",
+    "subtitle": "Jeden Morgen gehen die Umsätze vom Vortag als eine Tageszusammenfassung an Ihre Buchhaltungssoftware. Am Truck ist nichts zu tun.",
+    "locked": "Verfügbar in Pro und Unlimited",
+    "lockedFiles": "Importdateien für Xero, QuickBooks und Sage können Sie weiterhin unter Berichte herunterladen.",
+    "connect": "{program} verbinden",
+    "connected": "✓ Verbunden mit {program} · {organisation}",
+    "lastSent": "Zuletzt gesendet: {when} · Umsätze vom {day} · {amount} · {reference}",
+    "notSentYet": "Noch nichts gesendet. Jeder abgeschlossene Verkaufstag geht am nächsten Morgen raus.",
+    "disconnect": "Trennen",
+    "disconnectConfirm": "{program} trennen? Bereits gesendete Tage bleiben in {program}.",
+    "whereTitle": "WOHIN JEDER TEIL GEHT – für Sie ausgewählt; Ihre Steuerberatung kann das ändern",
+    "row": {
+      "sales": "Umsätze aus Speisen und Getränken",
+      "tax": "{tax}-pflichtig?",
+      "delivery": "Liefergebühren",
+      "tips": "Trinkgelder",
+      "online": "Online per Karte bezahlt",
+      "cash": "Vor Ort bezahlt – bar",
+      "card": "Vor Ort bezahlt – Karte",
+      "unmarked": "Vor Ort bezahlt – nicht erfasst"
+    },
+    "taxNone": "Keine {tax}",
+    "taxZero": "0 % {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Auswählen …",
+    "createForMe": "Für mich anlegen",
+    "created": "Konten angelegt",
+    "createFailed": "Die Konten konnten nicht angelegt werden. Bitte versuchen Sie es erneut.",
+    "drafts": "Als Entwürfe senden – prüfen Sie sie zuerst in {program}. Schalten Sie das aus, wenn alles passt.",
+    "sendNow": "Jetzt senden",
+    "sendNowDone": "{n, plural, one {# Beleg gesendet} other {# Belege gesendet}}",
+    "sendNowNothing": "Nichts Neues zu senden",
+    "stripeNote": "Nutzen Sie den Xero- oder QuickBooks-Feed von Stripe? Ordnen Sie Ihre Stripe-Auszahlungen dem Konto „Verrechnungskonto Stripe“ zu, nicht den Umsätzen, sonst werden Ihre Umsätze doppelt gezählt. Die kleine Differenz sind die Stripe-Gebühren.",
+    "failure": "Die Umsätze vom {day} konnten nicht gesendet werden. Wir versuchen es weiter.",
+    "paused": "Wählen Sie das Konto für {part} erneut",
+    "pausedNote": "Bis dahin ist das Senden pausiert. Es geht nichts ersatzweise an ein anderes Konto.",
+    "revoked": "{program} ist nicht mehr verbunden. Verbinden Sie es erneut, damit weiter gesendet wird.",
+    "stale": "{program} war gerade nicht erreichbar, daher sind diese Listen eventuell nicht aktuell.",
+    "saved": "Gespeichert",
+    "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "connectedToast": "Verbunden mit {program}",
+    "connectFailed": "Verbindung mit {program} fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "accountName": {
+      "online": "Verrechnungskonto Stripe",
+      "card": "Verrechnungskonto Kartenterminal",
+      "cash": "Bareinnahmen",
+      "unmarked": "Einnahmen vor Ort",
+      "tips": "Trinkgelder"
+    }
   }
 }

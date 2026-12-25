@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nem sikerült elküldeni az értékesítést ide: {program}",
+  "body": "Nem sikerült elküldeni az értékesítési adatokat ({day}) ide: {program}. Tovább próbálkozunk, a food trucknál nincs teendője.",
+  "check": "Ha a hiba ismétlődik, ellenőrizze a kapcsolatot itt: Kezelés › Beállítások › Könyvelés.",
+  "cta": "Könyvelési beállítások megnyitása",
+  "textLink": "Könyvelési beállítások megnyitása: {url}"
+}

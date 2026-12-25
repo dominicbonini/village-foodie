@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: vi kunne ikke sende dit salg til {program}",
+  "body": "Vi kunne ikke sende dit salg for {day} til {program}. Vi bliver ved med at prøve, og du skal ikke gøre noget i lugen.",
+  "check": "Hvis det bliver ved, så tjek forbindelsen under Administrer › Indstillinger › Regnskab.",
+  "cta": "Åbn regnskabsindstillinger",
+  "textLink": "Åbn regnskabsindstillinger: {url}"
+}

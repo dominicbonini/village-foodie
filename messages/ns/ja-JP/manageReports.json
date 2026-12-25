@@ -187,5 +187,87 @@
     "goods": "物品",
     "total": "合計",
     "noRate": "{n, plural, other {消費税率のない注文{count}件は含まれていません。}}"
+  },
+  "accounting": {
+    "title": "会計ソフト用にダウンロード",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ 税理士向け",
+    "line": "1日につき請求書1件、各ソフトのインポート形式で作成します。FreeAgentをお使いの場合は、最後のファイルを税理士にお渡しください。",
+    "qbHidden": "QuickBooksでは、売上税を設定していると請求書をインポートできません。税理士向けのファイルを使うか、設定でQuickBooksを接続してください。",
+    "rangeFrom": "開始日",
+    "rangeTo": "終了日",
+    "help": {
+      "xero": "Xeroで Sales › Invoices › Import を開きます。クレジットノートも同じファイルに含まれています。",
+      "quickbooks": "QuickBooksで 新規 › データのインポート › 請求書 を開きます。このファイルには日ごとの請求書のみが含まれます。返金や修正は、税理士向けのファイルを見ながら手入力してください。",
+      "sage": "Sageで、まず「HatchGrab daily sales」という名前の顧客を参照コードHATCHGRABで作成します。次に、販売 › クイック入力 でファイルをインポートします。"
+    },
+    "downloaded": "{n, plural, other {#日分をダウンロードしました}}",
+    "err": {
+      "noDays": "この期間に終了した営業日はまだありません。",
+      "tooLong": "一度に選べる期間は1年以内です。",
+      "qbTooMany": "QuickBooksで一度にインポートできるのは100日分までです。期間を短くしてください。",
+      "sageRate": "Sageでは税率{rate}の売上をインポートできません。税理士向けのファイルをお使いください。",
+      "failed": "ファイルを作成できませんでした。もう一度お試しください。"
+    },
+    "part": {
+      "sales": "飲食の売上",
+      "delivery": "配達料",
+      "tips": "チップ",
+      "service": "サービス料"
+    },
+    "paid": "支払い：{list}",
+    "pay": {
+      "online": "オンラインでカード決済",
+      "cash": "店頭で現金",
+      "card": "店頭でカード",
+      "unmarked": "店頭で未記録"
+    },
+    "col": {
+      "date": "日付",
+      "reference": "参照番号",
+      "orders": "注文数",
+      "onlineOrders": "オンライン注文数",
+      "walkupOrders": "店頭注文数",
+      "currency": "通貨",
+      "grossSales": "税込合計",
+      "netSales": "税抜合計",
+      "tax": "税額",
+      "delivery": "配達料",
+      "tips": "チップ",
+      "service": "サービス料",
+      "freeDishes": "無料特典商品",
+      "freeDishValue": "無料特典商品（メニュー価格）",
+      "moneyOff": "割引特典",
+      "promo": "クーポンコード",
+      "paidOnline": "オンラインカード決済",
+      "paidCash": "店頭 — 現金",
+      "paidCard": "店頭 — カード",
+      "notMarked": "店頭 — 未記録",
+      "estimatedTax": "推定税額を含む",
+      "events": "出店（注文数 · 合計）",
+      "adjReference": "調整の参照番号",
+      "adjType": "調整区分",
+      "adjNet": "調整額（税抜）",
+      "adjTax": "調整税額",
+      "adjTotal": "調整合計",
+      "adjOnline": "調整 — オンラインカード決済",
+      "adjCash": "調整 — 現金",
+      "adjCard": "調整 — カード",
+      "adjNotMarked": "調整 — 未記録",
+      "refundsToday": "当日の返金額"
+    },
+    "rateCol": {
+      "net": "税抜（{rate}）",
+      "tax": "税額（{rate}）",
+      "adjNet": "調整額・税抜（{rate}）",
+      "adjTax": "調整税額（{rate}）"
+    },
+    "noRate": "非課税",
+    "yes": "はい",
+    "noEvent": "出店なし",
+    "creditNote": "クレジットノート",
+    "extraInvoice": "追加の請求書"
   }
 }

@@ -9,7 +9,8 @@
     "qrCode": "Codi QR",
     "autoReplies": "Respostes automàtiques",
     "accountDeletion": "Supressió del compte",
-    "loyalty": "Fidelitat"
+    "loyalty": "Fidelitat",
+    "accounting": "Comptabilitat"
   },
   "walkthrough": {
     "title": "Ets nou a HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Segell",
     "stampEmptyAlt": "Segell pendent",
     "saveFailed": "No s’ha pogut desar la targeta de segells. Torna-ho a provar."
+  },
+  "accounting": {
+    "title": "Comptabilitat",
+    "badge": "Pro i Il·limitat",
+    "subtitle": "Cada matí, les vendes d’ahir arriben al teu programa de comptabilitat com un únic resum diari. No has de fer res al food truck.",
+    "locked": "Disponible als plans Pro i Il·limitat",
+    "lockedFiles": "Encara pots baixar fitxers d’importació per a Xero, QuickBooks i Sage a Informes.",
+    "connect": "Connecta {program}",
+    "connected": "✓ Connectat a {program} · {organisation}",
+    "lastSent": "Últim enviament: {when} · vendes del {day} · {amount} · {reference}",
+    "notSentYet": "Encara no s’ha enviat res. Cada dia de venda acabat s’envia l’endemà al matí.",
+    "disconnect": "Desconnecta",
+    "disconnectConfirm": "Vols desconnectar {program}? Els dies ja enviats es queden a {program}.",
+    "whereTitle": "ON VA CADA PART — triat per tu; el teu gestor ho pot canviar",
+    "row": {
+      "sales": "Vendes de menjar i beguda",
+      "tax": "Cobres {tax}?",
+      "delivery": "Costos d’enviament",
+      "tips": "Propines",
+      "online": "Pagat en línia amb targeta",
+      "cash": "Pagat al food truck — efectiu",
+      "card": "Pagat al food truck — targeta",
+      "unmarked": "Pagat al food truck — sense indicar"
+    },
+    "taxNone": "Sense {tax}",
+    "taxZero": "{tax} 0 %",
+    "taxRate": "{tax} {rate}",
+    "choose": "Tria…",
+    "createForMe": "Crea-les per mi",
+    "created": "Comptes creats",
+    "createFailed": "No s’han pogut crear els comptes. Torna-ho a provar.",
+    "drafts": "Envia com a esborranys — revisa’ls primer a {program}. Desactiva-ho quan tot estigui bé.",
+    "sendNow": "Envia ara",
+    "sendNowDone": "{n, plural, one {# document enviat} other {# documents enviats}}",
+    "sendNowNothing": "No hi ha res de nou per enviar",
+    "stripeNote": "Fas servir la connexió de Stripe amb Xero o QuickBooks? Concilia els pagaments de Stripe amb «Compte transitori Stripe», no amb Vendes, o les vendes es comptaran dues vegades. La petita diferència són les comissions de Stripe.",
+    "failure": "No s’han pogut enviar les vendes del {day}. Ho continuarem provant.",
+    "paused": "Torna a triar el compte per a {part}",
+    "pausedNote": "Fins aleshores, els enviaments estan en pausa. No s’envia res a cap altre compte en lloc d’aquest.",
+    "revoked": "{program} ja no està connectat. Torna’l a connectar per continuar enviant.",
+    "stale": "Ara mateix no hem pogut contactar amb {program}, així que aquestes llistes podrien no estar actualitzades.",
+    "saved": "Desat",
+    "saveFailed": "No s’ha pogut desar. Torna-ho a provar.",
+    "connectedToast": "Connectat a {program}",
+    "connectFailed": "No s’ha pogut connectar amb {program}. Torna-ho a provar.",
+    "accountName": {
+      "online": "Compte transitori Stripe",
+      "card": "Compte transitori TPV",
+      "cash": "Cobraments en efectiu",
+      "unmarked": "Cobraments presencials",
+      "tips": "Propines"
+    }
   }
 }

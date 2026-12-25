@@ -1,0 +1,7 @@
+{
+  "subject": "{truck} : nous n’avons pas pu envoyer vos ventes à {program}",
+  "body": "Nous n’avons pas pu envoyer vos ventes du {day} à {program}. Nous continuons d’essayer, et vous n’avez rien à faire au camion.",
+  "check": "Si le problème persiste, vérifiez la connexion dans Gestion › Paramètres › Comptabilité.",
+  "cta": "Ouvrir les paramètres Comptabilité",
+  "textLink": "Ouvrir les paramètres Comptabilité : {url}"
+}

@@ -9,7 +9,8 @@
     "qrCode": "QR-koodi",
     "autoReplies": "Automaattiset vastaukset",
     "accountDeletion": "Tilin poistaminen",
-    "loyalty": "Kanta-asiakkaat"
+    "loyalty": "Kanta-asiakkaat",
+    "accounting": "Kirjanpito"
   },
   "walkthrough": {
     "title": "Uusi HatchGrabin käyttäjä?",
@@ -339,5 +340,57 @@
     "stampAlt": "Leima",
     "stampEmptyAlt": "Puuttuva leima",
     "saveFailed": "Leimakortin tallennus epäonnistui. Yritä uudelleen."
+  },
+  "accounting": {
+    "title": "Kirjanpito",
+    "badge": "Pro ja Rajaton",
+    "subtitle": "Joka aamu eilinen myynti lähtee kirjanpito-ohjelmaasi yhtenä päiväkoosteena. Paikan päällä ei tarvitse tehdä mitään.",
+    "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
+    "lockedFiles": "Voit silti ladata Xeron, QuickBooksin ja Sagen tuontitiedostot kohdassa Raportit.",
+    "connect": "Yhdistä {program}",
+    "connected": "✓ Yhdistetty: {program} · {organisation}",
+    "lastSent": "Viimeksi lähetetty: {when} · myynti {day} · {amount} · {reference}",
+    "notSentYet": "Mitään ei ole vielä lähetetty. Jokainen päättynyt myyntipäivä lähtee seuraavana aamuna.",
+    "disconnect": "Katkaise yhteys",
+    "disconnectConfirm": "Katkaistaanko yhteys: {program}? Jo lähetetyt päivät jäävät ohjelmaan {program}.",
+    "whereTitle": "MIHIN KUKIN OSA MENEE — valittu puolestasi; kirjanpitäjäsi voi muuttaa niitä",
+    "row": {
+      "sales": "Ruoan ja juoman myynti",
+      "tax": "Rekisteröity {tax}-velvolliseksi?",
+      "delivery": "Kotiinkuljetusmaksut",
+      "tips": "Juomarahat",
+      "online": "Maksettu verkossa kortilla",
+      "cash": "Maksettu paikan päällä — käteinen",
+      "card": "Maksettu paikan päällä — kortti",
+      "unmarked": "Maksettu paikan päällä — ei merkitty"
+    },
+    "taxNone": "Ei {tax}",
+    "taxZero": "{tax} 0 %",
+    "taxRate": "{tax} {rate}",
+    "choose": "Valitse…",
+    "createForMe": "Luo nämä puolestani",
+    "created": "Tilit luotu",
+    "createFailed": "Tilien luonti epäonnistui. Yritä uudelleen.",
+    "drafts": "Lähetä luonnoksina — tarkista ne ensin ohjelmassa {program}. Poista käytöstä, kun olet tyytyväinen.",
+    "sendNow": "Lähetä nyt",
+    "sendNowDone": "{n, plural, one {# asiakirja lähetetty} other {# asiakirjaa lähetetty}}",
+    "sendNowNothing": "Ei mitään uutta lähetettävää",
+    "stripeNote": "Käytätkö Stripen omaa Xero- tai QuickBooks-integraatiota? Täsmäytä Stripen tilitykset tiliin ”Stripe-selvittelytili”, ei myyntiin, muuten myynti lasketaan kahteen kertaan. Stripen maksut ovat pieni erotus.",
+    "failure": "Päivän {day} lähetys epäonnistui. Yritämme edelleen.",
+    "paused": "Valitse tili uudelleen: {part}",
+    "pausedNote": "Lähetys on keskeytetty siihen asti. Mitään ei lähetetä sen sijaan muulle tilille.",
+    "revoked": "{program} ei ole enää yhdistettynä. Yhdistä uudelleen, jotta lähetys jatkuu.",
+    "stale": "Ohjelmaan {program} ei juuri nyt saatu yhteyttä, joten luettelot voivat olla vanhentuneita.",
+    "saved": "Tallennettu",
+    "saveFailed": "Tallennus epäonnistui. Yritä uudelleen.",
+    "connectedToast": "Yhdistetty: {program}",
+    "connectFailed": "Yhdistäminen ohjelmaan {program} epäonnistui. Yritä uudelleen.",
+    "accountName": {
+      "online": "Stripe-selvittelytili",
+      "card": "Korttipääte-selvittelytili",
+      "cash": "Käteismyynti",
+      "unmarked": "Myynti paikan päällä",
+      "tips": "Juomarahat"
+    }
   }
 }

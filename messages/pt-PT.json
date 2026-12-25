@@ -4108,7 +4108,8 @@
       "qrCode": "Código QR",
       "autoReplies": "Respostas automáticas",
       "accountDeletion": "Eliminar conta",
-      "loyalty": "Fidelização"
+      "loyalty": "Fidelização",
+      "accounting": "Contabilidade"
     },
     "walkthrough": {
       "title": "É novo no HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Carimbo",
       "stampEmptyAlt": "Carimbo que falta",
       "saveFailed": "Não foi possível guardar o cartão de fidelização. Tente novamente."
+    },
+    "accounting": {
+      "title": "Contabilidade",
+      "badge": "Pro e Ilimitado",
+      "subtitle": "Todas as manhãs, as vendas do dia anterior seguem para o seu software de contabilidade como um único resumo diário. Não tem nada a fazer no food truck.",
+      "locked": "Disponível nos planos Pro e Ilimitado",
+      "lockedFiles": "Pode continuar a transferir ficheiros de importação para o Xero, o QuickBooks e o Sage em Relatórios.",
+      "connect": "Ligar {program}",
+      "connected": "✓ Ligado a {program} · {organisation}",
+      "lastSent": "Último envio: {when} · vendas de {day} · {amount} · {reference}",
+      "notSentYet": "Ainda nada enviado. Cada dia de venda concluído segue na manhã seguinte.",
+      "disconnect": "Desligar",
+      "disconnectConfirm": "Desligar {program}? Os dias já enviados ficam em {program}.",
+      "whereTitle": "PARA ONDE VAI CADA PARTE — escolhido para si; o seu contabilista pode alterar",
+      "row": {
+        "sales": "Vendas de comida e bebida",
+        "tax": "Sujeito a {tax}?",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "online": "Pago online com cartão",
+        "cash": "Pago no food truck — numerário",
+        "card": "Pago no food truck — cartão",
+        "unmarked": "Pago no food truck — não indicado"
+      },
+      "taxNone": "Sem {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Escolher…",
+      "createForMe": "Criar por mim",
+      "created": "Contas criadas",
+      "createFailed": "Não foi possível criar as contas. Tente novamente.",
+      "drafts": "Enviar como rascunhos — verifique-os primeiro no {program}. Desative quando estiver satisfeito.",
+      "sendNow": "Enviar agora",
+      "sendNowDone": "{n, plural, one {# documento enviado} other {# documentos enviados}}",
+      "sendNowNothing": "Nada de novo para enviar",
+      "stripeNote": "Usa a ligação do próprio Stripe ao Xero ou ao QuickBooks? Associe as transferências do Stripe à «Conta transitória Stripe», e não a Vendas, ou as suas vendas serão contadas duas vezes. A pequena diferença são as comissões do Stripe.",
+      "failure": "Não foi possível enviar as vendas de {day}. Vamos continuar a tentar.",
+      "paused": "Escolha novamente a conta para {part}",
+      "pausedNote": "Até lá, o envio fica em pausa. Nada é enviado para outra conta em vez desta.",
+      "revoked": "O {program} já não está ligado. Ligue-o novamente para continuar a enviar.",
+      "stale": "Não foi possível contactar o {program} neste momento, por isso estas listas podem estar desatualizadas.",
+      "saved": "Guardado",
+      "saveFailed": "Não foi possível guardar. Tente novamente.",
+      "connectedToast": "Ligado a {program}",
+      "connectFailed": "Não foi possível ligar a {program}. Tente novamente.",
+      "accountName": {
+        "online": "Conta transitória Stripe",
+        "card": "Conta transitória TPA",
+        "cash": "Recebimentos em numerário",
+        "unmarked": "Recebimentos ao balcão",
+        "tips": "Gorjetas"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Bens",
       "total": "Total",
       "noRate": "{n, plural, one {{count} encomenda sem taxa de IVA não está incluída.} other {{count} encomendas sem taxa de IVA não estão incluídas.}}"
+    },
+    "accounting": {
+      "title": "Transferir para o seu software de contabilidade",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Para o seu contabilista",
+      "line": "Uma fatura por dia, no formato de importação de cada programa. Utiliza o FreeAgent? Dê o último ficheiro ao seu contabilista.",
+      "qbHidden": "O QuickBooks não consegue importar faturas quando o imposto sobre vendas está configurado. Use o ficheiro para o seu contabilista ou ligue o QuickBooks em Definições.",
+      "rangeFrom": "De",
+      "rangeTo": "Até",
+      "help": {
+        "xero": "No Xero, vá a Sales › Invoices › Import. As notas de crédito estão no mesmo ficheiro.",
+        "quickbooks": "No QuickBooks, vá a Novo › Importar dados › Faturas. O ficheiro só tem as faturas diárias: introduza os reembolsos e as alterações à mão a partir do ficheiro para o seu contabilista.",
+        "sage": "No Sage, crie primeiro um cliente chamado «HatchGrab daily sales» com a referência HATCHGRAB. Depois importe o ficheiro em Vendas › Registos rápidos."
+      },
+      "downloaded": "{n, plural, one {# dia transferido} other {# dias transferidos}}",
+      "err": {
+        "noDays": "Ainda não há dias de venda concluídos nestas datas.",
+        "tooLong": "Escolha no máximo um ano de cada vez.",
+        "qbTooMany": "O QuickBooks importa até 100 dias de cada vez. Escolha um período mais curto.",
+        "sageRate": "O Sage não consegue importar vendas à taxa de {rate}. Use o ficheiro para o seu contabilista.",
+        "failed": "Não foi possível criar o ficheiro. Tente novamente."
+      },
+      "part": {
+        "sales": "Vendas de comida e bebida",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "service": "Taxas de serviço"
+      },
+      "paid": "Pago: {list}",
+      "pay": {
+        "online": "online com cartão",
+        "cash": "no food truck, em numerário",
+        "card": "no food truck, com cartão",
+        "unmarked": "no food truck, não indicado"
+      },
+      "col": {
+        "date": "Data",
+        "reference": "Referência",
+        "orders": "Encomendas",
+        "onlineOrders": "Encomendas online",
+        "walkupOrders": "Encomendas ao balcão",
+        "currency": "Moeda",
+        "grossSales": "Total com impostos",
+        "netSales": "Total sem impostos",
+        "tax": "Impostos",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "service": "Taxas de serviço",
+        "freeDishes": "Pratos oferecidos (prémios)",
+        "freeDishValue": "Pratos oferecidos (prémios, preço do menu)",
+        "moneyOff": "Prémios de desconto",
+        "promo": "Códigos promocionais",
+        "paidOnline": "Pago online com cartão",
+        "paidCash": "Pago no food truck — numerário",
+        "paidCard": "Pago no food truck — cartão",
+        "notMarked": "Pago no food truck — não indicado",
+        "estimatedTax": "Inclui impostos estimados",
+        "events": "Eventos (encomendas · total)",
+        "adjReference": "Referência do acerto",
+        "adjType": "Tipo de acerto",
+        "adjNet": "Acerto sem impostos",
+        "adjTax": "Impostos do acerto",
+        "adjTotal": "Total do acerto",
+        "adjOnline": "Acerto — online com cartão",
+        "adjCash": "Acerto — numerário",
+        "adjCard": "Acerto — cartão",
+        "adjNotMarked": "Acerto — não indicado",
+        "refundsToday": "Reembolsos feitos neste dia"
+      },
+      "rateCol": {
+        "net": "Sem impostos à taxa de {rate}",
+        "tax": "Impostos à taxa de {rate}",
+        "adjNet": "Acerto sem impostos à taxa de {rate}",
+        "adjTax": "Impostos do acerto à taxa de {rate}"
+      },
+      "noRate": "sem impostos",
+      "yes": "Sim",
+      "noEvent": "Sem evento",
+      "creditNote": "Nota de crédito",
+      "extraInvoice": "Fatura adicional"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "PRONTA",
     "useBy": "use até {date}",
     "readyNoExpiry": "pronta para usar"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: não conseguimos enviar as suas vendas para {program}",
+    "body": "Não conseguimos enviar as suas vendas de {day} para {program}. Vamos continuar a tentar e não tem nada a fazer no food truck.",
+    "check": "Se continuar a acontecer, verifique a ligação em Gerir › Definições › Contabilidade.",
+    "cta": "Abrir definições de Contabilidade",
+    "textLink": "Abrir definições de Contabilidade: {url}"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nie udało się wysłać sprzedaży do {program}",
+  "body": "Nie udało się wysłać Twojej sprzedaży z dnia {day} do {program}. Będziemy próbować dalej, a przy food trucku nic nie musisz robić.",
+  "check": "Jeśli problem będzie się powtarzał, sprawdź połączenie w Zarządzaj › Ustawienia › Księgowość.",
+  "cta": "Otwórz ustawienia księgowości",
+  "textLink": "Otwórz ustawienia księgowości: {url}"
+}

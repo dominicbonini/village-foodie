@@ -187,5 +187,87 @@
     "goods": "Tovarlar",
     "total": "Jami",
     "noRate": "{n, plural, one {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.} other {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.}}"
+  },
+  "accounting": {
+    "title": "Buxgalteriya dasturingiz uchun yuklab olish",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Buxgalteringiz uchun",
+    "line": "Kuniga bitta hisob-faktura, oʻsha dasturning oʻz import formatida. FreeAgent ishlatasizmi? Buxgalteringizga oxirgi faylni bering.",
+    "qbHidden": "Savdo soligʻi sozlangan boʻlsa, QuickBooks hisob-fakturalarni import qila olmaydi. Buxgalter uchun fayldan foydalaning yoki QuickBooks’ni Sozlamalarda ulang.",
+    "rangeFrom": "Sanadan",
+    "rangeTo": "Sanagacha",
+    "help": {
+      "xero": "Xero’da Sales › Invoices › Import boʻlimiga oʻting. Kredit notalar ham shu faylda.",
+      "quickbooks": "QuickBooks’da Yangi › Maʼlumotlarni import qilish › Hisob-fakturalar boʻlimiga oʻting. Faylda faqat kunlik hisob-fakturalar bor: qaytarishlar va oʻzgarishlarni buxgalter uchun fayldan qoʻlda kiriting.",
+      "sage": "Sage’da avval “HatchGrab daily sales” nomli mijoz yarating va unga HATCHGRAB havolasini bering. Soʻng faylni Savdo › Tezkor yozuvlar boʻlimida import qiling."
+    },
+    "downloaded": "{n, plural, one {# kun yuklab olindi} other {# kun yuklab olindi}}",
+    "err": {
+      "noDays": "Bu sanalarda hali yakunlangan savdo kuni yoʻq.",
+      "tooLong": "Bir martada koʻpi bilan bir yillik davrni tanlang.",
+      "qbTooMany": "QuickBooks bir martada 100 kungacha import qiladi. Qisqaroq davrni tanlang.",
+      "sageRate": "Sage {rate} stavkadagi savdoni import qila olmaydi. Buxgalter uchun fayldan foydalaning.",
+      "failed": "Faylni yaratib boʻlmadi. Qayta urinib koʻring."
+    },
+    "part": {
+      "sales": "Taom va ichimlik savdosi",
+      "delivery": "Yetkazib berish haqi",
+      "tips": "Choychaqa",
+      "service": "Xizmat haqi"
+    },
+    "paid": "Toʻlangan: {list}",
+    "pay": {
+      "online": "onlayn karta bilan",
+      "cash": "oyna oldida, naqd",
+      "card": "oyna oldida, karta bilan",
+      "unmarked": "oyna oldida, belgilanmagan"
+    },
+    "col": {
+      "date": "Sana",
+      "reference": "Hujjat raqami",
+      "orders": "Buyurtmalar",
+      "onlineOrders": "Onlayn buyurtmalar",
+      "walkupOrders": "Oyna oldidagi buyurtmalar",
+      "currency": "Valyuta",
+      "grossSales": "Jami, soliq bilan",
+      "netSales": "Jami, soliqsiz",
+      "tax": "Soliq",
+      "delivery": "Yetkazib berish haqi",
+      "tips": "Choychaqa",
+      "service": "Xizmat haqi",
+      "freeDishes": "Bepul mukofot taomlar",
+      "freeDishValue": "Bepul mukofot taomlar (menyu narxida)",
+      "moneyOff": "Chegirma mukofotlari",
+      "promo": "Promokodlar",
+      "paidOnline": "Onlayn karta bilan toʻlangan",
+      "paidCash": "Oyna oldida toʻlangan — naqd",
+      "paidCard": "Oyna oldida toʻlangan — karta",
+      "notMarked": "Oyna oldida toʻlangan — belgilanmagan",
+      "estimatedTax": "Taxminiy soliq kiritilgan",
+      "events": "Tadbirlar (buyurtmalar · summa)",
+      "adjReference": "Tuzatish raqami",
+      "adjType": "Tuzatish turi",
+      "adjNet": "Tuzatish, soliqsiz",
+      "adjTax": "Tuzatish soligʻi",
+      "adjTotal": "Tuzatish, jami",
+      "adjOnline": "Tuzatish — onlayn karta bilan",
+      "adjCash": "Tuzatish — naqd",
+      "adjCard": "Tuzatish — karta",
+      "adjNotMarked": "Tuzatish — belgilanmagan",
+      "refundsToday": "Shu kuni qaytarilgan pullar"
+    },
+    "rateCol": {
+      "net": "Soliqsiz, {rate} stavka",
+      "tax": "Soliq, {rate} stavka",
+      "adjNet": "Tuzatish soliqsiz, {rate} stavka",
+      "adjTax": "Tuzatish soligʻi, {rate} stavka"
+    },
+    "noRate": "soliqsiz",
+    "yes": "Ha",
+    "noEvent": "Tadbirsiz",
+    "creditNote": "Kredit nota",
+    "extraInvoice": "Qoʻshimcha hisob-faktura"
   }
 }

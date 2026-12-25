@@ -187,5 +187,87 @@
     "goods": "Béns",
     "total": "Total",
     "noRate": "{n, plural, one {{count} comanda sense tipus d’IVA no s’hi inclou.} other {{count} comandes sense tipus d’IVA no s’hi inclouen.}}"
+  },
+  "accounting": {
+    "title": "Baixa per al teu programa de comptabilitat",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Per al teu gestor",
+    "line": "Una factura per dia, en el format d’importació de cada programa. Si fas servir FreeAgent, dona l’últim fitxer al teu gestor.",
+    "qbHidden": "QuickBooks no pot importar factures si té configurat l’impost sobre vendes. Fes servir el fitxer per al teu gestor o connecta QuickBooks a Configuració.",
+    "rangeFrom": "Des de",
+    "rangeTo": "Fins a",
+    "help": {
+      "xero": "A Xero, ves a Sales › Invoices › Import. Les factures rectificatives són al mateix fitxer.",
+      "quickbooks": "A QuickBooks, ves a Nou › Importa dades › Factures. El fitxer només té les factures diàries: introdueix els reemborsaments i els canvis a mà a partir del fitxer per al teu gestor.",
+      "sage": "A Sage, primer crea un client anomenat «HatchGrab daily sales» amb la referència HATCHGRAB. Després importa el fitxer a Vendes › Entrades ràpides."
+    },
+    "downloaded": "{n, plural, one {# dia baixat} other {# dies baixats}}",
+    "err": {
+      "noDays": "Encara no hi ha dies de venda acabats en aquestes dates.",
+      "tooLong": "Tria un any com a màxim cada vegada.",
+      "qbTooMany": "QuickBooks importa fins a 100 dies cada vegada. Tria un període més curt.",
+      "sageRate": "Sage no pot importar vendes al {rate}. Fes servir el fitxer per al teu gestor.",
+      "failed": "No s’ha pogut crear el fitxer. Torna-ho a provar."
+    },
+    "part": {
+      "sales": "Vendes de menjar i beguda",
+      "delivery": "Costos d’enviament",
+      "tips": "Propines",
+      "service": "Càrrecs per servei"
+    },
+    "paid": "Pagat: {list}",
+    "pay": {
+      "online": "en línia amb targeta",
+      "cash": "al food truck, en efectiu",
+      "card": "al food truck, amb targeta",
+      "unmarked": "al food truck, sense indicar"
+    },
+    "col": {
+      "date": "Data",
+      "reference": "Referència",
+      "orders": "Comandes",
+      "onlineOrders": "Comandes en línia",
+      "walkupOrders": "Comandes presencials",
+      "currency": "Moneda",
+      "grossSales": "Total amb impostos",
+      "netSales": "Base imposable",
+      "tax": "Impostos",
+      "delivery": "Costos d’enviament",
+      "tips": "Propines",
+      "service": "Càrrecs per servei",
+      "freeDishes": "Plats gratuïts de premi",
+      "freeDishValue": "Plats gratuïts de premi (preu de carta)",
+      "moneyOff": "Premis de descompte",
+      "promo": "Codis promocionals",
+      "paidOnline": "Pagat en línia amb targeta",
+      "paidCash": "Pagat al food truck — efectiu",
+      "paidCard": "Pagat al food truck — targeta",
+      "notMarked": "Pagat al food truck — sense indicar",
+      "estimatedTax": "Inclou impostos estimats",
+      "events": "Esdeveniments (comandes · total)",
+      "adjReference": "Referència de l’ajust",
+      "adjType": "Tipus d’ajust",
+      "adjNet": "Base de l’ajust",
+      "adjTax": "Impostos de l’ajust",
+      "adjTotal": "Total de l’ajust",
+      "adjOnline": "Ajust — en línia amb targeta",
+      "adjCash": "Ajust — efectiu",
+      "adjCard": "Ajust — targeta",
+      "adjNotMarked": "Ajust — sense indicar",
+      "refundsToday": "Reemborsaments fets aquell dia"
+    },
+    "rateCol": {
+      "net": "Base al {rate}",
+      "tax": "Impostos al {rate}",
+      "adjNet": "Base de l’ajust al {rate}",
+      "adjTax": "Impostos de l’ajust al {rate}"
+    },
+    "noRate": "sense impostos",
+    "yes": "Sí",
+    "noEvent": "Sense esdeveniment",
+    "creditNote": "Factura rectificativa",
+    "extraInvoice": "Factura addicional"
   }
 }

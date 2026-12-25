@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: vi kunde inte skicka din försäljning till {program}",
+  "body": "Vi kunde inte skicka din försäljning för {day} till {program}. Vi fortsätter att försöka, och du behöver inte göra något på plats.",
+  "check": "Om det fortsätter, kontrollera anslutningen under Hantera › Inställningar › Bokföring.",
+  "cta": "Öppna bokföringsinställningar",
+  "textLink": "Öppna bokföringsinställningar: {url}"
+}

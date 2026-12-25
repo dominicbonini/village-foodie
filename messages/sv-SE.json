@@ -4108,7 +4108,8 @@
       "qrCode": "QR-kod",
       "autoReplies": "Automatiska svar",
       "accountDeletion": "Radera konto",
-      "loyalty": "Lojalitet"
+      "loyalty": "Lojalitet",
+      "accounting": "Bokföring"
     },
     "walkthrough": {
       "title": "Ny på HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Stämpel",
       "stampEmptyAlt": "Stämpel kvar att få",
       "saveFailed": "Det gick inte att spara stämpelkortet. Försök igen."
+    },
+    "accounting": {
+      "title": "Bokföring",
+      "badge": "Pro och Obegränsad",
+      "subtitle": "Varje morgon skickas gårdagens försäljning till ditt bokföringsprogram som en daglig sammanställning. Inget att göra på plats.",
+      "locked": "Ingår i abonnemangen Pro och Obegränsad",
+      "lockedFiles": "Du kan fortfarande ladda ner importfiler för Xero, QuickBooks och Sage under Rapporter.",
+      "connect": "Anslut {program}",
+      "connected": "✓ Ansluten till {program} · {organisation}",
+      "lastSent": "Senast skickat: {when} · försäljning för {day} · {amount} · {reference}",
+      "notSentYet": "Inget skickat än. Varje avslutad försäljningsdag skickas nästa morgon.",
+      "disconnect": "Koppla från",
+      "disconnectConfirm": "Koppla från {program}? Dagar som redan har skickats ligger kvar i {program}.",
+      "whereTitle": "VART VARJE DEL GÅR — valt åt dig; din redovisningskonsult kan ändra dem",
+      "row": {
+        "sales": "Försäljning av mat och dryck",
+        "tax": "Registrerad för {tax}?",
+        "delivery": "Leveransavgifter",
+        "tips": "Dricks",
+        "online": "Betalt online med kort",
+        "cash": "Betalt på plats — kontant",
+        "card": "Betalt på plats — kort",
+        "unmarked": "Betalt på plats — ej markerat"
+      },
+      "taxNone": "Ingen {tax}",
+      "taxZero": "0 % {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Välj…",
+      "createForMe": "Skapa dem åt mig",
+      "created": "Konton skapade",
+      "createFailed": "Det gick inte att skapa kontona. Försök igen.",
+      "drafts": "Skicka som utkast — granska dem i {program} först. Stäng av när du är nöjd.",
+      "sendNow": "Skicka nu",
+      "sendNowDone": "{n, plural, one {# dokument skickat} other {# dokument skickade}}",
+      "sendNowNothing": "Inget nytt att skicka",
+      "stripeNote": "Använder du Stripes egen koppling till Xero eller QuickBooks? Matcha dina Stripe-utbetalningar mot ”Stripe-avräkning”, inte mot Försäljning, annars räknas försäljningen två gånger. Stripes avgifter är den lilla skillnaden.",
+      "failure": "Det gick inte att skicka {day}. Vi fortsätter att försöka.",
+      "paused": "Välj konto för {part} igen",
+      "pausedNote": "Skickandet är pausat tills dess. Inget skickas till ett annat konto i stället.",
+      "revoked": "{program} är inte längre anslutet. Anslut igen för att fortsätta skicka.",
+      "stale": "Det gick inte att nå {program} just nu, så listorna kan vara inaktuella.",
+      "saved": "Sparat",
+      "saveFailed": "Det gick inte att spara. Försök igen.",
+      "connectedToast": "Ansluten till {program}",
+      "connectFailed": "Det gick inte att ansluta till {program}. Försök igen.",
+      "accountName": {
+        "online": "Stripe-avräkning",
+        "card": "Kortterminal-avräkning",
+        "cash": "Kontantförsäljning",
+        "unmarked": "Försäljning på plats",
+        "tips": "Dricks"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Varor",
       "total": "Totalt",
       "noRate": "{n, plural, one {{count} beställning utan momssats ingår inte.} other {{count} beställningar utan momssats ingår inte.}}"
+    },
+    "accounting": {
+      "title": "Ladda ner till ditt bokföringsprogram",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Till din redovisningskonsult",
+      "line": "En faktura per dag, i programmets eget importformat. Använder du FreeAgent? Ge din redovisningskonsult den sista filen.",
+      "qbHidden": "QuickBooks kan inte importera fakturor när försäljningsskatt är inställd. Använd filen till din redovisningskonsult, eller anslut QuickBooks under Inställningar.",
+      "rangeFrom": "Från",
+      "rangeTo": "Till",
+      "help": {
+        "xero": "I Xero går du till Sales › Invoices › Import. Kreditnotorna finns i samma fil.",
+        "quickbooks": "I QuickBooks går du till Ny › Importera data › Fakturor. Filen innehåller bara dagliga fakturor: för in återbetalningar och ändringar för hand utifrån filen till din redovisningskonsult.",
+        "sage": "I Sage skapar du först en kund som heter ”HatchGrab daily sales” med referensen HATCHGRAB. Importera sedan filen under Försäljning › Snabbregistrering."
+      },
+      "downloaded": "{n, plural, one {# dag nedladdad} other {# dagar nedladdade}}",
+      "err": {
+        "noDays": "Inga avslutade försäljningsdagar under de här datumen än.",
+        "tooLong": "Välj högst ett år åt gången.",
+        "qbTooMany": "QuickBooks importerar högst 100 dagar åt gången. Välj en kortare period.",
+        "sageRate": "Sage kan inte importera försäljning med {rate}. Använd filen till din redovisningskonsult.",
+        "failed": "Det gick inte att skapa filen. Försök igen."
+      },
+      "part": {
+        "sales": "Försäljning av mat och dryck",
+        "delivery": "Leveransavgifter",
+        "tips": "Dricks",
+        "service": "Serviceavgifter"
+      },
+      "paid": "Betalt: {list}",
+      "pay": {
+        "online": "online med kort",
+        "cash": "på plats, kontant",
+        "card": "på plats, kort",
+        "unmarked": "på plats, ej markerat"
+      },
+      "col": {
+        "date": "Datum",
+        "reference": "Referens",
+        "orders": "Ordrar",
+        "onlineOrders": "Onlineordrar",
+        "walkupOrders": "Ordrar på plats",
+        "currency": "Valuta",
+        "grossSales": "Summa inkl. moms",
+        "netSales": "Summa exkl. moms",
+        "tax": "Moms",
+        "delivery": "Leveransavgifter",
+        "tips": "Dricks",
+        "service": "Serviceavgifter",
+        "freeDishes": "Gratis belöningsrätter",
+        "freeDishValue": "Gratis belöningsrätter (menypris)",
+        "moneyOff": "Rabattbelöningar",
+        "promo": "Rabattkoder",
+        "paidOnline": "Betalt online med kort",
+        "paidCash": "Betalt på plats — kontant",
+        "paidCard": "Betalt på plats — kort",
+        "notMarked": "Betalt på plats — ej markerat",
+        "estimatedTax": "Inkluderar uppskattad moms",
+        "events": "Evenemang (ordrar · summa)",
+        "adjReference": "Justeringsreferens",
+        "adjType": "Justeringstyp",
+        "adjNet": "Justering exkl. moms",
+        "adjTax": "Justering moms",
+        "adjTotal": "Justering summa",
+        "adjOnline": "Justering — online med kort",
+        "adjCash": "Justering — kontant",
+        "adjCard": "Justering — kort",
+        "adjNotMarked": "Justering — ej markerat",
+        "refundsToday": "Återbetalningar denna dag"
+      },
+      "rateCol": {
+        "net": "Exkl. moms ({rate})",
+        "tax": "Moms ({rate})",
+        "adjNet": "Justering exkl. moms ({rate})",
+        "adjTax": "Justering moms ({rate})"
+      },
+      "noRate": "ingen moms",
+      "yes": "Ja",
+      "noEvent": "Inget evenemang",
+      "creditNote": "Kreditnota",
+      "extraInvoice": "Extra faktura"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "KLAR",
     "useBy": "använd senast {date}",
     "readyNoExpiry": "klar att använda"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: vi kunde inte skicka din försäljning till {program}",
+    "body": "Vi kunde inte skicka din försäljning för {day} till {program}. Vi fortsätter att försöka, och du behöver inte göra något på plats.",
+    "check": "Om det fortsätter, kontrollera anslutningen under Hantera › Inställningar › Bokföring.",
+    "cta": "Öppna bokföringsinställningar",
+    "textLink": "Öppna bokföringsinställningar: {url}"
   }
 }

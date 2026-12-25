@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: não conseguimos enviar suas vendas para o {program}",
+  "body": "Não conseguimos enviar suas vendas de {day} para o {program}. Vamos continuar tentando, e você não precisa fazer nada no food truck.",
+  "check": "Se continuar acontecendo, verifique a conexão em Gerenciar › Configurações › Contabilidade.",
+  "cta": "Abrir configurações de Contabilidade",
+  "textLink": "Abrir configurações de Contabilidade: {url}"
+}

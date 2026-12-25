@@ -187,5 +187,87 @@
     "goods": "Bienes",
     "total": "Total",
     "noRate": "{n, plural, one {{count} pedido sin tipo de IVA no está incluido.} other {{count} pedidos sin tipo de IVA no están incluidos.}}"
+  },
+  "accounting": {
+    "title": "Descargar para tu programa de contabilidad",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Para tu gestor",
+    "line": "Una factura por día, en el formato de importación de cada programa. Si usas FreeAgent, dale el último archivo a tu gestor.",
+    "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usa el archivo para tu gestor o conecta QuickBooks en Ajustes.",
+    "rangeFrom": "Desde",
+    "rangeTo": "Hasta",
+    "help": {
+      "xero": "En Xero, ve a Sales › Invoices › Import. Las facturas rectificativas van en el mismo archivo.",
+      "quickbooks": "En QuickBooks, ve a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: introduce los reembolsos y los cambios a mano a partir del archivo para tu gestor.",
+      "sage": "En Sage, crea primero un cliente llamado “HatchGrab daily sales” con la referencia HATCHGRAB. Después importa el archivo en Ventas › Entradas rápidas."
+    },
+    "downloaded": "{n, plural, one {# día descargado} other {# días descargados}}",
+    "err": {
+      "noDays": "Todavía no hay días de venta terminados en estas fechas.",
+      "tooLong": "Elige un año como máximo cada vez.",
+      "qbTooMany": "QuickBooks importa hasta 100 días cada vez. Elige un periodo más corto.",
+      "sageRate": "Sage no puede importar ventas al {rate}. Usa el archivo para tu gestor.",
+      "failed": "No se ha podido crear el archivo. Inténtalo de nuevo."
+    },
+    "part": {
+      "sales": "Ventas de comida y bebida",
+      "delivery": "Gastos de envío",
+      "tips": "Propinas",
+      "service": "Cargos por servicio"
+    },
+    "paid": "Pagado: {list}",
+    "pay": {
+      "online": "online con tarjeta",
+      "cash": "en el food truck, efectivo",
+      "card": "en el food truck, tarjeta",
+      "unmarked": "en el food truck, sin marcar"
+    },
+    "col": {
+      "date": "Fecha",
+      "reference": "Referencia",
+      "orders": "Pedidos",
+      "onlineOrders": "Pedidos online",
+      "walkupOrders": "Pedidos en ventanilla",
+      "currency": "Moneda",
+      "grossSales": "Total con impuestos",
+      "netSales": "Base imponible",
+      "tax": "Impuestos",
+      "delivery": "Gastos de envío",
+      "tips": "Propinas",
+      "service": "Cargos por servicio",
+      "freeDishes": "Platos gratis de premio",
+      "freeDishValue": "Platos gratis de premio (precio de carta)",
+      "moneyOff": "Premios de descuento",
+      "promo": "Códigos promocionales",
+      "paidOnline": "Pagado online con tarjeta",
+      "paidCash": "Pagado en el food truck — efectivo",
+      "paidCard": "Pagado en el food truck — tarjeta",
+      "notMarked": "Pagado en el food truck — sin marcar",
+      "estimatedTax": "Incluye impuestos estimados",
+      "events": "Eventos (pedidos · total)",
+      "adjReference": "Referencia del ajuste",
+      "adjType": "Tipo de ajuste",
+      "adjNet": "Base del ajuste",
+      "adjTax": "Impuestos del ajuste",
+      "adjTotal": "Total del ajuste",
+      "adjOnline": "Ajuste — online con tarjeta",
+      "adjCash": "Ajuste — efectivo",
+      "adjCard": "Ajuste — tarjeta",
+      "adjNotMarked": "Ajuste — sin marcar",
+      "refundsToday": "Reembolsos hechos ese día"
+    },
+    "rateCol": {
+      "net": "Base al {rate}",
+      "tax": "Impuestos al {rate}",
+      "adjNet": "Base del ajuste al {rate}",
+      "adjTax": "Impuestos del ajuste al {rate}"
+    },
+    "noRate": "sin impuestos",
+    "yes": "Sí",
+    "noEvent": "Sin evento",
+    "creditNote": "Factura rectificativa",
+    "extraInvoice": "Factura adicional"
   }
 }

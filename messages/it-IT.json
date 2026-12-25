@@ -4108,7 +4108,8 @@
       "qrCode": "Codice QR",
       "autoReplies": "Risposte automatiche",
       "accountDeletion": "Eliminazione account",
-      "loyalty": "Fedeltà"
+      "loyalty": "Fedeltà",
+      "accounting": "Contabilità"
     },
     "walkthrough": {
       "title": "Sei nuovo su HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Timbro",
       "stampEmptyAlt": "Timbro mancante",
       "saveFailed": "Impossibile salvare la carta timbri. Riprova."
+    },
+    "accounting": {
+      "title": "Contabilità",
+      "badge": "Pro e Illimitato",
+      "subtitle": "Ogni mattina le vendite del giorno prima arrivano al tuo software di contabilità come un unico riepilogo giornaliero. Al food truck non devi fare nulla.",
+      "locked": "Disponibile con Pro e Illimitato",
+      "lockedFiles": "Puoi comunque scaricare i file di importazione per Xero, QuickBooks e Sage in Report.",
+      "connect": "Collega {program}",
+      "connected": "✓ Collegato a {program} · {organisation}",
+      "lastSent": "Ultimo invio: {when} · vendite del {day} · {amount} · {reference}",
+      "notSentYet": "Ancora nessun invio. Ogni giornata di vendita conclusa parte la mattina dopo.",
+      "disconnect": "Scollega",
+      "disconnectConfirm": "Scollegare {program}? I giorni già inviati restano in {program}.",
+      "whereTitle": "DOVE VA OGNI VOCE — scelto per te; il tuo commercialista può cambiarlo",
+      "row": {
+        "sales": "Vendite di cibo e bevande",
+        "tax": "Soggetto a {tax}?",
+        "delivery": "Costi di consegna",
+        "tips": "Mance",
+        "online": "Pagato online con carta",
+        "cash": "Pagato al food truck — contanti",
+        "card": "Pagato al food truck — carta",
+        "unmarked": "Pagato al food truck — non indicato"
+      },
+      "taxNone": "Senza {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Scegli…",
+      "createForMe": "Creali per me",
+      "created": "Conti creati",
+      "createFailed": "Impossibile creare i conti. Riprova.",
+      "drafts": "Invia come bozze — controllale prima in {program}. Disattiva quando sei soddisfatto.",
+      "sendNow": "Invia ora",
+      "sendNowDone": "{n, plural, one {# documento inviato} other {# documenti inviati}}",
+      "sendNowNothing": "Niente di nuovo da inviare",
+      "stripeNote": "Usi il collegamento di Stripe con Xero o QuickBooks? Abbina i bonifici di Stripe a «Conto transitorio Stripe», non a Vendite, altrimenti le vendite vengono contate due volte. La piccola differenza sono le commissioni di Stripe.",
+      "failure": "Impossibile inviare le vendite del {day}. Continueremo a riprovare.",
+      "paused": "Scegli di nuovo il conto per {part}",
+      "pausedNote": "Fino ad allora l’invio è in pausa. Nel frattempo non viene inviato nulla a un altro conto.",
+      "revoked": "{program} non è più collegato. Collegalo di nuovo per continuare gli invii.",
+      "stale": "Non è stato possibile raggiungere {program} in questo momento, quindi questi elenchi potrebbero non essere aggiornati.",
+      "saved": "Salvato",
+      "saveFailed": "Impossibile salvare. Riprova.",
+      "connectedToast": "Collegato a {program}",
+      "connectFailed": "Impossibile collegarsi a {program}. Riprova.",
+      "accountName": {
+        "online": "Conto transitorio Stripe",
+        "card": "Conto transitorio POS",
+        "cash": "Incassi in contanti",
+        "unmarked": "Incassi al banco",
+        "tips": "Mance"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Beni",
       "total": "Totale",
       "noRate": "{n, plural, one {{count} ordine senza aliquota IVA non è incluso.} other {{count} ordini senza aliquota IVA non sono inclusi.}}"
+    },
+    "accounting": {
+      "title": "Scarica per il tuo software di contabilità",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Per il tuo commercialista",
+      "line": "Una fattura al giorno, nel formato di importazione di ciascun programma. Usi FreeAgent? Dai l’ultimo file al tuo commercialista.",
+      "qbHidden": "QuickBooks non può importare fatture se è configurata l’imposta sulle vendite. Usa il file per il commercialista oppure collega QuickBooks in Impostazioni.",
+      "rangeFrom": "Dal",
+      "rangeTo": "Al",
+      "help": {
+        "xero": "In Xero, vai su Sales › Invoices › Import. Le note di credito sono nello stesso file.",
+        "quickbooks": "In QuickBooks, vai su Nuovo › Importa dati › Fatture. Il file contiene solo le fatture giornaliere: inserisci rimborsi e modifiche a mano partendo dal file per il commercialista.",
+        "sage": "In Sage, crea prima un cliente chiamato «HatchGrab daily sales» con il riferimento HATCHGRAB. Poi importa il file da Vendite › Inserimenti rapidi."
+      },
+      "downloaded": "{n, plural, one {# giorno scaricato} other {# giorni scaricati}}",
+      "err": {
+        "noDays": "Non ci sono ancora giornate di vendita concluse in queste date.",
+        "tooLong": "Scegli al massimo un anno alla volta.",
+        "qbTooMany": "QuickBooks importa fino a 100 giorni alla volta. Scegli un periodo più breve.",
+        "sageRate": "Sage non può importare vendite al {rate}. Usa il file per il commercialista.",
+        "failed": "Impossibile creare il file. Riprova."
+      },
+      "part": {
+        "sales": "Vendite di cibo e bevande",
+        "delivery": "Costi di consegna",
+        "tips": "Mance",
+        "service": "Costi di servizio"
+      },
+      "paid": "Pagato: {list}",
+      "pay": {
+        "online": "online con carta",
+        "cash": "al food truck, in contanti",
+        "card": "al food truck, con carta",
+        "unmarked": "al food truck, non indicato"
+      },
+      "col": {
+        "date": "Data",
+        "reference": "Riferimento",
+        "orders": "Ordini",
+        "onlineOrders": "Ordini online",
+        "walkupOrders": "Ordini al banco",
+        "currency": "Valuta",
+        "grossSales": "Totale IVA inclusa",
+        "netSales": "Imponibile",
+        "tax": "Imposta",
+        "delivery": "Costi di consegna",
+        "tips": "Mance",
+        "service": "Costi di servizio",
+        "freeDishes": "Piatti omaggio (premi)",
+        "freeDishValue": "Piatti omaggio (premi, prezzo di listino)",
+        "moneyOff": "Premi in sconto",
+        "promo": "Codici promozionali",
+        "paidOnline": "Pagato online con carta",
+        "paidCash": "Pagato al food truck — contanti",
+        "paidCard": "Pagato al food truck — carta",
+        "notMarked": "Pagato al food truck — non indicato",
+        "estimatedTax": "Include imposta stimata",
+        "events": "Eventi (ordini · totale)",
+        "adjReference": "Riferimento rettifica",
+        "adjType": "Tipo di rettifica",
+        "adjNet": "Imponibile rettifica",
+        "adjTax": "Imposta rettifica",
+        "adjTotal": "Totale rettifica",
+        "adjOnline": "Rettifica — online con carta",
+        "adjCash": "Rettifica — contanti",
+        "adjCard": "Rettifica — carta",
+        "adjNotMarked": "Rettifica — non indicato",
+        "refundsToday": "Rimborsi effettuati nel giorno"
+      },
+      "rateCol": {
+        "net": "Imponibile al {rate}",
+        "tax": "Imposta al {rate}",
+        "adjNet": "Imponibile rettifica al {rate}",
+        "adjTax": "Imposta rettifica al {rate}"
+      },
+      "noRate": "senza imposta",
+      "yes": "Sì",
+      "noEvent": "Nessun evento",
+      "creditNote": "Nota di credito",
+      "extraInvoice": "Fattura integrativa"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "PRONTO",
     "useBy": "usalo entro il {date}",
     "readyNoExpiry": "pronto da usare"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: non siamo riusciti a inviare le tue vendite a {program}",
+    "body": "Non siamo riusciti a inviare le tue vendite del {day} a {program}. Continueremo a riprovare e al food truck non devi fare nulla.",
+    "check": "Se continua a succedere, controlla il collegamento in Gestisci › Impostazioni › Contabilità.",
+    "cta": "Apri le impostazioni di Contabilità",
+    "textLink": "Apri le impostazioni di Contabilità: {url}"
   }
 }

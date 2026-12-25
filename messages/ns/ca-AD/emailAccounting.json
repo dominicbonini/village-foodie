@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: no hem pogut enviar les teves vendes a {program}",
+  "body": "No hem pogut enviar les teves vendes del {day} a {program}. Ho continuarem provant i no has de fer res al food truck.",
+  "check": "Si continua passant, revisa la connexió a Gestiona › Configuració › Comptabilitat.",
+  "cta": "Obre la configuració de Comptabilitat",
+  "textLink": "Obre la configuració de Comptabilitat: {url}"
+}

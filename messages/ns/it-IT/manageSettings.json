@@ -9,7 +9,8 @@
     "qrCode": "Codice QR",
     "autoReplies": "Risposte automatiche",
     "accountDeletion": "Eliminazione account",
-    "loyalty": "Fedeltà"
+    "loyalty": "Fedeltà",
+    "accounting": "Contabilità"
   },
   "walkthrough": {
     "title": "Sei nuovo su HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Timbro",
     "stampEmptyAlt": "Timbro mancante",
     "saveFailed": "Impossibile salvare la carta timbri. Riprova."
+  },
+  "accounting": {
+    "title": "Contabilità",
+    "badge": "Pro e Illimitato",
+    "subtitle": "Ogni mattina le vendite del giorno prima arrivano al tuo software di contabilità come un unico riepilogo giornaliero. Al food truck non devi fare nulla.",
+    "locked": "Disponibile con Pro e Illimitato",
+    "lockedFiles": "Puoi comunque scaricare i file di importazione per Xero, QuickBooks e Sage in Report.",
+    "connect": "Collega {program}",
+    "connected": "✓ Collegato a {program} · {organisation}",
+    "lastSent": "Ultimo invio: {when} · vendite del {day} · {amount} · {reference}",
+    "notSentYet": "Ancora nessun invio. Ogni giornata di vendita conclusa parte la mattina dopo.",
+    "disconnect": "Scollega",
+    "disconnectConfirm": "Scollegare {program}? I giorni già inviati restano in {program}.",
+    "whereTitle": "DOVE VA OGNI VOCE — scelto per te; il tuo commercialista può cambiarlo",
+    "row": {
+      "sales": "Vendite di cibo e bevande",
+      "tax": "Soggetto a {tax}?",
+      "delivery": "Costi di consegna",
+      "tips": "Mance",
+      "online": "Pagato online con carta",
+      "cash": "Pagato al food truck — contanti",
+      "card": "Pagato al food truck — carta",
+      "unmarked": "Pagato al food truck — non indicato"
+    },
+    "taxNone": "Senza {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Scegli…",
+    "createForMe": "Creali per me",
+    "created": "Conti creati",
+    "createFailed": "Impossibile creare i conti. Riprova.",
+    "drafts": "Invia come bozze — controllale prima in {program}. Disattiva quando sei soddisfatto.",
+    "sendNow": "Invia ora",
+    "sendNowDone": "{n, plural, one {# documento inviato} other {# documenti inviati}}",
+    "sendNowNothing": "Niente di nuovo da inviare",
+    "stripeNote": "Usi il collegamento di Stripe con Xero o QuickBooks? Abbina i bonifici di Stripe a «Conto transitorio Stripe», non a Vendite, altrimenti le vendite vengono contate due volte. La piccola differenza sono le commissioni di Stripe.",
+    "failure": "Impossibile inviare le vendite del {day}. Continueremo a riprovare.",
+    "paused": "Scegli di nuovo il conto per {part}",
+    "pausedNote": "Fino ad allora l’invio è in pausa. Nel frattempo non viene inviato nulla a un altro conto.",
+    "revoked": "{program} non è più collegato. Collegalo di nuovo per continuare gli invii.",
+    "stale": "Non è stato possibile raggiungere {program} in questo momento, quindi questi elenchi potrebbero non essere aggiornati.",
+    "saved": "Salvato",
+    "saveFailed": "Impossibile salvare. Riprova.",
+    "connectedToast": "Collegato a {program}",
+    "connectFailed": "Impossibile collegarsi a {program}. Riprova.",
+    "accountName": {
+      "online": "Conto transitorio Stripe",
+      "card": "Conto transitorio POS",
+      "cash": "Incassi in contanti",
+      "unmarked": "Incassi al banco",
+      "tips": "Mance"
+    }
   }
 }

@@ -141,6 +141,9 @@ export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature
   // loyalty-2 (25 December 2026): stamp cards, Pro and Unlimited only (20261187 after the deploy). Never a pricing-card bullet — the
   // pricing, features and landing pages are unchanged (Dominic); the loyalty_stamp_cards row keeps "coming soon".
   { feature: 'loyalty', hidden: true },
+  // accounting-1 (25 December 2026): the Xero / QuickBooks connection, Pro and Unlimited only (20261190 after the deploy). Never a
+  // pricing-card bullet — the pricing, features and landing pages are unchanged.
+  { feature: 'accounting_connection', hidden: true },
   { feature: 'schedule_graphics' },
   { feature: 'event_types' },
 ]

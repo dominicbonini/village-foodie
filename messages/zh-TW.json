@@ -4108,7 +4108,8 @@
       "qrCode": "QR code",
       "autoReplies": "自動回覆",
       "accountDeletion": "刪除帳號",
-      "loyalty": "集點"
+      "loyalty": "集點",
+      "accounting": "會計"
     },
     "walkthrough": {
       "title": "第一次使用 HatchGrab？",
@@ -4438,6 +4439,58 @@
       "stampAlt": "已集點",
       "stampEmptyAlt": "未集點",
       "saveFailed": "無法儲存集點卡，請再試一次。"
+    },
+    "accounting": {
+      "title": "會計",
+      "badge": "Pro 與無限制",
+      "subtitle": "每天早上，前一天的銷售會整理成一份每日摘要送到你的會計軟體。在餐車現場不需要做任何事。",
+      "locked": "Pro 與無限制方案提供",
+      "lockedFiles": "你仍然可以在「報表」下載 Xero、QuickBooks 和 Sage 的匯入檔案。",
+      "connect": "連結 {program}",
+      "connected": "✓ 已連結 {program} · {organisation}",
+      "lastSent": "上次傳送：{when} · {day} 的銷售 · {amount} · {reference}",
+      "notSentYet": "尚未傳送任何資料。每個結束的營業日會在隔天早上傳送。",
+      "disconnect": "中斷連結",
+      "disconnectConfirm": "要中斷與 {program} 的連結嗎？已傳送的日期會保留在 {program} 中。",
+      "whereTitle": "各項目記入的帳戶 — 已為你選好，你的會計師可以變更",
+      "row": {
+        "sales": "餐飲銷售",
+        "tax": "是否已辦理 {tax} 登記？",
+        "delivery": "外送費",
+        "tips": "小費",
+        "online": "線上刷卡",
+        "cash": "現場付款 — 現金",
+        "card": "現場付款 — 刷卡",
+        "unmarked": "現場付款 — 未標示"
+      },
+      "taxNone": "無 {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "選擇…",
+      "createForMe": "幫我建立這些帳戶",
+      "created": "已建立帳戶",
+      "createFailed": "無法建立帳戶，請再試一次。",
+      "drafts": "以草稿傳送 — 請先在 {program} 中確認。沒問題後再關閉。",
+      "sendNow": "立即傳送",
+      "sendNowDone": "{n, plural, other {已傳送 # 份文件}}",
+      "sendNowNothing": "沒有新的資料需要傳送",
+      "stripeNote": "也在使用 Stripe 本身的 Xero 或 QuickBooks 資料串接嗎？請將 Stripe 撥款對應到「Stripe 待結算」，而不是「銷售」，否則銷售會被重複計算。兩者的小額差異就是 Stripe 的手續費。",
+      "failure": "無法傳送 {day} 的資料。我們會持續重試。",
+      "paused": "請重新為 {part} 選擇帳戶",
+      "pausedNote": "在此之前會暫停傳送，也不會改記到其他帳戶。",
+      "revoked": "{program} 已中斷連結。請重新連結以繼續傳送。",
+      "stale": "目前無法連線到 {program}，因此這些清單可能不是最新的。",
+      "saved": "已儲存",
+      "saveFailed": "無法儲存，請再試一次。",
+      "connectedToast": "已連結 {program}",
+      "connectFailed": "無法連結 {program}，請再試一次。",
+      "accountName": {
+        "online": "Stripe 待結算",
+        "card": "刷卡機待結算",
+        "cash": "現金收入",
+        "unmarked": "現場收入",
+        "tips": "小費"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "貨物",
       "total": "總計",
       "noRate": "{n, plural, one {有 {count} 筆訂單沒有營業稅率，未列入計算。} other {有 {count} 筆訂單沒有營業稅率，未列入計算。}}"
+    },
+    "accounting": {
+      "title": "下載到你的會計軟體",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ 給會計師",
+      "line": "每天一張發票，採用該軟體本身的匯入格式。FreeAgent 使用者：請把最後一個檔案交給你的會計師。",
+      "qbHidden": "QuickBooks 設定營業稅後就無法匯入發票。請使用給會計師的檔案，或在設定中連結 QuickBooks。",
+      "rangeFrom": "從",
+      "rangeTo": "到",
+      "help": {
+        "xero": "在 Xero 中，前往 Sales › Invoices › Import。折讓單也在同一個檔案裡。",
+        "quickbooks": "在 QuickBooks 中，前往 新增 › 匯入資料 › 發票。檔案只包含每日發票：退款與變更請對照給會計師的檔案手動輸入。",
+        "sage": "在 Sage 中，請先建立名為「HatchGrab daily sales」的客戶，參考編號為 HATCHGRAB。接著在 銷售 › 快速輸入 匯入檔案。"
+      },
+      "downloaded": "{n, plural, other {已下載 # 天}}",
+      "err": {
+        "noDays": "這段期間內還沒有已結束的營業日。",
+        "tooLong": "每次最多選擇一年。",
+        "qbTooMany": "QuickBooks 每次最多匯入 100 天。請選擇較短的期間。",
+        "sageRate": "Sage 無法匯入稅率 {rate} 的銷售。請使用給會計師的檔案。",
+        "failed": "無法產生檔案，請再試一次。"
+      },
+      "part": {
+        "sales": "餐飲銷售",
+        "delivery": "外送費",
+        "tips": "小費",
+        "service": "服務費"
+      },
+      "paid": "付款方式：{list}",
+      "pay": {
+        "online": "線上刷卡",
+        "cash": "餐車現場付現",
+        "card": "餐車現場刷卡",
+        "unmarked": "餐車現場付款，未標示"
+      },
+      "col": {
+        "date": "日期",
+        "reference": "參考編號",
+        "orders": "訂單數",
+        "onlineOrders": "線上訂單數",
+        "walkupOrders": "現場點餐訂單數",
+        "currency": "幣別",
+        "grossSales": "含稅總額",
+        "netSales": "未稅總額",
+        "tax": "稅額",
+        "delivery": "外送費",
+        "tips": "小費",
+        "service": "服務費",
+        "freeDishes": "免費獎勵餐點",
+        "freeDishValue": "免費獎勵餐點（菜單價）",
+        "moneyOff": "金額折抵獎勵",
+        "promo": "優惠碼",
+        "paidOnline": "線上刷卡",
+        "paidCash": "現場付款 — 現金",
+        "paidCard": "現場付款 — 刷卡",
+        "notMarked": "現場付款 — 未標示",
+        "estimatedTax": "含估算稅額",
+        "events": "活動（訂單數 · 總額）",
+        "adjReference": "調整參考編號",
+        "adjType": "調整類型",
+        "adjNet": "調整未稅金額",
+        "adjTax": "調整稅額",
+        "adjTotal": "調整總額",
+        "adjOnline": "調整 — 線上刷卡",
+        "adjCash": "調整 — 現金",
+        "adjCard": "調整 — 刷卡",
+        "adjNotMarked": "調整 — 未標示",
+        "refundsToday": "當日退款"
+      },
+      "rateCol": {
+        "net": "未稅金額（{rate}）",
+        "tax": "稅額（{rate}）",
+        "adjNet": "調整未稅金額（{rate}）",
+        "adjTax": "調整稅額（{rate}）"
+      },
+      "noRate": "免稅",
+      "yes": "是",
+      "noEvent": "無活動",
+      "creditNote": "折讓單",
+      "extraInvoice": "追加發票"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "可兌換",
     "useBy": "使用期限 {date}",
     "readyNoExpiry": "隨時可用"
+  },
+  "emailAccounting": {
+    "subject": "{truck}：無法將你的銷售傳送到 {program}",
+    "body": "我們無法將你 {day} 的銷售傳送到 {program}。我們會持續重試，你在餐車現場不需要做任何事。",
+    "check": "如果問題持續發生，請到 管理 › 設定 › 會計 檢查連結狀態。",
+    "cta": "開啟會計設定",
+    "textLink": "開啟會計設定：{url}"
   }
 }

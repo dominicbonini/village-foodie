@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nu am putut trimite vânzările în {program}",
+  "body": "Nu am putut trimite vânzările din {day} în {program}. Vom încerca în continuare și nu aveți nimic de făcut la food truck.",
+  "check": "Dacă problema persistă, verificați conexiunea în Administrare › Setări › Contabilitate.",
+  "cta": "Deschideți setările de Contabilitate",
+  "textLink": "Deschideți setările de Contabilitate: {url}"
+}

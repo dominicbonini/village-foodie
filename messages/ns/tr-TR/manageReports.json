@@ -187,5 +187,87 @@
     "goods": "Mal",
     "total": "Toplam",
     "noRate": "{n, plural, one {KDV oranı olmayan {count} sipariş dahil edilmedi.} other {KDV oranı olmayan {count} sipariş dahil edilmedi.}}"
+  },
+  "accounting": {
+    "title": "Muhasebe yazılımınız için indirin",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Muhasebeciniz için",
+    "line": "Günde bir fatura, o programın kendi içe aktarma biçiminde. FreeAgent kullanıcıları: son dosyayı muhasebecinize verin.",
+    "qbHidden": "Satış vergisi ayarlıyken QuickBooks fatura içe aktaramaz. Muhasebeciniz için olan dosyayı kullanın veya QuickBooks bağlantısını Ayarlar bölümünden kurun.",
+    "rangeFrom": "Başlangıç",
+    "rangeTo": "Bitiş",
+    "help": {
+      "xero": "Xero’da Sales › Invoices › Import bölümüne gidin. İade faturaları aynı dosyadadır.",
+      "quickbooks": "QuickBooks’ta Yeni › Verileri içe aktar › Faturalar bölümüne gidin. Dosyada yalnızca günlük faturalar bulunur: iadeleri ve değişiklikleri muhasebeciniz için olan dosyaya bakarak elle girin.",
+      "sage": "Sage’de önce HATCHGRAB referanslı “HatchGrab daily sales” adlı bir müşteri oluşturun. Ardından dosyayı Satışlar › Hızlı girişler bölümünden içe aktarın."
+    },
+    "downloaded": "{n, plural, one {# gün indirildi} other {# gün indirildi}}",
+    "err": {
+      "noDays": "Bu tarihlerde henüz tamamlanmış satış günü yok.",
+      "tooLong": "Bir seferde en fazla bir yıl seçin.",
+      "qbTooMany": "QuickBooks bir seferde en fazla 100 gün içe aktarır. Daha kısa bir aralık seçin.",
+      "sageRate": "Sage, {rate} oranındaki satışları içe aktaramaz. Muhasebeciniz için olan dosyayı kullanın.",
+      "failed": "Dosya oluşturulamadı. Tekrar deneyin."
+    },
+    "part": {
+      "sales": "Yiyecek ve içecek satışları",
+      "delivery": "Teslimat ücretleri",
+      "tips": "Bahşişler",
+      "service": "Servis ücretleri"
+    },
+    "paid": "Ödeme: {list}",
+    "pay": {
+      "online": "online, kartla",
+      "cash": "yerinde, nakit",
+      "card": "yerinde, kartla",
+      "unmarked": "yerinde, işaretlenmemiş"
+    },
+    "col": {
+      "date": "Tarih",
+      "reference": "Referans",
+      "orders": "Sipariş sayısı",
+      "onlineOrders": "Online siparişler",
+      "walkupOrders": "Yerinde siparişler",
+      "currency": "Para birimi",
+      "grossSales": "Vergi dahil toplam",
+      "netSales": "Vergi hariç toplam",
+      "tax": "Vergi",
+      "delivery": "Teslimat ücretleri",
+      "tips": "Bahşişler",
+      "service": "Servis ücretleri",
+      "freeDishes": "Ücretsiz ödül ürünleri",
+      "freeDishValue": "Ücretsiz ödül ürünleri (menü fiyatı)",
+      "moneyOff": "İndirim ödülleri",
+      "promo": "Promosyon kodları",
+      "paidOnline": "Online kartla ödenen",
+      "paidCash": "Yerinde ödenen — nakit",
+      "paidCard": "Yerinde ödenen — kart",
+      "notMarked": "Yerinde ödenen — işaretlenmemiş",
+      "estimatedTax": "Tahmini vergi içerir",
+      "events": "Etkinlikler (sipariş · toplam)",
+      "adjReference": "Düzeltme referansı",
+      "adjType": "Düzeltme türü",
+      "adjNet": "Düzeltme (vergi hariç)",
+      "adjTax": "Düzeltme vergisi",
+      "adjTotal": "Düzeltme toplamı",
+      "adjOnline": "Düzeltme — online kart",
+      "adjCash": "Düzeltme — nakit",
+      "adjCard": "Düzeltme — kart",
+      "adjNotMarked": "Düzeltme — işaretlenmemiş",
+      "refundsToday": "Bu gün yapılan iadeler"
+    },
+    "rateCol": {
+      "net": "Vergi hariç ({rate})",
+      "tax": "Vergi ({rate})",
+      "adjNet": "Düzeltme, vergi hariç ({rate})",
+      "adjTax": "Düzeltme vergisi ({rate})"
+    },
+    "noRate": "vergisiz",
+    "yes": "Evet",
+    "noEvent": "Etkinlik yok",
+    "creditNote": "İade faturası",
+    "extraInvoice": "Ek fatura"
   }
 }

@@ -1,0 +1,68 @@
+{
+ "app/(app)/manage/[token]/page.tsx": [
+  [
+   "import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2\nimport { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1\nimport { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // accounting-1\nimport '@/lib/i18n/catalog/delivery'\n",
+   "import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2\nimport '@/lib/i18n/catalog/delivery'\n"
+  ],
+  [
+   "  { id: 'loyalty', label: 'Loyalty' },\n  // accounting-1: drawn only while a Xero / QuickBooks app is set up (env vars) — the section asks the server. After Loyalty: there is no\n  // Reviews sub-tab (Google reviews is a card inside Order settings), so this is the place \"after Reviews\" lands.\n  { id: 'accounting', label: 'Accounting' },\n  { id: 'truck-settings', label: 'Truck settings' },\n",
+   "  { id: 'loyalty', label: 'Loyalty' },\n  { id: 'truck-settings', label: 'Truck settings' },\n"
+  ],
+  [
+   "    schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',\n    loyalty: 'loyalty', accounting: 'accounting',\n  } as const\n",
+   "    schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',\n    loyalty: 'loyalty',\n  } as const\n"
+  ],
+  [
+   "  const [loyaltyShown, setLoyaltyShown] = useState(false)\n  // accounting-1: Settings › Accounting only while a Xero / QuickBooks app is set up (the card asks get_accounting_settings once and says).\n  const [accountingShown, setAccountingShown] = useState(false)\n\n",
+   "  const [loyaltyShown, setLoyaltyShown] = useState(false)\n\n"
+  ],
+  [
+   "      <SubTabBar label={t('sections.barLabel')} barRef={barRef}>\n          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown) && (sec.id !== 'accounting' || accountingShown)).map(sec => (\n            <button\n",
+   "      <SubTabBar label={t('sections.barLabel')} barRef={barRef}>\n          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown)).map(sec => (\n            <button\n"
+  ],
+  [
+   "        <LoyaltySettings api={api} showToast={showToast} onAvailable={setLoyaltyShown} />\n      </section>\n      {/* ══ SECTION: Accounting — Xero / QuickBooks (accounting-1, 25 December 2026) — mounted always so it can ask; shown only when set up ══ */}\n      <section\n        id=\"accounting\"\n        ref={el => { if (el && accountingShown) sectionEls.current.set('accounting', el); else sectionEls.current.delete('accounting') }}\n        style={{ scrollMarginTop: pinnedTop }}\n        className={`scroll-mt-0 space-y-6 ${accountingShown ? '' : 'hidden'}`}\n        data-settings-accounting=\"\"\n      >\n        <h2 className=\"text-lg font-black text-slate-900\">{t('sections.accounting')}</h2>\n        <AccountingSettings api={api} showToast={showToast} onAvailable={setAccountingShown}\n          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} />\n      </section>\n",
+   "        <LoyaltySettings api={api} showToast={showToast} onAvailable={setLoyaltyShown} />\n      </section>\n"
+  ],
+  [
+   "                {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}\n                {/* accounting-1: \"Download for your accounting software\" — Xero, QuickBooks, Sage and the accountant's daily summary (every plan). */}\n                <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} />\n              </div>\n",
+   "                {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}\n              </div>\n"
+  ]
+ ],
+ "app/api/manage/route.ts": [
+  [
+   "  'get_loyalty_settings', 'update_loyalty_settings',\n  // accounting-1: Settings › Accounting (the Xero / QuickBooks connection) and Reports' \"Download for your accounting software\" —\n  // refusals are existing `errorsManage` codes (settings_save_failed, feature_not_on_plan, insufficient_permissions, business_owner_only).\n  'get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',\n])\n",
+   "  'get_loyalty_settings', 'update_loyalty_settings',\n])\n"
+  ],
+  [
+   "    // loyalty-2: the stamp card's terms are an owner/manager decision.\n    'update_loyalty_settings',\n    // accounting-1: the accounting connection, and the import files (downloading one closes the days in it).\n    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',\n  ]\n  if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {\n",
+   "    // loyalty-2: the stamp card's terms are an owner/manager decision.\n    'update_loyalty_settings',\n  ]\n  if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {\n"
+  ],
+  [
+   "    // loyalty-2: never set up a stamp card from a demo identity.\n    'update_loyalty_settings',\n    // accounting-1: never connect, send or close days from a demo identity.\n    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',\n  ]\n  if (demoBlockedActions.includes(action) && access.via === 'demo') {\n",
+   "    // loyalty-2: never set up a stamp card from a demo identity.\n    'update_loyalty_settings',\n  ]\n  if (demoBlockedActions.includes(action) && access.via === 'demo') {\n"
+  ],
+  [
+   "\n  // ── accounting-1 (25 December 2026, docs/accounting-1-report.md) ──────────────────────────────────────────────────────────────\n  // Reports › \"Download for your accounting software\": every plan. The answer is the CSV's text and its file name (the screen saves it).\n  if (action === 'get_accounting_file') {\n    const format = String(body.format ?? '')\n    const { accountingFile, accountingOffer } = await import('@/lib/accounting/export')\n    if (format === 'offer') return NextResponse.json(await accountingOffer(truck as never))\n    if (!['xero', 'quickbooks', 'sage', 'accountant'].includes(format)) return refuse('unknown_action', 400)\n    try {\n      return NextResponse.json(await accountingFile(supabase, truck as never, format as 'xero', String(body.from ?? ''), String(body.to ?? '')))\n    } catch (e) {\n      console.error('[accounting] file failed:', e instanceof Error ? e.message : e)\n      return NextResponse.json({ ok: false, reason: 'failed' }, { status: 500 })\n    }\n  }\n  // Settings › Accounting: shown only when a program's app is set up (env vars); locked on Pay as you go (Pro and Unlimited).\n  if (action === 'get_accounting_settings') {\n    const { accountingPage } = await import('@/lib/accounting/service')\n    try {\n      return NextResponse.json(await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature)))\n    } catch (e) {\n      console.error('[accounting] settings read failed:', e instanceof Error ? e.message : e)\n      return refuse('settings_save_failed', 500)\n    }\n  }\n  if (action === 'update_accounting_settings' || action === 'accounting_create_accounts' || action === 'accounting_send_now' || action === 'accounting_disconnect') {\n    const { configuredProviders } = await import('@/lib/accounting/config')\n    if (!configuredProviders().length) return refuse('unknown_action', 400)\n    // Disconnect is always allowed (a truck that left Pro can still remove its tokens); the rest need the plan.\n    if (action !== 'accounting_disconnect') { const refused = await gateFeature('accounting_connection' as Feature); if (refused) return refused }\n    const svc = await import('@/lib/accounting/service')\n    try {\n      const r = action === 'update_accounting_settings' ? await svc.saveAccounting(supabase, truck as never, body)\n        : action === 'accounting_create_accounts' ? await svc.createAccounts(supabase, truck as never)\n        : action === 'accounting_send_now' ? await svc.sendNow(supabase, truck as never)\n        : await svc.disconnect(supabase, truck as never)\n      return NextResponse.json(r, { status: r.ok ? 200 : 400 })\n    } catch (e) {\n      console.error(`[accounting] ${action} failed:`, e instanceof Error ? e.message : e)\n      return refuse('settings_save_failed', 500)\n    }\n  }\n\n  return refuse('unknown_action', 400)\n",
+   "\n  return refuse('unknown_action', 400)\n"
+  ]
+ ],
+ "lib/features.ts": [
+  [
+   "  'loyalty',\n  // accounting-1 (25 December 2026): the direct Xero / QuickBooks connection (Manage › Settings › Accounting, the posting cron). On Pro and\n  // Unlimited only — plan_features payg = false (20261190, run AFTER the deploy, as 20261187). The import files (Manage › Reports) are not\n  // behind it: every plan. Never a pricing-card bullet.\n  'accounting_connection',\n] as const\n",
+   "  'loyalty',\n] as const\n"
+  ]
+ ],
+ "lib/feature-table.ts": [
+  [
+   "  { feature: 'loyalty', hidden: true },\n  // accounting-1 (25 December 2026): the Xero / QuickBooks connection, Pro and Unlimited only (20261190 after the deploy). Never a\n  // pricing-card bullet — the pricing, features and landing pages are unchanged.\n  { feature: 'accounting_connection', hidden: true },\n  { feature: 'schedule_graphics' },\n",
+   "  { feature: 'loyalty', hidden: true },\n  { feature: 'schedule_graphics' },\n"
+  ]
+ ],
+ "vercel.json": [
+  [
+   "      \"schedule\": \"40 * * * *\"\n    },\n    {\n      \"path\": \"/api/cron/accounting-post\",\n      \"schedule\": \"20 * * * *\"\n    }\n",
+   "      \"schedule\": \"40 * * * *\"\n    }\n"
+  ]
+ ]
+}

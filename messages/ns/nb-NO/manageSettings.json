@@ -9,7 +9,8 @@
     "qrCode": "QR-kode",
     "autoReplies": "Automatiske svar",
     "accountDeletion": "Slett konto",
-    "loyalty": "Lojalitet"
+    "loyalty": "Lojalitet",
+    "accounting": "Regnskap"
   },
   "walkthrough": {
     "title": "Ny på HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Manglende stempel",
     "saveFailed": "Kunne ikke lagre stempelkortet. Prøv igjen."
+  },
+  "accounting": {
+    "title": "Regnskap",
+    "badge": "Pro og Ubegrenset",
+    "subtitle": "Hver morgen sendes gårsdagens salg til regnskapsprogrammet ditt som én daglig oppsummering. Ingenting å gjøre ved bilen.",
+    "locked": "Tilgjengelig i abonnementene Pro og Ubegrenset",
+    "lockedFiles": "Du kan fortsatt laste ned importfiler for Xero, QuickBooks og Sage under Rapporter.",
+    "connect": "Koble til {program}",
+    "connected": "✓ Koblet til {program} · {organisation}",
+    "lastSent": "Sist sendt: {when} · salg for {day} · {amount} · {reference}",
+    "notSentYet": "Ingenting sendt ennå. Hver avsluttede salgsdag sendes neste morgen.",
+    "disconnect": "Koble fra",
+    "disconnectConfirm": "Koble fra {program}? Dager som allerede er sendt, blir liggende i {program}.",
+    "whereTitle": "HVOR HVER DEL HAVNER — valgt for deg; regnskapsføreren din kan endre dem",
+    "row": {
+      "sales": "Salg av mat og drikke",
+      "tax": "Registrert for {tax}?",
+      "delivery": "Leveringsgebyrer",
+      "tips": "Tips",
+      "online": "Betalt på nett med kort",
+      "cash": "Betalt ved bilen — kontant",
+      "card": "Betalt ved bilen — kort",
+      "unmarked": "Betalt ved bilen — ikke merket"
+    },
+    "taxNone": "Ingen {tax}",
+    "taxZero": "0 % {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Velg…",
+    "createForMe": "Opprett dem for meg",
+    "created": "Kontoer opprettet",
+    "createFailed": "Kunne ikke opprette kontoene. Prøv igjen.",
+    "drafts": "Send som utkast — sjekk dem i {program} først. Slå av når du er fornøyd.",
+    "sendNow": "Send nå",
+    "sendNowDone": "{n, plural, one {# dokument sendt} other {# dokumenter sendt}}",
+    "sendNowNothing": "Ingenting nytt å sende",
+    "stripeNote": "Bruker du Stripes egen integrasjon med Xero eller QuickBooks? Avstem Stripe-utbetalingene mot «Mellomregning Stripe», ikke mot Salg, ellers telles salget to ganger. Stripes gebyrer er den lille differansen.",
+    "failure": "Kunne ikke sende {day}. Vi fortsetter å prøve.",
+    "paused": "Velg kontoen for {part} på nytt",
+    "pausedNote": "Sendingen er satt på pause til da. Ingenting sendes til en annen konto i stedet.",
+    "revoked": "{program} er ikke lenger koblet til. Koble til igjen for å fortsette sendingen.",
+    "stale": "Fikk ikke kontakt med {program} akkurat nå, så listene kan være utdaterte.",
+    "saved": "Lagret",
+    "saveFailed": "Kunne ikke lagre. Prøv igjen.",
+    "connectedToast": "Koblet til {program}",
+    "connectFailed": "Kunne ikke koble til {program}. Prøv igjen.",
+    "accountName": {
+      "online": "Mellomregning Stripe",
+      "card": "Mellomregning kortterminal",
+      "cash": "Kontantsalg",
+      "unmarked": "Salg ved bilen",
+      "tips": "Tips"
+    }
   }
 }

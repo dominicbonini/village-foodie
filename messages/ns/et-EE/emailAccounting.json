@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: me ei saanud sinu müüki programmi {program} saata",
+  "body": "Me ei saanud sinu müüki ({day}) programmi {program} saata. Proovime edasi ja kohapeal pole midagi vaja teha.",
+  "check": "Kui see kordub, kontrolli ühendust jaotises Haldus › Seaded › Raamatupidamine.",
+  "cta": "Ava raamatupidamise seaded",
+  "textLink": "Ava raamatupidamise seaded: {url}"
+}

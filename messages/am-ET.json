@@ -4108,7 +4108,8 @@
       "qrCode": "QR ኮድ",
       "autoReplies": "ራስ-ሰር ምላሽ",
       "accountDeletion": "አካውንት መሰረዝ",
-      "loyalty": "ታማኝነት"
+      "loyalty": "ታማኝነት",
+      "accounting": "ሂሳብ አያያዝ"
     },
     "walkthrough": {
       "title": "HatchGrab ለእርስዎ አዲስ ነው?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "ማህተም",
       "stampEmptyAlt": "የሚቀር ማህተም",
       "saveFailed": "የማህተም ካርዱን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "accounting": {
+      "title": "ሂሳብ አያያዝ",
+      "badge": "Pro እና ያልተገደበ",
+      "subtitle": "በየማለዳው የትናንትናው ሽያጭ እንደ አንድ ዕለታዊ ማጠቃለያ ወደ ሂሳብ ሶፍትዌርዎ ይላካል። በምግብ መኪናው ላይ ምንም ማድረግ አያስፈልግዎትም።",
+      "locked": "በPro እና በያልተገደበ ዕቅዶች ላይ ይገኛል",
+      "lockedFiles": "አሁንም ለXero፣ QuickBooks እና Sage የማስመጫ ፋይሎችን በሪፖርቶች ውስጥ ማውረድ ይችላሉ።",
+      "connect": "ከ{program} ጋር ያገናኙ",
+      "connected": "✓ ከ{program} ጋር ተገናኝቷል · {organisation}",
+      "lastSent": "መጨረሻ የተላከው፦ {when} · የ{day} ሽያጭ · {amount} · {reference}",
+      "notSentYet": "እስካሁን ምንም አልተላከም። እያንዳንዱ የተጠናቀቀ የሽያጭ ቀን በማግስቱ ጠዋት ይላካል።",
+      "disconnect": "ግንኙነቱን ያቋርጡ",
+      "disconnectConfirm": "ከ{program} ጋር ያለው ግንኙነት ይቋረጥ? አስቀድመው የተላኩ ቀናት በ{program} ውስጥ ይቆያሉ።",
+      "whereTitle": "እያንዳንዱ ክፍል የሚሄድበት — ለእርስዎ ተመርጧል፤ የሂሳብ ባለሙያዎ ሊቀይራቸው ይችላል",
+      "row": {
+        "sales": "የምግብና የመጠጥ ሽያጭ",
+        "tax": "ለ{tax} ተመዝግበዋል?",
+        "delivery": "የማድረሻ ክፍያዎች",
+        "tips": "ጉርሻዎች",
+        "online": "በኦንላይን በካርድ የተከፈለ",
+        "cash": "ሲወስዱ የተከፈለ — ጥሬ ገንዘብ",
+        "card": "ሲወስዱ የተከፈለ — ካርድ",
+        "unmarked": "ሲወስዱ የተከፈለ — ያልተመዘገበ"
+      },
+      "taxNone": "{tax} የለም",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "ይምረጡ…",
+      "createForMe": "እነዚህን ይፍጠሩልኝ",
+      "created": "ሂሳቦቹ ተፈጥረዋል",
+      "createFailed": "ሂሳቦቹን መፍጠር አልተቻለም። እንደገና ይሞክሩ።",
+      "drafts": "እንደ ረቂቅ ይላኩ — መጀመሪያ በ{program} ውስጥ ይፈትሿቸው። ሲረኩ ያጥፉት።",
+      "sendNow": "አሁን ይላኩ",
+      "sendNowDone": "{n, plural, one {# ሰነድ ተልኳል} other {# ሰነዶች ተልከዋል}}",
+      "sendNowNothing": "የሚላክ አዲስ ነገር የለም",
+      "stripeNote": "የStripeን የራሱን የXero ወይም QuickBooks ግንኙነት ይጠቀማሉ? የStripe ክፍያ ዝውውሮችዎን ከሽያጭ ጋር ሳይሆን ከ«የStripe ማስተላለፊያ ሂሳብ» ጋር ያዛምዱ፤ አለበለዚያ ሽያጮችዎ ሁለት ጊዜ ይቆጠራሉ። ትንሹ ልዩነት የStripe ክፍያዎች ነው።",
+      "failure": "የ{day} ሽያጭ መላክ አልተቻለም። መሞከራችንን እንቀጥላለን።",
+      "paused": "ለ{part} ሂሳቡን እንደገና ይምረጡ",
+      "pausedNote": "እስከዚያ ድረስ መላክ ቆሟል። በምትኩ ወደ ሌላ ሂሳብ ምንም አይላክም።",
+      "revoked": "{program} ከእንግዲህ አልተገናኘም። መላኩን ለመቀጠል እንደገና ያገናኙ።",
+      "stale": "አሁን {program} ማግኘት አልተቻለም፣ ስለዚህ እነዚህ ዝርዝሮች ወቅታዊ ላይሆኑ ይችላሉ።",
+      "saved": "ተቀምጧል",
+      "saveFailed": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
+      "connectedToast": "ከ{program} ጋር ተገናኝቷል",
+      "connectFailed": "ከ{program} ጋር መገናኘት አልተቻለም። እንደገና ይሞክሩ።",
+      "accountName": {
+        "online": "የStripe ማስተላለፊያ ሂሳብ",
+        "card": "የካርድ አንባቢ ማስተላለፊያ ሂሳብ",
+        "cash": "የጥሬ ገንዘብ ገቢ",
+        "unmarked": "በቦታው የተገኘ ገቢ",
+        "tips": "ጉርሻዎች"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "ዕቃዎች",
       "total": "ጠቅላላ ድምር",
       "noRate": "{n, plural, one {VAT መጠን የሌለው {count} ትዕዛዝ አልተካተተም።} other {VAT መጠን የሌላቸው {count} ትዕዛዞች አልተካተቱም።}}"
+    },
+    "accounting": {
+      "title": "ለሂሳብ ሶፍትዌርዎ ያውርዱ",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ ለሂሳብ ባለሙያዎ",
+      "line": "በቀን አንድ ኢንቮይስ፣ በዚያው ፕሮግራም የራሱ የማስመጫ ቅርጸት። የFreeAgent ተጠቃሚዎች፦ የመጨረሻውን ፋይል ለሂሳብ ባለሙያዎ ይስጡ።",
+      "qbHidden": "የሽያጭ ታክስ ሲዋቀር QuickBooks ኢንቮይሶችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ፣ ወይም QuickBooksን በቅንብሮች ውስጥ ያገናኙ።",
+      "rangeFrom": "ከ",
+      "rangeTo": "እስከ",
+      "help": {
+        "xero": "በXero ውስጥ ወደ Sales › Invoices › Import ይሂዱ። የክሬዲት ማስታወሻዎችም በዚያው ፋይል ውስጥ ናቸው።",
+        "quickbooks": "በQuickBooks ውስጥ ወደ New › Import data › Invoices ይሂዱ። ፋይሉ ዕለታዊ ኢንቮይሶችን ብቻ ይዟል፦ ተመላሽ ገንዘቦችንና ለውጦችን ለሂሳብ ባለሙያዎ ከተዘጋጀው ፋይል በእጅ ያስገቡ።",
+        "sage": "በSage ውስጥ መጀመሪያ «HatchGrab daily sales» የሚባል ደንበኛ በHATCHGRAB ማጣቀሻ ይፍጠሩ። ከዚያ ፋይሉን በSales › Quick entries ስር ያስመጡ።"
+      },
+      "downloaded": "{n, plural, one {# ቀን ወርዷል} other {# ቀናት ወርደዋል}}",
+      "err": {
+        "noDays": "በእነዚህ ቀናት ውስጥ እስካሁን የተጠናቀቀ የሽያጭ ቀን የለም።",
+        "tooLong": "በአንድ ጊዜ አንድ ዓመት ወይም ከዚያ ያነሰ ይምረጡ።",
+        "qbTooMany": "QuickBooks በአንድ ጊዜ እስከ 100 ቀናት ያስመጣል። አጠር ያለ ጊዜ ይምረጡ።",
+        "sageRate": "Sage በ{rate} የተደረጉ ሽያጮችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ።",
+        "failed": "ፋይሉን መፍጠር አልተቻለም። እንደገና ይሞክሩ።"
+      },
+      "part": {
+        "sales": "የምግብና የመጠጥ ሽያጭ",
+        "delivery": "የማድረሻ ክፍያዎች",
+        "tips": "ጉርሻዎች",
+        "service": "የአገልግሎት ክፍያዎች"
+      },
+      "paid": "የተከፈለው፦ {list}",
+      "pay": {
+        "online": "በኦንላይን በካርድ",
+        "cash": "ሲወስዱ፣ በጥሬ ገንዘብ",
+        "card": "ሲወስዱ፣ በካርድ",
+        "unmarked": "ሲወስዱ፣ ያልተመዘገበ"
+      },
+      "col": {
+        "date": "ቀን",
+        "reference": "ማጣቀሻ",
+        "orders": "ትዕዛዞች",
+        "onlineOrders": "የኦንላይን ትዕዛዞች",
+        "walkupOrders": "በቦታው የተሰጡ ትዕዛዞች",
+        "currency": "ገንዘብ",
+        "grossSales": "ጠቅላላ ከታክስ ጋር",
+        "netSales": "ጠቅላላ ከታክስ በፊት",
+        "tax": "ታክስ",
+        "delivery": "የማድረሻ ክፍያዎች",
+        "tips": "ጉርሻዎች",
+        "service": "የአገልግሎት ክፍያዎች",
+        "freeDishes": "የነጻ ሽልማት ምግቦች",
+        "freeDishValue": "የነጻ ሽልማት ምግቦች (የምናሌ ዋጋ)",
+        "moneyOff": "የቅናሽ ሽልማቶች",
+        "promo": "የፕሮሞ ኮዶች",
+        "paidOnline": "በኦንላይን በካርድ የተከፈለ",
+        "paidCash": "ሲወስዱ የተከፈለ — ጥሬ ገንዘብ",
+        "paidCard": "ሲወስዱ የተከፈለ — ካርድ",
+        "notMarked": "ሲወስዱ የተከፈለ — ያልተመዘገበ",
+        "estimatedTax": "የተገመተ ታክስ ያካትታል",
+        "events": "ዝግጅቶች (ትዕዛዞች · ጠቅላላ)",
+        "adjReference": "የማስተካከያ ማጣቀሻ",
+        "adjType": "የማስተካከያ ዓይነት",
+        "adjNet": "ማስተካከያ ከታክስ በፊት",
+        "adjTax": "የማስተካከያ ታክስ",
+        "adjTotal": "የማስተካከያ ጠቅላላ",
+        "adjOnline": "ማስተካከያ — በኦንላይን በካርድ",
+        "adjCash": "ማስተካከያ — ጥሬ ገንዘብ",
+        "adjCard": "ማስተካከያ — ካርድ",
+        "adjNotMarked": "ማስተካከያ — ያልተመዘገበ",
+        "refundsToday": "በዚህ ቀን የተመለሰ ገንዘብ"
+      },
+      "rateCol": {
+        "net": "ከታክስ በፊት ({rate})",
+        "tax": "ታክስ ({rate})",
+        "adjNet": "ማስተካከያ ከታክስ በፊት ({rate})",
+        "adjTax": "የማስተካከያ ታክስ ({rate})"
+      },
+      "noRate": "ያለ ታክስ",
+      "yes": "አዎ",
+      "noEvent": "ዝግጅት የለም",
+      "creditNote": "የክሬዲት ማስታወሻ",
+      "extraInvoice": "ተጨማሪ ኢንቮይስ"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "ዝግጁ",
     "useBy": "እስከ {date} ይጠቀሙ",
     "readyNoExpiry": "ለመጠቀም ዝግጁ"
+  },
+  "emailAccounting": {
+    "subject": "{truck}፦ ሽያጭዎን ወደ {program} መላክ አልቻልንም",
+    "body": "የ{day} ሽያጭዎን ወደ {program} መላክ አልቻልንም። መሞከራችንን እንቀጥላለን፤ በምግብ መኪናው ላይ ምንም ማድረግ አያስፈልግዎትም።",
+    "check": "ይህ መደጋገሙን ከቀጠለ ግንኙነቱን በአስተዳደር › ቅንብሮች › ሂሳብ አያያዝ ውስጥ ይፈትሹ።",
+    "cta": "የሂሳብ አያያዝ ቅንብሮችን ይክፈቱ",
+    "textLink": "የሂሳብ አያያዝ ቅንብሮችን ይክፈቱ፦ {url}"
   }
 }

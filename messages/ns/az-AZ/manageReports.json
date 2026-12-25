@@ -187,5 +187,87 @@
     "goods": "Mallar",
     "total": "Cəmi",
     "noRate": "{n, plural, one {ƏDV dərəcəsi olmayan {count} sifariş daxil edilməyib.} other {ƏDV dərəcəsi olmayan {count} sifariş daxil edilməyib.}}"
+  },
+  "accounting": {
+    "title": "Mühasibat proqramınız üçün yükləyin",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Mühasibiniz üçün",
+    "line": "Gündə bir faktura, həmin proqramın öz idxal formatında. FreeAgent istifadə edirsiniz? Mühasibinizə sonuncu faylı verin.",
+    "qbHidden": "Satış vergisi qurulubsa, QuickBooks fakturaları idxal edə bilmir. Mühasib üçün olan fayldan istifadə edin və ya QuickBooks-u Ayarlarda qoşun.",
+    "rangeFrom": "Başlanğıc",
+    "rangeTo": "Son",
+    "help": {
+      "xero": "Xero-da Sales › Invoices › Import bölməsinə keçin. Kredit notaları da eyni fayldadır.",
+      "quickbooks": "QuickBooks-da Yeni › Məlumatların idxalı › Fakturalar bölməsinə keçin. Faylda yalnız gündəlik fakturalar var: geri qaytarmaları və dəyişiklikləri mühasib üçün olan fayldan əl ilə daxil edin.",
+      "sage": "Sage-də əvvəlcə “HatchGrab daily sales” adlı müştəri yaradın və ona HATCHGRAB istinadını verin. Sonra faylı Satışlar › Sürətli qeydlər bölməsində idxal edin."
+    },
+    "downloaded": "{n, plural, one {# gün yükləndi} other {# gün yükləndi}}",
+    "err": {
+      "noDays": "Bu tarixlərdə hələ başa çatmış iş günü yoxdur.",
+      "tooLong": "Bir dəfəyə ən çoxu bir illik dövr seçin.",
+      "qbTooMany": "QuickBooks bir dəfəyə 100 günə qədər idxal edir. Daha qısa dövr seçin.",
+      "sageRate": "Sage {rate} dərəcəli satışları idxal edə bilmir. Mühasib üçün olan fayldan istifadə edin.",
+      "failed": "Fayl yaradıla bilmədi. Yenidən cəhd edin."
+    },
+    "part": {
+      "sales": "Yemək və içki satışı",
+      "delivery": "Çatdırılma haqları",
+      "tips": "Çaypulu",
+      "service": "Xidmət haqları"
+    },
+    "paid": "Ödənilib: {list}",
+    "pay": {
+      "online": "onlayn kartla",
+      "cash": "yerində, nağd",
+      "card": "yerində, kartla",
+      "unmarked": "yerində, qeyd olunmayıb"
+    },
+    "col": {
+      "date": "Tarix",
+      "reference": "Sənəd nömrəsi",
+      "orders": "Sifarişlər",
+      "onlineOrders": "Onlayn sifarişlər",
+      "walkupOrders": "Yerində sifarişlər",
+      "currency": "Valyuta",
+      "grossSales": "Cəmi, vergi daxil",
+      "netSales": "Cəmi, vergisiz",
+      "tax": "Vergi",
+      "delivery": "Çatdırılma haqları",
+      "tips": "Çaypulu",
+      "service": "Xidmət haqları",
+      "freeDishes": "Pulsuz mükafat yeməkləri",
+      "freeDishValue": "Pulsuz mükafat yeməkləri (menyu qiyməti ilə)",
+      "moneyOff": "Endirim mükafatları",
+      "promo": "Promo kodlar",
+      "paidOnline": "Onlayn kartla ödənilib",
+      "paidCash": "Yerində ödənilib — nağd",
+      "paidCard": "Yerində ödənilib — kart",
+      "notMarked": "Yerində ödənilib — qeyd olunmayıb",
+      "estimatedTax": "Təxmini vergi daxildir",
+      "events": "Tədbirlər (sifarişlər · cəmi)",
+      "adjReference": "Düzəliş nömrəsi",
+      "adjType": "Düzəliş növü",
+      "adjNet": "Düzəliş, vergisiz",
+      "adjTax": "Düzəliş vergisi",
+      "adjTotal": "Düzəliş, cəmi",
+      "adjOnline": "Düzəliş — onlayn kartla",
+      "adjCash": "Düzəliş — nağd",
+      "adjCard": "Düzəliş — kart",
+      "adjNotMarked": "Düzəliş — qeyd olunmayıb",
+      "refundsToday": "Bu gün edilən geri qaytarmalar"
+    },
+    "rateCol": {
+      "net": "Vergisiz, dərəcə {rate}",
+      "tax": "Vergi, dərəcə {rate}",
+      "adjNet": "Düzəliş vergisiz, dərəcə {rate}",
+      "adjTax": "Düzəliş vergisi, dərəcə {rate}"
+    },
+    "noRate": "vergisiz",
+    "yes": "Bəli",
+    "noEvent": "Tədbirsiz",
+    "creditNote": "Kredit notası",
+    "extraInvoice": "Əlavə faktura"
   }
 }

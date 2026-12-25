@@ -187,5 +187,87 @@
     "goods": "Zboží",
     "total": "Celkem",
     "noRate": "{n, plural, one {{count} objednávka bez sazby DPH není zahrnuta.} few {{count} objednávky bez sazby DPH nejsou zahrnuty.} other {{count} objednávek bez sazby DPH není zahrnuto.}}"
+  },
+  "accounting": {
+    "title": "Stáhnout pro účetní program",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Pro vašeho účetního",
+    "line": "Jedna faktura za den, v importním formátu daného programu. Uživatelé FreeAgent: poslední soubor předejte svému účetnímu.",
+    "qbHidden": "QuickBooks neumí importovat faktury, když je nastavená daň z prodeje. Použijte soubor pro účetního, nebo QuickBooks propojte v Nastavení.",
+    "rangeFrom": "Od",
+    "rangeTo": "Do",
+    "help": {
+      "xero": "V Xero přejděte do Sales › Invoices › Import. Dobropisy jsou ve stejném souboru.",
+      "quickbooks": "V QuickBooks přejděte do Nový › Importovat data › Faktury. Soubor obsahuje jen denní faktury: vratky a změny zadejte ručně podle souboru pro účetního.",
+      "sage": "V Sage nejprve vytvořte zákazníka „HatchGrab daily sales“ s referencí HATCHGRAB. Pak soubor importujte v Prodej › Rychlé záznamy."
+    },
+    "downloaded": "{n, plural, one {Stažen # den} few {Staženy # dny} many {Staženo # dne} other {Staženo # dní}}",
+    "err": {
+      "noDays": "V tomto období zatím nejsou žádné uzavřené prodejní dny.",
+      "tooLong": "Vyberte najednou nejvýše jeden rok.",
+      "qbTooMany": "QuickBooks importuje najednou nejvýše 100 dní. Vyberte kratší období.",
+      "sageRate": "Sage neumí importovat prodeje se sazbou {rate}. Použijte soubor pro účetního.",
+      "failed": "Soubor se nepodařilo vytvořit. Zkuste to znovu."
+    },
+    "part": {
+      "sales": "Prodej jídla a nápojů",
+      "delivery": "Poplatky za doručení",
+      "tips": "Spropitné",
+      "service": "Servisní poplatky"
+    },
+    "paid": "Zaplaceno: {list}",
+    "pay": {
+      "online": "online kartou",
+      "cash": "u food trucku, hotově",
+      "card": "u food trucku, kartou",
+      "unmarked": "u food trucku, neoznačeno"
+    },
+    "col": {
+      "date": "Datum",
+      "reference": "Číslo dokladu",
+      "orders": "Objednávky",
+      "onlineOrders": "Online objednávky",
+      "walkupOrders": "Objednávky na místě",
+      "currency": "Měna",
+      "grossSales": "Celkem s daní",
+      "netSales": "Celkem bez daně",
+      "tax": "Daň",
+      "delivery": "Poplatky za doručení",
+      "tips": "Spropitné",
+      "service": "Servisní poplatky",
+      "freeDishes": "Jídla zdarma (odměny)",
+      "freeDishValue": "Jídla zdarma (odměny, cena z menu)",
+      "moneyOff": "Slevové odměny",
+      "promo": "Slevové kódy",
+      "paidOnline": "Zaplaceno online kartou",
+      "paidCash": "Zaplaceno u food trucku — hotově",
+      "paidCard": "Zaplaceno u food trucku — kartou",
+      "notMarked": "Zaplaceno u food trucku — neoznačeno",
+      "estimatedTax": "Obsahuje odhadnutou daň",
+      "events": "Akce (objednávky · celkem)",
+      "adjReference": "Číslo opravy",
+      "adjType": "Typ opravy",
+      "adjNet": "Oprava bez daně",
+      "adjTax": "Oprava daně",
+      "adjTotal": "Oprava celkem",
+      "adjOnline": "Oprava — online kartou",
+      "adjCash": "Oprava — hotově",
+      "adjCard": "Oprava — kartou",
+      "adjNotMarked": "Oprava — neoznačeno",
+      "refundsToday": "Vratky v tento den"
+    },
+    "rateCol": {
+      "net": "Základ daně {rate}",
+      "tax": "Daň {rate}",
+      "adjNet": "Oprava základu daně {rate}",
+      "adjTax": "Oprava daně {rate}"
+    },
+    "noRate": "bez daně",
+    "yes": "Ano",
+    "noEvent": "Bez akce",
+    "creditNote": "Dobropis",
+    "extraInvoice": "Dodatečná faktura"
   }
 }

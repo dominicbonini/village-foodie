@@ -187,5 +187,87 @@
     "goods": "ዕቃዎች",
     "total": "ጠቅላላ ድምር",
     "noRate": "{n, plural, one {VAT መጠን የሌለው {count} ትዕዛዝ አልተካተተም።} other {VAT መጠን የሌላቸው {count} ትዕዛዞች አልተካተቱም።}}"
+  },
+  "accounting": {
+    "title": "ለሂሳብ ሶፍትዌርዎ ያውርዱ",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ ለሂሳብ ባለሙያዎ",
+    "line": "በቀን አንድ ኢንቮይስ፣ በዚያው ፕሮግራም የራሱ የማስመጫ ቅርጸት። የFreeAgent ተጠቃሚዎች፦ የመጨረሻውን ፋይል ለሂሳብ ባለሙያዎ ይስጡ።",
+    "qbHidden": "የሽያጭ ታክስ ሲዋቀር QuickBooks ኢንቮይሶችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ፣ ወይም QuickBooksን በቅንብሮች ውስጥ ያገናኙ።",
+    "rangeFrom": "ከ",
+    "rangeTo": "እስከ",
+    "help": {
+      "xero": "በXero ውስጥ ወደ Sales › Invoices › Import ይሂዱ። የክሬዲት ማስታወሻዎችም በዚያው ፋይል ውስጥ ናቸው።",
+      "quickbooks": "በQuickBooks ውስጥ ወደ New › Import data › Invoices ይሂዱ። ፋይሉ ዕለታዊ ኢንቮይሶችን ብቻ ይዟል፦ ተመላሽ ገንዘቦችንና ለውጦችን ለሂሳብ ባለሙያዎ ከተዘጋጀው ፋይል በእጅ ያስገቡ።",
+      "sage": "በSage ውስጥ መጀመሪያ «HatchGrab daily sales» የሚባል ደንበኛ በHATCHGRAB ማጣቀሻ ይፍጠሩ። ከዚያ ፋይሉን በSales › Quick entries ስር ያስመጡ።"
+    },
+    "downloaded": "{n, plural, one {# ቀን ወርዷል} other {# ቀናት ወርደዋል}}",
+    "err": {
+      "noDays": "በእነዚህ ቀናት ውስጥ እስካሁን የተጠናቀቀ የሽያጭ ቀን የለም።",
+      "tooLong": "በአንድ ጊዜ አንድ ዓመት ወይም ከዚያ ያነሰ ይምረጡ።",
+      "qbTooMany": "QuickBooks በአንድ ጊዜ እስከ 100 ቀናት ያስመጣል። አጠር ያለ ጊዜ ይምረጡ።",
+      "sageRate": "Sage በ{rate} የተደረጉ ሽያጮችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ።",
+      "failed": "ፋይሉን መፍጠር አልተቻለም። እንደገና ይሞክሩ።"
+    },
+    "part": {
+      "sales": "የምግብና የመጠጥ ሽያጭ",
+      "delivery": "የማድረሻ ክፍያዎች",
+      "tips": "ጉርሻዎች",
+      "service": "የአገልግሎት ክፍያዎች"
+    },
+    "paid": "የተከፈለው፦ {list}",
+    "pay": {
+      "online": "በኦንላይን በካርድ",
+      "cash": "ሲወስዱ፣ በጥሬ ገንዘብ",
+      "card": "ሲወስዱ፣ በካርድ",
+      "unmarked": "ሲወስዱ፣ ያልተመዘገበ"
+    },
+    "col": {
+      "date": "ቀን",
+      "reference": "ማጣቀሻ",
+      "orders": "ትዕዛዞች",
+      "onlineOrders": "የኦንላይን ትዕዛዞች",
+      "walkupOrders": "በቦታው የተሰጡ ትዕዛዞች",
+      "currency": "ገንዘብ",
+      "grossSales": "ጠቅላላ ከታክስ ጋር",
+      "netSales": "ጠቅላላ ከታክስ በፊት",
+      "tax": "ታክስ",
+      "delivery": "የማድረሻ ክፍያዎች",
+      "tips": "ጉርሻዎች",
+      "service": "የአገልግሎት ክፍያዎች",
+      "freeDishes": "የነጻ ሽልማት ምግቦች",
+      "freeDishValue": "የነጻ ሽልማት ምግቦች (የምናሌ ዋጋ)",
+      "moneyOff": "የቅናሽ ሽልማቶች",
+      "promo": "የፕሮሞ ኮዶች",
+      "paidOnline": "በኦንላይን በካርድ የተከፈለ",
+      "paidCash": "ሲወስዱ የተከፈለ — ጥሬ ገንዘብ",
+      "paidCard": "ሲወስዱ የተከፈለ — ካርድ",
+      "notMarked": "ሲወስዱ የተከፈለ — ያልተመዘገበ",
+      "estimatedTax": "የተገመተ ታክስ ያካትታል",
+      "events": "ዝግጅቶች (ትዕዛዞች · ጠቅላላ)",
+      "adjReference": "የማስተካከያ ማጣቀሻ",
+      "adjType": "የማስተካከያ ዓይነት",
+      "adjNet": "ማስተካከያ ከታክስ በፊት",
+      "adjTax": "የማስተካከያ ታክስ",
+      "adjTotal": "የማስተካከያ ጠቅላላ",
+      "adjOnline": "ማስተካከያ — በኦንላይን በካርድ",
+      "adjCash": "ማስተካከያ — ጥሬ ገንዘብ",
+      "adjCard": "ማስተካከያ — ካርድ",
+      "adjNotMarked": "ማስተካከያ — ያልተመዘገበ",
+      "refundsToday": "በዚህ ቀን የተመለሰ ገንዘብ"
+    },
+    "rateCol": {
+      "net": "ከታክስ በፊት ({rate})",
+      "tax": "ታክስ ({rate})",
+      "adjNet": "ማስተካከያ ከታክስ በፊት ({rate})",
+      "adjTax": "የማስተካከያ ታክስ ({rate})"
+    },
+    "noRate": "ያለ ታክስ",
+    "yes": "አዎ",
+    "noEvent": "ዝግጅት የለም",
+    "creditNote": "የክሬዲት ማስታወሻ",
+    "extraInvoice": "ተጨማሪ ኢንቮይስ"
   }
 }

@@ -284,6 +284,9 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // loyalty-2: Settings › Loyalty (the stamp card) — refusals are existing `errorsManage` codes (settings_save_failed,
   // feature_not_on_plan / feature_switched_off) plus loyalty_reward_dish on delete_item / bulk_delete_items.
   'get_loyalty_settings', 'update_loyalty_settings',
+  // accounting-1: Settings › Accounting (the Xero / QuickBooks connection) and Reports' "Download for your accounting software" —
+  // refusals are existing `errorsManage` codes (settings_save_failed, feature_not_on_plan, insufficient_permissions, business_owner_only).
+  'get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -682,6 +685,8 @@ export async function POST(req: NextRequest) {
     'update_review_settings', 'find_google_business',
     // loyalty-2: the stamp card's terms are an owner/manager decision.
     'update_loyalty_settings',
+    // accounting-1: the accounting connection, and the import files (downloading one closes the days in it).
+    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -721,6 +726,8 @@ export async function POST(req: NextRequest) {
     'update_review_settings', 'find_google_business',
     // loyalty-2: never set up a stamp card from a demo identity.
     'update_loyalty_settings',
+    // accounting-1: never connect, send or close days from a demo identity.
+    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
@@ -4389,6 +4396,48 @@ export async function POST(req: NextRequest) {
     const r = await saveLoyalty(supabase, truck as never, body, requestingUserId)
     if (!r.ok) return refuse('settings_save_failed', 400, {}, { problems: r.problems })
     return NextResponse.json(r)
+  }
+
+  // ── accounting-1 (25 December 2026, docs/accounting-1-report.md) ──────────────────────────────────────────────────────────────
+  // Reports › "Download for your accounting software": every plan. The answer is the CSV's text and its file name (the screen saves it).
+  if (action === 'get_accounting_file') {
+    const format = String(body.format ?? '')
+    const { accountingFile, accountingOffer } = await import('@/lib/accounting/export')
+    if (format === 'offer') return NextResponse.json(await accountingOffer(truck as never))
+    if (!['xero', 'quickbooks', 'sage', 'accountant'].includes(format)) return refuse('unknown_action', 400)
+    try {
+      return NextResponse.json(await accountingFile(supabase, truck as never, format as 'xero', String(body.from ?? ''), String(body.to ?? '')))
+    } catch (e) {
+      console.error('[accounting] file failed:', e instanceof Error ? e.message : e)
+      return NextResponse.json({ ok: false, reason: 'failed' }, { status: 500 })
+    }
+  }
+  // Settings › Accounting: shown only when a program's app is set up (env vars); locked on Pay as you go (Pro and Unlimited).
+  if (action === 'get_accounting_settings') {
+    const { accountingPage } = await import('@/lib/accounting/service')
+    try {
+      return NextResponse.json(await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature)))
+    } catch (e) {
+      console.error('[accounting] settings read failed:', e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+  if (action === 'update_accounting_settings' || action === 'accounting_create_accounts' || action === 'accounting_send_now' || action === 'accounting_disconnect') {
+    const { configuredProviders } = await import('@/lib/accounting/config')
+    if (!configuredProviders().length) return refuse('unknown_action', 400)
+    // Disconnect is always allowed (a truck that left Pro can still remove its tokens); the rest need the plan.
+    if (action !== 'accounting_disconnect') { const refused = await gateFeature('accounting_connection' as Feature); if (refused) return refused }
+    const svc = await import('@/lib/accounting/service')
+    try {
+      const r = action === 'update_accounting_settings' ? await svc.saveAccounting(supabase, truck as never, body)
+        : action === 'accounting_create_accounts' ? await svc.createAccounts(supabase, truck as never)
+        : action === 'accounting_send_now' ? await svc.sendNow(supabase, truck as never)
+        : await svc.disconnect(supabase, truck as never)
+      return NextResponse.json(r, { status: r.ok ? 200 : 400 })
+    } catch (e) {
+      console.error(`[accounting] ${action} failed:`, e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
   }
 
   return refuse('unknown_action', 400)

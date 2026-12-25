@@ -9,7 +9,8 @@
     "qrCode": "QR 碼",
     "autoReplies": "自動回覆",
     "accountDeletion": "刪除帳戶",
-    "loyalty": "會員獎賞"
+    "loyalty": "會員獎賞",
+    "accounting": "會計"
   },
   "walkthrough": {
     "title": "初次使用 HatchGrab？",
@@ -339,5 +340,57 @@
     "stampAlt": "印花",
     "stampEmptyAlt": "未集印花",
     "saveFailed": "未能儲存印花卡，請再試一次。"
+  },
+  "accounting": {
+    "title": "會計",
+    "badge": "Pro 及無上限",
+    "subtitle": "每天早上，前一日的銷售會以一份每日摘要傳送到你的會計軟件。在美食車上無須做任何事。",
+    "locked": "適用於 Pro 及無上限計劃",
+    "lockedFiles": "你仍可在「報告」下載 Xero、QuickBooks 及 Sage 的匯入檔案。",
+    "connect": "連接 {program}",
+    "connected": "✓ 已連接 {program} · {organisation}",
+    "lastSent": "上次傳送：{when} · {day} 的銷售 · {amount} · {reference}",
+    "notSentYet": "尚未傳送任何資料。每個已完結的營業日會在翌日早上傳送。",
+    "disconnect": "中斷連接",
+    "disconnectConfirm": "要中斷與 {program} 的連接嗎？已傳送的日子會保留在 {program} 中。",
+    "whereTitle": "各項目記入的賬戶 — 已為你選好，你的會計師可以更改",
+    "row": {
+      "sales": "食品及飲品銷售",
+      "tax": "是否已登記 {tax}？",
+      "delivery": "送遞費",
+      "tips": "小費",
+      "online": "網上信用卡付款",
+      "cash": "美食車付款 — 現金",
+      "card": "美食車付款 — 信用卡",
+      "unmarked": "美食車付款 — 未標示"
+    },
+    "taxNone": "無 {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "選擇…",
+    "createForMe": "為我建立這些賬戶",
+    "created": "已建立賬戶",
+    "createFailed": "未能建立賬戶，請再試一次。",
+    "drafts": "以草稿傳送 — 請先在 {program} 中核對。確認無誤後便可關閉。",
+    "sendNow": "立即傳送",
+    "sendNowDone": "{n, plural, other {已傳送 # 份文件}}",
+    "sendNowNothing": "沒有新資料需要傳送",
+    "stripeNote": "同時使用 Stripe 本身的 Xero 或 QuickBooks 資料連結？請把 Stripe 的撥款對應到「Stripe 待結算」，而不是「銷售」，否則銷售會被重複計算。兩者之間的少量差額就是 Stripe 的手續費。",
+    "failure": "未能傳送 {day} 的資料。我們會繼續嘗試。",
+    "paused": "請重新為 {part} 選擇賬戶",
+    "pausedNote": "在此之前會暫停傳送，亦不會改為記入其他賬戶。",
+    "revoked": "{program} 已中斷連接。請重新連接以繼續傳送。",
+    "stale": "暫時未能連接 {program}，因此這些清單可能不是最新。",
+    "saved": "已儲存",
+    "saveFailed": "未能儲存，請再試一次。",
+    "connectedToast": "已連接 {program}",
+    "connectFailed": "未能連接 {program}，請再試一次。",
+    "accountName": {
+      "online": "Stripe 待結算",
+      "card": "讀卡機待結算",
+      "cash": "現金收入",
+      "unmarked": "現場收入",
+      "tips": "小費"
+    }
   }
 }

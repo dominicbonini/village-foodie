@@ -82,6 +82,9 @@ const TEMPLATE_FILES = [
   'app/api/auth/forgot-password/route.ts', 'app/api/auth/change-email/route.ts', 'app/api/auth/resend-verification/route.ts', 'app/api/manage/route.ts',
   'app/api/demo/save-email/route.ts', 'app/api/account/request-deletion/route.ts', 'app/api/admin/create-operator/route.ts',
   'lib/empty-schedule-email.ts', 'app/api/scraper/empty-schedule-email/route.ts',   // emails-i18n-1c
+  // ⚠️ RE-PINNED (accounting-1, 25 December 2026): the "couldn't send your sales" email to the operator — composed here, sent through
+  // lib/email.ts sendConfirmationEmail (no new sender), its words in emailAccounting.
+  'lib/accounting/email.ts',
 ]
 /** Admin-only spans inside user files: a literal containing this text is Dominic's, English by design. */
 const SKIP = {
@@ -150,6 +153,7 @@ for (const [f, marks] of Object.entries(SKIP)) {
     "export { formatConfirmationEmail, formatNewOrderEmail, sendRefundEmail, sendCancellationEmail, sendEventCancellationEmail } from '@/lib/email'",
     "export { appStoreUrlFor, GOOGLE_PLAY_URL } from '@/lib/app-badges'",
     "export { composeEmptyScheduleEmail } from '@/lib/empty-schedule-email'",
+    "export { composeAccountingFailureEmail } from '@/lib/accounting/email'",   // accounting-1 (re-pin)
     "export { emptyScheduleRefusal } from '@/lib/empty-schedule-eligibility'",
   ].join('\n'), PROD)
   const LOCALES = ['en-GB', 'en-US', 'fr-FR', 'es-ES', 'de-DE', 'pt-BR', 'ja-JP', 'ar-AE']
@@ -189,6 +193,8 @@ for (const [f, marks] of Object.entries(SKIP)) {
     'till-archive': async l => E.composeArchiveEmail({ to: 'test@example.test', locale: l, timeZone: ZONE[l], from: '2026-01-01', to_: '2026-12-31', link: 'https://www.hatchgrab.com/archive/example', hash: 'abc123' }),
     // emails-i18n-1c: as sent — sendConfirmationEmail applies the direction from its locale
     'empty-schedule': async l => { const m = E.composeEmptyScheduleEmail({ locale: l, truckName: TRUCK, firstName: 'Sam', manageUrl: 'https://www.hatchgrab.com/manage/example?tab=schedule' }); return { ...m, html: E.withEmailDirection(l, m.html) } },
+    // accounting-1 (re-pin): the "couldn't send your sales" email — as sent (sendConfirmationEmail applies the direction)
+    'accounting-failure': async l => { const m = E.composeAccountingFailureEmail({ locale: l, truckName: TRUCK, program: 'Xero', day: '1 Dec', settingsUrl: 'https://www.hatchgrab.com/manage/example?tab=settings#accounting' }); return { ...m, html: E.withEmailDirection(l, m.html) } },
     'custom-domain-live': async l => E.liveEmail({ truckName: TRUCK, address: 'order.fornolupo.example', locale: l }),
     'custom-domain-instructions': async l => E.instructionsEmail({ truckName: TRUCK, address: 'order.fornolupo.example', providerLabel: null, operatorEmail: 'owner@example.test', locale: l,
       rows: E.recordRows({ locale: l, provider: null, subdomainLabel: 'order', cnameTarget: 'cname.hatchgrab.com' }) }),

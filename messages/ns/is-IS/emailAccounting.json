@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: við gátum ekki sent söluna þína til {program}",
+  "body": "Við gátum ekki sent söluna þína fyrir {day} til {program}. Við höldum áfram að reyna og þú þarft ekkert að gera á staðnum.",
+  "check": "Ef þetta heldur áfram skaltu athuga tenginguna undir Umsjón › Stillingar › Bókhald.",
+  "cta": "Opna bókhaldsstillingar",
+  "textLink": "Opna bókhaldsstillingar: {url}"
+}

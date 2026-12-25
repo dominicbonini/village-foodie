@@ -4108,7 +4108,8 @@
       "qrCode": "Cod QR",
       "autoReplies": "Răspunsuri automate",
       "accountDeletion": "Ștergerea contului",
-      "loyalty": "Fidelitate"
+      "loyalty": "Fidelitate",
+      "accounting": "Contabilitate"
     },
     "walkthrough": {
       "title": "Sunteți nou pe HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Ștampilă",
       "stampEmptyAlt": "Ștampilă lipsă",
       "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou."
+    },
+    "accounting": {
+      "title": "Contabilitate",
+      "badge": "Pro și Nelimitat",
+      "subtitle": "În fiecare dimineață, vânzările de ieri ajung în programul de contabilitate ca un singur rezumat zilnic. Nu aveți nimic de făcut la food truck.",
+      "locked": "Disponibil în planurile Pro și Nelimitat",
+      "lockedFiles": "Puteți descărca în continuare fișiere de import pentru Xero, QuickBooks și Sage din Rapoarte.",
+      "connect": "Conectați {program}",
+      "connected": "✓ Conectat la {program} · {organisation}",
+      "lastSent": "Ultima trimitere: {when} · vânzări din {day} · {amount} · {reference}",
+      "notSentYet": "Nimic trimis încă. Fiecare zi de vânzare încheiată pleacă în dimineața următoare.",
+      "disconnect": "Deconectați",
+      "disconnectConfirm": "Deconectați {program}? Zilele deja trimise rămân în {program}.",
+      "whereTitle": "UNDE MERGE FIECARE PARTE — ales pentru dumneavoastră; contabilul le poate schimba",
+      "row": {
+        "sales": "Vânzări de mâncare și băuturi",
+        "tax": "Plătitor de {tax}?",
+        "delivery": "Taxe de livrare",
+        "tips": "Bacșișuri",
+        "online": "Plătit online cu cardul",
+        "cash": "Plătit la food truck — numerar",
+        "card": "Plătit la food truck — card",
+        "unmarked": "Plătit la food truck — nemarcat"
+      },
+      "taxNone": "Fără {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Alegeți…",
+      "createForMe": "Creați-le pentru mine",
+      "created": "Conturi create",
+      "createFailed": "Conturile nu au putut fi create. Încercați din nou.",
+      "drafts": "Trimiteți ca ciorne — verificați-le mai întâi în {program}. Dezactivați când totul e în regulă.",
+      "sendNow": "Trimiteți acum",
+      "sendNowDone": "{n, plural, one {# document trimis} few {# documente trimise} other {# de documente trimise}}",
+      "sendNowNothing": "Nimic nou de trimis",
+      "stripeNote": "Folosiți conexiunea proprie a Stripe cu Xero sau QuickBooks? Asociați plățile Stripe cu „Cont de tranzit Stripe”, nu cu Vânzări, altfel vânzările sunt numărate de două ori. Mica diferență reprezintă comisioanele Stripe.",
+      "failure": "Vânzările din {day} nu au putut fi trimise. Vom încerca în continuare.",
+      "paused": "Alegeți din nou contul pentru {part}",
+      "pausedNote": "Până atunci, trimiterea este întreruptă. Nimic nu ajunge în alt cont în schimb.",
+      "revoked": "{program} nu mai este conectat. Conectați-l din nou pentru a continua trimiterea.",
+      "stale": "{program} nu a putut fi contactat acum, așa că aceste liste pot fi neactualizate.",
+      "saved": "Salvat",
+      "saveFailed": "Nu s-a putut salva. Încercați din nou.",
+      "connectedToast": "Conectat la {program}",
+      "connectFailed": "Nu s-a putut face conectarea la {program}. Încercați din nou.",
+      "accountName": {
+        "online": "Cont de tranzit Stripe",
+        "card": "Cont de tranzit POS",
+        "cash": "Încasări în numerar",
+        "unmarked": "Încasări la fața locului",
+        "tips": "Bacșișuri"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Bunuri",
       "total": "Total",
       "noRate": "{n, plural, one {{count} comandă fără cotă de TVA nu este inclusă.} few {{count} comenzi fără cotă de TVA nu sunt incluse.} other {{count} de comenzi fără cotă de TVA nu sunt incluse.}}"
+    },
+    "accounting": {
+      "title": "Descărcați pentru programul de contabilitate",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Pentru contabil",
+      "line": "O factură pe zi, în formatul de import al fiecărui program. Folosiți FreeAgent? Dați-i contabilului ultimul fișier.",
+      "qbHidden": "QuickBooks nu poate importa facturi când taxa pe vânzări este configurată. Folosiți fișierul pentru contabil sau conectați QuickBooks din Setări.",
+      "rangeFrom": "De la",
+      "rangeTo": "Până la",
+      "help": {
+        "xero": "În Xero, mergeți la Sales › Invoices › Import. Facturile de stornare sunt în același fișier.",
+        "quickbooks": "În QuickBooks, mergeți la Nou › Importare date › Facturi. Fișierul conține doar facturile zilnice: introduceți manual rambursările și modificările, pe baza fișierului pentru contabil.",
+        "sage": "În Sage, creați mai întâi un client numit „HatchGrab daily sales” cu referința HATCHGRAB. Apoi importați fișierul din Vânzări › Înregistrări rapide."
+      },
+      "downloaded": "{n, plural, one {# zi descărcată} few {# zile descărcate} other {# de zile descărcate}}",
+      "err": {
+        "noDays": "Încă nu există zile de vânzare încheiate în acest interval.",
+        "tooLong": "Alegeți cel mult un an o dată.",
+        "qbTooMany": "QuickBooks importă cel mult 100 de zile o dată. Alegeți un interval mai scurt.",
+        "sageRate": "Sage nu poate importa vânzări cu cota de {rate}. Folosiți fișierul pentru contabil.",
+        "failed": "Fișierul nu a putut fi creat. Încercați din nou."
+      },
+      "part": {
+        "sales": "Vânzări de mâncare și băuturi",
+        "delivery": "Taxe de livrare",
+        "tips": "Bacșișuri",
+        "service": "Taxe de serviciu"
+      },
+      "paid": "Plătit: {list}",
+      "pay": {
+        "online": "online cu cardul",
+        "cash": "la food truck, numerar",
+        "card": "la food truck, card",
+        "unmarked": "la food truck, nemarcat"
+      },
+      "col": {
+        "date": "Data",
+        "reference": "Referință",
+        "orders": "Comenzi",
+        "onlineOrders": "Comenzi online",
+        "walkupOrders": "Comenzi la fața locului",
+        "currency": "Monedă",
+        "grossSales": "Total cu taxe",
+        "netSales": "Total fără taxe",
+        "tax": "Taxe",
+        "delivery": "Taxe de livrare",
+        "tips": "Bacșișuri",
+        "service": "Taxe de serviciu",
+        "freeDishes": "Preparate gratuite (recompense)",
+        "freeDishValue": "Preparate gratuite (recompense, preț din meniu)",
+        "moneyOff": "Recompense cu reducere",
+        "promo": "Coduri promoționale",
+        "paidOnline": "Plătit online cu cardul",
+        "paidCash": "Plătit la food truck — numerar",
+        "paidCard": "Plătit la food truck — card",
+        "notMarked": "Plătit la food truck — nemarcat",
+        "estimatedTax": "Include taxe estimate",
+        "events": "Evenimente (comenzi · total)",
+        "adjReference": "Referință ajustare",
+        "adjType": "Tip ajustare",
+        "adjNet": "Ajustare fără taxe",
+        "adjTax": "Taxe ajustare",
+        "adjTotal": "Total ajustare",
+        "adjOnline": "Ajustare — online cu cardul",
+        "adjCash": "Ajustare — numerar",
+        "adjCard": "Ajustare — card",
+        "adjNotMarked": "Ajustare — nemarcat",
+        "refundsToday": "Rambursări făcute în ziua respectivă"
+      },
+      "rateCol": {
+        "net": "Fără taxe la {rate}",
+        "tax": "Taxe la {rate}",
+        "adjNet": "Ajustare fără taxe la {rate}",
+        "adjTax": "Taxe ajustare la {rate}"
+      },
+      "noRate": "fără taxe",
+      "yes": "Da",
+      "noEvent": "Fără eveniment",
+      "creditNote": "Factură de stornare",
+      "extraInvoice": "Factură suplimentară"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "GATA",
     "useBy": "valabilă până la {date}",
     "readyNoExpiry": "gata de folosit"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: nu am putut trimite vânzările în {program}",
+    "body": "Nu am putut trimite vânzările din {day} în {program}. Vom încerca în continuare și nu aveți nimic de făcut la food truck.",
+    "check": "Dacă problema persistă, verificați conexiunea în Administrare › Setări › Contabilitate.",
+    "cta": "Deschideți setările de Contabilitate",
+    "textLink": "Deschideți setările de Contabilitate: {url}"
   }
 }

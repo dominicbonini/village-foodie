@@ -187,5 +187,87 @@
     "goods": "Prekės",
     "total": "Iš viso",
     "noRate": "{n, plural, one {{count} užsakymas be PVM tarifo neįtrauktas.} few {{count} užsakymai be PVM tarifo neįtraukti.} many {{count} užsakymų be PVM tarifo neįtraukta.} other {{count} užsakymų be PVM tarifo neįtraukta.}}"
+  },
+  "accounting": {
+    "title": "Atsisiųsti jūsų apskaitos programai",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Jūsų buhalteriui",
+    "line": "Viena sąskaita faktūra per dieną, tos programos importo formatu. Naudojate FreeAgent? Paskutinį failą perduokite buhalteriui.",
+    "qbHidden": "QuickBooks negali importuoti sąskaitų faktūrų, kai nustatytas pardavimo mokestis. Naudokite failą buhalteriui arba prijunkite QuickBooks skiltyje Nustatymai.",
+    "rangeFrom": "Nuo",
+    "rangeTo": "Iki",
+    "help": {
+      "xero": "Xero eikite į Sales › Invoices › Import. Kreditinės sąskaitos yra tame pačiame faile.",
+      "quickbooks": "QuickBooks eikite į Nauja › Importuoti duomenis › Sąskaitos faktūros. Faile yra tik dienos sąskaitos: grąžinimus ir pakeitimus įveskite ranka pagal failą buhalteriui.",
+      "sage": "Sage pirmiausia sukurkite klientą „HatchGrab daily sales“ su nuoroda HATCHGRAB. Tada importuokite failą skiltyje Pardavimai › Greiti įrašai."
+    },
+    "downloaded": "{n, plural, one {Atsisiųsta # diena} few {Atsisiųstos # dienos} many {Atsisiųsta # dienos} other {Atsisiųsta # dienų}}",
+    "err": {
+      "noDays": "Šiomis datomis dar nėra baigtų prekybos dienų.",
+      "tooLong": "Vienu metu pasirinkite ne daugiau kaip metus.",
+      "qbTooMany": "QuickBooks vienu metu importuoja iki 100 dienų. Pasirinkite trumpesnį laikotarpį.",
+      "sageRate": "Sage negali importuoti pardavimų, kuriems taikomas {rate} tarifas. Naudokite failą buhalteriui.",
+      "failed": "Nepavyko sukurti failo. Bandykite dar kartą."
+    },
+    "part": {
+      "sales": "Maisto ir gėrimų pardavimai",
+      "delivery": "Pristatymo mokesčiai",
+      "tips": "Arbatpinigiai",
+      "service": "Aptarnavimo mokesčiai"
+    },
+    "paid": "Apmokėta: {list}",
+    "pay": {
+      "online": "internetu kortele",
+      "cash": "vietoje, grynaisiais",
+      "card": "vietoje, kortele",
+      "unmarked": "vietoje, nepažymėta"
+    },
+    "col": {
+      "date": "Data",
+      "reference": "Nuoroda",
+      "orders": "Užsakymai",
+      "onlineOrders": "Internetiniai užsakymai",
+      "walkupOrders": "Užsakymai vietoje",
+      "currency": "Valiuta",
+      "grossSales": "Iš viso su PVM",
+      "netSales": "Iš viso be PVM",
+      "tax": "PVM",
+      "delivery": "Pristatymo mokesčiai",
+      "tips": "Arbatpinigiai",
+      "service": "Aptarnavimo mokesčiai",
+      "freeDishes": "Nemokami dovanų patiekalai",
+      "freeDishValue": "Nemokami dovanų patiekalai (meniu kaina)",
+      "moneyOff": "Pinigų nuolaidos (dovanos)",
+      "promo": "Nuolaidų kodai",
+      "paidOnline": "Apmokėta internetu kortele",
+      "paidCash": "Apmokėta vietoje — grynaisiais",
+      "paidCard": "Apmokėta vietoje — kortele",
+      "notMarked": "Apmokėta vietoje — nepažymėta",
+      "estimatedTax": "Su apytiksliu PVM",
+      "events": "Renginiai (užsakymai · iš viso)",
+      "adjReference": "Koregavimo nuoroda",
+      "adjType": "Koregavimo tipas",
+      "adjNet": "Koregavimas be PVM",
+      "adjTax": "Koregavimo PVM",
+      "adjTotal": "Koregavimas iš viso",
+      "adjOnline": "Koregavimas — internetu kortele",
+      "adjCash": "Koregavimas — grynaisiais",
+      "adjCard": "Koregavimas — kortele",
+      "adjNotMarked": "Koregavimas — nepažymėta",
+      "refundsToday": "Šią dieną atlikti grąžinimai"
+    },
+    "rateCol": {
+      "net": "Be PVM ({rate})",
+      "tax": "PVM ({rate})",
+      "adjNet": "Koregavimas be PVM ({rate})",
+      "adjTax": "Koregavimo PVM ({rate})"
+    },
+    "noRate": "be mokesčio",
+    "yes": "Taip",
+    "noEvent": "Be renginio",
+    "creditNote": "Kreditinė sąskaita",
+    "extraInvoice": "Papildoma sąskaita"
   }
 }

@@ -4108,7 +4108,8 @@
       "qrCode": "QR code",
       "autoReplies": "Réponses automatiques",
       "accountDeletion": "Suppression du compte",
-      "loyalty": "Fidélité"
+      "loyalty": "Fidélité",
+      "accounting": "Comptabilité"
     },
     "walkthrough": {
       "title": "Nouveau sur HatchGrab ?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Tampon",
       "stampEmptyAlt": "Tampon à obtenir",
       "saveFailed": "Impossible d’enregistrer la carte de fidélité. Veuillez réessayer."
+    },
+    "accounting": {
+      "title": "Comptabilité",
+      "badge": "Pro et Illimité",
+      "subtitle": "Chaque matin, les ventes de la veille sont envoyées à votre logiciel de comptabilité sous forme d’un récapitulatif journalier. Rien à faire au camion.",
+      "locked": "Disponible avec Pro et Illimité",
+      "lockedFiles": "Vous pouvez toujours télécharger les fichiers d’import pour Xero, QuickBooks et Sage dans Rapports.",
+      "connect": "Connecter {program}",
+      "connected": "✓ Connecté à {program} · {organisation}",
+      "lastSent": "Dernier envoi : {when} · ventes du {day} · {amount} · {reference}",
+      "notSentYet": "Rien n’a encore été envoyé. Chaque journée de vente terminée part le lendemain matin.",
+      "disconnect": "Déconnecter",
+      "disconnectConfirm": "Déconnecter {program} ? Les journées déjà envoyées restent dans {program}.",
+      "whereTitle": "OÙ VA CHAQUE ÉLÉMENT — choisi pour vous ; votre comptable peut les modifier",
+      "row": {
+        "sales": "Ventes de plats et de boissons",
+        "tax": "Assujetti à la {tax} ?",
+        "delivery": "Frais de livraison",
+        "tips": "Pourboires",
+        "online": "Payé en ligne par carte",
+        "cash": "Payé au camion — espèces",
+        "card": "Payé au camion — carte",
+        "unmarked": "Payé au camion — non renseigné"
+      },
+      "taxNone": "Sans {tax}",
+      "taxZero": "{tax} 0 %",
+      "taxRate": "{tax} {rate}",
+      "choose": "Choisir…",
+      "createForMe": "Les créer pour moi",
+      "created": "Comptes créés",
+      "createFailed": "Impossible de créer les comptes. Réessayez.",
+      "drafts": "Envoyer en brouillon — vérifiez-les d’abord dans {program}. Désactivez l’option quand tout vous convient.",
+      "sendNow": "Envoyer maintenant",
+      "sendNowDone": "{n, plural, one {# document envoyé} other {# documents envoyés}}",
+      "sendNowNothing": "Rien de nouveau à envoyer",
+      "stripeNote": "Vous utilisez le flux Xero ou QuickBooks de Stripe ? Rapprochez vos virements Stripe du compte « Attente Stripe », et non des Ventes, sinon vos ventes sont comptées deux fois. La petite différence correspond aux frais Stripe.",
+      "failure": "Impossible d’envoyer les ventes du {day}. Nous continuons d’essayer.",
+      "paused": "Choisissez à nouveau le compte pour {part}",
+      "pausedNote": "L’envoi est suspendu d’ici là. Rien n’est envoyé vers un autre compte à la place.",
+      "revoked": "{program} n’est plus connecté. Reconnectez-le pour continuer les envois.",
+      "stale": "Impossible de joindre {program} pour le moment : ces listes ne sont peut-être pas à jour.",
+      "saved": "Enregistré",
+      "saveFailed": "Impossible d’enregistrer. Réessayez.",
+      "connectedToast": "Connecté à {program}",
+      "connectFailed": "Impossible de se connecter à {program}. Réessayez.",
+      "accountName": {
+        "online": "Attente Stripe",
+        "card": "Attente TPE",
+        "cash": "Recettes en espèces",
+        "unmarked": "Recettes au comptoir",
+        "tips": "Pourboires"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Biens",
       "total": "Total",
       "noRate": "{n, plural, one {{count} commande sans taux de TVA n’est pas incluse.} other {{count} commandes sans taux de TVA ne sont pas incluses.}}"
+    },
+    "accounting": {
+      "title": "Télécharger pour votre logiciel de comptabilité",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Pour votre comptable",
+      "line": "Une facture par jour, au format d’import propre à chaque logiciel. Utilisateurs de FreeAgent : donnez le dernier fichier à votre comptable.",
+      "qbHidden": "QuickBooks ne peut pas importer de factures lorsque la taxe sur les ventes est configurée. Utilisez le fichier pour votre comptable, ou connectez QuickBooks dans Paramètres.",
+      "rangeFrom": "Du",
+      "rangeTo": "Au",
+      "help": {
+        "xero": "Dans Xero, allez dans Sales › Invoices › Import. Les avoirs sont dans le même fichier.",
+        "quickbooks": "Dans QuickBooks, allez dans Nouveau › Importer des données › Factures. Le fichier ne contient que les factures journalières : saisissez les remboursements et les modifications à la main à partir du fichier pour votre comptable.",
+        "sage": "Dans Sage, créez d’abord un client nommé « HatchGrab daily sales » avec la référence HATCHGRAB. Importez ensuite le fichier dans Ventes › Saisies rapides."
+      },
+      "downloaded": "{n, plural, one {# jour téléchargé} other {# jours téléchargés}}",
+      "err": {
+        "noDays": "Aucune journée de vente terminée sur ces dates pour l’instant.",
+        "tooLong": "Choisissez une période d’un an maximum.",
+        "qbTooMany": "QuickBooks importe 100 jours maximum à la fois. Choisissez une période plus courte.",
+        "sageRate": "Sage ne peut pas importer de ventes à {rate}. Utilisez le fichier pour votre comptable.",
+        "failed": "Impossible de créer le fichier. Réessayez."
+      },
+      "part": {
+        "sales": "Ventes de plats et de boissons",
+        "delivery": "Frais de livraison",
+        "tips": "Pourboires",
+        "service": "Frais de service"
+      },
+      "paid": "Payé : {list}",
+      "pay": {
+        "online": "en ligne par carte",
+        "cash": "au camion, en espèces",
+        "card": "au camion, par carte",
+        "unmarked": "au camion, non renseigné"
+      },
+      "col": {
+        "date": "Date",
+        "reference": "Référence",
+        "orders": "Commandes",
+        "onlineOrders": "Commandes en ligne",
+        "walkupOrders": "Commandes au comptoir",
+        "currency": "Devise",
+        "grossSales": "Total TTC",
+        "netSales": "Total HT",
+        "tax": "Taxes",
+        "delivery": "Frais de livraison",
+        "tips": "Pourboires",
+        "service": "Frais de service",
+        "freeDishes": "Plats offerts (fidélité)",
+        "freeDishValue": "Plats offerts (fidélité, prix carte)",
+        "moneyOff": "Réductions fidélité",
+        "promo": "Codes promo",
+        "paidOnline": "Payé en ligne par carte",
+        "paidCash": "Payé au camion — espèces",
+        "paidCard": "Payé au camion — carte",
+        "notMarked": "Payé au camion — non renseigné",
+        "estimatedTax": "Taxes estimées incluses",
+        "events": "Événements (commandes · total)",
+        "adjReference": "Référence de l’ajustement",
+        "adjType": "Type d’ajustement",
+        "adjNet": "Ajustement HT",
+        "adjTax": "Ajustement taxes",
+        "adjTotal": "Ajustement TTC",
+        "adjOnline": "Ajustement — en ligne par carte",
+        "adjCash": "Ajustement — espèces",
+        "adjCard": "Ajustement — carte",
+        "adjNotMarked": "Ajustement — non renseigné",
+        "refundsToday": "Remboursements effectués ce jour"
+      },
+      "rateCol": {
+        "net": "HT à {rate}",
+        "tax": "Taxes à {rate}",
+        "adjNet": "Ajustement HT à {rate}",
+        "adjTax": "Ajustement taxes à {rate}"
+      },
+      "noRate": "sans taxe",
+      "yes": "Oui",
+      "noEvent": "Aucun événement",
+      "creditNote": "Avoir",
+      "extraInvoice": "Facture complémentaire"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "PRÊTE",
     "useBy": "valable jusqu’au {date}",
     "readyNoExpiry": "prête à utiliser"
+  },
+  "emailAccounting": {
+    "subject": "{truck} : nous n’avons pas pu envoyer vos ventes à {program}",
+    "body": "Nous n’avons pas pu envoyer vos ventes du {day} à {program}. Nous continuons d’essayer, et vous n’avez rien à faire au camion.",
+    "check": "Si le problème persiste, vérifiez la connexion dans Gestion › Paramètres › Comptabilité.",
+    "cta": "Ouvrir les paramètres Comptabilité",
+    "textLink": "Ouvrir les paramètres Comptabilité : {url}"
   }
 }

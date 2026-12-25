@@ -4108,7 +4108,8 @@
       "qrCode": "QR kód",
       "autoReplies": "Automatické odpovědi",
       "accountDeletion": "Smazání účtu",
-      "loyalty": "Věrnostní program"
+      "loyalty": "Věrnostní program",
+      "accounting": "Účetnictví"
     },
     "walkthrough": {
       "title": "Jste v HatchGrab noví?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Razítko",
       "stampEmptyAlt": "Zbývající razítko",
       "saveFailed": "Věrnostní kartu se nepodařilo uložit. Zkuste to prosím znovu."
+    },
+    "accounting": {
+      "title": "Účetnictví",
+      "badge": "Pro a Neomezený",
+      "subtitle": "Každé ráno se včerejší prodeje odešlou do vašeho účetního programu jako jeden denní souhrn. U food trucku nemusíte nic dělat.",
+      "locked": "K dispozici v tarifech Pro a Neomezený",
+      "lockedFiles": "Importní soubory pro Xero, QuickBooks a Sage si můžete dál stahovat v sekci Statistiky.",
+      "connect": "Propojit {program}",
+      "connected": "✓ Propojeno s {program} · {organisation}",
+      "lastSent": "Naposledy odesláno: {when} · prodeje za {day} · {amount} · {reference}",
+      "notSentYet": "Zatím nic neodesláno. Každý uzavřený prodejní den se odešle následující ráno.",
+      "disconnect": "Odpojit",
+      "disconnectConfirm": "Odpojit {program}? Už odeslané dny v {program} zůstanou.",
+      "whereTitle": "KAM JDE KTERÁ ČÁST — VYBRÁNO ZA VÁS; ÚČETNÍ TO MŮŽE ZMĚNIT",
+      "row": {
+        "sales": "Prodej jídla a nápojů",
+        "tax": "Plátce {tax}?",
+        "delivery": "Poplatky za doručení",
+        "tips": "Spropitné",
+        "online": "Zaplaceno online kartou",
+        "cash": "Zaplaceno u food trucku — hotově",
+        "card": "Zaplaceno u food trucku — kartou",
+        "unmarked": "Zaplaceno u food trucku — neoznačeno"
+      },
+      "taxNone": "Bez {tax}",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Vyberte…",
+      "createForMe": "Vytvořit je za mě",
+      "created": "Účty vytvořeny",
+      "createFailed": "Účty se nepodařilo vytvořit. Zkuste to znovu.",
+      "drafts": "Odesílat jako koncepty — nejdřív je zkontrolujte v {program}. Až budete spokojeni, vypněte to.",
+      "sendNow": "Odeslat teď",
+      "sendNowDone": "{n, plural, one {Odeslán # doklad} few {Odeslány # doklady} many {Odesláno # dokladu} other {Odesláno # dokladů}}",
+      "sendNowNothing": "Nic nového k odeslání",
+      "stripeNote": "Používáte vlastní napojení Stripe na Xero nebo QuickBooks? Výplaty ze Stripe párujte na „Průběžný účet Stripe“, ne na Tržby, jinak se vaše prodeje započítají dvakrát. Malý rozdíl tvoří poplatky Stripe.",
+      "failure": "Prodeje za {day} se nepodařilo odeslat. Budeme to zkoušet dál.",
+      "paused": "Znovu vyberte účet pro: {part}",
+      "pausedNote": "Do té doby je odesílání pozastavené. Nic se mezitím neodešle na jiný účet.",
+      "revoked": "Propojení s {program} bylo zrušeno. Propojte znovu, aby odesílání pokračovalo.",
+      "stale": "K {program} se teď nepodařilo připojit, takže tyto seznamy nemusí být aktuální.",
+      "saved": "Uloženo",
+      "saveFailed": "Nepodařilo se uložit. Zkuste to znovu.",
+      "connectedToast": "Propojeno s {program}",
+      "connectFailed": "S {program} se nepodařilo propojit. Zkuste to znovu.",
+      "accountName": {
+        "online": "Průběžný účet Stripe",
+        "card": "Průběžný účet platebního terminálu",
+        "cash": "Hotovostní tržby",
+        "unmarked": "Tržby na místě",
+        "tips": "Spropitné"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Zboží",
       "total": "Celkem",
       "noRate": "{n, plural, one {{count} objednávka bez sazby DPH není zahrnuta.} few {{count} objednávky bez sazby DPH nejsou zahrnuty.} other {{count} objednávek bez sazby DPH není zahrnuto.}}"
+    },
+    "accounting": {
+      "title": "Stáhnout pro účetní program",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Pro vašeho účetního",
+      "line": "Jedna faktura za den, v importním formátu daného programu. Uživatelé FreeAgent: poslední soubor předejte svému účetnímu.",
+      "qbHidden": "QuickBooks neumí importovat faktury, když je nastavená daň z prodeje. Použijte soubor pro účetního, nebo QuickBooks propojte v Nastavení.",
+      "rangeFrom": "Od",
+      "rangeTo": "Do",
+      "help": {
+        "xero": "V Xero přejděte do Sales › Invoices › Import. Dobropisy jsou ve stejném souboru.",
+        "quickbooks": "V QuickBooks přejděte do Nový › Importovat data › Faktury. Soubor obsahuje jen denní faktury: vratky a změny zadejte ručně podle souboru pro účetního.",
+        "sage": "V Sage nejprve vytvořte zákazníka „HatchGrab daily sales“ s referencí HATCHGRAB. Pak soubor importujte v Prodej › Rychlé záznamy."
+      },
+      "downloaded": "{n, plural, one {Stažen # den} few {Staženy # dny} many {Staženo # dne} other {Staženo # dní}}",
+      "err": {
+        "noDays": "V tomto období zatím nejsou žádné uzavřené prodejní dny.",
+        "tooLong": "Vyberte najednou nejvýše jeden rok.",
+        "qbTooMany": "QuickBooks importuje najednou nejvýše 100 dní. Vyberte kratší období.",
+        "sageRate": "Sage neumí importovat prodeje se sazbou {rate}. Použijte soubor pro účetního.",
+        "failed": "Soubor se nepodařilo vytvořit. Zkuste to znovu."
+      },
+      "part": {
+        "sales": "Prodej jídla a nápojů",
+        "delivery": "Poplatky za doručení",
+        "tips": "Spropitné",
+        "service": "Servisní poplatky"
+      },
+      "paid": "Zaplaceno: {list}",
+      "pay": {
+        "online": "online kartou",
+        "cash": "u food trucku, hotově",
+        "card": "u food trucku, kartou",
+        "unmarked": "u food trucku, neoznačeno"
+      },
+      "col": {
+        "date": "Datum",
+        "reference": "Číslo dokladu",
+        "orders": "Objednávky",
+        "onlineOrders": "Online objednávky",
+        "walkupOrders": "Objednávky na místě",
+        "currency": "Měna",
+        "grossSales": "Celkem s daní",
+        "netSales": "Celkem bez daně",
+        "tax": "Daň",
+        "delivery": "Poplatky za doručení",
+        "tips": "Spropitné",
+        "service": "Servisní poplatky",
+        "freeDishes": "Jídla zdarma (odměny)",
+        "freeDishValue": "Jídla zdarma (odměny, cena z menu)",
+        "moneyOff": "Slevové odměny",
+        "promo": "Slevové kódy",
+        "paidOnline": "Zaplaceno online kartou",
+        "paidCash": "Zaplaceno u food trucku — hotově",
+        "paidCard": "Zaplaceno u food trucku — kartou",
+        "notMarked": "Zaplaceno u food trucku — neoznačeno",
+        "estimatedTax": "Obsahuje odhadnutou daň",
+        "events": "Akce (objednávky · celkem)",
+        "adjReference": "Číslo opravy",
+        "adjType": "Typ opravy",
+        "adjNet": "Oprava bez daně",
+        "adjTax": "Oprava daně",
+        "adjTotal": "Oprava celkem",
+        "adjOnline": "Oprava — online kartou",
+        "adjCash": "Oprava — hotově",
+        "adjCard": "Oprava — kartou",
+        "adjNotMarked": "Oprava — neoznačeno",
+        "refundsToday": "Vratky v tento den"
+      },
+      "rateCol": {
+        "net": "Základ daně {rate}",
+        "tax": "Daň {rate}",
+        "adjNet": "Oprava základu daně {rate}",
+        "adjTax": "Oprava daně {rate}"
+      },
+      "noRate": "bez daně",
+      "yes": "Ano",
+      "noEvent": "Bez akce",
+      "creditNote": "Dobropis",
+      "extraInvoice": "Dodatečná faktura"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "PŘIPRAVENÁ",
     "useBy": "využijte do {date}",
     "readyNoExpiry": "připravená k použití"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: prodeje se nepodařilo odeslat do {program}",
+    "body": "Vaše prodeje za {day} se nepodařilo odeslat do {program}. Budeme to zkoušet dál a u food trucku nemusíte nic dělat.",
+    "check": "Pokud se to bude opakovat, zkontrolujte propojení v části Správa › Nastavení › Účetnictví.",
+    "cta": "Otevřít nastavení účetnictví",
+    "textLink": "Otevřít nastavení účetnictví: {url}"
   }
 }

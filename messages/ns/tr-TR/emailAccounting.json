@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: satışlarınız {program} hesabınıza gönderilemedi",
+  "body": "Satış günü {day} için satışlarınız {program} hesabınıza gönderilemedi. Denemeye devam edeceğiz; satış noktasında yapmanız gereken bir şey yok.",
+  "check": "Sorun sürerse Yönetim › Ayarlar › Muhasebe bölümünden bağlantıyı kontrol edin.",
+  "cta": "Muhasebe ayarlarını aç",
+  "textLink": "Muhasebe ayarlarını aç: {url}"
+}

@@ -187,5 +187,87 @@
     "goods": "Barangan",
     "total": "Jumlah",
     "noRate": "{n, plural, other {{count} pesanan tanpa kadar cukai tidak dimasukkan.}}"
+  },
+  "accounting": {
+    "title": "Muat turun untuk perisian perakaunan anda",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Untuk akauntan anda",
+    "line": "Satu invois sehari, dalam format import program itu sendiri. Pengguna FreeAgent: berikan fail terakhir kepada akauntan anda.",
+    "qbHidden": "QuickBooks tidak boleh mengimport invois apabila cukai jualan telah ditetapkan. Gunakan fail untuk akauntan anda, atau sambungkan QuickBooks dalam Tetapan.",
+    "rangeFrom": "Dari",
+    "rangeTo": "Hingga",
+    "help": {
+      "xero": "Dalam Xero, pergi ke Sales › Invoices › Import. Nota kredit ada dalam fail yang sama.",
+      "quickbooks": "Dalam QuickBooks, pergi ke Baharu › Import data › Invois. Fail ini mengandungi invois harian sahaja: masukkan bayaran balik dan perubahan secara manual berdasarkan fail untuk akauntan anda.",
+      "sage": "Dalam Sage, cipta dahulu pelanggan bernama “HatchGrab daily sales” dengan rujukan HATCHGRAB. Kemudian import fail di bawah Jualan › Entri pantas."
+    },
+    "downloaded": "{n, plural, other {# hari dimuat turun}}",
+    "err": {
+      "noDays": "Belum ada hari berniaga yang selesai dalam tarikh ini.",
+      "tooLong": "Pilih tempoh setahun atau kurang pada satu masa.",
+      "qbTooMany": "QuickBooks mengimport sehingga 100 hari pada satu masa. Pilih julat yang lebih pendek.",
+      "sageRate": "Sage tidak boleh mengimport jualan pada kadar {rate}. Gunakan fail untuk akauntan anda.",
+      "failed": "Fail tidak dapat dibuat. Cuba lagi."
+    },
+    "part": {
+      "sales": "Jualan makanan dan minuman",
+      "delivery": "Caj penghantaran",
+      "tips": "Tip",
+      "service": "Caj perkhidmatan"
+    },
+    "paid": "Dibayar: {list}",
+    "pay": {
+      "online": "kad dalam talian",
+      "cash": "di trak, tunai",
+      "card": "di trak, kad",
+      "unmarked": "di trak, tidak ditanda"
+    },
+    "col": {
+      "date": "Tarikh",
+      "reference": "Rujukan",
+      "orders": "Pesanan",
+      "onlineOrders": "Pesanan dalam talian",
+      "walkupOrders": "Pesanan walk-in",
+      "currency": "Mata wang",
+      "grossSales": "Jumlah termasuk cukai",
+      "netSales": "Jumlah sebelum cukai",
+      "tax": "Cukai",
+      "delivery": "Caj penghantaran",
+      "tips": "Tip",
+      "service": "Caj perkhidmatan",
+      "freeDishes": "Hidangan ganjaran percuma",
+      "freeDishValue": "Hidangan ganjaran percuma (harga menu)",
+      "moneyOff": "Ganjaran potongan harga",
+      "promo": "Kod promo",
+      "paidOnline": "Dibayar dengan kad dalam talian",
+      "paidCash": "Dibayar di trak — tunai",
+      "paidCard": "Dibayar di trak — kad",
+      "notMarked": "Dibayar di trak — tidak ditanda",
+      "estimatedTax": "Termasuk anggaran cukai",
+      "events": "Acara (pesanan · jumlah)",
+      "adjReference": "Rujukan pelarasan",
+      "adjType": "Jenis pelarasan",
+      "adjNet": "Pelarasan sebelum cukai",
+      "adjTax": "Cukai pelarasan",
+      "adjTotal": "Jumlah pelarasan",
+      "adjOnline": "Pelarasan — kad dalam talian",
+      "adjCash": "Pelarasan — tunai",
+      "adjCard": "Pelarasan — kad",
+      "adjNotMarked": "Pelarasan — tidak ditanda",
+      "refundsToday": "Bayaran balik pada hari ini"
+    },
+    "rateCol": {
+      "net": "Sebelum cukai pada {rate}",
+      "tax": "Cukai pada {rate}",
+      "adjNet": "Pelarasan sebelum cukai pada {rate}",
+      "adjTax": "Cukai pelarasan pada {rate}"
+    },
+    "noRate": "tiada cukai",
+    "yes": "Ya",
+    "noEvent": "Tiada acara",
+    "creditNote": "Nota kredit",
+    "extraInvoice": "Invois tambahan"
   }
 }

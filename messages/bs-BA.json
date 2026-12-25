@@ -4108,7 +4108,8 @@
       "qrCode": "QR kod",
       "autoReplies": "Automatski odgovori",
       "accountDeletion": "Brisanje računa",
-      "loyalty": "Program vjernosti"
+      "loyalty": "Program vjernosti",
+      "accounting": "Računovodstvo"
     },
     "walkthrough": {
       "title": "Novi ste u HatchGrabu?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Pečat",
       "stampEmptyAlt": "Preostali pečat",
       "saveFailed": "Karticu s pečatima nije bilo moguće sačuvati. Pokušajte ponovo."
+    },
+    "accounting": {
+      "title": "Računovodstvo",
+      "badge": "Pro i Neograničeno",
+      "subtitle": "Svakog jutra jučerašnja prodaja šalje se u vaš računovodstveni program kao jedan dnevni sažetak. Kod food trucka ne morate ništa raditi.",
+      "locked": "Dostupno u paketima Pro i Neograničeno",
+      "lockedFiles": "Datoteke za uvoz u Xero, QuickBooks i Sage i dalje možete preuzeti u Izvještajima.",
+      "connect": "Poveži {program}",
+      "connected": "✓ Povezano s programom {program} · {organisation}",
+      "lastSent": "Posljednje slanje: {when} · prodaja za {day} · {amount} · {reference}",
+      "notSentYet": "Još ništa nije poslano. Svaki završeni prodajni dan šalje se sljedećeg jutra.",
+      "disconnect": "Prekini vezu",
+      "disconnectConfirm": "Prekinuti vezu s programom {program}? Već poslani dani ostaju u programu {program}.",
+      "whereTitle": "GDJE IDE KOJI DIO — ODABRANO ZA VAS; RAČUNOVOĐA TO MOŽE PROMIJENITI",
+      "row": {
+        "sales": "Prodaja hrane i pića",
+        "tax": "{tax} obveznik?",
+        "delivery": "Naknade za dostavu",
+        "tips": "Napojnice",
+        "online": "Plaćeno online karticom",
+        "cash": "Plaćeno kod food trucka — gotovina",
+        "card": "Plaćeno kod food trucka — kartica",
+        "unmarked": "Plaćeno kod food trucka — neoznačeno"
+      },
+      "taxNone": "Bez {tax}",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Odaberite…",
+      "createForMe": "Kreiraj ih umjesto mene",
+      "created": "Konta su kreirana",
+      "createFailed": "Konta nije bilo moguće kreirati. Pokušajte ponovo.",
+      "drafts": "Šalji kao nacrte — prvo ih provjerite u programu {program}. Isključite kada budete zadovoljni.",
+      "sendNow": "Pošalji sada",
+      "sendNowDone": "{n, plural, one {Poslan # dokument} few {Poslana # dokumenta} other {Poslano # dokumenata}}",
+      "sendNowNothing": "Nema ništa novo za slanje",
+      "stripeNote": "Koristite li Stripeovu vlastitu vezu s programom Xero ili QuickBooks? Isplate iz Stripea povežite s kontom „Prijelazni konto Stripe“, a ne s Prodajom, inače će se prodaja računati dvaput. Mala razlika su Stripeove naknade.",
+      "failure": "Prodaju za {day} nije bilo moguće poslati. Nastavit ćemo pokušavati.",
+      "paused": "Ponovo odaberite konto za: {part}",
+      "pausedNote": "Do tada je slanje pauzirano. Ništa se umjesto toga ne šalje na drugi konto.",
+      "revoked": "Program {program} više nije povezan. Povežite ga ponovo da bi se slanje nastavilo.",
+      "stale": "Trenutno nije bilo moguće pristupiti programu {program}, pa ove liste možda nisu ažurne.",
+      "saved": "Sačuvano",
+      "saveFailed": "Čuvanje nije uspjelo. Pokušajte ponovo.",
+      "connectedToast": "Povezano s programom {program}",
+      "connectFailed": "Povezivanje s programom {program} nije uspjelo. Pokušajte ponovo.",
+      "accountName": {
+        "online": "Prijelazni konto Stripe",
+        "card": "Prijelazni konto POS terminala",
+        "cash": "Gotovinski promet",
+        "unmarked": "Promet na licu mjesta",
+        "tips": "Napojnice"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Dobra",
       "total": "Ukupno",
       "noRate": "{n, plural, one {{count} narudžba bez stope PDV-a nije uključena.} few {{count} narudžbe bez stope PDV-a nisu uključene.} other {{count} narudžbi bez stope PDV-a nije uključeno.}}"
+    },
+    "accounting": {
+      "title": "Preuzimanje za računovodstveni program",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Za vašeg računovođu",
+      "line": "Jedna faktura dnevno, u formatu za uvoz tog programa. Korisnici programa FreeAgent: posljednju datoteku dajte računovođi.",
+      "qbHidden": "QuickBooks ne može uvesti fakture kada je postavljen porez na promet. Koristite datoteku za računovođu ili povežite QuickBooks u Postavkama.",
+      "rangeFrom": "Od",
+      "rangeTo": "Do",
+      "help": {
+        "xero": "U programu Xero idite na Sales › Invoices › Import. Knjižna odobrenja su u istoj datoteci.",
+        "quickbooks": "U programu QuickBooks idite na Novo › Uvoz podataka › Fakture. Datoteka sadrži samo dnevne fakture: povrate i izmjene unesite ručno prema datoteci za računovođu.",
+        "sage": "U programu Sage prvo kreirajte kupca „HatchGrab daily sales“ s referencom HATCHGRAB. Zatim uvezite datoteku u Prodaja › Brzi unosi."
+      },
+      "downloaded": "{n, plural, one {Preuzet # dan} few {Preuzeta # dana} other {Preuzeto # dana}}",
+      "err": {
+        "noDays": "U ovom periodu još nema završenih prodajnih dana.",
+        "tooLong": "Odaberite najviše godinu dana odjednom.",
+        "qbTooMany": "QuickBooks uvozi najviše 100 dana odjednom. Odaberite kraći period.",
+        "sageRate": "Sage ne može uvesti prodaju po stopi {rate}. Koristite datoteku za računovođu.",
+        "failed": "Datoteku nije bilo moguće napraviti. Pokušajte ponovo."
+      },
+      "part": {
+        "sales": "Prodaja hrane i pića",
+        "delivery": "Naknade za dostavu",
+        "tips": "Napojnice",
+        "service": "Naknade za uslugu"
+      },
+      "paid": "Plaćeno: {list}",
+      "pay": {
+        "online": "online karticom",
+        "cash": "kod food trucka, gotovinom",
+        "card": "kod food trucka, karticom",
+        "unmarked": "kod food trucka, neoznačeno"
+      },
+      "col": {
+        "date": "Datum",
+        "reference": "Referenca",
+        "orders": "Narudžbe",
+        "onlineOrders": "Online narudžbe",
+        "walkupOrders": "Narudžbe na licu mjesta",
+        "currency": "Valuta",
+        "grossSales": "Ukupno s porezom",
+        "netSales": "Ukupno bez poreza",
+        "tax": "Porez",
+        "delivery": "Naknade za dostavu",
+        "tips": "Napojnice",
+        "service": "Naknade za uslugu",
+        "freeDishes": "Besplatna jela (nagrade)",
+        "freeDishValue": "Besplatna jela (nagrade, cijena iz menija)",
+        "moneyOff": "Popusti kao nagrade",
+        "promo": "Promo kodovi",
+        "paidOnline": "Plaćeno online karticom",
+        "paidCash": "Plaćeno kod food trucka — gotovina",
+        "paidCard": "Plaćeno kod food trucka — kartica",
+        "notMarked": "Plaćeno kod food trucka — neoznačeno",
+        "estimatedTax": "Uključuje procijenjeni porez",
+        "events": "Događaji (narudžbe · ukupno)",
+        "adjReference": "Referenca ispravke",
+        "adjType": "Vrsta ispravke",
+        "adjNet": "Ispravka bez poreza",
+        "adjTax": "Ispravka poreza",
+        "adjTotal": "Ispravka ukupno",
+        "adjOnline": "Ispravka — online karticom",
+        "adjCash": "Ispravka — gotovina",
+        "adjCard": "Ispravka — kartica",
+        "adjNotMarked": "Ispravka — neoznačeno",
+        "refundsToday": "Povrati tog dana"
+      },
+      "rateCol": {
+        "net": "Osnovica po stopi {rate}",
+        "tax": "Porez po stopi {rate}",
+        "adjNet": "Ispravka osnovice po stopi {rate}",
+        "adjTax": "Ispravka poreza po stopi {rate}"
+      },
+      "noRate": "bez poreza",
+      "yes": "Da",
+      "noEvent": "Bez događaja",
+      "creditNote": "Knjižno odobrenje",
+      "extraInvoice": "Dodatna faktura"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "SPREMNA",
     "useBy": "iskoristite do {date}",
     "readyNoExpiry": "spremna za korištenje"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: nismo mogli poslati vašu prodaju u {program}",
+    "body": "Nismo mogli poslati vašu prodaju za {day} u program {program}. Nastavit ćemo pokušavati, a kod food trucka ne morate ništa raditi.",
+    "check": "Ako se to nastavi dešavati, provjerite vezu u Upravljanje › Postavke › Računovodstvo.",
+    "cta": "Otvori postavke računovodstva",
+    "textLink": "Otvori postavke računovodstva: {url}"
   }
 }

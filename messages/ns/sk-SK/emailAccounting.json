@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: predaj sa nepodarilo odoslať do {program}",
+  "body": "Váš predaj za {day} sa nepodarilo odoslať do {program}. Budeme to skúšať ďalej a pri food trucku nemusíte nič robiť.",
+  "check": "Ak sa to bude opakovať, skontrolujte prepojenie v sekcii Správa › Nastavenia › Účtovníctvo.",
+  "cta": "Otvoriť nastavenia účtovníctva",
+  "textLink": "Otvoriť nastavenia účtovníctva: {url}"
+}

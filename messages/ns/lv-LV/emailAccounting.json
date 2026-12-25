@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: neizdevās nosūtīt jūsu pārdošanas datus uz {program}",
+  "body": "Neizdevās nosūtīt jūsu pārdošanas datus par {day} uz {program}. Mēģināsim vēl, un uz vietas nekas nav jādara.",
+  "check": "Ja tas atkārtojas, pārbaudiet savienojumu sadaļā Pārvaldība › Iestatījumi › Grāmatvedība.",
+  "cta": "Atvērt grāmatvedības iestatījumus",
+  "textLink": "Atvērt grāmatvedības iestatījumus: {url}"
+}

@@ -9,7 +9,8 @@
     "qrCode": "QR-kood",
     "autoReplies": "Automaatvastused",
     "accountDeletion": "Konto kustutamine",
-    "loyalty": "Püsikliendid"
+    "loyalty": "Püsikliendid",
+    "accounting": "Raamatupidamine"
   },
   "walkthrough": {
     "title": "Esimest korda HatchGrabis?",
@@ -339,5 +340,57 @@
     "stampAlt": "Tempel",
     "stampEmptyAlt": "Puuduv tempel",
     "saveFailed": "Templikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+  },
+  "accounting": {
+    "title": "Raamatupidamine",
+    "badge": "Pro ja Piiramatu",
+    "subtitle": "Igal hommikul läheb eilne müük sinu raamatupidamistarkvarasse ühe päevakokkuvõttena. Kohapeal pole midagi vaja teha.",
+    "locked": "Saadaval paketis Pro ja Piiramatu",
+    "lockedFiles": "Xero, QuickBooksi ja Sage’i impordifaile saad endiselt alla laadida jaotises Aruanded.",
+    "connect": "Ühenda {program}",
+    "connected": "✓ Ühendatud: {program} · {organisation}",
+    "lastSent": "Viimati saadetud: {when} · müük {day} · {amount} · {reference}",
+    "notSentYet": "Veel pole midagi saadetud. Iga lõpetatud müügipäev läheb teele järgmisel hommikul.",
+    "disconnect": "Katkesta ühendus",
+    "disconnectConfirm": "Kas katkestada ühendus: {program}? Juba saadetud päevad jäävad programmi {program}.",
+    "whereTitle": "KUHU IGA OSA LÄHEB — valitud sinu eest; raamatupidaja saab neid muuta",
+    "row": {
+      "sales": "Toidu ja joogi müük",
+      "tax": "Kas oled {tax}-kohustuslane?",
+      "delivery": "Kojuveotasud",
+      "tips": "Jootraha",
+      "online": "Makstud veebis kaardiga",
+      "cash": "Makstud kohapeal — sularaha",
+      "card": "Makstud kohapeal — kaart",
+      "unmarked": "Makstud kohapeal — märkimata"
+    },
+    "taxNone": "{tax} puudub",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Vali…",
+    "createForMe": "Loo need minu eest",
+    "created": "Kontod loodud",
+    "createFailed": "Kontode loomine ebaõnnestus. Proovi uuesti.",
+    "drafts": "Saada mustanditena — kontrolli neid esmalt programmis {program}. Lülita välja, kui oled rahul.",
+    "sendNow": "Saada kohe",
+    "sendNowDone": "{n, plural, one {# dokument saadetud} other {# dokumenti saadetud}}",
+    "sendNowNothing": "Pole midagi uut saata",
+    "stripeNote": "Kas kasutad Stripe’i enda Xero või QuickBooksi liidest? Seo Stripe’i väljamaksed kontoga „Stripe’i vahekonto“, mitte müügiga, muidu loetakse müük kaks korda. Stripe’i tasud on see väike vahe.",
+    "failure": "{day} saatmine ebaõnnestus. Proovime edasi.",
+    "paused": "Vali konto uuesti: {part}",
+    "pausedNote": "Saatmine on seni peatatud. Midagi ei saadeta selle asemel teisele kontole.",
+    "revoked": "{program} pole enam ühendatud. Saatmise jätkamiseks ühenda uuesti.",
+    "stale": "{program} polnud praegu kättesaadav, seega võivad loendid olla aegunud.",
+    "saved": "Salvestatud",
+    "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti.",
+    "connectedToast": "Ühendatud: {program}",
+    "connectFailed": "Ühendamine ebaõnnestus: {program}. Proovi uuesti.",
+    "accountName": {
+      "online": "Stripe’i vahekonto",
+      "card": "Kaarditerminali vahekonto",
+      "cash": "Sularahamüük",
+      "unmarked": "Kohapealne müük",
+      "tips": "Jootraha"
+    }
   }
 }

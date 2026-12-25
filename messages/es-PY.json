@@ -1373,6 +1373,27 @@
       "icon": {
         "cake": "Torta"
       }
+    },
+    "accounting": {
+      "subtitle": "Cada mañana, las ventas de ayer llegan a tu programa de contabilidad como un único resumen diario. No tenés que hacer nada en el food truck.",
+      "lockedFiles": "Podés seguir descargando archivos de importación para Xero, QuickBooks y Sage en Informes.",
+      "notSentYet": "Todavía no se envió nada. Cada día de venta terminado se envía a la mañana siguiente.",
+      "whereTitle": "DÓNDE VA CADA PARTE — elegido por vos; tu contador puede cambiarlo",
+      "row": {
+        "tax": "¿Cobrás {tax}?"
+      },
+      "createFailed": "No se pudieron crear las cuentas. Intentá de nuevo.",
+      "drafts": "Enviar como borradores — revisalos primero en {program}. Desactivalo cuando todo esté bien.",
+      "stripeNote": "¿Usás la conexión de Stripe con Xero o QuickBooks? Conciliá tus liquidaciones de Stripe con “Cuenta puente Stripe”, no con Ventas, o tus ventas se van a contar dos veces. La pequeña diferencia son las comisiones de Stripe.",
+      "failure": "No se pudieron enviar las ventas del {day}. Lo vamos a seguir intentando.",
+      "paused": "Volvé a elegir la cuenta para {part}",
+      "revoked": "{program} ya no está conectado. Volvé a conectarlo para seguir enviando.",
+      "stale": "No pudimos conectar con {program} recién, así que estas listas pueden no estar actualizadas.",
+      "saveFailed": "No se pudo guardar. Intentá de nuevo.",
+      "connectFailed": "No se pudo conectar con {program}. Intentá de nuevo.",
+      "accountName": {
+        "card": "Cuenta puente terminal"
+      }
     }
   },
   "manageReports": {
@@ -1398,6 +1419,23 @@
         "dishesSold": "Platos vendidos",
         "dishesWithCost": "Platos con costo"
       }
+    },
+    "accounting": {
+      "accountant": "⬇ Para tu contador",
+      "line": "Una factura por día, en el formato de importación de cada programa. Si usás FreeAgent, dale el último archivo a tu contador.",
+      "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usá el archivo para tu contador o conectá QuickBooks en Ajustes.",
+      "help": {
+        "xero": "En Xero, andá a Sales › Invoices › Import. Las notas de crédito van en el mismo archivo.",
+        "quickbooks": "En QuickBooks, andá a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: cargá los reembolsos y los cambios a mano a partir del archivo para tu contador.",
+        "sage": "En Sage, primero creá un cliente llamado “HatchGrab daily sales” con la referencia HATCHGRAB. Después importá el archivo en Ventas › Entradas rápidas."
+      },
+      "err": {
+        "tooLong": "Elegí un año como máximo por vez.",
+        "qbTooMany": "QuickBooks importa hasta 100 días por vez. Elegí un período más corto.",
+        "sageRate": "Sage no puede importar ventas al {rate}. Usá el archivo para tu contador.",
+        "failed": "No se pudo crear el archivo. Intentá de nuevo."
+      },
+      "creditNote": "Nota de crédito"
     }
   },
   "socialPosts": {
@@ -2416,5 +2454,10 @@
   },
   "walletPass": {
     "useBy": "usalo hasta el {date}"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: no pudimos enviar tus ventas a {program}",
+    "body": "No pudimos enviar tus ventas del {day} a {program}. Lo vamos a seguir intentando y no tenés que hacer nada en el food truck.",
+    "check": "Si sigue pasando, revisá la conexión en Gestionar › Ajustes › Contabilidad."
   }
 }

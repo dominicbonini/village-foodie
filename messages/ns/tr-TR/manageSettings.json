@@ -9,7 +9,8 @@
     "qrCode": "QR kod",
     "autoReplies": "Otomatik yanıtlar",
     "accountDeletion": "Hesap silme",
-    "loyalty": "Sadakat"
+    "loyalty": "Sadakat",
+    "accounting": "Muhasebe"
   },
   "walkthrough": {
     "title": "HatchGrab’de yeni misiniz?",
@@ -339,5 +340,57 @@
     "stampAlt": "Damga",
     "stampEmptyAlt": "Kalan damga",
     "saveFailed": "Damga kartı kaydedilemedi. Lütfen tekrar deneyin."
+  },
+  "accounting": {
+    "title": "Muhasebe",
+    "badge": "Pro ve Sınırsız",
+    "subtitle": "Her sabah dünkü satışlar, tek bir günlük özet olarak muhasebe yazılımınıza gönderilir. Satış noktasında yapmanız gereken bir şey yok.",
+    "locked": "Pro ve Sınırsız paketlerinde kullanılabilir",
+    "lockedFiles": "Xero, QuickBooks ve Sage için içe aktarma dosyalarını Raporlar bölümünden yine de indirebilirsiniz.",
+    "connect": "{program} ile bağlan",
+    "connected": "✓ {program} ile bağlı · {organisation}",
+    "lastSent": "Son gönderim: {when} · satış günü {day} · {amount} · {reference}",
+    "notSentYet": "Henüz bir şey gönderilmedi. Tamamlanan her satış günü ertesi sabah gönderilir.",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectConfirm": "{program} bağlantısı kesilsin mi? Önceden gönderilen günler {program} hesabınızda kalır.",
+    "whereTitle": "HER KALEM NEREYE GİDER — sizin için seçildi; muhasebeciniz değiştirebilir",
+    "row": {
+      "sales": "Yiyecek ve içecek satışları",
+      "tax": "{tax} mükellefi misiniz?",
+      "delivery": "Teslimat ücretleri",
+      "tips": "Bahşişler",
+      "online": "Online kartla ödenen",
+      "cash": "Yerinde ödenen — nakit",
+      "card": "Yerinde ödenen — kart",
+      "unmarked": "Yerinde ödenen — işaretlenmemiş"
+    },
+    "taxNone": "{tax} yok",
+    "taxZero": "%0 {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Seçin…",
+    "createForMe": "Bunları benim için oluştur",
+    "created": "Hesaplar oluşturuldu",
+    "createFailed": "Hesaplar oluşturulamadı. Tekrar deneyin.",
+    "drafts": "Taslak olarak gönder — önce {program} içinde kontrol edin. Memnun kaldığınızda kapatın.",
+    "sendNow": "Şimdi gönder",
+    "sendNowDone": "{n, plural, one {# belge gönderildi} other {# belge gönderildi}}",
+    "sendNowNothing": "Gönderilecek yeni bir şey yok",
+    "stripeNote": "Stripe’ın kendi Xero veya QuickBooks akışını mı kullanıyorsunuz? Stripe aktarımlarınızı Satışlar ile değil, “Stripe ara hesabı” ile eşleştirin; aksi halde satışlarınız iki kez sayılır. Aradaki küçük fark Stripe’ın komisyonlarıdır.",
+    "failure": "{day} gönderilemedi. Denemeye devam edeceğiz.",
+    "paused": "{part} için hesabı yeniden seçin",
+    "pausedNote": "O zamana kadar gönderim duraklatıldı. Bunun yerine başka bir hesaba hiçbir şey gönderilmez.",
+    "revoked": "{program} bağlantısı artık yok. Göndermeye devam etmek için yeniden bağlanın.",
+    "stale": "Şu anda {program} sistemine ulaşılamadı, bu yüzden bu listeler güncel olmayabilir.",
+    "saved": "Kaydedildi",
+    "saveFailed": "Kaydedilemedi. Tekrar deneyin.",
+    "connectedToast": "{program} ile bağlantı kuruldu",
+    "connectFailed": "{program} ile bağlantı kurulamadı. Tekrar deneyin.",
+    "accountName": {
+      "online": "Stripe ara hesabı",
+      "card": "Kart okuyucu ara hesabı",
+      "cash": "Nakit tahsilatlar",
+      "unmarked": "Yerinde tahsilatlar",
+      "tips": "Bahşişler"
+    }
   }
 }

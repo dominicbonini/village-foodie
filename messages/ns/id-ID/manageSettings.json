@@ -9,7 +9,8 @@
     "qrCode": "Kode QR",
     "autoReplies": "Balasan otomatis",
     "accountDeletion": "Penghapusan akun",
-    "loyalty": "Loyalitas"
+    "loyalty": "Loyalitas",
+    "accounting": "Akuntansi"
   },
   "walkthrough": {
     "title": "Baru di HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Stempel kosong",
     "saveFailed": "Kartu stempel tidak bisa disimpan. Silakan coba lagi."
+  },
+  "accounting": {
+    "title": "Akuntansi",
+    "badge": "Pro dan Tanpa batas",
+    "subtitle": "Setiap pagi, penjualan kemarin dikirim ke software akuntansi Anda sebagai satu ringkasan harian. Tidak ada yang perlu dilakukan di truk.",
+    "locked": "Tersedia di paket Pro dan Tanpa batas",
+    "lockedFiles": "Anda tetap bisa mengunduh file impor untuk Xero, QuickBooks, dan Sage di Laporan.",
+    "connect": "Hubungkan {program}",
+    "connected": "✓ Terhubung ke {program} · {organisation}",
+    "lastSent": "Terakhir dikirim: {when} · penjualan {day} · {amount} · {reference}",
+    "notSentYet": "Belum ada yang dikirim. Setiap hari berjualan yang selesai dikirim keesokan paginya.",
+    "disconnect": "Putuskan",
+    "disconnectConfirm": "Putuskan {program}? Hari yang sudah dikirim tetap ada di {program}.",
+    "whereTitle": "KE MANA SETIAP BAGIAN DICATAT — SUDAH DIPILIHKAN; AKUNTAN ANDA BISA MENGUBAHNYA",
+    "row": {
+      "sales": "Penjualan makanan dan minuman",
+      "tax": "Terdaftar untuk {tax}?",
+      "delivery": "Biaya pengantaran",
+      "tips": "Tip",
+      "online": "Dibayar online dengan kartu",
+      "cash": "Dibayar di truk — tunai",
+      "card": "Dibayar di truk — kartu",
+      "unmarked": "Dibayar di truk — tidak ditandai"
+    },
+    "taxNone": "Tanpa {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Pilih…",
+    "createForMe": "Buatkan akun-akun ini",
+    "created": "Akun dibuat",
+    "createFailed": "Akun tidak bisa dibuat. Coba lagi.",
+    "drafts": "Kirim sebagai draf — periksa dulu di {program}. Matikan jika sudah yakin.",
+    "sendNow": "Kirim sekarang",
+    "sendNowDone": "{n, plural, other {# dokumen terkirim}}",
+    "sendNowNothing": "Tidak ada yang baru untuk dikirim",
+    "stripeNote": "Memakai integrasi Xero atau QuickBooks bawaan Stripe? Cocokkan pencairan Stripe Anda dengan “Kliring Stripe”, bukan dengan Penjualan, agar penjualan tidak terhitung dua kali. Selisih kecilnya adalah biaya Stripe.",
+    "failure": "Data {day} tidak bisa dikirim. Kami akan terus mencoba.",
+    "paused": "Pilih lagi akun untuk {part}",
+    "pausedNote": "Pengiriman dijeda sampai saat itu. Tidak ada yang dialihkan ke akun lain.",
+    "revoked": "{program} tidak lagi terhubung. Hubungkan lagi agar pengiriman berlanjut.",
+    "stale": "{program} tidak bisa dihubungi saat ini, jadi daftar ini mungkin belum terbaru.",
+    "saved": "Tersimpan",
+    "saveFailed": "Tidak bisa menyimpan. Coba lagi.",
+    "connectedToast": "Terhubung ke {program}",
+    "connectFailed": "Tidak bisa terhubung ke {program}. Coba lagi.",
+    "accountName": {
+      "online": "Kliring Stripe",
+      "card": "Kliring mesin EDC",
+      "cash": "Penerimaan tunai",
+      "unmarked": "Penerimaan langsung di tempat",
+      "tips": "Tip"
+    }
   }
 }

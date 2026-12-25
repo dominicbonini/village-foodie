@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: myyntiä ei saatu lähetettyä ohjelmaan {program}",
+  "body": "Päivän {day} myyntiä ei saatu lähetettyä ohjelmaan {program}. Yritämme edelleen, eikä sinun tarvitse tehdä mitään paikan päällä.",
+  "check": "Jos tämä toistuu, tarkista yhteys kohdassa Hallinta › Asetukset › Kirjanpito.",
+  "cta": "Avaa kirjanpitoasetukset",
+  "textLink": "Avaa kirjanpitoasetukset: {url}"
+}

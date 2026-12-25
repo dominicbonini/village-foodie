@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: penjualan Anda tidak bisa kami kirim ke {program}",
+  "body": "Penjualan Anda untuk {day} tidak bisa kami kirim ke {program}. Kami akan terus mencoba, dan tidak ada yang perlu dilakukan di truk.",
+  "check": "Jika terus terjadi, periksa koneksinya di Kelola › Pengaturan › Akuntansi.",
+  "cta": "Buka pengaturan Akuntansi",
+  "textLink": "Buka pengaturan Akuntansi: {url}"
+}

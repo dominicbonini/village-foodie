@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: we couldn't send your sales to {program}",
+  "body": "We couldn't send your sales for {day} to {program}. We'll keep trying, and there's nothing to do at the truck.",
+  "check": "If it keeps happening, check the connection in Manage › Settings › Accounting.",
+  "cta": "Open Accounting settings",
+  "textLink": "Open Accounting settings: {url}"
+}

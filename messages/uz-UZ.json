@@ -4108,7 +4108,8 @@
       "qrCode": "QR-kod",
       "autoReplies": "Avtojavoblar",
       "accountDeletion": "Hisobni oʻchirish",
-      "loyalty": "Sodiqlik"
+      "loyalty": "Sodiqlik",
+      "accounting": "Buxgalteriya"
     },
     "walkthrough": {
       "title": "HatchGrab bilan endi tanishyapsizmi?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Muhr",
       "stampEmptyAlt": "Qolgan muhr",
       "saveFailed": "Sodiqlik kartasini saqlab boʻlmadi. Qaytadan urinib koʻring."
+    },
+    "accounting": {
+      "title": "Buxgalteriya",
+      "badge": "Pro va Cheksiz",
+      "subtitle": "Har kuni ertalab kechagi savdo buxgalteriya dasturingizga bitta kunlik xulosa sifatida yuboriladi. Joyida hech narsa qilish shart emas.",
+      "locked": "Pro va Cheksiz tariflarida mavjud",
+      "lockedFiles": "Xero, QuickBooks va Sage uchun import fayllarini Hisobotlar boʻlimidan baribir yuklab olishingiz mumkin.",
+      "connect": "{program}ni ulash",
+      "connected": "✓ {program} ulangan · {organisation}",
+      "lastSent": "Oxirgi yuborilgan: {when} · {day} savdosi · {amount} · {reference}",
+      "notSentYet": "Hali hech narsa yuborilmagan. Har bir yakunlangan savdo kuni ertasi kuni ertalab yuboriladi.",
+      "disconnect": "Uzish",
+      "disconnectConfirm": "{program} uzilsinmi? Yuborib boʻlingan kunlar {program}da qoladi.",
+      "whereTitle": "HAR BIR QISM QAYERGA BORADI — SIZ UCHUN TANLANGAN; BUXGALTERINGIZ ULARNI OʻZGARTIRISHI MUMKIN",
+      "row": {
+        "sales": "Taom va ichimlik savdosi",
+        "tax": "{tax} toʻlovchisi sifatida roʻyxatdan oʻtganmisiz?",
+        "delivery": "Yetkazib berish haqi",
+        "tips": "Choychaqa",
+        "online": "Onlayn karta bilan toʻlangan",
+        "cash": "Oyna oldida toʻlangan — naqd",
+        "card": "Oyna oldida toʻlangan — karta",
+        "unmarked": "Oyna oldida toʻlangan — belgilanmagan"
+      },
+      "taxNone": "{tax} yoʻq",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Tanlang…",
+      "createForMe": "Ularni avtomatik yaratish",
+      "created": "Hisoblar yaratildi",
+      "createFailed": "Hisoblarni yaratib boʻlmadi. Qayta urinib koʻring.",
+      "drafts": "Qoralama sifatida yuborish — avval ularni {program}da tekshiring. Hammasi joyida boʻlsa, oʻchiring.",
+      "sendNow": "Hozir yuborish",
+      "sendNowDone": "{n, plural, one {# hujjat yuborildi} other {# hujjat yuborildi}}",
+      "sendNowNothing": "Yuboriladigan yangi narsa yoʻq",
+      "stripeNote": "Stripe’ning Xero yoki QuickBooks bilan oʻz integratsiyasidan foydalanasizmi? Stripe toʻlovlarini Savdo bilan emas, “Stripe tranzit hisobi” bilan solishtiring, aks holda savdongiz ikki marta hisoblanadi. Kichik farq — Stripe komissiyalari.",
+      "failure": "{day} savdosini yuborib boʻlmadi. Urinishda davom etamiz.",
+      "paused": "Ushbu qism uchun hisobni qayta tanlang: {part}",
+      "pausedNote": "Shungacha yuborish toʻxtatilgan. Uning oʻrniga boshqa hisobga hech narsa yuborilmaydi.",
+      "revoked": "{program} endi ulanmagan. Yuborishni davom ettirish uchun qayta ulang.",
+      "stale": "Hozir {program} bilan bogʻlanib boʻlmadi, shuning uchun bu roʻyxatlar eskirgan boʻlishi mumkin.",
+      "saved": "Saqlandi",
+      "saveFailed": "Saqlab boʻlmadi. Qayta urinib koʻring.",
+      "connectedToast": "{program} ulandi",
+      "connectFailed": "{program} bilan ulanib boʻlmadi. Qayta urinib koʻring.",
+      "accountName": {
+        "online": "Stripe tranzit hisobi",
+        "card": "POS-terminal tranzit hisobi",
+        "cash": "Naqd tushum",
+        "unmarked": "Oyna oldidagi tushum",
+        "tips": "Choychaqa"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Tovarlar",
       "total": "Jami",
       "noRate": "{n, plural, one {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.} other {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.}}"
+    },
+    "accounting": {
+      "title": "Buxgalteriya dasturingiz uchun yuklab olish",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Buxgalteringiz uchun",
+      "line": "Kuniga bitta hisob-faktura, oʻsha dasturning oʻz import formatida. FreeAgent ishlatasizmi? Buxgalteringizga oxirgi faylni bering.",
+      "qbHidden": "Savdo soligʻi sozlangan boʻlsa, QuickBooks hisob-fakturalarni import qila olmaydi. Buxgalter uchun fayldan foydalaning yoki QuickBooks’ni Sozlamalarda ulang.",
+      "rangeFrom": "Sanadan",
+      "rangeTo": "Sanagacha",
+      "help": {
+        "xero": "Xero’da Sales › Invoices › Import boʻlimiga oʻting. Kredit notalar ham shu faylda.",
+        "quickbooks": "QuickBooks’da Yangi › Maʼlumotlarni import qilish › Hisob-fakturalar boʻlimiga oʻting. Faylda faqat kunlik hisob-fakturalar bor: qaytarishlar va oʻzgarishlarni buxgalter uchun fayldan qoʻlda kiriting.",
+        "sage": "Sage’da avval “HatchGrab daily sales” nomli mijoz yarating va unga HATCHGRAB havolasini bering. Soʻng faylni Savdo › Tezkor yozuvlar boʻlimida import qiling."
+      },
+      "downloaded": "{n, plural, one {# kun yuklab olindi} other {# kun yuklab olindi}}",
+      "err": {
+        "noDays": "Bu sanalarda hali yakunlangan savdo kuni yoʻq.",
+        "tooLong": "Bir martada koʻpi bilan bir yillik davrni tanlang.",
+        "qbTooMany": "QuickBooks bir martada 100 kungacha import qiladi. Qisqaroq davrni tanlang.",
+        "sageRate": "Sage {rate} stavkadagi savdoni import qila olmaydi. Buxgalter uchun fayldan foydalaning.",
+        "failed": "Faylni yaratib boʻlmadi. Qayta urinib koʻring."
+      },
+      "part": {
+        "sales": "Taom va ichimlik savdosi",
+        "delivery": "Yetkazib berish haqi",
+        "tips": "Choychaqa",
+        "service": "Xizmat haqi"
+      },
+      "paid": "Toʻlangan: {list}",
+      "pay": {
+        "online": "onlayn karta bilan",
+        "cash": "oyna oldida, naqd",
+        "card": "oyna oldida, karta bilan",
+        "unmarked": "oyna oldida, belgilanmagan"
+      },
+      "col": {
+        "date": "Sana",
+        "reference": "Hujjat raqami",
+        "orders": "Buyurtmalar",
+        "onlineOrders": "Onlayn buyurtmalar",
+        "walkupOrders": "Oyna oldidagi buyurtmalar",
+        "currency": "Valyuta",
+        "grossSales": "Jami, soliq bilan",
+        "netSales": "Jami, soliqsiz",
+        "tax": "Soliq",
+        "delivery": "Yetkazib berish haqi",
+        "tips": "Choychaqa",
+        "service": "Xizmat haqi",
+        "freeDishes": "Bepul mukofot taomlar",
+        "freeDishValue": "Bepul mukofot taomlar (menyu narxida)",
+        "moneyOff": "Chegirma mukofotlari",
+        "promo": "Promokodlar",
+        "paidOnline": "Onlayn karta bilan toʻlangan",
+        "paidCash": "Oyna oldida toʻlangan — naqd",
+        "paidCard": "Oyna oldida toʻlangan — karta",
+        "notMarked": "Oyna oldida toʻlangan — belgilanmagan",
+        "estimatedTax": "Taxminiy soliq kiritilgan",
+        "events": "Tadbirlar (buyurtmalar · summa)",
+        "adjReference": "Tuzatish raqami",
+        "adjType": "Tuzatish turi",
+        "adjNet": "Tuzatish, soliqsiz",
+        "adjTax": "Tuzatish soligʻi",
+        "adjTotal": "Tuzatish, jami",
+        "adjOnline": "Tuzatish — onlayn karta bilan",
+        "adjCash": "Tuzatish — naqd",
+        "adjCard": "Tuzatish — karta",
+        "adjNotMarked": "Tuzatish — belgilanmagan",
+        "refundsToday": "Shu kuni qaytarilgan pullar"
+      },
+      "rateCol": {
+        "net": "Soliqsiz, {rate} stavka",
+        "tax": "Soliq, {rate} stavka",
+        "adjNet": "Tuzatish soliqsiz, {rate} stavka",
+        "adjTax": "Tuzatish soligʻi, {rate} stavka"
+      },
+      "noRate": "soliqsiz",
+      "yes": "Ha",
+      "noEvent": "Tadbirsiz",
+      "creditNote": "Kredit nota",
+      "extraInvoice": "Qoʻshimcha hisob-faktura"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "TAYYOR",
     "useBy": "muddati: {date}",
     "readyNoExpiry": "foydalanishga tayyor"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: savdongizni {program}ga yuborib boʻlmadi",
+    "body": "{day} savdongizni {program}ga yuborib boʻlmadi. Urinishda davom etamiz, joyida esa hech narsa qilish shart emas.",
+    "check": "Bu takrorlanaversa, Boshqaruv › Sozlamalar › Buxgalteriya boʻlimida ulanishni tekshiring.",
+    "cta": "Buxgalteriya sozlamalarini ochish",
+    "textLink": "Buxgalteriya sozlamalarini ochish: {url}"
   }
 }

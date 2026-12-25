@@ -187,5 +187,87 @@
     "goods": "Preces",
     "total": "Kopā",
     "noRate": "{n, plural, zero {{count} pasūtījumi bez PVN likmes nav iekļauti.} one {{count} pasūtījums bez PVN likmes nav iekļauts.} other {{count} pasūtījumi bez PVN likmes nav iekļauti.}}"
+  },
+  "accounting": {
+    "title": "Lejupielāde jūsu grāmatvedības programmai",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Jūsu grāmatvedim",
+    "line": "Viens rēķins dienā, attiecīgās programmas importa formātā. Izmantojat FreeAgent? Iedodiet grāmatvedim pēdējo failu.",
+    "qbHidden": "QuickBooks nevar importēt rēķinus, ja ir iestatīts tirdzniecības nodoklis. Izmantojiet failu grāmatvedim vai savienojiet QuickBooks sadaļā Iestatījumi.",
+    "rangeFrom": "No",
+    "rangeTo": "Līdz",
+    "help": {
+      "xero": "Xero atveriet Sales › Invoices › Import. Kredītrēķini ir tajā pašā failā.",
+      "quickbooks": "QuickBooks atveriet Jauns › Importēt datus › Rēķini. Failā ir tikai dienas rēķini: atmaksas un izmaiņas ievadiet manuāli pēc grāmatveža faila.",
+      "sage": "Sage vispirms izveidojiet klientu ar nosaukumu “HatchGrab daily sales” un atsauci HATCHGRAB. Pēc tam importējiet failu sadaļā Pārdošana › Ātrie ieraksti."
+    },
+    "downloaded": "{n, plural, zero {Lejupielādētas # dienas} one {Lejupielādēta # diena} other {Lejupielādētas # dienas}}",
+    "err": {
+      "noDays": "Šajos datumos vēl nav pabeigtu tirdzniecības dienu.",
+      "tooLong": "Izvēlieties ne vairāk kā gadu vienlaikus.",
+      "qbTooMany": "QuickBooks vienlaikus importē līdz 100 dienām. Izvēlieties īsāku periodu.",
+      "sageRate": "Sage nevar importēt pārdošanu ar likmi {rate}. Izmantojiet failu grāmatvedim.",
+      "failed": "Neizdevās izveidot failu. Mēģiniet vēlreiz."
+    },
+    "part": {
+      "sales": "Ēdienu un dzērienu pārdošana",
+      "delivery": "Piegādes maksa",
+      "tips": "Dzeramnauda",
+      "service": "Apkalpošanas maksa"
+    },
+    "paid": "Samaksāts: {list}",
+    "pay": {
+      "online": "tiešsaistē ar karti",
+      "cash": "uz vietas, skaidrā naudā",
+      "card": "uz vietas, ar karti",
+      "unmarked": "uz vietas, nav atzīmēts"
+    },
+    "col": {
+      "date": "Datums",
+      "reference": "Atsauce",
+      "orders": "Pasūtījumi",
+      "onlineOrders": "Tiešsaistes pasūtījumi",
+      "walkupOrders": "Pasūtījumi uz vietas",
+      "currency": "Valūta",
+      "grossSales": "Kopā ar PVN",
+      "netSales": "Kopā bez PVN",
+      "tax": "PVN",
+      "delivery": "Piegādes maksa",
+      "tips": "Dzeramnauda",
+      "service": "Apkalpošanas maksa",
+      "freeDishes": "Bezmaksas balvu ēdieni",
+      "freeDishValue": "Bezmaksas balvu ēdieni (ēdienkartes cena)",
+      "moneyOff": "Naudas atlaižu balvas",
+      "promo": "Atlaižu kodi",
+      "paidOnline": "Samaksāts tiešsaistē ar karti",
+      "paidCash": "Samaksāts uz vietas — skaidrā naudā",
+      "paidCard": "Samaksāts uz vietas — ar karti",
+      "notMarked": "Samaksāts uz vietas — nav atzīmēts",
+      "estimatedTax": "Ietver aplēsto PVN",
+      "events": "Pasākumi (pasūtījumi · kopā)",
+      "adjReference": "Korekcijas atsauce",
+      "adjType": "Korekcijas veids",
+      "adjNet": "Korekcija bez PVN",
+      "adjTax": "Korekcijas PVN",
+      "adjTotal": "Korekcija kopā",
+      "adjOnline": "Korekcija — tiešsaistē ar karti",
+      "adjCash": "Korekcija — skaidrā naudā",
+      "adjCard": "Korekcija — ar karti",
+      "adjNotMarked": "Korekcija — nav atzīmēts",
+      "refundsToday": "Šajā dienā veiktās atmaksas"
+    },
+    "rateCol": {
+      "net": "Bez PVN ({rate})",
+      "tax": "PVN ({rate})",
+      "adjNet": "Korekcija bez PVN ({rate})",
+      "adjTax": "Korekcijas PVN ({rate})"
+    },
+    "noRate": "bez nodokļa",
+    "yes": "Jā",
+    "noEvent": "Bez pasākuma",
+    "creditNote": "Kredītrēķins",
+    "extraInvoice": "Papildu rēķins"
   }
 }

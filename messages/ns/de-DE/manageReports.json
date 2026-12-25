@@ -187,5 +187,87 @@
     "goods": "Waren",
     "total": "Gesamt",
     "noRate": "{n, plural, one {{count} Bestellung ohne MwSt.-Satz ist nicht enthalten.} other {{count} Bestellungen ohne MwSt.-Satz sind nicht enthalten.}}"
+  },
+  "accounting": {
+    "title": "Download für Ihre Buchhaltungssoftware",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Für Ihre Steuerberatung",
+    "line": "Eine Rechnung pro Tag, im Importformat des jeweiligen Programms. FreeAgent-Nutzer: Geben Sie Ihrer Steuerberatung die letzte Datei.",
+    "qbHidden": "QuickBooks kann keine Rechnungen importieren, wenn die Umsatzsteuer eingerichtet ist. Nutzen Sie die Datei für Ihre Steuerberatung oder verbinden Sie QuickBooks in den Einstellungen.",
+    "rangeFrom": "Von",
+    "rangeTo": "Bis",
+    "help": {
+      "xero": "Gehen Sie in Xero zu Sales › Invoices › Import. Gutschriften sind in derselben Datei.",
+      "quickbooks": "Gehen Sie in QuickBooks zu Neu › Daten importieren › Rechnungen. Die Datei enthält nur Tagesrechnungen: Tragen Sie Erstattungen und Änderungen anhand der Datei für Ihre Steuerberatung von Hand ein.",
+      "sage": "Legen Sie in Sage zuerst einen Kunden „HatchGrab daily sales“ mit der Referenz HATCHGRAB an. Importieren Sie die Datei dann unter Verkauf › Schnellerfassung."
+    },
+    "downloaded": "{n, plural, one {# Tag heruntergeladen} other {# Tage heruntergeladen}}",
+    "err": {
+      "noDays": "In diesem Zeitraum gibt es noch keine abgeschlossenen Verkaufstage.",
+      "tooLong": "Wählen Sie höchstens ein Jahr auf einmal.",
+      "qbTooMany": "QuickBooks importiert bis zu 100 Tage auf einmal. Wählen Sie einen kürzeren Zeitraum.",
+      "sageRate": "Sage kann keine Umsätze zu {rate} importieren. Nutzen Sie die Datei für Ihre Steuerberatung.",
+      "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+    },
+    "part": {
+      "sales": "Umsätze aus Speisen und Getränken",
+      "delivery": "Liefergebühren",
+      "tips": "Trinkgelder",
+      "service": "Servicegebühren"
+    },
+    "paid": "Bezahlt: {list}",
+    "pay": {
+      "online": "online per Karte",
+      "cash": "vor Ort, bar",
+      "card": "vor Ort, Karte",
+      "unmarked": "vor Ort, nicht erfasst"
+    },
+    "col": {
+      "date": "Datum",
+      "reference": "Referenz",
+      "orders": "Bestellungen",
+      "onlineOrders": "Online-Bestellungen",
+      "walkupOrders": "Bestellungen vor Ort",
+      "currency": "Währung",
+      "grossSales": "Gesamt brutto",
+      "netSales": "Gesamt netto",
+      "tax": "Steuer",
+      "delivery": "Liefergebühren",
+      "tips": "Trinkgelder",
+      "service": "Servicegebühren",
+      "freeDishes": "Gratis-Prämiengerichte",
+      "freeDishValue": "Gratis-Prämiengerichte (Menüpreis)",
+      "moneyOff": "Rabattprämien",
+      "promo": "Promo-Codes",
+      "paidOnline": "Online per Karte bezahlt",
+      "paidCash": "Vor Ort bezahlt – bar",
+      "paidCard": "Vor Ort bezahlt – Karte",
+      "notMarked": "Vor Ort bezahlt – nicht erfasst",
+      "estimatedTax": "Enthält geschätzte Steuer",
+      "events": "Events (Bestellungen · Gesamt)",
+      "adjReference": "Korrektur-Referenz",
+      "adjType": "Korrekturart",
+      "adjNet": "Korrektur netto",
+      "adjTax": "Korrektur Steuer",
+      "adjTotal": "Korrektur brutto",
+      "adjOnline": "Korrektur – online per Karte",
+      "adjCash": "Korrektur – bar",
+      "adjCard": "Korrektur – Karte",
+      "adjNotMarked": "Korrektur – nicht erfasst",
+      "refundsToday": "Erstattungen an diesem Tag"
+    },
+    "rateCol": {
+      "net": "Netto zu {rate}",
+      "tax": "Steuer zu {rate}",
+      "adjNet": "Korrektur netto zu {rate}",
+      "adjTax": "Korrektur Steuer zu {rate}"
+    },
+    "noRate": "keine Steuer",
+    "yes": "Ja",
+    "noEvent": "Kein Event",
+    "creditNote": "Gutschrift",
+    "extraInvoice": "Zusatzrechnung"
   }
 }

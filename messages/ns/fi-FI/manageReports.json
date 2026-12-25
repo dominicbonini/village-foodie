@@ -187,5 +187,87 @@
     "goods": "Tavarat",
     "total": "Yhteensä",
     "noRate": "{n, plural, one {{count} tilaus ilman ALV-kantaa ei ole mukana.} other {{count} tilausta ilman ALV-kantaa ei ole mukana.}}"
+  },
+  "accounting": {
+    "title": "Lataa kirjanpito-ohjelmaasi varten",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Kirjanpitäjällesi",
+    "line": "Yksi lasku päivässä, ohjelman omassa tuontimuodossa. Käytätkö FreeAgentia? Anna kirjanpitäjällesi viimeinen tiedosto.",
+    "qbHidden": "QuickBooks ei voi tuoda laskuja, kun myyntivero on otettu käyttöön. Käytä kirjanpitäjän tiedostoa tai yhdistä QuickBooks kohdassa Asetukset.",
+    "rangeFrom": "Alkaen",
+    "rangeTo": "Päättyen",
+    "help": {
+      "xero": "Siirry Xerossa kohtaan Sales › Invoices › Import. Hyvityslaskut ovat samassa tiedostossa.",
+      "quickbooks": "Siirry QuickBooksissa kohtaan Uusi › Tuo tiedot › Laskut. Tiedostossa on vain päivittäiset laskut: kirjaa palautukset ja muutokset käsin kirjanpitäjän tiedoston perusteella.",
+      "sage": "Luo Sagessa ensin asiakas nimeltä ”HatchGrab daily sales”, viitteenä HATCHGRAB. Tuo sitten tiedosto kohdassa Myynti › Pikakirjaukset."
+    },
+    "downloaded": "{n, plural, one {Ladattu # päivä} other {Ladattu # päivää}}",
+    "err": {
+      "noDays": "Näillä päivämäärillä ei ole vielä päättyneitä myyntipäiviä.",
+      "tooLong": "Valitse enintään vuosi kerrallaan.",
+      "qbTooMany": "QuickBooks tuo enintään 100 päivää kerrallaan. Valitse lyhyempi jakso.",
+      "sageRate": "Sage ei voi tuoda myyntiä verokannalla {rate}. Käytä kirjanpitäjän tiedostoa.",
+      "failed": "Tiedoston luonti epäonnistui. Yritä uudelleen."
+    },
+    "part": {
+      "sales": "Ruoan ja juoman myynti",
+      "delivery": "Kotiinkuljetusmaksut",
+      "tips": "Juomarahat",
+      "service": "Palvelumaksut"
+    },
+    "paid": "Maksettu: {list}",
+    "pay": {
+      "online": "verkossa kortilla",
+      "cash": "paikan päällä, käteinen",
+      "card": "paikan päällä, kortti",
+      "unmarked": "paikan päällä, ei merkitty"
+    },
+    "col": {
+      "date": "Päivämäärä",
+      "reference": "Viite",
+      "orders": "Tilaukset",
+      "onlineOrders": "Verkkotilaukset",
+      "walkupOrders": "Tilaukset paikan päällä",
+      "currency": "Valuutta",
+      "grossSales": "Verollinen yhteensä",
+      "netSales": "Veroton yhteensä",
+      "tax": "ALV",
+      "delivery": "Kotiinkuljetusmaksut",
+      "tips": "Juomarahat",
+      "service": "Palvelumaksut",
+      "freeDishes": "Ilmaiset palkintoannokset",
+      "freeDishValue": "Ilmaiset palkintoannokset (listahinta)",
+      "moneyOff": "Rahalliset palkintoalennukset",
+      "promo": "Alennuskoodit",
+      "paidOnline": "Maksettu verkossa kortilla",
+      "paidCash": "Maksettu paikan päällä — käteinen",
+      "paidCard": "Maksettu paikan päällä — kortti",
+      "notMarked": "Maksettu paikan päällä — ei merkitty",
+      "estimatedTax": "Sisältää arvioidun ALV:n",
+      "events": "Tapahtumat (tilaukset · yhteensä)",
+      "adjReference": "Oikaisun viite",
+      "adjType": "Oikaisun tyyppi",
+      "adjNet": "Oikaisu veroton",
+      "adjTax": "Oikaisu ALV",
+      "adjTotal": "Oikaisu yhteensä",
+      "adjOnline": "Oikaisu — verkossa kortilla",
+      "adjCash": "Oikaisu — käteinen",
+      "adjCard": "Oikaisu — kortti",
+      "adjNotMarked": "Oikaisu — ei merkitty",
+      "refundsToday": "Päivän aikana tehdyt palautukset"
+    },
+    "rateCol": {
+      "net": "Veroton ({rate})",
+      "tax": "ALV ({rate})",
+      "adjNet": "Oikaisu veroton ({rate})",
+      "adjTax": "Oikaisu ALV ({rate})"
+    },
+    "noRate": "ei veroa",
+    "yes": "Kyllä",
+    "noEvent": "Ei tapahtumaa",
+    "creditNote": "Hyvityslasku",
+    "extraInvoice": "Lisälasku"
   }
 }

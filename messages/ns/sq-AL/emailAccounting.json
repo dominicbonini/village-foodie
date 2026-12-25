@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nuk i dërguam dot shitjet te {program}",
+  "body": "Nuk i dërguam dot shitjet tuaja të {day} te {program}. Do të vazhdojmë të provojmë dhe te food truck-u nuk keni asgjë për të bërë.",
+  "check": "Nëse ndodh sërish, kontrolloni lidhjen te Menaxhimi › Cilësimet › Kontabiliteti.",
+  "cta": "Hap cilësimet e kontabilitetit",
+  "textLink": "Hap cilësimet e kontabilitetit: {url}"
+}

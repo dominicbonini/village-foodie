@@ -9,7 +9,8 @@
     "qrCode": "Código QR",
     "autoReplies": "Respuestas automáticas",
     "accountDeletion": "Eliminar cuenta",
-    "loyalty": "Fidelización"
+    "loyalty": "Fidelización",
+    "accounting": "Contabilidad"
   },
   "walkthrough": {
     "title": "¿Eres nuevo en HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Sello",
     "stampEmptyAlt": "Sello pendiente",
     "saveFailed": "No se ha podido guardar la tarjeta de sellos. Inténtalo de nuevo."
+  },
+  "accounting": {
+    "title": "Contabilidad",
+    "badge": "Pro e Ilimitado",
+    "subtitle": "Cada mañana, las ventas de ayer llegan a tu programa de contabilidad como un único resumen diario. No tienes que hacer nada en el food truck.",
+    "locked": "Disponible en Pro e Ilimitado",
+    "lockedFiles": "Puedes seguir descargando archivos de importación para Xero, QuickBooks y Sage en Informes.",
+    "connect": "Conectar {program}",
+    "connected": "✓ Conectado a {program} · {organisation}",
+    "lastSent": "Último envío: {when} · ventas del {day} · {amount} · {reference}",
+    "notSentYet": "Todavía no se ha enviado nada. Cada día de venta terminado se envía a la mañana siguiente.",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "¿Desconectar {program}? Los días ya enviados se quedan en {program}.",
+    "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu gestor puede cambiarlo",
+    "row": {
+      "sales": "Ventas de comida y bebida",
+      "tax": "¿Cobras {tax}?",
+      "delivery": "Gastos de envío",
+      "tips": "Propinas",
+      "online": "Pagado online con tarjeta",
+      "cash": "Pagado en el food truck — efectivo",
+      "card": "Pagado en el food truck — tarjeta",
+      "unmarked": "Pagado en el food truck — sin marcar"
+    },
+    "taxNone": "Sin {tax}",
+    "taxZero": "{tax} 0 %",
+    "taxRate": "{tax} {rate}",
+    "choose": "Elegir…",
+    "createForMe": "Crearlas por mí",
+    "created": "Cuentas creadas",
+    "createFailed": "No se han podido crear las cuentas. Inténtalo de nuevo.",
+    "drafts": "Enviar como borradores — revísalos primero en {program}. Desactívalo cuando todo esté bien.",
+    "sendNow": "Enviar ahora",
+    "sendNowDone": "{n, plural, one {# documento enviado} other {# documentos enviados}}",
+    "sendNowNothing": "Nada nuevo que enviar",
+    "stripeNote": "¿Usas la conexión de Stripe con Xero o QuickBooks? Concilia tus liquidaciones de Stripe con “Cuenta puente Stripe”, no con Ventas, o tus ventas se contarán dos veces. La pequeña diferencia son las comisiones de Stripe.",
+    "failure": "No se han podido enviar las ventas del {day}. Lo seguiremos intentando.",
+    "paused": "Vuelve a elegir la cuenta para {part}",
+    "pausedNote": "Hasta entonces, los envíos están en pausa. No se envía nada a otra cuenta en su lugar.",
+    "revoked": "{program} ya no está conectado. Vuelve a conectarlo para seguir enviando.",
+    "stale": "No hemos podido contactar con {program} ahora mismo, así que estas listas pueden no estar actualizadas.",
+    "saved": "Guardado",
+    "saveFailed": "No se ha podido guardar. Inténtalo de nuevo.",
+    "connectedToast": "Conectado a {program}",
+    "connectFailed": "No se ha podido conectar con {program}. Inténtalo de nuevo.",
+    "accountName": {
+      "online": "Cuenta puente Stripe",
+      "card": "Cuenta puente datáfono",
+      "cash": "Cobros en efectivo",
+      "unmarked": "Cobros en ventanilla",
+      "tips": "Propinas"
+    }
   }
 }

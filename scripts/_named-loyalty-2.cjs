@@ -4,8 +4,8 @@
 // route and page (Settings › Loyalty, the delete block), the kitchen card's LOYALTY badge, the printed ticket's "(LOYALTY)", the
 // customer email's "(stamp card reward)", the cron route's sender, the 'loyalty' feature key and the lookup rate limit.
 // Pairs [now, before] in scripts/fixtures/loyalty-2-edits.json give batch-2's 834934a3 text back byte for byte.
-// THE NEWEST LINK: CHAINED FIRST by scripts/_named-reviews-1.cjs undoCode (newest change first), so every older `_named-*` chain
-// includes it. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
+// CHAINED FIRST by scripts/_named-reviews-1.cjs undoCode (newest change first), so every older `_named-*` chain includes it; it chains
+// scripts/_named-accounting-1.cjs (the newest) first of all. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
 // Files loyalty-2 CREATED (lib/loyalty's new modules, the lookup / mark routes, components/loyalty, the Settings card) are listed in
 // NEW_FILES: they did not exist before it.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness module, like every scripts/*.cjs */
@@ -14,6 +14,8 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/loyalty-2-edits.json')
 
 function undoCode(file, src) {
+  // accounting-1 (25 December 2026): the newer accounting edits (scripts/_named-accounting-1.cjs) are taken back FIRST — newest change first.
+  if (typeof src === 'string') { src = require('./_named-accounting-1.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src

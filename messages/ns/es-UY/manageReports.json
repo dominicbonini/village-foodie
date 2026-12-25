@@ -21,5 +21,22 @@
       "dishesSold": "Platos vendidos",
       "dishesWithCost": "Platos con costo"
     }
+  },
+  "accounting": {
+    "accountant": "⬇ Para tu contador",
+    "line": "Una factura por día, en el formato de importación de cada programa. Si usás FreeAgent, dale el último archivo a tu contador.",
+    "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usá el archivo para tu contador o conectá QuickBooks en Ajustes.",
+    "help": {
+      "xero": "En Xero, andá a Sales › Invoices › Import. Las notas de crédito van en el mismo archivo.",
+      "quickbooks": "En QuickBooks, andá a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: cargá los reembolsos y los cambios a mano a partir del archivo para tu contador.",
+      "sage": "En Sage, primero creá un cliente llamado “HatchGrab daily sales” con la referencia HATCHGRAB. Después importá el archivo en Ventas › Entradas rápidas."
+    },
+    "err": {
+      "tooLong": "Elegí un año como máximo por vez.",
+      "qbTooMany": "QuickBooks importa hasta 100 días por vez. Elegí un período más corto.",
+      "sageRate": "Sage no puede importar ventas al {rate}. Usá el archivo para tu contador.",
+      "failed": "No se pudo crear el archivo. Intentá de nuevo."
+    },
+    "creditNote": "Nota de crédito"
   }
 }

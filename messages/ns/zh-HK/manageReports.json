@@ -187,5 +187,87 @@
     "goods": "貨品",
     "total": "總計",
     "noRate": "{n, plural, other {有 {count} 張沒有增值稅率的訂單未計算在內。}}"
+  },
+  "accounting": {
+    "title": "下載至你的會計軟件",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ 給會計師",
+    "line": "每日一張發票，採用該軟件本身的匯入格式。FreeAgent 用戶：請把最後一個檔案交給你的會計師。",
+    "qbHidden": "QuickBooks 設定了銷售稅後便無法匯入發票。請使用給會計師的檔案，或在設定中連接 QuickBooks。",
+    "rangeFrom": "由",
+    "rangeTo": "至",
+    "help": {
+      "xero": "在 Xero 中，前往 Sales › Invoices › Import。貸項通知單已包含在同一檔案內。",
+      "quickbooks": "在 QuickBooks 中，前往 新增 › 匯入資料 › 發票。檔案只包含每日發票：退款及更改請參照給會計師的檔案以人手輸入。",
+      "sage": "在 Sage 中，請先建立名為「HatchGrab daily sales」的客戶，參考編號為 HATCHGRAB。然後在 銷售 › 快速輸入 匯入檔案。"
+    },
+    "downloaded": "{n, plural, other {已下載 # 日}}",
+    "err": {
+      "noDays": "這段日期內暫時未有已完結的營業日。",
+      "tooLong": "每次最多選擇一年。",
+      "qbTooMany": "QuickBooks 每次最多匯入 100 日。請選擇較短的日期範圍。",
+      "sageRate": "Sage 無法匯入稅率 {rate} 的銷售。請使用給會計師的檔案。",
+      "failed": "未能建立檔案，請再試一次。"
+    },
+    "part": {
+      "sales": "食品及飲品銷售",
+      "delivery": "送遞費",
+      "tips": "小費",
+      "service": "服務費"
+    },
+    "paid": "付款方式：{list}",
+    "pay": {
+      "online": "網上信用卡付款",
+      "cash": "在美食車以現金付款",
+      "card": "在美食車以信用卡付款",
+      "unmarked": "在美食車付款，未標示方式"
+    },
+    "col": {
+      "date": "日期",
+      "reference": "參考編號",
+      "orders": "訂單數",
+      "onlineOrders": "網上訂單數",
+      "walkupOrders": "現場訂單數",
+      "currency": "貨幣",
+      "grossSales": "含稅總額",
+      "netSales": "除稅前總額",
+      "tax": "稅額",
+      "delivery": "送遞費",
+      "tips": "小費",
+      "service": "服務費",
+      "freeDishes": "免費獎賞菜式",
+      "freeDishValue": "免費獎賞菜式（餐牌價）",
+      "moneyOff": "現金折扣獎賞",
+      "promo": "優惠碼",
+      "paidOnline": "網上信用卡付款",
+      "paidCash": "美食車付款 — 現金",
+      "paidCard": "美食車付款 — 信用卡",
+      "notMarked": "美食車付款 — 未標示",
+      "estimatedTax": "包含估算稅額",
+      "events": "活動（訂單數 · 總額）",
+      "adjReference": "調整參考編號",
+      "adjType": "調整類型",
+      "adjNet": "調整除稅前金額",
+      "adjTax": "調整稅額",
+      "adjTotal": "調整總額",
+      "adjOnline": "調整 — 網上信用卡",
+      "adjCash": "調整 — 現金",
+      "adjCard": "調整 — 信用卡",
+      "adjNotMarked": "調整 — 未標示",
+      "refundsToday": "當日退款"
+    },
+    "rateCol": {
+      "net": "除稅前金額（{rate}）",
+      "tax": "稅額（{rate}）",
+      "adjNet": "調整除稅前金額（{rate}）",
+      "adjTax": "調整稅額（{rate}）"
+    },
+    "noRate": "免稅",
+    "yes": "是",
+    "noEvent": "沒有活動",
+    "creditNote": "貸項通知單",
+    "extraInvoice": "額外發票"
   }
 }

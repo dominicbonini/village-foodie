@@ -9,7 +9,8 @@
     "qrCode": "Kod QR",
     "autoReplies": "Balasan automatik",
     "accountDeletion": "Pemadaman akaun",
-    "loyalty": "Kesetiaan"
+    "loyalty": "Kesetiaan",
+    "accounting": "Perakaunan"
   },
   "walkthrough": {
     "title": "Baru menggunakan HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Cop",
     "stampEmptyAlt": "Cop belum dikumpul",
     "saveFailed": "Tidak dapat menyimpan kad cop. Sila cuba lagi."
+  },
+  "accounting": {
+    "title": "Perakaunan",
+    "badge": "Pro dan Tanpa had",
+    "subtitle": "Setiap pagi, jualan semalam dihantar ke perisian perakaunan anda sebagai satu ringkasan harian. Tiada apa-apa yang perlu dibuat di trak.",
+    "locked": "Tersedia dalam pelan Pro dan Tanpa had",
+    "lockedFiles": "Anda masih boleh memuat turun fail import untuk Xero, QuickBooks dan Sage dalam Laporan.",
+    "connect": "Sambungkan {program}",
+    "connected": "✓ Disambungkan ke {program} · {organisation}",
+    "lastSent": "Terakhir dihantar: {when} · jualan bagi {day} · {amount} · {reference}",
+    "notSentYet": "Belum ada apa-apa dihantar. Setiap hari berniaga yang selesai dihantar pada pagi berikutnya.",
+    "disconnect": "Putuskan sambungan",
+    "disconnectConfirm": "Putuskan sambungan {program}? Hari yang sudah dihantar kekal dalam {program}.",
+    "whereTitle": "KE MANA SETIAP BAHAGIAN DIREKODKAN — DIPILIH UNTUK ANDA; AKAUNTAN ANDA BOLEH MENUKARNYA",
+    "row": {
+      "sales": "Jualan makanan dan minuman",
+      "tax": "Berdaftar untuk {tax}?",
+      "delivery": "Caj penghantaran",
+      "tips": "Tip",
+      "online": "Dibayar dengan kad dalam talian",
+      "cash": "Dibayar di trak — tunai",
+      "card": "Dibayar di trak — kad",
+      "unmarked": "Dibayar di trak — tidak ditanda"
+    },
+    "taxNone": "Tiada {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Pilih…",
+    "createForMe": "Ciptakan akaun ini untuk saya",
+    "created": "Akaun dicipta",
+    "createFailed": "Akaun tidak dapat dicipta. Cuba lagi.",
+    "drafts": "Hantar sebagai draf — semak dahulu dalam {program}. Matikan apabila anda berpuas hati.",
+    "sendNow": "Hantar sekarang",
+    "sendNowDone": "{n, plural, other {# dokumen dihantar}}",
+    "sendNowNothing": "Tiada yang baharu untuk dihantar",
+    "stripeNote": "Menggunakan suapan Xero atau QuickBooks Stripe sendiri? Padankan pembayaran keluar Stripe anda dengan “Penjelasan Stripe”, bukan dengan Jualan, atau jualan anda dikira dua kali. Perbezaan kecil itu ialah yuran Stripe.",
+    "failure": "Tidak dapat menghantar {day}. Kami akan terus mencuba.",
+    "paused": "Pilih semula akaun untuk {part}",
+    "pausedNote": "Penghantaran dijeda sehingga itu. Tiada apa-apa dihantar ke akaun lain sebagai ganti.",
+    "revoked": "{program} tidak lagi disambungkan. Sambung semula untuk terus menghantar.",
+    "stale": "Tidak dapat menghubungi {program} sebentar tadi, jadi senarai ini mungkin tidak terkini.",
+    "saved": "Disimpan",
+    "saveFailed": "Tidak dapat menyimpan. Cuba lagi.",
+    "connectedToast": "Disambungkan ke {program}",
+    "connectFailed": "Tidak dapat menyambung ke {program}. Cuba lagi.",
+    "accountName": {
+      "online": "Penjelasan Stripe",
+      "card": "Penjelasan terminal kad",
+      "cash": "Terimaan tunai",
+      "unmarked": "Terimaan walk-in",
+      "tips": "Tip"
+    }
   }
 }

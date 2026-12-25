@@ -54,6 +54,10 @@ export const FEATURES = [
   // and Unlimited only — plan_features payg = false (20261187, run after the deploy, as forecasting's 20261184). A truck without it
   // earns no NEW stamps; rewards already earned can still be used. Never a pricing-card bullet; the /features "coming soon" row stays.
   'loyalty',
+  // accounting-1 (25 December 2026): the direct Xero / QuickBooks connection (Manage › Settings › Accounting, the posting cron). On Pro and
+  // Unlimited only — plan_features payg = false (20261190, run AFTER the deploy, as 20261187). The import files (Manage › Reports) are not
+  // behind it: every plan. Never a pricing-card bullet.
+  'accounting_connection',
 ] as const
 
 export type Feature = (typeof FEATURES)[number]

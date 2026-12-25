@@ -4108,7 +4108,8 @@
       "qrCode": "QRコード",
       "autoReplies": "自動返信",
       "accountDeletion": "アカウントの削除",
-      "loyalty": "ロイヤルティ"
+      "loyalty": "ロイヤルティ",
+      "accounting": "会計"
     },
     "walkthrough": {
       "title": "HatchGrabは初めてですか？",
@@ -4438,6 +4439,58 @@
       "stampAlt": "スタンプ",
       "stampEmptyAlt": "未獲得のスタンプ",
       "saveFailed": "スタンプカードを保存できませんでした。もう一度お試しください。"
+    },
+    "accounting": {
+      "title": "会計",
+      "badge": "Proと無制限",
+      "subtitle": "毎朝、前日の売上を1日分のまとめとして会計ソフトに送ります。キッチンカーでの作業は不要です。",
+      "locked": "Proと無制限プランでご利用いただけます",
+      "lockedFiles": "Xero、QuickBooks、Sage用のインポートファイルは、引き続き「レポート」からダウンロードできます。",
+      "connect": "{program}と接続",
+      "connected": "✓ {program}に接続済み · {organisation}",
+      "lastSent": "前回の送信：{when} · {day}の売上 · {amount} · {reference}",
+      "notSentYet": "まだ何も送信していません。営業日が終わると、翌朝に送信します。",
+      "disconnect": "接続を解除",
+      "disconnectConfirm": "{program}との接続を解除しますか？送信済みの日の記録は{program}に残ります。",
+      "whereTitle": "各項目の記帳先 — 自動で選んであります。税理士が変更できます",
+      "row": {
+        "sales": "飲食の売上",
+        "tax": "{tax}の課税事業者ですか？",
+        "delivery": "配達料",
+        "tips": "チップ",
+        "online": "オンラインカード決済",
+        "cash": "店頭 — 現金",
+        "card": "店頭 — カード",
+        "unmarked": "店頭 — 未記録"
+      },
+      "taxNone": "{tax}なし",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "選択…",
+      "createForMe": "これらの勘定科目を作成",
+      "created": "勘定科目を作成しました",
+      "createFailed": "勘定科目を作成できませんでした。もう一度お試しください。",
+      "drafts": "下書きとして送信 — まず{program}で確認してください。問題なければオフにしてください。",
+      "sendNow": "今すぐ送信",
+      "sendNowDone": "{n, plural, other {#件の書類を送信しました}}",
+      "sendNowNothing": "新たに送信するものはありません",
+      "stripeNote": "StripeのXero連携やQuickBooks連携もお使いですか？Stripeからの入金は「売上」ではなく「Stripe決済仮勘定」と照合してください。そうしないと売上が二重に計上されます。わずかな差額はStripeの手数料です。",
+      "failure": "{day}分を送信できませんでした。引き続き再送を試みます。",
+      "paused": "{part}の勘定科目をもう一度選んでください",
+      "pausedNote": "それまで送信は一時停止します。別の勘定科目に送られることはありません。",
+      "revoked": "{program}との接続が切れています。送信を続けるには、もう一度接続してください。",
+      "stale": "{program}に接続できなかったため、一覧が最新でない可能性があります。",
+      "saved": "保存しました",
+      "saveFailed": "保存できませんでした。もう一度お試しください。",
+      "connectedToast": "{program}に接続しました",
+      "connectFailed": "{program}に接続できませんでした。もう一度お試しください。",
+      "accountName": {
+        "online": "Stripe決済仮勘定",
+        "card": "カード端末仮勘定",
+        "cash": "現金売上",
+        "unmarked": "店頭売上",
+        "tips": "チップ"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "物品",
       "total": "合計",
       "noRate": "{n, plural, other {消費税率のない注文{count}件は含まれていません。}}"
+    },
+    "accounting": {
+      "title": "会計ソフト用にダウンロード",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ 税理士向け",
+      "line": "1日につき請求書1件、各ソフトのインポート形式で作成します。FreeAgentをお使いの場合は、最後のファイルを税理士にお渡しください。",
+      "qbHidden": "QuickBooksでは、売上税を設定していると請求書をインポートできません。税理士向けのファイルを使うか、設定でQuickBooksを接続してください。",
+      "rangeFrom": "開始日",
+      "rangeTo": "終了日",
+      "help": {
+        "xero": "Xeroで Sales › Invoices › Import を開きます。クレジットノートも同じファイルに含まれています。",
+        "quickbooks": "QuickBooksで 新規 › データのインポート › 請求書 を開きます。このファイルには日ごとの請求書のみが含まれます。返金や修正は、税理士向けのファイルを見ながら手入力してください。",
+        "sage": "Sageで、まず「HatchGrab daily sales」という名前の顧客を参照コードHATCHGRABで作成します。次に、販売 › クイック入力 でファイルをインポートします。"
+      },
+      "downloaded": "{n, plural, other {#日分をダウンロードしました}}",
+      "err": {
+        "noDays": "この期間に終了した営業日はまだありません。",
+        "tooLong": "一度に選べる期間は1年以内です。",
+        "qbTooMany": "QuickBooksで一度にインポートできるのは100日分までです。期間を短くしてください。",
+        "sageRate": "Sageでは税率{rate}の売上をインポートできません。税理士向けのファイルをお使いください。",
+        "failed": "ファイルを作成できませんでした。もう一度お試しください。"
+      },
+      "part": {
+        "sales": "飲食の売上",
+        "delivery": "配達料",
+        "tips": "チップ",
+        "service": "サービス料"
+      },
+      "paid": "支払い：{list}",
+      "pay": {
+        "online": "オンラインでカード決済",
+        "cash": "店頭で現金",
+        "card": "店頭でカード",
+        "unmarked": "店頭で未記録"
+      },
+      "col": {
+        "date": "日付",
+        "reference": "参照番号",
+        "orders": "注文数",
+        "onlineOrders": "オンライン注文数",
+        "walkupOrders": "店頭注文数",
+        "currency": "通貨",
+        "grossSales": "税込合計",
+        "netSales": "税抜合計",
+        "tax": "税額",
+        "delivery": "配達料",
+        "tips": "チップ",
+        "service": "サービス料",
+        "freeDishes": "無料特典商品",
+        "freeDishValue": "無料特典商品（メニュー価格）",
+        "moneyOff": "割引特典",
+        "promo": "クーポンコード",
+        "paidOnline": "オンラインカード決済",
+        "paidCash": "店頭 — 現金",
+        "paidCard": "店頭 — カード",
+        "notMarked": "店頭 — 未記録",
+        "estimatedTax": "推定税額を含む",
+        "events": "出店（注文数 · 合計）",
+        "adjReference": "調整の参照番号",
+        "adjType": "調整区分",
+        "adjNet": "調整額（税抜）",
+        "adjTax": "調整税額",
+        "adjTotal": "調整合計",
+        "adjOnline": "調整 — オンラインカード決済",
+        "adjCash": "調整 — 現金",
+        "adjCard": "調整 — カード",
+        "adjNotMarked": "調整 — 未記録",
+        "refundsToday": "当日の返金額"
+      },
+      "rateCol": {
+        "net": "税抜（{rate}）",
+        "tax": "税額（{rate}）",
+        "adjNet": "調整額・税抜（{rate}）",
+        "adjTax": "調整税額（{rate}）"
+      },
+      "noRate": "非課税",
+      "yes": "はい",
+      "noEvent": "出店なし",
+      "creditNote": "クレジットノート",
+      "extraInvoice": "追加の請求書"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "利用可能",
     "useBy": "{date}まで有効",
     "readyNoExpiry": "すぐに使えます"
+  },
+  "emailAccounting": {
+    "subject": "{truck}：売上を{program}に送信できませんでした",
+    "body": "{day}の売上を{program}に送信できませんでした。引き続き再送を試みます。キッチンカーでの作業は必要ありません。",
+    "check": "この状態が続く場合は、管理画面 › 設定 › 会計 で接続を確認してください。",
+    "cta": "会計の設定を開く",
+    "textLink": "会計の設定を開く：{url}"
   }
 }

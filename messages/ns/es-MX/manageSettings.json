@@ -35,5 +35,16 @@
     "icon": {
       "cake": "Pastel"
     }
+  },
+  "accounting": {
+    "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",
+    "createFailed": "No se pudieron crear las cuentas. Inténtalo de nuevo.",
+    "failure": "No se pudieron enviar las ventas del {day}. Lo seguiremos intentando.",
+    "stale": "No pudimos conectar con {program} en este momento, así que estas listas podrían no estar actualizadas.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "connectFailed": "No se pudo conectar con {program}. Inténtalo de nuevo.",
+    "accountName": {
+      "card": "Cuenta puente terminal"
+    }
   }
 }

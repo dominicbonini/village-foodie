@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: kami tidak dapat menghantar jualan anda ke {program}",
+  "body": "Kami tidak dapat menghantar jualan anda bagi {day} ke {program}. Kami akan terus mencuba, dan tiada apa-apa yang perlu dibuat di trak.",
+  "check": "Jika ia berterusan, semak sambungan dalam Urus › Tetapan › Perakaunan.",
+  "cta": "Buka tetapan Perakaunan",
+  "textLink": "Buka tetapan Perakaunan: {url}"
+}

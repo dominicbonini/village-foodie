@@ -187,5 +187,87 @@
     "goods": "Bunuri",
     "total": "Total",
     "noRate": "{n, plural, one {{count} comandă fără cotă de TVA nu este inclusă.} few {{count} comenzi fără cotă de TVA nu sunt incluse.} other {{count} de comenzi fără cotă de TVA nu sunt incluse.}}"
+  },
+  "accounting": {
+    "title": "Descărcați pentru programul de contabilitate",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Pentru contabil",
+    "line": "O factură pe zi, în formatul de import al fiecărui program. Folosiți FreeAgent? Dați-i contabilului ultimul fișier.",
+    "qbHidden": "QuickBooks nu poate importa facturi când taxa pe vânzări este configurată. Folosiți fișierul pentru contabil sau conectați QuickBooks din Setări.",
+    "rangeFrom": "De la",
+    "rangeTo": "Până la",
+    "help": {
+      "xero": "În Xero, mergeți la Sales › Invoices › Import. Facturile de stornare sunt în același fișier.",
+      "quickbooks": "În QuickBooks, mergeți la Nou › Importare date › Facturi. Fișierul conține doar facturile zilnice: introduceți manual rambursările și modificările, pe baza fișierului pentru contabil.",
+      "sage": "În Sage, creați mai întâi un client numit „HatchGrab daily sales” cu referința HATCHGRAB. Apoi importați fișierul din Vânzări › Înregistrări rapide."
+    },
+    "downloaded": "{n, plural, one {# zi descărcată} few {# zile descărcate} other {# de zile descărcate}}",
+    "err": {
+      "noDays": "Încă nu există zile de vânzare încheiate în acest interval.",
+      "tooLong": "Alegeți cel mult un an o dată.",
+      "qbTooMany": "QuickBooks importă cel mult 100 de zile o dată. Alegeți un interval mai scurt.",
+      "sageRate": "Sage nu poate importa vânzări cu cota de {rate}. Folosiți fișierul pentru contabil.",
+      "failed": "Fișierul nu a putut fi creat. Încercați din nou."
+    },
+    "part": {
+      "sales": "Vânzări de mâncare și băuturi",
+      "delivery": "Taxe de livrare",
+      "tips": "Bacșișuri",
+      "service": "Taxe de serviciu"
+    },
+    "paid": "Plătit: {list}",
+    "pay": {
+      "online": "online cu cardul",
+      "cash": "la food truck, numerar",
+      "card": "la food truck, card",
+      "unmarked": "la food truck, nemarcat"
+    },
+    "col": {
+      "date": "Data",
+      "reference": "Referință",
+      "orders": "Comenzi",
+      "onlineOrders": "Comenzi online",
+      "walkupOrders": "Comenzi la fața locului",
+      "currency": "Monedă",
+      "grossSales": "Total cu taxe",
+      "netSales": "Total fără taxe",
+      "tax": "Taxe",
+      "delivery": "Taxe de livrare",
+      "tips": "Bacșișuri",
+      "service": "Taxe de serviciu",
+      "freeDishes": "Preparate gratuite (recompense)",
+      "freeDishValue": "Preparate gratuite (recompense, preț din meniu)",
+      "moneyOff": "Recompense cu reducere",
+      "promo": "Coduri promoționale",
+      "paidOnline": "Plătit online cu cardul",
+      "paidCash": "Plătit la food truck — numerar",
+      "paidCard": "Plătit la food truck — card",
+      "notMarked": "Plătit la food truck — nemarcat",
+      "estimatedTax": "Include taxe estimate",
+      "events": "Evenimente (comenzi · total)",
+      "adjReference": "Referință ajustare",
+      "adjType": "Tip ajustare",
+      "adjNet": "Ajustare fără taxe",
+      "adjTax": "Taxe ajustare",
+      "adjTotal": "Total ajustare",
+      "adjOnline": "Ajustare — online cu cardul",
+      "adjCash": "Ajustare — numerar",
+      "adjCard": "Ajustare — card",
+      "adjNotMarked": "Ajustare — nemarcat",
+      "refundsToday": "Rambursări făcute în ziua respectivă"
+    },
+    "rateCol": {
+      "net": "Fără taxe la {rate}",
+      "tax": "Taxe la {rate}",
+      "adjNet": "Ajustare fără taxe la {rate}",
+      "adjTax": "Taxe ajustare la {rate}"
+    },
+    "noRate": "fără taxe",
+    "yes": "Da",
+    "noEvent": "Fără eveniment",
+    "creditNote": "Factură de stornare",
+    "extraInvoice": "Factură suplimentară"
   }
 }

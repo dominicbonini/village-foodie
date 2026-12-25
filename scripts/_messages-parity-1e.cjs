@@ -471,6 +471,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/loyalty-2/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
 }
 
+// ⚠️ RE-PINNED (accounting-1, 25 December 2026, docs/accounting-1-report.md): daily summaries to Xero / QuickBooks / Sage — Dominic's exact
+// English from the accounting-1 brief (Manage › Reports › "Download for your accounting software", Manage › Settings › Accounting, the
+// "couldn't send" email — emailAccounting, a new namespace). All new keys; the list is docs/accounting-1/strings-en.json, and
+// scripts/accounting-1.cjs §14 holds every key in every enabled base.
+{
+  const why = 'accounting-1: daily summaries and the Xero / QuickBooks connection (Dominic\'s exact English from the accounting-1 brief; new keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/accounting-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

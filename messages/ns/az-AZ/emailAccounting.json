@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: satışlarınızı {program} sisteminə göndərə bilmədik",
+  "body": "{day} satışlarınızı {program} sisteminə göndərə bilmədik. Cəhd etməyə davam edəcəyik, yerində isə heç nə etməyə ehtiyac yoxdur.",
+  "check": "Bu təkrarlanarsa, İdarəetmə › Ayarlar › Mühasibat bölməsində bağlantını yoxlayın.",
+  "cta": "Mühasibat ayarlarını açın",
+  "textLink": "Mühasibat ayarlarını açın: {url}"
+}

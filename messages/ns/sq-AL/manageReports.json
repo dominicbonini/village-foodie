@@ -187,5 +187,87 @@
     "goods": "Mallra",
     "total": "Totali",
     "noRate": "{n, plural, one {{count} porosi pa normë TVSH-je nuk është përfshirë.} other {{count} porosi pa normë TVSH-je nuk janë përfshirë.}}"
+  },
+  "accounting": {
+    "title": "Shkarko për programin e kontabilitetit",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Për kontabilistin tuaj",
+    "line": "Një faturë në ditë, në formatin e importit të atij programi. Përdoruesit e FreeAgent: jepini kontabilistit skedarin e fundit.",
+    "qbHidden": "QuickBooks nuk mund të importojë fatura kur është konfiguruar taksa e shitjes. Përdorni skedarin për kontabilistin ose lidhni QuickBooks te Cilësimet.",
+    "rangeFrom": "Nga",
+    "rangeTo": "Deri",
+    "help": {
+      "xero": "Në Xero, shkoni te Sales › Invoices › Import. Notat e kreditit janë në të njëjtin skedar.",
+      "quickbooks": "Në QuickBooks, shkoni te I ri › Importo të dhëna › Faturat. Skedari ka vetëm faturat ditore: rimbursimet dhe ndryshimet futini me dorë sipas skedarit për kontabilistin.",
+      "sage": "Në Sage, fillimisht krijoni një klient me emrin “HatchGrab daily sales” me referencën HATCHGRAB. Pastaj importoni skedarin te Shitjet › Regjistrime të shpejta."
+    },
+    "downloaded": "{n, plural, one {U shkarkua # ditë} other {U shkarkuan # ditë}}",
+    "err": {
+      "noDays": "Ende nuk ka ditë shitjesh të përfunduara në këto data.",
+      "tooLong": "Zgjidhni deri në një vit njëherësh.",
+      "qbTooMany": "QuickBooks importon deri në 100 ditë njëherësh. Zgjidhni një periudhë më të shkurtër.",
+      "sageRate": "Sage nuk mund të importojë shitje me normën {rate}. Përdorni skedarin për kontabilistin.",
+      "failed": "Skedari nuk u krijua dot. Provoni përsëri."
+    },
+    "part": {
+      "sales": "Shitje ushqimesh dhe pijesh",
+      "delivery": "Tarifat e dorëzimit",
+      "tips": "Bakshishet",
+      "service": "Tarifat e shërbimit"
+    },
+    "paid": "Paguar: {list}",
+    "pay": {
+      "online": "online me kartë",
+      "cash": "te food truck-u, kesh",
+      "card": "te food truck-u, me kartë",
+      "unmarked": "te food truck-u, pa shënim"
+    },
+    "col": {
+      "date": "Data",
+      "reference": "Referenca",
+      "orders": "Porositë",
+      "onlineOrders": "Porositë online",
+      "walkupOrders": "Porositë në vend",
+      "currency": "Monedha",
+      "grossSales": "Totali me taksë",
+      "netSales": "Totali pa taksë",
+      "tax": "Taksa",
+      "delivery": "Tarifat e dorëzimit",
+      "tips": "Bakshishet",
+      "service": "Tarifat e shërbimit",
+      "freeDishes": "Pjata falas (shpërblime)",
+      "freeDishValue": "Pjata falas (shpërblime, çmimi i menysë)",
+      "moneyOff": "Shpërblime me zbritje",
+      "promo": "Kodet promocionale",
+      "paidOnline": "Paguar online me kartë",
+      "paidCash": "Paguar te food truck-u — kesh",
+      "paidCard": "Paguar te food truck-u — kartë",
+      "notMarked": "Paguar te food truck-u — pa shënim",
+      "estimatedTax": "Përfshin taksë të vlerësuar",
+      "events": "Eventet (porosi · totali)",
+      "adjReference": "Referenca e rregullimit",
+      "adjType": "Lloji i rregullimit",
+      "adjNet": "Rregullimi pa taksë",
+      "adjTax": "Taksa e rregullimit",
+      "adjTotal": "Totali i rregullimit",
+      "adjOnline": "Rregullimi — online me kartë",
+      "adjCash": "Rregullimi — kesh",
+      "adjCard": "Rregullimi — kartë",
+      "adjNotMarked": "Rregullimi — pa shënim",
+      "refundsToday": "Rimbursimet e kësaj dite"
+    },
+    "rateCol": {
+      "net": "Pa taksë me {rate}",
+      "tax": "Taksa me {rate}",
+      "adjNet": "Rregullimi pa taksë me {rate}",
+      "adjTax": "Taksa e rregullimit me {rate}"
+    },
+    "noRate": "pa taksë",
+    "yes": "Po",
+    "noEvent": "Pa event",
+    "creditNote": "Notë krediti",
+    "extraInvoice": "Faturë shtesë"
   }
 }

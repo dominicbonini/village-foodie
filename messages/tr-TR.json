@@ -4108,7 +4108,8 @@
       "qrCode": "QR kod",
       "autoReplies": "Otomatik yanıtlar",
       "accountDeletion": "Hesap silme",
-      "loyalty": "Sadakat"
+      "loyalty": "Sadakat",
+      "accounting": "Muhasebe"
     },
     "walkthrough": {
       "title": "HatchGrab’de yeni misiniz?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Damga",
       "stampEmptyAlt": "Kalan damga",
       "saveFailed": "Damga kartı kaydedilemedi. Lütfen tekrar deneyin."
+    },
+    "accounting": {
+      "title": "Muhasebe",
+      "badge": "Pro ve Sınırsız",
+      "subtitle": "Her sabah dünkü satışlar, tek bir günlük özet olarak muhasebe yazılımınıza gönderilir. Satış noktasında yapmanız gereken bir şey yok.",
+      "locked": "Pro ve Sınırsız paketlerinde kullanılabilir",
+      "lockedFiles": "Xero, QuickBooks ve Sage için içe aktarma dosyalarını Raporlar bölümünden yine de indirebilirsiniz.",
+      "connect": "{program} ile bağlan",
+      "connected": "✓ {program} ile bağlı · {organisation}",
+      "lastSent": "Son gönderim: {when} · satış günü {day} · {amount} · {reference}",
+      "notSentYet": "Henüz bir şey gönderilmedi. Tamamlanan her satış günü ertesi sabah gönderilir.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnectConfirm": "{program} bağlantısı kesilsin mi? Önceden gönderilen günler {program} hesabınızda kalır.",
+      "whereTitle": "HER KALEM NEREYE GİDER — sizin için seçildi; muhasebeciniz değiştirebilir",
+      "row": {
+        "sales": "Yiyecek ve içecek satışları",
+        "tax": "{tax} mükellefi misiniz?",
+        "delivery": "Teslimat ücretleri",
+        "tips": "Bahşişler",
+        "online": "Online kartla ödenen",
+        "cash": "Yerinde ödenen — nakit",
+        "card": "Yerinde ödenen — kart",
+        "unmarked": "Yerinde ödenen — işaretlenmemiş"
+      },
+      "taxNone": "{tax} yok",
+      "taxZero": "%0 {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Seçin…",
+      "createForMe": "Bunları benim için oluştur",
+      "created": "Hesaplar oluşturuldu",
+      "createFailed": "Hesaplar oluşturulamadı. Tekrar deneyin.",
+      "drafts": "Taslak olarak gönder — önce {program} içinde kontrol edin. Memnun kaldığınızda kapatın.",
+      "sendNow": "Şimdi gönder",
+      "sendNowDone": "{n, plural, one {# belge gönderildi} other {# belge gönderildi}}",
+      "sendNowNothing": "Gönderilecek yeni bir şey yok",
+      "stripeNote": "Stripe’ın kendi Xero veya QuickBooks akışını mı kullanıyorsunuz? Stripe aktarımlarınızı Satışlar ile değil, “Stripe ara hesabı” ile eşleştirin; aksi halde satışlarınız iki kez sayılır. Aradaki küçük fark Stripe’ın komisyonlarıdır.",
+      "failure": "{day} gönderilemedi. Denemeye devam edeceğiz.",
+      "paused": "{part} için hesabı yeniden seçin",
+      "pausedNote": "O zamana kadar gönderim duraklatıldı. Bunun yerine başka bir hesaba hiçbir şey gönderilmez.",
+      "revoked": "{program} bağlantısı artık yok. Göndermeye devam etmek için yeniden bağlanın.",
+      "stale": "Şu anda {program} sistemine ulaşılamadı, bu yüzden bu listeler güncel olmayabilir.",
+      "saved": "Kaydedildi",
+      "saveFailed": "Kaydedilemedi. Tekrar deneyin.",
+      "connectedToast": "{program} ile bağlantı kuruldu",
+      "connectFailed": "{program} ile bağlantı kurulamadı. Tekrar deneyin.",
+      "accountName": {
+        "online": "Stripe ara hesabı",
+        "card": "Kart okuyucu ara hesabı",
+        "cash": "Nakit tahsilatlar",
+        "unmarked": "Yerinde tahsilatlar",
+        "tips": "Bahşişler"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Mal",
       "total": "Toplam",
       "noRate": "{n, plural, one {KDV oranı olmayan {count} sipariş dahil edilmedi.} other {KDV oranı olmayan {count} sipariş dahil edilmedi.}}"
+    },
+    "accounting": {
+      "title": "Muhasebe yazılımınız için indirin",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Muhasebeciniz için",
+      "line": "Günde bir fatura, o programın kendi içe aktarma biçiminde. FreeAgent kullanıcıları: son dosyayı muhasebecinize verin.",
+      "qbHidden": "Satış vergisi ayarlıyken QuickBooks fatura içe aktaramaz. Muhasebeciniz için olan dosyayı kullanın veya QuickBooks bağlantısını Ayarlar bölümünden kurun.",
+      "rangeFrom": "Başlangıç",
+      "rangeTo": "Bitiş",
+      "help": {
+        "xero": "Xero’da Sales › Invoices › Import bölümüne gidin. İade faturaları aynı dosyadadır.",
+        "quickbooks": "QuickBooks’ta Yeni › Verileri içe aktar › Faturalar bölümüne gidin. Dosyada yalnızca günlük faturalar bulunur: iadeleri ve değişiklikleri muhasebeciniz için olan dosyaya bakarak elle girin.",
+        "sage": "Sage’de önce HATCHGRAB referanslı “HatchGrab daily sales” adlı bir müşteri oluşturun. Ardından dosyayı Satışlar › Hızlı girişler bölümünden içe aktarın."
+      },
+      "downloaded": "{n, plural, one {# gün indirildi} other {# gün indirildi}}",
+      "err": {
+        "noDays": "Bu tarihlerde henüz tamamlanmış satış günü yok.",
+        "tooLong": "Bir seferde en fazla bir yıl seçin.",
+        "qbTooMany": "QuickBooks bir seferde en fazla 100 gün içe aktarır. Daha kısa bir aralık seçin.",
+        "sageRate": "Sage, {rate} oranındaki satışları içe aktaramaz. Muhasebeciniz için olan dosyayı kullanın.",
+        "failed": "Dosya oluşturulamadı. Tekrar deneyin."
+      },
+      "part": {
+        "sales": "Yiyecek ve içecek satışları",
+        "delivery": "Teslimat ücretleri",
+        "tips": "Bahşişler",
+        "service": "Servis ücretleri"
+      },
+      "paid": "Ödeme: {list}",
+      "pay": {
+        "online": "online, kartla",
+        "cash": "yerinde, nakit",
+        "card": "yerinde, kartla",
+        "unmarked": "yerinde, işaretlenmemiş"
+      },
+      "col": {
+        "date": "Tarih",
+        "reference": "Referans",
+        "orders": "Sipariş sayısı",
+        "onlineOrders": "Online siparişler",
+        "walkupOrders": "Yerinde siparişler",
+        "currency": "Para birimi",
+        "grossSales": "Vergi dahil toplam",
+        "netSales": "Vergi hariç toplam",
+        "tax": "Vergi",
+        "delivery": "Teslimat ücretleri",
+        "tips": "Bahşişler",
+        "service": "Servis ücretleri",
+        "freeDishes": "Ücretsiz ödül ürünleri",
+        "freeDishValue": "Ücretsiz ödül ürünleri (menü fiyatı)",
+        "moneyOff": "İndirim ödülleri",
+        "promo": "Promosyon kodları",
+        "paidOnline": "Online kartla ödenen",
+        "paidCash": "Yerinde ödenen — nakit",
+        "paidCard": "Yerinde ödenen — kart",
+        "notMarked": "Yerinde ödenen — işaretlenmemiş",
+        "estimatedTax": "Tahmini vergi içerir",
+        "events": "Etkinlikler (sipariş · toplam)",
+        "adjReference": "Düzeltme referansı",
+        "adjType": "Düzeltme türü",
+        "adjNet": "Düzeltme (vergi hariç)",
+        "adjTax": "Düzeltme vergisi",
+        "adjTotal": "Düzeltme toplamı",
+        "adjOnline": "Düzeltme — online kart",
+        "adjCash": "Düzeltme — nakit",
+        "adjCard": "Düzeltme — kart",
+        "adjNotMarked": "Düzeltme — işaretlenmemiş",
+        "refundsToday": "Bu gün yapılan iadeler"
+      },
+      "rateCol": {
+        "net": "Vergi hariç ({rate})",
+        "tax": "Vergi ({rate})",
+        "adjNet": "Düzeltme, vergi hariç ({rate})",
+        "adjTax": "Düzeltme vergisi ({rate})"
+      },
+      "noRate": "vergisiz",
+      "yes": "Evet",
+      "noEvent": "Etkinlik yok",
+      "creditNote": "İade faturası",
+      "extraInvoice": "Ek fatura"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "HAZIR",
     "useBy": "son kullanma: {date}",
     "readyNoExpiry": "kullanıma hazır"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: satışlarınız {program} hesabınıza gönderilemedi",
+    "body": "Satış günü {day} için satışlarınız {program} hesabınıza gönderilemedi. Denemeye devam edeceğiz; satış noktasında yapmanız gereken bir şey yok.",
+    "check": "Sorun sürerse Yönetim › Ayarlar › Muhasebe bölümünden bağlantıyı kontrol edin.",
+    "cta": "Muhasebe ayarlarını aç",
+    "textLink": "Muhasebe ayarlarını aç: {url}"
   }
 }

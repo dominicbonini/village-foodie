@@ -187,5 +187,87 @@
     "goods": "재화",
     "total": "합계",
     "noRate": "{n, plural, one {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.} other {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.}}"
+  },
+  "accounting": {
+    "title": "회계 프로그램용 다운로드",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ 세무사용",
+    "line": "하루에 청구서 1건, 각 프로그램의 가져오기 형식으로 만듭니다. FreeAgent를 쓰신다면 마지막 파일을 세무사에게 전달하세요.",
+    "qbHidden": "QuickBooks에 판매세가 설정되어 있으면 청구서를 가져올 수 없습니다. 세무사용 파일을 쓰거나 설정에서 QuickBooks를 연결하세요.",
+    "rangeFrom": "시작일",
+    "rangeTo": "종료일",
+    "help": {
+      "xero": "Xero에서 Sales › Invoices › Import로 이동하세요. 크레딧 노트도 같은 파일에 들어 있습니다.",
+      "quickbooks": "QuickBooks에서 새로 만들기 › 데이터 가져오기 › 청구서로 이동하세요. 이 파일에는 일별 청구서만 들어 있습니다. 환불과 변경 사항은 세무사용 파일을 보고 직접 입력하세요.",
+      "sage": "Sage에서 먼저 참조 코드 HATCHGRAB으로 “HatchGrab daily sales”라는 고객을 만드세요. 그런 다음 판매 › 빠른 입력에서 파일을 가져오세요."
+    },
+    "downloaded": "{n, plural, other {#일 치 다운로드함}}",
+    "err": {
+      "noDays": "이 기간에는 아직 마감된 영업일이 없습니다.",
+      "tooLong": "한 번에 1년 이내로 선택하세요.",
+      "qbTooMany": "QuickBooks는 한 번에 최대 100일 치까지 가져올 수 있습니다. 기간을 줄여 주세요.",
+      "sageRate": "Sage에서는 {rate} 세율의 매출을 가져올 수 없습니다. 세무사용 파일을 사용하세요.",
+      "failed": "파일을 만들지 못했습니다. 다시 시도해 주세요."
+    },
+    "part": {
+      "sales": "음식 및 음료 매출",
+      "delivery": "배달비",
+      "tips": "팁",
+      "service": "서비스 수수료"
+    },
+    "paid": "결제: {list}",
+    "pay": {
+      "online": "온라인 카드 결제",
+      "cash": "현장 현금",
+      "card": "현장 카드",
+      "unmarked": "현장 결제, 미표시"
+    },
+    "col": {
+      "date": "날짜",
+      "reference": "참조 번호",
+      "orders": "주문 수",
+      "onlineOrders": "온라인 주문 수",
+      "walkupOrders": "현장 주문 수",
+      "currency": "통화",
+      "grossSales": "세금 포함 합계",
+      "netSales": "세전 합계",
+      "tax": "세액",
+      "delivery": "배달비",
+      "tips": "팁",
+      "service": "서비스 수수료",
+      "freeDishes": "무료 리워드 메뉴",
+      "freeDishValue": "무료 리워드 메뉴(메뉴 가격)",
+      "moneyOff": "금액 할인 리워드",
+      "promo": "프로모션 코드",
+      "paidOnline": "온라인 카드 결제",
+      "paidCash": "현장 결제 — 현금",
+      "paidCard": "현장 결제 — 카드",
+      "notMarked": "현장 결제 — 미표시",
+      "estimatedTax": "추정 세액 포함",
+      "events": "영업 일정(주문 수 · 합계)",
+      "adjReference": "조정 참조 번호",
+      "adjType": "조정 유형",
+      "adjNet": "조정 세전 금액",
+      "adjTax": "조정 세액",
+      "adjTotal": "조정 합계",
+      "adjOnline": "조정 — 온라인 카드",
+      "adjCash": "조정 — 현금",
+      "adjCard": "조정 — 카드",
+      "adjNotMarked": "조정 — 미표시",
+      "refundsToday": "당일 환불액"
+    },
+    "rateCol": {
+      "net": "세전 금액({rate})",
+      "tax": "세액({rate})",
+      "adjNet": "조정 세전 금액({rate})",
+      "adjTax": "조정 세액({rate})"
+    },
+    "noRate": "면세",
+    "yes": "예",
+    "noEvent": "영업 일정 없음",
+    "creditNote": "크레딧 노트",
+    "extraInvoice": "추가 청구서"
   }
 }

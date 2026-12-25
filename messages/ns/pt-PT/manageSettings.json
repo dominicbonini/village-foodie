@@ -9,7 +9,8 @@
     "qrCode": "Código QR",
     "autoReplies": "Respostas automáticas",
     "accountDeletion": "Eliminar conta",
-    "loyalty": "Fidelização"
+    "loyalty": "Fidelização",
+    "accounting": "Contabilidade"
   },
   "walkthrough": {
     "title": "É novo no HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Carimbo",
     "stampEmptyAlt": "Carimbo que falta",
     "saveFailed": "Não foi possível guardar o cartão de fidelização. Tente novamente."
+  },
+  "accounting": {
+    "title": "Contabilidade",
+    "badge": "Pro e Ilimitado",
+    "subtitle": "Todas as manhãs, as vendas do dia anterior seguem para o seu software de contabilidade como um único resumo diário. Não tem nada a fazer no food truck.",
+    "locked": "Disponível nos planos Pro e Ilimitado",
+    "lockedFiles": "Pode continuar a transferir ficheiros de importação para o Xero, o QuickBooks e o Sage em Relatórios.",
+    "connect": "Ligar {program}",
+    "connected": "✓ Ligado a {program} · {organisation}",
+    "lastSent": "Último envio: {when} · vendas de {day} · {amount} · {reference}",
+    "notSentYet": "Ainda nada enviado. Cada dia de venda concluído segue na manhã seguinte.",
+    "disconnect": "Desligar",
+    "disconnectConfirm": "Desligar {program}? Os dias já enviados ficam em {program}.",
+    "whereTitle": "PARA ONDE VAI CADA PARTE — escolhido para si; o seu contabilista pode alterar",
+    "row": {
+      "sales": "Vendas de comida e bebida",
+      "tax": "Sujeito a {tax}?",
+      "delivery": "Taxas de entrega",
+      "tips": "Gorjetas",
+      "online": "Pago online com cartão",
+      "cash": "Pago no food truck — numerário",
+      "card": "Pago no food truck — cartão",
+      "unmarked": "Pago no food truck — não indicado"
+    },
+    "taxNone": "Sem {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Escolher…",
+    "createForMe": "Criar por mim",
+    "created": "Contas criadas",
+    "createFailed": "Não foi possível criar as contas. Tente novamente.",
+    "drafts": "Enviar como rascunhos — verifique-os primeiro no {program}. Desative quando estiver satisfeito.",
+    "sendNow": "Enviar agora",
+    "sendNowDone": "{n, plural, one {# documento enviado} other {# documentos enviados}}",
+    "sendNowNothing": "Nada de novo para enviar",
+    "stripeNote": "Usa a ligação do próprio Stripe ao Xero ou ao QuickBooks? Associe as transferências do Stripe à «Conta transitória Stripe», e não a Vendas, ou as suas vendas serão contadas duas vezes. A pequena diferença são as comissões do Stripe.",
+    "failure": "Não foi possível enviar as vendas de {day}. Vamos continuar a tentar.",
+    "paused": "Escolha novamente a conta para {part}",
+    "pausedNote": "Até lá, o envio fica em pausa. Nada é enviado para outra conta em vez desta.",
+    "revoked": "O {program} já não está ligado. Ligue-o novamente para continuar a enviar.",
+    "stale": "Não foi possível contactar o {program} neste momento, por isso estas listas podem estar desatualizadas.",
+    "saved": "Guardado",
+    "saveFailed": "Não foi possível guardar. Tente novamente.",
+    "connectedToast": "Ligado a {program}",
+    "connectFailed": "Não foi possível ligar a {program}. Tente novamente.",
+    "accountName": {
+      "online": "Conta transitória Stripe",
+      "card": "Conta transitória TPA",
+      "cash": "Recebimentos em numerário",
+      "unmarked": "Recebimentos ao balcão",
+      "tips": "Gorjetas"
+    }
   }
 }

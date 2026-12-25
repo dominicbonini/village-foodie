@@ -4108,7 +4108,8 @@
       "qrCode": "QR-kood",
       "autoReplies": "Automaatvastused",
       "accountDeletion": "Konto kustutamine",
-      "loyalty": "Püsikliendid"
+      "loyalty": "Püsikliendid",
+      "accounting": "Raamatupidamine"
     },
     "walkthrough": {
       "title": "Esimest korda HatchGrabis?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Tempel",
       "stampEmptyAlt": "Puuduv tempel",
       "saveFailed": "Templikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+    },
+    "accounting": {
+      "title": "Raamatupidamine",
+      "badge": "Pro ja Piiramatu",
+      "subtitle": "Igal hommikul läheb eilne müük sinu raamatupidamistarkvarasse ühe päevakokkuvõttena. Kohapeal pole midagi vaja teha.",
+      "locked": "Saadaval paketis Pro ja Piiramatu",
+      "lockedFiles": "Xero, QuickBooksi ja Sage’i impordifaile saad endiselt alla laadida jaotises Aruanded.",
+      "connect": "Ühenda {program}",
+      "connected": "✓ Ühendatud: {program} · {organisation}",
+      "lastSent": "Viimati saadetud: {when} · müük {day} · {amount} · {reference}",
+      "notSentYet": "Veel pole midagi saadetud. Iga lõpetatud müügipäev läheb teele järgmisel hommikul.",
+      "disconnect": "Katkesta ühendus",
+      "disconnectConfirm": "Kas katkestada ühendus: {program}? Juba saadetud päevad jäävad programmi {program}.",
+      "whereTitle": "KUHU IGA OSA LÄHEB — valitud sinu eest; raamatupidaja saab neid muuta",
+      "row": {
+        "sales": "Toidu ja joogi müük",
+        "tax": "Kas oled {tax}-kohustuslane?",
+        "delivery": "Kojuveotasud",
+        "tips": "Jootraha",
+        "online": "Makstud veebis kaardiga",
+        "cash": "Makstud kohapeal — sularaha",
+        "card": "Makstud kohapeal — kaart",
+        "unmarked": "Makstud kohapeal — märkimata"
+      },
+      "taxNone": "{tax} puudub",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Vali…",
+      "createForMe": "Loo need minu eest",
+      "created": "Kontod loodud",
+      "createFailed": "Kontode loomine ebaõnnestus. Proovi uuesti.",
+      "drafts": "Saada mustanditena — kontrolli neid esmalt programmis {program}. Lülita välja, kui oled rahul.",
+      "sendNow": "Saada kohe",
+      "sendNowDone": "{n, plural, one {# dokument saadetud} other {# dokumenti saadetud}}",
+      "sendNowNothing": "Pole midagi uut saata",
+      "stripeNote": "Kas kasutad Stripe’i enda Xero või QuickBooksi liidest? Seo Stripe’i väljamaksed kontoga „Stripe’i vahekonto“, mitte müügiga, muidu loetakse müük kaks korda. Stripe’i tasud on see väike vahe.",
+      "failure": "{day} saatmine ebaõnnestus. Proovime edasi.",
+      "paused": "Vali konto uuesti: {part}",
+      "pausedNote": "Saatmine on seni peatatud. Midagi ei saadeta selle asemel teisele kontole.",
+      "revoked": "{program} pole enam ühendatud. Saatmise jätkamiseks ühenda uuesti.",
+      "stale": "{program} polnud praegu kättesaadav, seega võivad loendid olla aegunud.",
+      "saved": "Salvestatud",
+      "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti.",
+      "connectedToast": "Ühendatud: {program}",
+      "connectFailed": "Ühendamine ebaõnnestus: {program}. Proovi uuesti.",
+      "accountName": {
+        "online": "Stripe’i vahekonto",
+        "card": "Kaarditerminali vahekonto",
+        "cash": "Sularahamüük",
+        "unmarked": "Kohapealne müük",
+        "tips": "Jootraha"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Kaubad",
       "total": "Kokku",
       "noRate": "{n, plural, one {{count} tellimus ilma käibemaksumäärata ei ole arvestatud.} other {{count} tellimust ilma käibemaksumäärata ei ole arvestatud.}}"
+    },
+    "accounting": {
+      "title": "Laadi alla oma raamatupidamistarkvara jaoks",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Raamatupidajale",
+      "line": "Üks arve päevas, selle programmi enda impordivormingus. Kasutad FreeAgenti? Anna raamatupidajale viimane fail.",
+      "qbHidden": "QuickBooks ei saa arveid importida, kui müügimaks on seadistatud. Kasuta raamatupidaja faili või ühenda QuickBooks jaotises Seaded.",
+      "rangeFrom": "Alates",
+      "rangeTo": "Kuni",
+      "help": {
+        "xero": "Ava Xeros Sales › Invoices › Import. Kreeditarved on samas failis.",
+        "quickbooks": "Ava QuickBooksis Uus › Impordi andmed › Arved. Failis on ainult päevaarved: sisesta tagastused ja muudatused käsitsi raamatupidaja faili põhjal.",
+        "sage": "Loo Sage’is esmalt klient nimega „HatchGrab daily sales“ viitega HATCHGRAB. Seejärel impordi fail jaotises Müük › Kiirkanded."
+      },
+      "downloaded": "{n, plural, one {Alla laaditud # päev} other {Alla laaditud # päeva}}",
+      "err": {
+        "noDays": "Nendel kuupäevadel pole veel lõpetatud müügipäevi.",
+        "tooLong": "Vali korraga kuni üks aasta.",
+        "qbTooMany": "QuickBooks impordib korraga kuni 100 päeva. Vali lühem periood.",
+        "sageRate": "Sage ei saa importida müüki määraga {rate}. Kasuta raamatupidaja faili.",
+        "failed": "Faili ei õnnestunud luua. Proovi uuesti."
+      },
+      "part": {
+        "sales": "Toidu ja joogi müük",
+        "delivery": "Kojuveotasud",
+        "tips": "Jootraha",
+        "service": "Teenustasud"
+      },
+      "paid": "Makstud: {list}",
+      "pay": {
+        "online": "veebis kaardiga",
+        "cash": "kohapeal, sularaha",
+        "card": "kohapeal, kaart",
+        "unmarked": "kohapeal, märkimata"
+      },
+      "col": {
+        "date": "Kuupäev",
+        "reference": "Viide",
+        "orders": "Tellimused",
+        "onlineOrders": "Veebitellimused",
+        "walkupOrders": "Kohapealsed tellimused",
+        "currency": "Valuuta",
+        "grossSales": "Kokku koos km-ga",
+        "netSales": "Kokku ilma km-ta",
+        "tax": "Käibemaks",
+        "delivery": "Kojuveotasud",
+        "tips": "Jootraha",
+        "service": "Teenustasud",
+        "freeDishes": "Tasuta preemiaroad",
+        "freeDishValue": "Tasuta preemiaroad (menüühind)",
+        "moneyOff": "Rahalised preemiasoodustused",
+        "promo": "Sooduskoodid",
+        "paidOnline": "Makstud veebis kaardiga",
+        "paidCash": "Makstud kohapeal — sularaha",
+        "paidCard": "Makstud kohapeal — kaart",
+        "notMarked": "Makstud kohapeal — märkimata",
+        "estimatedTax": "Sisaldab hinnangulist käibemaksu",
+        "events": "Üritused (tellimused · kokku)",
+        "adjReference": "Korrigeerimise viide",
+        "adjType": "Korrigeerimise liik",
+        "adjNet": "Korrigeerimine ilma km-ta",
+        "adjTax": "Korrigeerimise käibemaks",
+        "adjTotal": "Korrigeerimine kokku",
+        "adjOnline": "Korrigeerimine — veebis kaardiga",
+        "adjCash": "Korrigeerimine — sularaha",
+        "adjCard": "Korrigeerimine — kaart",
+        "adjNotMarked": "Korrigeerimine — märkimata",
+        "refundsToday": "Sel päeval tehtud tagastused"
+      },
+      "rateCol": {
+        "net": "Ilma km-ta ({rate})",
+        "tax": "Käibemaks ({rate})",
+        "adjNet": "Korrigeerimine ilma km-ta ({rate})",
+        "adjTax": "Korrigeerimise käibemaks ({rate})"
+      },
+      "noRate": "maksuta",
+      "yes": "Jah",
+      "noEvent": "Üritus puudub",
+      "creditNote": "Kreeditarve",
+      "extraInvoice": "Lisaarve"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "VALMIS",
     "useBy": "kasuta kuni {date}",
     "readyNoExpiry": "kasutamiseks valmis"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: me ei saanud sinu müüki programmi {program} saata",
+    "body": "Me ei saanud sinu müüki ({day}) programmi {program} saata. Proovime edasi ja kohapeal pole midagi vaja teha.",
+    "check": "Kui see kordub, kontrolli ühendust jaotises Haldus › Seaded › Raamatupidamine.",
+    "cta": "Ava raamatupidamise seaded",
+    "textLink": "Ava raamatupidamise seaded: {url}"
   }
 }

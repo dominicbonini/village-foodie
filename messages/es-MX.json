@@ -595,6 +595,17 @@
       "icon": {
         "cake": "Pastel"
       }
+    },
+    "accounting": {
+      "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",
+      "createFailed": "No se pudieron crear las cuentas. Inténtalo de nuevo.",
+      "failure": "No se pudieron enviar las ventas del {day}. Lo seguiremos intentando.",
+      "stale": "No pudimos conectar con {program} en este momento, así que estas listas podrían no estar actualizadas.",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+      "connectFailed": "No se pudo conectar con {program}. Inténtalo de nuevo.",
+      "accountName": {
+        "card": "Cuenta puente terminal"
+      }
     }
   },
   "manageReports": {
@@ -638,6 +649,24 @@
         "rate": "Tasa de IVA"
       },
       "noRate": "{n, plural, one {{count} pedido sin tasa de IVA no está incluido.} other {{count} pedidos sin tasa de IVA no están incluidos.}}"
+    },
+    "accounting": {
+      "accountant": "⬇ Para tu contador",
+      "line": "Una factura por día, en el formato de importación de cada programa. Si usas FreeAgent, dale el último archivo a tu contador.",
+      "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usa el archivo para tu contador o conecta QuickBooks en Ajustes.",
+      "help": {
+        "xero": "En Xero, ve a Sales › Invoices › Import. Las notas de crédito van en el mismo archivo.",
+        "quickbooks": "En QuickBooks, ve a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: captura los reembolsos y los cambios a mano a partir del archivo para tu contador."
+      },
+      "err": {
+        "sageRate": "Sage no puede importar ventas al {rate}. Usa el archivo para tu contador.",
+        "failed": "No se pudo crear el archivo. Inténtalo de nuevo."
+      },
+      "col": {
+        "freeDishes": "Platillos gratis de premio",
+        "freeDishValue": "Platillos gratis de premio (precio del menú)"
+      },
+      "creditNote": "Nota de crédito"
     }
   },
   "socialPosts": {
@@ -1311,5 +1340,9 @@
   },
   "emailLoyalty": {
     "body": "Conseguiste: {reward}. Lo tendrás listo la próxima vez que pidas con este email."
+  },
+  "emailAccounting": {
+    "subject": "{truck}: no pudimos enviar tus ventas a {program}",
+    "body": "No pudimos enviar tus ventas del {day} a {program}. Lo seguiremos intentando y no tienes que hacer nada en el food truck."
   }
 }

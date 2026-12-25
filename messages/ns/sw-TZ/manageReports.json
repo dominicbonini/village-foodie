@@ -187,5 +187,87 @@
     "goods": "Bidhaa",
     "total": "Jumla",
     "noRate": "{n, plural, one {Oda {count} isiyo na kiwango cha VAT haijajumuishwa.} other {Oda {count} zisizo na kiwango cha VAT hazijajumuishwa.}}"
+  },
+  "accounting": {
+    "title": "Pakua kwa programu yako ya uhasibu",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Kwa mhasibu wako",
+    "line": "Ankara moja kwa kila siku, katika muundo wa kuingiza data wa programu hiyo. Watumiaji wa FreeAgent: mpe mhasibu wako faili la mwisho.",
+    "qbHidden": "QuickBooks haiwezi kuingiza ankara ikiwa kodi ya mauzo imewekwa. Tumia faili la mhasibu wako, au unganisha QuickBooks kwenye Mipangilio.",
+    "rangeFrom": "Kuanzia",
+    "rangeTo": "Hadi",
+    "help": {
+      "xero": "Kwenye Xero, nenda Sales › Invoices › Import. Hati za marejesho ziko kwenye faili hilo hilo.",
+      "quickbooks": "Kwenye QuickBooks, nenda New › Import data › Invoices. Faili lina ankara za kila siku pekee: weka marejesho ya pesa na mabadiliko kwa mkono kutoka kwenye faili la mhasibu wako.",
+      "sage": "Kwenye Sage, kwanza unda mteja anayeitwa “HatchGrab daily sales” mwenye kumbukumbu HATCHGRAB. Kisha ingiza faili chini ya Sales › Quick entries."
+    },
+    "downloaded": "{n, plural, one {Siku # imepakuliwa} other {Siku # zimepakuliwa}}",
+    "err": {
+      "noDays": "Bado hakuna siku za biashara zilizokamilika katika tarehe hizi.",
+      "tooLong": "Chagua mwaka mmoja au chini kwa wakati mmoja.",
+      "qbTooMany": "QuickBooks huingiza hadi siku 100 kwa wakati mmoja. Chagua kipindi kifupi zaidi.",
+      "sageRate": "Sage haiwezi kuingiza mauzo ya kiwango cha {rate}. Tumia faili la mhasibu wako.",
+      "failed": "Imeshindikana kutengeneza faili. Jaribu tena."
+    },
+    "part": {
+      "sales": "Mauzo ya vyakula na vinywaji",
+      "delivery": "Ada za usafirishaji",
+      "tips": "Bakshishi",
+      "service": "Ada za huduma"
+    },
+    "paid": "Malipo: {list}",
+    "pay": {
+      "online": "mtandaoni kwa kadi",
+      "cash": "papo hapo, taslimu",
+      "card": "papo hapo, kadi",
+      "unmarked": "papo hapo, haijawekwa alama"
+    },
+    "col": {
+      "date": "Tarehe",
+      "reference": "Kumbukumbu",
+      "orders": "Oda",
+      "onlineOrders": "Oda za mtandaoni",
+      "walkupOrders": "Oda za papo hapo",
+      "currency": "Sarafu",
+      "grossSales": "Jumla pamoja na kodi",
+      "netSales": "Jumla kabla ya kodi",
+      "tax": "Kodi",
+      "delivery": "Ada za usafirishaji",
+      "tips": "Bakshishi",
+      "service": "Ada za huduma",
+      "freeDishes": "Vyakula vya zawadi bila malipo",
+      "freeDishValue": "Vyakula vya zawadi bila malipo (bei ya menyu)",
+      "moneyOff": "Zawadi za punguzo",
+      "promo": "Misimbo ya ofa",
+      "paidOnline": "Imelipwa mtandaoni kwa kadi",
+      "paidCash": "Imelipwa papo hapo — taslimu",
+      "paidCard": "Imelipwa papo hapo — kadi",
+      "notMarked": "Imelipwa papo hapo — haijawekwa alama",
+      "estimatedTax": "Inajumuisha kodi iliyokadiriwa",
+      "events": "Matukio (oda · jumla)",
+      "adjReference": "Kumbukumbu ya marekebisho",
+      "adjType": "Aina ya marekebisho",
+      "adjNet": "Marekebisho kabla ya kodi",
+      "adjTax": "Kodi ya marekebisho",
+      "adjTotal": "Jumla ya marekebisho",
+      "adjOnline": "Marekebisho — mtandaoni kwa kadi",
+      "adjCash": "Marekebisho — taslimu",
+      "adjCard": "Marekebisho — kadi",
+      "adjNotMarked": "Marekebisho — haijawekwa alama",
+      "refundsToday": "Marejesho ya pesa ya siku hii"
+    },
+    "rateCol": {
+      "net": "Kabla ya kodi kwa {rate}",
+      "tax": "Kodi kwa {rate}",
+      "adjNet": "Marekebisho kabla ya kodi kwa {rate}",
+      "adjTax": "Kodi ya marekebisho kwa {rate}"
+    },
+    "noRate": "bila kodi",
+    "yes": "Ndiyo",
+    "noEvent": "Hakuna tukio",
+    "creditNote": "Hati ya marejesho",
+    "extraInvoice": "Ankara ya ziada"
   }
 }

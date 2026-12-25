@@ -1,0 +1,398 @@
+{
+ "pass": 98,
+ "fail": 0,
+ "results": [
+  {
+   "name": "390 not connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: \"Accounting\" + \"Pro and Unlimited\" badge + the subtitle",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: \"Connect Xero\" / \"Connect QuickBooks\" → the connect route",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: the Stripe note",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: the section says it is available (the jump-bar entry appears)",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 connected: \"✓ Connected to Xero · Pizza Kitchen Ltd\"",
+   "ok": true
+  },
+  {
+   "name": "390 connected: \"Last sent: 2 Dec, 05:04 · sales for Tue 1 Dec · £604.50 · HG-20261201-SALES\"",
+   "ok": true
+  },
+  {
+   "name": "390 connected: \"WHERE EACH PART GOES — picked for you; your accountant can change them\"",
+   "ok": true
+  },
+  {
+   "name": "390 connected: the eight rows in the brief's order, each a dropdown",
+   "ok": true
+  },
+  {
+   "name": "390 connected: the picks shown (200 · Sales, 610 · Stripe clearing, 20% (VAT on Income))",
+   "ok": true
+  },
+  {
+   "name": "390 connected: \"Create these for me\", the drafts switch (on), \"Send now\", \"Disconnect\"",
+   "ok": true
+  },
+  {
+   "name": "390 a new pick saves straight away (\"Saved\")",
+   "ok": true
+  },
+  {
+   "name": "390 the drafts switch saves (drafts: false)",
+   "ok": true
+  },
+  {
+   "name": "390 Send now: \"1 document sent\"",
+   "ok": true
+  },
+  {
+   "name": "390 connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 paused: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 paused: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 paused: \"Pick the account for Paid at the truck — cash again\" and the note",
+   "ok": true
+  },
+  {
+   "name": "390 paused: the cash row is marked, \"Send now\" is off",
+   "ok": true
+  },
+  {
+   "name": "390 paused: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 failure: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 failure: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 a day of failures: \"Couldn't send Tue 1 Dec. We'll keep trying.\"",
+   "ok": true
+  },
+  {
+   "name": "390 revoked: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 revoked: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 revoked: \"Xero is no longer connected. Connect again to keep sending.\" with the connect buttons",
+   "ok": true
+  },
+  {
+   "name": "390 quickbooks: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 quickbooks: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 QuickBooks: connected, no drafts switch (QuickBooks has no drafts), \"Nothing sent yet…\"",
+   "ok": true
+  },
+  {
+   "name": "390 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 Pay as you go: locked — \"Available on Pro and Unlimited\", the files line, no connect button",
+   "ok": true
+  },
+  {
+   "name": "390 reports: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 reports: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 reports: \"Download for your accounting software\" under the accountant card, the two existing buttons kept",
+   "ok": true
+  },
+  {
+   "name": "390 reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ For your accountant\"",
+   "ok": true
+  },
+  {
+   "name": "390 reports: the line \"One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.\"",
+   "ok": true
+  },
+  {
+   "name": "390 reports (GB): Sage's help line (the \"HatchGrab daily sales\" customer first)",
+   "ok": true
+  },
+  {
+   "name": "390 ⬇ Xero: the file downloads (hatchgrab-xero-…csv), \"Downloaded 3 days\" and Xero's import help",
+   "ok": true
+  },
+  {
+   "name": "390 reports after download: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 reports after download: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 reports: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 reports US: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 reports US: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: \"Accounting\" + \"Pro and Unlimited\" badge + the subtitle",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: \"Connect Xero\" / \"Connect QuickBooks\" → the connect route",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: the Stripe note",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: the section says it is available (the jump-bar entry appears)",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: \"✓ Connected to Xero · Pizza Kitchen Ltd\"",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: \"Last sent: 2 Dec, 05:04 · sales for Tue 1 Dec · £604.50 · HG-20261201-SALES\"",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: \"WHERE EACH PART GOES — picked for you; your accountant can change them\"",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: the eight rows in the brief's order, each a dropdown",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: the picks shown (200 · Sales, 610 · Stripe clearing, 20% (VAT on Income))",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: \"Create these for me\", the drafts switch (on), \"Send now\", \"Disconnect\"",
+   "ok": true
+  },
+  {
+   "name": "1280 a new pick saves straight away (\"Saved\")",
+   "ok": true
+  },
+  {
+   "name": "1280 the drafts switch saves (drafts: false)",
+   "ok": true
+  },
+  {
+   "name": "1280 Send now: \"1 document sent\"",
+   "ok": true
+  },
+  {
+   "name": "1280 connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 paused: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 paused: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 paused: \"Pick the account for Paid at the truck — cash again\" and the note",
+   "ok": true
+  },
+  {
+   "name": "1280 paused: the cash row is marked, \"Send now\" is off",
+   "ok": true
+  },
+  {
+   "name": "1280 paused: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 failure: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 failure: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 a day of failures: \"Couldn't send Tue 1 Dec. We'll keep trying.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 revoked: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 revoked: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 revoked: \"Xero is no longer connected. Connect again to keep sending.\" with the connect buttons",
+   "ok": true
+  },
+  {
+   "name": "1280 quickbooks: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 quickbooks: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 QuickBooks: connected, no drafts switch (QuickBooks has no drafts), \"Nothing sent yet…\"",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 Pay as you go: locked — \"Available on Pro and Unlimited\", the files line, no connect button",
+   "ok": true
+  },
+  {
+   "name": "1280 reports: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 reports: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 reports: \"Download for your accounting software\" under the accountant card, the two existing buttons kept",
+   "ok": true
+  },
+  {
+   "name": "1280 reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ For your accountant\"",
+   "ok": true
+  },
+  {
+   "name": "1280 reports: the line \"One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 reports (GB): Sage's help line (the \"HatchGrab daily sales\" customer first)",
+   "ok": true
+  },
+  {
+   "name": "1280 ⬇ Xero: the file downloads (hatchgrab-xero-…csv), \"Downloaded 3 days\" and Xero's import help",
+   "ok": true
+  },
+  {
+   "name": "1280 reports after download: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 reports after download: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 reports: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 reports US: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 reports US: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
+   "ok": true
+  }
+ ]
+}

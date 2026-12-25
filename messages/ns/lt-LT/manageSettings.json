@@ -9,7 +9,8 @@
     "qrCode": "QR kodas",
     "autoReplies": "Automatiniai atsakymai",
     "accountDeletion": "Paskyros ištrynimas",
-    "loyalty": "Lojalumas"
+    "loyalty": "Lojalumas",
+    "accounting": "Apskaita"
   },
   "walkthrough": {
     "title": "Pirmą kartą naudojatės HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Antspaudas",
     "stampEmptyAlt": "Dar negautas antspaudas",
     "saveFailed": "Nepavyko išsaugoti antspaudų kortelės. Bandykite dar kartą."
+  },
+  "accounting": {
+    "title": "Apskaita",
+    "badge": "Pro ir Neribotas",
+    "subtitle": "Kiekvieną rytą vakarykščiai pardavimai siunčiami į jūsų apskaitos programą kaip viena dienos suvestinė. Vietoje nieko daryti nereikia.",
+    "locked": "Prieinama planuose Pro ir Neribotas",
+    "lockedFiles": "Xero, QuickBooks ir Sage importo failus vis tiek galite atsisiųsti skiltyje Ataskaitos.",
+    "connect": "Prijungti {program}",
+    "connected": "✓ Prijungta prie {program} · {organisation}",
+    "lastSent": "Paskutinį kartą išsiųsta: {when} · pardavimai už {day} · {amount} · {reference}",
+    "notSentYet": "Dar nieko neišsiųsta. Kiekviena baigta prekybos diena išsiunčiama kitą rytą.",
+    "disconnect": "Atjungti",
+    "disconnectConfirm": "Atjungti {program}? Jau išsiųstos dienos liks programoje {program}.",
+    "whereTitle": "KUR PATENKA KIEKVIENA DALIS — parinkta už jus; buhalteris gali tai pakeisti",
+    "row": {
+      "sales": "Maisto ir gėrimų pardavimai",
+      "tax": "Esate {tax} mokėtojas?",
+      "delivery": "Pristatymo mokesčiai",
+      "tips": "Arbatpinigiai",
+      "online": "Apmokėta internetu kortele",
+      "cash": "Apmokėta vietoje — grynaisiais",
+      "card": "Apmokėta vietoje — kortele",
+      "unmarked": "Apmokėta vietoje — nepažymėta"
+    },
+    "taxNone": "Be {tax}",
+    "taxZero": "{tax} 0 %",
+    "taxRate": "{tax} {rate}",
+    "choose": "Pasirinkite…",
+    "createForMe": "Sukurti juos už mane",
+    "created": "Sąskaitos sukurtos",
+    "createFailed": "Nepavyko sukurti sąskaitų. Bandykite dar kartą.",
+    "drafts": "Siųsti kaip juodraščius — pirmiausia patikrinkite juos programoje {program}. Išjunkite, kai viskas bus tvarkoje.",
+    "sendNow": "Siųsti dabar",
+    "sendNowDone": "{n, plural, one {Išsiųstas # dokumentas} few {Išsiųsti # dokumentai} many {Išsiųsta # dokumento} other {Išsiųsta # dokumentų}}",
+    "sendNowNothing": "Nėra nieko naujo siųsti",
+    "stripeNote": "Naudojate paties Stripe sąsają su Xero ar QuickBooks? Stripe išmokas susiekite su sąskaita „Stripe tarpinė sąskaita“, o ne su pardavimais, kitaip pardavimai bus įskaičiuoti du kartus. Stripe mokesčiai ir yra tas nedidelis skirtumas.",
+    "failure": "Nepavyko išsiųsti {day}. Bandysime toliau.",
+    "paused": "Iš naujo pasirinkite sąskaitą: {part}",
+    "pausedNote": "Iki tol siuntimas pristabdytas. Į kitą sąskaitą vietoj jos nieko nesiunčiama.",
+    "revoked": "{program} nebeprijungta. Prijunkite iš naujo, kad siuntimas tęstųsi.",
+    "stale": "Šiuo metu nepavyko pasiekti {program}, todėl sąrašai gali būti pasenę.",
+    "saved": "Išsaugota",
+    "saveFailed": "Nepavyko išsaugoti. Bandykite dar kartą.",
+    "connectedToast": "Prijungta prie {program}",
+    "connectFailed": "Nepavyko prisijungti prie {program}. Bandykite dar kartą.",
+    "accountName": {
+      "online": "Stripe tarpinė sąskaita",
+      "card": "Kortelių terminalo tarpinė sąskaita",
+      "cash": "Grynųjų pinigų pajamos",
+      "unmarked": "Pajamos vietoje",
+      "tips": "Arbatpinigiai"
+    }
   }
 }

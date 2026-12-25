@@ -9,7 +9,8 @@
     "qrCode": "QR-kod",
     "autoReplies": "Avtojavoblar",
     "accountDeletion": "Hisobni oʻchirish",
-    "loyalty": "Sodiqlik"
+    "loyalty": "Sodiqlik",
+    "accounting": "Buxgalteriya"
   },
   "walkthrough": {
     "title": "HatchGrab bilan endi tanishyapsizmi?",
@@ -339,5 +340,57 @@
     "stampAlt": "Muhr",
     "stampEmptyAlt": "Qolgan muhr",
     "saveFailed": "Sodiqlik kartasini saqlab boʻlmadi. Qaytadan urinib koʻring."
+  },
+  "accounting": {
+    "title": "Buxgalteriya",
+    "badge": "Pro va Cheksiz",
+    "subtitle": "Har kuni ertalab kechagi savdo buxgalteriya dasturingizga bitta kunlik xulosa sifatida yuboriladi. Joyida hech narsa qilish shart emas.",
+    "locked": "Pro va Cheksiz tariflarida mavjud",
+    "lockedFiles": "Xero, QuickBooks va Sage uchun import fayllarini Hisobotlar boʻlimidan baribir yuklab olishingiz mumkin.",
+    "connect": "{program}ni ulash",
+    "connected": "✓ {program} ulangan · {organisation}",
+    "lastSent": "Oxirgi yuborilgan: {when} · {day} savdosi · {amount} · {reference}",
+    "notSentYet": "Hali hech narsa yuborilmagan. Har bir yakunlangan savdo kuni ertasi kuni ertalab yuboriladi.",
+    "disconnect": "Uzish",
+    "disconnectConfirm": "{program} uzilsinmi? Yuborib boʻlingan kunlar {program}da qoladi.",
+    "whereTitle": "HAR BIR QISM QAYERGA BORADI — SIZ UCHUN TANLANGAN; BUXGALTERINGIZ ULARNI OʻZGARTIRISHI MUMKIN",
+    "row": {
+      "sales": "Taom va ichimlik savdosi",
+      "tax": "{tax} toʻlovchisi sifatida roʻyxatdan oʻtganmisiz?",
+      "delivery": "Yetkazib berish haqi",
+      "tips": "Choychaqa",
+      "online": "Onlayn karta bilan toʻlangan",
+      "cash": "Oyna oldida toʻlangan — naqd",
+      "card": "Oyna oldida toʻlangan — karta",
+      "unmarked": "Oyna oldida toʻlangan — belgilanmagan"
+    },
+    "taxNone": "{tax} yoʻq",
+    "taxZero": "0% {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Tanlang…",
+    "createForMe": "Ularni avtomatik yaratish",
+    "created": "Hisoblar yaratildi",
+    "createFailed": "Hisoblarni yaratib boʻlmadi. Qayta urinib koʻring.",
+    "drafts": "Qoralama sifatida yuborish — avval ularni {program}da tekshiring. Hammasi joyida boʻlsa, oʻchiring.",
+    "sendNow": "Hozir yuborish",
+    "sendNowDone": "{n, plural, one {# hujjat yuborildi} other {# hujjat yuborildi}}",
+    "sendNowNothing": "Yuboriladigan yangi narsa yoʻq",
+    "stripeNote": "Stripe’ning Xero yoki QuickBooks bilan oʻz integratsiyasidan foydalanasizmi? Stripe toʻlovlarini Savdo bilan emas, “Stripe tranzit hisobi” bilan solishtiring, aks holda savdongiz ikki marta hisoblanadi. Kichik farq — Stripe komissiyalari.",
+    "failure": "{day} savdosini yuborib boʻlmadi. Urinishda davom etamiz.",
+    "paused": "Ushbu qism uchun hisobni qayta tanlang: {part}",
+    "pausedNote": "Shungacha yuborish toʻxtatilgan. Uning oʻrniga boshqa hisobga hech narsa yuborilmaydi.",
+    "revoked": "{program} endi ulanmagan. Yuborishni davom ettirish uchun qayta ulang.",
+    "stale": "Hozir {program} bilan bogʻlanib boʻlmadi, shuning uchun bu roʻyxatlar eskirgan boʻlishi mumkin.",
+    "saved": "Saqlandi",
+    "saveFailed": "Saqlab boʻlmadi. Qayta urinib koʻring.",
+    "connectedToast": "{program} ulandi",
+    "connectFailed": "{program} bilan ulanib boʻlmadi. Qayta urinib koʻring.",
+    "accountName": {
+      "online": "Stripe tranzit hisobi",
+      "card": "POS-terminal tranzit hisobi",
+      "cash": "Naqd tushum",
+      "unmarked": "Oyna oldidagi tushum",
+      "tips": "Choychaqa"
+    }
   }
 }

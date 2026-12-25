@@ -9,7 +9,8 @@
     "qrCode": "QR kods",
     "autoReplies": "Automātiskās atbildes",
     "accountDeletion": "Konta dzēšana",
-    "loyalty": "Lojalitāte"
+    "loyalty": "Lojalitāte",
+    "accounting": "Grāmatvedība"
   },
   "walkthrough": {
     "title": "Pirmo reizi HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Zīmogs",
     "stampEmptyAlt": "Vēl nesaņemts zīmogs",
     "saveFailed": "Zīmogu karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+  },
+  "accounting": {
+    "title": "Grāmatvedība",
+    "badge": "Pro un Neierobežots",
+    "subtitle": "Katru rītu vakardienas pārdošana tiek nosūtīta uz jūsu grāmatvedības programmu kā viens dienas kopsavilkums. Uz vietas nekas nav jādara.",
+    "locked": "Pieejams plānos “Pro” un “Neierobežots”",
+    "lockedFiles": "Xero, QuickBooks un Sage importa failus joprojām varat lejupielādēt sadaļā Atskaites.",
+    "connect": "Savienot ar {program}",
+    "connected": "✓ Savienots ar {program} · {organisation}",
+    "lastSent": "Pēdējoreiz nosūtīts: {when} · pārdošana par {day} · {amount} · {reference}",
+    "notSentYet": "Vēl nekas nav nosūtīts. Katra pabeigtā tirdzniecības diena tiek nosūtīta nākamajā rītā.",
+    "disconnect": "Atvienot",
+    "disconnectConfirm": "Atvienot {program}? Jau nosūtītās dienas paliks programmā {program}.",
+    "whereTitle": "KUR NONĀK KATRA DAĻA — izvēlēts jūsu vietā; grāmatvedis to var mainīt",
+    "row": {
+      "sales": "Ēdienu un dzērienu pārdošana",
+      "tax": "Reģistrēts {tax} maksātājs?",
+      "delivery": "Piegādes maksa",
+      "tips": "Dzeramnauda",
+      "online": "Samaksāts tiešsaistē ar karti",
+      "cash": "Samaksāts uz vietas — skaidrā naudā",
+      "card": "Samaksāts uz vietas — ar karti",
+      "unmarked": "Samaksāts uz vietas — nav atzīmēts"
+    },
+    "taxNone": "Bez {tax}",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "Izvēlieties…",
+    "createForMe": "Izveidot tos manā vietā",
+    "created": "Konti izveidoti",
+    "createFailed": "Neizdevās izveidot kontus. Mēģiniet vēlreiz.",
+    "drafts": "Sūtīt kā melnrakstus — vispirms pārbaudiet tos programmā {program}. Izslēdziet, kad viss ir kārtībā.",
+    "sendNow": "Sūtīt tagad",
+    "sendNowDone": "{n, plural, zero {Nosūtīti # dokumenti} one {Nosūtīts # dokuments} other {Nosūtīti # dokumenti}}",
+    "sendNowNothing": "Nav nekā jauna, ko sūtīt",
+    "stripeNote": "Izmantojat paša Stripe savienojumu ar Xero vai QuickBooks? Sasaistiet Stripe izmaksas ar kontu “Stripe starpkonts”, nevis ar pārdošanu, citādi pārdošana tiks ieskaitīta divreiz. Stripe komisijas maksas ir šī nelielā starpība.",
+    "failure": "Neizdevās nosūtīt {day}. Mēģināsim vēl.",
+    "paused": "Vēlreiz izvēlieties kontu: {part}",
+    "pausedNote": "Līdz tam sūtīšana ir apturēta. Nekas netiek sūtīts uz citu kontu tā vietā.",
+    "revoked": "{program} vairs nav savienots. Savienojiet vēlreiz, lai turpinātu sūtīšanu.",
+    "stale": "Pašlaik nevarēja sazināties ar {program}, tāpēc saraksti var būt novecojuši.",
+    "saved": "Saglabāts",
+    "saveFailed": "Neizdevās saglabāt. Mēģiniet vēlreiz.",
+    "connectedToast": "Savienots ar {program}",
+    "connectFailed": "Neizdevās savienot ar {program}. Mēģiniet vēlreiz.",
+    "accountName": {
+      "online": "Stripe starpkonts",
+      "card": "Karšu termināļa starpkonts",
+      "cash": "Skaidras naudas ieņēmumi",
+      "unmarked": "Ieņēmumi uz vietas",
+      "tips": "Dzeramnauda"
+    }
   }
 }

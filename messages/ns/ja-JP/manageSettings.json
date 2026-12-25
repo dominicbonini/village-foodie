@@ -9,7 +9,8 @@
     "qrCode": "QRコード",
     "autoReplies": "自動返信",
     "accountDeletion": "アカウントの削除",
-    "loyalty": "ロイヤルティ"
+    "loyalty": "ロイヤルティ",
+    "accounting": "会計"
   },
   "walkthrough": {
     "title": "HatchGrabは初めてですか？",
@@ -339,5 +340,57 @@
     "stampAlt": "スタンプ",
     "stampEmptyAlt": "未獲得のスタンプ",
     "saveFailed": "スタンプカードを保存できませんでした。もう一度お試しください。"
+  },
+  "accounting": {
+    "title": "会計",
+    "badge": "Proと無制限",
+    "subtitle": "毎朝、前日の売上を1日分のまとめとして会計ソフトに送ります。キッチンカーでの作業は不要です。",
+    "locked": "Proと無制限プランでご利用いただけます",
+    "lockedFiles": "Xero、QuickBooks、Sage用のインポートファイルは、引き続き「レポート」からダウンロードできます。",
+    "connect": "{program}と接続",
+    "connected": "✓ {program}に接続済み · {organisation}",
+    "lastSent": "前回の送信：{when} · {day}の売上 · {amount} · {reference}",
+    "notSentYet": "まだ何も送信していません。営業日が終わると、翌朝に送信します。",
+    "disconnect": "接続を解除",
+    "disconnectConfirm": "{program}との接続を解除しますか？送信済みの日の記録は{program}に残ります。",
+    "whereTitle": "各項目の記帳先 — 自動で選んであります。税理士が変更できます",
+    "row": {
+      "sales": "飲食の売上",
+      "tax": "{tax}の課税事業者ですか？",
+      "delivery": "配達料",
+      "tips": "チップ",
+      "online": "オンラインカード決済",
+      "cash": "店頭 — 現金",
+      "card": "店頭 — カード",
+      "unmarked": "店頭 — 未記録"
+    },
+    "taxNone": "{tax}なし",
+    "taxZero": "{tax} 0%",
+    "taxRate": "{tax} {rate}",
+    "choose": "選択…",
+    "createForMe": "これらの勘定科目を作成",
+    "created": "勘定科目を作成しました",
+    "createFailed": "勘定科目を作成できませんでした。もう一度お試しください。",
+    "drafts": "下書きとして送信 — まず{program}で確認してください。問題なければオフにしてください。",
+    "sendNow": "今すぐ送信",
+    "sendNowDone": "{n, plural, other {#件の書類を送信しました}}",
+    "sendNowNothing": "新たに送信するものはありません",
+    "stripeNote": "StripeのXero連携やQuickBooks連携もお使いですか？Stripeからの入金は「売上」ではなく「Stripe決済仮勘定」と照合してください。そうしないと売上が二重に計上されます。わずかな差額はStripeの手数料です。",
+    "failure": "{day}分を送信できませんでした。引き続き再送を試みます。",
+    "paused": "{part}の勘定科目をもう一度選んでください",
+    "pausedNote": "それまで送信は一時停止します。別の勘定科目に送られることはありません。",
+    "revoked": "{program}との接続が切れています。送信を続けるには、もう一度接続してください。",
+    "stale": "{program}に接続できなかったため、一覧が最新でない可能性があります。",
+    "saved": "保存しました",
+    "saveFailed": "保存できませんでした。もう一度お試しください。",
+    "connectedToast": "{program}に接続しました",
+    "connectFailed": "{program}に接続できませんでした。もう一度お試しください。",
+    "accountName": {
+      "online": "Stripe決済仮勘定",
+      "card": "カード端末仮勘定",
+      "cash": "現金売上",
+      "unmarked": "店頭売上",
+      "tips": "チップ"
+    }
   }
 }

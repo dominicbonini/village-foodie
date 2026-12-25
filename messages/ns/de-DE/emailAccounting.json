@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: Wir konnten Ihre Umsätze nicht an {program} senden",
+  "body": "Wir konnten Ihre Umsätze vom {day} nicht an {program} senden. Wir versuchen es weiter – am Truck ist nichts zu tun.",
+  "check": "Wenn das immer wieder passiert, prüfen Sie die Verbindung unter Verwaltung › Einstellungen › Buchhaltung.",
+  "cta": "Buchhaltungseinstellungen öffnen",
+  "textLink": "Buchhaltungseinstellungen öffnen: {url}"
+}

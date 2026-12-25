@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: we konden je verkoop niet naar {program} sturen",
+  "body": "We konden je verkoop van {day} niet naar {program} sturen. We blijven het proberen en bij de truck hoef je niets te doen.",
+  "check": "Blijft dit gebeuren? Controleer dan de koppeling in Beheren › Instellingen › Boekhouding.",
+  "cta": "Boekhoudinstellingen openen",
+  "textLink": "Boekhoudinstellingen openen: {url}"
+}

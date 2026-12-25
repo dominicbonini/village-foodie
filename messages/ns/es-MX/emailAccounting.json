@@ -1,0 +1,4 @@
+{
+  "subject": "{truck}: no pudimos enviar tus ventas a {program}",
+  "body": "No pudimos enviar tus ventas del {day} a {program}. Lo seguiremos intentando y no tienes que hacer nada en el food truck."
+}

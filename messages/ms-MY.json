@@ -4108,7 +4108,8 @@
       "qrCode": "Kod QR",
       "autoReplies": "Balasan automatik",
       "accountDeletion": "Pemadaman akaun",
-      "loyalty": "Kesetiaan"
+      "loyalty": "Kesetiaan",
+      "accounting": "Perakaunan"
     },
     "walkthrough": {
       "title": "Baru menggunakan HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Cop",
       "stampEmptyAlt": "Cop belum dikumpul",
       "saveFailed": "Tidak dapat menyimpan kad cop. Sila cuba lagi."
+    },
+    "accounting": {
+      "title": "Perakaunan",
+      "badge": "Pro dan Tanpa had",
+      "subtitle": "Setiap pagi, jualan semalam dihantar ke perisian perakaunan anda sebagai satu ringkasan harian. Tiada apa-apa yang perlu dibuat di trak.",
+      "locked": "Tersedia dalam pelan Pro dan Tanpa had",
+      "lockedFiles": "Anda masih boleh memuat turun fail import untuk Xero, QuickBooks dan Sage dalam Laporan.",
+      "connect": "Sambungkan {program}",
+      "connected": "✓ Disambungkan ke {program} · {organisation}",
+      "lastSent": "Terakhir dihantar: {when} · jualan bagi {day} · {amount} · {reference}",
+      "notSentYet": "Belum ada apa-apa dihantar. Setiap hari berniaga yang selesai dihantar pada pagi berikutnya.",
+      "disconnect": "Putuskan sambungan",
+      "disconnectConfirm": "Putuskan sambungan {program}? Hari yang sudah dihantar kekal dalam {program}.",
+      "whereTitle": "KE MANA SETIAP BAHAGIAN DIREKODKAN — DIPILIH UNTUK ANDA; AKAUNTAN ANDA BOLEH MENUKARNYA",
+      "row": {
+        "sales": "Jualan makanan dan minuman",
+        "tax": "Berdaftar untuk {tax}?",
+        "delivery": "Caj penghantaran",
+        "tips": "Tip",
+        "online": "Dibayar dengan kad dalam talian",
+        "cash": "Dibayar di trak — tunai",
+        "card": "Dibayar di trak — kad",
+        "unmarked": "Dibayar di trak — tidak ditanda"
+      },
+      "taxNone": "Tiada {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Pilih…",
+      "createForMe": "Ciptakan akaun ini untuk saya",
+      "created": "Akaun dicipta",
+      "createFailed": "Akaun tidak dapat dicipta. Cuba lagi.",
+      "drafts": "Hantar sebagai draf — semak dahulu dalam {program}. Matikan apabila anda berpuas hati.",
+      "sendNow": "Hantar sekarang",
+      "sendNowDone": "{n, plural, other {# dokumen dihantar}}",
+      "sendNowNothing": "Tiada yang baharu untuk dihantar",
+      "stripeNote": "Menggunakan suapan Xero atau QuickBooks Stripe sendiri? Padankan pembayaran keluar Stripe anda dengan “Penjelasan Stripe”, bukan dengan Jualan, atau jualan anda dikira dua kali. Perbezaan kecil itu ialah yuran Stripe.",
+      "failure": "Tidak dapat menghantar {day}. Kami akan terus mencuba.",
+      "paused": "Pilih semula akaun untuk {part}",
+      "pausedNote": "Penghantaran dijeda sehingga itu. Tiada apa-apa dihantar ke akaun lain sebagai ganti.",
+      "revoked": "{program} tidak lagi disambungkan. Sambung semula untuk terus menghantar.",
+      "stale": "Tidak dapat menghubungi {program} sebentar tadi, jadi senarai ini mungkin tidak terkini.",
+      "saved": "Disimpan",
+      "saveFailed": "Tidak dapat menyimpan. Cuba lagi.",
+      "connectedToast": "Disambungkan ke {program}",
+      "connectFailed": "Tidak dapat menyambung ke {program}. Cuba lagi.",
+      "accountName": {
+        "online": "Penjelasan Stripe",
+        "card": "Penjelasan terminal kad",
+        "cash": "Terimaan tunai",
+        "unmarked": "Terimaan walk-in",
+        "tips": "Tip"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Barangan",
       "total": "Jumlah",
       "noRate": "{n, plural, other {{count} pesanan tanpa kadar cukai tidak dimasukkan.}}"
+    },
+    "accounting": {
+      "title": "Muat turun untuk perisian perakaunan anda",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Untuk akauntan anda",
+      "line": "Satu invois sehari, dalam format import program itu sendiri. Pengguna FreeAgent: berikan fail terakhir kepada akauntan anda.",
+      "qbHidden": "QuickBooks tidak boleh mengimport invois apabila cukai jualan telah ditetapkan. Gunakan fail untuk akauntan anda, atau sambungkan QuickBooks dalam Tetapan.",
+      "rangeFrom": "Dari",
+      "rangeTo": "Hingga",
+      "help": {
+        "xero": "Dalam Xero, pergi ke Sales › Invoices › Import. Nota kredit ada dalam fail yang sama.",
+        "quickbooks": "Dalam QuickBooks, pergi ke Baharu › Import data › Invois. Fail ini mengandungi invois harian sahaja: masukkan bayaran balik dan perubahan secara manual berdasarkan fail untuk akauntan anda.",
+        "sage": "Dalam Sage, cipta dahulu pelanggan bernama “HatchGrab daily sales” dengan rujukan HATCHGRAB. Kemudian import fail di bawah Jualan › Entri pantas."
+      },
+      "downloaded": "{n, plural, other {# hari dimuat turun}}",
+      "err": {
+        "noDays": "Belum ada hari berniaga yang selesai dalam tarikh ini.",
+        "tooLong": "Pilih tempoh setahun atau kurang pada satu masa.",
+        "qbTooMany": "QuickBooks mengimport sehingga 100 hari pada satu masa. Pilih julat yang lebih pendek.",
+        "sageRate": "Sage tidak boleh mengimport jualan pada kadar {rate}. Gunakan fail untuk akauntan anda.",
+        "failed": "Fail tidak dapat dibuat. Cuba lagi."
+      },
+      "part": {
+        "sales": "Jualan makanan dan minuman",
+        "delivery": "Caj penghantaran",
+        "tips": "Tip",
+        "service": "Caj perkhidmatan"
+      },
+      "paid": "Dibayar: {list}",
+      "pay": {
+        "online": "kad dalam talian",
+        "cash": "di trak, tunai",
+        "card": "di trak, kad",
+        "unmarked": "di trak, tidak ditanda"
+      },
+      "col": {
+        "date": "Tarikh",
+        "reference": "Rujukan",
+        "orders": "Pesanan",
+        "onlineOrders": "Pesanan dalam talian",
+        "walkupOrders": "Pesanan walk-in",
+        "currency": "Mata wang",
+        "grossSales": "Jumlah termasuk cukai",
+        "netSales": "Jumlah sebelum cukai",
+        "tax": "Cukai",
+        "delivery": "Caj penghantaran",
+        "tips": "Tip",
+        "service": "Caj perkhidmatan",
+        "freeDishes": "Hidangan ganjaran percuma",
+        "freeDishValue": "Hidangan ganjaran percuma (harga menu)",
+        "moneyOff": "Ganjaran potongan harga",
+        "promo": "Kod promo",
+        "paidOnline": "Dibayar dengan kad dalam talian",
+        "paidCash": "Dibayar di trak — tunai",
+        "paidCard": "Dibayar di trak — kad",
+        "notMarked": "Dibayar di trak — tidak ditanda",
+        "estimatedTax": "Termasuk anggaran cukai",
+        "events": "Acara (pesanan · jumlah)",
+        "adjReference": "Rujukan pelarasan",
+        "adjType": "Jenis pelarasan",
+        "adjNet": "Pelarasan sebelum cukai",
+        "adjTax": "Cukai pelarasan",
+        "adjTotal": "Jumlah pelarasan",
+        "adjOnline": "Pelarasan — kad dalam talian",
+        "adjCash": "Pelarasan — tunai",
+        "adjCard": "Pelarasan — kad",
+        "adjNotMarked": "Pelarasan — tidak ditanda",
+        "refundsToday": "Bayaran balik pada hari ini"
+      },
+      "rateCol": {
+        "net": "Sebelum cukai pada {rate}",
+        "tax": "Cukai pada {rate}",
+        "adjNet": "Pelarasan sebelum cukai pada {rate}",
+        "adjTax": "Cukai pelarasan pada {rate}"
+      },
+      "noRate": "tiada cukai",
+      "yes": "Ya",
+      "noEvent": "Tiada acara",
+      "creditNote": "Nota kredit",
+      "extraInvoice": "Invois tambahan"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "SEDIA",
     "useBy": "guna sehingga {date}",
     "readyNoExpiry": "sedia digunakan"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: kami tidak dapat menghantar jualan anda ke {program}",
+    "body": "Kami tidak dapat menghantar jualan anda bagi {day} ke {program}. Kami akan terus mencuba, dan tiada apa-apa yang perlu dibuat di trak.",
+    "check": "Jika ia berterusan, semak sambungan dalam Urus › Tetapan › Perakaunan.",
+    "cta": "Buka tetapan Perakaunan",
+    "textLink": "Buka tetapan Perakaunan: {url}"
   }
 }

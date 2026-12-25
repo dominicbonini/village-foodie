@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nismo mogli poslati vašu prodaju u {program}",
+  "body": "Nismo mogli poslati vašu prodaju za {day} u program {program}. Nastavit ćemo pokušavati, a na food trucku ne morate ništa raditi.",
+  "check": "Ako se to nastavi događati, provjerite vezu u Upravljanje › Postavke › Računovodstvo.",
+  "cta": "Otvori postavke računovodstva",
+  "textLink": "Otvori postavke računovodstva: {url}"
+}

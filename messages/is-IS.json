@@ -4108,7 +4108,8 @@
       "qrCode": "QR-kóði",
       "autoReplies": "Sjálfvirk svör",
       "accountDeletion": "Eyðing aðgangs",
-      "loyalty": "Vildarkerfi"
+      "loyalty": "Vildarkerfi",
+      "accounting": "Bókhald"
     },
     "walkthrough": {
       "title": "Nýr hjá HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Stimpill",
       "stampEmptyAlt": "Stimpill eftir",
       "saveFailed": "Ekki tókst að vista stimpilkortið. Reyndu aftur."
+    },
+    "accounting": {
+      "title": "Bókhald",
+      "badge": "Pro og Ótakmarkað",
+      "subtitle": "Á hverjum morgni fer sala gærdagsins í bókhaldskerfið þitt sem ein dagleg samantekt. Ekkert að gera á staðnum.",
+      "locked": "Í boði í Pro og Ótakmarkað",
+      "lockedFiles": "Þú getur samt sótt innflutningsskrár fyrir Xero, QuickBooks og Sage undir Skýrslur.",
+      "connect": "Tengja {program}",
+      "connected": "✓ Tengt við {program} · {organisation}",
+      "lastSent": "Síðast sent: {when} · sala fyrir {day} · {amount} · {reference}",
+      "notSentYet": "Ekkert sent enn. Hver lokaður söludagur fer næsta morgun.",
+      "disconnect": "Aftengja",
+      "disconnectConfirm": "Aftengja {program}? Dagar sem þegar hafa verið sendir verða áfram í {program}.",
+      "whereTitle": "HVERT HVER HLUTI FER — valið fyrir þig; bókarinn getur breytt því",
+      "row": {
+        "sales": "Sala á mat og drykk",
+        "tax": "Á {tax}-skrá?",
+        "delivery": "Heimsendingargjöld",
+        "tips": "Þjórfé",
+        "online": "Greitt á netinu með korti",
+        "cash": "Greitt á staðnum — reiðufé",
+        "card": "Greitt á staðnum — kort",
+        "unmarked": "Greitt á staðnum — ómerkt"
+      },
+      "taxNone": "Enginn {tax}",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Veldu…",
+      "createForMe": "Stofna þá fyrir mig",
+      "created": "Bókhaldslyklar stofnaðir",
+      "createFailed": "Ekki tókst að stofna bókhaldslyklana. Reyndu aftur.",
+      "drafts": "Senda sem drög — skoðaðu þau fyrst í {program}. Slökktu á þessu þegar allt lítur vel út.",
+      "sendNow": "Senda núna",
+      "sendNowDone": "{n, plural, one {# skjal sent} other {# skjöl send}}",
+      "sendNowNothing": "Ekkert nýtt að senda",
+      "stripeNote": "Notar þú tengingu Stripe sjálfs við Xero eða QuickBooks? Paraðu útborganir frá Stripe við „Millireikningur Stripe“, ekki við sölu, annars er salan talin tvisvar. Gjöld Stripe eru litli mismunurinn.",
+      "failure": "Ekki tókst að senda {day}. Við höldum áfram að reyna.",
+      "paused": "Veldu bókhaldslykil fyrir {part} aftur",
+      "pausedNote": "Sendingar eru í bið þangað til. Ekkert fer á annan lykil í staðinn.",
+      "revoked": "{program} er ekki lengur tengt. Tengdu aftur til að halda sendingum áfram.",
+      "stale": "Ekki náðist í {program} rétt í þessu, svo listarnir gætu verið úreltir.",
+      "saved": "Vistað",
+      "saveFailed": "Ekki tókst að vista. Reyndu aftur.",
+      "connectedToast": "Tengt við {program}",
+      "connectFailed": "Ekki tókst að tengjast {program}. Reyndu aftur.",
+      "accountName": {
+        "online": "Millireikningur Stripe",
+        "card": "Millireikningur kortaposa",
+        "cash": "Reiðufjársala",
+        "unmarked": "Sala á staðnum",
+        "tips": "Þjórfé"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Vörur",
       "total": "Samtals",
       "noRate": "{n, plural, one {{count} pöntun án VSK-hlutfalls er ekki með.} other {{count} pantanir án VSK-hlutfalls eru ekki með.}}"
+    },
+    "accounting": {
+      "title": "Sækja fyrir bókhaldskerfið þitt",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Fyrir bókarann þinn",
+      "line": "Einn reikningur á dag, á innflutningssniði viðkomandi kerfis. Notar þú FreeAgent? Láttu bókarann fá síðustu skrána.",
+      "qbHidden": "QuickBooks getur ekki flutt inn reikninga þegar söluskattur er uppsettur. Notaðu skrána fyrir bókarann eða tengdu QuickBooks undir Stillingar.",
+      "rangeFrom": "Frá",
+      "rangeTo": "Til",
+      "help": {
+        "xero": "Í Xero ferðu í Sales › Invoices › Import. Kreditreikningar eru í sömu skrá.",
+        "quickbooks": "Í QuickBooks ferðu í Nýtt › Flytja inn gögn › Reikningar. Skráin inniheldur aðeins daglega reikninga: skráðu endurgreiðslur og breytingar handvirkt eftir skránni fyrir bókarann.",
+        "sage": "Í Sage stofnar þú fyrst viðskiptavin sem heitir „HatchGrab daily sales“ með tilvísuninni HATCHGRAB. Flyttu síðan skrána inn undir Sala › Flýtifærslur."
+      },
+      "downloaded": "{n, plural, one {# dagur sóttur} other {# dagar sóttir}}",
+      "err": {
+        "noDays": "Engir lokaðir söludagar á þessu tímabili enn.",
+        "tooLong": "Veldu eitt ár eða minna í einu.",
+        "qbTooMany": "QuickBooks flytur inn að hámarki 100 daga í einu. Veldu styttra tímabil.",
+        "sageRate": "Sage getur ekki flutt inn sölu með {rate}. Notaðu skrána fyrir bókarann.",
+        "failed": "Ekki tókst að búa til skrána. Reyndu aftur."
+      },
+      "part": {
+        "sales": "Sala á mat og drykk",
+        "delivery": "Heimsendingargjöld",
+        "tips": "Þjórfé",
+        "service": "Þjónustugjöld"
+      },
+      "paid": "Greitt: {list}",
+      "pay": {
+        "online": "á netinu með korti",
+        "cash": "á staðnum, reiðufé",
+        "card": "á staðnum, kort",
+        "unmarked": "á staðnum, ómerkt"
+      },
+      "col": {
+        "date": "Dagsetning",
+        "reference": "Tilvísun",
+        "orders": "Pantanir",
+        "onlineOrders": "Netpantanir",
+        "walkupOrders": "Pantanir á staðnum",
+        "currency": "Gjaldmiðill",
+        "grossSales": "Samtals með VSK",
+        "netSales": "Samtals án VSK",
+        "tax": "VSK",
+        "delivery": "Heimsendingargjöld",
+        "tips": "Þjórfé",
+        "service": "Þjónustugjöld",
+        "freeDishes": "Ókeypis verðlaunaréttir",
+        "freeDishValue": "Ókeypis verðlaunaréttir (matseðilsverð)",
+        "moneyOff": "Afsláttarverðlaun",
+        "promo": "Afsláttarkóðar",
+        "paidOnline": "Greitt á netinu með korti",
+        "paidCash": "Greitt á staðnum — reiðufé",
+        "paidCard": "Greitt á staðnum — kort",
+        "notMarked": "Greitt á staðnum — ómerkt",
+        "estimatedTax": "Inniheldur áætlaðan VSK",
+        "events": "Viðburðir (pantanir · samtals)",
+        "adjReference": "Tilvísun leiðréttingar",
+        "adjType": "Tegund leiðréttingar",
+        "adjNet": "Leiðrétting án VSK",
+        "adjTax": "VSK leiðréttingar",
+        "adjTotal": "Leiðrétting samtals",
+        "adjOnline": "Leiðrétting — á netinu með korti",
+        "adjCash": "Leiðrétting — reiðufé",
+        "adjCard": "Leiðrétting — kort",
+        "adjNotMarked": "Leiðrétting — ómerkt",
+        "refundsToday": "Endurgreiðslur þennan dag"
+      },
+      "rateCol": {
+        "net": "Án VSK ({rate})",
+        "tax": "VSK ({rate})",
+        "adjNet": "Leiðrétting án VSK ({rate})",
+        "adjTax": "VSK leiðréttingar ({rate})"
+      },
+      "noRate": "enginn VSK",
+      "yes": "Já",
+      "noEvent": "Enginn viðburður",
+      "creditNote": "Kreditreikningur",
+      "extraInvoice": "Aukareikningur"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "TILBÚIN",
     "useBy": "gildir til {date}",
     "readyNoExpiry": "tilbúin til notkunar"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: við gátum ekki sent söluna þína til {program}",
+    "body": "Við gátum ekki sent söluna þína fyrir {day} til {program}. Við höldum áfram að reyna og þú þarft ekkert að gera á staðnum.",
+    "check": "Ef þetta heldur áfram skaltu athuga tenginguna undir Umsjón › Stillingar › Bókhald.",
+    "cta": "Opna bókhaldsstillingar",
+    "textLink": "Opna bókhaldsstillingar: {url}"
   }
 }

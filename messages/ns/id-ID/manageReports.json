@@ -187,5 +187,87 @@
     "goods": "Barang",
     "total": "Total",
     "noRate": "{n, plural, one {{count} pesanan tanpa tarif PPN tidak disertakan.} other {{count} pesanan tanpa tarif PPN tidak disertakan.}}"
+  },
+  "accounting": {
+    "title": "Unduh untuk software akuntansi Anda",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Untuk akuntan Anda",
+    "line": "Satu faktur per hari, dalam format impor program tersebut. Pengguna FreeAgent: berikan file terakhir kepada akuntan Anda.",
+    "qbHidden": "QuickBooks tidak bisa mengimpor faktur jika pajak penjualan sudah diatur. Gunakan file untuk akuntan, atau hubungkan QuickBooks di Pengaturan.",
+    "rangeFrom": "Dari",
+    "rangeTo": "Sampai",
+    "help": {
+      "xero": "Di Xero, buka Sales › Invoices › Import. Nota kredit ada di file yang sama.",
+      "quickbooks": "Di QuickBooks, buka Baru › Impor data › Faktur. File ini hanya berisi faktur harian: masukkan pengembalian dana dan perubahan secara manual dari file untuk akuntan.",
+      "sage": "Di Sage, buat dulu pelanggan bernama “HatchGrab daily sales” dengan referensi HATCHGRAB. Lalu impor file di Penjualan › Entri cepat."
+    },
+    "downloaded": "{n, plural, other {# hari diunduh}}",
+    "err": {
+      "noDays": "Belum ada hari berjualan yang selesai pada tanggal ini.",
+      "tooLong": "Pilih rentang maksimal satu tahun.",
+      "qbTooMany": "QuickBooks mengimpor maksimal 100 hari sekaligus. Pilih rentang yang lebih pendek.",
+      "sageRate": "Sage tidak bisa mengimpor penjualan dengan tarif {rate}. Gunakan file untuk akuntan Anda.",
+      "failed": "File tidak bisa dibuat. Coba lagi."
+    },
+    "part": {
+      "sales": "Penjualan makanan dan minuman",
+      "delivery": "Biaya pengantaran",
+      "tips": "Tip",
+      "service": "Biaya layanan"
+    },
+    "paid": "Dibayar: {list}",
+    "pay": {
+      "online": "kartu online",
+      "cash": "di truk, tunai",
+      "card": "di truk, kartu",
+      "unmarked": "di truk, tidak ditandai"
+    },
+    "col": {
+      "date": "Tanggal",
+      "reference": "Referensi",
+      "orders": "Pesanan",
+      "onlineOrders": "Pesanan online",
+      "walkupOrders": "Pesanan langsung di tempat",
+      "currency": "Mata uang",
+      "grossSales": "Total termasuk pajak",
+      "netSales": "Total sebelum pajak",
+      "tax": "Pajak",
+      "delivery": "Biaya pengantaran",
+      "tips": "Tip",
+      "service": "Biaya layanan",
+      "freeDishes": "Hidangan hadiah gratis",
+      "freeDishValue": "Hidangan hadiah gratis (harga menu)",
+      "moneyOff": "Hadiah potongan harga",
+      "promo": "Kode promo",
+      "paidOnline": "Dibayar online dengan kartu",
+      "paidCash": "Dibayar di truk — tunai",
+      "paidCard": "Dibayar di truk — kartu",
+      "notMarked": "Dibayar di truk — tidak ditandai",
+      "estimatedTax": "Termasuk pajak perkiraan",
+      "events": "Acara (pesanan · total)",
+      "adjReference": "Referensi penyesuaian",
+      "adjType": "Jenis penyesuaian",
+      "adjNet": "Penyesuaian sebelum pajak",
+      "adjTax": "Pajak penyesuaian",
+      "adjTotal": "Total penyesuaian",
+      "adjOnline": "Penyesuaian — kartu online",
+      "adjCash": "Penyesuaian — tunai",
+      "adjCard": "Penyesuaian — kartu",
+      "adjNotMarked": "Penyesuaian — tidak ditandai",
+      "refundsToday": "Pengembalian dana hari itu"
+    },
+    "rateCol": {
+      "net": "Sebelum pajak {rate}",
+      "tax": "Pajak {rate}",
+      "adjNet": "Penyesuaian sebelum pajak {rate}",
+      "adjTax": "Pajak penyesuaian {rate}"
+    },
+    "noRate": "tanpa pajak",
+    "yes": "Ya",
+    "noEvent": "Tanpa acara",
+    "creditNote": "Nota kredit",
+    "extraInvoice": "Faktur tambahan"
   }
 }

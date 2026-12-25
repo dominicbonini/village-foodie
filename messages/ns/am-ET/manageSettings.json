@@ -9,7 +9,8 @@
     "qrCode": "QR ኮድ",
     "autoReplies": "ራስ-ሰር ምላሽ",
     "accountDeletion": "አካውንት መሰረዝ",
-    "loyalty": "ታማኝነት"
+    "loyalty": "ታማኝነት",
+    "accounting": "ሂሳብ አያያዝ"
   },
   "walkthrough": {
     "title": "HatchGrab ለእርስዎ አዲስ ነው?",
@@ -339,5 +340,57 @@
     "stampAlt": "ማህተም",
     "stampEmptyAlt": "የሚቀር ማህተም",
     "saveFailed": "የማህተም ካርዱን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+  },
+  "accounting": {
+    "title": "ሂሳብ አያያዝ",
+    "badge": "Pro እና ያልተገደበ",
+    "subtitle": "በየማለዳው የትናንትናው ሽያጭ እንደ አንድ ዕለታዊ ማጠቃለያ ወደ ሂሳብ ሶፍትዌርዎ ይላካል። በምግብ መኪናው ላይ ምንም ማድረግ አያስፈልግዎትም።",
+    "locked": "በPro እና በያልተገደበ ዕቅዶች ላይ ይገኛል",
+    "lockedFiles": "አሁንም ለXero፣ QuickBooks እና Sage የማስመጫ ፋይሎችን በሪፖርቶች ውስጥ ማውረድ ይችላሉ።",
+    "connect": "ከ{program} ጋር ያገናኙ",
+    "connected": "✓ ከ{program} ጋር ተገናኝቷል · {organisation}",
+    "lastSent": "መጨረሻ የተላከው፦ {when} · የ{day} ሽያጭ · {amount} · {reference}",
+    "notSentYet": "እስካሁን ምንም አልተላከም። እያንዳንዱ የተጠናቀቀ የሽያጭ ቀን በማግስቱ ጠዋት ይላካል።",
+    "disconnect": "ግንኙነቱን ያቋርጡ",
+    "disconnectConfirm": "ከ{program} ጋር ያለው ግንኙነት ይቋረጥ? አስቀድመው የተላኩ ቀናት በ{program} ውስጥ ይቆያሉ።",
+    "whereTitle": "እያንዳንዱ ክፍል የሚሄድበት — ለእርስዎ ተመርጧል፤ የሂሳብ ባለሙያዎ ሊቀይራቸው ይችላል",
+    "row": {
+      "sales": "የምግብና የመጠጥ ሽያጭ",
+      "tax": "ለ{tax} ተመዝግበዋል?",
+      "delivery": "የማድረሻ ክፍያዎች",
+      "tips": "ጉርሻዎች",
+      "online": "በኦንላይን በካርድ የተከፈለ",
+      "cash": "ሲወስዱ የተከፈለ — ጥሬ ገንዘብ",
+      "card": "ሲወስዱ የተከፈለ — ካርድ",
+      "unmarked": "ሲወስዱ የተከፈለ — ያልተመዘገበ"
+    },
+    "taxNone": "{tax} የለም",
+    "taxZero": "0% {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "ይምረጡ…",
+    "createForMe": "እነዚህን ይፍጠሩልኝ",
+    "created": "ሂሳቦቹ ተፈጥረዋል",
+    "createFailed": "ሂሳቦቹን መፍጠር አልተቻለም። እንደገና ይሞክሩ።",
+    "drafts": "እንደ ረቂቅ ይላኩ — መጀመሪያ በ{program} ውስጥ ይፈትሿቸው። ሲረኩ ያጥፉት።",
+    "sendNow": "አሁን ይላኩ",
+    "sendNowDone": "{n, plural, one {# ሰነድ ተልኳል} other {# ሰነዶች ተልከዋል}}",
+    "sendNowNothing": "የሚላክ አዲስ ነገር የለም",
+    "stripeNote": "የStripeን የራሱን የXero ወይም QuickBooks ግንኙነት ይጠቀማሉ? የStripe ክፍያ ዝውውሮችዎን ከሽያጭ ጋር ሳይሆን ከ«የStripe ማስተላለፊያ ሂሳብ» ጋር ያዛምዱ፤ አለበለዚያ ሽያጮችዎ ሁለት ጊዜ ይቆጠራሉ። ትንሹ ልዩነት የStripe ክፍያዎች ነው።",
+    "failure": "የ{day} ሽያጭ መላክ አልተቻለም። መሞከራችንን እንቀጥላለን።",
+    "paused": "ለ{part} ሂሳቡን እንደገና ይምረጡ",
+    "pausedNote": "እስከዚያ ድረስ መላክ ቆሟል። በምትኩ ወደ ሌላ ሂሳብ ምንም አይላክም።",
+    "revoked": "{program} ከእንግዲህ አልተገናኘም። መላኩን ለመቀጠል እንደገና ያገናኙ።",
+    "stale": "አሁን {program} ማግኘት አልተቻለም፣ ስለዚህ እነዚህ ዝርዝሮች ወቅታዊ ላይሆኑ ይችላሉ።",
+    "saved": "ተቀምጧል",
+    "saveFailed": "ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።",
+    "connectedToast": "ከ{program} ጋር ተገናኝቷል",
+    "connectFailed": "ከ{program} ጋር መገናኘት አልተቻለም። እንደገና ይሞክሩ።",
+    "accountName": {
+      "online": "የStripe ማስተላለፊያ ሂሳብ",
+      "card": "የካርድ አንባቢ ማስተላለፊያ ሂሳብ",
+      "cash": "የጥሬ ገንዘብ ገቢ",
+      "unmarked": "በቦታው የተገኘ ገቢ",
+      "tips": "ጉርሻዎች"
+    }
   }
 }

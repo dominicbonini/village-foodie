@@ -51,6 +51,8 @@ import { BusinessDetailsCard } from '@/components/manage/BusinessDetailsCard'   
 import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard'   // delivery-1
 import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // reviews-1
 import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2
+import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1
+import { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // accounting-1
 import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
@@ -464,6 +466,9 @@ const SETTINGS_SECTIONS: { id: string; label: string }[] = [
   { id: 'delivery', label: 'Delivery' },
   // loyalty-2: drawn only while loyalty is on platform-wide (or the local override in development) — the section asks the server.
   { id: 'loyalty', label: 'Loyalty' },
+  // accounting-1: drawn only while a Xero / QuickBooks app is set up (env vars) — the section asks the server. After Loyalty: there is no
+  // Reviews sub-tab (Google reviews is a card inside Order settings), so this is the place "after Reviews" lands.
+  { id: 'accounting', label: 'Accounting' },
   { id: 'truck-settings', label: 'Truck settings' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'qr-code', label: 'QR code' },
@@ -12591,13 +12596,15 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   const SETTINGS_SECTION_KEYS = {
     'truck-details': 'truckDetails', contact: 'contact', 'order-settings': 'orderSettings', 'truck-settings': 'truckSettings',
     schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',
-    loyalty: 'loyalty',
+    loyalty: 'loyalty', accounting: 'accounting',
   } as const
   const { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight } = jump
   // delivery-1: Settings › Delivery only where the truck's country offers it (country_settings.delivery_available).
   const deliveryShown = deliveryCountry.deliveryAvailable === true
   // loyalty-2: Settings › Loyalty only while loyalty is on platform-wide (the card asks get_loyalty_settings once and says).
   const [loyaltyShown, setLoyaltyShown] = useState(false)
+  // accounting-1: Settings › Accounting only while a Xero / QuickBooks app is set up (the card asks get_accounting_settings once and says).
+  const [accountingShown, setAccountingShown] = useState(false)
 
   return (
     <div className="space-y-6">
@@ -12629,7 +12636,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           page, which is this screen's own behaviour and not something the shared bar knows about.
           The shared bar's own scroll-into-view runs once, when the node mounts. */}
       <SubTabBar label={t('sections.barLabel')} barRef={barRef}>
-          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown)).map(sec => (
+          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown) && (sec.id !== 'accounting' || accountingShown)).map(sec => (
             <button
               key={sec.id}
               role="tab"
@@ -13323,6 +13330,18 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
       >
         <h2 className="text-lg font-black text-slate-900">{t('sections.loyalty')}</h2>
         <LoyaltySettings api={api} showToast={showToast} onAvailable={setLoyaltyShown} />
+      </section>
+      {/* ══ SECTION: Accounting — Xero / QuickBooks (accounting-1, 25 December 2026) — mounted always so it can ask; shown only when set up ══ */}
+      <section
+        id="accounting"
+        ref={el => { if (el && accountingShown) sectionEls.current.set('accounting', el); else sectionEls.current.delete('accounting') }}
+        style={{ scrollMarginTop: pinnedTop }}
+        className={`scroll-mt-0 space-y-6 ${accountingShown ? '' : 'hidden'}`}
+        data-settings-accounting=""
+      >
+        <h2 className="text-lg font-black text-slate-900">{t('sections.accounting')}</h2>
+        <AccountingSettings api={api} showToast={showToast} onAvailable={setAccountingShown}
+          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} />
       </section>
       {/* ══ SECTION: Truck settings ══ */}
       <section
@@ -16134,6 +16153,8 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
                 <p className="text-xs text-slate-400 mt-2">{t('accounts.downloadHelp')}</p>
                 {/* france-records-1: daily totals by VAT rate, for the truck's e-reporting platform — its own period picker. */}
                 {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}
+                {/* accounting-1: "Download for your accounting software" — Xero, QuickBooks, Sage and the accountant's daily summary (every plan). */}
+                <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} />
               </div>
             )
           })()}

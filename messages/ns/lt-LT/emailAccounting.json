@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: nepavyko išsiųsti jūsų pardavimų į {program}",
+  "body": "Nepavyko išsiųsti jūsų pardavimų už {day} į {program}. Bandysime toliau, o vietoje nieko daryti nereikia.",
+  "check": "Jei tai kartojasi, patikrinkite ryšį skiltyje Valdymas › Nustatymai › Apskaita.",
+  "cta": "Atidaryti apskaitos nustatymus",
+  "textLink": "Atidaryti apskaitos nustatymus: {url}"
+}

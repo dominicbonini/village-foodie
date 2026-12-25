@@ -4108,7 +4108,8 @@
       "qrCode": "QR code",
       "autoReplies": "Respostas automáticas",
       "accountDeletion": "Exclusão da conta",
-      "loyalty": "Fidelidade"
+      "loyalty": "Fidelidade",
+      "accounting": "Contabilidade"
     },
     "walkthrough": {
       "title": "Primeira vez no HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Carimbo",
       "stampEmptyAlt": "Carimbo que falta",
       "saveFailed": "Não foi possível salvar o cartão fidelidade. Tente de novo."
+    },
+    "accounting": {
+      "title": "Contabilidade",
+      "badge": "Pro e Ilimitado",
+      "subtitle": "Toda manhã, as vendas de ontem vão para o seu programa de contabilidade como um único resumo diário. Nada para fazer no food truck.",
+      "locked": "Disponível nos planos Pro e Ilimitado",
+      "lockedFiles": "Você ainda pode baixar arquivos de importação para Xero, QuickBooks e Sage em Relatórios.",
+      "connect": "Conectar {program}",
+      "connected": "✓ Conectado a {program} · {organisation}",
+      "lastSent": "Último envio: {when} · vendas de {day} · {amount} · {reference}",
+      "notSentYet": "Nada enviado ainda. Cada dia de venda encerrado vai na manhã seguinte.",
+      "disconnect": "Desconectar",
+      "disconnectConfirm": "Desconectar {program}? Os dias já enviados continuam no {program}.",
+      "whereTitle": "PARA ONDE VAI CADA PARTE — escolhido para você; seu contador pode mudar",
+      "row": {
+        "sales": "Vendas de comida e bebida",
+        "tax": "Contribuinte de {tax}?",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "online": "Pago on-line com cartão",
+        "cash": "Pago no food truck — dinheiro",
+        "card": "Pago no food truck — cartão",
+        "unmarked": "Pago no food truck — não informado"
+      },
+      "taxNone": "Sem {tax}",
+      "taxZero": "{tax} 0%",
+      "taxRate": "{tax} {rate}",
+      "choose": "Escolher…",
+      "createForMe": "Criar para mim",
+      "created": "Contas criadas",
+      "createFailed": "Não foi possível criar as contas. Tente de novo.",
+      "drafts": "Enviar como rascunhos — confira primeiro no {program}. Desative quando estiver tudo certo.",
+      "sendNow": "Enviar agora",
+      "sendNowDone": "{n, plural, one {# documento enviado} other {# documentos enviados}}",
+      "sendNowNothing": "Nada novo para enviar",
+      "stripeNote": "Usa a integração do próprio Stripe com o Xero ou o QuickBooks? Concilie os repasses do Stripe com “Conta transitória Stripe”, não com Vendas, senão suas vendas são contadas duas vezes. A pequena diferença são as tarifas do Stripe.",
+      "failure": "Não foi possível enviar as vendas de {day}. Vamos continuar tentando.",
+      "paused": "Escolha de novo a conta para {part}",
+      "pausedNote": "Até lá, o envio fica pausado. Nada vai para outra conta no lugar.",
+      "revoked": "O {program} não está mais conectado. Conecte de novo para continuar enviando.",
+      "stale": "Não foi possível acessar o {program} agora, então estas listas podem estar desatualizadas.",
+      "saved": "Salvo",
+      "saveFailed": "Não foi possível salvar. Tente de novo.",
+      "connectedToast": "Conectado a {program}",
+      "connectFailed": "Não foi possível conectar ao {program}. Tente de novo.",
+      "accountName": {
+        "online": "Conta transitória Stripe",
+        "card": "Conta transitória maquininha",
+        "cash": "Recebimentos em dinheiro",
+        "unmarked": "Recebimentos presenciais",
+        "tips": "Gorjetas"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Mercadorias",
       "total": "Total",
       "noRate": "{n, plural, one {{count} pedido sem alíquota de IVA não está incluído.} other {{count} pedidos sem alíquota de IVA não estão incluídos.}}"
+    },
+    "accounting": {
+      "title": "Baixar para o seu programa de contabilidade",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Para o seu contador",
+      "line": "Uma fatura por dia, no formato de importação de cada programa. Usa o FreeAgent? Entregue o último arquivo ao seu contador.",
+      "qbHidden": "O QuickBooks não consegue importar faturas quando o imposto sobre vendas está configurado. Use o arquivo para o seu contador ou conecte o QuickBooks em Configurações.",
+      "rangeFrom": "De",
+      "rangeTo": "Até",
+      "help": {
+        "xero": "No Xero, vá em Sales › Invoices › Import. As notas de crédito estão no mesmo arquivo.",
+        "quickbooks": "No QuickBooks, vá em Novo › Importar dados › Faturas. O arquivo tem só as faturas diárias: lance os reembolsos e as alterações manualmente a partir do arquivo para o seu contador.",
+        "sage": "No Sage, primeiro crie um cliente chamado “HatchGrab daily sales” com a referência HATCHGRAB. Depois importe o arquivo em Vendas › Lançamentos rápidos."
+      },
+      "downloaded": "{n, plural, one {# dia baixado} other {# dias baixados}}",
+      "err": {
+        "noDays": "Ainda não há dias de venda encerrados nessas datas.",
+        "tooLong": "Escolha no máximo um ano por vez.",
+        "qbTooMany": "O QuickBooks importa até 100 dias por vez. Escolha um período mais curto.",
+        "sageRate": "O Sage não consegue importar vendas com alíquota de {rate}. Use o arquivo para o seu contador.",
+        "failed": "Não foi possível gerar o arquivo. Tente de novo."
+      },
+      "part": {
+        "sales": "Vendas de comida e bebida",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "service": "Taxas de serviço"
+      },
+      "paid": "Pago: {list}",
+      "pay": {
+        "online": "on-line com cartão",
+        "cash": "no food truck, em dinheiro",
+        "card": "no food truck, com cartão",
+        "unmarked": "no food truck, não informado"
+      },
+      "col": {
+        "date": "Data",
+        "reference": "Referência",
+        "orders": "Pedidos",
+        "onlineOrders": "Pedidos on-line",
+        "walkupOrders": "Pedidos presenciais",
+        "currency": "Moeda",
+        "grossSales": "Total com impostos",
+        "netSales": "Total sem impostos",
+        "tax": "Impostos",
+        "delivery": "Taxas de entrega",
+        "tips": "Gorjetas",
+        "service": "Taxas de serviço",
+        "freeDishes": "Pratos grátis de recompensa",
+        "freeDishValue": "Pratos grátis de recompensa (preço do cardápio)",
+        "moneyOff": "Recompensas de desconto",
+        "promo": "Códigos promocionais",
+        "paidOnline": "Pago on-line com cartão",
+        "paidCash": "Pago no food truck — dinheiro",
+        "paidCard": "Pago no food truck — cartão",
+        "notMarked": "Pago no food truck — não informado",
+        "estimatedTax": "Inclui impostos estimados",
+        "events": "Eventos (pedidos · total)",
+        "adjReference": "Referência do ajuste",
+        "adjType": "Tipo de ajuste",
+        "adjNet": "Ajuste sem impostos",
+        "adjTax": "Impostos do ajuste",
+        "adjTotal": "Total do ajuste",
+        "adjOnline": "Ajuste — on-line com cartão",
+        "adjCash": "Ajuste — dinheiro",
+        "adjCard": "Ajuste — cartão",
+        "adjNotMarked": "Ajuste — não informado",
+        "refundsToday": "Reembolsos feitos neste dia"
+      },
+      "rateCol": {
+        "net": "Sem impostos a {rate}",
+        "tax": "Impostos a {rate}",
+        "adjNet": "Ajuste sem impostos a {rate}",
+        "adjTax": "Impostos do ajuste a {rate}"
+      },
+      "noRate": "sem impostos",
+      "yes": "Sim",
+      "noEvent": "Sem evento",
+      "creditNote": "Nota de crédito",
+      "extraInvoice": "Fatura complementar"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "PRONTA",
     "useBy": "use até {date}",
     "readyNoExpiry": "pronta para usar"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: não conseguimos enviar suas vendas para o {program}",
+    "body": "Não conseguimos enviar suas vendas de {day} para o {program}. Vamos continuar tentando, e você não precisa fazer nada no food truck.",
+    "check": "Se continuar acontecendo, verifique a conexão em Gerenciar › Configurações › Contabilidade.",
+    "cta": "Abrir configurações de Contabilidade",
+    "textLink": "Abrir configurações de Contabilidade: {url}"
   }
 }

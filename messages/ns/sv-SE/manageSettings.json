@@ -9,7 +9,8 @@
     "qrCode": "QR-kod",
     "autoReplies": "Automatiska svar",
     "accountDeletion": "Radera konto",
-    "loyalty": "Lojalitet"
+    "loyalty": "Lojalitet",
+    "accounting": "Bokföring"
   },
   "walkthrough": {
     "title": "Ny på HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Stämpel",
     "stampEmptyAlt": "Stämpel kvar att få",
     "saveFailed": "Det gick inte att spara stämpelkortet. Försök igen."
+  },
+  "accounting": {
+    "title": "Bokföring",
+    "badge": "Pro och Obegränsad",
+    "subtitle": "Varje morgon skickas gårdagens försäljning till ditt bokföringsprogram som en daglig sammanställning. Inget att göra på plats.",
+    "locked": "Ingår i abonnemangen Pro och Obegränsad",
+    "lockedFiles": "Du kan fortfarande ladda ner importfiler för Xero, QuickBooks och Sage under Rapporter.",
+    "connect": "Anslut {program}",
+    "connected": "✓ Ansluten till {program} · {organisation}",
+    "lastSent": "Senast skickat: {when} · försäljning för {day} · {amount} · {reference}",
+    "notSentYet": "Inget skickat än. Varje avslutad försäljningsdag skickas nästa morgon.",
+    "disconnect": "Koppla från",
+    "disconnectConfirm": "Koppla från {program}? Dagar som redan har skickats ligger kvar i {program}.",
+    "whereTitle": "VART VARJE DEL GÅR — valt åt dig; din redovisningskonsult kan ändra dem",
+    "row": {
+      "sales": "Försäljning av mat och dryck",
+      "tax": "Registrerad för {tax}?",
+      "delivery": "Leveransavgifter",
+      "tips": "Dricks",
+      "online": "Betalt online med kort",
+      "cash": "Betalt på plats — kontant",
+      "card": "Betalt på plats — kort",
+      "unmarked": "Betalt på plats — ej markerat"
+    },
+    "taxNone": "Ingen {tax}",
+    "taxZero": "0 % {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Välj…",
+    "createForMe": "Skapa dem åt mig",
+    "created": "Konton skapade",
+    "createFailed": "Det gick inte att skapa kontona. Försök igen.",
+    "drafts": "Skicka som utkast — granska dem i {program} först. Stäng av när du är nöjd.",
+    "sendNow": "Skicka nu",
+    "sendNowDone": "{n, plural, one {# dokument skickat} other {# dokument skickade}}",
+    "sendNowNothing": "Inget nytt att skicka",
+    "stripeNote": "Använder du Stripes egen koppling till Xero eller QuickBooks? Matcha dina Stripe-utbetalningar mot ”Stripe-avräkning”, inte mot Försäljning, annars räknas försäljningen två gånger. Stripes avgifter är den lilla skillnaden.",
+    "failure": "Det gick inte att skicka {day}. Vi fortsätter att försöka.",
+    "paused": "Välj konto för {part} igen",
+    "pausedNote": "Skickandet är pausat tills dess. Inget skickas till ett annat konto i stället.",
+    "revoked": "{program} är inte längre anslutet. Anslut igen för att fortsätta skicka.",
+    "stale": "Det gick inte att nå {program} just nu, så listorna kan vara inaktuella.",
+    "saved": "Sparat",
+    "saveFailed": "Det gick inte att spara. Försök igen.",
+    "connectedToast": "Ansluten till {program}",
+    "connectFailed": "Det gick inte att ansluta till {program}. Försök igen.",
+    "accountName": {
+      "online": "Stripe-avräkning",
+      "card": "Kortterminal-avräkning",
+      "cash": "Kontantförsäljning",
+      "unmarked": "Försäljning på plats",
+      "tips": "Dricks"
+    }
   }
 }

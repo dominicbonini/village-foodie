@@ -187,5 +187,87 @@
     "goods": "Dobra",
     "total": "Ukupno",
     "noRate": "{n, plural, one {{count} narudžba bez stope PDV-a nije uključena.} few {{count} narudžbe bez stope PDV-a nisu uključene.} other {{count} narudžbi bez stope PDV-a nije uključeno.}}"
+  },
+  "accounting": {
+    "title": "Preuzimanje za računovodstveni program",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Za vašeg računovođu",
+    "line": "Jedan račun dnevno, u formatu za uvoz tog programa. Korisnici programa FreeAgent: zadnju datoteku dajte računovođi.",
+    "qbHidden": "QuickBooks ne može uvesti račune kad je postavljen porez na promet. Upotrijebite datoteku za računovođu ili povežite QuickBooks u Postavkama.",
+    "rangeFrom": "Od",
+    "rangeTo": "Do",
+    "help": {
+      "xero": "U programu Xero idite na Sales › Invoices › Import. Knjižna odobrenja nalaze se u istoj datoteci.",
+      "quickbooks": "U programu QuickBooks idite na Novo › Uvoz podataka › Računi. Datoteka sadrži samo dnevne račune: povrate i izmjene unesite ručno prema datoteci za računovođu.",
+      "sage": "U programu Sage najprije izradite kupca „HatchGrab daily sales” s referencom HATCHGRAB. Zatim uvezite datoteku u Prodaja › Brzi unosi."
+    },
+    "downloaded": "{n, plural, one {Preuzet # dan} few {Preuzeta # dana} other {Preuzeto # dana}}",
+    "err": {
+      "noDays": "U ovom razdoblju još nema završenih prodajnih dana.",
+      "tooLong": "Odaberite najviše godinu dana odjednom.",
+      "qbTooMany": "QuickBooks uvozi najviše 100 dana odjednom. Odaberite kraće razdoblje.",
+      "sageRate": "Sage ne može uvesti prodaju po stopi {rate}. Upotrijebite datoteku za računovođu.",
+      "failed": "Datoteku nije bilo moguće izraditi. Pokušajte ponovno."
+    },
+    "part": {
+      "sales": "Prodaja hrane i pića",
+      "delivery": "Naknade za dostavu",
+      "tips": "Napojnice",
+      "service": "Naknade za uslugu"
+    },
+    "paid": "Plaćeno: {list}",
+    "pay": {
+      "online": "online karticom",
+      "cash": "na food trucku, gotovinom",
+      "card": "na food trucku, karticom",
+      "unmarked": "na food trucku, neoznačeno"
+    },
+    "col": {
+      "date": "Datum",
+      "reference": "Referenca",
+      "orders": "Narudžbe",
+      "onlineOrders": "Online narudžbe",
+      "walkupOrders": "Narudžbe na licu mjesta",
+      "currency": "Valuta",
+      "grossSales": "Ukupno s porezom",
+      "netSales": "Ukupno bez poreza",
+      "tax": "Porez",
+      "delivery": "Naknade za dostavu",
+      "tips": "Napojnice",
+      "service": "Naknade za uslugu",
+      "freeDishes": "Besplatna jela (nagrade)",
+      "freeDishValue": "Besplatna jela (nagrade, cijena s jelovnika)",
+      "moneyOff": "Popusti kao nagrade",
+      "promo": "Promotivni kodovi",
+      "paidOnline": "Plaćeno online karticom",
+      "paidCash": "Plaćeno na food trucku — gotovina",
+      "paidCard": "Plaćeno na food trucku — kartica",
+      "notMarked": "Plaćeno na food trucku — neoznačeno",
+      "estimatedTax": "Uključuje procijenjeni porez",
+      "events": "Događaji (narudžbe · ukupno)",
+      "adjReference": "Referenca ispravka",
+      "adjType": "Vrsta ispravka",
+      "adjNet": "Ispravak bez poreza",
+      "adjTax": "Ispravak poreza",
+      "adjTotal": "Ispravak ukupno",
+      "adjOnline": "Ispravak — online karticom",
+      "adjCash": "Ispravak — gotovina",
+      "adjCard": "Ispravak — kartica",
+      "adjNotMarked": "Ispravak — neoznačeno",
+      "refundsToday": "Povrati tog dana"
+    },
+    "rateCol": {
+      "net": "Osnovica po stopi {rate}",
+      "tax": "Porez po stopi {rate}",
+      "adjNet": "Ispravak osnovice po stopi {rate}",
+      "adjTax": "Ispravak poreza po stopi {rate}"
+    },
+    "noRate": "bez poreza",
+    "yes": "Da",
+    "noEvent": "Bez događaja",
+    "creditNote": "Knjižno odobrenje",
+    "extraInvoice": "Dodatni račun"
   }
 }

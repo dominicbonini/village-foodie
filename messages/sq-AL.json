@@ -4108,7 +4108,8 @@
       "qrCode": "Kodi QR",
       "autoReplies": "Përgjigjet automatike",
       "accountDeletion": "Fshirja e llogarisë",
-      "loyalty": "Besnikëria"
+      "loyalty": "Besnikëria",
+      "accounting": "Kontabiliteti"
     },
     "walkthrough": {
       "title": "I ri në HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Vulë",
       "stampEmptyAlt": "Vulë që mungon",
       "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish."
+    },
+    "accounting": {
+      "title": "Kontabiliteti",
+      "badge": "Pro dhe Pa limit",
+      "subtitle": "Çdo mëngjes, shitjet e djeshme dërgohen te programi juaj i kontabilitetit si një përmbledhje ditore. Te food truck-u nuk keni asgjë për të bërë.",
+      "locked": "E disponueshme në paketat Pro dhe Pa limit",
+      "lockedFiles": "Skedarët e importit për Xero, QuickBooks dhe Sage mund t’i shkarkoni ende te Raportet.",
+      "connect": "Lidh {program}",
+      "connected": "✓ I lidhur me {program} · {organisation}",
+      "lastSent": "Dërguar së fundi: {when} · shitjet e {day} · {amount} · {reference}",
+      "notSentYet": "Ende nuk është dërguar asgjë. Çdo ditë shitjesh e përfunduar dërgohet mëngjesin pasardhës.",
+      "disconnect": "Shkëput",
+      "disconnectConfirm": "Të shkëputet {program}? Ditët që janë dërguar mbeten në {program}.",
+      "whereTitle": "KU SHKON SECILA PJESË — E ZGJEDHUR PËR JU; KONTABILISTI JUAJ MUND T’I NDRYSHOJË",
+      "row": {
+        "sales": "Shitje ushqimesh dhe pijesh",
+        "tax": "I regjistruar për {tax}?",
+        "delivery": "Tarifat e dorëzimit",
+        "tips": "Bakshishet",
+        "online": "Paguar online me kartë",
+        "cash": "Paguar te food truck-u — kesh",
+        "card": "Paguar te food truck-u — kartë",
+        "unmarked": "Paguar te food truck-u — pa shënim"
+      },
+      "taxNone": "Pa {tax}",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Zgjidhni…",
+      "createForMe": "Krijoji për mua",
+      "created": "Llogaritë u krijuan",
+      "createFailed": "Llogaritë nuk u krijuan dot. Provoni përsëri.",
+      "drafts": "Dërgoji si drafte — kontrollojini fillimisht në {program}. Çaktivizojeni kur të jeni të kënaqur.",
+      "sendNow": "Dërgo tani",
+      "sendNowDone": "{n, plural, one {U dërgua # dokument} other {U dërguan # dokumente}}",
+      "sendNowNothing": "Asgjë e re për të dërguar",
+      "stripeNote": "Përdorni lidhjen e vetë Stripe me Xero ose QuickBooks? Përputhni pagesat nga Stripe me “Llogari kalimtare Stripe”, jo me Shitjet, përndryshe shitjet numërohen dy herë. Diferenca e vogël janë tarifat e Stripe.",
+      "failure": "Shitjet e {day} nuk u dërguan dot. Do të vazhdojmë të provojmë.",
+      "paused": "Zgjidhni përsëri llogarinë për: {part}",
+      "pausedNote": "Deri atëherë dërgimi është pezulluar. Asgjë nuk shkon në një llogari tjetër në vend të saj.",
+      "revoked": "{program} nuk është më i lidhur. Lidheni përsëri që dërgimi të vazhdojë.",
+      "stale": "{program} nuk u arrit dot tani, ndaj këto lista mund të mos jenë të përditësuara.",
+      "saved": "U ruajt",
+      "saveFailed": "Nuk u ruajt dot. Provoni përsëri.",
+      "connectedToast": "U lidh me {program}",
+      "connectFailed": "Lidhja me {program} dështoi. Provoni përsëri.",
+      "accountName": {
+        "online": "Llogari kalimtare Stripe",
+        "card": "Llogari kalimtare e terminalit POS",
+        "cash": "Arkëtime në kesh",
+        "unmarked": "Arkëtime në vend",
+        "tips": "Bakshishet"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Mallra",
       "total": "Totali",
       "noRate": "{n, plural, one {{count} porosi pa normë TVSH-je nuk është përfshirë.} other {{count} porosi pa normë TVSH-je nuk janë përfshirë.}}"
+    },
+    "accounting": {
+      "title": "Shkarko për programin e kontabilitetit",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Për kontabilistin tuaj",
+      "line": "Një faturë në ditë, në formatin e importit të atij programi. Përdoruesit e FreeAgent: jepini kontabilistit skedarin e fundit.",
+      "qbHidden": "QuickBooks nuk mund të importojë fatura kur është konfiguruar taksa e shitjes. Përdorni skedarin për kontabilistin ose lidhni QuickBooks te Cilësimet.",
+      "rangeFrom": "Nga",
+      "rangeTo": "Deri",
+      "help": {
+        "xero": "Në Xero, shkoni te Sales › Invoices › Import. Notat e kreditit janë në të njëjtin skedar.",
+        "quickbooks": "Në QuickBooks, shkoni te I ri › Importo të dhëna › Faturat. Skedari ka vetëm faturat ditore: rimbursimet dhe ndryshimet futini me dorë sipas skedarit për kontabilistin.",
+        "sage": "Në Sage, fillimisht krijoni një klient me emrin “HatchGrab daily sales” me referencën HATCHGRAB. Pastaj importoni skedarin te Shitjet › Regjistrime të shpejta."
+      },
+      "downloaded": "{n, plural, one {U shkarkua # ditë} other {U shkarkuan # ditë}}",
+      "err": {
+        "noDays": "Ende nuk ka ditë shitjesh të përfunduara në këto data.",
+        "tooLong": "Zgjidhni deri në një vit njëherësh.",
+        "qbTooMany": "QuickBooks importon deri në 100 ditë njëherësh. Zgjidhni një periudhë më të shkurtër.",
+        "sageRate": "Sage nuk mund të importojë shitje me normën {rate}. Përdorni skedarin për kontabilistin.",
+        "failed": "Skedari nuk u krijua dot. Provoni përsëri."
+      },
+      "part": {
+        "sales": "Shitje ushqimesh dhe pijesh",
+        "delivery": "Tarifat e dorëzimit",
+        "tips": "Bakshishet",
+        "service": "Tarifat e shërbimit"
+      },
+      "paid": "Paguar: {list}",
+      "pay": {
+        "online": "online me kartë",
+        "cash": "te food truck-u, kesh",
+        "card": "te food truck-u, me kartë",
+        "unmarked": "te food truck-u, pa shënim"
+      },
+      "col": {
+        "date": "Data",
+        "reference": "Referenca",
+        "orders": "Porositë",
+        "onlineOrders": "Porositë online",
+        "walkupOrders": "Porositë në vend",
+        "currency": "Monedha",
+        "grossSales": "Totali me taksë",
+        "netSales": "Totali pa taksë",
+        "tax": "Taksa",
+        "delivery": "Tarifat e dorëzimit",
+        "tips": "Bakshishet",
+        "service": "Tarifat e shërbimit",
+        "freeDishes": "Pjata falas (shpërblime)",
+        "freeDishValue": "Pjata falas (shpërblime, çmimi i menysë)",
+        "moneyOff": "Shpërblime me zbritje",
+        "promo": "Kodet promocionale",
+        "paidOnline": "Paguar online me kartë",
+        "paidCash": "Paguar te food truck-u — kesh",
+        "paidCard": "Paguar te food truck-u — kartë",
+        "notMarked": "Paguar te food truck-u — pa shënim",
+        "estimatedTax": "Përfshin taksë të vlerësuar",
+        "events": "Eventet (porosi · totali)",
+        "adjReference": "Referenca e rregullimit",
+        "adjType": "Lloji i rregullimit",
+        "adjNet": "Rregullimi pa taksë",
+        "adjTax": "Taksa e rregullimit",
+        "adjTotal": "Totali i rregullimit",
+        "adjOnline": "Rregullimi — online me kartë",
+        "adjCash": "Rregullimi — kesh",
+        "adjCard": "Rregullimi — kartë",
+        "adjNotMarked": "Rregullimi — pa shënim",
+        "refundsToday": "Rimbursimet e kësaj dite"
+      },
+      "rateCol": {
+        "net": "Pa taksë me {rate}",
+        "tax": "Taksa me {rate}",
+        "adjNet": "Rregullimi pa taksë me {rate}",
+        "adjTax": "Taksa e rregullimit me {rate}"
+      },
+      "noRate": "pa taksë",
+      "yes": "Po",
+      "noEvent": "Pa event",
+      "creditNote": "Notë krediti",
+      "extraInvoice": "Faturë shtesë"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "GATI",
     "useBy": "përdoreni deri më {date}",
     "readyNoExpiry": "gati për përdorim"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: nuk i dërguam dot shitjet te {program}",
+    "body": "Nuk i dërguam dot shitjet tuaja të {day} te {program}. Do të vazhdojmë të provojmë dhe te food truck-u nuk keni asgjë për të bërë.",
+    "check": "Nëse ndodh sërish, kontrolloni lidhjen te Menaxhimi › Cilësimet › Kontabiliteti.",
+    "cta": "Hap cilësimet e kontabilitetit",
+    "textLink": "Hap cilësimet e kontabilitetit: {url}"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: hatukuweza kutuma mauzo yako kwenye {program}",
+  "body": "Hatukuweza kutuma mauzo yako ya {day} kwenye {program}. Tutaendelea kujaribu, na hakuna cha kufanya kwenye gari la chakula.",
+  "check": "Hili likiendelea kutokea, kagua muunganisho kwenye Simamia › Mipangilio › Uhasibu.",
+  "cta": "Fungua mipangilio ya Uhasibu",
+  "textLink": "Fungua mipangilio ya Uhasibu: {url}"
+}

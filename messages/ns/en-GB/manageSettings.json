@@ -9,7 +9,8 @@
     "qrCode": "QR code",
     "autoReplies": "Auto-replies",
     "accountDeletion": "Account deletion",
-    "loyalty": "Loyalty"
+    "loyalty": "Loyalty",
+    "accounting": "Accounting"
   },
   "walkthrough": {
     "title": "New to HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Stamp",
     "stampEmptyAlt": "Stamp to go",
     "saveFailed": "Couldn’t save the stamp card. Please try again."
+  },
+  "accounting": {
+    "title": "Accounting",
+    "badge": "Pro and Unlimited",
+    "subtitle": "Each morning, yesterday's sales go to your accounting software as one daily summary. Nothing to do at the truck.",
+    "locked": "Available on Pro and Unlimited",
+    "lockedFiles": "You can still download import files for Xero, QuickBooks and Sage in Reports.",
+    "connect": "Connect {program}",
+    "connected": "✓ Connected to {program} · {organisation}",
+    "lastSent": "Last sent: {when} · sales for {day} · {amount} · {reference}",
+    "notSentYet": "Nothing sent yet. Each finished trading day goes the next morning.",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect {program}? Days already sent stay in {program}.",
+    "whereTitle": "WHERE EACH PART GOES — picked for you; your accountant can change them",
+    "row": {
+      "sales": "Food and drink sales",
+      "tax": "Registered for {tax}?",
+      "delivery": "Delivery charges",
+      "tips": "Tips",
+      "online": "Paid online by card",
+      "cash": "Paid at the truck — cash",
+      "card": "Paid at the truck — card",
+      "unmarked": "Paid at the truck — not marked"
+    },
+    "taxNone": "No {tax}",
+    "taxZero": "0% {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Choose…",
+    "createForMe": "Create these for me",
+    "created": "Accounts created",
+    "createFailed": "Couldn't create the accounts. Try again.",
+    "drafts": "Send as drafts — check them in {program} first. Turn off when you're happy.",
+    "sendNow": "Send now",
+    "sendNowDone": "{n, plural, one {# document sent} other {# documents sent}}",
+    "sendNowNothing": "Nothing new to send",
+    "stripeNote": "Using Stripe's own Xero or QuickBooks feed? Match your Stripe payouts to \"Stripe clearing\", not to Sales, or your sales are counted twice. Stripe's fees are the small difference.",
+    "failure": "Couldn't send {day}. We'll keep trying.",
+    "paused": "Pick the account for {part} again",
+    "pausedNote": "Sending is paused until then. Nothing goes to a different account instead.",
+    "revoked": "{program} is no longer connected. Connect again to keep sending.",
+    "stale": "Couldn't reach {program} just now, so these lists may be out of date.",
+    "saved": "Saved",
+    "saveFailed": "Couldn't save. Try again.",
+    "connectedToast": "Connected to {program}",
+    "connectFailed": "Couldn't connect to {program}. Try again.",
+    "accountName": {
+      "online": "Stripe clearing",
+      "card": "Card reader clearing",
+      "cash": "Cash takings",
+      "unmarked": "Walk-up takings",
+      "tips": "Tips"
+    }
   }
 }

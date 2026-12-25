@@ -187,5 +187,87 @@
     "goods": "Towary",
     "total": "Razem",
     "noRate": "{n, plural, one {{count} zamówienie bez stawki VAT nie jest uwzględnione.} few {{count} zamówienia bez stawki VAT nie są uwzględnione.} many {{count} zamówień bez stawki VAT nie jest uwzględnionych.} other {{count} zamówienia bez stawki VAT nie są uwzględnione.}}"
+  },
+  "accounting": {
+    "title": "Pobierz dla programu księgowego",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Dla księgowego",
+    "line": "Jedna faktura dziennie, w formacie importu danego programu. Korzystasz z FreeAgent? Przekaż księgowemu ostatni plik.",
+    "qbHidden": "QuickBooks nie importuje faktur, gdy skonfigurowany jest podatek od sprzedaży. Użyj pliku dla księgowego albo połącz QuickBooks w Ustawieniach.",
+    "rangeFrom": "Od",
+    "rangeTo": "Do",
+    "help": {
+      "xero": "W Xero przejdź do Sales › Invoices › Import. Faktury korygujące są w tym samym pliku.",
+      "quickbooks": "W QuickBooks przejdź do Nowy › Importuj dane › Faktury. Plik zawiera tylko faktury dzienne: zwroty i zmiany wprowadź ręcznie na podstawie pliku dla księgowego.",
+      "sage": "W Sage najpierw utwórz klienta o nazwie „HatchGrab daily sales” z numerem referencyjnym HATCHGRAB. Następnie zaimportuj plik w Sprzedaż › Szybkie wpisy."
+    },
+    "downloaded": "{n, plural, one {Pobrano # dzień} few {Pobrano # dni} many {Pobrano # dni} other {Pobrano # dnia}}",
+    "err": {
+      "noDays": "W tym okresie nie ma jeszcze zakończonych dni sprzedaży.",
+      "tooLong": "Wybierz naraz maksymalnie rok.",
+      "qbTooMany": "QuickBooks importuje maksymalnie 100 dni naraz. Wybierz krótszy okres.",
+      "sageRate": "Sage nie importuje sprzedaży ze stawką {rate}. Użyj pliku dla księgowego.",
+      "failed": "Nie udało się utworzyć pliku. Spróbuj ponownie."
+    },
+    "part": {
+      "sales": "Sprzedaż jedzenia i napojów",
+      "delivery": "Opłaty za dostawę",
+      "tips": "Napiwki",
+      "service": "Opłaty serwisowe"
+    },
+    "paid": "Zapłacono: {list}",
+    "pay": {
+      "online": "online kartą",
+      "cash": "przy food trucku, gotówką",
+      "card": "przy food trucku, kartą",
+      "unmarked": "przy food trucku, bez oznaczenia"
+    },
+    "col": {
+      "date": "Data",
+      "reference": "Numer referencyjny",
+      "orders": "Zamówienia",
+      "onlineOrders": "Zamówienia online",
+      "walkupOrders": "Zamówienia na miejscu",
+      "currency": "Waluta",
+      "grossSales": "Razem brutto",
+      "netSales": "Razem netto",
+      "tax": "Podatek",
+      "delivery": "Opłaty za dostawę",
+      "tips": "Napiwki",
+      "service": "Opłaty serwisowe",
+      "freeDishes": "Darmowe dania w nagrodę",
+      "freeDishValue": "Darmowe dania w nagrodę (cena z menu)",
+      "moneyOff": "Nagrody rabatowe",
+      "promo": "Kody promocyjne",
+      "paidOnline": "Zapłacono online kartą",
+      "paidCash": "Zapłacono przy food trucku — gotówka",
+      "paidCard": "Zapłacono przy food trucku — karta",
+      "notMarked": "Zapłacono przy food trucku — bez oznaczenia",
+      "estimatedTax": "Zawiera szacowany podatek",
+      "events": "Wydarzenia (zamówienia · suma)",
+      "adjReference": "Numer korekty",
+      "adjType": "Rodzaj korekty",
+      "adjNet": "Korekta netto",
+      "adjTax": "Korekta podatku",
+      "adjTotal": "Korekta brutto",
+      "adjOnline": "Korekta — online kartą",
+      "adjCash": "Korekta — gotówka",
+      "adjCard": "Korekta — karta",
+      "adjNotMarked": "Korekta — bez oznaczenia",
+      "refundsToday": "Zwroty w tym dniu"
+    },
+    "rateCol": {
+      "net": "Netto wg stawki {rate}",
+      "tax": "Podatek wg stawki {rate}",
+      "adjNet": "Korekta netto wg stawki {rate}",
+      "adjTax": "Korekta podatku wg stawki {rate}"
+    },
+    "noRate": "bez podatku",
+    "yes": "Tak",
+    "noEvent": "Bez wydarzenia",
+    "creditNote": "Faktura korygująca",
+    "extraInvoice": "Faktura dodatkowa"
   }
 }

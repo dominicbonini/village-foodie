@@ -9,7 +9,8 @@
     "qrCode": "QR kód",
     "autoReplies": "Automatické odpovede",
     "accountDeletion": "Zrušenie účtu",
-    "loyalty": "Vernostný program"
+    "loyalty": "Vernostný program",
+    "accounting": "Účtovníctvo"
   },
   "walkthrough": {
     "title": "Prvýkrát v HatchGrab?",
@@ -339,5 +340,57 @@
     "stampAlt": "Pečiatka",
     "stampEmptyAlt": "Chýbajúca pečiatka",
     "saveFailed": "Vernostnú kartu sa nepodarilo uložiť. Skúste to znova."
+  },
+  "accounting": {
+    "title": "Účtovníctvo",
+    "badge": "Pro a Neobmedzený",
+    "subtitle": "Každé ráno sa včerajší predaj odošle do vášho účtovného programu ako jeden denný súhrn. Pri food trucku nemusíte nič robiť.",
+    "locked": "K dispozícii v plánoch Pro a Neobmedzený",
+    "lockedFiles": "Importné súbory pre Xero, QuickBooks a Sage si stále môžete stiahnuť v sekcii Štatistiky.",
+    "connect": "Prepojiť {program}",
+    "connected": "✓ Prepojené s {program} · {organisation}",
+    "lastSent": "Naposledy odoslané: {when} · predaj za {day} · {amount} · {reference}",
+    "notSentYet": "Zatiaľ nič neodoslané. Každý uzavretý predajný deň sa odošle nasledujúce ráno.",
+    "disconnect": "Odpojiť",
+    "disconnectConfirm": "Odpojiť {program}? Už odoslané dni v {program} zostanú.",
+    "whereTitle": "KAM IDE KTORÁ ČASŤ — VYBRANÉ ZA VÁS; ÚČTOVNÍK TO MÔŽE ZMENIŤ",
+    "row": {
+      "sales": "Predaj jedla a nápojov",
+      "tax": "Platiteľ {tax}?",
+      "delivery": "Poplatky za doručenie",
+      "tips": "Prepitné",
+      "online": "Zaplatené online kartou",
+      "cash": "Zaplatené pri food trucku — hotovosť",
+      "card": "Zaplatené pri food trucku — karta",
+      "unmarked": "Zaplatené pri food trucku — neoznačené"
+    },
+    "taxNone": "Bez {tax}",
+    "taxZero": "0% {tax}",
+    "taxRate": "{rate} {tax}",
+    "choose": "Vyberte…",
+    "createForMe": "Vytvoriť ich za mňa",
+    "created": "Účty vytvorené",
+    "createFailed": "Účty sa nepodarilo vytvoriť. Skúste to znova.",
+    "drafts": "Odosielať ako koncepty — najprv ich skontrolujte v {program}. Keď budete spokojní, vypnite to.",
+    "sendNow": "Odoslať teraz",
+    "sendNowDone": "{n, plural, one {Odoslaný # doklad} few {Odoslané # doklady} many {Odoslaného # dokladu} other {Odoslaných # dokladov}}",
+    "sendNowNothing": "Nič nové na odoslanie",
+    "stripeNote": "Používate vlastné prepojenie Stripe s Xero alebo QuickBooks? Výplaty zo Stripe párujte na „Prechodný účet Stripe“, nie na Tržby, inak sa váš predaj započíta dvakrát. Malý rozdiel tvoria poplatky Stripe.",
+    "failure": "Predaj za {day} sa nepodarilo odoslať. Budeme to skúšať ďalej.",
+    "paused": "Znova vyberte účet pre: {part}",
+    "pausedNote": "Dovtedy je odosielanie pozastavené. Nič sa medzitým neodošle na iný účet.",
+    "revoked": "Prepojenie s {program} bolo zrušené. Prepojte znova, aby odosielanie pokračovalo.",
+    "stale": "K {program} sa teraz nepodarilo pripojiť, takže tieto zoznamy nemusia byť aktuálne.",
+    "saved": "Uložené",
+    "saveFailed": "Nepodarilo sa uložiť. Skúste to znova.",
+    "connectedToast": "Prepojené s {program}",
+    "connectFailed": "S {program} sa nepodarilo prepojiť. Skúste to znova.",
+    "accountName": {
+      "online": "Prechodný účet Stripe",
+      "card": "Prechodný účet platobného terminálu",
+      "cash": "Hotovostné tržby",
+      "unmarked": "Tržby na mieste",
+      "tips": "Prepitné"
+    }
   }
 }

@@ -187,5 +187,87 @@
     "goods": "Goederen",
     "total": "Totaal",
     "noRate": "{n, plural, one {{count} bestelling zonder btw-tarief is niet meegenomen.} other {{count} bestellingen zonder btw-tarief zijn niet meegenomen.}}"
+  },
+  "accounting": {
+    "title": "Download voor je boekhoudsoftware",
+    "xero": "⬇ Xero",
+    "quickbooks": "⬇ QuickBooks",
+    "sage": "⬇ Sage",
+    "accountant": "⬇ Voor je boekhouder",
+    "line": "Eén factuur per dag, in het importformaat van dat programma. Gebruik je FreeAgent? Geef je boekhouder dan het laatste bestand.",
+    "qbHidden": "QuickBooks kan geen facturen importeren als er omzetbelasting is ingesteld. Gebruik het bestand voor je boekhouder, of koppel QuickBooks in Instellingen.",
+    "rangeFrom": "Van",
+    "rangeTo": "Tot en met",
+    "help": {
+      "xero": "Ga in Xero naar Sales › Invoices › Import. Creditnota’s staan in hetzelfde bestand.",
+      "quickbooks": "Ga in QuickBooks naar Nieuw › Gegevens importeren › Facturen. Het bestand bevat alleen dagfacturen: voer terugbetalingen en wijzigingen met de hand in aan de hand van het bestand voor je boekhouder.",
+      "sage": "Maak in Sage eerst een klant aan met de naam ‘HatchGrab daily sales’ en de referentie HATCHGRAB. Importeer het bestand daarna via Verkoop › Snelle invoer."
+    },
+    "downloaded": "{n, plural, one {# dag gedownload} other {# dagen gedownload}}",
+    "err": {
+      "noDays": "Nog geen afgeronde verkoopdagen in deze periode.",
+      "tooLong": "Kies maximaal een jaar tegelijk.",
+      "qbTooMany": "QuickBooks importeert maximaal 100 dagen tegelijk. Kies een kortere periode.",
+      "sageRate": "Sage kan geen verkopen tegen {rate} importeren. Gebruik het bestand voor je boekhouder.",
+      "failed": "Kon het bestand niet maken. Probeer het opnieuw."
+    },
+    "part": {
+      "sales": "Verkoop van eten en drinken",
+      "delivery": "Bezorgkosten",
+      "tips": "Fooien",
+      "service": "Servicekosten"
+    },
+    "paid": "Betaald: {list}",
+    "pay": {
+      "online": "online met kaart",
+      "cash": "bij de truck, contant",
+      "card": "bij de truck, pin",
+      "unmarked": "bij de truck, niet aangegeven"
+    },
+    "col": {
+      "date": "Datum",
+      "reference": "Referentie",
+      "orders": "Bestellingen",
+      "onlineOrders": "Onlinebestellingen",
+      "walkupOrders": "Bestellingen aan de truck",
+      "currency": "Valuta",
+      "grossSales": "Totaal incl. btw",
+      "netSales": "Totaal excl. btw",
+      "tax": "Btw",
+      "delivery": "Bezorgkosten",
+      "tips": "Fooien",
+      "service": "Servicekosten",
+      "freeDishes": "Gratis beloningsgerechten",
+      "freeDishValue": "Gratis beloningsgerechten (menuprijs)",
+      "moneyOff": "Kortingsbeloningen",
+      "promo": "Promocodes",
+      "paidOnline": "Online met kaart betaald",
+      "paidCash": "Betaald bij de truck — contant",
+      "paidCard": "Betaald bij de truck — pin",
+      "notMarked": "Betaald bij de truck — niet aangegeven",
+      "estimatedTax": "Bevat geschatte btw",
+      "events": "Evenementen (bestellingen · totaal)",
+      "adjReference": "Referentie correctie",
+      "adjType": "Soort correctie",
+      "adjNet": "Correctie excl. btw",
+      "adjTax": "Correctie btw",
+      "adjTotal": "Correctie totaal",
+      "adjOnline": "Correctie — online met kaart",
+      "adjCash": "Correctie — contant",
+      "adjCard": "Correctie — pin",
+      "adjNotMarked": "Correctie — niet aangegeven",
+      "refundsToday": "Terugbetalingen op deze dag"
+    },
+    "rateCol": {
+      "net": "Excl. btw tegen {rate}",
+      "tax": "Btw tegen {rate}",
+      "adjNet": "Correctie excl. btw tegen {rate}",
+      "adjTax": "Correctie btw tegen {rate}"
+    },
+    "noRate": "geen btw",
+    "yes": "Ja",
+    "noEvent": "Geen evenement",
+    "creditNote": "Creditnota",
+    "extraInvoice": "Aanvullende factuur"
   }
 }

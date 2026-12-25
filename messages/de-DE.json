@@ -4108,7 +4108,8 @@
       "qrCode": "QR-Code",
       "autoReplies": "Automatische Antworten",
       "accountDeletion": "Konto löschen",
-      "loyalty": "Kundenbindung"
+      "loyalty": "Kundenbindung",
+      "accounting": "Buchhaltung"
     },
     "walkthrough": {
       "title": "Neu bei HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Noch offener Stempel",
       "saveFailed": "Die Stempelkarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "accounting": {
+      "title": "Buchhaltung",
+      "badge": "Pro und Unlimited",
+      "subtitle": "Jeden Morgen gehen die Umsätze vom Vortag als eine Tageszusammenfassung an Ihre Buchhaltungssoftware. Am Truck ist nichts zu tun.",
+      "locked": "Verfügbar in Pro und Unlimited",
+      "lockedFiles": "Importdateien für Xero, QuickBooks und Sage können Sie weiterhin unter Berichte herunterladen.",
+      "connect": "{program} verbinden",
+      "connected": "✓ Verbunden mit {program} · {organisation}",
+      "lastSent": "Zuletzt gesendet: {when} · Umsätze vom {day} · {amount} · {reference}",
+      "notSentYet": "Noch nichts gesendet. Jeder abgeschlossene Verkaufstag geht am nächsten Morgen raus.",
+      "disconnect": "Trennen",
+      "disconnectConfirm": "{program} trennen? Bereits gesendete Tage bleiben in {program}.",
+      "whereTitle": "WOHIN JEDER TEIL GEHT – für Sie ausgewählt; Ihre Steuerberatung kann das ändern",
+      "row": {
+        "sales": "Umsätze aus Speisen und Getränken",
+        "tax": "{tax}-pflichtig?",
+        "delivery": "Liefergebühren",
+        "tips": "Trinkgelder",
+        "online": "Online per Karte bezahlt",
+        "cash": "Vor Ort bezahlt – bar",
+        "card": "Vor Ort bezahlt – Karte",
+        "unmarked": "Vor Ort bezahlt – nicht erfasst"
+      },
+      "taxNone": "Keine {tax}",
+      "taxZero": "0 % {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Auswählen …",
+      "createForMe": "Für mich anlegen",
+      "created": "Konten angelegt",
+      "createFailed": "Die Konten konnten nicht angelegt werden. Bitte versuchen Sie es erneut.",
+      "drafts": "Als Entwürfe senden – prüfen Sie sie zuerst in {program}. Schalten Sie das aus, wenn alles passt.",
+      "sendNow": "Jetzt senden",
+      "sendNowDone": "{n, plural, one {# Beleg gesendet} other {# Belege gesendet}}",
+      "sendNowNothing": "Nichts Neues zu senden",
+      "stripeNote": "Nutzen Sie den Xero- oder QuickBooks-Feed von Stripe? Ordnen Sie Ihre Stripe-Auszahlungen dem Konto „Verrechnungskonto Stripe“ zu, nicht den Umsätzen, sonst werden Ihre Umsätze doppelt gezählt. Die kleine Differenz sind die Stripe-Gebühren.",
+      "failure": "Die Umsätze vom {day} konnten nicht gesendet werden. Wir versuchen es weiter.",
+      "paused": "Wählen Sie das Konto für {part} erneut",
+      "pausedNote": "Bis dahin ist das Senden pausiert. Es geht nichts ersatzweise an ein anderes Konto.",
+      "revoked": "{program} ist nicht mehr verbunden. Verbinden Sie es erneut, damit weiter gesendet wird.",
+      "stale": "{program} war gerade nicht erreichbar, daher sind diese Listen eventuell nicht aktuell.",
+      "saved": "Gespeichert",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "connectedToast": "Verbunden mit {program}",
+      "connectFailed": "Verbindung mit {program} fehlgeschlagen. Bitte versuchen Sie es erneut.",
+      "accountName": {
+        "online": "Verrechnungskonto Stripe",
+        "card": "Verrechnungskonto Kartenterminal",
+        "cash": "Bareinnahmen",
+        "unmarked": "Einnahmen vor Ort",
+        "tips": "Trinkgelder"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Waren",
       "total": "Gesamt",
       "noRate": "{n, plural, one {{count} Bestellung ohne MwSt.-Satz ist nicht enthalten.} other {{count} Bestellungen ohne MwSt.-Satz sind nicht enthalten.}}"
+    },
+    "accounting": {
+      "title": "Download für Ihre Buchhaltungssoftware",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ Für Ihre Steuerberatung",
+      "line": "Eine Rechnung pro Tag, im Importformat des jeweiligen Programms. FreeAgent-Nutzer: Geben Sie Ihrer Steuerberatung die letzte Datei.",
+      "qbHidden": "QuickBooks kann keine Rechnungen importieren, wenn die Umsatzsteuer eingerichtet ist. Nutzen Sie die Datei für Ihre Steuerberatung oder verbinden Sie QuickBooks in den Einstellungen.",
+      "rangeFrom": "Von",
+      "rangeTo": "Bis",
+      "help": {
+        "xero": "Gehen Sie in Xero zu Sales › Invoices › Import. Gutschriften sind in derselben Datei.",
+        "quickbooks": "Gehen Sie in QuickBooks zu Neu › Daten importieren › Rechnungen. Die Datei enthält nur Tagesrechnungen: Tragen Sie Erstattungen und Änderungen anhand der Datei für Ihre Steuerberatung von Hand ein.",
+        "sage": "Legen Sie in Sage zuerst einen Kunden „HatchGrab daily sales“ mit der Referenz HATCHGRAB an. Importieren Sie die Datei dann unter Verkauf › Schnellerfassung."
+      },
+      "downloaded": "{n, plural, one {# Tag heruntergeladen} other {# Tage heruntergeladen}}",
+      "err": {
+        "noDays": "In diesem Zeitraum gibt es noch keine abgeschlossenen Verkaufstage.",
+        "tooLong": "Wählen Sie höchstens ein Jahr auf einmal.",
+        "qbTooMany": "QuickBooks importiert bis zu 100 Tage auf einmal. Wählen Sie einen kürzeren Zeitraum.",
+        "sageRate": "Sage kann keine Umsätze zu {rate} importieren. Nutzen Sie die Datei für Ihre Steuerberatung.",
+        "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+      },
+      "part": {
+        "sales": "Umsätze aus Speisen und Getränken",
+        "delivery": "Liefergebühren",
+        "tips": "Trinkgelder",
+        "service": "Servicegebühren"
+      },
+      "paid": "Bezahlt: {list}",
+      "pay": {
+        "online": "online per Karte",
+        "cash": "vor Ort, bar",
+        "card": "vor Ort, Karte",
+        "unmarked": "vor Ort, nicht erfasst"
+      },
+      "col": {
+        "date": "Datum",
+        "reference": "Referenz",
+        "orders": "Bestellungen",
+        "onlineOrders": "Online-Bestellungen",
+        "walkupOrders": "Bestellungen vor Ort",
+        "currency": "Währung",
+        "grossSales": "Gesamt brutto",
+        "netSales": "Gesamt netto",
+        "tax": "Steuer",
+        "delivery": "Liefergebühren",
+        "tips": "Trinkgelder",
+        "service": "Servicegebühren",
+        "freeDishes": "Gratis-Prämiengerichte",
+        "freeDishValue": "Gratis-Prämiengerichte (Menüpreis)",
+        "moneyOff": "Rabattprämien",
+        "promo": "Promo-Codes",
+        "paidOnline": "Online per Karte bezahlt",
+        "paidCash": "Vor Ort bezahlt – bar",
+        "paidCard": "Vor Ort bezahlt – Karte",
+        "notMarked": "Vor Ort bezahlt – nicht erfasst",
+        "estimatedTax": "Enthält geschätzte Steuer",
+        "events": "Events (Bestellungen · Gesamt)",
+        "adjReference": "Korrektur-Referenz",
+        "adjType": "Korrekturart",
+        "adjNet": "Korrektur netto",
+        "adjTax": "Korrektur Steuer",
+        "adjTotal": "Korrektur brutto",
+        "adjOnline": "Korrektur – online per Karte",
+        "adjCash": "Korrektur – bar",
+        "adjCard": "Korrektur – Karte",
+        "adjNotMarked": "Korrektur – nicht erfasst",
+        "refundsToday": "Erstattungen an diesem Tag"
+      },
+      "rateCol": {
+        "net": "Netto zu {rate}",
+        "tax": "Steuer zu {rate}",
+        "adjNet": "Korrektur netto zu {rate}",
+        "adjTax": "Korrektur Steuer zu {rate}"
+      },
+      "noRate": "keine Steuer",
+      "yes": "Ja",
+      "noEvent": "Kein Event",
+      "creditNote": "Gutschrift",
+      "extraInvoice": "Zusatzrechnung"
     }
   },
   "socialPosts": {
@@ -8669,5 +8804,12 @@
     "ready": "BEREIT",
     "useBy": "einlösbar bis {date}",
     "readyNoExpiry": "jetzt einlösbar"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: Wir konnten Ihre Umsätze nicht an {program} senden",
+    "body": "Wir konnten Ihre Umsätze vom {day} nicht an {program} senden. Wir versuchen es weiter – am Truck ist nichts zu tun.",
+    "check": "Wenn das immer wieder passiert, prüfen Sie die Verbindung unter Verwaltung › Einstellungen › Buchhaltung.",
+    "cta": "Buchhaltungseinstellungen öffnen",
+    "textLink": "Buchhaltungseinstellungen öffnen: {url}"
   }
 }

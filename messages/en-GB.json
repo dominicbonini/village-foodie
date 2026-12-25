@@ -4108,7 +4108,8 @@
       "qrCode": "QR code",
       "autoReplies": "Auto-replies",
       "accountDeletion": "Account deletion",
-      "loyalty": "Loyalty"
+      "loyalty": "Loyalty",
+      "accounting": "Accounting"
     },
     "walkthrough": {
       "title": "New to HatchGrab?",
@@ -4438,6 +4439,58 @@
       "stampAlt": "Stamp",
       "stampEmptyAlt": "Stamp to go",
       "saveFailed": "Couldn’t save the stamp card. Please try again."
+    },
+    "accounting": {
+      "title": "Accounting",
+      "badge": "Pro and Unlimited",
+      "subtitle": "Each morning, yesterday's sales go to your accounting software as one daily summary. Nothing to do at the truck.",
+      "locked": "Available on Pro and Unlimited",
+      "lockedFiles": "You can still download import files for Xero, QuickBooks and Sage in Reports.",
+      "connect": "Connect {program}",
+      "connected": "✓ Connected to {program} · {organisation}",
+      "lastSent": "Last sent: {when} · sales for {day} · {amount} · {reference}",
+      "notSentYet": "Nothing sent yet. Each finished trading day goes the next morning.",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Disconnect {program}? Days already sent stay in {program}.",
+      "whereTitle": "WHERE EACH PART GOES — picked for you; your accountant can change them",
+      "row": {
+        "sales": "Food and drink sales",
+        "tax": "Registered for {tax}?",
+        "delivery": "Delivery charges",
+        "tips": "Tips",
+        "online": "Paid online by card",
+        "cash": "Paid at the truck — cash",
+        "card": "Paid at the truck — card",
+        "unmarked": "Paid at the truck — not marked"
+      },
+      "taxNone": "No {tax}",
+      "taxZero": "0% {tax}",
+      "taxRate": "{rate} {tax}",
+      "choose": "Choose…",
+      "createForMe": "Create these for me",
+      "created": "Accounts created",
+      "createFailed": "Couldn't create the accounts. Try again.",
+      "drafts": "Send as drafts — check them in {program} first. Turn off when you're happy.",
+      "sendNow": "Send now",
+      "sendNowDone": "{n, plural, one {# document sent} other {# documents sent}}",
+      "sendNowNothing": "Nothing new to send",
+      "stripeNote": "Using Stripe's own Xero or QuickBooks feed? Match your Stripe payouts to \"Stripe clearing\", not to Sales, or your sales are counted twice. Stripe's fees are the small difference.",
+      "failure": "Couldn't send {day}. We'll keep trying.",
+      "paused": "Pick the account for {part} again",
+      "pausedNote": "Sending is paused until then. Nothing goes to a different account instead.",
+      "revoked": "{program} is no longer connected. Connect again to keep sending.",
+      "stale": "Couldn't reach {program} just now, so these lists may be out of date.",
+      "saved": "Saved",
+      "saveFailed": "Couldn't save. Try again.",
+      "connectedToast": "Connected to {program}",
+      "connectFailed": "Couldn't connect to {program}. Try again.",
+      "accountName": {
+        "online": "Stripe clearing",
+        "card": "Card reader clearing",
+        "cash": "Cash takings",
+        "unmarked": "Walk-up takings",
+        "tips": "Tips"
+      }
     }
   },
   "manageReports": {
@@ -4629,6 +4682,88 @@
       "goods": "Goods",
       "total": "Total",
       "noRate": "{n, plural, one {{count} order with no VAT rate is not included.} other {{count} orders with no VAT rate are not included.}}"
+    },
+    "accounting": {
+      "title": "Download for your accounting software",
+      "xero": "⬇ Xero",
+      "quickbooks": "⬇ QuickBooks",
+      "sage": "⬇ Sage",
+      "accountant": "⬇ For your accountant",
+      "line": "One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.",
+      "qbHidden": "QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings.",
+      "help": {
+        "xero": "In Xero, go to Sales › Invoices › Import. Credit notes are in the same file.",
+        "quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the file for your accountant.",
+        "sage": "In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries."
+      },
+      "downloaded": "{n, plural, one {Downloaded # day} other {Downloaded # days}}",
+      "err": {
+        "noDays": "No finished trading days in these dates yet.",
+        "tooLong": "Choose a year or less at a time.",
+        "qbTooMany": "QuickBooks imports up to 100 days at a time. Choose a shorter range.",
+        "sageRate": "Sage can't import sales at {rate}. Use the file for your accountant.",
+        "failed": "Couldn't make the file. Try again."
+      },
+      "part": {
+        "sales": "Food and drink sales",
+        "delivery": "Delivery charges",
+        "tips": "Tips",
+        "service": "Service charges"
+      },
+      "paid": "Paid: {list}",
+      "pay": {
+        "online": "online by card",
+        "cash": "at the truck, cash",
+        "card": "at the truck, card",
+        "unmarked": "at the truck, not marked"
+      },
+      "col": {
+        "date": "Date",
+        "reference": "Reference",
+        "orders": "Orders",
+        "onlineOrders": "Online orders",
+        "walkupOrders": "Walk-up orders",
+        "currency": "Currency",
+        "grossSales": "Total including tax",
+        "netSales": "Total before tax",
+        "tax": "Tax",
+        "delivery": "Delivery charges",
+        "tips": "Tips",
+        "service": "Service charges",
+        "freeDishes": "Free reward dishes",
+        "freeDishValue": "Free reward dishes (menu price)",
+        "moneyOff": "Money-off rewards",
+        "promo": "Promo codes",
+        "paidOnline": "Paid online by card",
+        "paidCash": "Paid at the truck — cash",
+        "paidCard": "Paid at the truck — card",
+        "notMarked": "Paid at the truck — not marked",
+        "estimatedTax": "Includes estimated tax",
+        "events": "Events (orders · total)",
+        "adjReference": "Adjustment reference",
+        "adjType": "Adjustment type",
+        "adjNet": "Adjustment before tax",
+        "adjTax": "Adjustment tax",
+        "adjTotal": "Adjustment total",
+        "adjOnline": "Adjustment — online by card",
+        "adjCash": "Adjustment — cash",
+        "adjCard": "Adjustment — card",
+        "adjNotMarked": "Adjustment — not marked",
+        "refundsToday": "Refunds given this day"
+      },
+      "rateCol": {
+        "net": "Before tax at {rate}",
+        "tax": "Tax at {rate}",
+        "adjNet": "Adjustment before tax at {rate}",
+        "adjTax": "Adjustment tax at {rate}"
+      },
+      "noRate": "no tax",
+      "yes": "Yes",
+      "noEvent": "No event",
+      "creditNote": "Credit note",
+      "extraInvoice": "Extra invoice",
+      "rangeFrom": "From",
+      "rangeTo": "To"
     }
   },
   "socialPosts": {
@@ -8665,5 +8800,12 @@
     "ready": "READY",
     "useBy": "use by {date}",
     "readyNoExpiry": "ready to use"
+  },
+  "emailAccounting": {
+    "subject": "{truck}: we couldn't send your sales to {program}",
+    "body": "We couldn't send your sales for {day} to {program}. We'll keep trying, and there's nothing to do at the truck.",
+    "check": "If it keeps happening, check the connection in Manage › Settings › Accounting.",
+    "cta": "Open Accounting settings",
+    "textLink": "Open Accounting settings: {url}"
   }
 }

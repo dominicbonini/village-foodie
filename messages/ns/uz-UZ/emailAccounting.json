@@ -1,0 +1,7 @@
+{
+  "subject": "{truck}: savdongizni {program}ga yuborib boʻlmadi",
+  "body": "{day} savdongizni {program}ga yuborib boʻlmadi. Urinishda davom etamiz, joyida esa hech narsa qilish shart emas.",
+  "check": "Bu takrorlanaversa, Boshqaruv › Sozlamalar › Buxgalteriya boʻlimida ulanishni tekshiring.",
+  "cta": "Buxgalteriya sozlamalarini ochish",
+  "textLink": "Buxgalteriya sozlamalarini ochish: {url}"
+}
