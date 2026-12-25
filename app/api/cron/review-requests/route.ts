@@ -1,8 +1,8 @@
 // app/api/cron/review-requests/route.ts — reviews-weather-1 (5 November 2026, docs/reviews-weather-1-report.md).
 // The Google review request job: schedule, send what is due, prune (lib/reviews/run.ts).
 // ⚠️ SWITCHED OFF: platform_switches.review_requests_enabled is false, so a run reads that one row and returns
-// `{ enabled: false }`. It is NOT registered in vercel.json's crons yet; add it when the flow is agreed and switched on
-// (every 15 minutes: a delay of N minutes then means N to N+15).
+// `{ enabled: false }`. reviews-1 (25 December 2026): registered in vercel.json as an HOURLY cron (":40" — clear of the billing and
+// till-close runs), so a chosen delay of N hours means N to N+1; nothing goes between 21:00 and 08:00 on the truck's clock.
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { verifyAdmin } from '@/lib/auth/admin'
@@ -11,6 +11,7 @@ import { moneyFormatForOrder } from '@/lib/money-server'
 import { supabaseReviewStore } from '@/lib/reviews/store'
 import { runReviewRequests } from '@/lib/reviews/run'
 import { reviewEmail, sendReviewEmail } from '@/lib/reviews/email'
+import { truckTimeZone } from '@/lib/truck-time'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -30,10 +31,11 @@ export async function GET(req: NextRequest) {
   const result = await runReviewRequests(supabaseReviewStore(db), {
     now: () => new Date(),
     localeOf: async o => (await moneyFormatForOrder(o)).locale,
+    zoneOf: t => truckTimeZone({ timezone: t.timezone, country: t.country ?? 'GB' }),
     isDemo: isDemoIdentifier,
     baseUrl: base,
     send: async m => {
-      const e = reviewEmail({ locale: m.locale, truckName: m.truckName, reviewUrl: m.reviewUrl, unsubscribeUrl: m.unsubscribeUrl })
+      const e = reviewEmail({ locale: m.locale, truckName: m.truckName, reviewUrl: m.reviewUrl, unsubscribeUrl: m.unsubscribeUrl, orderedAt: m.orderedAt, timeZone: m.timeZone })
       return sendReviewEmail({ to: m.to, truckName: m.truckName, replyTo: m.replyTo, subject: e.subject, html: e.html, text: e.text, unsubscribeUrl: m.unsubscribeUrl })
     },
   })

@@ -1,16 +1,17 @@
 {
   "subject": "How was your order from {truck}?",
-  "heading": "Thanks for ordering from {truck}",
-  "body": "{truck} would be grateful for an honest review on Google. It only takes a minute, and it helps other people find them.",
-  "button": "Leave a review on Google",
-  "linkText": "Leave a review on Google: {url}",
-  "from": "This email is from {truck}, sent through HatchGrab because you ordered from them.",
-  "unsubscribeLead": "Don’t want review requests from {truck}?",
-  "unsubscribeLink": "Unsubscribe",
-  "unsubscribeText": "Unsubscribe: {url}",
+  "heading": "Thanks for ordering from {truck}!",
+  "body": "We’d love to hear what you thought. If you have a moment, you can leave us an honest review on Google.",
+  "button": "Leave a Google review",
+  "linkText": "Leave a Google review: {url}",
+  "signoff": "Thank you,",
+  "footerOrdered": "You ordered from {truck} on {date}.",
+  "footerSentBy": "Sent by HatchGrab for {truck}.",
+  "unsubscribeLink": "Unsubscribe from review emails from this truck.",
+  "unsubscribeText": "Unsubscribe from review emails from this truck: {url}",
   "unsubscribed": {
     "title": "You’re unsubscribed",
-    "body": "{truck} won’t send you review requests any more.",
+    "body": "You won’t get any more review emails from {truck}.",
     "invalid": "This unsubscribe link isn’t valid."
   }
 }
