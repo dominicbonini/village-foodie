@@ -1,16 +1,17 @@
 {
   "subject": "Què tal la teva comanda a {truck}?",
-  "heading": "Gràcies per fer la comanda a {truck}",
-  "body": "{truck} t’agrairia molt una ressenya sincera a Google. Només et costarà un minut i ajuda altres persones a trobar-lo.",
+  "heading": "Gràcies per fer la comanda a {truck}!",
+  "body": "Ens encantaria saber què et va semblar. Si tens un moment, pots deixar-nos una ressenya sincera a Google.",
   "button": "Deixa una ressenya a Google",
   "linkText": "Deixa una ressenya a Google: {url}",
-  "from": "Aquest correu te l’envia {truck} a través de HatchGrab perquè hi vas fer una comanda.",
-  "unsubscribeLead": "No vols que {truck} et torni a demanar ressenyes?",
-  "unsubscribeLink": "Dona’t de baixa",
-  "unsubscribeText": "Dona’t de baixa: {url}",
+  "signoff": "Gràcies,",
+  "footerOrdered": "Vas fer una comanda a {truck} el {date}.",
+  "footerSentBy": "Enviat per HatchGrab en nom de {truck}.",
+  "unsubscribeLink": "Dona’t de baixa dels correus de ressenyes d’aquest food truck.",
+  "unsubscribeText": "Dona’t de baixa dels correus de ressenyes d’aquest food truck: {url}",
   "unsubscribed": {
     "title": "T’has donat de baixa",
-    "body": "{truck} ja no et demanarà més ressenyes.",
+    "body": "Ja no rebràs més correus de ressenyes de {truck}.",
     "invalid": "Aquest enllaç de baixa no és vàlid."
   }
 }

@@ -344,7 +344,8 @@ function applyingDb(seed) {
     && (read('lib/feature-table.ts').match(/forecasting/g) || []).length === (read('lib/feature-table.ts').match(/\{ feature: 'forecasting', hidden: true \}/g) || []).length + (read('lib/feature-table.ts').match(/\/\/[^\n]*forecasting/g) || []).length && !/forecasting/.test(read('lib/plan-offer.ts')))
   const route = read('app/api/manage/route.ts')
   t('the route: get_market_outlook in MANAGE_TAB_ACTIONS, one block handing it to lib/forecast/outlook.ts, after the access check; not in the staff-blocked list',
-    /'get_market_outlook',\n\]\)/.test(route) && (route.match(/@\/lib\/forecast\/outlook/g) || []).length === 1 && route.indexOf("action === 'get_market_outlook'") > route.indexOf('const access = await resolveTruckAccess(req, truck)', 1000)
+    // ⚠️ RE-PINNED (reviews-1, 25 Dec 2026): reviews-1 lists its three actions after get_market_outlook, so the check is "in the set", not "last in it"
+    (route.match(/const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set\(\[[\s\S]*?\n\]\)/) || [''])[0].includes("'get_market_outlook',") && (route.match(/@\/lib\/forecast\/outlook/g) || []).length === 1 && route.indexOf("action === 'get_market_outlook'") > route.indexOf('const access = await resolveTruckAccess(req, truck)', 1000)
     && !route.slice(route.indexOf('const staffBlockedActions'), route.indexOf('if (staffBlockedActions.includes')).includes('market_outlook'))
   const NOTES_OR_FC = /lib\/forecast\/|get_market_outlook/
   // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the dashboard's Next market panel is the agreed screen for the outlook; no other component.

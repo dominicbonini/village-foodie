@@ -1,6 +1,5 @@
 {
-  "from": "Este email te lo envía {truck} a través de HatchGrab porque le hiciste un pedido.",
-  "unsubscribeLead": "¿No querés recibir solicitudes de reseña de {truck}?",
+  "body": "Nos encantaría saber qué te pareció. Si tenés un momento, podés dejarnos una reseña sincera en Google.",
   "unsubscribed": {
     "title": "Te diste de baja"
   }

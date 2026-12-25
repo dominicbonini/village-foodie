@@ -11,6 +11,9 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/terms-version-edits.json')
 
 function undoCode(file, src) {
+  // reviews-1 (25 December 2026): the newer Privacy Policy paragraph, dates and TERMS_VERSION (scripts/_named-reviews-1.cjs) are taken back
+  // first, newest first.
+  if (typeof src === 'string') { src = require('./_named-reviews-1.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src
@@ -28,7 +31,9 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's change. */
-const LANDED = (() => { try { return /export const TERMS_VERSION = '2026-12-23'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
-const TERMS_VERSION = ['2026-12-16', '2026-12-23']
+// reviews-1 (25 December 2026) is newer: once it has landed this round has too, and TERMS_VERSION's "after" is the tree's newest (reviews-1's).
+const R1 = require('./_named-reviews-1.cjs')
+const LANDED = R1.LANDED || (() => { try { return /export const TERMS_VERSION = '2026-12-23'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+const TERMS_VERSION = ['2026-12-16', R1.LANDED ? R1.TERMS_VERSION[1] : '2026-12-23']
 
 module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, TERMS_VERSION }

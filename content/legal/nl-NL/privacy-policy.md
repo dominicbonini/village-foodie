@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Privacybeleid
 
 **Laatst bijgewerkt:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ De truck bepaalt hoe lang uw gegevens worden bewaard en hoe hij daarna contact m
 **Opmerkingen over allergieën en dieetwensen.** Wij geven ze met uw bestelling door aan de truck en gebruiken ze nergens anders voor. Wij verwijderen ze, samen met uw naam en contactgegevens, 12 maanden na de bestelling (zie onderdeel 7).
 
 **Bezorgadressen.** Om te controleren of een truck bij u bezorgt, sturen wij de postcode of het adres dat u invoert — en verder niets over u — naar een opzoekdienst: postcodes.io in het Verenigd Koninkrijk, Google elders. Wij gebruiken de locatie die deze dienst teruggeeft alleen om vast te stellen of u zich binnen het bezorggebied van de truck bevindt.
+
+**Verzoeken om een review.** Als een foodtruck verzoeken om een review heeft aangezet, sturen wij u namens de truck één keer een e-mail nadat uw bestelling is afgehaald of bezorgd, met een link om de truck op Google te beoordelen. U ontvangt er hoogstens één per 60 dagen van dezelfde truck, en u kunt zich met één tik afmelden. De truck besluit deze e-mails te versturen; wij versturen ze namens de truck. Om de grens van 60 dagen en uw afmelding te kunnen naleven, bewaren wij een onherkenbaar gemaakte versie van uw e-mailadres, niet het adres zelf.
 
 **Allergeneninformatie.** Waar een truck allergeneninformatie publiceert, tonen wij wat de truck heeft bevestigd. Wij controleren dit niet zelfstandig. Meld een ernstige allergie altijd rechtstreeks aan de truck.
 

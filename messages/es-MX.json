@@ -571,6 +571,14 @@
     },
     "schedule": {
       "urlPlaceholder": "https://tufoodtruck.mx/eventos"
+    },
+    "reviews": {
+      "needLink": "Agrega tu enlace de reseñas de Google para activarlo.",
+      "findPlaceholder": "Nombre de tu negocio y ciudad",
+      "findNone": "No se encontró ningún negocio. Intenta agregar tu ciudad o pega tu enlace.",
+      "findFailed": "No se pudo buscar en Google en este momento. Inténtalo de nuevo o pega tu enlace.",
+      "findBusy": "Demasiadas búsquedas en este momento. Inténtalo de nuevo en unos minutos.",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
     }
   },
   "manageReports": {
@@ -1281,5 +1289,8 @@
       "terminalBrands": "Sigue usando tu terminal de siempre, como {brands}, para cobrar en ventanilla.",
       "terminalNoBrands": "Sigue usando tu terminal de siempre para cobrar en ventanilla."
     }
+  },
+  "emailReview": {
+    "body": "Nos encantaría saber qué te pareció. Si tienes un momento, puedes dejarnos una reseña sincera en Google."
   }
 }

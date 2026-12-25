@@ -1,16 +1,17 @@
 {
   "subject": "Cum a fost comanda dumneavoastră de la {truck}?",
-  "heading": "Vă mulțumim că ați comandat de la {truck}",
-  "body": "{truck} ar aprecia o recenzie sinceră pe Google. Durează doar un minut și îi ajută pe alții să descopere acest food truck.",
+  "heading": "Vă mulțumim că ați comandat de la {truck}!",
+  "body": "Ne-ar plăcea mult să aflăm ce părere aveți. Dacă aveți un moment, ne puteți lăsa o recenzie sinceră pe Google.",
   "button": "Lăsați o recenzie pe Google",
   "linkText": "Lăsați o recenzie pe Google: {url}",
-  "from": "Acest e-mail vă este trimis de {truck} prin HatchGrab, în urma comenzii dumneavoastră.",
-  "unsubscribeLead": "Nu doriți să primiți solicitări de recenzii de la {truck}?",
-  "unsubscribeLink": "Dezabonare",
-  "unsubscribeText": "Dezabonare: {url}",
+  "signoff": "Vă mulțumim,",
+  "footerOrdered": "Ați comandat de la {truck} pe {date}.",
+  "footerSentBy": "Trimis de HatchGrab în numele food truck-ului {truck}.",
+  "unsubscribeLink": "Dezabonați-vă de la e-mailurile cu solicitări de recenzii de la acest food truck.",
+  "unsubscribeText": "Dezabonați-vă de la e-mailurile cu solicitări de recenzii de la acest food truck: {url}",
   "unsubscribed": {
     "title": "V-ați dezabonat",
-    "body": "{truck} nu vă va mai trimite solicitări de recenzii.",
+    "body": "Nu veți mai primi e-mailuri cu solicitări de recenzii de la {truck}.",
     "invalid": "Acest link de dezabonare nu este valid."
   }
 }

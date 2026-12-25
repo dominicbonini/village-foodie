@@ -4320,6 +4320,43 @@
         "franchiseNote": "Como escolheu franchise en base, os seus recibos mostram «TVA non applicable» e não é cobrada TVA."
       },
       "saveFailed": "Não foi possível guardar — tente novamente."
+    },
+    "reviews": {
+      "title": "Pedir avaliações no Google",
+      "help": "Quando uma encomenda é marcada como levantada ou entregue, enviamos ao cliente, por email, um link para o avaliar no Google.",
+      "loading": "A carregar…",
+      "needLink": "Adicione o seu link de avaliação do Google para ativar esta opção.",
+      "linkTitle": "O seu link de avaliação do Google",
+      "linkPlaceholder": "Cole o seu link de avaliação do Google",
+      "linkSave": "Guardar link",
+      "linkInvalid": "Este não é um link de avaliação do Google. Cole o link do seu Perfil da Empresa no Google ou utilize “Encontrar o meu negócio”.",
+      "linkSaved": "Link de avaliação guardado",
+      "open": "Abrir link",
+      "change": "Alterar",
+      "cancel": "Cancelar",
+      "or": "ou",
+      "find": "Encontrar o meu negócio",
+      "findPlaceholder": "Nome do seu negócio e localidade",
+      "findSearch": "Pesquisar",
+      "findSearching": "A pesquisar…",
+      "findPick": "Toque no seu negócio para o escolher.",
+      "findNone": "Não foi encontrado nenhum negócio. Experimente adicionar a sua localidade ou cole antes o seu link.",
+      "findFailed": "Não foi possível pesquisar no Google neste momento. Tente novamente ou cole antes o seu link.",
+      "findBusy": "Demasiadas pesquisas neste momento. Tente novamente dentro de alguns minutos.",
+      "findClose": "Fechar pesquisa",
+      "confirmTitle": "Este é o seu negócio?",
+      "confirmYes": "Sim, utilizar este negócio",
+      "confirmNo": "Voltar aos resultados",
+      "timingTitle": "Enviar o email",
+      "timing": {
+        "1h": "1 hora depois",
+        "2h": "2 horas depois",
+        "4h": "4 horas depois",
+        "next_morning": "Na manhã seguinte"
+      },
+      "timingHelp": "Depois de a encomenda ser marcada como levantada ou entregue. Nada é enviado tarde da noite: o envio aguarda até de manhã.",
+      "limits": "Cada cliente recebe no máximo um pedido a cada 60 dias, nunca por encomendas canceladas ou reembolsadas, e pode cancelar a subscrição a qualquer momento.",
+      "saveFailed": "Não foi possível guardar. Tente novamente."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Como correu a sua encomenda a {truck}?",
-    "heading": "Obrigado por encomendar a {truck}",
-    "body": "{truck} agradeceria uma avaliação sincera no Google. Demora apenas um minuto e ajuda outras pessoas a descobrir este food truck.",
+    "heading": "Obrigado pela sua encomenda a {truck}!",
+    "body": "Gostaríamos muito de saber a sua opinião. Se tiver um momento, pode deixar-nos uma avaliação sincera no Google.",
     "button": "Deixar uma avaliação no Google",
     "linkText": "Deixar uma avaliação no Google: {url}",
-    "from": "Este email é enviado por {truck} via HatchGrab, porque fez uma encomenda.",
-    "unsubscribeLead": "Não quer receber pedidos de avaliação de {truck}?",
-    "unsubscribeLink": "Cancelar subscrição",
-    "unsubscribeText": "Cancelar subscrição: {url}",
+    "signoff": "Obrigado,",
+    "footerOrdered": "Fez uma encomenda a {truck} em {date}.",
+    "footerSentBy": "Enviado pelo HatchGrab em nome de {truck}.",
+    "unsubscribeLink": "Cancelar a subscrição dos emails de avaliação deste food truck.",
+    "unsubscribeText": "Cancelar a subscrição dos emails de avaliação deste food truck: {url}",
     "unsubscribed": {
       "title": "Subscrição cancelada",
-      "body": "{truck} deixará de lhe enviar pedidos de avaliação.",
+      "body": "Deixará de receber emails de avaliação de {truck}.",
       "invalid": "Este link para cancelar a subscrição não é válido."
     }
   },

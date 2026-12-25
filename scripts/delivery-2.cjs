@@ -215,8 +215,10 @@ const json = (status, body) => ({ ok: status >= 200 && status < 300, status, jso
   // 23 December 2026 (scripts/_named-privacy-country.cjs); the Terms date stayed delivery-2's.
   // ⚠️ RE-PINNED (terms-version, 23 December 2026, docs/terms-version-report.md): TERMS_VERSION moved on to '2026-12-23'
   // (scripts/_named-terms-version.cjs).
-  const ppDate = require('./_named-privacy-country.cjs').LANDED ? '23 December 2026' : '16 December 2026'
-  const tvNow = require('./_named-terms-version.cjs').LANDED ? '2026-12-23' : '2026-12-16'
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): both moved on again (25 December 2026, '2026-12-25'); the newest
+  // dates now come forwarded through the chain (scripts/_named-reviews-1.cjs) instead of being typed here.
+  const ppDate = require('./_named-privacy-country.cjs').LANDED ? require('./_named-privacy-country.cjs').PRIVACY_DATE[1] : '16 December 2026'
+  const tvNow = require('./_named-terms-version.cjs').LANDED ? require('./_named-terms-version.cjs').TERMS_VERSION[1] : '2026-12-16'
   t(`dates: the Privacy Policy ${ppDate}, the Terms 16 December 2026, mirrored by PRIVACY_UPDATED, TERMS_UPDATED and TERMS_VERSION ${tvNow}`, pp.includes(`**Last updated:** ${ppDate}\n`) && /\*\*Last updated:\*\* 16 December 2026\n/.test(tc) && lg.includes(`PRIVACY_UPDATED = '${ppDate}'`) && /TERMS_UPDATED = '16 December 2026'/.test(lg) && lg.includes(`TERMS_VERSION = '${tvNow}'`))
   {
     const D2 = require('./_named-delivery-2.cjs')

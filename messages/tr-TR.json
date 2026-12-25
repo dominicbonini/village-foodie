@@ -4320,6 +4320,43 @@
         "franchiseNote": "Seçiminiz franchise en base olduğu için fişlerinizde “TVA non applicable” yazar ve TVA alınmaz."
       },
       "saveFailed": "Kaydedilemedi — lütfen tekrar deneyin."
+    },
+    "reviews": {
+      "title": "Google değerlendirmesi isteyin",
+      "help": "Bir sipariş teslim alındı veya teslim edildi olarak işaretlendiğinde, müşteriye sizi Google’da değerlendirmesi için bir bağlantı e-postayla göndeririz.",
+      "loading": "Yükleniyor…",
+      "needLink": "Bunu açmak için Google değerlendirme bağlantınızı ekleyin.",
+      "linkTitle": "Google değerlendirme bağlantınız",
+      "linkPlaceholder": "Google değerlendirme bağlantınızı yapıştırın",
+      "linkSave": "Bağlantıyı kaydet",
+      "linkInvalid": "Bu bir Google değerlendirme bağlantısı değil. Google İşletme Profilinizdeki bağlantıyı yapıştırın veya “İşletmemi bul” seçeneğini kullanın.",
+      "linkSaved": "Değerlendirme bağlantısı kaydedildi",
+      "open": "Bağlantıyı aç",
+      "change": "Değiştir",
+      "cancel": "İptal",
+      "or": "veya",
+      "find": "İşletmemi bul",
+      "findPlaceholder": "İşletmenizin adı ve şehriniz",
+      "findSearch": "Ara",
+      "findSearching": "Aranıyor…",
+      "findPick": "Seçmek için işletmenize dokunun.",
+      "findNone": "İşletme bulunamadı. Şehrinizi eklemeyi deneyin veya bunun yerine bağlantınızı yapıştırın.",
+      "findFailed": "Şu anda Google’da arama yapılamadı. Tekrar deneyin veya bunun yerine bağlantınızı yapıştırın.",
+      "findBusy": "Şu anda çok fazla arama yapıldı. Birkaç dakika sonra tekrar deneyin.",
+      "findClose": "Aramayı kapat",
+      "confirmTitle": "Bu sizin işletmeniz mi?",
+      "confirmYes": "Evet, bu işletmeyi kullan",
+      "confirmNo": "Sonuçlara dön",
+      "timingTitle": "E-postayı gönder",
+      "timing": {
+        "1h": "1 saat",
+        "2h": "2 saat",
+        "4h": "4 saat",
+        "next_morning": "Ertesi sabah"
+      },
+      "timingHelp": "Sipariş teslim alındı veya teslim edildi olarak işaretlendikten sonra. Gece geç saatte hiçbir şey gönderilmez: sabahı bekler.",
+      "limits": "Her müşteriye en fazla 60 günde bir sorulur, iptal edilen veya iade edilen siparişler için asla sorulmaz ve müşteri istediği zaman abonelikten çıkabilir.",
+      "saveFailed": "Kaydedilemedi. Lütfen tekrar deneyin."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck} siparişiniz nasıldı?",
-    "heading": "Sipariş verdiğiniz için teşekkürler — {truck}",
-    "body": "{truck}, Google’da dürüst bir değerlendirme yazarsanız çok sevinir. Yalnızca bir dakikanızı alır ve başkalarının da onları bulmasına yardımcı olur.",
+    "heading": "{truck} adlı food truck’tan sipariş verdiğiniz için teşekkürler!",
+    "body": "Ne düşündüğünüzü duymayı çok isteriz. Bir dakikanız varsa Google’da bizim için dürüst bir değerlendirme yazabilirsiniz.",
     "button": "Google’da değerlendirme yazın",
     "linkText": "Google’da değerlendirme yazın: {url}",
-    "from": "Bu e-posta {truck} tarafından, onlardan sipariş verdiğiniz için HatchGrab aracılığıyla gönderildi.",
-    "unsubscribeLead": "{truck} tarafından değerlendirme isteği almak istemiyor musunuz?",
-    "unsubscribeLink": "Abonelikten çık",
-    "unsubscribeText": "Abonelikten çık: {url}",
+    "signoff": "Teşekkürler,",
+    "footerOrdered": "{date} tarihinde {truck} adlı food truck’tan sipariş verdiniz.",
+    "footerSentBy": "{truck} adına HatchGrab tarafından gönderildi.",
+    "unsubscribeLink": "Bu food truck’tan gelen değerlendirme e-postalarının aboneliğinden çıkın.",
+    "unsubscribeText": "Bu food truck’tan gelen değerlendirme e-postalarının aboneliğinden çıkın: {url}",
     "unsubscribed": {
       "title": "Abonelikten çıktınız",
-      "body": "{truck} artık size değerlendirme isteği göndermeyecek.",
+      "body": "{truck} adlı food truck’tan artık değerlendirme e-postası almayacaksınız.",
       "invalid": "Bu abonelikten çıkma bağlantısı geçerli değil."
     }
   },

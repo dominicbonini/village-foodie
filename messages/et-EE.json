@@ -4320,6 +4320,43 @@
         "franchiseNote": "Kuna valisid franchise en base, on sinu tšekkidel kirjas „TVA non applicable“ ja TVA-d ei lisata."
       },
       "saveFailed": "Salvestamine ebaõnnestus — proovi uuesti."
+    },
+    "reviews": {
+      "title": "Küsi Google’i arvustusi",
+      "help": "Kui tellimus märgitakse kätte saaduks või kohale toimetatuks, saadame kliendile e-kirja lingiga, et ta saaks sind Google’is arvustada.",
+      "loading": "Laadimine…",
+      "needLink": "Selle sisselülitamiseks lisa oma Google’i arvustuslink.",
+      "linkTitle": "Sinu Google’i arvustuslink",
+      "linkPlaceholder": "Kleebi oma Google’i arvustuslink",
+      "linkSave": "Salvesta link",
+      "linkInvalid": "See ei ole Google’i arvustuslink. Kleebi link oma Google’i ettevõtteprofiilist või kasuta valikut „Leia minu ettevõte“.",
+      "linkSaved": "Arvustuslink salvestatud",
+      "open": "Ava link",
+      "change": "Muuda",
+      "cancel": "Tühista",
+      "or": "või",
+      "find": "Leia minu ettevõte",
+      "findPlaceholder": "Sinu ettevõtte nimi ja linn",
+      "findSearch": "Otsi",
+      "findSearching": "Otsimine…",
+      "findPick": "Valimiseks puuduta oma ettevõtet.",
+      "findNone": "Ettevõtteid ei leitud. Proovi lisada oma linn või kleebi selle asemel oma link.",
+      "findFailed": "Google’ist ei õnnestunud praegu otsida. Proovi uuesti või kleebi selle asemel oma link.",
+      "findBusy": "Praegu on liiga palju otsinguid. Proovi mõne minuti pärast uuesti.",
+      "findClose": "Sulge otsing",
+      "confirmTitle": "Kas see on sinu ettevõte?",
+      "confirmYes": "Jah, kasuta seda ettevõtet",
+      "confirmNo": "Tagasi tulemuste juurde",
+      "timingTitle": "Saada e-kiri",
+      "timing": {
+        "1h": "1 tund",
+        "2h": "2 tundi",
+        "4h": "4 tundi",
+        "next_morning": "Järgmisel hommikul"
+      },
+      "timingHelp": "Pärast seda, kui tellimus on märgitud kätte saaduks või kohale toimetatuks. Hilisõhtul midagi ei saadeta: e-kiri ootab hommikuni.",
+      "limits": "Igalt kliendilt küsitakse kõige rohkem kord 60 päeva jooksul, mitte kunagi tühistatud ega tagastatud tellimuste kohta, ja ta saab igal ajal kirjadest loobuda.",
+      "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}: kuidas sinu tellimusega läks?",
-    "heading": "{truck} tänab sind tellimuse eest",
-    "body": "{truck} oleks tänulik ausa arvustuse eest Google’is. See võtab vaid minuti ja aitab teistel toiduauto üles leida.",
+    "heading": "Aitäh, et tellisid toiduautolt {truck}!",
+    "body": "Meil oleks väga hea meel kuulda, mida sa arvasid. Kui sul on hetk aega, võid jätta meile Google’is ausa arvustuse.",
     "button": "Jäta Google’is arvustus",
     "linkText": "Jäta Google’is arvustus: {url}",
-    "from": "Selle e-kirja saatis {truck} HatchGrabi kaudu, sest tellisid sealt.",
-    "unsubscribeLead": "Ei soovi, et {truck} saadaks sulle arvustuspalveid?",
-    "unsubscribeLink": "Loobu kirjadest",
-    "unsubscribeText": "Loobu kirjadest: {url}",
+    "signoff": "Aitäh,",
+    "footerOrdered": "Tellisid {date} toiduautolt {truck}.",
+    "footerSentBy": "Saatis HatchGrab toiduauto {truck} nimel.",
+    "unsubscribeLink": "Loobu selle toiduauto arvustuskirjadest.",
+    "unsubscribeText": "Loobu selle toiduauto arvustuskirjadest: {url}",
     "unsubscribed": {
       "title": "Oled kirjadest loobunud",
-      "body": "{truck} ei saada sulle enam arvustuspalveid.",
+      "body": "Sa ei saa toiduautolt {truck} enam arvustuskirju.",
       "invalid": "See loobumislink ei kehti."
     }
   },

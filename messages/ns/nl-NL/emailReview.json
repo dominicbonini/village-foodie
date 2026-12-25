@@ -1,16 +1,17 @@
 {
   "subject": "Hoe was je bestelling bij {truck}?",
-  "heading": "Bedankt voor je bestelling bij {truck}",
-  "body": "{truck} zou een eerlijke review op Google erg waarderen. Het kost maar een minuutje en helpt anderen om deze foodtruck te vinden.",
+  "heading": "Bedankt voor je bestelling bij {truck}!",
+  "body": "We horen graag wat je ervan vond. Heb je even tijd? Dan kun je een eerlijke review voor ons achterlaten op Google.",
   "button": "Schrijf een review op Google",
   "linkText": "Schrijf een review op Google: {url}",
-  "from": "Deze e-mail komt van {truck} en is via HatchGrab verstuurd omdat je daar hebt besteld.",
-  "unsubscribeLead": "Wil je geen reviewverzoeken van {truck} ontvangen?",
-  "unsubscribeLink": "Afmelden",
-  "unsubscribeText": "Afmelden: {url}",
+  "signoff": "Bedankt,",
+  "footerOrdered": "Je hebt op {date} besteld bij {truck}.",
+  "footerSentBy": "Verstuurd door HatchGrab namens {truck}.",
+  "unsubscribeLink": "Afmelden voor review-e-mails van deze foodtruck.",
+  "unsubscribeText": "Afmelden voor review-e-mails van deze foodtruck: {url}",
   "unsubscribed": {
     "title": "Je bent afgemeld",
-    "body": "{truck} stuurt je geen reviewverzoeken meer.",
+    "body": "Je krijgt geen review-e-mails meer van {truck}.",
     "invalid": "Deze afmeldlink is niet geldig."
   }
 }

@@ -4320,6 +4320,43 @@
         "franchiseNote": "Du har valgt franchise en base, så kvitteringene dine viser «TVA non applicable», og det beregnes ingen TVA."
       },
       "saveFailed": "Kunne ikke lagre – prøv igjen."
+    },
+    "reviews": {
+      "title": "Be om Google-anmeldelser",
+      "help": "Når en bestilling er merket som hentet eller levert, sender vi kunden en e-post med en lenke for å anmelde deg på Google.",
+      "loading": "Laster…",
+      "needLink": "Legg til lenken til Google-anmeldelsene dine for å slå dette på.",
+      "linkTitle": "Lenken til Google-anmeldelsene dine",
+      "linkPlaceholder": "Lim inn lenken til Google-anmeldelsene dine",
+      "linkSave": "Lagre lenken",
+      "linkInvalid": "Det er ikke en lenke til Google-anmeldelser. Lim inn lenken fra Google Bedriftsprofil, eller bruk «Finn bedriften min».",
+      "linkSaved": "Anmeldelseslenken er lagret",
+      "open": "Åpne lenken",
+      "change": "Endre",
+      "cancel": "Avbryt",
+      "or": "eller",
+      "find": "Finn bedriften min",
+      "findPlaceholder": "Navnet på bedriften din og stedet",
+      "findSearch": "Søk",
+      "findSearching": "Søker…",
+      "findPick": "Trykk på bedriften din for å velge den.",
+      "findNone": "Fant ingen bedrifter. Prøv å legge til stedet, eller lim inn lenken din i stedet.",
+      "findFailed": "Kunne ikke søke på Google akkurat nå. Prøv igjen, eller lim inn lenken din i stedet.",
+      "findBusy": "For mange søk akkurat nå. Prøv igjen om noen minutter.",
+      "findClose": "Lukk søket",
+      "confirmTitle": "Er dette bedriften din?",
+      "confirmYes": "Ja, bruk denne bedriften",
+      "confirmNo": "Tilbake til resultatene",
+      "timingTitle": "Send e-posten",
+      "timing": {
+        "1h": "1 time",
+        "2h": "2 timer",
+        "4h": "4 timer",
+        "next_morning": "Neste morgen"
+      },
+      "timingHelp": "Etter at bestillingen er merket som hentet eller levert. Ingenting sendes sent på kvelden: e-posten venter til morgenen.",
+      "limits": "Hver kunde blir spurt høyst én gang hver 60. dag, aldri for avbestilte eller refunderte bestillinger, og kan melde seg av når som helst.",
+      "saveFailed": "Kunne ikke lagre. Prøv igjen."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Hvordan var bestillingen din fra {truck}?",
-    "heading": "Takk for at du bestilte fra {truck}",
-    "body": "{truck} vil sette stor pris på en ærlig anmeldelse på Google. Det tar bare et minutt og hjelper andre med å finne matbilen.",
+    "heading": "Takk for at du bestilte fra {truck}!",
+    "body": "Vi vil gjerne høre hva du syntes. Hvis du har et øyeblikk, kan du gi oss en ærlig anmeldelse på Google.",
     "button": "Skriv en anmeldelse på Google",
     "linkText": "Skriv en anmeldelse på Google: {url}",
-    "from": "Denne e-posten er fra {truck} og sendt via HatchGrab fordi du har bestilt derfra.",
-    "unsubscribeLead": "Vil du ikke få forespørsler om anmeldelser fra {truck}?",
-    "unsubscribeLink": "Meld deg av",
-    "unsubscribeText": "Meld deg av: {url}",
+    "signoff": "Takk,",
+    "footerOrdered": "Du bestilte fra {truck} {date}.",
+    "footerSentBy": "Sendt av HatchGrab på vegne av {truck}.",
+    "unsubscribeLink": "Meld deg av e-poster om anmeldelser fra denne matbilen.",
+    "unsubscribeText": "Meld deg av e-poster om anmeldelser fra denne matbilen: {url}",
     "unsubscribed": {
       "title": "Du er meldt av",
-      "body": "{truck} sender deg ikke flere forespørsler om anmeldelser.",
+      "body": "Du får ikke flere e-poster om anmeldelser fra {truck}.",
       "invalid": "Denne avmeldingslenken er ikke gyldig."
     }
   },

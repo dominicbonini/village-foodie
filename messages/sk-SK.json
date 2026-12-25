@@ -4320,6 +4320,43 @@
         "franchiseNote": "Zvolili ste franchise en base, preto sa na vašich dokladoch zobrazuje „TVA non applicable“ a TVA sa neúčtuje."
       },
       "saveFailed": "Uloženie zlyhalo — skúste to, prosím, znova."
+    },
+    "reviews": {
+      "title": "Žiadať o recenzie na Google",
+      "help": "Keď je objednávka označená ako vyzdvihnutá alebo doručená, pošleme zákazníkovi e-mailom odkaz, aby vás mohol ohodnotiť na Google.",
+      "loading": "Načítava sa…",
+      "needLink": "Ak to chcete zapnúť, pridajte svoj odkaz na recenzie Google.",
+      "linkTitle": "Váš odkaz na recenzie Google",
+      "linkPlaceholder": "Vložte svoj odkaz na recenzie Google",
+      "linkSave": "Uložiť odkaz",
+      "linkInvalid": "Toto nie je odkaz na recenzie Google. Vložte odkaz zo svojho Profilu firmy na Googli alebo použite „Nájsť moju firmu“.",
+      "linkSaved": "Odkaz na recenzie bol uložený",
+      "open": "Otvoriť odkaz",
+      "change": "Zmeniť",
+      "cancel": "Zrušiť",
+      "or": "alebo",
+      "find": "Nájsť moju firmu",
+      "findPlaceholder": "Názov vašej firmy a obec",
+      "findSearch": "Hľadať",
+      "findSearching": "Hľadá sa…",
+      "findPick": "Ťuknutím vyberte svoju firmu.",
+      "findNone": "Nenašli sa žiadne firmy. Skúste pridať obec alebo namiesto toho vložte svoj odkaz.",
+      "findFailed": "Momentálne sa nepodarilo vyhľadávať na Google. Skúste to znova alebo namiesto toho vložte svoj odkaz.",
+      "findBusy": "Momentálne príliš veľa vyhľadávaní. Skúste to znova o pár minút.",
+      "findClose": "Zavrieť vyhľadávanie",
+      "confirmTitle": "Je to vaša firma?",
+      "confirmYes": "Áno, použiť túto firmu",
+      "confirmNo": "Späť na výsledky",
+      "timingTitle": "Odoslať e-mail",
+      "timing": {
+        "1h": "Po 1 hodine",
+        "2h": "Po 2 hodinách",
+        "4h": "Po 4 hodinách",
+        "next_morning": "Nasledujúce ráno"
+      },
+      "timingHelp": "Po tom, ako je objednávka označená ako vyzdvihnutá alebo doručená. Neskoro v noci sa nič neodosiela: počká sa do rána.",
+      "limits": "Každého zákazníka požiadame najviac raz za 60 dní, nikdy pri zrušených ani vrátených objednávkach, a odber si môže kedykoľvek odhlásiť.",
+      "saveFailed": "Uloženie sa nepodarilo. Skúste to znova."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Ako sa vám páčila objednávka z food trucku {truck}?",
-    "heading": "{truck} ďakuje za vašu objednávku",
-    "body": "{truck} ocení vašu úprimnú recenziu na Google. Zaberie to len minútu a ostatným ľuďom to pomôže tento food truck nájsť.",
+    "heading": "Ďakujeme za objednávku z food trucku {truck}!",
+    "body": "Veľmi radi by sme vedeli, ako ste boli spokojní. Ak máte chvíľku, môžete nám napísať úprimnú recenziu na Google.",
     "button": "Napísať recenziu na Google",
     "linkText": "Napísať recenziu na Google: {url}",
-    "from": "Tento e-mail vám posiela {truck} cez HatchGrab na základe vašej objednávky.",
-    "unsubscribeLead": "Nechcete dostávať žiadosti o recenziu od food trucku {truck}?",
-    "unsubscribeLink": "Odhlásiť odber",
-    "unsubscribeText": "Odhlásiť odber: {url}",
+    "signoff": "Ďakujeme,",
+    "footerOrdered": "Dňa {date} ste si objednali z food trucku {truck}.",
+    "footerSentBy": "Odoslané službou HatchGrab v mene food trucku {truck}.",
+    "unsubscribeLink": "Odhlásiť odber e-mailov so žiadosťou o recenziu od tohto food trucku.",
+    "unsubscribeText": "Odhlásiť odber e-mailov so žiadosťou o recenziu od tohto food trucku: {url}",
     "unsubscribed": {
       "title": "Odber bol odhlásený",
-      "body": "{truck} vám už nebude posielať žiadosti o recenziu.",
+      "body": "Od food trucku {truck} už nebudete dostávať žiadne e-maily so žiadosťou o recenziu.",
       "invalid": "Tento odkaz na odhlásenie nie je platný."
     }
   },

@@ -250,5 +250,42 @@
       "franchiseNote": "Wybrano franchise en base, więc na paragonach widnieje „TVA non applicable” i TVA nie jest naliczany."
     },
     "saveFailed": "Nie udało się zapisać — spróbuj ponownie."
+  },
+  "reviews": {
+    "title": "Proś o opinie w Google",
+    "help": "Gdy zamówienie zostanie oznaczone jako odebrane lub dostarczone, wyślemy klientowi e-mailem link do wystawienia ci opinii w Google.",
+    "loading": "Wczytywanie…",
+    "needLink": "Dodaj swój link do opinii w Google, aby to włączyć.",
+    "linkTitle": "Twój link do opinii w Google",
+    "linkPlaceholder": "Wklej swój link do opinii w Google",
+    "linkSave": "Zapisz link",
+    "linkInvalid": "To nie jest link do opinii w Google. Wklej link ze swojego Profilu Firmy w Google albo użyj opcji „Znajdź moją firmę”.",
+    "linkSaved": "Zapisano link do opinii",
+    "open": "Otwórz link",
+    "change": "Zmień",
+    "cancel": "Anuluj",
+    "or": "lub",
+    "find": "Znajdź moją firmę",
+    "findPlaceholder": "Nazwa twojej firmy i miejscowość",
+    "findSearch": "Szukaj",
+    "findSearching": "Wyszukiwanie…",
+    "findPick": "Dotknij swojej firmy, aby ją wybrać.",
+    "findNone": "Nie znaleziono żadnej firmy. Spróbuj dodać miejscowość albo zamiast tego wklej swój link.",
+    "findFailed": "Nie udało się teraz przeszukać Google. Spróbuj ponownie albo zamiast tego wklej swój link.",
+    "findBusy": "Zbyt wiele wyszukiwań w tej chwili. Spróbuj ponownie za kilka minut.",
+    "findClose": "Zamknij wyszukiwanie",
+    "confirmTitle": "Czy to twoja firma?",
+    "confirmYes": "Tak, użyj tej firmy",
+    "confirmNo": "Wróć do wyników",
+    "timingTitle": "Wyślij e-mail",
+    "timing": {
+      "1h": "Po 1 godzinie",
+      "2h": "Po 2 godzinach",
+      "4h": "Po 4 godzinach",
+      "next_morning": "Następnego ranka"
+    },
+    "timingHelp": "Po oznaczeniu zamówienia jako odebrane lub dostarczone. Późno w nocy nic nie wysyłamy: e-mail czeka do rana.",
+    "limits": "Każdego klienta prosimy najwyżej raz na 60 dni, nigdy w przypadku anulowanych lub zwróconych zamówień, a klient może w każdej chwili się wypisać.",
+    "saveFailed": "Nie udało się zapisać. Spróbuj ponownie."
   }
 }

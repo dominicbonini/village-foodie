@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Privatumo politika
 
 **Paskutinį kartą atnaujinta:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Furgonas sprendžia, kiek laiko saugoti jūsų duomenis ir kaip su jumis susisie
 **Pastabos apie alergijas ir mitybą.** Perduodame jas furgonui kartu su jūsų užsakymu ir niekam kitam jų nenaudojame. Jas kartu su jūsų vardu ir kontaktiniais duomenimis pašaliname praėjus 12 mėnesių po užsakymo (žr. 7 skyrių).
 
 **Pristatymo adresai.** Kad patikrintume, ar furgonas pristato jums, jūsų įvestą pašto kodą arba adresą — ir nieko daugiau apie jus — siunčiame į paieškos paslaugą: JK – į postcodes.io, kitur – į Google. Jos grąžinamą vietą naudojame tik tam, kad nustatytume, ar esate furgono pristatymo zonoje.
+
+**Prašymai palikti atsiliepimą.** Jei furgonas yra įjungęs prašymus palikti atsiliepimą, po to, kai jūsų užsakymas atsiimamas arba pristatomas, vieną kartą jo vardu atsiunčiame jums el. laišką su nuoroda, kurioje galite įvertinti furgoną Google. Iš to paties furgono gausite ne daugiau kaip vieną tokį laišką per 60 dienų, o atsisakyti galite vienu bakstelėjimu. Siųsti šiuos laiškus sprendžia furgonas; mes juos siunčiame jo vardu. Kad laikytumėmės 60 dienų ribos ir jūsų atsisakymo, saugome užkoduotą jūsų el. pašto adreso versiją, o ne patį adresą.
 
 **Informacija apie alergenus.** Kai furgonas skelbia informaciją apie alergenus, mes rodome tai, ką furgonas patvirtino. Mes jos savarankiškai netikriname. Apie rimtą alergiją visada praneškite tiesiogiai furgonui.
 

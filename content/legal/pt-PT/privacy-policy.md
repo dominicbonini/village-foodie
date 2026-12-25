@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ O food truck decide durante quanto tempo conserva os seus dados e como o contact
 **Notas sobre alergias e dieta.** Transmitimo-las ao food truck juntamente com a sua encomenda e não as utilizamos para mais nada. Removemo-las, juntamente com o seu nome e contactos, 12 meses após a encomenda (consulte a secção 7).
 
 **Moradas de entrega.** Para verificar se um food truck faz entregas na sua morada, enviamos o código postal ou a morada que introduzir — e nada mais sobre si — para um serviço de pesquisa: o postcodes.io no Reino Unido e a Google nos restantes países. Utilizamos a localização devolvida apenas para determinar se se encontra na área de entrega do food truck.
+
+**Pedidos de avaliação.** Se um food truck tiver ativado os pedidos de avaliação, enviamos-lhe um único email em nome dele depois de a sua encomenda ser levantada ou entregue, com um link para avaliar o food truck no Google. Recebe no máximo um a cada 60 dias do mesmo food truck e pode cancelar a subscrição com um toque. É o food truck que decide enviá-los; nós enviamo-los por ele. Para respeitar o limite de 60 dias e o seu cancelamento da subscrição, guardamos uma versão codificada do seu endereço de email, e não o próprio endereço.
 
 **Informação sobre alergénios.** Quando um food truck publica informação sobre alergénios, apresentamos o que o food truck confirmou. Não a verificamos de forma independente. Informe sempre o food truck diretamente de qualquer alergia grave.
 

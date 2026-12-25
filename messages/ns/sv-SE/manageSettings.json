@@ -250,5 +250,42 @@
       "franchiseNote": "Du har valt franchise en base, så dina kvitton visar ”TVA non applicable” och ingen TVA debiteras."
     },
     "saveFailed": "Kunde inte spara – försök igen."
+  },
+  "reviews": {
+    "title": "Be om omdömen på Google",
+    "help": "När en beställning markeras som hämtad eller levererad mejlar vi kunden en länk för att lämna ett omdöme om dig på Google.",
+    "loading": "Läser in…",
+    "needLink": "Lägg till din länk för Google-omdömen för att slå på det här.",
+    "linkTitle": "Din länk för Google-omdömen",
+    "linkPlaceholder": "Klistra in din länk för Google-omdömen",
+    "linkSave": "Spara länk",
+    "linkInvalid": "Det är inte en länk för Google-omdömen. Klistra in länken från din Google Företagsprofil, eller använd Hitta mitt företag.",
+    "linkSaved": "Länken för omdömen har sparats",
+    "open": "Öppna länk",
+    "change": "Ändra",
+    "cancel": "Avbryt",
+    "or": "eller",
+    "find": "Hitta mitt företag",
+    "findPlaceholder": "Ditt företagsnamn och din ort",
+    "findSearch": "Sök",
+    "findSearching": "Söker…",
+    "findPick": "Tryck på ditt företag för att välja det.",
+    "findNone": "Inga företag hittades. Prova att lägga till din ort, eller klistra in din länk i stället.",
+    "findFailed": "Det gick inte att söka på Google just nu. Försök igen, eller klistra in din länk i stället.",
+    "findBusy": "För många sökningar just nu. Försök igen om några minuter.",
+    "findClose": "Stäng sökningen",
+    "confirmTitle": "Är det här ditt företag?",
+    "confirmYes": "Ja, använd det här företaget",
+    "confirmNo": "Tillbaka till resultaten",
+    "timingTitle": "Skicka mejlet",
+    "timing": {
+      "1h": "1 timme",
+      "2h": "2 timmar",
+      "4h": "4 timmar",
+      "next_morning": "Nästa morgon"
+    },
+    "timingHelp": "Efter att beställningen har markerats som hämtad eller levererad. Inget skickas sent på kvällen: det väntar till morgonen.",
+    "limits": "Varje kund tillfrågas högst en gång var 60:e dag, aldrig för avbokade eller återbetalda beställningar, och kan avregistrera sig när som helst.",
+    "saveFailed": "Det gick inte att spara. Försök igen."
   }
 }

@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.24
+HatchGrab Engineering Reference Manual · V17.25
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.24, 25 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.25, 25 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1170,6 +1170,24 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 164. **(V17.24) DONE — Q1 = B (Dominic, 25 Dec 2026):** the Next market panel no longer shows the market's venue, date and time (the event
     bar shows them; the event-once rule). It keeps "Next market", the weather (and a holiday) and everything else; the based-on line still
     names the place ("…at Market Square…"). Pinned by `scripts/forecast-ui-1.cjs` and `scripts/forecast-ui-1-screens.cjs`.
+165. **(V17.25) Switch on Google review requests (the global switch)** — `platform_switches.review_requests_enabled` is `false` and reviews-1
+    left it so (Dominic). Only after the deploy, and once Dominic agrees: until then the hourly job reads that one row and stops. Trucks can
+    already set the card up. (A migration, run by Claude when asked; it is the one row of `platform_switches`.)
+166. **(V17.25) Later: a review QR code and a link on the order's confirmation screen** — not built (Dominic: later).
+167. **(V17.25) Later: review requests by WhatsApp** — not built (Dominic: later); email only today.
+168. **(V17.25) "Delivered" = out for delivery + its promised arrival** — the app has no "delivered" tap (delivery's "Out for delivery" is the
+    collected action), so a delivery order counts at the later of `collected_at` and `delivery_due_at`. If a real "Delivered" step is wanted
+    later, `completionOf` takes it in one line.
+169. **(V17.25) No mockup of the "Ask for Google reviews" card was found on disk** — it follows the brief's words and the Delivery / Order
+    settings cards. Compare docs/reviews-1/screens-*.png with the mockup.
+170. **(V17.25) A native speaker's look at the review words** (`emailReview`, `manageSettings.reviews`, the privacy paragraph; 54 bases +
+    es-MX/AR/UY/PY, de-CH): "scrambled" is a descriptive phrase in every language; the Google Business Profile name is Google's local name
+    where the translator knew it, else English.
+171. **(V17.25) Find my business needs the Google key on the server** — `GOOGLE_MAPS_API_KEY` with Places API (New) **Text Search** allowed.
+    Without it the card shows only the paste box (`findAvailable: false`). The key was still owed for delivery-2 (Open items for delivery-2);
+    check that the live key allows Text Search before relying on it.
+172. **(V17.25) The job is hourly**, so "1 hour" means 1–2 hours after collection (the brief: hourly). A 15-minute schedule would tighten
+    it at four times the runs.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1766,7 +1784,96 @@ trucks operate: no question, no setting, no form. The forecast counts only order
   run one at a time and compared with HEAD: no new failure after the fixes; re-pinned for the agreed change only: forecast-2 ×1 (the
   panel may use the notes), forecast-3 ×3 (model 2's outlook shape, the 20261184 row and hidden bullet, the panel may use the outlook).
 
+# Reviews 1 — Ask for Google reviews (V17.25)
+
+**Source:** docs/reviews-1-report.md (25 December 2026). Built on `batch-2`, NOT deployed. The review back end itself is reviews-weather-1
+(5 November 2026, docs/reviews-weather-1-report.md); until now this manual had only its backlog line, so this section is the whole feature.
+**🔴 Still switched off:** `platform_switches.review_requests_enabled` is `false` and was not touched (Open items 165). Until it is on, the
+hourly job reads that one row and stops; the Settings card works (a truck can set it up) but nothing is ever sent.
+
+- **Dominic's decisions (25 Dec 2026, final):** every plan; the truck switches it on — no box at checkout, no question to customers; every
+  eligible customer with an email (online orders and walk-ups where an email was given); one-tap unsubscribe in every email. Complete ONLY
+  when collected or delivered (the old "confirmed / ready when the market closes" rule is deleted). One email per order, never a reminder; at
+  most once per customer per truck every 60 days; never cancelled or refunded orders; never 21:00–08:00 on the truck's clock. No review
+  gating, no incentives, no truck-written message (Google's rule: ask everyone the same way).
+- **When an order is complete** (`lib/reviews/model.ts` `completionOf`): `status = 'collected'` at `collected_at` (signal `collected`).
+  ⚠️ **There is no "delivered" state**: "Out for delivery" IS the collected action (delivery-1). A delivery order (`order_type = 'delivery'`)
+  therefore counts once out for delivery, at the LATER of `collected_at` and its promised arrival `delivery_due_at` (signal `delivered`) —
+  never before the food can have arrived (Open items 168). Never pending / confirmed / ready / modified / cancelled / rejected; never refunded
+  (`payment_status` refunded or refund_due, or a succeeded refund in `order_payments`, netted against reversals).
+- **When the email goes** (per truck, `truck_review_settings.review_request_timing`): `1h`, `2h` (default), `4h` after completion, or
+  `next_morning` = 08:30 on the truck's clock the day after the completion's local date. **Quiet hours** (`QUIET_START_MIN` 21:00 –
+  `QUIET_END_MIN` 08:00, truck's clock = `trucks.timezone` else the country default): a due time inside them moves to 08:00 (the same morning
+  after midnight, the next day after 21:00). ⚠️ The brief said "as built" — it was NOT built in reviews-weather-1; reviews-1 built it. The job
+  is hourly, so a choice of N hours means N to N+1; a run that lands in the quiet hours (a request due 20:50 reached at 21:40) holds the
+  request to 08:00 instead of sending (`held` in the run result).
+- **The job** (`app/api/cron/review-requests`, `lib/reviews/run.ts`): **vercel.json, hourly at minute 40** (clear of billing :05 and
+  till-close :15); `Authorization: Bearer $CRON_SECRET` or an admin. Global switch first → schedule (orders collected in the last 48 h with a
+  customer email, no request yet; skipped: opted out, asked within 60 days, demo or inactive truck, truck off or no valid link) → send what is
+  due, every rule re-checked (truck, link, completion, refund, the email unchanged, opt-out, quiet hours) → prune requests older than 120 days.
+  A failed Brevo send is retried, given up after 3. The store reads only collected orders (the closed-market read of `truck_events` is gone).
+- **The email** (`lib/reviews/email.ts`, words `emailReview`, in the ORDER's language = its country's locale, `moneyFormatForOrder`): From
+  "{truck} via HatchGrab" at donotreply@hatchgrab.com; Reply-To the truck's contact email, else hello@hatchgrab.com; subject "How was your
+  order from {truck}?"; heading "Thanks for ordering from {truck}!"; body "We’d love to hear what you thought. If you have a moment, you can
+  leave us an honest review on Google."; button "Leave a Google review" → the truck's link; "Thank you," / {truck}; footer "You ordered from
+  {truck} on {date}. Sent by HatchGrab for {truck}. Unsubscribe from review emails from this truck." (the order's day on the truck's clock,
+  written the language's way) + the usual privacy footer; `List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`.
+- **Unsubscribe** (`app/api/reviews/unsubscribe`): GET (the link, no login) and POST (one click) → `review_request_optouts` (truck_id,
+  email_hash). Per truck; stops anything already queued (the send re-checks); keyed by the scrambled email, not the order, so it survives the
+  order's anonymisation (order retention, 12 months). Page: "You won’t get any more review emails from {truck}." in the request's language.
+- **The customer is never stored as an address** in these tables: `email_hash` = sha256(truck id + "\n" + normalised email) (loyalty uses the
+  same key).
+- **Manage › Settings › Order settings › "Ask for Google reviews"** (`components/manage/GoogleReviewsCard.tsx`, after Pre-orders; no new
+  tab or section): header "Ask for Google reviews" / "When an order is marked collected or delivered, we email the customer a link to review
+  you on Google."; the switch (greyed with "Add your Google review link to switch this on." until there is a valid link); "Your Google review
+  link": paste (checked in the browser and on the server by `lib/reviews/link.ts`: Google's review link `search.google.com/local/writereview?
+  placeid=` (normalised), the reviews page, `g.page/r/…`, `maps.app.goo.gl`, `goo.gl/maps`, `google.<tld>/maps…`, `maps.google.<tld>/…`; https
+  only, exact hosts; anything else "That isn’t a Google review link…") OR **Find my business** (only when the server has
+  `GOOGLE_MAPS_API_KEY` — Open items 171): Places API (New) Text Search from the server, field mask id + name + address, the truck's country,
+  ≤ 5 results; the truck taps one, confirms "Is this your business?", and the link is built from the place ID
+  (`google_place_id/_name/_address` stored); "Send the email": 1 hour / 2 hours / 4 hours / Next morning; the 60-day line.
+- **Actions** (`app/api/manage/route.ts`, `lib/reviews/settings.ts`): `get_review_settings`, `update_review_settings` (can't enable without
+  a valid link → `invalid_url`; clearing the link switches it off), `find_google_business` (ratelimit `reviewPlaceSearchRatelimit` 20 per
+  10 min per truck, fails open, refusal `domain_too_many_checks`). No feature gate (every plan). The two writes are refused for staff and for
+  a demo identity.
+- **Database:** migration **20261185_reviews_1.sql — RUN 25 Dec 2026** (db-migrate): `truck_review_settings.review_request_timing` (text,
+  default '2h', check), `google_place_id` (Google id shape), `google_place_name` (≤ 200), `google_place_address` (≤ 300);
+  `review_requests.completion_signal` check now `collected | delivered`. `review_request_delay_minutes` kept, no longer read. No other table;
+  RLS / grants unchanged; `platform_switches` untouched. Undo SQL in the report.
+- **Privacy policy** (section 4): the approved "**Review requests.**" paragraph after "Delivery addresses."; "Last updated" 25 December
+  2026; `PRIVACY_UPDATED` '25 December 2026', `TERMS_VERSION` '2026-12-25'; the 54 used translations updated and re-stamped (the five unused
+  bases untouched). Every sentence was checked true of the code (report §5). Chain: `scripts/_named-reviews-1.cjs` (+
+  `fixtures/reviews-1-legal-edits.json`), the newest link, called first by `_named-terms-version`.
+- **Words:** `emailReview` (changed: heading, body, button, linkText, unsubscribeLink, unsubscribeText, unsubscribed.body; new: signoff,
+  footerOrdered, footerSentBy; gone: from, unsubscribeLead) and `manageSettings.reviews` (33 strings) in en-GB, the 54 used bases, es-MX
+  (+ voseo es-AR/UY/PY), de-CH (ss); en-US needs no override any more. Back-translations in docs/i18n/back.
+- **Checks:** `scripts/reviews-1.cjs` (88/0: the rules, timing, quiet hours, the email, the card's actions, unsubscribe, the privacy
+  paragraph and its translations, the chain), `scripts/reviews-weather-1.cjs` 79/0 (re-pinned for these decisions), `scripts/reviews-1-screens.cjs`
+  64/0 (the real Manage page with fixtures only, 390 and 1280 px, one Chromium; docs/reviews-1/screens-*.png). 150 related harnesses run one at a
+  time and the 96 failing ones compared line by line with 1f7dce0a: no new failure — 94 fail exactly as before (only dates, key counts
+  or temp paths differ; `messages-keys-used` lists 29 more missing keys in the five unused bases, left alone by decision), till-pack-4 I7
+  only counted the uncommitted files (passes once committed), forecast-3 ×1 re-pinned (the three review actions now follow
+  `get_market_outlook` in MANAGE_TAB_ACTIONS). Re-pinned for the decisions: reviews-weather-1 (timing, closed-market rule gone, the new
+  wording, the cron registered, 13 strings, en-US), delivery-2 (privacy date / TERMS_VERSION from the chain).
+
+
 # Changelog
+
+## V17.25 — 25 December 2026 — **REVIEWS 1: ASK FOR GOOGLE REVIEWS — COLLECTED OR DELIVERED ONLY, 1H/2H/4H/NEXT MORNING, QUIET HOURS, THE SETTINGS CARD, THE APPROVED EMAIL, THE PRIVACY PARAGRAPH (ON `batch-2`, NOT DEPLOYED; GLOBAL SWITCH STILL OFF)**
+
+- **Source:** docs/reviews-1-report.md.
+- **New section** **# Reviews 1 — Ask for Google reviews (V17.25)** (the whole feature, including the reviews-weather-1 back end).
+- **Back end:** complete only when collected (delivery: out for delivery + its promised time); the closed-market rule and its tests deleted;
+  timing per truck; quiet hours 21:00–08:00 built (were not built before); hourly cron in vercel.json (minute 40).
+- **Manage › Settings › Order settings:** the "Ask for Google reviews" card (switch, paste link or Find my business with a confirm step,
+  timing, the 60-day line).
+- **Email:** the approved wording in the order's language; From "{truck} via HatchGrab", Reply-To the truck else hello@.
+- **Privacy policy:** "Review requests." paragraph; Last updated / `PRIVACY_UPDATED` 25 December 2026, `TERMS_VERSION` 2026-12-25; 54
+  translations re-stamped.
+- **Database:** migration 20261185 RUN 25 Dec (db-migrate). `platform_switches` untouched.
+- **Open items:** new 165–172 (165 = switching the global review switch on).
+- **No deploy, no push:** committed on `batch-2`, local `main` level with it.
+
 
 ## V17.24 — 25 December 2026 — **FORECAST UI 1 · Q1 = B: THE NEXT MARKET PANEL NO LONGER REPEATS THE MARKET'S VENUE, DATE AND TIME (ON `batch-2`, NOT DEPLOYED)**
 

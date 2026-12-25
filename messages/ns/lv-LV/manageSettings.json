@@ -250,5 +250,42 @@
       "franchiseNote": "Jūs izvēlējāties franchise en base, tāpēc jūsu čekos ir norāde “TVA non applicable” un TVA netiek piemērots."
     },
     "saveFailed": "Neizdevās saglabāt — lūdzu, mēģiniet vēlreiz."
+  },
+  "reviews": {
+    "title": "Lūgt atsauksmes Google",
+    "help": "Kad pasūtījums ir atzīmēts kā izsniegts vai piegādāts, mēs nosūtām klientam e-pastu ar saiti, lai viņš varētu novērtēt jūs Google.",
+    "loading": "Ielādē…",
+    "needLink": "Pievienojiet savu Google atsauksmju saiti, lai to ieslēgtu.",
+    "linkTitle": "Jūsu Google atsauksmju saite",
+    "linkPlaceholder": "Ielīmējiet savu Google atsauksmju saiti",
+    "linkSave": "Saglabāt saiti",
+    "linkInvalid": "Tā nav Google atsauksmju saite. Ielīmējiet saiti no sava Google uzņēmuma profila vai izmantojiet “Atrast manu uzņēmumu”.",
+    "linkSaved": "Atsauksmju saite saglabāta",
+    "open": "Atvērt saiti",
+    "change": "Mainīt",
+    "cancel": "Atcelt",
+    "or": "vai",
+    "find": "Atrast manu uzņēmumu",
+    "findPlaceholder": "Jūsu uzņēmuma nosaukums un pilsēta",
+    "findSearch": "Meklēt",
+    "findSearching": "Meklē…",
+    "findPick": "Pieskarieties savam uzņēmumam, lai to izvēlētos.",
+    "findNone": "Neviens uzņēmums nav atrasts. Mēģiniet pievienot pilsētu vai ielīmējiet savu saiti.",
+    "findFailed": "Pašlaik neizdevās meklēt Google. Mēģiniet vēlreiz vai ielīmējiet savu saiti.",
+    "findBusy": "Pašlaik pārāk daudz meklējumu. Mēģiniet vēlreiz pēc dažām minūtēm.",
+    "findClose": "Aizvērt meklēšanu",
+    "confirmTitle": "Vai tas ir jūsu uzņēmums?",
+    "confirmYes": "Jā, izmantot šo uzņēmumu",
+    "confirmNo": "Atpakaļ pie rezultātiem",
+    "timingTitle": "Nosūtīt e-pastu",
+    "timing": {
+      "1h": "Pēc 1 stundas",
+      "2h": "Pēc 2 stundām",
+      "4h": "Pēc 4 stundām",
+      "next_morning": "Nākamajā rītā"
+    },
+    "timingHelp": "Pēc tam, kad pasūtījums ir atzīmēts kā izsniegts vai piegādāts. Vēlu vakarā nekas netiek sūtīts: e-pasts gaida līdz rītam.",
+    "limits": "Katram klientam jautā ne biežāk kā reizi 60 dienās, nekad par atceltiem vai atmaksātiem pasūtījumiem, un klients var atrakstīties jebkurā laikā.",
+    "saveFailed": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
   }
 }

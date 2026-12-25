@@ -1,16 +1,17 @@
 {
   "subject": "Oda yako kutoka {truck} ilikuwaje?",
-  "heading": "Asante kwa kuagiza kutoka {truck}",
-  "body": "Maoni yako ya kweli kwenye Google yangethaminiwa sana na {truck}. Inachukua dakika moja tu, na yanawasaidia watu wengine kuigundua food truck hii.",
+  "heading": "Asante kwa kuagiza kutoka {truck}!",
+  "body": "Tungependa kusikia maoni yako. Ukiwa na muda kidogo, unaweza kutuachia maoni ya kweli kwenye Google.",
   "button": "Acha maoni kwenye Google",
   "linkText": "Acha maoni kwenye Google: {url}",
-  "from": "Barua pepe hii ni kutoka {truck}, imetumwa kupitia HatchGrab kwa sababu uliagiza kutoka kwao.",
-  "unsubscribeLead": "Hutaki maombi ya maoni kutoka {truck}?",
-  "unsubscribeLink": "Jiondoe",
-  "unsubscribeText": "Jiondoe: {url}",
+  "signoff": "Asante,",
+  "footerOrdered": "Uliagiza kutoka {truck} tarehe {date}.",
+  "footerSentBy": "Imetumwa na HatchGrab kwa niaba ya {truck}.",
+  "unsubscribeLink": "Jiondoe kwenye barua pepe za maoni kutoka food truck hii.",
+  "unsubscribeText": "Jiondoe kwenye barua pepe za maoni kutoka food truck hii: {url}",
   "unsubscribed": {
     "title": "Umejiondoa",
-    "body": "Hutapokea tena maombi ya maoni kutoka {truck}.",
+    "body": "Hutapokea tena barua pepe zozote za maoni kutoka {truck}.",
     "invalid": "Kiungo hiki cha kujiondoa si sahihi."
   }
 }

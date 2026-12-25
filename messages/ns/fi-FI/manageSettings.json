@@ -250,5 +250,42 @@
       "franchiseNote": "Koska valitsit franchise en base -järjestelmän, kuiteissasi lukee ”TVA non applicable” eikä TVA:ta peritä."
     },
     "saveFailed": "Tallennus epäonnistui — yritä uudelleen."
+  },
+  "reviews": {
+    "title": "Pyydä Google-arvosteluja",
+    "help": "Kun tilaus merkitään noudetuksi tai toimitetuksi, lähetämme asiakkaalle sähköpostilla linkin, jonka kautta hän voi arvostella sinut Googlessa.",
+    "loading": "Ladataan…",
+    "needLink": "Lisää Google-arvostelulinkkisi, niin voit ottaa tämän käyttöön.",
+    "linkTitle": "Google-arvostelulinkkisi",
+    "linkPlaceholder": "Liitä Google-arvostelulinkkisi",
+    "linkSave": "Tallenna linkki",
+    "linkInvalid": "Tämä ei ole Google-arvostelulinkki. Liitä linkki Google Yritysprofiilistasi tai käytä toimintoa ”Etsi yritykseni”.",
+    "linkSaved": "Arvostelulinkki tallennettu",
+    "open": "Avaa linkki",
+    "change": "Vaihda",
+    "cancel": "Peruuta",
+    "or": "tai",
+    "find": "Etsi yritykseni",
+    "findPlaceholder": "Yrityksesi nimi ja paikkakunta",
+    "findSearch": "Hae",
+    "findSearching": "Haetaan…",
+    "findPick": "Valitse yrityksesi napauttamalla sitä.",
+    "findNone": "Yrityksiä ei löytynyt. Kokeile lisätä paikkakuntasi tai liitä linkkisi sen sijaan.",
+    "findFailed": "Googlesta ei voitu hakea juuri nyt. Yritä uudelleen tai liitä linkkisi sen sijaan.",
+    "findBusy": "Liian monta hakua juuri nyt. Yritä uudelleen muutaman minuutin kuluttua.",
+    "findClose": "Sulje haku",
+    "confirmTitle": "Onko tämä yrityksesi?",
+    "confirmYes": "Kyllä, käytä tätä yritystä",
+    "confirmNo": "Takaisin tuloksiin",
+    "timingTitle": "Lähetä sähköposti",
+    "timing": {
+      "1h": "1 tunnin kuluttua",
+      "2h": "2 tunnin kuluttua",
+      "4h": "4 tunnin kuluttua",
+      "next_morning": "Seuraavana aamuna"
+    },
+    "timingHelp": "Sen jälkeen, kun tilaus on merkitty noudetuksi tai toimitetuksi. Myöhään illalla ei lähetetä mitään: viesti odottaa aamuun.",
+    "limits": "Kultakin asiakkaalta kysytään enintään kerran 60 päivässä, ei koskaan peruttujen tai hyvitettyjen tilausten osalta, ja asiakas voi perua viestit milloin tahansa.",
+    "saveFailed": "Tallennus ei onnistunut. Yritä uudelleen."
   }
 }

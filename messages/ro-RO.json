@@ -4320,6 +4320,43 @@
         "franchiseNote": "Ați ales franchise en base, așa că bonurile dumneavoastră afișează „TVA non applicable” și nu se percepe TVA."
       },
       "saveFailed": "Nu s-a putut salva — vă rugăm să încercați din nou."
+    },
+    "reviews": {
+      "title": "Cereți recenzii pe Google",
+      "help": "Când o comandă este marcată ca ridicată sau livrată, îi trimitem clientului pe e-mail un link pentru a vă lăsa o recenzie pe Google.",
+      "loading": "Se încarcă…",
+      "needLink": "Adăugați linkul dumneavoastră de recenzii Google pentru a activa această opțiune.",
+      "linkTitle": "Linkul dumneavoastră de recenzii Google",
+      "linkPlaceholder": "Lipiți linkul dumneavoastră de recenzii Google",
+      "linkSave": "Salvați linkul",
+      "linkInvalid": "Acesta nu este un link de recenzii Google. Lipiți linkul din Profilul companiei pe Google sau folosiți „Găsiți afacerea mea”.",
+      "linkSaved": "Linkul de recenzii a fost salvat",
+      "open": "Deschideți linkul",
+      "change": "Schimbați",
+      "cancel": "Anulați",
+      "or": "sau",
+      "find": "Găsiți afacerea mea",
+      "findPlaceholder": "Numele afacerii și localitatea",
+      "findSearch": "Căutați",
+      "findSearching": "Se caută…",
+      "findPick": "Atingeți afacerea dumneavoastră pentru a o alege.",
+      "findNone": "Nu s-a găsit nicio afacere. Încercați să adăugați localitatea sau lipiți în schimb linkul dumneavoastră.",
+      "findFailed": "Nu s-a putut căuta pe Google acum. Încercați din nou sau lipiți în schimb linkul dumneavoastră.",
+      "findBusy": "Prea multe căutări în acest moment. Încercați din nou peste câteva minute.",
+      "findClose": "Închideți căutarea",
+      "confirmTitle": "Aceasta este afacerea dumneavoastră?",
+      "confirmYes": "Da, folosiți această afacere",
+      "confirmNo": "Înapoi la rezultate",
+      "timingTitle": "Trimiteți e-mailul",
+      "timing": {
+        "1h": "După 1 oră",
+        "2h": "După 2 ore",
+        "4h": "După 4 ore",
+        "next_morning": "A doua zi dimineață"
+      },
+      "timingHelp": "După ce comanda este marcată ca ridicată sau livrată. Nu se trimite nimic noaptea târziu: e-mailul așteaptă până dimineață.",
+      "limits": "Fiecare client este întrebat cel mult o dată la 60 de zile, niciodată pentru comenzi anulate sau rambursate, și se poate dezabona oricând.",
+      "saveFailed": "Nu s-a putut salva. Vă rugăm să încercați din nou."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Cum a fost comanda dumneavoastră de la {truck}?",
-    "heading": "Vă mulțumim că ați comandat de la {truck}",
-    "body": "{truck} ar aprecia o recenzie sinceră pe Google. Durează doar un minut și îi ajută pe alții să descopere acest food truck.",
+    "heading": "Vă mulțumim că ați comandat de la {truck}!",
+    "body": "Ne-ar plăcea mult să aflăm ce părere aveți. Dacă aveți un moment, ne puteți lăsa o recenzie sinceră pe Google.",
     "button": "Lăsați o recenzie pe Google",
     "linkText": "Lăsați o recenzie pe Google: {url}",
-    "from": "Acest e-mail vă este trimis de {truck} prin HatchGrab, în urma comenzii dumneavoastră.",
-    "unsubscribeLead": "Nu doriți să primiți solicitări de recenzii de la {truck}?",
-    "unsubscribeLink": "Dezabonare",
-    "unsubscribeText": "Dezabonare: {url}",
+    "signoff": "Vă mulțumim,",
+    "footerOrdered": "Ați comandat de la {truck} pe {date}.",
+    "footerSentBy": "Trimis de HatchGrab în numele food truck-ului {truck}.",
+    "unsubscribeLink": "Dezabonați-vă de la e-mailurile cu solicitări de recenzii de la acest food truck.",
+    "unsubscribeText": "Dezabonați-vă de la e-mailurile cu solicitări de recenzii de la acest food truck: {url}",
     "unsubscribed": {
       "title": "V-ați dezabonat",
-      "body": "{truck} nu vă va mai trimite solicitări de recenzii.",
+      "body": "Nu veți mai primi e-mailuri cu solicitări de recenzii de la {truck}.",
       "invalid": "Acest link de dezabonare nu este valid."
     }
   },

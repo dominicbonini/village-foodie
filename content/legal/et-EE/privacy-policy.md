@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Privaatsuspoliitika
 
 **Viimati uuendatud:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Toiduauto otsustab, kui kaua teie andmeid säilitada ja kuidas teiega hiljem üh
 **Allergia- ja toitumismärkused.** Edastame need koos teie tellimusega toiduautole ega kasuta neid millekski muuks. Eemaldame need koos teie nime ja kontaktandmetega 12 kuud pärast tellimust (vt jaotis 7).
 
 **Kohaletoimetamise aadressid.** Et kontrollida, kas toiduauto toimetab tellimusi teieni, saadame teie sisestatud postiindeksi või aadressi — ja mitte midagi muud teie kohta — otsinguteenusele: Ühendkuningriigis teenusele postcodes.io, mujal Google’ile. Kasutame selle tagastatud asukohta ainult selleks, et teha kindlaks, kas asute toiduauto kohaletoimetamise piirkonnas.
+
+**Arvustuspalved.** Kui toiduauto on arvustuspalved sisse lülitanud, saadame teile selle nimel ühe korra e-kirja pärast seda, kui teie tellimus on kätte saadud või kohale toimetatud, koos lingiga toiduauto arvustamiseks Google’is. Samalt toiduautolt saate neid kõige rohkem ühe iga 60 päeva jooksul ja saate neist loobuda ühe puudutusega. Nende saatmise otsustab toiduauto; meie saadame need tema eest. Et järgida 60-päevast piirangut ja teie loobumist, säilitame teie e-posti aadressist moonutatud kuju, mitte aadressi ennast.
 
 **Allergeeniteave.** Kui toiduauto avaldab allergeeniteavet, kuvame selle, mida toiduauto on kinnitanud. Me ei kontrolli seda sõltumatult. Rääkige raskest allergiast alati otse toiduautole.
 

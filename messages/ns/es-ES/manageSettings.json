@@ -250,5 +250,42 @@
       "franchiseNote": "Como has elegido franchise en base, tus recibos muestran “TVA non applicable” y no se cobra TVA."
     },
     "saveFailed": "No se ha podido guardar. Inténtalo de nuevo."
+  },
+  "reviews": {
+    "title": "Pedir reseñas en Google",
+    "help": "Cuando un pedido se marca como recogido o entregado, enviamos al cliente un email con un enlace para que te deje una reseña en Google.",
+    "loading": "Cargando…",
+    "needLink": "Añade tu enlace de reseñas de Google para activarlo.",
+    "linkTitle": "Tu enlace de reseñas de Google",
+    "linkPlaceholder": "Pega tu enlace de reseñas de Google",
+    "linkSave": "Guardar enlace",
+    "linkInvalid": "Ese no es un enlace de reseñas de Google. Pega el enlace de tu Perfil de Empresa de Google o usa “Buscar mi negocio”.",
+    "linkSaved": "Enlace de reseñas guardado",
+    "open": "Abrir enlace",
+    "change": "Cambiar",
+    "cancel": "Cancelar",
+    "or": "o",
+    "find": "Buscar mi negocio",
+    "findPlaceholder": "Nombre de tu negocio y localidad",
+    "findSearch": "Buscar",
+    "findSearching": "Buscando…",
+    "findPick": "Toca tu negocio para elegirlo.",
+    "findNone": "No se ha encontrado ningún negocio. Prueba a añadir tu localidad o pega tu enlace.",
+    "findFailed": "No se ha podido buscar en Google ahora mismo. Inténtalo de nuevo o pega tu enlace.",
+    "findBusy": "Demasiadas búsquedas ahora mismo. Inténtalo de nuevo dentro de unos minutos.",
+    "findClose": "Cerrar búsqueda",
+    "confirmTitle": "¿Es este tu negocio?",
+    "confirmYes": "Sí, usar este negocio",
+    "confirmNo": "Volver a los resultados",
+    "timingTitle": "Enviar el email",
+    "timing": {
+      "1h": "1 hora",
+      "2h": "2 horas",
+      "4h": "4 horas",
+      "next_morning": "A la mañana siguiente"
+    },
+    "timingHelp": "Después de que el pedido se marque como recogido o entregado. No se envía nada a altas horas de la noche: el email espera hasta la mañana.",
+    "limits": "A cada cliente se le pide como máximo una vez cada 60 días, nunca por pedidos cancelados o reembolsados, y puede darse de baja en cualquier momento.",
+    "saveFailed": "No se ha podido guardar. Inténtalo de nuevo."
   }
 }

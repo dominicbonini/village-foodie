@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Personvernerklæring
 
 **Sist oppdatert:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Matbilen bestemmer hvor lenge opplysningene dine skal oppbevares, og hvordan den
 **Merknader om allergier og kosthold.** Vi videreformidler dem til matbilen sammen med bestillingen din og bruker dem ikke til noe annet. Vi fjerner dem, sammen med navnet og kontaktopplysningene dine, 12 måneder etter bestillingen (se punkt 7).
 
 **Leveringsadresser.** For å sjekke om en matbil leverer til deg, sender vi postnummeret eller adressen du oppgir — og ingenting annet om deg — til en oppslagstjeneste: postcodes.io i Storbritannia, Google andre steder. Vi bruker plasseringen den returnerer, bare til å finne ut om du er innenfor matbilens leveringsområde.
+
+**Forespørsler om anmeldelser.** Hvis en matbil har slått på forespørsler om anmeldelser, sender vi deg én e-post på dens vegne etter at bestillingen din er hentet eller levert, med en lenke for å anmelde matbilen på Google. Du får høyst én hver 60. dag fra samme matbil, og du kan melde deg av med ett trykk. Det er matbilen som bestemmer at disse skal sendes; vi sender dem for den. For å overholde grensen på 60 dager og avmeldingen din lagrer vi en tilslørt versjon av e-postadressen din, ikke selve adressen.
 
 **Allergeninformasjon.** Der en matbil publiserer allergeninformasjon, viser vi det matbilen har bekreftet. Vi kontrollerer det ikke selvstendig. Si alltid fra direkte til matbilen om en alvorlig allergi.
 

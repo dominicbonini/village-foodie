@@ -89,7 +89,7 @@ export const COUNTRY_TERMS_PATH = '/country-terms'
  *  🔴 THESE MIRROR THE `**Last updated:**` LINE INSIDE content/legal/*.md, WHICH IS THE SOURCE OF TRUTH.
  *  The pages render the document's own line; these exist for anywhere else that needs the date without
  *  parsing the file. ⚠️ If you amend a document, change BOTH — the .md line is what a reader sees. */
-export const PRIVACY_UPDATED = '23 December 2026'
+export const PRIVACY_UPDATED = '25 December 2026'
 export const TERMS_UPDATED = '16 December 2026'
 export const COUNTRY_TERMS_UPDATED = '24 November 2026'
 
@@ -103,7 +103,9 @@ export function legalUpdatedDate(written: string): Date {
 
 /** The version of the terms a signup accepts, recorded as `operators.terms_version` beside `terms_accepted_at`
  *  (app/api/signup). 🔴 MOVE IT WITH THE DOCUMENTS: it names the Terms of Service, Privacy Policy and Country-specific
- *  terms dated above — the latest of them; 23 December 2026 since the Privacy Policy names country detection, the demo reminder and
+ *  terms dated above — the latest of them; 25 December 2026 since the Privacy Policy names review requests (sent once per collected or
+ *  delivered order for a truck that switched them on, at most one per truck every 60 days, one-tap unsubscribe, a scrambled email kept —
+ *  reviews-1), 23 December 2026 before that, since the Privacy Policy names country detection, the demo reminder and
  *  14 days with an email (privacy-country; moved by terms-version), 16 December 2026 before that, since the Privacy Policy and the Terms name Google as the delivery address
  *  lookup outside the UK (the postcode or address only, its locations deleted within 30 days; the Terms' §8 Google Maps notice — delivery-2),
  *  15 December 2026 before that, since the Privacy Policy names delivery orders (the delivery address and
@@ -126,7 +128,7 @@ export function legalUpdatedDate(written: string): Date {
  *  'holding-2026-07-23', typed in the route, and stayed there while the documents moved twice (legal follow-ups,
  *  19 October 2026). ⚠️ It is only WRITTEN, at signup: nothing reads or compares it, so moving it asks no existing truck
  *  to re-accept anything (checked 20 October 2026 — app, edge functions, database functions and triggers). */
-export const TERMS_VERSION = '2026-12-23'
+export const TERMS_VERSION = '2026-12-25'
 
 /** Both documents, for anywhere that renders the pair (footers, consent lines). */
 export const LEGAL_LINKS = [

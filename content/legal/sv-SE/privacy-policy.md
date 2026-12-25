@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Integritetspolicy
 
 **Senast uppdaterad:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Foodtrucken bestämmer hur länge dina uppgifter sparas och hur den kontaktar di
 **Anteckningar om allergier och kost.** Vi för dem vidare till foodtrucken tillsammans med din beställning och använder dem inte till något annat. Vi tar bort dem, tillsammans med ditt namn och dina kontaktuppgifter, 12 månader efter beställningen (se avsnitt 7).
 
 **Leveransadresser.** För att kontrollera om en foodtruck levererar till dig skickar vi det postnummer eller den adress du anger – och inget annat om dig – till en söktjänst: postcodes.io i Storbritannien, Google på andra håll. Vi använder läget som returneras endast för att avgöra om du befinner dig inom foodtruckens leveransområde.
+
+**Förfrågningar om omdömen.** Om en foodtruck har slagit på förfrågningar om omdömen mejlar vi dig en gång för dess räkning efter att din beställning har hämtats eller levererats, med en länk för att lämna ett omdöme om foodtrucken på Google. Du får högst en var 60:e dag från samma foodtruck, och du kan avregistrera dig med ett tryck. Det är foodtrucken som bestämmer att skicka dessa; vi skickar dem åt den. För att hålla gränsen på 60 dagar och respektera din avregistrering sparar vi en förvrängd version av din e-postadress, inte själva adressen.
 
 **Allergeninformation.** När en foodtruck publicerar allergeninformation visar vi det som foodtrucken har bekräftat. Vi kontrollerar den inte självständigt. Berätta alltid direkt för foodtrucken om en allvarlig allergi.
 

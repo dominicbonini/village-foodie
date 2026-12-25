@@ -34,8 +34,11 @@ function asBefore(file, text) {
   return r
 }
 /** True on a tree with this round's legal change. */
-const LANDED = (() => { try { return /export const PRIVACY_UPDATED = '23 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
-const LASTMOD = { privacy: ['2026-12-16T00:00:00.000Z', '2026-12-23T00:00:00.000Z'] }
-const PRIVACY_DATE = ['16 December 2026', '23 December 2026']
+// reviews-1 (25 December 2026) is newer: once it has landed this round has too, and the Privacy "after" dates are the tree's newest
+// (reviews-1's), forwarded the same way delivery-2 forwards this round's.
+const R1 = require('./_named-reviews-1.cjs')
+const LANDED = R1.LANDED || (() => { try { return /export const PRIVACY_UPDATED = '23 December 2026'/.test(fs.readFileSync(path.join(__dirname, '..', 'lib/legal.ts'), 'utf8')) } catch { return false } })()
+const LASTMOD = { privacy: ['2026-12-16T00:00:00.000Z', R1.LANDED ? R1.LASTMOD.privacy[1] : '2026-12-23T00:00:00.000Z'] }
+const PRIVACY_DATE = ['16 December 2026', R1.LANDED ? R1.PRIVACY_DATE[1] : '23 December 2026']
 
 module.exports = { EDITED_FILES: Object.keys(EDITS), undoCode, asBefore, LANDED, LASTMOD, PRIVACY_DATE }

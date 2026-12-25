@@ -1,16 +1,17 @@
 {
   "subject": "Hur var din beställning från {truck}?",
-  "heading": "Tack för att du beställde från {truck}",
-  "body": "{truck} skulle uppskatta ett ärligt omdöme på Google. Det tar bara en minut och hjälper andra att hitta foodtrucken.",
+  "heading": "Tack för att du beställde från {truck}!",
+  "body": "Vi vill gärna höra vad du tyckte. Om du har en stund kan du lämna ett ärligt omdöme om oss på Google.",
   "button": "Skriv ett omdöme på Google",
   "linkText": "Skriv ett omdöme på Google: {url}",
-  "from": "Det här mejlet kommer från {truck} och skickas via HatchGrab eftersom du har beställt därifrån.",
-  "unsubscribeLead": "Vill du inte få förfrågningar om omdömen från {truck}?",
-  "unsubscribeLink": "Avregistrera dig",
-  "unsubscribeText": "Avregistrera dig: {url}",
+  "signoff": "Tack,",
+  "footerOrdered": "Du beställde från {truck} den {date}.",
+  "footerSentBy": "Skickat av HatchGrab för {truck}.",
+  "unsubscribeLink": "Avregistrera dig från mejl om omdömen från den här foodtrucken.",
+  "unsubscribeText": "Avregistrera dig från mejl om omdömen från den här foodtrucken: {url}",
   "unsubscribed": {
     "title": "Du är avregistrerad",
-    "body": "{truck} skickar inte längre förfrågningar om omdömen till dig.",
+    "body": "Du får inga fler mejl om omdömen från {truck}.",
     "invalid": "Den här avregistreringslänken är inte giltig."
   }
 }

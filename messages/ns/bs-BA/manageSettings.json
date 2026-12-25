@@ -250,5 +250,42 @@
       "franchiseNote": "Pošto ste odabrali franchise en base, na vašim računima piše „TVA non applicable“ i TVA se ne obračunava."
     },
     "saveFailed": "Čuvanje nije uspjelo — pokušajte ponovo."
+  },
+  "reviews": {
+    "title": "Tražite recenzije na Googleu",
+    "help": "Kada se narudžba označi kao preuzeta ili dostavljena, kupcu e-mailom šaljemo link da vas ocijeni na Googleu.",
+    "loading": "Učitavanje…",
+    "needLink": "Dodajte svoj link za Google recenzije da biste ovo uključili.",
+    "linkTitle": "Vaš link za Google recenzije",
+    "linkPlaceholder": "Zalijepite svoj link za Google recenzije",
+    "linkSave": "Sačuvaj link",
+    "linkInvalid": "To nije link za Google recenzije. Zalijepite link sa svog Google Business Profile ili koristite „Pronađi moj biznis“.",
+    "linkSaved": "Link za recenzije je sačuvan",
+    "open": "Otvori link",
+    "change": "Promijeni",
+    "cancel": "Otkaži",
+    "or": "ili",
+    "find": "Pronađi moj biznis",
+    "findPlaceholder": "Naziv vašeg biznisa i mjesto",
+    "findSearch": "Pretraži",
+    "findSearching": "Pretraživanje…",
+    "findPick": "Dodirnite svoj biznis da ga odaberete.",
+    "findNone": "Nije pronađen nijedan biznis. Pokušajte dodati svoje mjesto ili umjesto toga zalijepite svoj link.",
+    "findFailed": "Trenutno nije moguće pretražiti Google. Pokušajte ponovo ili umjesto toga zalijepite svoj link.",
+    "findBusy": "Previše pretraga u ovom trenutku. Pokušajte ponovo za nekoliko minuta.",
+    "findClose": "Zatvori pretragu",
+    "confirmTitle": "Je li ovo vaš biznis?",
+    "confirmYes": "Da, koristi ovaj biznis",
+    "confirmNo": "Nazad na rezultate",
+    "timingTitle": "Pošalji e-mail",
+    "timing": {
+      "1h": "1 sat",
+      "2h": "2 sata",
+      "4h": "4 sata",
+      "next_morning": "Sljedeće jutro"
+    },
+    "timingHelp": "Nakon što se narudžba označi kao preuzeta ili dostavljena. Kasno noću ništa se ne šalje: čeka se do jutra.",
+    "limits": "Svaki kupac dobija zahtjev najviše jednom u 60 dana, nikada za otkazane ili refundirane narudžbe, i može se odjaviti u bilo kojem trenutku.",
+    "saveFailed": "Čuvanje nije uspjelo. Pokušajte ponovo."
   }
 }

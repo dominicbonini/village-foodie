@@ -250,5 +250,42 @@
       "franchiseNote": "Como escolheu franchise en base, os seus recibos mostram «TVA non applicable» e não é cobrada TVA."
     },
     "saveFailed": "Não foi possível guardar — tente novamente."
+  },
+  "reviews": {
+    "title": "Pedir avaliações no Google",
+    "help": "Quando uma encomenda é marcada como levantada ou entregue, enviamos ao cliente, por email, um link para o avaliar no Google.",
+    "loading": "A carregar…",
+    "needLink": "Adicione o seu link de avaliação do Google para ativar esta opção.",
+    "linkTitle": "O seu link de avaliação do Google",
+    "linkPlaceholder": "Cole o seu link de avaliação do Google",
+    "linkSave": "Guardar link",
+    "linkInvalid": "Este não é um link de avaliação do Google. Cole o link do seu Perfil da Empresa no Google ou utilize “Encontrar o meu negócio”.",
+    "linkSaved": "Link de avaliação guardado",
+    "open": "Abrir link",
+    "change": "Alterar",
+    "cancel": "Cancelar",
+    "or": "ou",
+    "find": "Encontrar o meu negócio",
+    "findPlaceholder": "Nome do seu negócio e localidade",
+    "findSearch": "Pesquisar",
+    "findSearching": "A pesquisar…",
+    "findPick": "Toque no seu negócio para o escolher.",
+    "findNone": "Não foi encontrado nenhum negócio. Experimente adicionar a sua localidade ou cole antes o seu link.",
+    "findFailed": "Não foi possível pesquisar no Google neste momento. Tente novamente ou cole antes o seu link.",
+    "findBusy": "Demasiadas pesquisas neste momento. Tente novamente dentro de alguns minutos.",
+    "findClose": "Fechar pesquisa",
+    "confirmTitle": "Este é o seu negócio?",
+    "confirmYes": "Sim, utilizar este negócio",
+    "confirmNo": "Voltar aos resultados",
+    "timingTitle": "Enviar o email",
+    "timing": {
+      "1h": "1 hora depois",
+      "2h": "2 horas depois",
+      "4h": "4 horas depois",
+      "next_morning": "Na manhã seguinte"
+    },
+    "timingHelp": "Depois de a encomenda ser marcada como levantada ou entregue. Nada é enviado tarde da noite: o envio aguarda até de manhã.",
+    "limits": "Cada cliente recebe no máximo um pedido a cada 60 dias, nunca por encomendas canceladas ou reembolsadas, e pode cancelar a subscrição a qualquer momento.",
+    "saveFailed": "Não foi possível guardar. Tente novamente."
   }
 }

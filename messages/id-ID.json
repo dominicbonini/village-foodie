@@ -4320,6 +4320,43 @@
         "franchiseNote": "Karena Anda memilih franchise en base, struk Anda menampilkan “TVA non applicable” dan tidak ada TVA yang dipungut."
       },
       "saveFailed": "Tidak dapat menyimpan — silakan coba lagi."
+    },
+    "reviews": {
+      "title": "Minta ulasan Google",
+      "help": "Saat pesanan ditandai sudah diambil atau sudah diantar, kami mengirim email berisi link kepada pelanggan untuk mengulas Anda di Google.",
+      "loading": "Memuat…",
+      "needLink": "Tambahkan link ulasan Google Anda untuk mengaktifkan fitur ini.",
+      "linkTitle": "Link ulasan Google Anda",
+      "linkPlaceholder": "Tempel link ulasan Google Anda",
+      "linkSave": "Simpan link",
+      "linkInvalid": "Itu bukan link ulasan Google. Tempel link dari Profil Bisnis Google Anda, atau gunakan Cari bisnis saya.",
+      "linkSaved": "Link ulasan disimpan",
+      "open": "Buka link",
+      "change": "Ubah",
+      "cancel": "Batal",
+      "or": "atau",
+      "find": "Cari bisnis saya",
+      "findPlaceholder": "Nama bisnis dan kota Anda",
+      "findSearch": "Cari",
+      "findSearching": "Mencari…",
+      "findPick": "Ketuk bisnis Anda untuk memilihnya.",
+      "findNone": "Bisnis tidak ditemukan. Coba tambahkan kota Anda, atau tempel link Anda saja.",
+      "findFailed": "Tidak dapat mencari di Google saat ini. Coba lagi, atau tempel link Anda saja.",
+      "findBusy": "Terlalu banyak pencarian barusan. Coba lagi dalam beberapa menit.",
+      "findClose": "Tutup pencarian",
+      "confirmTitle": "Apakah ini bisnis Anda?",
+      "confirmYes": "Ya, gunakan bisnis ini",
+      "confirmNo": "Kembali ke hasil",
+      "timingTitle": "Kirim email",
+      "timing": {
+        "1h": "1 jam",
+        "2h": "2 jam",
+        "4h": "4 jam",
+        "next_morning": "Besok pagi"
+      },
+      "timingHelp": "Setelah pesanan ditandai sudah diambil atau sudah diantar. Tidak ada yang dikirim larut malam: email menunggu sampai pagi.",
+      "limits": "Setiap pelanggan diminta paling banyak sekali setiap 60 hari, tidak pernah untuk pesanan yang dibatalkan atau dikembalikan dananya, dan bisa berhenti berlangganan kapan saja.",
+      "saveFailed": "Gagal menyimpan. Silakan coba lagi."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Bagaimana pesanan dari {truck}?",
-    "heading": "Terima kasih sudah memesan dari {truck}",
-    "body": "{truck} akan sangat berterima kasih atas ulasan jujur di Google. Hanya butuh semenit, dan ulasan membantu orang lain menemukan mereka.",
+    "heading": "Terima kasih sudah memesan dari {truck}!",
+    "body": "Kami ingin sekali tahu pendapat Anda. Jika ada waktu sebentar, Anda bisa memberi kami ulasan jujur di Google.",
     "button": "Tulis ulasan di Google",
     "linkText": "Tulis ulasan di Google: {url}",
-    "from": "Email ini dari {truck}, dikirim melalui HatchGrab karena ada pesanan dari alamat email ini ke mereka.",
-    "unsubscribeLead": "Tidak ingin menerima permintaan ulasan dari {truck}?",
-    "unsubscribeLink": "Berhenti berlangganan",
-    "unsubscribeText": "Berhenti berlangganan: {url}",
+    "signoff": "Terima kasih,",
+    "footerOrdered": "Anda memesan dari {truck} pada {date}.",
+    "footerSentBy": "Dikirim oleh HatchGrab atas nama {truck}.",
+    "unsubscribeLink": "Berhenti berlangganan email ulasan dari truk ini.",
+    "unsubscribeText": "Berhenti berlangganan email ulasan dari truk ini: {url}",
     "unsubscribed": {
       "title": "Langganan sudah dihentikan",
-      "body": "{truck} tidak akan mengirim permintaan ulasan lagi.",
+      "body": "Anda tidak akan menerima email ulasan lagi dari {truck}.",
       "invalid": "Link berhenti berlangganan ini tidak valid."
     }
   },

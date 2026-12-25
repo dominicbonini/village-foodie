@@ -1,16 +1,17 @@
 {
   "subject": "Si ishte porosia juaj nga {truck}?",
-  "heading": "Faleminderit që porositët nga {truck}",
-  "body": "{truck} do t’ju ishte mirënjohës për një vlerësim të sinqertë në Google. Zgjat vetëm një minutë dhe u ndihmon njerëzve të tjerë ta gjejnë.",
-  "button": "Lër një vlerësim në Google",
+  "heading": "Faleminderit që porositët nga {truck}!",
+  "body": "Do të na pëlqente shumë të dinim mendimin tuaj. Nëse keni një moment, mund të na lini një vlerësim të sinqertë në Google.",
+  "button": "Lini një vlerësim në Google",
   "linkText": "Lini një vlerësim në Google: {url}",
-  "from": "Ky email është nga {truck}, dërguar përmes HatchGrab sepse keni bërë një porosi aty.",
-  "unsubscribeLead": "Nuk dëshironi kërkesa për vlerësim nga {truck}?",
-  "unsubscribeLink": "Çregjistrohu",
-  "unsubscribeText": "Çregjistrohu: {url}",
+  "signoff": "Faleminderit,",
+  "footerOrdered": "Keni porositur nga {truck} më {date}.",
+  "footerSentBy": "Dërguar nga HatchGrab në emër të food truck-ut {truck}.",
+  "unsubscribeLink": "Çregjistrohuni nga email-et me kërkesa për vlerësim nga ky food truck.",
+  "unsubscribeText": "Çregjistrohuni nga email-et me kërkesa për vlerësim nga ky food truck: {url}",
   "unsubscribed": {
     "title": "U çregjistruat",
-    "body": "{truck} nuk do t’ju dërgojë më kërkesa për vlerësim.",
+    "body": "Nuk do të merrni më email-e me kërkesa për vlerësim nga {truck}.",
     "invalid": "Kjo lidhje çregjistrimi nuk është e vlefshme."
   }
 }

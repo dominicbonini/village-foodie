@@ -4320,6 +4320,43 @@
         "franchiseNote": "franchise en base を選んでいるため、レシートには「TVA non applicable」と表示され、TVA は請求されません。"
       },
       "saveFailed": "保存できませんでした。もう一度お試しください。"
+    },
+    "reviews": {
+      "title": "Googleのレビューを依頼する",
+      "help": "注文が受け取り済みまたは配達済みになると、Googleでレビューを書いてもらうためのリンクをお客様にメールでお送りします。",
+      "loading": "読み込み中…",
+      "needLink": "オンにするには、Googleレビューのリンクを追加してください。",
+      "linkTitle": "Googleレビューのリンク",
+      "linkPlaceholder": "Googleレビューのリンクを貼り付けてください",
+      "linkSave": "リンクを保存",
+      "linkInvalid": "Googleレビューのリンクではありません。Google ビジネス プロフィールのリンクを貼り付けるか、「お店を探す」をご利用ください。",
+      "linkSaved": "レビューのリンクを保存しました",
+      "open": "リンクを開く",
+      "change": "変更",
+      "cancel": "キャンセル",
+      "or": "または",
+      "find": "お店を探す",
+      "findPlaceholder": "店名と市区町村",
+      "findSearch": "検索",
+      "findSearching": "検索中…",
+      "findPick": "ご自身のお店をタップして選択してください。",
+      "findNone": "お店が見つかりませんでした。市区町村を追加するか、代わりにリンクを貼り付けてください。",
+      "findFailed": "現在Googleを検索できません。もう一度お試しいただくか、代わりにリンクを貼り付けてください。",
+      "findBusy": "検索の回数が多すぎます。数分後にもう一度お試しください。",
+      "findClose": "検索を閉じる",
+      "confirmTitle": "こちらはあなたのお店ですか？",
+      "confirmYes": "はい、このお店を使う",
+      "confirmNo": "検索結果に戻る",
+      "timingTitle": "メールを送るタイミング",
+      "timing": {
+        "1h": "1時間後",
+        "2h": "2時間後",
+        "4h": "4時間後",
+        "next_morning": "翌朝"
+      },
+      "timingHelp": "注文が受け取り済みまたは配達済みになってからの時間です。深夜には送信せず、朝まで待ってから送信します。",
+      "limits": "各お客様への依頼は60日に一回までで、キャンセルまたは返金された注文には送られません。お客様はいつでも配信を停止できます。",
+      "saveFailed": "保存できませんでした。もう一度お試しください。"
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}でのご注文はいかがでしたか？",
-    "heading": "{truck}をご利用いただきありがとうございます",
-    "body": "{truck}では、Googleでの率直なレビューをお待ちしています。ほんの一分ほどで済み、ほかの方がお店を見つける手助けになります。",
+    "heading": "{truck}をご注文いただきありがとうございます！",
+    "body": "ご感想をぜひお聞かせください。お時間があれば、Googleで率直なレビューをお寄せいただけるとうれしいです。",
     "button": "Googleでレビューを書く",
     "linkText": "Googleでレビューを書く：{url}",
-    "from": "このメールは{truck}からのもので、ご注文いただいた方にHatchGrabを通じてお送りしています。",
-    "unsubscribeLead": "{truck}からのレビュー依頼が不要ですか？",
-    "unsubscribeLink": "配信停止",
-    "unsubscribeText": "配信停止：{url}",
+    "signoff": "ありがとうございました。",
+    "footerOrdered": "{date}に{truck}でご注文いただきました。",
+    "footerSentBy": "{truck}に代わってHatchGrabがお送りしています。",
+    "unsubscribeLink": "このキッチンカーからのレビュー依頼メールの配信を停止する。",
+    "unsubscribeText": "このキッチンカーからのレビュー依頼メールの配信を停止する：{url}",
     "unsubscribed": {
       "title": "配信を停止しました",
-      "body": "今後、{truck}からレビュー依頼が届くことはありません。",
+      "body": "今後、{truck}からレビュー依頼メールが届くことはありません。",
       "invalid": "この配信停止リンクは無効です。"
     }
   },

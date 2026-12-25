@@ -250,5 +250,42 @@
       "franchiseNote": "Poiché hai scelto franchise en base, le tue ricevute riportano «TVA non applicable» e non si addebita alcuna TVA."
     },
     "saveFailed": "Salvataggio non riuscito: riprova."
+  },
+  "reviews": {
+    "title": "Chiedi recensioni su Google",
+    "help": "Quando un ordine viene segnato come ritirato o consegnato, inviamo al cliente un’email con un link per recensirti su Google.",
+    "loading": "Caricamento…",
+    "needLink": "Aggiungi il tuo link per le recensioni Google per attivare questa funzione.",
+    "linkTitle": "Il tuo link per le recensioni Google",
+    "linkPlaceholder": "Incolla il tuo link per le recensioni Google",
+    "linkSave": "Salva link",
+    "linkInvalid": "Questo non è un link per le recensioni Google. Incolla il link dal tuo Profilo dell’attività su Google oppure usa Trova la mia attività.",
+    "linkSaved": "Link per le recensioni salvato",
+    "open": "Apri link",
+    "change": "Modifica",
+    "cancel": "Annulla",
+    "or": "oppure",
+    "find": "Trova la mia attività",
+    "findPlaceholder": "Nome della tua attività e città",
+    "findSearch": "Cerca",
+    "findSearching": "Ricerca in corso…",
+    "findPick": "Tocca la tua attività per sceglierla.",
+    "findNone": "Nessuna attività trovata. Prova ad aggiungere la tua città oppure incolla il tuo link.",
+    "findFailed": "Al momento non è possibile cercare su Google. Riprova oppure incolla il tuo link.",
+    "findBusy": "Troppe ricerche in poco tempo. Riprova tra qualche minuto.",
+    "findClose": "Chiudi la ricerca",
+    "confirmTitle": "È questa la tua attività?",
+    "confirmYes": "Sì, usa questa attività",
+    "confirmNo": "Torna ai risultati",
+    "timingTitle": "Invia l’email",
+    "timing": {
+      "1h": "1 ora",
+      "2h": "2 ore",
+      "4h": "4 ore",
+      "next_morning": "La mattina dopo"
+    },
+    "timingHelp": "Dopo che l’ordine è stato segnato come ritirato o consegnato. Di notte non viene inviato nulla: l’email aspetta fino al mattino.",
+    "limits": "A ogni cliente viene chiesto al massimo una volta ogni 60 giorni, mai per ordini annullati o rimborsati, e può annullare l’iscrizione in qualsiasi momento.",
+    "saveFailed": "Impossibile salvare. Riprova."
   }
 }

@@ -4320,6 +4320,43 @@
         "franchiseNote": "franchise en base를 선택하셨기 때문에 영수증에 “TVA non applicable” 문구가 표시되며 TVA는 부과되지 않습니다."
       },
       "saveFailed": "저장하지 못했어요. 다시 시도해 주세요."
+    },
+    "reviews": {
+      "title": "Google 리뷰 요청하기",
+      "help": "주문이 픽업 완료 또는 배달 완료로 표시되면, Google에서 내 푸드트럭을 리뷰할 수 있는 링크를 손님에게 이메일로 보내 드립니다.",
+      "loading": "불러오는 중…",
+      "needLink": "이 기능을 켜려면 Google 리뷰 링크를 추가하세요.",
+      "linkTitle": "내 Google 리뷰 링크",
+      "linkPlaceholder": "Google 리뷰 링크를 붙여 넣으세요",
+      "linkSave": "링크 저장",
+      "linkInvalid": "Google 리뷰 링크가 아닙니다. Google 비즈니스 프로필의 링크를 붙여 넣거나 ‘내 비즈니스 찾기’를 이용하세요.",
+      "linkSaved": "리뷰 링크를 저장했습니다",
+      "open": "링크 열기",
+      "change": "변경",
+      "cancel": "취소",
+      "or": "또는",
+      "find": "내 비즈니스 찾기",
+      "findPlaceholder": "비즈니스 이름과 지역",
+      "findSearch": "검색",
+      "findSearching": "검색 중…",
+      "findPick": "내 비즈니스를 탭하여 선택하세요.",
+      "findNone": "비즈니스를 찾지 못했습니다. 지역을 추가해 보거나, 대신 링크를 붙여 넣으세요.",
+      "findFailed": "지금은 Google을 검색할 수 없습니다. 다시 시도하거나, 대신 링크를 붙여 넣으세요.",
+      "findBusy": "지금 검색 요청이 너무 많습니다. 몇 분 후 다시 시도하세요.",
+      "findClose": "검색 닫기",
+      "confirmTitle": "이 비즈니스가 맞나요?",
+      "confirmYes": "네, 이 비즈니스를 사용합니다",
+      "confirmNo": "검색 결과로 돌아가기",
+      "timingTitle": "이메일 보내는 시점",
+      "timing": {
+        "1h": "1시간 후",
+        "2h": "2시간 후",
+        "4h": "4시간 후",
+        "next_morning": "다음 날 아침"
+      },
+      "timingHelp": "주문이 픽업 완료 또는 배달 완료로 표시된 후 기준입니다. 늦은 밤에는 보내지 않고 아침까지 기다립니다.",
+      "limits": "손님 한 명당 60일에 최대 한 번만 요청하며, 취소되거나 환불된 주문에는 요청하지 않습니다. 손님은 언제든지 수신을 거부할 수 있습니다.",
+      "saveFailed": "저장하지 못했습니다. 다시 시도하세요."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck} 푸드트럭 주문은 어떠셨나요?",
-    "heading": "{truck} 푸드트럭에서 주문해 주셔서 감사합니다",
-    "body": "{truck} 푸드트럭에 솔직한 Google 리뷰를 남겨 주시면 큰 힘이 됩니다. 1분이면 충분하고, 다른 분들이 이 푸드트럭을 찾는 데 도움이 됩니다.",
+    "heading": "{truck} 푸드트럭에서 주문해 주셔서 감사합니다!",
+    "body": "어떠셨는지 꼭 듣고 싶습니다. 잠시 시간이 있으시면 Google에 솔직한 리뷰를 남겨 주세요.",
     "button": "Google에 리뷰 남기기",
     "linkText": "Google에 리뷰 남기기: {url}",
-    "from": "이 이메일은 {truck} 푸드트럭에서 보낸 것으로, 이 푸드트럭에서 주문하셔서 HatchGrab을 통해 발송되었습니다.",
-    "unsubscribeLead": "{truck} 푸드트럭의 리뷰 요청을 받고 싶지 않으신가요?",
-    "unsubscribeLink": "수신 거부",
-    "unsubscribeText": "수신 거부: {url}",
+    "signoff": "감사합니다.",
+    "footerOrdered": "{date}에 {truck} 푸드트럭에서 주문하셨습니다.",
+    "footerSentBy": "HatchGrab이 {truck} 푸드트럭을 대신하여 보냈습니다.",
+    "unsubscribeLink": "이 푸드트럭의 리뷰 이메일 수신을 거부합니다.",
+    "unsubscribeText": "이 푸드트럭의 리뷰 이메일 수신을 거부합니다: {url}",
     "unsubscribed": {
       "title": "수신 거부되었습니다",
-      "body": "{truck} 푸드트럭에서 더 이상 리뷰 요청을 보내지 않습니다.",
+      "body": "이제 {truck} 푸드트럭의 리뷰 이메일을 더 이상 받지 않습니다.",
       "invalid": "유효하지 않은 수신 거부 링크입니다."
     }
   },

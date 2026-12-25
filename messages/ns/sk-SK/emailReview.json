@@ -1,16 +1,17 @@
 {
   "subject": "Ako sa vám páčila objednávka z food trucku {truck}?",
-  "heading": "{truck} ďakuje za vašu objednávku",
-  "body": "{truck} ocení vašu úprimnú recenziu na Google. Zaberie to len minútu a ostatným ľuďom to pomôže tento food truck nájsť.",
+  "heading": "Ďakujeme za objednávku z food trucku {truck}!",
+  "body": "Veľmi radi by sme vedeli, ako ste boli spokojní. Ak máte chvíľku, môžete nám napísať úprimnú recenziu na Google.",
   "button": "Napísať recenziu na Google",
   "linkText": "Napísať recenziu na Google: {url}",
-  "from": "Tento e-mail vám posiela {truck} cez HatchGrab na základe vašej objednávky.",
-  "unsubscribeLead": "Nechcete dostávať žiadosti o recenziu od food trucku {truck}?",
-  "unsubscribeLink": "Odhlásiť odber",
-  "unsubscribeText": "Odhlásiť odber: {url}",
+  "signoff": "Ďakujeme,",
+  "footerOrdered": "Dňa {date} ste si objednali z food trucku {truck}.",
+  "footerSentBy": "Odoslané službou HatchGrab v mene food trucku {truck}.",
+  "unsubscribeLink": "Odhlásiť odber e-mailov so žiadosťou o recenziu od tohto food trucku.",
+  "unsubscribeText": "Odhlásiť odber e-mailov so žiadosťou o recenziu od tohto food trucku: {url}",
   "unsubscribed": {
     "title": "Odber bol odhlásený",
-    "body": "{truck} vám už nebude posielať žiadosti o recenziu.",
+    "body": "Od food trucku {truck} už nebudete dostávať žiadne e-maily so žiadosťou o recenziu.",
     "invalid": "Tento odkaz na odhlásenie nie je platný."
   }
 }

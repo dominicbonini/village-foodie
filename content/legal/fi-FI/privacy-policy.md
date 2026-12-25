@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Tietosuojaseloste
 
 **Päivitetty viimeksi:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Ruokarekka päättää, kuinka kauan se säilyttää tietojasi ja miten se on si
 **Allergia- ja ruokavaliohuomautukset.** Välitämme ne ruokarekalle tilauksesi mukana emmekä käytä niitä mihinkään muuhun. Poistamme ne yhdessä nimesi ja yhteystietojesi kanssa 12 kuukauden kuluttua tilauksesta (ks. kohta 7).
 
 **Toimitusosoitteet.** Jotta voimme tarkistaa, toimittaako ruokarekka sinulle, lähetämme antamasi postinumeron tai osoitteen — emmekä mitään muuta sinusta — hakupalveluun: Yhdistyneessä kuningaskunnassa palveluun postcodes.io, muualla Googlelle. Käytämme sen palauttamaa sijaintia ainoastaan sen selvittämiseen, oletko ruokarekan toimitusalueella.
+
+**Arvostelupyynnöt.** Jos ruokarekka on ottanut arvostelupyynnöt käyttöön, lähetämme sinulle sen puolesta kerran sähköpostiviestin sen jälkeen, kun tilauksesi on noudettu tai toimitettu, ja viestissä on linkki ruokarekan arvostelemiseen Googlessa. Saat samalta ruokarekalta enintään yhden viestin 60 päivän välein, ja voit perua viestit yhdellä napautuksella. Ruokarekka päättää näiden viestien lähettämisestä; me lähetämme ne sen puolesta. Jotta 60 päivän rajaa ja perumistasi voidaan noudattaa, säilytämme sähköpostiosoitteestasi tunnistamattomaksi muunnetun version emmekä itse osoitetta.
 
 **Allergeenitiedot.** Jos ruokarekka julkaisee allergeenitietoja, näytämme sen, minkä ruokarekka on vahvistanut. Emme tarkista tietoja itsenäisesti. Kerro vakavasta allergiasta aina suoraan ruokarekalle.
 

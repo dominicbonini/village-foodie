@@ -1,0 +1,262 @@
+{
+ "pass": 64,
+ "fail": 0,
+ "results": [
+  {
+   "name": "390 off: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 off: the header words",
+   "ok": true
+  },
+  {
+   "name": "390 off: the help line",
+   "ok": true
+  },
+  {
+   "name": "390 off: the switch is off and greyed (no link yet), with the reason",
+   "ok": true
+  },
+  {
+   "name": "390 off: \"Your Google review link\", the paste box and Find my business",
+   "ok": true
+  },
+  {
+   "name": "390 off: the four timing choices, 2 hours chosen",
+   "ok": true
+  },
+  {
+   "name": "390 off: the 60-day line",
+   "ok": true
+  },
+  {
+   "name": "390 invalid: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 invalid: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 invalid: the short message, nothing saved",
+   "ok": true
+  },
+  {
+   "name": "390 valid: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 valid: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 valid: saved and shown, the switch now usable",
+   "ok": true
+  },
+  {
+   "name": "390 on: the switch is on (saved enabled)",
+   "ok": true
+  },
+  {
+   "name": "390 on: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 on: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 find: the search box starts with the truck's name",
+   "ok": true
+  },
+  {
+   "name": "390 results: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 results: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 find: one search, results with name + address, \"Tap your business to choose it.\"",
+   "ok": true
+  },
+  {
+   "name": "390 confirm: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 confirm: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 confirm: \"Is this your business?\" with the one tapped, nothing saved yet",
+   "ok": true
+  },
+  {
+   "name": "390 confirmed: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 confirmed: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 confirmed: the place saved (its ID), its name and address shown",
+   "ok": true
+  },
+  {
+   "name": "390 timing: \"Next morning\" chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "390 timing: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 timing: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390: the card sits in the Order settings section",
+   "ok": true
+  },
+  {
+   "name": "390: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 off: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 off: the header words",
+   "ok": true
+  },
+  {
+   "name": "1280 off: the help line",
+   "ok": true
+  },
+  {
+   "name": "1280 off: the switch is off and greyed (no link yet), with the reason",
+   "ok": true
+  },
+  {
+   "name": "1280 off: \"Your Google review link\", the paste box and Find my business",
+   "ok": true
+  },
+  {
+   "name": "1280 off: the four timing choices, 2 hours chosen",
+   "ok": true
+  },
+  {
+   "name": "1280 off: the 60-day line",
+   "ok": true
+  },
+  {
+   "name": "1280 invalid: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 invalid: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 invalid: the short message, nothing saved",
+   "ok": true
+  },
+  {
+   "name": "1280 valid: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 valid: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 valid: saved and shown, the switch now usable",
+   "ok": true
+  },
+  {
+   "name": "1280 on: the switch is on (saved enabled)",
+   "ok": true
+  },
+  {
+   "name": "1280 on: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 on: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 find: the search box starts with the truck's name",
+   "ok": true
+  },
+  {
+   "name": "1280 results: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 results: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 find: one search, results with name + address, \"Tap your business to choose it.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 confirm: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 confirm: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 confirm: \"Is this your business?\" with the one tapped, nothing saved yet",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmed: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmed: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 confirmed: the place saved (its ID), its name and address shown",
+   "ok": true
+  },
+  {
+   "name": "1280 timing: \"Next morning\" chosen and saved",
+   "ok": true
+  },
+  {
+   "name": "1280 timing: nothing sticks out of the card or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 timing: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280: the card sits in the Order settings section",
+   "ok": true
+  },
+  {
+   "name": "1280: no page error",
+   "ok": true
+  }
+ ]
+}

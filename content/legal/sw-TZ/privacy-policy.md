@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Sera ya Faragha
 
 **Ilisasishwa mwisho:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Food truck ndiyo huamua muda wa kuhifadhi taarifa zako na jinsi watakavyowasilia
 **Maelezo ya mzio na ya lishe.** Tunayapitisha kwa food truck pamoja na oda yako na hatuyatumii kwa jambo lingine lolote. Tunayaondoa, pamoja na jina lako na taarifa zako za mawasiliano, miezi 12 baada ya oda (tazama sehemu ya 7).
 
 **Anwani za kuletewa oda.** Ili kuangalia kama food truck inaleta oda hadi ulipo, tunatuma postikodi au anwani unayoweka — na hakuna kingine chochote kukuhusu — kwa huduma ya kutafuta mahali: postcodes.io nchini Uingereza, Google kwingineko. Tunatumia mahali panaporejeshwa na huduma hiyo tu kubaini kama uko ndani ya eneo ambalo food truck hiyo inaleta oda.
+
+**Maombi ya maoni.** Ikiwa food truck imewasha maombi ya maoni, tunakutumia barua pepe mara moja kwa niaba yake baada ya oda yako kuchukuliwa au kuletwa, ikiwa na kiungo cha kuacha maoni kuhusu food truck hiyo kwenye Google. Hupokei zaidi ya barua pepe moja kila siku 60 kutoka food truck ileile, na unaweza kujiondoa kwa kugusa mara moja. Food truck ndiyo huamua kutuma barua pepe hizi; sisi tunazituma kwa niaba yake. Ili kuzingatia kikomo cha siku 60 na uamuzi wako wa kujiondoa, tunahifadhi toleo lililofichwa la anwani yako ya barua pepe, si anwani yenyewe.
 
 **Taarifa za viambato vinavyosababisha mzio.** Pale food truck inapochapisha taarifa za viambato vinavyosababisha mzio, tunaonyesha kile ambacho food truck imethibitisha. Hatuzihakiki sisi wenyewe. Daima iambie food truck moja kwa moja ikiwa una mzio mkali.
 

@@ -171,6 +171,9 @@
     },
     "qr": {
       "close": "Schliessen"
+    },
+    "reviews": {
+      "findClose": "Suche schliessen"
     }
   },
   "socialPosts": {

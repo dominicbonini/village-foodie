@@ -1,16 +1,17 @@
 {
   "subject": "{truck} — sifarişiniz necə idi?",
-  "heading": "Sifarişiniz üçün təşəkkür edirik — {truck}",
-  "body": "{truck} Google-da səmimi rəyiniz üçün minnətdar olardı. Bu, cəmi bir dəqiqə çəkir və başqalarına onları tapmağa kömək edir.",
+  "heading": "Sifarişiniz üçün təşəkkür edirik — {truck}!",
+  "body": "Fikrinizi bilmək bizə çox maraqlıdır. Vaxtınız olsa, Google-da bizə səmimi rəy yaza bilərsiniz.",
   "button": "Google-da rəy yazın",
   "linkText": "Google-da rəy yazın: {url}",
-  "from": "Bu e-poçt HatchGrab vasitəsilə göndərilib, çünki siz bu food truck-dan sifariş vermisiniz: {truck}.",
-  "unsubscribeLead": "Rəy sorğuları almaq istəmirsiniz? Food truck: {truck}.",
-  "unsubscribeLink": "Abunəlikdən çıx",
-  "unsubscribeText": "Abunəlikdən çıx: {url}",
+  "signoff": "Təşəkkür edirik,",
+  "footerOrdered": "{date} tarixində bu food truck-dan sifariş vermisiniz: {truck}.",
+  "footerSentBy": "HatchGrab tərəfindən göndərilib, food truck adından: {truck}.",
+  "unsubscribeLink": "Bu food truck-dan gələn rəy e-poçtlarından imtina edin.",
+  "unsubscribeText": "Bu food truck-dan gələn rəy e-poçtlarından imtina edin: {url}",
   "unsubscribed": {
     "title": "Abunəlikdən çıxdınız",
-    "body": "{truck} sizə artıq rəy sorğuları göndərməyəcək.",
+    "body": "Artıq bu food truck-dan rəy e-poçtları almayacaqsınız: {truck}.",
     "invalid": "Bu abunəlikdən çıxma linki etibarsızdır."
   }
 }

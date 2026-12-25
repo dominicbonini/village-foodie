@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Maxfiylik siyosati
 
 **Oxirgi yangilanish:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Maʼlumotlaringizni qancha muddat saqlash va keyin siz bilan qanday bogʻlanishn
 **Allergiya va parhez haqidagi izohlar.** Biz ularni buyurtmangiz bilan birga fudtrakka uzatamiz va ulardan boshqa hech narsa uchun foydalanmaymiz. Buyurtmadan 12 oy oʻtgach, ularni ismingiz va aloqa maʼlumotlaringiz bilan birga oʻchiramiz (7-boʻlimga qarang).
 
 **Yetkazib berish manzillari.** Fudtrak sizga yetkazib bera olishini tekshirish uchun biz siz kiritgan pochta indeksini yoki manzilni — siz haqingizda boshqa hech narsani emas — qidirish xizmatiga yuboramiz: Buyuk Britaniyada bu postcodes.io, boshqa joylarda — Google. Biz u qaytargan joylashuvdan faqat fudtrakning yetkazib berish hududida ekaningizni aniqlash uchun foydalanamiz.
+
+**Sharh soʻrovlari.** Agar fudtrak sharh soʻrovlarini yoqqan boʻlsa, buyurtmangiz olib ketilgan yoki yetkazib berilganidan keyin uning nomidan sizga bir marta e-pochta orqali fudtrak haqida Google orqali sharh qoldirish havolasini yuboramiz. Bitta fudtrakdan 60 kunda koʻpi bilan bitta shunday xat olasiz va bir marta bosish bilan obunani bekor qilishingiz mumkin. Bu xatlarni yuborishni fudtrak hal qiladi; biz ularni uning uchun yuboramiz. 60 kunlik cheklovga va obunani bekor qilganingizga rioya qilish uchun e-pochta manzilingizning oʻzini emas, balki uning shifrlangan koʻrinishini saqlaymiz.
 
 **Allergenlar haqida maʼlumot.** Fudtrak allergenlar haqida maʼlumot eʼlon qilsa, biz fudtrak tasdiqlagan narsani koʻrsatamiz. Biz uni mustaqil tekshirmaymiz. Jiddiy allergiyangiz haqida har doim fudtrakka bevosita ayting.
 

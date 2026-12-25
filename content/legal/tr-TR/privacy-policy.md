@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Gizlilik Politikası
 
 **Son güncelleme:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Bilgilerinizin ne kadar süre saklanacağına ve sonrasında sizinle nasıl ilet
 **Alerji ve beslenme notları.** Bunları siparişinizle birlikte food truck’a iletiriz ve başka hiçbir amaçla kullanmayız. Bu notları adınız ve iletişim bilgilerinizle birlikte siparişten 12 ay sonra sileriz (bkz. 7. bölüm).
 
 **Teslimat adresleri.** Bir food truck’ın size teslimat yapıp yapmadığını kontrol etmek için, girdiğiniz posta kodunu veya adresi — sizinle ilgili başka hiçbir bilgiyi değil — bir sorgulama hizmetine göndeririz: Birleşik Krallık’ta postcodes.io’ya, diğer yerlerde Google’a. Bu hizmetin döndürdüğü konumu yalnızca food truck’ın teslimat bölgesinde olup olmadığınızı belirlemek için kullanırız.
+
+**Değerlendirme istekleri.** Bir food truck değerlendirme isteklerini açtıysa, siparişiniz teslim alındıktan veya teslim edildikten sonra onun adına size bir kez, food truck’ı Google’da değerlendirmeniz için bir bağlantı içeren bir e-posta göndeririz. Aynı food truck’tan en fazla 60 günde bir e-posta alırsınız ve tek dokunuşla abonelikten çıkabilirsiniz. Bu e-postaları göndermeye food truck karar verir; biz bunları onun için göndeririz. 60 günlük sınıra ve abonelikten çıkma tercihinize uymak için e-posta adresinizin kendisini değil, karıştırılmış (anlaşılamaz hâle getirilmiş) bir sürümünü saklarız.
 
 **Alerjen bilgileri.** Bir food truck alerjen bilgisi yayımladığında, food truck’ın onayladığı bilgileri gösteririz. Bu bilgileri bağımsız olarak doğrulamayız. Ciddi bir alerjiniz varsa bunu her zaman doğrudan food truck’a bildirin.
 

@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Politica de confidențialitate
 
 **Ultima actualizare:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Food truck-ul decide cât timp vă păstrează datele și cum vă contactează u
 **Observații privind alergiile și dieta.** Le transmitem food truck-ului împreună cu comanda dumneavoastră și nu le utilizăm în niciun alt scop. Le eliminăm, împreună cu numele și datele dumneavoastră de contact, la 12 luni după comandă (consultați secțiunea 7).
 
 **Adrese de livrare.** Pentru a verifica dacă un food truck livrează la dumneavoastră, trimitem codul poștal sau adresa pe care o introduceți — și nimic altceva despre dumneavoastră — către un serviciu de căutare: postcodes.io în Regatul Unit, Google în alte țări. Utilizăm locația pe care o returnează doar pentru a stabili dacă vă aflați în zona de livrare a food truck-ului.
+
+**Solicitări de recenzii.** Dacă un food truck a activat solicitările de recenzii, vă trimitem o singură dată un e-mail în numele său după ce comanda dumneavoastră este ridicată sau livrată, cu un link pentru a lăsa o recenzie food truck-ului pe Google. Primiți cel mult una la 60 de zile de la același food truck și vă puteți dezabona cu o singură atingere. Food truck-ul decide să le trimită; noi le trimitem în numele său. Pentru a respecta limita de 60 de zile și dezabonarea dumneavoastră, păstrăm o versiune codificată a adresei dumneavoastră de e-mail, nu adresa propriu-zisă.
 
 **Informații despre alergeni.** Atunci când un food truck publică informații despre alergeni, afișăm ceea ce a confirmat food truck-ul. Nu le verificăm în mod independent. Informați întotdeauna direct food truck-ul despre o alergie gravă.
 

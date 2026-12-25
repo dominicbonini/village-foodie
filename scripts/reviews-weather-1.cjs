@@ -95,7 +95,10 @@ const STUBS = {
     "export { GET as weatherCron } from '@/app/api/cron/weather/route'",
     "export { POST as weatherPOST } from '@/app/api/manage/weather/route'",
     "export { GET as unsubGET, POST as unsubPOST } from '@/app/api/reviews/unsubscribe/route'",
-  ].join('\n'), { stubs: STUBS })
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026): bundled as PRODUCTION builds it. Since i18n-dev-reload (10 December 2026) a development
+  // bundle reads messages/*.json precompiled, which only Next's format-only formatter reads, so every word with a {truck} came back as its
+  // key (INVALID_MESSAGE) and sections 6–7 failed four checks before reviews-1 touched anything (the emails-i18n-1 harness does the same).
+  ].join('\n'), { stubs: STUBS, define: { 'process.env.NODE_ENV': '"production"' } })
   const { RM, WM } = L
 
   // ══ 1 ══
@@ -123,13 +126,16 @@ const STUBS = {
     'https://search.google.com/maps?placeid=ChIJN1t_tDeuEmsRUsoyG83frY4': 'not_google_review', 'https://user:pw@g.page/r/CbAbC123xyz': 'not_google_review', 'https://g.page:8443/r/CbAbC123xyz': 'not_google_review',
     'https://g.page/r/CbAbC123xyz?x=1': 'not_google_review', 'javascript:alert(1)': 'not_https', 'not a url': 'not_url', '': 'empty', ['https://g.page/r/' + 'a'.repeat(600)]: 'too_long' }
   t('refused: http, look-alike hosts, other paths, no place id, credentials, a port, a query on g.page, javascript:, junk, empty, too long', Object.entries(bad).every(([i, why]) => !U(i).ok && U(i).reason === why) && !U(null).ok && !U(42).ok, Object.entries(bad).map(([i, w]) => [i.slice(0, 40), U(i).reason, w]))
-  t('the delay: 60 by default; 0 … 10080 kept; anything else → 60', RM.delayMinutesOf(undefined) === 60 && RM.delayMinutesOf(0) === 0 && RM.delayMinutesOf(90) === 90 && RM.delayMinutesOf(10080) === 10080 && RM.delayMinutesOf(10081) === 60 && RM.delayMinutesOf(-1) === 60 && RM.delayMinutesOf(1.5) === 60 && RM.delayMinutesOf('30') === 30)
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): the free delay in minutes became four choices (Dominic: 1 hour, 2 hours —
+  // the default —, 4 hours, next morning); review_request_delay_minutes is no longer read.
+  t('the timing: 2 hours by default; 1h / 2h / 4h / next_morning kept; anything else → 2h', RM.timingOf(undefined) === '2h' && RM.timingOf('1h') === '1h' && RM.timingOf('4h') === '4h' && RM.timingOf('next_morning') === 'next_morning' && RM.timingOf(60) === '2h' && RM.timingOf('30') === '2h')
 
   // ══ 3 ══
   head('3 · when an order is complete')
-  const C = o => RM.completionOf({ orderKey: 'k', status: 'confirmed', collectedAt: null, customerEmail: 'a@b.co', paymentStatus: 'paid', hasRefund: false, eventClosedAt: null, ...o })
+  const C = o => RM.completionOf({ orderKey: 'k', status: 'confirmed', collectedAt: null, customerEmail: 'a@b.co', paymentStatus: 'paid', hasRefund: false, ...o })
   t('collected → complete at collected_at', JSON.stringify(C({ status: 'collected', collectedAt: '2026-11-01T12:00:00Z' })) === JSON.stringify({ complete: true, at: '2026-11-01T12:00:00Z', signal: 'collected' }))
-  t('confirmed or ready on an event that has closed → complete at the event\'s closed_at', C({ eventClosedAt: '2026-11-01T15:00:00Z' }).signal === 'event_closed' && C({ status: 'ready', eventClosedAt: '2026-11-01T15:00:00Z' }).at === '2026-11-01T15:00:00Z')
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): the closed-market rule is GONE (Dominic: complete ONLY when collected or delivered).
+  t('confirmed or ready is never complete, whether or not the market has closed (the old closed-market rule is gone)', C({ eventClosedAt: '2026-11-01T15:00:00Z' }).reason === 'not_complete' && C({ status: 'ready', eventClosedAt: '2026-11-01T15:00:00Z' }).reason === 'not_complete')
   t('not complete: pending, modified, or confirmed on an event still open; collected with no time', C({}).reason === 'not_complete' && C({ status: 'pending', eventClosedAt: 'x' }).reason === 'not_complete' && C({ status: 'modified', eventClosedAt: 'x' }).reason === 'not_complete' && C({ status: 'collected' }).reason === 'no_time')
   t('never cancelled or rejected; never refunded (payment_status refunded or refund_due, or a succeeded ledger refund)', C({ status: 'cancelled', eventClosedAt: 'x' }).reason === 'cancelled' && C({ status: 'rejected' }).reason === 'cancelled'
     && C({ status: 'collected', collectedAt: 'x', paymentStatus: 'refunded' }).reason === 'refunded' && C({ status: 'collected', collectedAt: 'x', paymentStatus: 'refund_due' }).reason === 'refunded' && C({ status: 'collected', collectedAt: 'x', hasRefund: true }).reason === 'refunded')
@@ -145,14 +151,16 @@ const STUBS = {
   function world(over = {}) {
     return fakeDb({
       platform_switches: [{ id: true, review_requests_enabled: true, weather_enabled: false }],
+      // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): timing replaces the delay (1h = the old 60; 1h for the 30); Taco Two keeps a DE
+      // country but runs on London's clock, so section 5's 20:00 UTC run is not in its quiet hours (21:00 Berlin) — reviews-1 holds those.
       trucks: [{ id: 'test-truck', name: 'Pizza <Kitchen>', contact_email: 'owner@pk.test', is_active: true, active: true, country: 'GB' },
-        { id: 'test-truck-2', name: 'Taco Two', contact_email: null, is_active: true, active: true, country: 'DE' },
+        { id: 'test-truck-2', name: 'Taco Two', contact_email: null, is_active: true, active: true, country: 'DE', timezone: 'Europe/London' },
         { id: 'demo-abc', name: 'Demo', contact_email: null, is_active: true, active: true, country: 'GB' },
         { id: 'sleepy', name: 'Sleepy', contact_email: null, is_active: false, active: true, country: 'GB' }],
-      truck_review_settings: [{ truck_id: 'test-truck', review_requests_enabled: true, google_review_url: URL_OK, review_request_delay_minutes: 60 },
-        { truck_id: 'test-truck-2', review_requests_enabled: true, google_review_url: 'https://g.page/r/CbAbC123xyz', review_request_delay_minutes: 30 },
-        { truck_id: 'demo-abc', review_requests_enabled: true, google_review_url: URL_OK, review_request_delay_minutes: 60 },
-        { truck_id: 'sleepy', review_requests_enabled: true, google_review_url: URL_OK, review_request_delay_minutes: 60 }],
+      truck_review_settings: [{ truck_id: 'test-truck', review_requests_enabled: true, google_review_url: URL_OK, review_request_timing: '1h' },
+        { truck_id: 'test-truck-2', review_requests_enabled: true, google_review_url: 'https://g.page/r/CbAbC123xyz', review_request_timing: '1h' },
+        { truck_id: 'demo-abc', review_requests_enabled: true, google_review_url: URL_OK, review_request_timing: '1h' },
+        { truck_id: 'sleepy', review_requests_enabled: true, google_review_url: URL_OK, review_request_timing: '1h' }],
       truck_events: [{ id: 'ev-open', truck_id: 'test-truck', closed_at: null }, { id: 'ev-closed', truck_id: 'test-truck', closed_at: iso(NOW - 2 * H) },
         { id: 'ev2', truck_id: 'test-truck-2', closed_at: iso(NOW - 2 * H) }, { id: 'ev-demo', truck_id: 'demo-abc', closed_at: iso(NOW - 2 * H) }, { id: 'ev-sleepy', truck_id: 'sleepy', closed_at: iso(NOW - 2 * H) }],
       order_payments: [{ order_key: 'refunded-ledger', kind: 'refund', state: 'succeeded' }, { order_key: 'failed-refund', kind: 'refund', state: 'failed' }],
@@ -162,7 +170,7 @@ const STUBS = {
         order('cancelled', { status: 'cancelled', event_id: 'ev-closed' }), order('refunded-status', { payment_status: 'refunded' }), order('refunded-ledger'), order('failed-refund'),
         order('walkup', { customer_email: null }), order('old', { collected_at: iso(NOW - 50 * H) }),
         order('same-customer-1', { customer_email: 'Repeat@Example.com' }), order('same-customer-2', { customer_email: 'repeat@example.com', collected_at: iso(NOW - 2 * H) }),
-        order('t2-repeat', { truck_id: 'test-truck-2', customer_email: 'repeat@example.com', status: 'ready', collected_at: null, event_id: 'ev2', country: 'DE', currency: 'EUR' }),
+        order('t2-repeat', { truck_id: 'test-truck-2', customer_email: 'repeat@example.com', collected_at: iso(NOW - 2 * H), event_id: 'ev2', country: 'DE', currency: 'EUR' }),
         order('opted-out', { customer_email: 'gone@example.com' }), order('asked-59', { customer_email: 'recent@example.com' }), order('asked-61', { customer_email: 'longago@example.com' }),
         order('demo-order', { truck_id: 'demo-abc', event_id: 'ev-demo' }), order('sleepy-order', { truck_id: 'sleepy', event_id: 'ev-sleepy' }),
       ],
@@ -176,7 +184,7 @@ const STUBS = {
     })
   }
   const sent = []
-  const deps = (o = {}) => ({ now: () => new Date(globalThis.__now ?? NOW), localeOf: async x => LOCALE_OF[x.country] ?? 'en-GB', isDemo: id => id.startsWith('demo-'), baseUrl: 'https://www.hatchgrab.com',
+  const deps = (o = {}) => ({ now: () => new Date(globalThis.__now ?? NOW), localeOf: async x => LOCALE_OF[x.country] ?? 'en-GB', zoneOf: async x => x.timezone || TZ_OF[x.country] || 'Europe/London', isDemo: id => id.startsWith('demo-'), baseUrl: 'https://www.hatchgrab.com',
     send: async m => { sent.push(m); return o.sendOk === false ? { sent: false, reason: 'Brevo 500' } : { sent: true } }, ...o })
 
   // global switch off
@@ -200,21 +208,22 @@ const STUBS = {
   res = await L.runReviewRequests(L.supabaseReviewStore(db), deps())
   const reqs = db.T.review_requests.filter(r => !['old-59', 'old-61', 'ancient'].includes(r.id))
   const keys = reqs.map(r => r.order_key).sort()
-  t('scheduled: collected, confirmed and ready on a closed event, one of the repeat customer\'s two, the other truck\'s, and the 61-days-ago customer',
-    JSON.stringify(keys.map(k => k.replace(/^same-customer-\d$/, 'same-customer'))) === JSON.stringify(['asked-61', 'closed-confirmed', 'closed-ready', 'collected', 'failed-refund', 'same-customer', 't2-repeat']), keys)
-  t('not scheduled: open event, pending, cancelled, refunded (status and ledger), no email, older than 48 hours, demo truck, inactive truck', ['open-confirmed', 'pending', 'cancelled', 'refunded-status', 'refunded-ledger', 'walkup', 'old', 'demo-order', 'sleepy-order'].every(k => !keys.includes(k)))
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): confirmed / ready on a closed market are no longer scheduled.
+  t('scheduled: collected, one of the repeat customer\'s two, the other truck\'s, and the 61-days-ago customer',
+    JSON.stringify(keys.map(k => k.replace(/^same-customer-\d$/, 'same-customer'))) === JSON.stringify(['asked-61', 'collected', 'failed-refund', 'same-customer', 't2-repeat']), keys)
+  t('not scheduled: confirmed or ready on a closed market, open event, pending, cancelled, refunded (status and ledger), no email, older than 48 hours, demo truck, inactive truck', ['closed-confirmed', 'closed-ready', 'open-confirmed', 'pending', 'cancelled', 'refunded-status', 'refunded-ledger', 'walkup', 'old', 'demo-order', 'sleepy-order'].every(k => !keys.includes(k)))
   t('🔴 at most one per customer per truck per 60 days: Repeat@ and repeat@ are one customer (the second order is skipped); 59 days ago blocks, 61 days ago does not',
     keys.filter(k => k.startsWith('same-customer')).length === 1 && !keys.includes('asked-59') && keys.includes('asked-61') && res.skipped.asked_recently === 2, res.skipped)
   t('…per truck: the same customer at another truck is asked by that truck', keys.includes('t2-repeat'))
   t('🔴 an unsubscribed customer is not scheduled', !keys.includes('opted-out') && res.skipped.opted_out === 1)
   const rq = k => reqs.find(r => r.order_key === k)
-  t('due at completion + the truck\'s delay (60 min after collected_at; 30 min after the event closed for the other truck); signal recorded',
-    rq('collected').due_at === iso(NOW - 3 * H + 60 * 60_000) && rq('collected').completion_signal === 'collected' && rq('t2-repeat').due_at === iso(NOW - 2 * H + 30 * 60_000) && rq('closed-ready').completion_signal === 'event_closed')
+  t('due at completion + the truck\'s timing (1 hour after collected_at, both trucks); signal recorded',
+    rq('collected').due_at === iso(NOW - 3 * H + 60 * 60_000) && rq('collected').completion_signal === 'collected' && rq('t2-repeat').due_at === iso(NOW - 2 * H + 60 * 60_000) && rq('t2-repeat').completion_signal === 'collected')
   t('in the order\'s language (its country: GB → en-GB, DE → de-DE); the customer only as the hash; a fresh 32-character token each', rq('collected').locale === 'en-GB' && rq('t2-repeat').locale === 'de-DE' && rq('collected').email_hash === RM.emailHash('test-truck', 'collected@example.com') && !JSON.stringify(db.T.review_requests).includes('@example.com') && new Set(reqs.map(r => r.unsubscribe_token)).size === reqs.length && reqs.every(r => RM.isToken(r.unsubscribe_token)))
 
   // ══ 5 ══ sending
   head('5 · sending, with every rule checked again at send time')
-  t('the same run sent what was already due (all of them: every delay has passed), and pruned the request older than 120 days', res.sent === 7 && sent.length === 7 && res.pruned === 1 && !db.T.review_requests.some(r => r.id === 'ancient'))
+  t('the same run sent what was already due (all five: every delay has passed), and pruned the request older than 120 days', res.sent === 5 && sent.length === 5 && res.pruned === 1 && !db.T.review_requests.some(r => r.id === 'ancient'))
   const m1 = sent.find(m => m.to === 'collected@example.com')
   t('each send: the customer\'s address (read from the order at send time), the truck\'s name, Reply-To the truck, the normalised Google link, the unsubscribe link with its token, the locale',
     m1 && m1.truckName === 'Pizza <Kitchen>' && m1.replyTo === 'owner@pk.test' && m1.reviewUrl === URL_OK && m1.unsubscribeUrl === `https://www.hatchgrab.com/api/reviews/unsubscribe?t=${rq('collected').unsubscribe_token}` && m1.locale === 'en-GB')
@@ -224,7 +233,7 @@ const STUBS = {
   sent.length = 0
   db = world({ orders: [order('a', { collected_at: iso(NOW - 10 * 60_000) }), order('b', { collected_at: iso(NOW - 10 * 60_000), customer_email: 'b@example.com' }), order('c', { collected_at: iso(NOW - 10 * 60_000), customer_email: 'c@example.com' }), order('d', { collected_at: iso(NOW - 10 * 60_000), customer_email: 'd@example.com' })], review_requests: [] })
   res = await L.runReviewRequests(L.supabaseReviewStore(db), deps())
-  t('not yet due (10 minutes after collection, delay 60): scheduled, not sent', res.scheduled === 4 && res.sent === 0 && db.T.review_requests.every(r => r.status === 'scheduled'))
+  t('not yet due (10 minutes after collection, timing 1 hour): scheduled, not sent', res.scheduled === 4 && res.sent === 0 && db.T.review_requests.every(r => r.status === 'scheduled'))
   db.T.orders.find(o => o.order_key === 'a').status = 'cancelled'
   db.T.orders.find(o => o.order_key === 'b').payment_status = 'refunded'
   db.T.review_request_optouts.push({ truck_id: 'test-truck', email_hash: RM.emailHash('test-truck', 'c@example.com'), source: 'link' })
@@ -255,14 +264,16 @@ const STUBS = {
   head('6 · the email')
   const E = L.reviewEmail({ locale: 'en-GB', truckName: 'Pizza <Kitchen> & Co', reviewUrl: URL_OK, unsubscribeUrl: 'https://www.hatchgrab.com/api/reviews/unsubscribe?t=' + 'A'.repeat(32) })
   const en = JSON.parse(read('messages/en-GB.json')).emailReview
-  t('subject and heading name the truck; the body, button and "who it is from" line as worded', E.subject === 'How was your order from Pizza <Kitchen> & Co?' && E.html.includes('Thanks for ordering from Pizza &lt;Kitchen&gt; &amp; Co') && E.html.includes('would be grateful for an honest review on Google') && E.html.includes('>Leave a review on Google<') && E.html.includes('This email is from Pizza &lt;Kitchen&gt; &amp; Co, sent through HatchGrab because you ordered from them.'))
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): Dominic's approved wording (heading "!", the "We’d love to hear…" body, "Leave a Google
+  // review", "Thank you," + the truck, "Sent by HatchGrab for {truck}." and the long unsubscribe link); scripts/reviews-1.cjs checks it whole.
+  t('subject and heading name the truck; the body, button and "who sent it" line as worded', E.subject === 'How was your order from Pizza <Kitchen> & Co?' && E.html.includes('Thanks for ordering from Pizza &lt;Kitchen&gt; &amp; Co!') && E.html.includes('If you have a moment, you can leave us an honest review on Google.') && E.html.includes('>Leave a Google review<') && E.html.includes('Sent by HatchGrab for Pizza &lt;Kitchen&gt; &amp; Co.'))
   t('the truck\'s name is escaped in the HTML (no tag injected)', !E.html.includes('<Kitchen>'))
-  t('an unsubscribe link and the privacy link in the HTML; both in the plain text', E.html.includes('Don’t want review requests from') && E.html.includes(`href="https://www.hatchgrab.com/api/reviews/unsubscribe?t=${'A'.repeat(32)}"`) && /href="https:\/\/www\.hatchgrab\.com\/privacy"/.test(E.html) && E.text.includes(`Unsubscribe: https://www.hatchgrab.com/api/reviews/unsubscribe?t=${'A'.repeat(32)}`) && E.text.includes('https://www.hatchgrab.com/privacy'))
+  t('an unsubscribe link and the privacy link in the HTML; both in the plain text', E.html.includes('>Unsubscribe from review emails from this truck.<') && E.html.includes(`href="https://www.hatchgrab.com/api/reviews/unsubscribe?t=${'A'.repeat(32)}"`) && /href="https:\/\/www\.hatchgrab\.com\/privacy"/.test(E.html) && E.text.includes(`Unsubscribe from review emails from this truck: https://www.hatchgrab.com/api/reviews/unsubscribe?t=${'A'.repeat(32)}`) && E.text.includes('https://www.hatchgrab.com/privacy'))
   const words = JSON.stringify(en).toLowerCase()
   t('🔴 Google\'s rule: one link to Google, and no satisfaction step — no "enjoy", "happy", "rate", "stars", "feedback" or "how did we do" in any of the words', (E.html.match(/search\.google\.com/g) || []).length === 1 && !/enjoy|happy|happi|rate us|rating|stars|feedback|how did we do|satisf/.test(words))
   const de = L.reviewEmail({ locale: 'de-DE', truckName: 'Taco Two', reviewUrl: URL_OK, unsubscribeUrl: 'https://x/u' })
   const deWords = JSON.parse(read('messages/de-DE.json')).emailReview
-  t('in the order\'s language: a German order gets the German words', !!deWords && de.subject === deWords.subject.replace('{truck}', 'Taco Two') && de.html.includes('Google') && !de.html.includes('Leave a review'))
+  t('in the order\'s language: a German order gets the German words', !!deWords && de.subject === deWords.subject.replace('{truck}', 'Taco Two') && de.html.includes('Google') && !de.html.includes('Leave a Google review'))
   const calls = []
   process.env.BREVO_API_KEY = 'harness-key'
   const r6 = await L.sendReviewEmail({ to: 'a@example.com', truckName: 'Pizza "Kitchen"', replyTo: 'owner@pk.test', subject: 's', html: 'h', text: 't', unsubscribeUrl: 'https://u/x' }, async (u, i) => { calls.push([u, JSON.parse(i.body)]); return { ok: true, status: 201 } })
@@ -286,7 +297,7 @@ const STUBS = {
   const p200 = await L.unsubPOST(req('https://www.hatchgrab.com/api/reviews/unsubscribe?t=' + 'Z'.repeat(32), 'POST'))
   t('one-click POST: 200, and a second unsubscribe adds no second row', p200.status === 200 && db.T.review_request_optouts.length === 1)
   t('…and that customer is then never scheduled by that truck', await (async () => {
-    db.T.orders = [order('again', { truck_id: 'test-truck-2', customer_email: 'X@example.com', status: 'ready', collected_at: null, event_id: 'ev2', country: 'DE' })]
+    db.T.orders = [order('again', { truck_id: 'test-truck-2', customer_email: 'X@example.com', collected_at: iso(NOW - 2 * H), event_id: 'ev2', country: 'DE' })]
     const r7 = await L.runReviewRequests(L.supabaseReviewStore(db), deps()); return r7.scheduled === 0 && r7.skipped.opted_out === 1
   })())
 
@@ -406,21 +417,27 @@ const STUBS = {
   const rc = await (await L.reviewCron(cronReq({ authorization: 'Bearer cron-secret' }))).json()
   const wc = await (await L.weatherCron(cronReq({ authorization: 'Bearer cron-secret' }))).json()
   t('🔴 with the secret and the switches as they are live (both off): { enabled: false }, nothing scheduled, sent or fetched', rc.enabled === false && rc.sent === 0 && wc.enabled === false && JSON.stringify(globalThis.__harnessDb.calls) === '["platform_switches","platform_switches"]', [rc, wc])
-  t('neither job is registered in vercel.json yet (added when the flow is agreed)', !/review-requests|cron\/weather/.test(read('vercel.json')))
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): the review-request job is registered (hourly, Dominic); weather still is not.
+  t('the review-request job is in vercel.json, hourly; the weather job is not', /"path": "\/api\/cron\/review-requests",\s*"schedule": "\d{1,2} \* \* \* \*"/.test(read('vercel.json')) && !/cron\/weather/.test(read('vercel.json')))
 
   // ══ 12 ══
   head('12 · the words')
-  const BASES = read('lib/i18n/locales.ts').match(/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/)[1].match(/'([a-z]{2}-[A-Z]{2})'/g).map(x => x.slice(1, -1))
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026): the five bases no enabled country uses are left alone by every translation round since
+  // france-privacy-1 (Dominic), so they keep reviews-weather-1's words; the check is over the bases a country uses.
+  const UNUSED_BASES = ['vi-VN', 'hi-IN', 'ur-PK', 'fil-PH', 'ta-LK']
+  const BASES = read('lib/i18n/locales.ts').match(/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/)[1].match(/'([a-z]{2}-[A-Z]{2})'/g).map(x => x.slice(1, -1)).filter(l => !UNUSED_BASES.includes(l))
   const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? flat(v, `${p}${k}.`) : [[`${p}${k}`, v]]))
   const enFlat = flat(en)
-  const toks = s => (String(s).match(/\{[a-z]+\}/g) || []).sort().join()
+  const toks = s => (String(s).match(/\{[a-z]+\}/g) || []).sort().join()   // {truck} {url} {date}
   const bad12 = BASES.filter(l => { const d = JSON.parse(read(`messages/${l}.json`)).emailReview; if (!d) return true; const f = Object.fromEntries(flat(d)); return enFlat.some(([k, v]) => !f[k] || toks(f[k]) !== toks(v) || f[k] === v && !/^(Google|HatchGrab)/.test(v)) })
   // ⚠️ RE-PINNED (languages-world-1, 10 November 2026): the bases are lib/i18n/locales.ts's live LANGUAGE_BASES (36 then, more may
   // follow), never a typed count — at least the 28 this was written for, every one of them checked.
-  t(`en-GB and all ${BASES.length} bases: the 12 strings, the same {truck} / {url} tokens, translated`, BASES.length >= 28 && enFlat.length === 12 && !bad12.length, bad12)
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): 13 strings now (from / unsubscribeLead gone; signoff, footerOrdered, footerSentBy new).
+  t(`en-GB and all ${BASES.length} bases: the 13 strings, the same {truck} / {url} / {date} tokens, translated`, BASES.length >= 28 && enFlat.length === 13 && !bad12.length, bad12)
   const back = BASES.filter(l => { const b = JSON.parse(read(`docs/i18n/back/${l}.json`)); return enFlat.some(([k]) => !b[`emailReview.${k}`]) })
   t('every base has its back-translations', !back.length, back)
-  t('en-US differs only where US English does ("anymore")', JSON.stringify(JSON.parse(read('messages/en-US.json')).emailReview) === JSON.stringify({ unsubscribed: { body: '{truck} won’t send you review requests anymore.' } }))
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): the new unsubscribed body ("any more review emails") is the same in US English, so en-US has no override.
+  t('en-US has no emailReview override (the new words read the same in US English)', JSON.parse(read('messages/en-US.json')).emailReview === undefined)
 
   // ══ 13 ══
   head('13 · nothing live touched')
@@ -444,7 +461,9 @@ const STUBS = {
   // email hash (one customer key per truck across reviews and loyalty), so lib/loyalty/model.ts imports lib/reviews/model — allowed, and
   // only that file. And the byte-identical check compared BASE with the WORKING TREE, so loyalty-1's new cron in vercel.json read as this
   // work's; it now compares BASE with this work's own last commit (7bc53b81), as the changed-files check above already does.
-  t('only the four new routes (and the libraries themselves) import lib/reviews or lib/weather', importers.every(f => /^(lib\/reviews\/|lib\/weather\/|app\/api\/cron\/review-requests\/|app\/api\/cron\/weather\/|app\/api\/manage\/weather\/|app\/api\/reviews\/unsubscribe\/|lib\/loyalty\/model\.ts$)/.test(f)), importers)
+  // ⚠️ RE-PINNED (reviews-1, 25 December 2026, docs/reviews-1-report.md): Manage › Settings › Ask for Google reviews: the manage route (lib/reviews/settings) and the card
+  // (lib/reviews/link) import them too.
+  t('only the four new routes, the manage route and its Google reviews card (and the libraries themselves) import lib/reviews or lib/weather', importers.every(f => /^(lib\/reviews\/|lib\/weather\/|app\/api\/cron\/review-requests\/|app\/api\/cron\/weather\/|app\/api\/manage\/weather\/|app\/api\/reviews\/unsubscribe\/|lib\/loyalty\/model\.ts$|app\/api\/manage\/route\.ts$|components\/manage\/GoogleReviewsCard\.tsx$)/.test(f)), importers)
   t('lib/email.ts, the order and dashboard routes and every page are byte-identical to before', ['lib/email.ts', 'app/api/dashboard/action/route.ts', 'app/api/manage/route.ts', 'vercel.json', 'proxy.ts'].every(f => execFileSync('git', ['diff', '--name-only', BASE, '7bc53b81', '--', f], { cwd: REPO }).toString().trim() === ''))
 
   console.log(`\nreviews-weather-1: ${pass} passed, ${fail} failed`)

@@ -442,8 +442,6 @@
  "emailOperator.newOrder.autoConfirmed": "Auto-confirmed — no action needed.",
  "emailOperator.newOrder.collection": "Collection: {time}",
  "emailOperator.newOrder.confirmPrompt": "Log in to your HatchGrab dashboard to confirm or reject this order.",
- "emailReview.from": "This email is sent to you by {truck} through HatchGrab because you ordered from them.",
- "emailReview.unsubscribeLead": "Don’t want review requests from {truck}?",
  "emailReview.unsubscribed.title": "You’ve unsubscribed",
  "emailSignup.verify.carryOn": "You can carry on setting up in the meantime.",
  "emailSignup.verify.fallbackLink": "If the button doesn’t work, paste this in: {url}",
@@ -1451,5 +1449,14 @@
  "errorsKitchen.delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to accept the order.",
  "errorsKitchen.delivery_address_not_found": "Address not found. Check it or tick “Deliver anyway” to accept the order.",
  "dashboard.nextMarket.notePlaceholder": "Add a note for this market",
- "dashboard.nextMarket.loadError": "It could not be loaded. Try again later."
+ "dashboard.nextMarket.loadError": "It could not be loaded. Try again later.",
+ "emailReview.body": "We would love to know what you thought. If you have a moment, you can leave us an honest review on Google.",
+ "manageSettings.reviews.needLink": "Add your Google review link to switch it on.",
+ "manageSettings.reviews.linkPlaceholder": "Paste your Google review link",
+ "manageSettings.reviews.linkInvalid": "That is not a Google review link. Paste the link from your Google Business Profile or use “Find my business”.",
+ "manageSettings.reviews.findPick": "Tap your business to choose it.",
+ "manageSettings.reviews.findNone": "No business was found. Try adding your city or paste your link.",
+ "manageSettings.reviews.findFailed": "Could not search Google right now. Try again or paste your link.",
+ "manageSettings.reviews.findBusy": "Too many searches right now. Try again in a few minutes.",
+ "manageSettings.reviews.saveFailed": "Could not save. Try again."
 }

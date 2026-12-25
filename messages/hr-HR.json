@@ -4320,6 +4320,43 @@
         "franchiseNote": "Budući da ste odabrali franchise en base, na vašim računima piše „TVA non applicable“ i TVA se ne obračunava."
       },
       "saveFailed": "Spremanje nije uspjelo — pokušajte ponovno."
+    },
+    "reviews": {
+      "title": "Tražite recenzije na Googleu",
+      "help": "Kada je narudžba označena kao preuzeta ili dostavljena, kupcu e-poštom šaljemo poveznicu da vas ocijeni na Googleu.",
+      "loading": "Učitavanje…",
+      "needLink": "Dodajte svoju poveznicu za Google recenzije da biste ovo uključili.",
+      "linkTitle": "Vaša poveznica za Google recenzije",
+      "linkPlaceholder": "Zalijepite svoju poveznicu za Google recenzije",
+      "linkSave": "Spremi poveznicu",
+      "linkInvalid": "To nije poveznica za Google recenzije. Zalijepite poveznicu iz svojeg Google profila tvrtke ili upotrijebite „Pronađi moju tvrtku“.",
+      "linkSaved": "Poveznica za recenzije spremljena",
+      "open": "Otvori poveznicu",
+      "change": "Promijeni",
+      "cancel": "Odustani",
+      "or": "ili",
+      "find": "Pronađi moju tvrtku",
+      "findPlaceholder": "Naziv vaše tvrtke i mjesto",
+      "findSearch": "Traži",
+      "findSearching": "Pretraživanje…",
+      "findPick": "Dodirnite svoju tvrtku da biste je odabrali.",
+      "findNone": "Nije pronađena nijedna tvrtka. Pokušajte dodati svoje mjesto ili umjesto toga zalijepite svoju poveznicu.",
+      "findFailed": "Pretraživanje Googlea trenutačno nije moguće. Pokušajte ponovno ili umjesto toga zalijepite svoju poveznicu.",
+      "findBusy": "Trenutačno previše pretraživanja. Pokušajte ponovno za nekoliko minuta.",
+      "findClose": "Zatvori pretraživanje",
+      "confirmTitle": "Je li ovo vaša tvrtka?",
+      "confirmYes": "Da, upotrijebi ovu tvrtku",
+      "confirmNo": "Natrag na rezultate",
+      "timingTitle": "Pošalji e-poruku",
+      "timing": {
+        "1h": "1 sat",
+        "2h": "2 sata",
+        "4h": "4 sata",
+        "next_morning": "Sljedeće jutro"
+      },
+      "timingHelp": "Nakon što je narudžba označena kao preuzeta ili dostavljena. Kasno navečer ništa se ne šalje: e-poruka čeka do jutra.",
+      "limits": "Svakog kupca pitamo najviše jednom u 60 dana, nikad za otkazane narudžbe ili narudžbe s povratom novca, a može se odjaviti u bilo kojem trenutku.",
+      "saveFailed": "Spremanje nije uspjelo. Pokušajte ponovno."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}: kakva je bila vaša narudžba?",
-    "heading": "{truck} vam zahvaljuje na narudžbi",
-    "body": "{truck} vas ljubazno moli za iskrenu recenziju na Googleu. Traje samo minutu, a drugima pomaže da pronađu ovaj food truck.",
+    "heading": "Hvala vam na narudžbi iz food trucka {truck}!",
+    "body": "Voljeli bismo čuti što mislite. Ako imate trenutak, možete nam ostaviti iskrenu recenziju na Googleu.",
     "button": "Ostavite recenziju na Googleu",
     "linkText": "Ostavite recenziju na Googleu: {url}",
-    "from": "Ovu e-poruku šalje {truck} putem platforme HatchGrab jer ste kod njih naručili.",
-    "unsubscribeLead": "Ne želite da vam {truck} šalje zahtjeve za recenziju?",
-    "unsubscribeLink": "Odjava",
-    "unsubscribeText": "Odjava: {url}",
+    "signoff": "Hvala vam,",
+    "footerOrdered": "Naručili ste iz food trucka {truck} {date}.",
+    "footerSentBy": "Poslao HatchGrab u ime food trucka {truck}.",
+    "unsubscribeLink": "Odjavite se od e-poruka sa zahtjevom za recenziju ovog food trucka.",
+    "unsubscribeText": "Odjavite se od e-poruka sa zahtjevom za recenziju ovog food trucka: {url}",
     "unsubscribed": {
       "title": "Odjavljeni ste",
-      "body": "{truck} vam više neće slati zahtjeve za recenziju.",
+      "body": "Više nećete primati e-poruke sa zahtjevom za recenziju od food trucka {truck}.",
       "invalid": "Ova poveznica za odjavu nije valjana."
     }
   },

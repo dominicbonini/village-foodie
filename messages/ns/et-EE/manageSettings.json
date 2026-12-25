@@ -250,5 +250,42 @@
       "franchiseNote": "Kuna valisid franchise en base, on sinu tšekkidel kirjas „TVA non applicable“ ja TVA-d ei lisata."
     },
     "saveFailed": "Salvestamine ebaõnnestus — proovi uuesti."
+  },
+  "reviews": {
+    "title": "Küsi Google’i arvustusi",
+    "help": "Kui tellimus märgitakse kätte saaduks või kohale toimetatuks, saadame kliendile e-kirja lingiga, et ta saaks sind Google’is arvustada.",
+    "loading": "Laadimine…",
+    "needLink": "Selle sisselülitamiseks lisa oma Google’i arvustuslink.",
+    "linkTitle": "Sinu Google’i arvustuslink",
+    "linkPlaceholder": "Kleebi oma Google’i arvustuslink",
+    "linkSave": "Salvesta link",
+    "linkInvalid": "See ei ole Google’i arvustuslink. Kleebi link oma Google’i ettevõtteprofiilist või kasuta valikut „Leia minu ettevõte“.",
+    "linkSaved": "Arvustuslink salvestatud",
+    "open": "Ava link",
+    "change": "Muuda",
+    "cancel": "Tühista",
+    "or": "või",
+    "find": "Leia minu ettevõte",
+    "findPlaceholder": "Sinu ettevõtte nimi ja linn",
+    "findSearch": "Otsi",
+    "findSearching": "Otsimine…",
+    "findPick": "Valimiseks puuduta oma ettevõtet.",
+    "findNone": "Ettevõtteid ei leitud. Proovi lisada oma linn või kleebi selle asemel oma link.",
+    "findFailed": "Google’ist ei õnnestunud praegu otsida. Proovi uuesti või kleebi selle asemel oma link.",
+    "findBusy": "Praegu on liiga palju otsinguid. Proovi mõne minuti pärast uuesti.",
+    "findClose": "Sulge otsing",
+    "confirmTitle": "Kas see on sinu ettevõte?",
+    "confirmYes": "Jah, kasuta seda ettevõtet",
+    "confirmNo": "Tagasi tulemuste juurde",
+    "timingTitle": "Saada e-kiri",
+    "timing": {
+      "1h": "1 tund",
+      "2h": "2 tundi",
+      "4h": "4 tundi",
+      "next_morning": "Järgmisel hommikul"
+    },
+    "timingHelp": "Pärast seda, kui tellimus on märgitud kätte saaduks või kohale toimetatuks. Hilisõhtul midagi ei saadeta: e-kiri ootab hommikuni.",
+    "limits": "Igalt kliendilt küsitakse kõige rohkem kord 60 päeva jooksul, mitte kunagi tühistatud ega tagastatud tellimuste kohta, ja ta saab igal ajal kirjadest loobuda.",
+    "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
   }
 }

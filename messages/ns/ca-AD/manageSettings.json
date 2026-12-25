@@ -250,5 +250,42 @@
       "franchiseNote": "Com que has triat franchise en base, els teus rebuts mostren «TVA non applicable» i no es cobra TVA."
     },
     "saveFailed": "No s’ha pogut desar. Torna-ho a provar."
+  },
+  "reviews": {
+    "title": "Demana ressenyes a Google",
+    "help": "Quan una comanda es marca com a recollida o lliurada, enviem al client un correu amb un enllaç per valorar-te a Google.",
+    "loading": "S’està carregant…",
+    "needLink": "Afegeix el teu enllaç de ressenyes de Google per activar-ho.",
+    "linkTitle": "El teu enllaç de ressenyes de Google",
+    "linkPlaceholder": "Enganxa el teu enllaç de ressenyes de Google",
+    "linkSave": "Desa l’enllaç",
+    "linkInvalid": "Aquest no és un enllaç de ressenyes de Google. Enganxa l’enllaç del teu Perfil d’Empresa de Google o fes servir «Troba el meu negoci».",
+    "linkSaved": "S’ha desat l’enllaç de ressenyes",
+    "open": "Obre l’enllaç",
+    "change": "Canvia",
+    "cancel": "Cancel·la",
+    "or": "o",
+    "find": "Troba el meu negoci",
+    "findPlaceholder": "Nom del teu negoci i població",
+    "findSearch": "Cerca",
+    "findSearching": "S’està cercant…",
+    "findPick": "Toca el teu negoci per triar-lo.",
+    "findNone": "No s’ha trobat cap negoci. Prova d’afegir-hi la població o, si no, enganxa el teu enllaç.",
+    "findFailed": "Ara mateix no s’ha pogut cercar a Google. Torna-ho a provar o, si no, enganxa el teu enllaç.",
+    "findBusy": "Ara mateix hi ha massa cerques. Torna-ho a provar d’aquí a uns minuts.",
+    "findClose": "Tanca la cerca",
+    "confirmTitle": "És aquest el teu negoci?",
+    "confirmYes": "Sí, fes servir aquest negoci",
+    "confirmNo": "Torna als resultats",
+    "timingTitle": "Envia el correu",
+    "timing": {
+      "1h": "1 hora",
+      "2h": "2 hores",
+      "4h": "4 hores",
+      "next_morning": "L’endemà al matí"
+    },
+    "timingHelp": "Després que la comanda es marqui com a recollida o lliurada. A altes hores de la nit no s’envia res: s’espera fins al matí.",
+    "limits": "A cada client se li demana com a màxim un cop cada 60 dies, mai per comandes cancel·lades o reemborsades, i pot donar-se de baixa en qualsevol moment.",
+    "saveFailed": "No s’ha pogut desar. Torna-ho a provar."
   }
 }

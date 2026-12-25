@@ -250,5 +250,42 @@
       "franchiseNote": "Siz franchise en base seçdiyiniz üçün qəbzlərinizdə “TVA non applicable” göstərilir və TVA tutulmur."
     },
     "saveFailed": "Yadda saxlamaq mümkün olmadı — yenidən cəhd edin."
+  },
+  "reviews": {
+    "title": "Google rəyləri istəyin",
+    "help": "Sifariş götürülüb və ya çatdırılıb kimi qeyd edildikdə, müştəriyə sizi Google-da qiymətləndirmək üçün link göndəririk.",
+    "loading": "Yüklənir…",
+    "needLink": "Bunu yandırmaq üçün Google rəy linkinizi əlavə edin.",
+    "linkTitle": "Google rəy linkiniz",
+    "linkPlaceholder": "Google rəy linkinizi yapışdırın",
+    "linkSave": "Linki yadda saxla",
+    "linkInvalid": "Bu, Google rəy linki deyil. Linki Google Biznes Profilinizdən yapışdırın və ya “Biznesimi tap” düyməsindən istifadə edin.",
+    "linkSaved": "Rəy linki yadda saxlanıldı",
+    "open": "Linki aç",
+    "change": "Dəyiş",
+    "cancel": "Ləğv et",
+    "or": "və ya",
+    "find": "Biznesimi tap",
+    "findPlaceholder": "Biznesinizin adı və şəhər",
+    "findSearch": "Axtar",
+    "findSearching": "Axtarılır…",
+    "findPick": "Seçmək üçün biznesinizə toxunun.",
+    "findNone": "Heç bir biznes tapılmadı. Şəhərinizi əlavə etməyə çalışın və ya əvəzində linkinizi yapışdırın.",
+    "findFailed": "Hazırda Google-da axtarmaq mümkün olmadı. Yenidən cəhd edin və ya əvəzində linkinizi yapışdırın.",
+    "findBusy": "Hazırda həddən çox axtarış edilib. Bir neçə dəqiqədən sonra yenidən cəhd edin.",
+    "findClose": "Axtarışı bağla",
+    "confirmTitle": "Bu sizin biznesinizdir?",
+    "confirmYes": "Bəli, bu biznesdən istifadə et",
+    "confirmNo": "Nəticələrə qayıt",
+    "timingTitle": "E-poçtu göndər",
+    "timing": {
+      "1h": "1 saat",
+      "2h": "2 saat",
+      "4h": "4 saat",
+      "next_morning": "Növbəti səhər"
+    },
+    "timingHelp": "Sifariş götürülüb və ya çatdırılıb kimi qeyd edildikdən sonra. Gecə gec saatlarda heç nə göndərilmir: səhərə qədər gözləyir.",
+    "limits": "Hər müştəridən ən çoxu 60 gündə bir dəfə soruşulur, ləğv edilmiş və ya pulu qaytarılmış sifarişlər üçün heç vaxt soruşulmur və müştəri istənilən vaxt abunəlikdən çıxa bilər.",
+    "saveFailed": "Yadda saxlamaq mümkün olmadı. Zəhmət olmasa, yenidən cəhd edin."
   }
 }

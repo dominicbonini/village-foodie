@@ -1,16 +1,17 @@
 {
   "subject": "{truck}: kuidas sinu tellimusega läks?",
-  "heading": "{truck} tänab sind tellimuse eest",
-  "body": "{truck} oleks tänulik ausa arvustuse eest Google’is. See võtab vaid minuti ja aitab teistel toiduauto üles leida.",
+  "heading": "Aitäh, et tellisid toiduautolt {truck}!",
+  "body": "Meil oleks väga hea meel kuulda, mida sa arvasid. Kui sul on hetk aega, võid jätta meile Google’is ausa arvustuse.",
   "button": "Jäta Google’is arvustus",
   "linkText": "Jäta Google’is arvustus: {url}",
-  "from": "Selle e-kirja saatis {truck} HatchGrabi kaudu, sest tellisid sealt.",
-  "unsubscribeLead": "Ei soovi, et {truck} saadaks sulle arvustuspalveid?",
-  "unsubscribeLink": "Loobu kirjadest",
-  "unsubscribeText": "Loobu kirjadest: {url}",
+  "signoff": "Aitäh,",
+  "footerOrdered": "Tellisid {date} toiduautolt {truck}.",
+  "footerSentBy": "Saatis HatchGrab toiduauto {truck} nimel.",
+  "unsubscribeLink": "Loobu selle toiduauto arvustuskirjadest.",
+  "unsubscribeText": "Loobu selle toiduauto arvustuskirjadest: {url}",
   "unsubscribed": {
     "title": "Oled kirjadest loobunud",
-    "body": "{truck} ei saada sulle enam arvustuspalveid.",
+    "body": "Sa ei saa toiduautolt {truck} enam arvustuskirju.",
     "invalid": "See loobumislink ei kehti."
   }
 }

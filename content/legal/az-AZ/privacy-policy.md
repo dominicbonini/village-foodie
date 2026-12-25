@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Məxfilik siyasəti
 
 **Son yenilənmə:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Məlumatlarınızı nə qədər saxlamağa və sonra sizinlə necə əlaqə saxl
 **Allergiya və pəhriz qeydləri.** Onları sifarişinizlə birlikdə food truck-a ötürürük və başqa heç nə üçün istifadə etmirik. Sifarişdən 12 ay sonra onları adınız və əlaqə məlumatlarınızla birlikdə silirik (7-ci bölməyə baxın).
 
 **Çatdırılma ünvanları.** Food truck-ın sizə çatdırılma edib-etmədiyini yoxlamaq üçün daxil etdiyiniz poçt indeksini və ya ünvanı — və sizin haqqınızda başqa heç nəyi — axtarış xidmətinə göndəririk: Birləşmiş Krallıqda postcodes.io-ya, digər yerlərdə Google-a. Onun qaytardığı yerdən yalnız food truck-ın çatdırılma ərazisində olub-olmadığınızı müəyyən etmək üçün istifadə edirik.
+
+**Rəy sorğuları.** Food truck rəy sorğularını yandırıbsa, sifarişiniz götürüldükdən və ya çatdırıldıqdan sonra onun adından sizə bir dəfə e-poçt göndəririk; e-poçtda food truck-ı Google-da qiymətləndirmək üçün link olur. Eyni food truck-dan 60 gündə ən çoxu bir belə e-poçt alırsınız və bir toxunuşla abunəlikdən çıxa bilərsiniz. Bunları göndərməyə food truck qərar verir; biz onları onun əvəzinə göndəririk. 60 günlük həddə və abunəlikdən çıxmağınıza əməl etmək üçün e-poçt ünvanınızın özünü deyil, onun şifrələnmiş variantını saxlayırıq.
 
 **Allergen məlumatı.** Food truck allergen məlumatını dərc etdikdə, food truck-ın təsdiqlədiyini göstəririk. Biz onu müstəqil yoxlamırıq. Ciddi allergiyanız barədə həmişə birbaşa food truck-a deyin.
 

@@ -4320,6 +4320,43 @@
         "franchiseNote": "Oleh sebab anda memilih franchise en base, resit anda memaparkan “TVA non applicable” dan tiada TVA dikenakan."
       },
       "saveFailed": "Tidak dapat disimpan — sila cuba lagi."
+    },
+    "reviews": {
+      "title": "Minta ulasan Google",
+      "help": "Apabila pesanan ditandakan sebagai diambil atau dihantar, kami menghantar e-mel kepada pelanggan dengan pautan untuk mengulas anda di Google.",
+      "loading": "Memuatkan…",
+      "needLink": "Tambah pautan ulasan Google anda untuk menghidupkan ciri ini.",
+      "linkTitle": "Pautan ulasan Google anda",
+      "linkPlaceholder": "Tampal pautan ulasan Google anda",
+      "linkSave": "Simpan pautan",
+      "linkInvalid": "Itu bukan pautan ulasan Google. Tampal pautan daripada Profil Perniagaan Google anda, atau gunakan “Cari perniagaan saya”.",
+      "linkSaved": "Pautan ulasan disimpan",
+      "open": "Buka pautan",
+      "change": "Tukar",
+      "cancel": "Batal",
+      "or": "atau",
+      "find": "Cari perniagaan saya",
+      "findPlaceholder": "Nama perniagaan dan bandar anda",
+      "findSearch": "Cari",
+      "findSearching": "Mencari…",
+      "findPick": "Ketik perniagaan anda untuk memilihnya.",
+      "findNone": "Tiada perniagaan ditemui. Cuba tambah bandar anda, atau tampal pautan anda sebaliknya.",
+      "findFailed": "Tidak dapat mencari di Google buat masa ini. Cuba lagi, atau tampal pautan anda sebaliknya.",
+      "findBusy": "Terlalu banyak carian buat masa ini. Cuba lagi dalam beberapa minit.",
+      "findClose": "Tutup carian",
+      "confirmTitle": "Adakah ini perniagaan anda?",
+      "confirmYes": "Ya, gunakan perniagaan ini",
+      "confirmNo": "Kembali ke hasil carian",
+      "timingTitle": "Hantar e-mel",
+      "timing": {
+        "1h": "1 jam",
+        "2h": "2 jam",
+        "4h": "4 jam",
+        "next_morning": "Pagi esok"
+      },
+      "timingHelp": "Selepas pesanan ditandakan sebagai diambil atau dihantar. Tiada apa-apa dihantar lewat malam: e-mel akan menunggu hingga pagi.",
+      "limits": "Setiap pelanggan ditanya paling banyak sekali setiap 60 hari, tidak sekali-kali untuk pesanan yang dibatalkan atau dibayar balik, dan boleh berhenti melanggan pada bila-bila masa.",
+      "saveFailed": "Tidak dapat menyimpan. Sila cuba lagi."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Bagaimana pesanan anda daripada {truck}?",
-    "heading": "Terima kasih kerana memesan daripada {truck}",
-    "body": "{truck} amat menghargai ulasan yang jujur di Google. Ia hanya mengambil masa seminit dan membantu orang lain menemui mereka.",
+    "heading": "Terima kasih kerana memesan daripada {truck}!",
+    "body": "Kami ingin sekali tahu pendapat anda. Jika anda ada masa sebentar, anda boleh meninggalkan ulasan yang jujur untuk kami di Google.",
     "button": "Tulis ulasan di Google",
     "linkText": "Tulis ulasan di Google: {url}",
-    "from": "E-mel ini daripada {truck}, dihantar melalui HatchGrab kerana anda telah membuat pesanan daripada mereka.",
-    "unsubscribeLead": "Tidak mahu menerima permintaan ulasan daripada {truck}?",
-    "unsubscribeLink": "Berhenti melanggan",
-    "unsubscribeText": "Berhenti melanggan: {url}",
+    "signoff": "Terima kasih,",
+    "footerOrdered": "Anda telah memesan daripada {truck} pada {date}.",
+    "footerSentBy": "Dihantar oleh HatchGrab bagi pihak {truck}.",
+    "unsubscribeLink": "Berhenti melanggan e-mel ulasan daripada trak ini.",
+    "unsubscribeText": "Berhenti melanggan e-mel ulasan daripada trak ini: {url}",
     "unsubscribed": {
       "title": "Anda telah berhenti melanggan",
-      "body": "{truck} tidak akan menghantar permintaan ulasan kepada anda lagi.",
+      "body": "Anda tidak akan menerima e-mel ulasan daripada {truck} lagi.",
       "invalid": "Pautan berhenti melanggan ini tidak sah."
     }
   },

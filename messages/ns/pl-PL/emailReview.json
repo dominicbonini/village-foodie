@@ -1,16 +1,17 @@
 {
   "subject": "{truck}: jak oceniasz swoje zamówienie?",
-  "heading": "{truck} dziękuje za zamówienie",
-  "body": "Food truck {truck} będzie wdzięczny za szczerą opinię w Google. To zajmie tylko minutę, a innym osobom pomoże go znaleźć.",
+  "heading": "Dziękujemy za zamówienie w food trucku {truck}!",
+  "body": "Chętnie dowiemy się, jak ci smakowało. Jeśli masz chwilę, możesz wystawić nam szczerą opinię w Google.",
   "button": "Wystaw opinię w Google",
   "linkText": "Wystaw opinię w Google: {url}",
-  "from": "Ten e-mail wysyła {truck} za pośrednictwem HatchGrab w związku z twoim zamówieniem.",
-  "unsubscribeLead": "Nie chcesz dostawać próśb o opinię od food trucka {truck}?",
-  "unsubscribeLink": "Wypisz się",
-  "unsubscribeText": "Wypisz się: {url}",
+  "signoff": "Dziękujemy,",
+  "footerOrdered": "Zamówienie w food trucku {truck} złożono {date}.",
+  "footerSentBy": "Wysłane przez HatchGrab w imieniu food trucka {truck}.",
+  "unsubscribeLink": "Wypisz się z e-maili z prośbą o opinię od tego food trucka.",
+  "unsubscribeText": "Wypisz się z e-maili z prośbą o opinię od tego food trucka: {url}",
   "unsubscribed": {
     "title": "Wypisano cię",
-    "body": "{truck} nie będzie już wysyłać ci próśb o opinię.",
+    "body": "Nie dostaniesz już żadnych e-maili z prośbą o opinię od food trucka {truck}.",
     "invalid": "Ten link do wypisania się jest nieprawidłowy."
   }
 }

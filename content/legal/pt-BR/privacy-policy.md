@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Política de Privacidade
 
 **Última atualização:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ O food truck decide por quanto tempo guarda os seus dados e como entra em contat
 **Observações sobre alergias e restrições alimentares.** Nós as repassamos ao food truck junto com o seu pedido e não as utilizamos para nenhuma outra finalidade. Nós as removemos, junto com o seu nome e os seus dados de contato, 12 meses após o pedido (consulte a seção 7).
 
 **Endereços de entrega.** Para verificar se um food truck faz entregas no seu endereço, enviamos o código postal ou o endereço que você informar — e nenhum outro dado sobre você — a um serviço de consulta: o postcodes.io no Reino Unido e o Google nos demais países. Usamos a localização retornada apenas para verificar se você está dentro da área de entrega do food truck.
+
+**Pedidos de avaliação.** Se um food truck tiver ativado os pedidos de avaliação, enviamos a você um único e-mail em nome dele depois que o seu pedido for retirado ou entregue, com um link para avaliar o food truck no Google. Você recebe no máximo um a cada 60 dias do mesmo food truck e pode cancelar a inscrição com um toque. É o food truck que decide enviá-los; nós os enviamos por ele. Para respeitar o limite de 60 dias e o seu cancelamento de inscrição, guardamos uma versão codificada do seu endereço de e-mail, e não o próprio endereço.
 
 **Informações sobre alérgenos.** Quando um food truck publica informações sobre alérgenos, exibimos o que o food truck confirmou. Não as verificamos de forma independente. Sempre informe diretamente o food truck sobre uma alergia grave.
 

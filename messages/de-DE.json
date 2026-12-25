@@ -4320,6 +4320,43 @@
         "franchiseNote": "Da Sie franchise en base gewählt haben, steht auf Ihren Belegen „TVA non applicable“ und es wird keine TVA berechnet."
       },
       "saveFailed": "Speichern fehlgeschlagen – bitte versuchen Sie es erneut."
+    },
+    "reviews": {
+      "title": "Um Google-Bewertungen bitten",
+      "help": "Wenn eine Bestellung als abgeholt oder geliefert markiert wird, senden wir dem Kunden per E-Mail einen Link, über den er Sie auf Google bewerten kann.",
+      "loading": "Wird geladen…",
+      "needLink": "Fügen Sie Ihren Google-Bewertungslink hinzu, um dies einzuschalten.",
+      "linkTitle": "Ihr Google-Bewertungslink",
+      "linkPlaceholder": "Google-Bewertungslink einfügen",
+      "linkSave": "Link speichern",
+      "linkInvalid": "Das ist kein Google-Bewertungslink. Fügen Sie den Link aus Ihrem Google Unternehmensprofil ein oder nutzen Sie „Mein Unternehmen finden“.",
+      "linkSaved": "Bewertungslink gespeichert",
+      "open": "Link öffnen",
+      "change": "Ändern",
+      "cancel": "Abbrechen",
+      "or": "oder",
+      "find": "Mein Unternehmen finden",
+      "findPlaceholder": "Name Ihres Unternehmens und Ort",
+      "findSearch": "Suchen",
+      "findSearching": "Wird gesucht…",
+      "findPick": "Tippen Sie auf Ihr Unternehmen, um es auszuwählen.",
+      "findNone": "Keine Unternehmen gefunden. Ergänzen Sie Ihren Ort oder fügen Sie stattdessen Ihren Link ein.",
+      "findFailed": "Die Google-Suche ist gerade nicht möglich. Versuchen Sie es erneut oder fügen Sie stattdessen Ihren Link ein.",
+      "findBusy": "Gerade zu viele Suchanfragen. Versuchen Sie es in ein paar Minuten erneut.",
+      "findClose": "Suche schließen",
+      "confirmTitle": "Ist das Ihr Unternehmen?",
+      "confirmYes": "Ja, dieses Unternehmen verwenden",
+      "confirmNo": "Zurück zu den Ergebnissen",
+      "timingTitle": "E-Mail senden",
+      "timing": {
+        "1h": "1 Stunde",
+        "2h": "2 Stunden",
+        "4h": "4 Stunden",
+        "next_morning": "Am nächsten Morgen"
+      },
+      "timingHelp": "Nachdem die Bestellung als abgeholt oder geliefert markiert wurde. Spätabends wird nichts gesendet: Die E-Mail wartet bis zum Morgen.",
+      "limits": "Jeder Kunde wird höchstens einmal alle 60 Tage gefragt, nie bei stornierten oder erstatteten Bestellungen, und kann sich jederzeit abmelden.",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "Wie war Ihre Bestellung bei {truck}?",
-    "heading": "Danke für Ihre Bestellung bei {truck}",
-    "body": "{truck} wäre Ihnen für eine ehrliche Bewertung auf Google dankbar. Das dauert nur eine Minute und hilft anderen, den Foodtruck zu finden.",
+    "heading": "Danke für Ihre Bestellung bei {truck}!",
+    "body": "Wir würden gern erfahren, wie es Ihnen geschmeckt hat. Wenn Sie einen Moment Zeit haben, hinterlassen Sie uns doch eine ehrliche Bewertung auf Google.",
     "button": "Auf Google bewerten",
     "linkText": "Auf Google bewerten: {url}",
-    "from": "Diese E-Mail stammt von {truck} und wurde über HatchGrab gesendet, weil Sie dort bestellt haben.",
-    "unsubscribeLead": "Sie möchten keine Bewertungsanfragen von {truck} erhalten?",
-    "unsubscribeLink": "Abmelden",
-    "unsubscribeText": "Abmelden: {url}",
+    "signoff": "Vielen Dank,",
+    "footerOrdered": "Sie haben am {date} bei {truck} bestellt.",
+    "footerSentBy": "Von HatchGrab im Auftrag von {truck} gesendet.",
+    "unsubscribeLink": "Keine Bewertungsanfragen mehr von diesem Foodtruck erhalten.",
+    "unsubscribeText": "Keine Bewertungsanfragen mehr von diesem Foodtruck erhalten: {url}",
     "unsubscribed": {
       "title": "Sie sind abgemeldet",
-      "body": "{truck} sendet Ihnen keine Bewertungsanfragen mehr.",
+      "body": "Sie erhalten keine Bewertungsanfragen mehr von {truck}.",
       "invalid": "Dieser Abmeldelink ist ungültig."
     }
   },

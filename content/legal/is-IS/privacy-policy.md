@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Persónuverndarstefna
 
 **Síðast uppfært:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Matarvagninn ákveður hversu lengi upplýsingar þínar eru geymdar og hvernig 
 **Athugasemdir um ofnæmi og mataræði.** Við komum þeim áleiðis til matarvagnsins ásamt pöntuninni þinni og notum þær ekki í neinum öðrum tilgangi. Við eyðum þeim, ásamt nafni þínu og samskiptaupplýsingum, 12 mánuðum eftir pöntunina (sjá 7. kafla).
 
 **Heimilisföng fyrir heimsendingu.** Til að kanna hvort matarvagn sendi heim til þín sendum við póstnúmerið eða heimilisfangið sem þú slærð inn — og ekkert annað um þig — til leitarþjónustu: postcodes.io í Bretlandi, Google annars staðar. Við notum staðsetninguna sem hún skilar eingöngu til að finna út hvort þú sért innan heimsendingarsvæðis matarvagnsins.
+
+**Beiðnir um umsagnir.** Ef matarvagn hefur kveikt á beiðnum um umsagnir sendum við þér einn tölvupóst fyrir hans hönd eftir að pöntunin þín hefur verið sótt eða afhent, með tengli til að gefa matarvagninum umsögn á Google. Þú færð í mesta lagi einn slíkan póst á 60 daga fresti frá sama matarvagni og getur afskráð þig með einni snertingu. Matarvagninn ákveður að senda þessa pósta; við sendum þá fyrir hann. Til að virða 60 daga hámarkið og afskráningu þína geymum við brenglaða útgáfu af netfanginu þínu, ekki netfangið sjálft.
 
 **Upplýsingar um ofnæmisvalda.** Þegar matarvagn birtir upplýsingar um ofnæmisvalda sýnum við það sem matarvagninn hefur staðfest. Við sannreynum þær ekki sjálfstætt. Láttu matarvagninn alltaf vita beint ef þú ert með alvarlegt ofnæmi.
 

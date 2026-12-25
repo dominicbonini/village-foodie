@@ -250,5 +250,42 @@
       "franchiseNote": "Comme vous avez choisi la franchise en base, vos reçus indiquent « TVA non applicable » et aucune TVA n’est facturée."
     },
     "saveFailed": "Impossible d’enregistrer — veuillez réessayer."
+  },
+  "reviews": {
+    "title": "Demander des avis Google",
+    "help": "Lorsqu’une commande est marquée comme retirée ou livrée, nous envoyons au client un e-mail avec un lien pour vous laisser un avis sur Google.",
+    "loading": "Chargement…",
+    "needLink": "Ajoutez votre lien d’avis Google pour activer cette option.",
+    "linkTitle": "Votre lien d’avis Google",
+    "linkPlaceholder": "Collez votre lien d’avis Google",
+    "linkSave": "Enregistrer le lien",
+    "linkInvalid": "Ce n’est pas un lien d’avis Google. Collez le lien de votre fiche d’établissement Google ou utilisez « Trouver mon établissement ».",
+    "linkSaved": "Lien d’avis enregistré",
+    "open": "Ouvrir le lien",
+    "change": "Modifier",
+    "cancel": "Annuler",
+    "or": "ou",
+    "find": "Trouver mon établissement",
+    "findPlaceholder": "Nom de votre établissement et ville",
+    "findSearch": "Rechercher",
+    "findSearching": "Recherche…",
+    "findPick": "Touchez votre établissement pour le choisir.",
+    "findNone": "Aucun établissement trouvé. Essayez d’ajouter votre ville, ou collez plutôt votre lien.",
+    "findFailed": "Impossible de lancer la recherche sur Google pour le moment. Réessayez, ou collez plutôt votre lien.",
+    "findBusy": "Trop de recherches pour le moment. Réessayez dans quelques minutes.",
+    "findClose": "Fermer la recherche",
+    "confirmTitle": "Est-ce votre établissement ?",
+    "confirmYes": "Oui, utiliser cet établissement",
+    "confirmNo": "Retour aux résultats",
+    "timingTitle": "Envoyer l’e-mail",
+    "timing": {
+      "1h": "1 heure",
+      "2h": "2 heures",
+      "4h": "4 heures",
+      "next_morning": "Le lendemain matin"
+    },
+    "timingHelp": "Après que la commande a été marquée comme retirée ou livrée. Rien n’est envoyé tard le soir : l’e-mail attend le matin.",
+    "limits": "Chaque client est sollicité au plus une fois tous les 60 jours, jamais pour une commande annulée ou remboursée, et peut se désabonner à tout moment.",
+    "saveFailed": "Impossible d’enregistrer. Veuillez réessayer."
   }
 }

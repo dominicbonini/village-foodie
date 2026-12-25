@@ -1,16 +1,17 @@
 {
   "subject": "¿Qué tal tu pedido de {truck}?",
-  "heading": "Gracias por hacer tu pedido a {truck}",
-  "body": "{truck} te agradecería una reseña sincera en Google. Solo lleva un minuto y ayuda a otras personas a descubrir este food truck.",
+  "heading": "¡Gracias por hacer tu pedido a {truck}!",
+  "body": "Nos encantaría saber qué te ha parecido. Si tienes un momento, puedes dejarnos una reseña sincera en Google.",
   "button": "Dejar una reseña en Google",
   "linkText": "Dejar una reseña en Google: {url}",
-  "from": "Este email te lo envía {truck} a través de HatchGrab porque le has hecho un pedido.",
-  "unsubscribeLead": "¿No quieres recibir solicitudes de reseña de {truck}?",
-  "unsubscribeLink": "Darse de baja",
-  "unsubscribeText": "Darse de baja: {url}",
+  "signoff": "Gracias,",
+  "footerOrdered": "Hiciste un pedido a {truck} el {date}.",
+  "footerSentBy": "Enviado por HatchGrab en nombre de {truck}.",
+  "unsubscribeLink": "Darse de baja de los emails de reseñas de este food truck.",
+  "unsubscribeText": "Darse de baja de los emails de reseñas de este food truck: {url}",
   "unsubscribed": {
     "title": "Te has dado de baja",
-    "body": "{truck} ya no te enviará solicitudes de reseña.",
+    "body": "Ya no recibirás más emails de reseñas de {truck}.",
     "invalid": "Este enlace para darse de baja no es válido."
   }
 }

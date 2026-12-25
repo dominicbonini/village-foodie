@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Zásady ochrany osobných údajov
 
 **Naposledy aktualizované:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ O tom, ako dlho si vaše údaje ponechá a ako vás bude neskôr kontaktovať, r
 **Poznámky o alergiách a stravovaní.** Odovzdáme ich food trucku spolu s vašou objednávkou a na nič iné ich nepoužívame. Spolu s vaším menom a kontaktnými údajmi ich odstránime 12 mesiacov po objednávke (pozrite si oddiel 7).
 
 **Adresy pre doručenie.** Aby sme overili, či k vám food truck doručuje, odošleme PSČ alebo adresu, ktoré zadáte — a nič iné o vás — vyhľadávacej službe: postcodes.io v Spojenom kráľovstve, Google inde. Polohu, ktorú vráti, používame len na to, aby sme zistili, či sa nachádzate v oblasti doručovania food trucku.
+
+**Žiadosti o recenziu.** Ak food truck zapol žiadosti o recenziu, po vyzdvihnutí alebo doručení vašej objednávky vám v jeho mene raz pošleme e-mail s odkazom na ohodnotenie food trucku na Google. Od toho istého food trucku dostanete najviac jeden za 60 dní a odber si môžete odhlásiť jedným ťuknutím. O odosielaní rozhoduje food truck; my ich posielame zaň. Aby sme dodržali 60-dňový limit a vaše odhlásenie, uchovávame zakódovanú podobu vašej e-mailovej adresy, nie samotnú adresu.
 
 **Informácie o alergénoch.** Ak food truck zverejňuje informácie o alergénoch, zobrazujeme to, čo food truck potvrdil. Nezávisle to neoverujeme. O závažnej alergii vždy informujte priamo food truck.
 

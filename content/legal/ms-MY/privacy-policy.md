@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Dasar Privasi
 
 **Kemas kini terakhir:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Trak tersebut menentukan berapa lama butiran anda disimpan dan cara mereka mengh
 **Nota alahan dan diet.** Kami menyerahkannya kepada trak bersama pesanan anda dan tidak menggunakannya untuk apa-apa tujuan lain. Kami membuangnya, bersama nama dan butiran hubungan anda, 12 bulan selepas pesanan (lihat seksyen 7).
 
 **Alamat penghantaran.** Untuk menyemak sama ada sesebuah trak membuat penghantaran kepada anda, kami menghantar poskod atau alamat yang anda masukkan — dan tiada maklumat lain tentang anda — kepada perkhidmatan carian: postcodes.io di UK, Google di tempat lain. Kami menggunakan lokasi yang dipulangkannya hanya untuk menentukan sama ada anda berada dalam kawasan penghantaran trak tersebut.
+
+**Permintaan ulasan.** Jika sesebuah trak telah menghidupkan permintaan ulasan, kami menghantar e-mel kepada anda sekali bagi pihaknya selepas pesanan anda diambil atau dihantar, dengan pautan untuk mengulas trak tersebut di Google. Anda menerima paling banyak satu setiap 60 hari daripada trak yang sama, dan anda boleh berhenti melanggan dengan satu ketikan. Trak tersebut yang memutuskan untuk menghantarnya; kami menghantarnya bagi pihaknya. Untuk mematuhi had 60 hari dan pilihan berhenti melanggan anda, kami menyimpan versi terkod alamat e-mel anda, bukan alamat itu sendiri.
 
 **Maklumat alergen.** Apabila sesebuah trak menerbitkan maklumat alergen, kami memaparkan apa yang telah disahkan oleh trak tersebut. Kami tidak mengesahkannya secara bebas. Sentiasa maklumkan kepada trak secara langsung tentang alahan yang serius.
 

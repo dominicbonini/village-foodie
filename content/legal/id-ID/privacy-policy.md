@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Kebijakan Privasi
 
 **Terakhir diperbarui:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Food truck tersebut yang menentukan berapa lama detail Anda disimpan dan bagaima
 **Catatan alergi dan diet.** Kami meneruskannya kepada food truck bersama pesanan Anda dan tidak menggunakannya untuk keperluan lain apa pun. Kami menghapusnya, beserta nama dan detail kontak Anda, 12 bulan setelah pesanan (lihat bagian 7).
 
 **Alamat pengantaran.** Untuk memeriksa apakah sebuah food truck melakukan pengantaran ke tempat Anda, kami mengirimkan kode pos atau alamat yang Anda masukkan — dan tidak ada informasi lain apa pun tentang Anda — ke layanan pencarian: postcodes.io di Britania Raya, Google di tempat lain. Kami menggunakan lokasi yang diberikan layanan tersebut hanya untuk menentukan apakah Anda berada di dalam area pengantaran food truck tersebut.
+
+**Permintaan ulasan.** Jika sebuah food truck telah mengaktifkan permintaan ulasan, kami mengirimi Anda email satu kali atas nama food truck tersebut setelah pesanan Anda diambil atau diantar, berisi link untuk mengulas food truck tersebut di Google. Anda menerima paling banyak satu email seperti itu setiap 60 hari dari food truck yang sama, dan Anda dapat berhenti berlangganan dengan satu ketukan. Food truck yang memutuskan untuk mengirim email ini; kami mengirimkannya untuk mereka. Untuk mematuhi batas 60 hari dan permintaan berhenti berlangganan Anda, kami menyimpan versi teracak dari alamat email Anda, bukan alamat itu sendiri.
 
 **Informasi alergen.** Jika sebuah food truck memublikasikan informasi alergen, kami menampilkan apa yang telah dikonfirmasi oleh food truck tersebut. Kami tidak memverifikasinya secara independen. Selalu beri tahu food truck secara langsung tentang alergi yang serius.
 

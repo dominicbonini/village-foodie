@@ -250,5 +250,42 @@
       "franchiseNote": "Ați ales franchise en base, așa că bonurile dumneavoastră afișează „TVA non applicable” și nu se percepe TVA."
     },
     "saveFailed": "Nu s-a putut salva — vă rugăm să încercați din nou."
+  },
+  "reviews": {
+    "title": "Cereți recenzii pe Google",
+    "help": "Când o comandă este marcată ca ridicată sau livrată, îi trimitem clientului pe e-mail un link pentru a vă lăsa o recenzie pe Google.",
+    "loading": "Se încarcă…",
+    "needLink": "Adăugați linkul dumneavoastră de recenzii Google pentru a activa această opțiune.",
+    "linkTitle": "Linkul dumneavoastră de recenzii Google",
+    "linkPlaceholder": "Lipiți linkul dumneavoastră de recenzii Google",
+    "linkSave": "Salvați linkul",
+    "linkInvalid": "Acesta nu este un link de recenzii Google. Lipiți linkul din Profilul companiei pe Google sau folosiți „Găsiți afacerea mea”.",
+    "linkSaved": "Linkul de recenzii a fost salvat",
+    "open": "Deschideți linkul",
+    "change": "Schimbați",
+    "cancel": "Anulați",
+    "or": "sau",
+    "find": "Găsiți afacerea mea",
+    "findPlaceholder": "Numele afacerii și localitatea",
+    "findSearch": "Căutați",
+    "findSearching": "Se caută…",
+    "findPick": "Atingeți afacerea dumneavoastră pentru a o alege.",
+    "findNone": "Nu s-a găsit nicio afacere. Încercați să adăugați localitatea sau lipiți în schimb linkul dumneavoastră.",
+    "findFailed": "Nu s-a putut căuta pe Google acum. Încercați din nou sau lipiți în schimb linkul dumneavoastră.",
+    "findBusy": "Prea multe căutări în acest moment. Încercați din nou peste câteva minute.",
+    "findClose": "Închideți căutarea",
+    "confirmTitle": "Aceasta este afacerea dumneavoastră?",
+    "confirmYes": "Da, folosiți această afacere",
+    "confirmNo": "Înapoi la rezultate",
+    "timingTitle": "Trimiteți e-mailul",
+    "timing": {
+      "1h": "După 1 oră",
+      "2h": "După 2 ore",
+      "4h": "După 4 ore",
+      "next_morning": "A doua zi dimineață"
+    },
+    "timingHelp": "După ce comanda este marcată ca ridicată sau livrată. Nu se trimite nimic noaptea târziu: e-mailul așteaptă până dimineață.",
+    "limits": "Fiecare client este întrebat cel mult o dată la 60 de zile, niciodată pentru comenzi anulate sau rambursate, și se poate dezabona oricând.",
+    "saveFailed": "Nu s-a putut salva. Vă rugăm să încercați din nou."
   }
 }

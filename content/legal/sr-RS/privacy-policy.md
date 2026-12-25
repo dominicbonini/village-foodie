@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Politika privatnosti
 
 **Poslednje ažuriranje:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Food truck odlučuje koliko dugo čuva vaše podatke i kako vas kasnije kontakti
 **Napomene o alergijama i ishrani.** Prosleđujemo ih food trucku zajedno sa vašom porudžbinom i ne koristimo ih ni za šta drugo. Uklanjamo ih, zajedno sa vašim imenom i kontakt podacima, 12 meseci nakon porudžbine (pogledajte odeljak 7).
 
 **Adrese za dostavu.** Da bismo proverili da li food truck vrši dostavu do vas, poštanski broj ili adresu koju unesete — i ništa drugo o vama — šaljemo servisu za pretragu: u Ujedinjenom Kraljevstvu servisu postcodes.io, a drugde Google-u. Lokaciju koju on vrati koristimo isključivo da bismo utvrdili da li se nalazite u području dostave tog food trucka.
+
+**Zahtevi za recenziju.** Ako je food truck uključio zahteve za recenziju, u njegovo ime vam jednom šaljemo e-poruku nakon što je vaša porudžbina preuzeta ili dostavljena, sa linkom za recenziju food trucka na Google-u. Od istog food trucka dobijate najviše jednu na svakih 60 dana i možete se odjaviti jednim dodirom. O slanju ovih poruka odlučuje food truck; mi ih šaljemo za njega. Da bismo poštovali ograničenje od 60 dana i vašu odjavu, čuvamo šifrovani (pseudonimizovani) oblik vaše adrese e-pošte, a ne samu adresu.
 
 **Podaci o alergenima.** Kada food truck objavi podatke o alergenima, prikazujemo ono što je food truck potvrdio. Te podatke ne proveravamo samostalno. O ozbiljnoj alergiji uvek neposredno obavestite food truck.
 

@@ -250,5 +250,42 @@
       "franchiseNote": "Je hebt franchise en base gekozen, dus op je bonnen staat ‘TVA non applicable’ en er wordt geen TVA berekend."
     },
     "saveFailed": "Opslaan mislukt — probeer het opnieuw."
+  },
+  "reviews": {
+    "title": "Om Google-reviews vragen",
+    "help": "Als een bestelling als afgehaald of bezorgd is gemarkeerd, sturen we de klant een e-mail met een link om je op Google te beoordelen.",
+    "loading": "Laden…",
+    "needLink": "Voeg je Google-reviewlink toe om dit aan te zetten.",
+    "linkTitle": "Je Google-reviewlink",
+    "linkPlaceholder": "Plak je Google-reviewlink",
+    "linkSave": "Link opslaan",
+    "linkInvalid": "Dat is geen Google-reviewlink. Plak de link uit je Google Bedrijfsprofiel, of gebruik ‘Mijn bedrijf zoeken’.",
+    "linkSaved": "Reviewlink opgeslagen",
+    "open": "Link openen",
+    "change": "Wijzigen",
+    "cancel": "Annuleren",
+    "or": "of",
+    "find": "Mijn bedrijf zoeken",
+    "findPlaceholder": "Naam van je bedrijf en plaats",
+    "findSearch": "Zoeken",
+    "findSearching": "Zoeken…",
+    "findPick": "Tik op je bedrijf om het te kiezen.",
+    "findNone": "Geen bedrijven gevonden. Probeer je plaats toe te voegen, of plak in plaats daarvan je link.",
+    "findFailed": "Zoeken op Google lukte nu niet. Probeer het opnieuw, of plak in plaats daarvan je link.",
+    "findBusy": "Er wordt nu te veel gezocht. Probeer het over een paar minuten opnieuw.",
+    "findClose": "Zoeken sluiten",
+    "confirmTitle": "Is dit je bedrijf?",
+    "confirmYes": "Ja, dit bedrijf gebruiken",
+    "confirmNo": "Terug naar resultaten",
+    "timingTitle": "De e-mail versturen",
+    "timing": {
+      "1h": "Na 1 uur",
+      "2h": "Na 2 uur",
+      "4h": "Na 4 uur",
+      "next_morning": "Volgende ochtend"
+    },
+    "timingHelp": "Nadat de bestelling als afgehaald of bezorgd is gemarkeerd. ’s Avonds laat wordt er niets verstuurd: de e-mail wacht tot de ochtend.",
+    "limits": "Elke klant krijgt hoogstens één keer per 60 dagen een verzoek, nooit voor geannuleerde of terugbetaalde bestellingen, en kan zich op elk moment afmelden.",
+    "saveFailed": "Opslaan is niet gelukt. Probeer het opnieuw."
   }
 }

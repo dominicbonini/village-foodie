@@ -1,16 +1,17 @@
 {
   "subject": "{truck}: kāds bija jūsu pasūtījums?",
-  "heading": "{truck} pateicas par jūsu pasūtījumu",
-  "body": "{truck} lūdz jūs atstāt godīgu atsauksmi Google. Tas aizņem tikai minūti un palīdz citiem to atrast.",
+  "heading": "Paldies, ka pasūtījāt no food truck {truck}!",
+  "body": "Mēs labprāt uzzinātu, ko jūs domājat. Ja jums ir brīdis laika, varat atstāt mums godīgu atsauksmi Google.",
   "button": "Atstāt atsauksmi Google",
   "linkText": "Atstāt atsauksmi Google: {url}",
-  "from": "Šo e-pastu sūta {truck}, izmantojot HatchGrab, jo jūs tur veicāt pasūtījumu.",
-  "unsubscribeLead": "Nevēlaties, lai {truck} jums sūta atsauksmju pieprasījumus?",
-  "unsubscribeLink": "Atrakstīties",
-  "unsubscribeText": "Atrakstīties: {url}",
+  "signoff": "Paldies,",
+  "footerOrdered": "Jūs pasūtījāt no food truck {truck} {date}.",
+  "footerSentBy": "Nosūtīja HatchGrab food truck {truck} vārdā.",
+  "unsubscribeLink": "Atrakstīties no šī food truck atsauksmju e-pastiem.",
+  "unsubscribeText": "Atrakstīties no šī food truck atsauksmju e-pastiem: {url}",
   "unsubscribed": {
     "title": "Atrakstīšanās veikta",
-    "body": "{truck} jums vairs nesūtīs atsauksmju pieprasījumus.",
+    "body": "Jūs vairs nesaņemsiet atsauksmju e-pastus no food truck {truck}.",
     "invalid": "Šī atrakstīšanās saite nav derīga."
   }
 }

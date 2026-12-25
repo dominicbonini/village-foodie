@@ -1,16 +1,17 @@
 {
   "subject": "Kako vam se svidjela narudžba od food trucka {truck}?",
-  "heading": "Hvala što ste naručili od food trucka {truck}",
-  "body": "Food truck {truck} bio bi zahvalan na iskrenoj recenziji na Googleu. Potrebna je samo minuta, a drugima pomaže da ga pronađu.",
+  "heading": "Hvala što ste naručili od food trucka {truck}!",
+  "body": "Voljeli bismo čuti kako vam se svidjelo. Ako imate trenutak, možete nam ostaviti iskrenu recenziju na Googleu.",
   "button": "Ostavite recenziju na Googleu",
   "linkText": "Ostavite recenziju na Googleu: {url}",
-  "from": "Ovaj e-mail šalje food truck {truck} putem HatchGraba, jer ste naručili od njega.",
-  "unsubscribeLead": "Ne želite zahtjeve za recenziju od food trucka {truck}?",
-  "unsubscribeLink": "Odjavi se",
-  "unsubscribeText": "Odjava: {url}",
+  "signoff": "Hvala vam,",
+  "footerOrdered": "Naručili ste od food trucka {truck} dana {date}.",
+  "footerSentBy": "Poslao HatchGrab u ime food trucka {truck}.",
+  "unsubscribeLink": "Odjavite se s e-mailova za recenzije od ovog food trucka.",
+  "unsubscribeText": "Odjavite se s e-mailova za recenzije od ovog food trucka: {url}",
   "unsubscribed": {
     "title": "Odjavljeni ste",
-    "body": "Food truck {truck} vam više neće slati zahtjeve za recenziju.",
+    "body": "Više nećete dobijati e-mailove za recenzije od food trucka {truck}.",
     "invalid": "Ovaj link za odjavu nije važeći."
   }
 }

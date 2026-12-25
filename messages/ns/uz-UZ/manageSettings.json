@@ -250,5 +250,42 @@
       "franchiseNote": "Siz franchise en base rejimini tanladingiz, shuning uchun cheklaringizda “TVA non applicable” yozuvi chiqadi va TVA olinmaydi."
     },
     "saveFailed": "Saqlab boʻlmadi — qaytadan urinib koʻring."
+  },
+  "reviews": {
+    "title": "Google sharhlarini soʻrash",
+    "help": "Buyurtma olib ketilgan yoki yetkazib berilgan deb belgilanganda, mijozga Google orqali siz haqingizda sharh qoldirish uchun havolani e-pochta orqali yuboramiz.",
+    "loading": "Yuklanmoqda…",
+    "needLink": "Buni yoqish uchun Google sharhlari havolangizni qoʻshing.",
+    "linkTitle": "Google sharhlari havolangiz",
+    "linkPlaceholder": "Google sharhlari havolangizni joylashtiring",
+    "linkSave": "Havolani saqlash",
+    "linkInvalid": "Bu Google sharhlari havolasi emas. Google Biznes profilingizdagi havolani joylashtiring yoki “Biznesimni topish” tugmasidan foydalaning.",
+    "linkSaved": "Sharhlar havolasi saqlandi",
+    "open": "Havolani ochish",
+    "change": "Oʻzgartirish",
+    "cancel": "Bekor qilish",
+    "or": "yoki",
+    "find": "Biznesimni topish",
+    "findPlaceholder": "Biznesingiz nomi va shahringiz",
+    "findSearch": "Qidirish",
+    "findSearching": "Qidirilmoqda…",
+    "findPick": "Tanlash uchun biznesingizni bosing.",
+    "findNone": "Hech qanday biznes topilmadi. Shahringizni qoʻshib koʻring yoki uning oʻrniga havolangizni joylashtiring.",
+    "findFailed": "Hozir Google orqali qidirib boʻlmadi. Qayta urinib koʻring yoki uning oʻrniga havolangizni joylashtiring.",
+    "findBusy": "Hozir qidiruvlar juda koʻp. Bir necha daqiqadan soʻng qayta urinib koʻring.",
+    "findClose": "Qidiruvni yopish",
+    "confirmTitle": "Bu sizning biznesingizmi?",
+    "confirmYes": "Ha, shu biznesdan foydalanish",
+    "confirmNo": "Natijalarga qaytish",
+    "timingTitle": "Xatni yuborish",
+    "timing": {
+      "1h": "1 soat",
+      "2h": "2 soat",
+      "4h": "4 soat",
+      "next_morning": "Ertasi kuni ertalab"
+    },
+    "timingHelp": "Buyurtma olib ketilgan yoki yetkazib berilgan deb belgilangandan keyin. Kechasi hech narsa yuborilmaydi: xat ertalabgacha kutadi.",
+    "limits": "Har bir mijozdan 60 kunda koʻpi bilan bir marta soʻraladi, bekor qilingan yoki puli qaytarilgan buyurtmalar uchun hech qachon soʻralmaydi, mijoz esa istalgan vaqtda obunani bekor qilishi mumkin.",
+    "saveFailed": "Saqlab boʻlmadi. Qayta urinib koʻring."
   }
 }

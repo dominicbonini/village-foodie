@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Datenschutzerklärung
 
 **Zuletzt aktualisiert:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Der Foodtruck entscheidet, wie lange er Ihre Daten aufbewahrt und wie er Sie dan
 **Allergie- und Ernährungshinweise.** Wir geben sie mit Ihrer Bestellung an den Foodtruck weiter und verwenden sie für nichts anderes. Wir entfernen sie zusammen mit Ihrem Namen und Ihren Kontaktdaten 12 Monate nach der Bestellung (siehe Abschnitt 7).
 
 **Lieferadressen.** Um zu prüfen, ob ein Foodtruck an Sie liefert, senden wir die von Ihnen eingegebene Postleitzahl oder Adresse – und sonst nichts über Sie – an einen Suchdienst: im Vereinigten Königreich an postcodes.io, anderswo an Google. Wir verwenden den zurückgegebenen Standort ausschließlich, um festzustellen, ob Sie sich im Liefergebiet des Foodtrucks befinden.
+
+**Bewertungsanfragen.** Wenn ein Foodtruck Bewertungsanfragen eingeschaltet hat, senden wir Ihnen in seinem Auftrag einmal eine E-Mail, nachdem Ihre Bestellung abgeholt oder geliefert wurde, mit einem Link, über den Sie den Foodtruck auf Google bewerten können. Sie erhalten höchstens eine alle 60 Tage vom selben Foodtruck und können sich mit einem Tippen abmelden. Der Foodtruck entscheidet, ob diese E-Mails gesendet werden; wir senden sie für ihn. Um die 60-Tage-Grenze und Ihre Abmeldung einzuhalten, speichern wir eine unkenntlich gemachte Version Ihrer E-Mail-Adresse, nicht die Adresse selbst.
 
 **Allergeninformationen.** Wenn ein Foodtruck Allergeninformationen veröffentlicht, zeigen wir an, was der Foodtruck bestätigt hat. Wir überprüfen sie nicht selbst. Informieren Sie den Foodtruck bei einer schweren Allergie immer direkt.
 

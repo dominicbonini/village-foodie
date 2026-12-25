@@ -498,5 +498,12 @@
  "dashboard.nextMarket.notePlaceholder": "Add a note for this market",
  "dashboard.nextMarket.noWeather": "The weather is added the evening before.",
  "dashboard.nextMarket.weatherTitle": "Weather",
- "dashboard.nextMarket.loadError": "It could not be loaded. Try again later."
+ "dashboard.nextMarket.loadError": "It could not be loaded. Try again later.",
+ "emailReview.body": "We would love to know what you thought. If you have a moment, you can leave us an honest review on Google.",
+ "manageSettings.reviews.needLink": "Add your Google review link to switch it on.",
+ "manageSettings.reviews.findPlaceholder": "Your business name and city",
+ "manageSettings.reviews.findNone": "No business was found. Try adding your city or paste your link.",
+ "manageSettings.reviews.findFailed": "Could not search Google right now. Try again or paste your link.",
+ "manageSettings.reviews.findBusy": "Too many searches right now. Try again in a few minutes.",
+ "manageSettings.reviews.saveFailed": "Could not save. Try again."
 }

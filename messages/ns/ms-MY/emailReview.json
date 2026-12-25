@@ -1,16 +1,17 @@
 {
   "subject": "Bagaimana pesanan anda daripada {truck}?",
-  "heading": "Terima kasih kerana memesan daripada {truck}",
-  "body": "{truck} amat menghargai ulasan yang jujur di Google. Ia hanya mengambil masa seminit dan membantu orang lain menemui mereka.",
+  "heading": "Terima kasih kerana memesan daripada {truck}!",
+  "body": "Kami ingin sekali tahu pendapat anda. Jika anda ada masa sebentar, anda boleh meninggalkan ulasan yang jujur untuk kami di Google.",
   "button": "Tulis ulasan di Google",
   "linkText": "Tulis ulasan di Google: {url}",
-  "from": "E-mel ini daripada {truck}, dihantar melalui HatchGrab kerana anda telah membuat pesanan daripada mereka.",
-  "unsubscribeLead": "Tidak mahu menerima permintaan ulasan daripada {truck}?",
-  "unsubscribeLink": "Berhenti melanggan",
-  "unsubscribeText": "Berhenti melanggan: {url}",
+  "signoff": "Terima kasih,",
+  "footerOrdered": "Anda telah memesan daripada {truck} pada {date}.",
+  "footerSentBy": "Dihantar oleh HatchGrab bagi pihak {truck}.",
+  "unsubscribeLink": "Berhenti melanggan e-mel ulasan daripada trak ini.",
+  "unsubscribeText": "Berhenti melanggan e-mel ulasan daripada trak ini: {url}",
   "unsubscribed": {
     "title": "Anda telah berhenti melanggan",
-    "body": "{truck} tidak akan menghantar permintaan ulasan kepada anda lagi.",
+    "body": "Anda tidak akan menerima e-mel ulasan daripada {truck} lagi.",
     "invalid": "Pautan berhenti melanggan ini tidak sah."
   }
 }

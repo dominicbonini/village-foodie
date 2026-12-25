@@ -1,16 +1,17 @@
 {
   "subject": "Comment s’est passée votre commande chez {truck} ?",
-  "heading": "Merci d’avoir commandé chez {truck}",
-  "body": "Votre avis honnête sur Google serait précieux pour {truck}. Cela ne prend qu’une minute et aide d’autres personnes à découvrir ce food truck.",
+  "heading": "Merci d’avoir commandé chez {truck} !",
+  "body": "Nous aimerions beaucoup savoir ce que vous en avez pensé. Si vous avez un moment, vous pouvez nous laisser un avis honnête sur Google.",
   "button": "Laisser un avis sur Google",
   "linkText": "Laisser un avis sur Google : {url}",
-  "from": "Cet e-mail vous est envoyé par {truck} via HatchGrab, suite à votre commande.",
-  "unsubscribeLead": "Vous ne souhaitez pas recevoir de demandes d’avis de la part de {truck} ?",
-  "unsubscribeLink": "Se désabonner",
-  "unsubscribeText": "Se désabonner : {url}",
+  "signoff": "Merci,",
+  "footerOrdered": "Vous avez commandé chez {truck} le {date}.",
+  "footerSentBy": "Envoyé par HatchGrab pour le compte de {truck}.",
+  "unsubscribeLink": "Se désabonner des e-mails de demande d’avis de ce food truck.",
+  "unsubscribeText": "Se désabonner des e-mails de demande d’avis de ce food truck : {url}",
   "unsubscribed": {
     "title": "Désabonnement confirmé",
-    "body": "{truck} ne vous enverra plus de demandes d’avis.",
+    "body": "Vous ne recevrez plus d’e-mails de demande d’avis de la part de {truck}.",
     "invalid": "Ce lien de désabonnement n’est pas valide."
   }
 }

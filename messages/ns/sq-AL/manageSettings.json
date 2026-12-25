@@ -250,5 +250,42 @@
       "franchiseNote": "Keni zgjedhur franchise en base, ndaj kuponët tuaj shfaqin “TVA non applicable” dhe nuk aplikohet TVA."
     },
     "saveFailed": "Ruajtja dështoi — ju lutemi provoni përsëri."
+  },
+  "reviews": {
+    "title": "Kërkoni vlerësime në Google",
+    "help": "Kur një porosi shënohet si e marrë ose e dorëzuar, i dërgojmë klientit me email një lidhje për t’ju vlerësuar në Google.",
+    "loading": "Po ngarkohet…",
+    "needLink": "Shtoni lidhjen tuaj të vlerësimeve në Google për ta aktivizuar këtë.",
+    "linkTitle": "Lidhja juaj e vlerësimeve në Google",
+    "linkPlaceholder": "Ngjitni lidhjen tuaj të vlerësimeve në Google",
+    "linkSave": "Ruaj lidhjen",
+    "linkInvalid": "Kjo nuk është lidhje vlerësimesh në Google. Ngjitni lidhjen nga Profili i biznesit në Google ose përdorni “Gjej biznesin tim”.",
+    "linkSaved": "Lidhja e vlerësimeve u ruajt",
+    "open": "Hap lidhjen",
+    "change": "Ndrysho",
+    "cancel": "Anulo",
+    "or": "ose",
+    "find": "Gjej biznesin tim",
+    "findPlaceholder": "Emri i biznesit tuaj dhe qyteti",
+    "findSearch": "Kërko",
+    "findSearching": "Po kërkohet…",
+    "findPick": "Prekni biznesin tuaj për ta zgjedhur.",
+    "findNone": "Nuk u gjet asnjë biznes. Provoni të shtoni qytetin ose ngjitni lidhjen tuaj.",
+    "findFailed": "Kërkimi në Google nuk u krye dot tani. Provoni sërish ose ngjitni lidhjen tuaj.",
+    "findBusy": "Shumë kërkime për momentin. Provoni sërish pas disa minutash.",
+    "findClose": "Mbyll kërkimin",
+    "confirmTitle": "A është ky biznesi juaj?",
+    "confirmYes": "Po, përdor këtë biznes",
+    "confirmNo": "Kthehu te rezultatet",
+    "timingTitle": "Dërgo email-in",
+    "timing": {
+      "1h": "Pas 1 ore",
+      "2h": "Pas 2 orësh",
+      "4h": "Pas 4 orësh",
+      "next_morning": "Mëngjesin pasardhës"
+    },
+    "timingHelp": "Pasi porosia shënohet si e marrë ose e dorëzuar. Natën vonë nuk dërgohet asgjë: pritet deri në mëngjes.",
+    "limits": "Çdo klienti i kërkohet të shumtën një herë në 60 ditë, asnjëherë për porosi të anuluara ose të rimbursuara, dhe mund të çregjistrohet në çdo kohë.",
+    "saveFailed": "Nuk u ruajt dot. Ju lutemi provoni sërish."
   }
 }

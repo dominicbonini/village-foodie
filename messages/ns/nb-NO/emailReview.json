@@ -1,16 +1,17 @@
 {
   "subject": "Hvordan var bestillingen din fra {truck}?",
-  "heading": "Takk for at du bestilte fra {truck}",
-  "body": "{truck} vil sette stor pris på en ærlig anmeldelse på Google. Det tar bare et minutt og hjelper andre med å finne matbilen.",
+  "heading": "Takk for at du bestilte fra {truck}!",
+  "body": "Vi vil gjerne høre hva du syntes. Hvis du har et øyeblikk, kan du gi oss en ærlig anmeldelse på Google.",
   "button": "Skriv en anmeldelse på Google",
   "linkText": "Skriv en anmeldelse på Google: {url}",
-  "from": "Denne e-posten er fra {truck} og sendt via HatchGrab fordi du har bestilt derfra.",
-  "unsubscribeLead": "Vil du ikke få forespørsler om anmeldelser fra {truck}?",
-  "unsubscribeLink": "Meld deg av",
-  "unsubscribeText": "Meld deg av: {url}",
+  "signoff": "Takk,",
+  "footerOrdered": "Du bestilte fra {truck} {date}.",
+  "footerSentBy": "Sendt av HatchGrab på vegne av {truck}.",
+  "unsubscribeLink": "Meld deg av e-poster om anmeldelser fra denne matbilen.",
+  "unsubscribeText": "Meld deg av e-poster om anmeldelser fra denne matbilen: {url}",
   "unsubscribed": {
     "title": "Du er meldt av",
-    "body": "{truck} sender deg ikke flere forespørsler om anmeldelser.",
+    "body": "Du får ikke flere e-poster om anmeldelser fra {truck}.",
     "invalid": "Denne avmeldingslenken er ikke gyldig."
   }
 }

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 23 December 2026
+**Last updated:** 25 December 2026
 
 This policy explains how HatchGrab Ltd ("we", "us", "our") collects and uses personal data across two connected services:
 
@@ -87,6 +87,8 @@ The truck decides how long to keep your details and how they contact you afterwa
 **Allergy and dietary notes.** We pass them to the truck with your order and use them for nothing else. We remove them, with your name and contact details, 12 months after the order (see section 7).
 
 **Delivery addresses.** To check whether a truck delivers to you, we send the postcode or address you enter — and nothing else about you — to a lookup service: postcodes.io in the UK, Google elsewhere. We use the location it returns only to work out whether you are in the truck's delivery area.
+
+**Review requests.** If a food truck has switched on review requests, we email you once on its behalf after your order is collected or delivered, with a link to review the truck on Google. You get at most one every 60 days from the same truck, and you can unsubscribe with one tap. The truck decides to send these; we send them for it. To keep to the 60-day limit and your unsubscribe, we keep a scrambled version of your email address, not the address itself.
 
 **Allergen information.** Where a truck publishes allergen information, we display what the truck has confirmed. We do not verify it independently. Always tell the truck directly about a serious allergy.
 

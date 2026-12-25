@@ -4320,6 +4320,43 @@
         "franchiseNote": "Jūs izvēlējāties franchise en base, tāpēc jūsu čekos ir norāde “TVA non applicable” un TVA netiek piemērots."
       },
       "saveFailed": "Neizdevās saglabāt — lūdzu, mēģiniet vēlreiz."
+    },
+    "reviews": {
+      "title": "Lūgt atsauksmes Google",
+      "help": "Kad pasūtījums ir atzīmēts kā izsniegts vai piegādāts, mēs nosūtām klientam e-pastu ar saiti, lai viņš varētu novērtēt jūs Google.",
+      "loading": "Ielādē…",
+      "needLink": "Pievienojiet savu Google atsauksmju saiti, lai to ieslēgtu.",
+      "linkTitle": "Jūsu Google atsauksmju saite",
+      "linkPlaceholder": "Ielīmējiet savu Google atsauksmju saiti",
+      "linkSave": "Saglabāt saiti",
+      "linkInvalid": "Tā nav Google atsauksmju saite. Ielīmējiet saiti no sava Google uzņēmuma profila vai izmantojiet “Atrast manu uzņēmumu”.",
+      "linkSaved": "Atsauksmju saite saglabāta",
+      "open": "Atvērt saiti",
+      "change": "Mainīt",
+      "cancel": "Atcelt",
+      "or": "vai",
+      "find": "Atrast manu uzņēmumu",
+      "findPlaceholder": "Jūsu uzņēmuma nosaukums un pilsēta",
+      "findSearch": "Meklēt",
+      "findSearching": "Meklē…",
+      "findPick": "Pieskarieties savam uzņēmumam, lai to izvēlētos.",
+      "findNone": "Neviens uzņēmums nav atrasts. Mēģiniet pievienot pilsētu vai ielīmējiet savu saiti.",
+      "findFailed": "Pašlaik neizdevās meklēt Google. Mēģiniet vēlreiz vai ielīmējiet savu saiti.",
+      "findBusy": "Pašlaik pārāk daudz meklējumu. Mēģiniet vēlreiz pēc dažām minūtēm.",
+      "findClose": "Aizvērt meklēšanu",
+      "confirmTitle": "Vai tas ir jūsu uzņēmums?",
+      "confirmYes": "Jā, izmantot šo uzņēmumu",
+      "confirmNo": "Atpakaļ pie rezultātiem",
+      "timingTitle": "Nosūtīt e-pastu",
+      "timing": {
+        "1h": "Pēc 1 stundas",
+        "2h": "Pēc 2 stundām",
+        "4h": "Pēc 4 stundām",
+        "next_morning": "Nākamajā rītā"
+      },
+      "timingHelp": "Pēc tam, kad pasūtījums ir atzīmēts kā izsniegts vai piegādāts. Vēlu vakarā nekas netiek sūtīts: e-pasts gaida līdz rītam.",
+      "limits": "Katram klientam jautā ne biežāk kā reizi 60 dienās, nekad par atceltiem vai atmaksātiem pasūtījumiem, un klients var atrakstīties jebkurā laikā.",
+      "saveFailed": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}: kāds bija jūsu pasūtījums?",
-    "heading": "{truck} pateicas par jūsu pasūtījumu",
-    "body": "{truck} lūdz jūs atstāt godīgu atsauksmi Google. Tas aizņem tikai minūti un palīdz citiem to atrast.",
+    "heading": "Paldies, ka pasūtījāt no food truck {truck}!",
+    "body": "Mēs labprāt uzzinātu, ko jūs domājat. Ja jums ir brīdis laika, varat atstāt mums godīgu atsauksmi Google.",
     "button": "Atstāt atsauksmi Google",
     "linkText": "Atstāt atsauksmi Google: {url}",
-    "from": "Šo e-pastu sūta {truck}, izmantojot HatchGrab, jo jūs tur veicāt pasūtījumu.",
-    "unsubscribeLead": "Nevēlaties, lai {truck} jums sūta atsauksmju pieprasījumus?",
-    "unsubscribeLink": "Atrakstīties",
-    "unsubscribeText": "Atrakstīties: {url}",
+    "signoff": "Paldies,",
+    "footerOrdered": "Jūs pasūtījāt no food truck {truck} {date}.",
+    "footerSentBy": "Nosūtīja HatchGrab food truck {truck} vārdā.",
+    "unsubscribeLink": "Atrakstīties no šī food truck atsauksmju e-pastiem.",
+    "unsubscribeText": "Atrakstīties no šī food truck atsauksmju e-pastiem: {url}",
     "unsubscribed": {
       "title": "Atrakstīšanās veikta",
-      "body": "{truck} jums vairs nesūtīs atsauksmju pieprasījumus.",
+      "body": "Jūs vairs nesaņemsiet atsauksmju e-pastus no food truck {truck}.",
       "invalid": "Šī atrakstīšanās saite nav derīga."
     }
   },

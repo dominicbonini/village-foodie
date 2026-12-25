@@ -4320,6 +4320,43 @@
         "franchiseNote": "Þar sem þú valdir franchise en base stendur „TVA non applicable“ á kvittununum þínum og enginn TVA er innheimtur."
       },
       "saveFailed": "Ekki tókst að vista — reyndu aftur."
+    },
+    "reviews": {
+      "title": "Biðja um umsagnir á Google",
+      "help": "Þegar pöntun er merkt sótt eða afhent sendum við viðskiptavininum tölvupóst með tengli til að gefa þér umsögn á Google.",
+      "loading": "Hleður…",
+      "needLink": "Bættu við Google-umsagnatenglinum þínum til að kveikja á þessu.",
+      "linkTitle": "Google-umsagnatengillinn þinn",
+      "linkPlaceholder": "Límdu inn Google-umsagnatengilinn þinn",
+      "linkSave": "Vista tengil",
+      "linkInvalid": "Þetta er ekki Google-umsagnatengill. Límdu inn tengilinn úr Google Business Profile eða notaðu „Finna fyrirtækið mitt“.",
+      "linkSaved": "Umsagnatengill vistaður",
+      "open": "Opna tengil",
+      "change": "Breyta",
+      "cancel": "Hætta við",
+      "or": "eða",
+      "find": "Finna fyrirtækið mitt",
+      "findPlaceholder": "Heiti fyrirtækisins og bær",
+      "findSearch": "Leita",
+      "findSearching": "Leitar…",
+      "findPick": "Ýttu á fyrirtækið þitt til að velja það.",
+      "findNone": "Engin fyrirtæki fundust. Prófaðu að bæta bænum við eða límdu inn tengilinn í staðinn.",
+      "findFailed": "Ekki tókst að leita á Google núna. Reyndu aftur eða límdu inn tengilinn í staðinn.",
+      "findBusy": "Of margar leitir í augnablikinu. Reyndu aftur eftir nokkrar mínútur.",
+      "findClose": "Loka leit",
+      "confirmTitle": "Er þetta fyrirtækið þitt?",
+      "confirmYes": "Já, nota þetta fyrirtæki",
+      "confirmNo": "Aftur í niðurstöður",
+      "timingTitle": "Senda tölvupóstinn",
+      "timing": {
+        "1h": "1 klukkustund",
+        "2h": "2 klukkustundir",
+        "4h": "4 klukkustundir",
+        "next_morning": "Næsta morgun"
+      },
+      "timingHelp": "Eftir að pöntunin er merkt sótt eða afhent. Ekkert er sent seint á kvöldin: pósturinn bíður til morguns.",
+      "limits": "Hver viðskiptavinur er í mesta lagi beðinn einu sinni á 60 daga fresti, aldrei vegna afpantaðra eða endurgreiddra pantana, og getur afskráð sig hvenær sem er.",
+      "saveFailed": "Ekki tókst að vista. Reyndu aftur."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}: hvernig var pöntunin þín?",
-    "heading": "{truck} þakkar þér fyrir pöntunina",
-    "body": "{truck} kynni vel að meta heiðarlega umsögn á Google. Það tekur aðeins mínútu og hjálpar öðrum að finna vagninn.",
+    "heading": "Takk fyrir að panta hjá matarvagninum {truck}!",
+    "body": "Okkur þætti vænt um að heyra hvað þér fannst. Ef þú hefur smá stund geturðu skrifað heiðarlega umsögn um okkur á Google.",
     "button": "Skrifa umsögn á Google",
     "linkText": "Skrifa umsögn á Google: {url}",
-    "from": "{truck} sendi þennan tölvupóst í gegnum HatchGrab af því að þú pantaðir þaðan.",
-    "unsubscribeLead": "{truck} — viltu ekki fá fleiri beiðnir um umsögn?",
-    "unsubscribeLink": "Afskrá mig",
-    "unsubscribeText": "Afskrá mig: {url}",
+    "signoff": "Kærar þakkir,",
+    "footerOrdered": "Þú pantaðir hjá matarvagninum {truck} þann {date}.",
+    "footerSentBy": "Sent af HatchGrab fyrir hönd matarvagnsins {truck}.",
+    "unsubscribeLink": "Afskrá mig af tölvupóstum um umsagnir frá þessum matarvagni.",
+    "unsubscribeText": "Afskrá mig af tölvupóstum um umsagnir frá þessum matarvagni: {url}",
     "unsubscribed": {
       "title": "Afskráning tókst",
-      "body": "{truck} sendir þér ekki fleiri beiðnir um umsögn.",
+      "body": "Þú færð ekki fleiri tölvupósta um umsagnir frá matarvagninum {truck}.",
       "invalid": "Þessi afskráningartengill er ekki gildur."
     }
   },

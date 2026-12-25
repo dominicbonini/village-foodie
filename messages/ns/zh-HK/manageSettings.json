@@ -250,5 +250,42 @@
       "franchiseNote": "由於你已選擇 franchise en base，你的收據會顯示「TVA non applicable」，並不收取 TVA。"
     },
     "saveFailed": "未能儲存，請再試一次。"
+  },
+  "reviews": {
+    "title": "邀請顧客在 Google 留下評價",
+    "help": "當訂單標示為已取餐或已送達後，我們會以電郵向顧客發送連結，邀請他們在 Google 為你留下評價。",
+    "loading": "載入中…",
+    "needLink": "加入你的 Google 評價連結，即可開啟此功能。",
+    "linkTitle": "你的 Google 評價連結",
+    "linkPlaceholder": "貼上你的 Google 評價連結",
+    "linkSave": "儲存連結",
+    "linkInvalid": "這不是 Google 評價連結。請貼上你的 Google 商家檔案中的連結，或使用「尋找我的商戶」。",
+    "linkSaved": "已儲存評價連結",
+    "open": "開啟連結",
+    "change": "更改",
+    "cancel": "取消",
+    "or": "或",
+    "find": "尋找我的商戶",
+    "findPlaceholder": "你的商戶名稱及所在地區",
+    "findSearch": "搜尋",
+    "findSearching": "搜尋中…",
+    "findPick": "點按你的商戶以選擇。",
+    "findNone": "找不到任何商戶。請嘗試加入所在地區，或改為貼上你的連結。",
+    "findFailed": "暫時未能搜尋 Google。請再試一次，或改為貼上你的連結。",
+    "findBusy": "目前搜尋次數過多。請於幾分鐘後再試。",
+    "findClose": "關閉搜尋",
+    "confirmTitle": "這是你的商戶嗎？",
+    "confirmYes": "是，使用此商戶",
+    "confirmNo": "返回搜尋結果",
+    "timingTitle": "發送電郵時間",
+    "timing": {
+      "1h": "1 小時",
+      "2h": "2 小時",
+      "4h": "4 小時",
+      "next_morning": "翌日早上"
+    },
+    "timingHelp": "於訂單標示為已取餐或已送達之後計算。深夜不會發送任何電郵：會等到早上才發送。",
+    "limits": "每位顧客每 60 日最多只會收到一次邀請，已取消或已退款的訂單一律不會發送，而顧客可隨時取消訂閱。",
+    "saveFailed": "未能儲存。請再試一次。"
   }
 }

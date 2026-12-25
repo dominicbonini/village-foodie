@@ -1,16 +1,17 @@
 {
   "subject": "{truck}: buyurtmangiz qanday boʻldi?",
-  "heading": "Buyurtmangiz uchun rahmat — {truck}",
-  "body": "Google orqali samimiy sharh qoldirsangiz, {truck} bundan minnatdor boʻladi. Bu bor-yoʻgʻi bir daqiqa oladi va boshqalarga ularni topishga yordam beradi.",
+  "heading": "{truck} fudtrakidan buyurtma berganingiz uchun rahmat!",
+  "body": "Fikringizni bilishni juda istardik. Agar bir daqiqa vaqtingiz boʻlsa, Google orqali biz haqimizda samimiy sharh qoldirishingiz mumkin.",
   "button": "Google orqali sharh qoldirish",
   "linkText": "Google orqali sharh qoldirish: {url}",
-  "from": "Bu xat {truck} nomidan HatchGrab orqali yuborildi, chunki siz ulardan buyurtma bergansiz.",
-  "unsubscribeLead": "{truck} sizdan boshqa sharh soʻramasinmi?",
-  "unsubscribeLink": "Obunani bekor qilish",
-  "unsubscribeText": "Obunani bekor qilish: {url}",
+  "signoff": "Rahmat,",
+  "footerOrdered": "Siz {date} kuni {truck} fudtrakidan buyurtma bergansiz.",
+  "footerSentBy": "HatchGrab tomonidan {truck} fudtraki nomidan yuborildi.",
+  "unsubscribeLink": "Ushbu fudtrakdan sharh soʻrovi xatlariga obunani bekor qilish.",
+  "unsubscribeText": "Ushbu fudtrakdan sharh soʻrovi xatlariga obunani bekor qilish: {url}",
   "unsubscribed": {
     "title": "Obuna bekor qilindi",
-    "body": "{truck} endi sizdan sharh soʻramaydi.",
+    "body": "Endi {truck} fudtrakidan sharh soʻrovi xatlarini olmaysiz.",
     "invalid": "Obunani bekor qilish havolasi yaroqsiz."
   }
 }

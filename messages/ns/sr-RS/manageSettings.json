@@ -250,5 +250,42 @@
       "franchiseNote": "Izabrali ste franchise en base, pa na vašim računima piše „TVA non applicable“ i TVA se ne obračunava."
     },
     "saveFailed": "Čuvanje nije uspelo — pokušajte ponovo."
+  },
+  "reviews": {
+    "title": "Tražite recenzije na Google-u",
+    "help": "Kada je porudžbina označena kao preuzeta ili dostavljena, kupcu e-poštom šaljemo link da vas oceni na Google-u.",
+    "loading": "Učitavanje…",
+    "needLink": "Dodajte svoj link za Google recenzije da biste ovo uključili.",
+    "linkTitle": "Vaš link za Google recenzije",
+    "linkPlaceholder": "Nalepite svoj link za Google recenzije",
+    "linkSave": "Sačuvaj link",
+    "linkInvalid": "To nije link za Google recenzije. Nalepite link iz svog Google profila preduzeća ili koristite „Pronađi moju firmu“.",
+    "linkSaved": "Link za recenzije je sačuvan",
+    "open": "Otvori link",
+    "change": "Promeni",
+    "cancel": "Otkaži",
+    "or": "ili",
+    "find": "Pronađi moju firmu",
+    "findPlaceholder": "Naziv vaše firme i mesto",
+    "findSearch": "Pretraži",
+    "findSearching": "Pretraživanje…",
+    "findPick": "Dodirnite svoju firmu da biste je izabrali.",
+    "findNone": "Nije pronađena nijedna firma. Pokušajte da dodate svoje mesto ili umesto toga nalepite svoj link.",
+    "findFailed": "Pretraga na Google-u trenutno nije moguća. Pokušajte ponovo ili umesto toga nalepite svoj link.",
+    "findBusy": "Trenutno ima previše pretraga. Pokušajte ponovo za nekoliko minuta.",
+    "findClose": "Zatvori pretragu",
+    "confirmTitle": "Da li je ovo vaša firma?",
+    "confirmYes": "Da, koristi ovu firmu",
+    "confirmNo": "Nazad na rezultate",
+    "timingTitle": "Pošalji e-poruku",
+    "timing": {
+      "1h": "1 sat",
+      "2h": "2 sata",
+      "4h": "4 sata",
+      "next_morning": "Sledećeg jutra"
+    },
+    "timingHelp": "Nakon što je porudžbina označena kao preuzeta ili dostavljena. Kasno noću ništa se ne šalje: e-poruka čeka do jutra.",
+    "limits": "Svakog kupca pitamo najviše jednom u 60 dana, nikada za otkazane porudžbine ili porudžbine za koje je novac vraćen, a kupac se može odjaviti u bilo kom trenutku.",
+    "saveFailed": "Čuvanje nije uspelo. Pokušajte ponovo."
   }
 }

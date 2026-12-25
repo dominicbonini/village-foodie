@@ -1342,6 +1342,16 @@
       "printHelp": "Imprimí o mostrá este código para que los clientes lo escaneen y hagan su pedido anticipado. Ponelo en la ventanilla, en tu food truck o compartilo online.",
       "addLogo": "Agregá tu logo a tu perfil y aparecerá aquí.",
       "buildFailed": "No se ha podido generar ahora mismo. Intentalo de nuevo en un rato."
+    },
+    "reviews": {
+      "needLink": "Agregá tu enlace de reseñas de Google para activarlo.",
+      "linkPlaceholder": "Pegá tu enlace de reseñas de Google",
+      "linkInvalid": "Ese no es un enlace de reseñas de Google. Pegá el enlace de tu Perfil de Empresa de Google o usá “Buscar mi negocio”.",
+      "findPick": "Tocá tu negocio para elegirlo.",
+      "findNone": "No se encontró ningún negocio. Probá agregar tu ciudad o pegá tu enlace.",
+      "findFailed": "No se pudo buscar en Google en este momento. Intentá de nuevo o pegá tu enlace.",
+      "findBusy": "Demasiadas búsquedas en este momento. Intentá de nuevo en unos minutos.",
+      "saveFailed": "No se pudo guardar. Intentá de nuevo."
     }
   },
   "manageReports": {
@@ -2234,8 +2244,7 @@
     }
   },
   "emailReview": {
-    "from": "Este email te lo envía {truck} a través de HatchGrab porque le hiciste un pedido.",
-    "unsubscribeLead": "¿No querés recibir solicitudes de reseña de {truck}?",
+    "body": "Nos encantaría saber qué te pareció. Si tenés un momento, podés dejarnos una reseña sincera en Google.",
     "unsubscribed": {
       "title": "Te diste de baja"
     }

@@ -250,5 +250,42 @@
       "franchiseNote": "Kwa kuwa umechagua franchise en base, risiti zako zinaonyesha “TVA non applicable” na hakuna TVA inayotozwa."
     },
     "saveFailed": "Imeshindikana kuhifadhi — tafadhali jaribu tena."
+  },
+  "reviews": {
+    "title": "Omba maoni kwenye Google",
+    "help": "Oda inapowekwa kuwa imechukuliwa au imeletwa, tunamtumia mteja barua pepe yenye kiungo cha kukuachia maoni kwenye Google.",
+    "loading": "Inapakia…",
+    "needLink": "Ongeza kiungo chako cha maoni ya Google ili kuwasha hiki.",
+    "linkTitle": "Kiungo chako cha maoni ya Google",
+    "linkPlaceholder": "Bandika kiungo chako cha maoni ya Google",
+    "linkSave": "Hifadhi kiungo",
+    "linkInvalid": "Hicho si kiungo cha maoni ya Google. Bandika kiungo kutoka kwenye Wasifu wako wa Biashara kwenye Google, au tumia Tafuta biashara yangu.",
+    "linkSaved": "Kiungo cha maoni kimehifadhiwa",
+    "open": "Fungua kiungo",
+    "change": "Badilisha",
+    "cancel": "Ghairi",
+    "or": "au",
+    "find": "Tafuta biashara yangu",
+    "findPlaceholder": "Jina la biashara yako na mji",
+    "findSearch": "Tafuta",
+    "findSearching": "Inatafuta…",
+    "findPick": "Gusa biashara yako ili kuichagua.",
+    "findNone": "Hakuna biashara iliyopatikana. Jaribu kuongeza mji wako, au bandika kiungo chako badala yake.",
+    "findFailed": "Imeshindikana kutafuta kwenye Google kwa sasa. Jaribu tena, au bandika kiungo chako badala yake.",
+    "findBusy": "Kuna utafutaji mwingi mno kwa sasa. Jaribu tena baada ya dakika chache.",
+    "findClose": "Funga utafutaji",
+    "confirmTitle": "Je, hii ndiyo biashara yako?",
+    "confirmYes": "Ndiyo, tumia biashara hii",
+    "confirmNo": "Rudi kwenye matokeo",
+    "timingTitle": "Tuma barua pepe",
+    "timing": {
+      "1h": "Saa 1",
+      "2h": "Saa 2",
+      "4h": "Saa 4",
+      "next_morning": "Asubuhi inayofuata"
+    },
+    "timingHelp": "Baada ya oda kuwekwa kuwa imechukuliwa au imeletwa. Hakuna kinachotumwa usiku sana: kinasubiri hadi asubuhi.",
+    "limits": "Kila mteja huombwa si zaidi ya mara moja kila siku 60, kamwe si kwa oda zilizoghairiwa au ambazo pesa zake zimerejeshwa, na anaweza kujiondoa wakati wowote.",
+    "saveFailed": "Imeshindikana kuhifadhi. Tafadhali jaribu tena."
   }
 }

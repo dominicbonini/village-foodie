@@ -4320,6 +4320,43 @@
         "franchiseNote": "Pasirinkote franchise en base, todėl jūsų kvituose rodoma „TVA non applicable“ ir TVA neskaičiuojamas."
       },
       "saveFailed": "Nepavyko išsaugoti — bandykite dar kartą."
+    },
+    "reviews": {
+      "title": "Prašyti atsiliepimų Google",
+      "help": "Kai užsakymas pažymimas kaip atsiimtas arba pristatytas, išsiunčiame klientui el. laišką su nuoroda, kad jis galėtų įvertinti jus Google.",
+      "loading": "Įkeliama…",
+      "needLink": "Kad tai įjungtumėte, pridėkite savo Google atsiliepimų nuorodą.",
+      "linkTitle": "Jūsų Google atsiliepimų nuoroda",
+      "linkPlaceholder": "Įklijuokite savo Google atsiliepimų nuorodą",
+      "linkSave": "Išsaugoti nuorodą",
+      "linkInvalid": "Tai ne Google atsiliepimų nuoroda. Įklijuokite nuorodą iš savo Google verslo profilio arba naudokite „Rasti mano verslą“.",
+      "linkSaved": "Atsiliepimų nuoroda išsaugota",
+      "open": "Atidaryti nuorodą",
+      "change": "Keisti",
+      "cancel": "Atšaukti",
+      "or": "arba",
+      "find": "Rasti mano verslą",
+      "findPlaceholder": "Jūsų verslo pavadinimas ir miestas",
+      "findSearch": "Ieškoti",
+      "findSearching": "Ieškoma…",
+      "findPick": "Bakstelėkite savo verslą, kad jį pasirinktumėte.",
+      "findNone": "Verslų nerasta. Pabandykite pridėti miestą arba įklijuokite savo nuorodą.",
+      "findFailed": "Šiuo metu nepavyko ieškoti Google. Bandykite dar kartą arba įklijuokite savo nuorodą.",
+      "findBusy": "Šiuo metu per daug paieškų. Bandykite dar kartą po kelių minučių.",
+      "findClose": "Uždaryti paiešką",
+      "confirmTitle": "Ar tai jūsų verslas?",
+      "confirmYes": "Taip, naudoti šį verslą",
+      "confirmNo": "Atgal į rezultatus",
+      "timingTitle": "Siųsti el. laišką",
+      "timing": {
+        "1h": "Po 1 valandos",
+        "2h": "Po 2 valandų",
+        "4h": "Po 4 valandų",
+        "next_morning": "Kitą rytą"
+      },
+      "timingHelp": "Po to, kai užsakymas pažymimas kaip atsiimtas arba pristatytas. Vėlai vakare niekas nesiunčiama: laiškas palauks iki ryto.",
+      "limits": "Kiekvieno kliento klausiama ne dažniau kaip kartą per 60 dienų, niekada dėl atšauktų ar grąžintų užsakymų, ir klientas gali bet kada atsisakyti.",
+      "saveFailed": "Nepavyko išsaugoti. Bandykite dar kartą."
     }
   },
   "manageReports": {
@@ -7611,17 +7648,18 @@
   },
   "emailReview": {
     "subject": "{truck}: koks buvo jūsų užsakymas?",
-    "heading": "{truck} dėkoja jums už užsakymą",
-    "body": "{truck} kviečia jus palikti sąžiningą atsiliepimą Google. Tai užtrunka vos minutę, o kitiems padeda atrasti šį food truck.",
+    "heading": "Ačiū, kad užsisakėte iš food truck {truck}!",
+    "body": "Labai norėtume sužinoti, ką manote. Jei turite minutę, galite palikti mums sąžiningą atsiliepimą Google.",
     "button": "Palikti atsiliepimą Google",
     "linkText": "Palikti atsiliepimą Google: {url}",
-    "from": "Šį laišką siunčia {truck} per HatchGrab, nes pateikėte ten užsakymą.",
-    "unsubscribeLead": "Nenorite, kad {truck} siųstų jums prašymus palikti atsiliepimą?",
-    "unsubscribeLink": "Atsisakyti prenumeratos",
-    "unsubscribeText": "Atsisakyti prenumeratos: {url}",
+    "signoff": "Ačiū,",
+    "footerOrdered": "{date} užsisakėte iš food truck {truck}.",
+    "footerSentBy": "Išsiuntė HatchGrab food truck {truck} vardu.",
+    "unsubscribeLink": "Atsisakyti šio food truck laiškų dėl atsiliepimų.",
+    "unsubscribeText": "Atsisakyti šio food truck laiškų dėl atsiliepimų: {url}",
     "unsubscribed": {
       "title": "Prenumeratos atsisakyta",
-      "body": "{truck} nebesiųs jums prašymų palikti atsiliepimą.",
+      "body": "Nebegausite laiškų dėl atsiliepimų iš food truck {truck}.",
       "invalid": "Ši prenumeratos atsisakymo nuoroda negalioja."
     }
   },

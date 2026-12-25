@@ -250,5 +250,42 @@
       "franchiseNote": "Du har valgt franchise en base, så kvitteringene dine viser «TVA non applicable», og det beregnes ingen TVA."
     },
     "saveFailed": "Kunne ikke lagre – prøv igjen."
+  },
+  "reviews": {
+    "title": "Be om Google-anmeldelser",
+    "help": "Når en bestilling er merket som hentet eller levert, sender vi kunden en e-post med en lenke for å anmelde deg på Google.",
+    "loading": "Laster…",
+    "needLink": "Legg til lenken til Google-anmeldelsene dine for å slå dette på.",
+    "linkTitle": "Lenken til Google-anmeldelsene dine",
+    "linkPlaceholder": "Lim inn lenken til Google-anmeldelsene dine",
+    "linkSave": "Lagre lenken",
+    "linkInvalid": "Det er ikke en lenke til Google-anmeldelser. Lim inn lenken fra Google Bedriftsprofil, eller bruk «Finn bedriften min».",
+    "linkSaved": "Anmeldelseslenken er lagret",
+    "open": "Åpne lenken",
+    "change": "Endre",
+    "cancel": "Avbryt",
+    "or": "eller",
+    "find": "Finn bedriften min",
+    "findPlaceholder": "Navnet på bedriften din og stedet",
+    "findSearch": "Søk",
+    "findSearching": "Søker…",
+    "findPick": "Trykk på bedriften din for å velge den.",
+    "findNone": "Fant ingen bedrifter. Prøv å legge til stedet, eller lim inn lenken din i stedet.",
+    "findFailed": "Kunne ikke søke på Google akkurat nå. Prøv igjen, eller lim inn lenken din i stedet.",
+    "findBusy": "For mange søk akkurat nå. Prøv igjen om noen minutter.",
+    "findClose": "Lukk søket",
+    "confirmTitle": "Er dette bedriften din?",
+    "confirmYes": "Ja, bruk denne bedriften",
+    "confirmNo": "Tilbake til resultatene",
+    "timingTitle": "Send e-posten",
+    "timing": {
+      "1h": "1 time",
+      "2h": "2 timer",
+      "4h": "4 timer",
+      "next_morning": "Neste morgen"
+    },
+    "timingHelp": "Etter at bestillingen er merket som hentet eller levert. Ingenting sendes sent på kvelden: e-posten venter til morgenen.",
+    "limits": "Hver kunde blir spurt høyst én gang hver 60. dag, aldri for avbestilte eller refunderte bestillinger, og kan melde seg av når som helst.",
+    "saveFailed": "Kunne ikke lagre. Prøv igjen."
   }
 }

@@ -1,16 +1,17 @@
 {
   "subject": "{truck}: millainen tilauksesi oli?",
-  "heading": "{truck} kiittää tilauksestasi",
-  "body": "{truck} olisi kiitollinen rehellisestä Google-arvostelusta. Se vie vain minuutin ja auttaa muitakin löytämään ruokarekan.",
+  "heading": "Kiitos, että tilasit ruokarekalta {truck}!",
+  "body": "Haluaisimme kovasti kuulla, mitä pidit. Jos sinulla on hetki aikaa, voit jättää meille rehellisen arvostelun Googleen.",
   "button": "Jätä Google-arvostelu",
   "linkText": "Jätä Google-arvostelu: {url}",
-  "from": "Tämän sähköpostin lähetti {truck} HatchGrab-palvelun kautta, koska tilasit sieltä.",
-  "unsubscribeLead": "Etkö halua, että {truck} lähettää sinulle arvostelupyyntöjä?",
-  "unsubscribeLink": "Peru viestit",
-  "unsubscribeText": "Peru viestit: {url}",
+  "signoff": "Kiitos,",
+  "footerOrdered": "Tilasit ruokarekalta {truck} {date}.",
+  "footerSentBy": "Lähettänyt HatchGrab ruokarekan {truck} puolesta.",
+  "unsubscribeLink": "Peru tämän ruokarekan arvostelupyyntöviestit.",
+  "unsubscribeText": "Peru tämän ruokarekan arvostelupyyntöviestit: {url}",
   "unsubscribed": {
     "title": "Et saa enää näitä viestejä",
-    "body": "{truck} ei enää lähetä sinulle arvostelupyyntöjä.",
+    "body": "Et saa enää arvostelupyyntöviestejä ruokarekalta {truck}.",
     "invalid": "Tämä peruutuslinkki ei ole voimassa."
   }
 }

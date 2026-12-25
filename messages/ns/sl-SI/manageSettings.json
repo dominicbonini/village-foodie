@@ -250,5 +250,42 @@
       "franchiseNote": "Izbrali ste franchise en base, zato je na vaših računih navedeno „TVA non applicable“ in TVA se ne obračuna."
     },
     "saveFailed": "Shranjevanje ni uspelo — poskusite znova."
+  },
+  "reviews": {
+    "title": "Prosite za ocene na Googlu",
+    "help": "Ko je naročilo označeno kot prevzeto ali dostavljeno, stranki po e-pošti pošljemo povezavo, da vas lahko oceni na Googlu.",
+    "loading": "Nalaganje…",
+    "needLink": "Če želite to vklopiti, dodajte svojo povezavo za ocene na Googlu.",
+    "linkTitle": "Vaša povezava za ocene na Googlu",
+    "linkPlaceholder": "Prilepite svojo povezavo za ocene na Googlu",
+    "linkSave": "Shrani povezavo",
+    "linkInvalid": "To ni povezava za ocene na Googlu. Prilepite povezavo iz svojega Profila podjetja v Googlu ali uporabite „Poišči moje podjetje“.",
+    "linkSaved": "Povezava za ocene je shranjena",
+    "open": "Odpri povezavo",
+    "change": "Spremeni",
+    "cancel": "Prekliči",
+    "or": "ali",
+    "find": "Poišči moje podjetje",
+    "findPlaceholder": "Ime vašega podjetja in kraj",
+    "findSearch": "Išči",
+    "findSearching": "Iskanje…",
+    "findPick": "Tapnite svoje podjetje, da ga izberete.",
+    "findNone": "Najdeno ni bilo nobeno podjetje. Poskusite dodati kraj ali namesto tega prilepite svojo povezavo.",
+    "findFailed": "Iskanje na Googlu trenutno ni uspelo. Poskusite znova ali namesto tega prilepite svojo povezavo.",
+    "findBusy": "Trenutno je preveč iskanj. Poskusite znova čez nekaj minut.",
+    "findClose": "Zapri iskanje",
+    "confirmTitle": "Je to vaše podjetje?",
+    "confirmYes": "Da, uporabi to podjetje",
+    "confirmNo": "Nazaj na rezultate",
+    "timingTitle": "Pošlji e-poštno sporočilo",
+    "timing": {
+      "1h": "Čez 1 uro",
+      "2h": "Čez 2 uri",
+      "4h": "Čez 4 ure",
+      "next_morning": "Naslednje jutro"
+    },
+    "timingHelp": "Ko je naročilo označeno kot prevzeto ali dostavljeno. Pozno ponoči se nič ne pošlje: sporočilo počaka do jutra.",
+    "limits": "Vsako stranko prosimo največ enkrat na 60 dni, nikoli za preklicana ali vrnjena naročila, odjavi pa se lahko kadar koli.",
+    "saveFailed": "Shranjevanje ni uspelo. Poskusite znova."
   }
 }

@@ -250,5 +250,42 @@
       "franchiseNote": "Protože jste zvolili franchise en base, na vašich účtenkách je uvedeno „TVA non applicable“ a TVA se neúčtuje."
     },
     "saveFailed": "Uložení se nezdařilo — zkuste to prosím znovu."
+  },
+  "reviews": {
+    "title": "Žádat o recenze na Google",
+    "help": "Když je objednávka označena jako vyzvednutá nebo doručená, pošleme zákazníkovi e-mailem odkaz, aby vás mohl ohodnotit na Google.",
+    "loading": "Načítání…",
+    "needLink": "Pro zapnutí přidejte svůj odkaz na recenze Google.",
+    "linkTitle": "Váš odkaz na recenze Google",
+    "linkPlaceholder": "Vložte svůj odkaz na recenze Google",
+    "linkSave": "Uložit odkaz",
+    "linkInvalid": "Toto není odkaz na recenze Google. Vložte odkaz ze svého Firemního profilu na Googlu, nebo použijte „Najít moji firmu“.",
+    "linkSaved": "Odkaz na recenze byl uložen",
+    "open": "Otevřít odkaz",
+    "change": "Změnit",
+    "cancel": "Zrušit",
+    "or": "nebo",
+    "find": "Najít moji firmu",
+    "findPlaceholder": "Název vaší firmy a obec",
+    "findSearch": "Hledat",
+    "findSearching": "Hledání…",
+    "findPick": "Klepnutím vyberte svou firmu.",
+    "findNone": "Nenašli jsme žádnou firmu. Zkuste přidat obec, nebo místo toho vložte svůj odkaz.",
+    "findFailed": "Teď se nepodařilo vyhledávat na Google. Zkuste to znovu, nebo místo toho vložte svůj odkaz.",
+    "findBusy": "Právě teď příliš mnoho hledání. Zkuste to znovu za pár minut.",
+    "findClose": "Zavřít hledání",
+    "confirmTitle": "Je to vaše firma?",
+    "confirmYes": "Ano, použít tuto firmu",
+    "confirmNo": "Zpět na výsledky",
+    "timingTitle": "Odeslat e-mail",
+    "timing": {
+      "1h": "Za 1 hodinu",
+      "2h": "Za 2 hodiny",
+      "4h": "Za 4 hodiny",
+      "next_morning": "Další ráno"
+    },
+    "timingHelp": "Poté, co je objednávka označena jako vyzvednutá nebo doručená. Pozdě v noci se nic neodesílá: počká se do rána.",
+    "limits": "Každého zákazníka požádáme nejvýše jednou za 60 dní, nikdy u zrušených nebo refundovaných objednávek, a odběr si může kdykoli odhlásit.",
+    "saveFailed": "Uložení se nezdařilo. Zkuste to prosím znovu."
   }
 }

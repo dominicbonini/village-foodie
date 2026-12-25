@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Política de privadesa
 
 **Última actualització:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ El food truck decideix quant de temps conserva les teves dades i com es posa en 
 **Notes sobre al·lèrgies i dieta.** Les transmetem al food truck juntament amb la comanda i no les utilitzem per a res més. Les eliminem, juntament amb el teu nom i les teves dades de contacte, 12 mesos després de la comanda (consulta l’apartat 7).
 
 **Adreces de lliurament.** Per comprovar si un food truck fa lliuraments on ets, enviem el codi postal o l’adreça que introdueixes — i res més sobre tu — a un servei de cerca: postcodes.io al Regne Unit, Google a la resta de llocs. Només utilitzem la ubicació que retorna per saber si ets dins de l’àrea de lliurament del food truck.
+
+**Sol·licituds de ressenya.** Si un food truck ha activat les sol·licituds de ressenya, t’enviem un correu una sola vegada en nom seu després que la teva comanda s’hagi recollit o lliurat, amb un enllaç per valorar el food truck a Google. Del mateix food truck en reps com a màxim un cada 60 dies, i et pots donar de baixa amb un sol toc. És el food truck qui decideix enviar-los; nosaltres els enviem per ell. Per respectar el límit de 60 dies i la teva baixa, conservem una versió xifrada de la teva adreça de correu electrònic, no l’adreça en si.
 
 **Informació sobre al·lèrgens.** Quan un food truck publica informació sobre al·lèrgens, mostrem el que el food truck ha confirmat. No ho verifiquem pel nostre compte. Si tens una al·lèrgia greu, digues-ho sempre directament al food truck.
 

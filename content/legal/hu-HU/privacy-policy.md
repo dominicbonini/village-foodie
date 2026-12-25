@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Adatvédelmi tájékoztató
 
 **Utolsó frissítés:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ A food truck dönti el, mennyi ideig őrzi meg az Ön adatait, és hogyan veszi 
 **Allergiával és étrenddel kapcsolatos megjegyzések.** Ezeket a rendelésével együtt továbbítjuk a food trucknak, és semmi másra nem használjuk. A nevével és elérhetőségeivel együtt a rendelést követő 12 hónap elteltével eltávolítjuk őket (lásd a 7. pontot).
 
 **Kiszállítási címek.** Annak ellenőrzéséhez, hogy egy food truck kiszállít-e Önhöz, az Ön által megadott irányítószámot vagy címet — és semmi mást Önről — elküldjük egy keresőszolgáltatásnak: az Egyesült Királyságban a postcodes.io-nak, máshol a Google-nek. Az általa visszaadott helyet kizárólag annak megállapítására használjuk, hogy Ön a food truck kiszállítási területén belül van-e.
+
+**Értékeléskérések.** Ha egy food truck bekapcsolta az értékeléskéréseket, a nevében egyszer küldünk Önnek e-mailt, miután a rendelését átvette vagy kiszállították, egy linkkel, amellyel értékelheti a food truckot a Google-on. Ugyanattól a food trucktól legfeljebb 60 naponta egyet kap, és egyetlen koppintással leiratkozhat. Ezek küldéséről a food truck dönt; mi küldjük el őket helyette. A 60 napos korlát és az Ön leiratkozásának betartásához az e-mail-címének egy olvashatatlanná alakított változatát őrizzük meg, nem magát a címet.
 
 **Allergénekkel kapcsolatos információk.** Ahol egy food truck allergénekkel kapcsolatos információt tesz közzé, azt jelenítjük meg, amit a food truck megerősített. Ezt nem ellenőrizzük önállóan. Súlyos allergiáról mindig közvetlenül tájékoztassa a food truckot.
 

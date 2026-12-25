@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Privātuma politika
 
 **Pēdējoreiz atjaunināts:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Busiņš nosaka, cik ilgi glabāt jūsu datus un kā ar jums sazināties pēc ta
 **Piezīmes par alerģijām un uzturu.** Mēs tās kopā ar jūsu pasūtījumu nododam busiņam un neizmantojam nekam citam. Mēs tās kopā ar jūsu vārdu un kontaktinformāciju dzēšam 12 mēnešus pēc pasūtījuma (skatiet 7. sadaļu).
 
 **Piegādes adreses.** Lai pārbaudītu, vai busiņš piegādā līdz jums, mēs nosūtām jūsu ievadīto pasta indeksu vai adresi — un neko citu par jums — meklēšanas pakalpojumam: Apvienotajā Karalistē uz postcodes.io, citur uz Google. Tā atgriezto atrašanās vietu mēs izmantojam tikai, lai noteiktu, vai atrodaties busiņa piegādes zonā.
+
+**Atsauksmju pieprasījumi.** Ja busiņš ir ieslēdzis atsauksmju pieprasījumus, pēc tam, kad jūsu pasūtījums ir saņemts vai piegādāts, mēs tā vārdā vienu reizi nosūtām jums e-pastu ar saiti, lai novērtētu busiņu Google. No viena un tā paša busiņa jūs saņemsiet ne vairāk kā vienu šādu e-pastu 60 dienās, un atrakstīties varat ar vienu pieskārienu. Par šo e-pastu sūtīšanu lemj busiņš; mēs tos sūtām tā vietā. Lai ievērotu 60 dienu ierobežojumu un jūsu atrakstīšanos, mēs glabājam jūsu e-pasta adreses kodētu versiju, nevis pašu adresi.
 
 **Informācija par alergēniem.** Ja busiņš publicē informāciju par alergēniem, mēs parādām to, ko busiņš ir apstiprinājis. Mēs to neatkarīgi nepārbaudām. Par nopietnu alerģiju vienmēr pastāstiet tieši busiņam.
 

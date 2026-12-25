@@ -1,16 +1,17 @@
 {
   "subject": "你在 {truck} 的訂單感覺如何？",
-  "heading": "多謝你向 {truck} 落單",
-  "body": "如你能在 Google 留下真實評價，{truck} 將不勝感激。只需一分鐘，還能幫助更多人找到這架美食車。",
+  "heading": "多謝你向 {truck} 落單！",
+  "body": "我們很想聽聽你的意見。如你有一點時間，可以在 Google 為我們留下真實評價。",
   "button": "在 Google 留下評價",
   "linkText": "在 Google 留下評價：{url}",
-  "from": "此電郵由 {truck} 透過 HatchGrab 發送，因為你曾向他們落單。",
-  "unsubscribeLead": "不想再收到 {truck} 的評價邀請？",
-  "unsubscribeLink": "取消訂閱",
-  "unsubscribeText": "取消訂閱：{url}",
+  "signoff": "多謝，",
+  "footerOrdered": "你於 {date} 向 {truck} 落單。",
+  "footerSentBy": "由 HatchGrab 代 {truck} 發送。",
+  "unsubscribeLink": "取消訂閱這架美食車的評價邀請電郵。",
+  "unsubscribeText": "取消訂閱這架美食車的評價邀請電郵：{url}",
   "unsubscribed": {
     "title": "你已取消訂閱",
-    "body": "{truck} 不會再向你發送評價邀請。",
+    "body": "你不會再收到 {truck} 的評價邀請電郵。",
     "invalid": "這條取消訂閱連結無效。"
   }
 }

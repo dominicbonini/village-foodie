@@ -1,4 +1,4 @@
-<!-- translation-of: privacy-policy.md sha256:e0cf4365541e32dd610b85a5077aa8d9eab6d8b9f6a8a537840ec13cc915c9f4 -->
+<!-- translation-of: privacy-policy.md sha256:d5caecf389449af382c71a2d3d6fb2bdf4d50b6ffcfa7ced29537f08187a07f5 -->
 # Politika e privatësisë
 
 **Përditësuar së fundi:** {{LAST_UPDATED}}
@@ -87,6 +87,8 @@ Food truck-u vendos sa kohë t’i mbajë të dhënat tuaja dhe si t’ju kontak
 **Shënimet për alergji dhe dietë.** Ia kalojmë food truck-ut bashkë me porosinë tuaj dhe nuk i përdorim për asgjë tjetër. I heqim, bashkë me emrin dhe të dhënat tuaja të kontaktit, 12 muaj pas porosisë (shihni seksionin 7).
 
 **Adresat e dërgesave.** Për të kontrolluar nëse një food truck bën dërgesa te ju, ne e dërgojmë kodin postar ose adresën që vendosni — dhe asgjë tjetër për ju — te një shërbim kërkimi: postcodes.io në Mbretërinë e Bashkuar, Google në vende të tjera. Ne e përdorim vendndodhjen që ai kthen vetëm për të përcaktuar nëse ndodheni brenda zonës së dërgesave të food truck-ut.
+
+**Kërkesat për vlerësim.** Nëse një food truck ka aktivizuar kërkesat për vlerësim, ne ju dërgojmë një herë një email në emër të tij pasi porosia juaj të jetë marrë ose dorëzuar, me një lidhje për të vlerësuar food truck-un në Google. Nga i njëjti food truck merrni të shumtën një në 60 ditë dhe mund të çregjistroheni me një prekje. Food truck-u vendos t’i dërgojë këto; ne i dërgojmë për të. Për të respektuar kufirin prej 60 ditësh dhe çregjistrimin tuaj, mbajmë një version të koduar të adresës suaj të email-it, jo vetë adresën.
 
 **Informacioni për alergjenët.** Kur një food truck publikon informacion për alergjenët, ne shfaqim atë që ka konfirmuar food truck-u. Ne nuk e verifikojmë në mënyrë të pavarur. Për një alergji të rëndë, tregojini gjithmonë drejtpërdrejt food truck-ut.
 
