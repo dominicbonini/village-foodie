@@ -4699,6 +4699,7 @@
         "sage": "Sage’da avval “HatchGrab daily sales” nomli mijoz yarating va unga HATCHGRAB havolasini bering. Soʻng faylni Savdo › Tezkor yozuvlar boʻlimida import qiling."
       },
       "downloaded": "{n, plural, one {# kun yuklab olindi} other {# kun yuklab olindi}}",
+      "noSales": "Bu sanalarda sotuv yoʻq.",
       "err": {
         "noDays": "Bu sanalarda hali yakunlangan savdo kuni yoʻq.",
         "tooLong": "Bir martada koʻpi bilan bir yillik davrni tanlang.",

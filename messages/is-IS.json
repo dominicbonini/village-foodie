@@ -4699,6 +4699,7 @@
         "sage": "Í Sage stofnar þú fyrst viðskiptavin sem heitir „HatchGrab daily sales“ með tilvísuninni HATCHGRAB. Flyttu síðan skrána inn undir Sala › Flýtifærslur."
       },
       "downloaded": "{n, plural, one {# dagur sóttur} other {# dagar sóttir}}",
+      "noSales": "Engin sala á þessu tímabili.",
       "err": {
         "noDays": "Engir lokaðir söludagar á þessu tímabili enn.",
         "tooLong": "Veldu eitt ár eða minna í einu.",

@@ -4699,6 +4699,7 @@
         "sage": "Dalam Sage, cipta dahulu pelanggan bernama “HatchGrab daily sales” dengan rujukan HATCHGRAB. Kemudian import fail di bawah Jualan › Entri pantas."
       },
       "downloaded": "{n, plural, other {# hari dimuat turun}}",
+      "noSales": "Tiada jualan pada tarikh ini.",
       "err": {
         "noDays": "Belum ada hari berniaga yang selesai dalam tarikh ini.",
         "tooLong": "Pilih tempoh setahun atau kurang pada satu masa.",

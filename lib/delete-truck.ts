@@ -17,6 +17,7 @@
 // limping on and surfacing a confusing FK error from a later one.
 
 import { deleteTruckPaperwork } from '@/lib/paperwork/store'
+import { revokeAndRemoveConnections } from '@/lib/accounting/revoke'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export class DeleteTruckError extends Error {
@@ -76,6 +77,11 @@ export async function deleteTruckCascade(
   // with the truck (on delete cascade), the files would not — so Paperwork's files, rows and links are removed first.
   try { await deleteTruckPaperwork(supabase, [truckId]) }
   catch (e) { throw new DeleteTruckError('paperwork', truckId, e instanceof Error ? e.message : String(e)) }
+
+  // accounting-1 review (25 December 2026): a Xero / QuickBooks connection is revoked AT THE PROGRAM before its row goes (the row would
+  // cascade with the truck, the program would keep the grant). Same call as Settings › Accounting "Disconnect"; it never throws — a
+  // failed revoke is logged and the deletion carries on. The day summaries and documents cascade with the truck as before.
+  await revokeAndRemoveConnections(supabase, [truckId])
 
   const { error: truckErr } = await supabase.from('trucks').delete().eq('id', truckId)
   if (truckErr) throw new DeleteTruckError('trucks', truckId, truckErr.message)

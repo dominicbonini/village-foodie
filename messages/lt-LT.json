@@ -4699,6 +4699,7 @@
         "sage": "Sage pirmiausia sukurkite klientą „HatchGrab daily sales“ su nuoroda HATCHGRAB. Tada importuokite failą skiltyje Pardavimai › Greiti įrašai."
       },
       "downloaded": "{n, plural, one {Atsisiųsta # diena} few {Atsisiųstos # dienos} many {Atsisiųsta # dienos} other {Atsisiųsta # dienų}}",
+      "noSales": "Šiomis dienomis pardavimų nėra.",
       "err": {
         "noDays": "Šiomis datomis dar nėra baigtų prekybos dienų.",
         "tooLong": "Vienu metu pasirinkite ne daugiau kaip metus.",

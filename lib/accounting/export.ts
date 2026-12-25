@@ -4,7 +4,7 @@
 // orders goes in an adjustment on its own day, exactly as for the direct connection.
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { closeDays, type TruckBooks } from '@/lib/accounting/close'
+import { closeDays, hasSalesIn, type TruckBooks } from '@/lib/accounting/close'
 import { supabaseCloseStore } from '@/lib/accounting/store'
 import { accountantFile, quickBooksFile, sageFileSafe, xeroFile, QB_MAX_DAYS, type FileFormat, type FileWords, type DateOrder } from '@/lib/accounting/files'
 import { quickBooksCoding, sageLedger, xeroCoding, type Mapping } from '@/lib/accounting/coding'
@@ -48,9 +48,15 @@ export function fileWords(locale: string, fmt: { currency: string; locale: strin
   }
 }
 
-/** Which buttons the screen shows. */
-export async function accountingOffer(truck: TruckRow): Promise<{ quickbooks: boolean; sage: boolean }> {
-  return { quickbooks: !quickBooksHidden(truck, (await loadChargeRules(truck as never)).taxRateMilli), sage: sageOffered(truck) }
+/** Which buttons the screen shows — and, given a range, whether it has any sales (accounting-1 review: "No sales in these dates." instead
+ *  of the buttons when not). A range the files would refuse anyway (malformed, back to front, over a year) answers hasSales: true, so the
+ *  buttons stay and the download explains the refusal. Nothing is closed by asking. */
+export async function accountingOffer(db: SupabaseClient, truck: TruckRow, from?: string, to?: string): Promise<{ quickbooks: boolean; sage: boolean; hasSales?: boolean }> {
+  const offer = { quickbooks: !quickBooksHidden(truck, (await loadChargeRules(truck as never)).taxRateMilli), sage: sageOffered(truck) }
+  if (from === undefined || to === undefined) return offer
+  const ymd = /^\d{4}-\d{2}-\d{2}$/
+  if (!ymd.test(from) || !ymd.test(to) || from > to || addDays(from, MAX_FILE_DAYS) <= to) return { ...offer, hasSales: true }
+  return { ...offer, hasSales: await hasSalesIn(supabaseCloseStore(db), await truckBooks(truck), from, to) }
 }
 
 export type FileAnswer =

@@ -204,6 +204,7 @@
       "sage": "V Sage najprv vytvorte zákazníka „HatchGrab daily sales“ s referenciou HATCHGRAB. Potom súbor importujte v Predaj › Rýchle záznamy."
     },
     "downloaded": "{n, plural, one {Stiahnutý # deň} few {Stiahnuté # dni} many {Stiahnutých # dňa} other {Stiahnutých # dní}}",
+    "noSales": "V tomto období nie sú žiadne predaje.",
     "err": {
       "noDays": "V tomto období zatiaľ nie sú žiadne uzavreté predajné dni.",
       "tooLong": "Vyberte naraz najviac jeden rok.",

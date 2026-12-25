@@ -204,6 +204,7 @@
       "sage": "A Sage, primer crea un client anomenat «HatchGrab daily sales» amb la referència HATCHGRAB. Després importa el fitxer a Vendes › Entrades ràpides."
     },
     "downloaded": "{n, plural, one {# dia baixat} other {# dies baixats}}",
+    "noSales": "No hi ha vendes en aquestes dates.",
     "err": {
       "noDays": "Encara no hi ha dies de venda acabats en aquestes dates.",
       "tooLong": "Tria un any com a màxim cada vegada.",

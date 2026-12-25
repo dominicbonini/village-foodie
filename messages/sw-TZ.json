@@ -4699,6 +4699,7 @@
         "sage": "Kwenye Sage, kwanza unda mteja anayeitwa “HatchGrab daily sales” mwenye kumbukumbu HATCHGRAB. Kisha ingiza faili chini ya Sales › Quick entries."
       },
       "downloaded": "{n, plural, one {Siku # imepakuliwa} other {Siku # zimepakuliwa}}",
+      "noSales": "Hakuna mauzo katika tarehe hizi.",
       "err": {
         "noDays": "Bado hakuna siku za biashara zilizokamilika katika tarehe hizi.",
         "tooLong": "Chagua mwaka mmoja au chini kwa wakati mmoja.",

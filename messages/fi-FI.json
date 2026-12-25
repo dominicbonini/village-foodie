@@ -4699,6 +4699,7 @@
         "sage": "Luo Sagessa ensin asiakas nimeltä ”HatchGrab daily sales”, viitteenä HATCHGRAB. Tuo sitten tiedosto kohdassa Myynti › Pikakirjaukset."
       },
       "downloaded": "{n, plural, one {Ladattu # päivä} other {Ladattu # päivää}}",
+      "noSales": "Ei myyntiä näinä päivinä.",
       "err": {
         "noDays": "Näillä päivämäärillä ei ole vielä päättyneitä myyntipäiviä.",
         "tooLong": "Valitse enintään vuosi kerrallaan.",

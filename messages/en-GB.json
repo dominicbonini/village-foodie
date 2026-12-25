@@ -4697,6 +4697,7 @@
         "sage": "In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries."
       },
       "downloaded": "{n, plural, one {Downloaded # day} other {Downloaded # days}}",
+      "noSales": "No sales in these dates.",
       "err": {
         "noDays": "No finished trading days in these dates yet.",
         "tooLong": "Choose a year or less at a time.",

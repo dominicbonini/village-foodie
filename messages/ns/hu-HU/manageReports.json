@@ -204,6 +204,7 @@
       "sage": "A Sage-ben először hozzon létre egy „HatchGrab daily sales” nevű vevőt HATCHGRAB hivatkozással. Ezután importálja a fájlt itt: Értékesítés › Gyors bejegyzések."
     },
     "downloaded": "{n, plural, one {# nap letöltve} other {# nap letöltve}}",
+    "noSales": "Ebben az időszakban nincs eladás.",
     "err": {
       "noDays": "Ebben az időszakban még nincs lezárt értékesítési nap.",
       "tooLong": "Egyszerre legfeljebb egy évet válasszon.",

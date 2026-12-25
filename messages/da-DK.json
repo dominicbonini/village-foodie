@@ -4699,6 +4699,7 @@
         "sage": "I Sage skal du først oprette en kunde ved navn »HatchGrab daily sales« med referencen HATCHGRAB. Importér derefter filen under Salg › Hurtige posteringer."
       },
       "downloaded": "{n, plural, one {# dag downloadet} other {# dage downloadet}}",
+      "noSales": "Intet salg i denne periode.",
       "err": {
         "noDays": "Ingen afsluttede salgsdage i denne periode endnu.",
         "tooLong": "Vælg højst et år ad gangen.",

@@ -4699,6 +4699,7 @@
         "sage": "Sage’de önce HATCHGRAB referanslı “HatchGrab daily sales” adlı bir müşteri oluşturun. Ardından dosyayı Satışlar › Hızlı girişler bölümünden içe aktarın."
       },
       "downloaded": "{n, plural, one {# gün indirildi} other {# gün indirildi}}",
+      "noSales": "Bu tarihlerde satış yok.",
       "err": {
         "noDays": "Bu tarihlerde henüz tamamlanmış satış günü yok.",
         "tooLong": "Bir seferde en fazla bir yıl seçin.",

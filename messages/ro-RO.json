@@ -4699,6 +4699,7 @@
         "sage": "În Sage, creați mai întâi un client numit „HatchGrab daily sales” cu referința HATCHGRAB. Apoi importați fișierul din Vânzări › Înregistrări rapide."
       },
       "downloaded": "{n, plural, one {# zi descărcată} few {# zile descărcate} other {# de zile descărcate}}",
+      "noSales": "Nu există vânzări în această perioadă.",
       "err": {
         "noDays": "Încă nu există zile de vânzare încheiate în acest interval.",
         "tooLong": "Alegeți cel mult un an o dată.",

@@ -4699,6 +4699,7 @@
         "sage": "V programu Sage najprej ustvarite stranko »HatchGrab daily sales« s sklicem HATCHGRAB. Nato datoteko uvozite v Prodaja › Hitri vnosi."
       },
       "downloaded": "{n, plural, one {Prenesen # dan} two {Prenesena # dneva} few {Preneseni # dnevi} other {Prenesenih # dni}}",
+      "noSales": "V tem obdobju ni prodaje.",
       "err": {
         "noDays": "V tem obdobju še ni zaključenih prodajnih dni.",
         "tooLong": "Izberite največ eno leto naenkrat.",

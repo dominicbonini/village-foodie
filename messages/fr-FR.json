@@ -4699,6 +4699,7 @@
         "sage": "Dans Sage, créez d’abord un client nommé « HatchGrab daily sales » avec la référence HATCHGRAB. Importez ensuite le fichier dans Ventes › Saisies rapides."
       },
       "downloaded": "{n, plural, one {# jour téléchargé} other {# jours téléchargés}}",
+      "noSales": "Aucune vente sur ces dates.",
       "err": {
         "noDays": "Aucune journée de vente terminée sur ces dates pour l’instant.",
         "tooLong": "Choisissez une période d’un an maximum.",

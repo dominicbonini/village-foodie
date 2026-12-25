@@ -67,10 +67,10 @@ export function supabaseCloseStore(db: SupabaseClient): CloseStore {
       return [...new Set(rows.map(r => r.order_key))]
     },
     async events(truckId, from, to) {
-      const rows = await paged<Record<string, unknown>>(() => db.from('truck_events').select('id, event_date, start_time, end_time, venue_name, status')
+      const rows = await paged<Record<string, unknown>>(() => db.from('truck_events').select('id, event_date, start_time, end_time, venue_name, status, auto_close')
         .eq('truck_id', truckId).gte('event_date', from).lte('event_date', to).order('event_date').order('id') as unknown as Q)
       return rows.map(r => ({ id: String(r.id), event_date: String(r.event_date), start_time: (r.start_time as string) ?? null, end_time: (r.end_time as string) ?? null,
-        name: String(r.venue_name ?? ''), status: (r.status as string) ?? null })) as AccEvent[]
+        name: String(r.venue_name ?? ''), status: (r.status as string) ?? null, auto_close: typeof r.auto_close === 'boolean' ? r.auto_close : null })) as AccEvent[]
     },
     async closedDays(truckId, book, from, to) {
       const rows = await paged<{ trading_day: string; summary: DaySummary }>(() => db.from('accounting_days').select('trading_day, summary').eq('truck_id', truckId)

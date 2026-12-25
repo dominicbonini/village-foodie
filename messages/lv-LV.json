@@ -4699,6 +4699,7 @@
         "sage": "Sage vispirms izveidojiet klientu ar nosaukumu “HatchGrab daily sales” un atsauci HATCHGRAB. Pēc tam importējiet failu sadaļā Pārdošana › Ātrie ieraksti."
       },
       "downloaded": "{n, plural, zero {Lejupielādētas # dienas} one {Lejupielādēta # diena} other {Lejupielādētas # dienas}}",
+      "noSales": "Šajos datumos nav pārdošanas.",
       "err": {
         "noDays": "Šajos datumos vēl nav pabeigtu tirdzniecības dienu.",
         "tooLong": "Izvēlieties ne vairāk kā gadu vienlaikus.",

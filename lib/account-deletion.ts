@@ -37,6 +37,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { deleteTruckPaperwork } from '@/lib/paperwork/store'
 import { deleteTruckLoyalty } from '@/lib/loyalty/retention'
+import { revokeAndRemoveConnections } from '@/lib/accounting/revoke'   // accounting-1 review: step 3d
 import { notesPatch } from '@/lib/order-retention'   // france-privacy-1: the notes are cleared exactly as the 12-month retention clears them
 import { finalArchivesFor, supabaseArchiveStorage } from '@/lib/till/archive'   // till-pack-5: the final archive, FIRST
 import { brevoArchiveMailer } from '@/lib/till/archive-mailer'
@@ -273,6 +274,13 @@ export async function executeAccountDeletion(
   let loyalty = { cards: 0, settings: 0 }
   try { loyalty = await deleteTruckLoyalty(supabase, truckIds) }
   catch (e) { throw new AccountDeletionError('delete_loyalty', e instanceof Error ? e.message : String(e)) }
+
+  // ── 3d. ACCOUNTING CONNECTIONS (accounting-1 review, 25 December 2026) — Xero / QuickBooks ──
+  // 🔴 REVOKED AT THE PROGRAM, THEN REMOVED: the truck row survives (step 4), so the connection would not cascade — the hourly poster
+  // would keep sending a closed account's sales. Same call as Settings › Accounting "Disconnect"; it NEVER throws: a failed revoke is
+  // logged and the deletion carries on. The day summaries and documents stay — they are accounting records with no customer data,
+  // kept like order_payments.
+  await revokeAndRemoveConnections(supabase, truckIds)
 
   // ── 4. TRUCK CONTACT DETAILS — personal data on a retained row ───────────────────────────────────
   // 🔴 THE TRUCK ROW IS RETAINED, because order_payments.truck_id references it with ON DELETE CASCADE:

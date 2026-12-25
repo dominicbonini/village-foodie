@@ -4699,6 +4699,7 @@
         "sage": "በSage ውስጥ መጀመሪያ «HatchGrab daily sales» የሚባል ደንበኛ በHATCHGRAB ማጣቀሻ ይፍጠሩ። ከዚያ ፋይሉን በSales › Quick entries ስር ያስመጡ።"
       },
       "downloaded": "{n, plural, one {# ቀን ወርዷል} other {# ቀናት ወርደዋል}}",
+      "noSales": "በእነዚህ ቀናት ምንም ሽያጭ የለም።",
       "err": {
         "noDays": "በእነዚህ ቀናት ውስጥ እስካሁን የተጠናቀቀ የሽያጭ ቀን የለም።",
         "tooLong": "በአንድ ጊዜ አንድ ዓመት ወይም ከዚያ ያነሰ ይምረጡ።",

@@ -83,7 +83,9 @@ export const xero: Provider = {
   },
   refresh: (http, client, refreshToken, now) => tokenCall(http, client, { grant_type: 'refresh_token', refresh_token: refreshToken }, now),
   async revoke(http, client, refreshToken) {
-    await call(http, 'https://identity.xero.com/connect/revocation', { method: 'POST', headers: { authorization: basic(client), 'content-type': 'application/x-www-form-urlencoded' }, body: form({ token: refreshToken }) }).catch(() => null)
+    const r = await call(http, 'https://identity.xero.com/connect/revocation', { method: 'POST', headers: { authorization: basic(client), 'content-type': 'application/x-www-form-urlencoded' }, body: form({ token: refreshToken }) })
+    // accounting-1 review: a refused revoke THROWS, so Disconnect and the deletions can log it (lib/accounting/revoke.ts never lets it block)
+    if (r.status >= 400) throw new ProviderError('rejected', `revoke refused (${r.status})`)
   },
   async chart(ctx): Promise<Chart> {
     const a = await api(ctx, 'GET', '/Accounts')

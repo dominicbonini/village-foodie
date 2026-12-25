@@ -204,6 +204,7 @@
       "sage": "Sage-də əvvəlcə “HatchGrab daily sales” adlı müştəri yaradın və ona HATCHGRAB istinadını verin. Sonra faylı Satışlar › Sürətli qeydlər bölməsində idxal edin."
     },
     "downloaded": "{n, plural, one {# gün yükləndi} other {# gün yükləndi}}",
+    "noSales": "Bu tarixlərdə satış yoxdur.",
     "err": {
       "noDays": "Bu tarixlərdə hələ başa çatmış iş günü yoxdur.",
       "tooLong": "Bir dəfəyə ən çoxu bir illik dövr seçin.",

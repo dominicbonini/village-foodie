@@ -4699,6 +4699,7 @@
         "sage": "Legen Sie in Sage zuerst einen Kunden „HatchGrab daily sales“ mit der Referenz HATCHGRAB an. Importieren Sie die Datei dann unter Verkauf › Schnellerfassung."
       },
       "downloaded": "{n, plural, one {# Tag heruntergeladen} other {# Tage heruntergeladen}}",
+      "noSales": "Keine Verkäufe in diesem Zeitraum.",
       "err": {
         "noDays": "In diesem Zeitraum gibt es noch keine abgeschlossenen Verkaufstage.",
         "tooLong": "Wählen Sie höchstens ein Jahr auf einmal.",

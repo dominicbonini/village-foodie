@@ -119,3 +119,28 @@ export async function closeDays(store: CloseStore, truck: TruckBooks, from: stri
   }
   return [...existing.values()].sort((a, b) => a.trading_day.localeCompare(b.trading_day))
 }
+
+/** accounting-1 review: are there sales to put in a file for [from, to]? Reports shows "No sales in these dates." instead of the buttons
+ *  when not. The files' own rule, without closing anything: a day already closed with an invoice or credit note in it; an order whose
+ *  share falls on one of these trading days with something in it (a free-dish-only order at 0 is not a sale); or a refund or edit made
+ *  on one of these days to an order already accounted on an earlier day (its credit note goes on that day). */
+export async function hasSalesIn(store: CloseStore, truck: TruckBooks, from: string, to: string, book = ''): Promise<boolean> {
+  const tz = truck.timeZone
+  const closed = await store.closedDays(truck.id, book, from, to)
+  if (closed.some(d => (d.summary.sales?.totalMinor ?? 0) !== 0 || (d.summary.adjustment?.totalMinor ?? 0) !== 0)) return true
+  const closedSet = new Set(closed.map(d => d.trading_day))
+  const own = (await store.ordersByEventDate(truck.id, addDays(from, -1), addDays(to, 1))).filter(o => !o.currency || o.currency === truck.currency)
+  if (own.length) {
+    const payments = await store.paymentsFor(truck.id, own.map(o => o.order_key))
+    const payBy = new Map<string, AccPayment[]>()
+    for (const p of payments) { const l = payBy.get(p.order_key) ?? []; l.push(p); payBy.set(p.order_key, l) }
+    for (const o of own) {
+      const s = orderShare({ order: o, payments: payBy.get(o.order_key) ?? [], rule: truck.rule, timeZone: tz, currency: truck.currency })
+      if (s && s.day >= from && s.day <= to && !closedSet.has(s.day) && s.grossMinor !== 0) return true
+    }
+  }
+  const winFrom = dayStart(from, tz), winTo = dayStart(addDays(to, 1), tz)
+  const keys = new Set([...(await store.ordersUpdatedBetween(truck.id, winFrom, winTo)).map(o => o.order_key), ...(await store.paymentOrderKeysBetween(truck.id, winFrom, winTo))])
+  if (!keys.size) return false
+  return (await store.snapshots([...keys])).some(s => s.trading_day < from)
+}

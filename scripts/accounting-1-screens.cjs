@@ -93,13 +93,14 @@ const api = async (action, body) => {
   if (action === 'accounting_send_now') return { ok: true, result: { sent: ['HG-20261201-SALES'], drafted: [] } }
   if (action === 'accounting_create_accounts') return { ok: true, created: ['Walk-up takings'] }
   if (action === 'get_accounting_file') {
-    if (body.format === 'offer') return q.get('country') === 'US' ? { quickbooks: false, sage: false } : { quickbooks: true, sage: true }
+    if (body.format === 'offer') return { ...(q.get('country') === 'US' ? { quickbooks: false, sage: false } : { quickbooks: true, sage: true }), ...(q.get('empty') ? { hasSales: false } : body.from ? { hasSales: true } : {}) }
     return { ok: true, filename: 'hatchgrab-' + body.format + '-' + body.from + '-to-' + body.to + '.csv', csv: 'a,b\\n1,2\\n', days: 3, note: body.format === 'accountant' ? null : body.format }
   }
   if (action === 'get_vans') return { vans: [] }
   if (action === 'get_recent_events') return { events: [] }
   if (action === 'get_accounts_settings') return { ok: true, taxYearStart: { month: 4, day: 6 } }
-  if (action === 'get_report') return { ok: true, report }
+  // accounting-1 review: a period with no orders at all (the accountant card is absent; the download block stands in its own card)
+  if (action === 'get_report') return { ok: true, report: q.get('empty') ? { ...report, totalOrders: 0, orders: [], topItems: [], accounts: { ...report.accounts, rows: [] } } : report }
   return {}
 }
 const ev = { id: 'ev-a', venue_name: 'Market Square', town: 'Ely', van_id: null, event_date: '2026-12-01' }
@@ -273,6 +274,17 @@ function geometry(sel) {
         const btns = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-download]')].map(b => b.textContent.trim()))
         t(`${W} reports (US with sales tax): no QuickBooks, no Sage; the line "QuickBooks can't import invoices when sales tax is set up…"`, btns.join('|') === '⬇ Xero|⬇ For your accountant' && txt.includes("QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings."), btns)
         await shot(page, '9-reports-us', '[data-accounting-downloads]')
+        await ctx.close()
+      }
+      {
+        // accounting-1 review (6c): no orders in the period → the block in its own card; no sales in its dates → the sentence, no buttons
+        const { ctx, page, errors } = await open('view=reports&empty=1', '[data-accounting-no-sales]')
+        await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
+        const txt = await check(page, 'reports no sales', '[data-accounting-standalone]')
+        t(`${W} reports, no orders: the accountant card is absent, the download block stands in its own card`, (await page.locator('[data-accounts]').count()) === 0 && (await page.locator('[data-accounting-standalone][data-accounting-downloads]').count()) === 1)
+        t(`${W} reports, no sales: "No sales in these dates." instead of the buttons; the dates stay to pick others`, txt.includes('No sales in these dates.') && (await page.locator('[data-accounting-download]').count()) === 0 && (await page.locator('[data-accounting-from]').count()) === 1 && (await page.locator('[data-accounting-to]').count()) === 1)
+        t(`${W} reports, no sales: no page error`, !errors.length, errors.join(' / '))
+        await shot(page, '10-reports-no-sales', '[data-accounting-standalone]')
         await ctx.close()
       }
     }

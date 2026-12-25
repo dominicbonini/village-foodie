@@ -15915,6 +15915,12 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
       {filterMode === 'event' && !reportEventId && !reportLoaded && (
         <p className="text-sm text-slate-400 text-center py-10">{t('empty.selectEvent')}</p>
       )}
+      {/* accounting-1 review: "Download for your accounting software" stays when the accountant card doesn't show (no orders in the
+          period) — in its own card, with its own dates; "No sales in these dates." when they have none. For staff the server refuses its
+          offer and it renders nothing, as the card isn't sent to them. */}
+      {reportLoaded && !(orders.length > 0 && accounts && accountRowsInScope.length > 0) && (
+        <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} standalone />
+      )}
 
       {orders.length > 0 && (
         <>

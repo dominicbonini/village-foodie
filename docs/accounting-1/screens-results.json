@@ -1,5 +1,5 @@
 {
- "pass": 98,
+ "pass": 108,
  "fail": 0,
  "results": [
   {
@@ -199,6 +199,26 @@
    "ok": true
   },
   {
+   "name": "390 reports no sales: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 reports no sales: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 reports, no orders: the accountant card is absent, the download block stands in its own card",
+   "ok": true
+  },
+  {
+   "name": "390 reports, no sales: \"No sales in these dates.\" instead of the buttons; the dates stay to pick others",
+   "ok": true
+  },
+  {
+   "name": "390 reports, no sales: no page error",
+   "ok": true
+  },
+  {
    "name": "1280 not connected: nothing sticks out of the section or the screen",
    "ok": true
   },
@@ -392,6 +412,26 @@
   },
   {
    "name": "1280 reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
+   "ok": true
+  },
+  {
+   "name": "1280 reports no sales: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 reports no sales: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 reports, no orders: the accountant card is absent, the download block stands in its own card",
+   "ok": true
+  },
+  {
+   "name": "1280 reports, no sales: \"No sales in these dates.\" instead of the buttons; the dates stay to pick others",
+   "ok": true
+  },
+  {
+   "name": "1280 reports, no sales: no page error",
    "ok": true
   }
  ]

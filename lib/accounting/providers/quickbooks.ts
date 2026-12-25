@@ -95,7 +95,9 @@ export const quickbooks: Provider = {
   },
   refresh: (http, client, refreshToken, now) => tokenCall(http, client, { grant_type: 'refresh_token', refresh_token: refreshToken }, now),
   async revoke(http, client, refreshToken) {
-    await call(http, 'https://developer.api.intuit.com/v2/oauth2/tokens/revoke', { method: 'POST', headers: { authorization: basic(client), 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ token: refreshToken }) }).catch(() => null)
+    const r = await call(http, 'https://developer.api.intuit.com/v2/oauth2/tokens/revoke', { method: 'POST', headers: { authorization: basic(client), 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ token: refreshToken }) })
+    // accounting-1 review: a refused revoke THROWS, so Disconnect and the deletions can log it (lib/accounting/revoke.ts never lets it block)
+    if (r.status >= 400) throw new ProviderError('rejected', `revoke refused (${r.status})`)
   },
   async chart(ctx): Promise<Chart> {
     const acc = ((await query(ctx, 'select * from Account maxresults 1000')).Account ?? []) as Record<string, unknown>[]

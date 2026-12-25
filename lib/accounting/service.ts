@@ -19,6 +19,7 @@ import { ACCOUNT_ROWS, CREATED, PAYMENT_ROWS, choicesFor, defaultMapping, taxCho
 import type { Mapping, MappedRef } from '@/lib/accounting/coding'
 import { addDays, tradingDayOf, type DaySummary, type Line } from '@/lib/accounting/model'
 import { composeAccountingFailureEmail } from '@/lib/accounting/email'
+import { revokeAndRemoveConnections } from '@/lib/accounting/revoke'
 import { sendConfirmationEmail } from '@/lib/email'
 import { isDemoIdentifier } from '@/lib/demo'
 import { formatMinor } from '@/lib/money-format'
@@ -298,12 +299,8 @@ export async function sendNow(db: SupabaseClient, truck: Truck): Promise<{ ok: t
 
 /** Disconnect: the program is asked to drop the tokens, then the connection row goes (tokens with it). Days already sent stay. */
 export async function disconnect(db: SupabaseClient, truck: Truck): Promise<{ ok: true }> {
-  const store = supabasePostStore(db)
-  const conn = await store.connection(truck.id)
-  if (conn?.refresh_token_enc && providerConfigured(conn.provider)) {
-    try { await providerOf(conn.provider).revoke(fetch, clientOf(conn.provider), decryptToken(conn.refresh_token_enc)) } catch (e) { console.error('[accounting] revoke at the program failed (tokens deleted here anyway):', e instanceof Error ? e.message : e) }
-  }
-  await db.from('accounting_connections').delete().eq('truck_id', truck.id)
+  // the same call the truck deletions make (lib/accounting/revoke.ts): revoke at the program (a failure is logged), then remove the row
+  await revokeAndRemoveConnections(db, [truck.id])
   return { ok: true }
 }
 

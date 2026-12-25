@@ -4699,6 +4699,7 @@
         "sage": "Sage에서 먼저 참조 코드 HATCHGRAB으로 “HatchGrab daily sales”라는 고객을 만드세요. 그런 다음 판매 › 빠른 입력에서 파일을 가져오세요."
       },
       "downloaded": "{n, plural, other {#일 치 다운로드함}}",
+      "noSales": "이 기간에는 매출이 없습니다.",
       "err": {
         "noDays": "이 기간에는 아직 마감된 영업일이 없습니다.",
         "tooLong": "한 번에 1년 이내로 선택하세요.",

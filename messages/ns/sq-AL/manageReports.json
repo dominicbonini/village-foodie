@@ -204,6 +204,7 @@
       "sage": "Në Sage, fillimisht krijoni një klient me emrin “HatchGrab daily sales” me referencën HATCHGRAB. Pastaj importoni skedarin te Shitjet › Regjistrime të shpejta."
     },
     "downloaded": "{n, plural, one {U shkarkua # ditë} other {U shkarkuan # ditë}}",
+    "noSales": "Nuk ka shitje në këto data.",
     "err": {
       "noDays": "Ende nuk ka ditë shitjesh të përfunduara në këto data.",
       "tooLong": "Zgjidhni deri në një vit njëherësh.",

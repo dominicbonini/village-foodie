@@ -1,7 +1,9 @@
 // scripts/_named-accounting-1.cjs — accounting-1's edits to files that older harnesses compare byte for byte (25 December 2026,
 // docs/accounting-1-report.md), named so those harnesses can take them back EXACTLY: the Manage page (Settings › Accounting section and
-// its jump-bar entry, Reports' "Download for your accounting software"), the Manage route (the six accounting actions, staff and demo
-// refusals), the 'accounting_connection' feature key (lib/features.ts, lib/feature-table.ts) and the hourly cron (vercel.json).
+// its jump-bar entry, Reports' "Download for your accounting software" — also in its own card when the period has no orders), the Manage
+// route (the six accounting actions, staff and demo refusals, the offer's range), the 'accounting_connection' feature key (lib/features.ts,
+// lib/feature-table.ts), the hourly cron (vercel.json) and — the review — the Xero / QuickBooks revoke in both truck deletions
+// (lib/delete-truck.ts, lib/account-deletion.ts).
 // Pairs [now, before] in scripts/fixtures/accounting-1-edits.json give batch-2's 07c2085b text back byte for byte.
 // THE NEWEST LINK: CHAINED FIRST by scripts/_named-loyalty-2.cjs undoCode (newest change first), so every older `_named-*` chain
 // includes it. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
@@ -34,6 +36,7 @@ const NEW_FILES = [
   'lib/accounting/model.ts', 'lib/accounting/close.ts', 'lib/accounting/store.ts', 'lib/accounting/files.ts', 'lib/accounting/coding.ts',
   'lib/accounting/export.ts', 'lib/accounting/offer.ts', 'lib/accounting/config.ts', 'lib/accounting/crypto.ts', 'lib/accounting/mapping.ts',
   'lib/accounting/post.ts', 'lib/accounting/service.ts', 'lib/accounting/email.ts', 'lib/accounting/oauth.ts',
+  'lib/accounting/revoke.ts',
   'lib/accounting/providers/types.ts', 'lib/accounting/providers/xero.ts', 'lib/accounting/providers/quickbooks.ts',
   'lib/i18n/catalog/emailAccounting.ts',
 ]

@@ -204,6 +204,7 @@
       "sage": "Loo Sage’is esmalt klient nimega „HatchGrab daily sales“ viitega HATCHGRAB. Seejärel impordi fail jaotises Müük › Kiirkanded."
     },
     "downloaded": "{n, plural, one {Alla laaditud # päev} other {Alla laaditud # päeva}}",
+    "noSales": "Selles perioodis müüki pole.",
     "err": {
       "noDays": "Nendel kuupäevadel pole veel lõpetatud müügipäevi.",
       "tooLong": "Vali korraga kuni üks aasta.",

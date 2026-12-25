@@ -204,6 +204,7 @@
       "sage": "I Sage skapar du först en kund som heter ”HatchGrab daily sales” med referensen HATCHGRAB. Importera sedan filen under Försäljning › Snabbregistrering."
     },
     "downloaded": "{n, plural, one {# dag nedladdad} other {# dagar nedladdade}}",
+    "noSales": "Ingen försäljning under perioden.",
     "err": {
       "noDays": "Inga avslutade försäljningsdagar under de här datumen än.",
       "tooLong": "Välj högst ett år åt gången.",

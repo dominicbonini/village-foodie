@@ -4699,6 +4699,7 @@
         "sage": "Maak in Sage eerst een klant aan met de naam ‘HatchGrab daily sales’ en de referentie HATCHGRAB. Importeer het bestand daarna via Verkoop › Snelle invoer."
       },
       "downloaded": "{n, plural, one {# dag gedownload} other {# dagen gedownload}}",
+      "noSales": "Geen verkopen in deze periode.",
       "err": {
         "noDays": "Nog geen afgeronde verkoopdagen in deze periode.",
         "tooLong": "Kies maximaal een jaar tegelijk.",

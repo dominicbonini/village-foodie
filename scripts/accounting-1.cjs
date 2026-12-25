@@ -52,6 +52,7 @@ const COUNTRY = {
     "export * as Cfg from '@/lib/accounting/config'",
     "export * as Cr from '@/lib/accounting/crypto'",
     "export * as Offer from '@/lib/accounting/offer'",
+    "export * as Rv from '@/lib/accounting/revoke'",
     "export { xero } from '@/lib/accounting/providers/xero'",
     "export { quickbooks, setQuickBooksBase } from '@/lib/accounting/providers/quickbooks'",
     "export { ProviderError } from '@/lib/accounting/providers/types'",
@@ -69,7 +70,7 @@ const COUNTRY = {
       '@/lib/plans-server': 'export async function getPlanCatalog() { return { plans: [], prices: [], features: [] } }',
     },
   })
-  const { M, C, F, Cod, Mp, P, E, S, Cfg, Cr, Offer } = L
+  const { M, C, F, Cod, Mp, P, E, S, Cfg, Cr, Offer, Rv } = L
 
   // ══ 1 ══
   head('1 · the migrations (20261189 now; 20261190 after the deploy)')
@@ -571,7 +572,8 @@ const COUNTRY = {
     t('the connect route checks owner/manager, the plan and the demo; the callback checks the state AND the nonce cookie', /role === 'staff'/.test(read('lib/accounting/oauth.ts')) && /accounting_connection/.test(read('lib/accounting/oauth.ts')) && /isDemoIdentifier/.test(read('lib/accounting/oauth.ts')) && /nonce !== state\.nonce/.test(read('app/api/accounting/callback/[provider]/route.ts')))
     const vercel = JSON.parse(read('vercel.json'))
     t('the hourly cron is registered (:20)', vercel.crons.some(c => c.path === '/api/cron/accounting-post' && c.schedule === '20 * * * *'))
-    t('Disconnect revokes at the program, then deletes the row (tokens with it); documents stay', /revoke\(fetch/.test(read('lib/accounting/service.ts')) && /from\('accounting_connections'\)\.delete\(\)/.test(read('lib/accounting/service.ts')) && !/from\('accounting_documents'\)\.delete/.test(read('lib/accounting/service.ts')))
+    // accounting-1 review: Disconnect makes the same call as the truck deletions (lib/accounting/revoke.ts) — checked in §15
+    t('Disconnect revokes at the program, then deletes the row (tokens with it); documents stay', /export async function disconnect[\s\S]{0,400}revokeAndRemoveConnections\(db, \[truck\.id\]\)/.test(read('lib/accounting/service.ts')) && /revoke\(deps\.http/.test(read('lib/accounting/revoke.ts')) && /from\('accounting_connections'\)\.delete\(\)/.test(read('lib/accounting/revoke.ts')) && !/accounting_documents|accounting_days/.test(read('lib/accounting/revoke.ts').replace(/\/\/.*$/gm, '')))
     t('Pay as you go sees it locked: "Available on Pro and Unlimited" (the import files still work)', /accounting\.locked/.test(read('components/manage/AccountingSettings.tsx')) && L.translatorFor('en-GB', 'manageSettings')('accounting.locked') === 'Available on Pro and Unlimited')
   }
 
@@ -599,6 +601,95 @@ const COUNTRY = {
     t('the five unused bases are untouched (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN)', ['fil-PH', 'hi-IN', 'ta-LK', 'ur-PK', 'vi-VN'].every(b => !fs.existsSync(path.join(REPO, `messages/${b}.json`)) || get(JSON.parse(read(`messages/${b}.json`)), 'manageSettings.accounting') === undefined))
     const ov = fs.existsSync(path.join(REPO, 'docs/accounting-1/regional-overrides.json')) ? JSON.parse(read('docs/accounting-1/regional-overrides.json')) : null
     t('regional overrides recorded (docs/accounting-1/regional-overrides.json)', ov && typeof ov === 'object')
+  }
+
+  // ══ 15 ══ the accounting-1 review (6a, 6b, 6c)
+  head('15 · review: a download closes only completed days · revoke on truck deletion · "No sales in these dates."')
+  {
+    // ── 6a: only COMPLETED trading days close — never one still in progress ──
+    const tz = 'Europe/London', A = '2026-12-10', B = '2026-12-11'
+    const openHand = { id: 'oh', event_date: A, start_time: '11:00', end_time: '14:00', name: 'Late market', status: 'open', auto_close: false }
+    t('an event opened by hand with auto-close off holds its day however late (two days on, still not complete)', !M.dayComplete(A, tz, [openHand], new Date(at('2026-12-13', '06:00', tz))))
+    t('…and completes once the truck closes it (status closed)', M.dayComplete(A, tz, [{ ...openHand, status: 'closed' }], new Date(at(B, '04:00', tz))))
+    t('an open event with no end time holds its day too', !M.dayComplete(A, tz, [{ ...openHand, end_time: null, auto_close: true }], new Date(at('2026-12-13', '06:00', tz))))
+    t('an open event that closes itself at its end time (auto-close on) does not hold the day', M.dayComplete(A, tz, [{ ...openHand, auto_close: true }], new Date(at(B, '04:00', tz))))
+    t('a cancelled event never holds the day', M.dayComplete(A, tz, [{ ...openHand, status: 'cancelled' }], new Date(at(B, '04:00', tz))))
+    const T = { id: 'test-truck', currency: 'GBP', timeZone: tz, rule: { inclusive: true, rateMilli: 20000 } }
+    const oa = order({ event_id: 'oh', event_date: A, created_at: at(A, '12:00', tz), total_minor: 800, food_minor: 800, tax_inclusive: true, tax_rate_milli: 20000, tax_minor: 133 })
+    const ob = order({ event_date: B, created_at: at(B, '12:00', tz), total_minor: 500, food_minor: 500, tax_inclusive: true, tax_rate_milli: 20000, tax_minor: 83 })
+    const evs = [{ ...openHand }]
+    const m = memClose(T, [oa, ob], [pay(oa, 'charge', 'online', null, 800), pay(ob, 'charge', 'in_person_other', 'cash', 500)], evs)
+    t('a download during the day closes nothing (the range ends today)', (await C.closeDays(m.store, T, A, A, new Date(at(A, '15:00', tz)))).length === 0 && m.days.size === 0)
+    t('…nor at 03:59 the next morning', (await C.closeDays(m.store, T, A, B, new Date(at(B, '03:59', tz)))).length === 0 && m.days.size === 0)
+    const got = await C.closeDays(m.store, T, A, B, new Date(at('2026-12-13', '06:00', tz)))
+    t('a download two days later skips the day whose event is still open and closes the completed one', !m.days.has(A) && m.days.has(B) && got.map(d => d.trading_day).join() === B)
+    evs[0].status = 'closed'
+    const got2 = await C.closeDays(m.store, T, A, B, new Date(at('2026-12-13', '07:00', tz)))
+    t('…and closes it once the truck closes the event — with its order, on its own day', m.days.has(A) && got2.find(d => d.trading_day === A)?.summary.sales.totalMinor === 800)
+    t('the event read carries auto_close (lib/accounting/store.ts)', /select\('id, event_date, start_time, end_time, venue_name, status, auto_close'\)/.test(read('lib/accounting/store.ts')))
+
+    // ── 6b: a truck's deletion revokes its token at the program before the row goes; a failure is logged and never blocks ──
+    const fakeDb = (rows, { readError = null, deleteError = null } = {}) => {
+      const deleted = []
+      return {
+        deleted, rows,
+        from: (tbl) => ({
+          select: () => ({ in: async (_c, ids) => readError ? { data: null, error: { message: readError } } : { data: rows.filter(r => tbl === 'accounting_connections' && ids.includes(r.truck_id)), error: null } }),
+          delete: () => ({ eq: async (_c, id) => { if (deleteError) return { error: { message: deleteError } }; deleted.push(id); return { error: null } } }),
+        }),
+      }
+    }
+    const calls = [], logs = []
+    const okProv = { revoke: async (_h, _c, rt) => { calls.push(rt) } }
+    const badProv = { revoke: async (_h, _c, rt) => { calls.push(rt); throw new L.ProviderError('rejected', 'revoke refused (400)') } }
+    const deps = (over = {}) => ({ http: async () => ({}), providers: { xero: okProv, quickbooks: badProv }, configured: () => true, open: x => `plain:${x}`, log: msg => logs.push(msg), ...over })
+    const db1 = fakeDb([{ truck_id: 't1', provider: 'xero', refresh_token_enc: 'r1' }, { truck_id: 't2', provider: 'quickbooks', refresh_token_enc: 'r2' }, { truck_id: 't3', provider: 'xero', refresh_token_enc: null }])
+    let threw = false, res = []
+    try { res = await Rv.revokeAndRemoveConnections(db1, ['t1', 't2', 't3', 'tNone'], deps()) } catch { threw = true }
+    t('revoked at the program with the decrypted refresh token, then the row removed (Xero)', calls.includes('plain:r1') && db1.deleted.includes('t1') && res.find(r => r.truckId === 't1')?.revoked === true)
+    t('a refused revoke (QuickBooks 400) is LOGGED, the row removed anyway, nothing thrown', !threw && calls.includes('plain:r2') && db1.deleted.includes('t2') && logs.some(l => /revoke at quickbooks failed for truck t2/.test(l)) && res.find(r => r.truckId === 't2')?.revoked === false)
+    t('a connection already revoked (no token held): nothing to call, row removed', db1.deleted.includes('t3') && calls.length === 2)
+    logs.length = 0
+    const db2 = fakeDb([{ truck_id: 't4', provider: 'xero', refresh_token_enc: 'r4' }])
+    await Rv.revokeAndRemoveConnections(db2, ['t4'], deps({ configured: () => false }))
+    t('a program whose environment variables are gone: logged, row removed', db2.deleted.includes('t4') && logs.some(l => /not configured/.test(l)))
+    logs.length = 0; threw = false
+    try { res = await Rv.revokeAndRemoveConnections(fakeDb([], { readError: 'relation does not exist' }), ['t5'], deps()) } catch { threw = true }
+    t('the connections can\'t even be read: logged, nothing thrown', !threw && res.length === 0 && logs.some(l => /could not read connections/.test(l)))
+    logs.length = 0; threw = false
+    try { await Rv.revokeAndRemoveConnections(fakeDb([{ truck_id: 't6', provider: 'xero', refresh_token_enc: 'r6' }], { deleteError: 'boom' }), ['t6'], deps()) } catch { threw = true }
+    t('the row can\'t be removed: logged, nothing thrown (a hard delete still cascades it)', !threw && logs.some(l => /could not remove the connection row for truck t6/.test(l)))
+    const resp = (status) => async () => ({ status, headers: new Map(), json: async () => ({}) })
+    const refusedX = await L.xero.revoke(resp(400), { id: 'i', secret: 's' }, 'r').then(() => null, e => e)
+    const refusedQ = await L.quickbooks.revoke(resp(400), { id: 'i', secret: 's' }, 'r').then(() => null, e => e)
+    const okX = await L.xero.revoke(resp(200), { id: 'i', secret: 's' }, 'r').then(() => 'ok', e => e)
+    t('the programs\' revoke now THROWS on a refusal (so it can be logged) and resolves on 200', refusedX instanceof L.ProviderError && refusedQ instanceof L.ProviderError && okX === 'ok')
+    const del = read('lib/delete-truck.ts'), acc = read('lib/account-deletion.ts')
+    t('admin hard delete (lib/delete-truck.ts): revokes BEFORE the truck row is deleted', /await revokeAndRemoveConnections\(supabase, \[truckId\]\)\s*\n\s*\n\s*const \{ error: truckErr \} = await supabase\.from\('trucks'\)\.delete\(\)/.test(del))
+    t('account deletion (lib/account-deletion.ts): revokes every truck\'s connection (the truck row survives there), after loyalty and before step 4', /deleteTruckLoyalty\(supabase, truckIds\)[\s\S]*await revokeAndRemoveConnections\(supabase, truckIds\)[\s\S]*── 4\. TRUCK CONTACT DETAILS/.test(acc))
+    t('neither deletion wraps it in a throw: revokeAndRemoveConnections never throws by contract (no try around it needed)', !/try \{[^}]*revokeAndRemoveConnections/.test(del + acc))
+
+    // ── 6c: "No sales in these dates." instead of the buttons; the block shows even when the period has no orders ──
+    t('sales in a closed day with an invoice → yes (D1)', await C.hasSalesIn(gb.store, GB, D1, D1))
+    t('a closed day with nothing in it → no (D2)', !(await C.hasSalesIn(gb.store, GB, D2, D2)))
+    t('a closed day with only a credit note → yes (D3)', await C.hasSalesIn(gb.store, GB, D3, D3))
+    t('a refund made today to an order accounted on an earlier day, not closed yet → yes (its credit note)', await (async () => {
+      gbPays.push(pay(o2, 'refund', 'online', null, 100, at('2026-12-05', '12:00', tzGB))); o2.updated_at = at('2026-12-05', '12:00', tzGB)
+      return (await C.hasSalesIn(gb.store, GB, '2026-12-05', '2026-12-05')) && !(await C.hasSalesIn(gb.store, GB, '2026-12-06', '2026-12-06'))
+    })())
+    const fresh = memClose(T, [oa, ob], [pay(oa, 'charge', 'online', null, 800), pay(ob, 'charge', 'in_person_other', 'cash', 500)], [])
+    t('orders on a day not closed yet → yes, and asking closes nothing', (await C.hasSalesIn(fresh.store, T, B, B)) && fresh.days.size === 0)
+    t('no orders at all → no', !(await C.hasSalesIn(memClose(T, [], [], []).store, T, A, B)))
+    const free = order({ event_date: A, created_at: at(A, '12:00', tz), total_minor: 0, food_minor: 0, items: [{ name: 'Margherita', quantity: 1, unit_price: 0, loyalty: true, loyalty_value: 8 }] })
+    t('a free-dish-only order at 0 is not a sale → no', !(await C.hasSalesIn(memClose(T, [free], [], []).store, T, A, A)))
+    const offerBad = await E.accountingOffer(null, { id: 'test-truck', country: 'GB' }, '2026-12-05', '2026-12-01')
+    const offerNone = await E.accountingOffer(null, { id: 'test-truck', country: 'GB' })
+    t('the offer: a range the files refuse anyway keeps the buttons (hasSales true); no range → no hasSales', offerBad.hasSales === true && !('hasSales' in offerNone) && offerNone.quickbooks === true)
+    const comp = read('components/manage/AccountingDownloads.tsx'), page = read('app/(app)/manage/[token]/page.tsx'), route = read('app/api/manage/route.ts')
+    t('the block: "No sales in these dates." instead of the buttons when its dates have none', /hasSales === false\s*\n\s*\? <p [^>]*data-accounting-no-sales=""[^>]*>\{t\('accounting\.noSales'\)\}/.test(comp) && L.translatorFor('en-GB', 'manageReports')('accounting.noSales') === 'No sales in these dates.')
+    t('the block asks again when its dates change (offer with from/to)', /api\('get_accounting_file', \{ format: 'offer', from, to \}\)/.test(comp) && /\[api, from, to\]/.test(comp))
+    t('Reports: the block shows in its own card whenever the accountant card doesn\'t (no orders in the period); staff still see nothing (the offer is refused, so it renders nothing — the card is drawn inside it)', /\{reportLoaded && !\(orders\.length > 0 && accounts && accountRowsInScope\.length > 0\) && \(\s*\n\s*<AccountingDownloads api=\{api\} defaultFrom=\{dateFrom\} defaultTo=\{dateTo\} standalone \/>/.test(page) && /if \(!offer\) return null/.test(comp) && /standalone \? 'bg-white border border-slate-200 rounded-xl p-4 space-y-2'/.test(comp) && /'get_accounting_file', 'get_accounting_settings',\n  \]\n  if \(staffBlockedActions/.test(route))
+    t('the route passes the range to the offer', /accountingOffer\(supabase, truck as never, from, to\)/.test(route))
   }
 
   console.log(`\n${pass} passed, ${fail} failed`)

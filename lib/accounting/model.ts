@@ -72,7 +72,7 @@ export interface AccOrder {
 }
 /** A payment row ALREADY netted (no reversal pairs), live and succeeded only — lib/accounting/close.ts filters. */
 export interface AccPayment { order_key: string; kind: 'charge' | 'refund'; channel: string | null; method?: string | null; amount_minor: number; created_at: string | null }
-export interface AccEvent { id: string; event_date: string; start_time?: string | null; end_time?: string | null; name: string; status?: string | null }
+export interface AccEvent { id: string; event_date: string; start_time?: string | null; end_time?: string | null; name: string; status?: string | null; auto_close?: boolean | null }
 
 /** What one order contributes, as accounted: its lines and its payment split (both add up to `grossMinor`). */
 export interface Share {
@@ -136,11 +136,19 @@ export function wallToInstant(day: string, hhmm: string, timeZone: string): Date
   }
   return new Date(guess)
 }
-/** When `day` is complete: 04:00 the next morning, or the last event's end if later. */
+/** Never — a day with an event still taking orders. */
+export const NOT_YET = new Date(8.64e15)
+/** An event still taking orders however late it is: opened by hand and left open — it doesn't close itself at its end time (auto-close
+ *  off), or it has no end time to close at. Its orders carry its date, so its day can't be closed until the truck closes it. */
+export const eventStillOpen = (e: AccEvent): boolean => e.status === 'open' && (e.auto_close === false || !e.end_time)
+/** When `day` is complete: 04:00 the next morning, or the last event's end if later — and never while one of its events is still open
+ *  (accounting-1 review: a download or a posting must never close a day in progress). */
 export function dayCompleteAt(day: string, timeZone: string, events: readonly AccEvent[]): Date {
   let at = wallToInstant(addDays(day, 1), `${String(CUTOFF_HOUR).padStart(2, '0')}:00`, timeZone).getTime()
   for (const e of events) {
-    if (e.event_date !== day || e.status === 'cancelled' || !e.end_time) continue
+    if (e.event_date !== day || e.status === 'cancelled') continue
+    if (eventStillOpen(e)) return NOT_YET
+    if (!e.end_time) continue
     const end = e.end_time.slice(0, 5), start = (e.start_time ?? '00:00').slice(0, 5)
     const endDay = end <= start ? addDays(day, 1) : day     // runs past midnight → ends the next day
     at = Math.max(at, wallToInstant(endDay, end, timeZone).getTime())

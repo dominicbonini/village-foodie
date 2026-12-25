@@ -204,6 +204,7 @@
       "sage": "U programu Sage prvo kreirajte kupca „HatchGrab daily sales“ s referencom HATCHGRAB. Zatim uvezite datoteku u Prodaja › Brzi unosi."
     },
     "downloaded": "{n, plural, one {Preuzet # dan} few {Preuzeta # dana} other {Preuzeto # dana}}",
+    "noSales": "Nema prodaje u ovom periodu.",
     "err": {
       "noDays": "U ovom periodu još nema završenih prodajnih dana.",
       "tooLong": "Odaberite najviše godinu dana odjednom.",

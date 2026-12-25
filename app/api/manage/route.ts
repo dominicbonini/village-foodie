@@ -4403,7 +4403,14 @@ export async function POST(req: NextRequest) {
   if (action === 'get_accounting_file') {
     const format = String(body.format ?? '')
     const { accountingFile, accountingOffer } = await import('@/lib/accounting/export')
-    if (format === 'offer') return NextResponse.json(await accountingOffer(truck as never))
+    if (format === 'offer') {
+      // accounting-1 review: with a range, also whether it has sales ("No sales in these dates." instead of the buttons)
+      const from = typeof body.from === 'string' ? body.from : undefined, to = typeof body.to === 'string' ? body.to : undefined
+      try { return NextResponse.json(await accountingOffer(supabase, truck as never, from, to)) } catch (e) {
+        console.error('[accounting] offer failed:', e instanceof Error ? e.message : e)
+        return NextResponse.json({ ok: false, reason: 'failed' }, { status: 500 })
+      }
+    }
     if (!['xero', 'quickbooks', 'sage', 'accountant'].includes(format)) return refuse('unknown_action', 400)
     try {
       return NextResponse.json(await accountingFile(supabase, truck as never, format as 'xero', String(body.from ?? ''), String(body.to ?? '')))

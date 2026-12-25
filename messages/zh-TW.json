@@ -4699,6 +4699,7 @@
         "sage": "在 Sage 中，請先建立名為「HatchGrab daily sales」的客戶，參考編號為 HATCHGRAB。接著在 銷售 › 快速輸入 匯入檔案。"
       },
       "downloaded": "{n, plural, other {已下載 # 天}}",
+      "noSales": "這段期間沒有銷售。",
       "err": {
         "noDays": "這段期間內還沒有已結束的營業日。",
         "tooLong": "每次最多選擇一年。",

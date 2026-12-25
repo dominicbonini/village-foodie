@@ -12,6 +12,7 @@
  "manageReports.accounting.help.quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the file for your accountant.",
  "manageReports.accounting.help.sage": "In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries.",
  "manageReports.accounting.downloaded": "{n, plural, one {Downloaded # day} other {Downloaded # days}}",
+ "manageReports.accounting.noSales": "No sales in these dates.",
  "manageReports.accounting.err.noDays": "No finished trading days in these dates yet.",
  "manageReports.accounting.err.tooLong": "Choose a year or less at a time.",
  "manageReports.accounting.err.qbTooMany": "QuickBooks imports up to 100 days at a time. Choose a shorter range.",

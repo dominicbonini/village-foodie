@@ -4699,6 +4699,7 @@
         "sage": "Sageで、まず「HatchGrab daily sales」という名前の顧客を参照コードHATCHGRABで作成します。次に、販売 › クイック入力 でファイルをインポートします。"
       },
       "downloaded": "{n, plural, other {#日分をダウンロードしました}}",
+      "noSales": "この期間の売上はありません。",
       "err": {
         "noDays": "この期間に終了した営業日はまだありません。",
         "tooLong": "一度に選べる期間は1年以内です。",
