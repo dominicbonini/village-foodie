@@ -204,6 +204,8 @@ function memDb(seed) {
       && /if \(started\) return null/.test(read('components/dashboard/NextMarketPanel.tsx')))
     t('it sits in the Orders tab above the counts; the counts, strip and orders below are untouched', page.indexOf('<NextMarketPanel') < page.indexOf("{id:'new',label:tDash('orders.statNew')"))
     const panel = read('components/dashboard/NextMarketPanel.tsx')
+    // Q1 = B (Dominic, 25 Dec 2026): the event bar shows the market's venue, date and time; the panel's header never repeats them.
+    t('Q1 B: the panel has no venue heading and no date/time line (formatTime unused); the weather has its own line', !/<h2[^>]*>\{ev\.venue/.test(panel) && !/formatTime/.test(panel) && !/const when =/.test(panel) && /data-next-market-weather>\{weatherLine\}/.test(panel))
     t('the panel says orders and has no upsell or plan wording', !/upgrade|Pro plan|Unlimited|unlock/i.test(panel))
     const en = JSON.parse(read('messages/en-GB.json')).dashboard.nextMarket
     // every 'nextMarket.x' literal: t('nextMarket.x') and the ternaries that pick a key (the history label, the left-out reason)

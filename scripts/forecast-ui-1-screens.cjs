@@ -174,6 +174,8 @@ function geometry() {
       }
     }
   }
+  // back to the top: the dashboard scrolls inside its own container, so reset every scrolled ancestor, not just the window
+  for (let el = p.parentElement; el; el = el.parentElement) el.scrollTop = 0
   window.scrollTo(0, 0)
   return { out, covered, text: p.innerText, width: Math.round(pr.width), left: Math.round(pr.left) }
 }
@@ -209,6 +211,14 @@ async function run() {
             const txt = g ? g.text.replace(/\s+/g, ' ') : ''
             t(`${id}: nothing sticks out of the panel`, g && g.out.length === 0, g && g.out.slice(0, 6).join(' / '))
             t(`${id}: nothing covers the panel's parts`, g && g.covered.length === 0, g && g.covered.slice(0, 6).join(' / '))
+            // Q1 = B (Dominic, 25 Dec 2026): the event bar shows the market's venue, date and time; the panel never repeats them (the event-once
+            // rule). "Next market" and the weather stay. The venue may still appear in the based-on line ("…at Market Square…") and past
+            // markets' rows in Show details, never as the panel's heading.
+            const head = await page.evaluate(() => { const p = document.querySelector('section[data-next-market]'); const h = p.firstElementChild; return { h2: p.querySelectorAll('h2').length, head: h ? h.innerText.replace(/\s+/g, ' ') : '' } })
+            const ownDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(`${sc.date}T12:00:00Z`)).replace('Sept', 'Sep')
+            t(`${id}: Q1 B — no venue heading, no market date or time in the panel`, head.h2 === 0 && !txt.includes(`${sc.s}–${sc.e}`) && !txt.includes(ownDate) && !head.head.includes(sc.venue || VENUE), JSON.stringify(head) + ' / ' + ownDate)
+            t(`${id}: Q1 B — "Next market" label and the weather in the header`, /^NEXT MARKET/i.test(head.head) && /9–14°C · 1\.4 mm rain/.test(head.head), head.head)
+            if (sc.outlook === 'new' || sc.outlook === 'prep') t(`${id}: Q1 B — the venue appears nowhere in this panel`, !txt.includes(sc.venue || VENUE), txt.slice(0, 300))
             t(`${id}: weather shown with the MET credit`, /9–14°C/.test(txt) && /1\.4 mm rain/.test(txt) && /Weather data from MET Norway \(CC BY 4\.0\)/.test(txt), txt.slice(0, 300))
             t(`${id}: notes from last time + "+ Add a note"`, /Notes from last time/i.test(txt) && (sc.outlook === 'new' ? /No notes/i.test(txt) || /Add a note/.test(txt) : /Nduja ran out at 19:40/.test(txt)) && /\+ Add a note/.test(txt), txt.slice(0, 400))
             if (sc.outlook === 'full') {

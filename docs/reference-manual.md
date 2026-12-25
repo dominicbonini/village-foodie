@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.23
+HatchGrab Engineering Reference Manual · V17.24
 
 **HatchGrab**
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.23, 24 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.24, 25 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -1167,10 +1167,9 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     ×2.45/×1.1, dishes ×0.9/×1.3) were chosen on Pizzeria Gusto's history alone (in-sample).
 163. **(V17.23) The agreed Next market mockups were not found on disk**: the panel follows the brief's written spec. Compare the
     screenshots in docs/forecast-ui-1/ with the mockups.
-164. **(V17.23) Decision for Dominic — the Next market panel repeats the market's venue, date and time** (the brief's "next market name,
-    date, time and weather" and "Based on your previous markets at {place}…"), which the event bar above it also shows. That breaks the
-    event-once rule (14 Dec: the event is shown in the bar and nowhere else). Built as the brief says; dropping the panel's venue/date/time
-    line is a one-line change. `scripts/event-once-1-screens.cjs` still passes only because its fixtures do not answer the outlook.
+164. **(V17.24) DONE — Q1 = B (Dominic, 25 Dec 2026):** the Next market panel no longer shows the market's venue, date and time (the event
+    bar shows them; the event-once rule). It keeps "Next market", the weather (and a holiday) and everything else; the based-on line still
+    names the place ("…at Market Square…"). Pinned by `scripts/forecast-ui-1.cjs` and `scripts/forecast-ui-1-screens.cjs`.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1754,19 +1753,29 @@ trucks operate: no question, no setting, no form. The forecast counts only order
   it; hidden from the pricing cards (`ADDED_FEATURE_BULLETS`); the prep on every plan. No upsell.
 - **The screen** (`components/dashboard/NextMarketPanel.tsx`, mounted in the dashboard's Orders tab above the counts, `key={eventId}`): only
   for an approved market whose start is ahead (the panel's own timer hides it at the start; never on a demo or in the walk-through). Owners
-  and managers with forecasting: venue, date, time, weather (+ holiday), "Expect {low}–{high} orders", the based-on line, the history label,
+  and managers with forecasting: "Next market" and the weather (+ holiday) — the venue, date and time only in the event bar above (V17.24,
+  Q1 = B) —, "Expect {low}–{high} orders", the based-on line, the history label,
   orders so far, expected sales by dish ("{n} ordered", range, "ran out last time"), Show details (markets compared, recent forecasts against
   actuals, sell-out adjustments, markets left out and why, weather), the MET credit, notes from last time + "+ Add a note". Fewer than 3
   comparable markets: "First market here" (none at this place), "No forecast yet", the sentence, "Ordered so far". Staff and plans without
   forecasting: the prep, weather and notes only. During a live market nothing renders and the outlook is not asked.
 - **Words:** `dashboard.nextMarket` (42 keys) in en-GB, the 54 used bases, es-MX (+ voseo es-AR/UY/PY) and en-US ("spot"); back-translations
   in docs/i18n/back; the five unused bases untouched.
-- **Checks:** `scripts/forecast-ui-1.cjs` (62), `scripts/forecast-ui-1-screens.cjs` (128: the panel, details, new pitch, staff, plan without
+- **Checks:** `scripts/forecast-ui-1.cjs` (62; 63 from V17.24), `scripts/forecast-ui-1-screens.cjs` (128; 154 from V17.24: the panel, details, new pitch, staff, plan without
   forecasting, live; 390 and 1280 px; one Chromium, fixtures only), event-once-1-screens (chromium, 390/1280) 397/0. 155 related harnesses
   run one at a time and compared with HEAD: no new failure after the fixes; re-pinned for the agreed change only: forecast-2 ×1 (the
   panel may use the notes), forecast-3 ×3 (model 2's outlook shape, the 20261184 row and hidden bullet, the panel may use the outlook).
 
 # Changelog
+
+## V17.24 — 25 December 2026 — **FORECAST UI 1 · Q1 = B: THE NEXT MARKET PANEL NO LONGER REPEATS THE MARKET'S VENUE, DATE AND TIME (ON `batch-2`, NOT DEPLOYED)**
+
+- **Source:** docs/forecast-ui-1-report.md (rewritten 25 Dec).
+- **The panel's header** is now "Next market" + the weather (+ a holiday) and the history label; the event bar keeps the venue, date and
+  time (the event-once rule). Everything else unchanged. Open item 164 done.
+- **Checks:** forecast-ui-1 63/0, forecast-ui-1-screens 154/0 (390 / 1280, one Chromium), event-once-1-screens (chromium 390/1280) 397/0.
+- **No database write. No deploy, no push:** committed on `batch-2`, local `main` level with it.
+
 
 ## V17.23 — 24 December 2026 — **FORECAST UI 1: FORECAST MODEL 2, ACCURACY SNAPSHOTS, FORECASTING ON PRO/UNLIMITED, THE DASHBOARD'S NEXT MARKET PANEL (ON `batch-2`, NOT DEPLOYED)**
 

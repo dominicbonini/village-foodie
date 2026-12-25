@@ -3,7 +3,8 @@
 // dashboard's Orders tab, shown BEFORE a market starts (that day or the days before: the selected market is approved, not started, and its
 // start is still ahead). During a live market it is not rendered, so the service screen stays exactly as it was. Not on demo trucks.
 // It reads the Manage action get_market_outlook (lib/forecast/outlook.ts) for that one market and shows:
-//   • owners and managers on a plan with 'forecasting': the market, its date, time and weather; "Expect {low}–{high} orders"; the line it is
+//   • owners and managers on a plan with 'forecasting': the weather (the market, its date and time are in the event bar above, never repeated
+//     here: Q1 = B, 25 Dec 2026); "Expect {low}–{high} orders"; the line it is
 //     based on; the history label; orders so far; expected sales by dish ("{n} ordered", the range, "ran out last time"); Show details
 //     (markets compared, recent forecasts against what happened, sell-out adjustments, markets left out and why, weather); the MET credit;
 //     notes from last time with "+ Add a note" (the existing market notes);
@@ -17,7 +18,7 @@ import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/dashboard'
 import { staffFetch } from '@/lib/native/staffFetch'
 import { nativeAuthHeader } from '@/lib/native/session'
-import { formatShortDate, formatTime, type TimeSettings } from '@/lib/time-utils'
+import { formatShortDate, type TimeSettings } from '@/lib/time-utils'
 
 type Weather = { kind: string | null; status: string; tempMinC: number | null; tempMaxC: number | null; precipMm: number | null; symbol: string | null; fetchedAt: string | null }
 type Note = { id: string; body: string; createdAt: string }
@@ -126,7 +127,6 @@ export function NextMarketPanel({ token, eventId, startAt, time, country, refres
   const f = market.forecast && market.forecast.model === 'v2' ? market.forecast as Forecast2 : null
   const ok = f?.status === 'ok' && f.orders.expected != null && f.orders.low != null && f.orders.high != null
   const ev = market.event
-  const when = `${formatShortDate(ev.date, time)}${ev.start ? ` · ${formatTime(ev.start, time)}${ev.end ? `–${formatTime(ev.end, time)}` : ''}` : ''}`
   const w = latestReading(market.weather.readings)
   const f2c = (c: number) => (FAHRENHEIT.has((country ?? '').toUpperCase()) ? Math.round(c * 9 / 5 + 32) : Math.round(c))
   const unit = FAHRENHEIT.has((country ?? '').toUpperCase()) ? '°F' : '°C'
@@ -174,12 +174,12 @@ export function NextMarketPanel({ token, eventId, startAt, time, country, refres
 
   return (
     <section className="bg-white rounded-xl border border-slate-200 shadow-sm px-4 py-4 mb-3" data-next-market aria-label={t('nextMarket.title')}>
-      {/* Header: the market, its date and time, the weather; the history label (or "First market here"). */}
+      {/* Header: "Next market", the weather (and a public holiday); the history label (or "First market here"). The market's venue, date
+          and time are NOT repeated here: the event bar above already shows them (Dominic, Q1 = B, 25 Dec 2026 — the event-once rule). */}
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wide text-orange-600">{t('nextMarket.title')}</p>
-          <h2 className="text-lg font-black text-slate-900 break-words">{ev.venue ?? '—'}</h2>
-          <p className="text-sm text-slate-600"><span className="whitespace-nowrap">{when}</span>{weatherLine ? <span className="whitespace-nowrap"> · {weatherLine}</span> : null}</p>
+          {weatherLine && <p className="text-sm text-slate-600 mt-0.5 whitespace-nowrap" data-next-market-weather>{weatherLine}</p>}
           {market.holiday.name && <p className="text-xs text-slate-500 mt-0.5">{t('nextMarket.holiday', { name: market.holiday.name })}</p>}
         </div>
         {label && <span className={`text-xs font-bold border rounded-full px-2.5 py-1 whitespace-nowrap ${labelTone}`} data-next-market-label>{label}</span>}
