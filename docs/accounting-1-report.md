@@ -6,7 +6,9 @@
 |---|---|
 | `f89b55bd` | migrations 20261189 (the four tables and three functions) and 20261190 (Pay as you go = off) |
 | `6d55ed8d` | all the code, screens, translations and checks |
-| (next commit) | this report |
+| `46682d64` | this report |
+| `14deea32` | the review fixes (§11): completed days only, revoke on truck deletion, "No sales in these dates." |
+| (next commit) | this report, updated for the review |
 
 **Migrations:**
 - 20261189 **RUN**: the self-check passed and was rolled back. Re-read through the Supabase MCP afterwards (§4).
@@ -100,7 +102,7 @@ Under the existing accountant section there is a new block, **"Download for your
 | **For your accountant** | A readable daily summary CSV in the truck's language, one row per day, with everything in Part 1. Per-rate columns appear when the truck has more than one rate. | — |
 
 **Downloading closes the days it covers** (flag F4): the summary is frozen at that moment, so a file can never disagree with what is posted
-later.
+later. **Only completed days close** (§11, 6a): a day still in progress is left out of the file and stays open.
 
 ### Part 3 — direct connections (Pro and Unlimited; hidden until the environment variables are set)
 
@@ -170,7 +172,8 @@ later.
   - **Sage:** 4000 / 4900.
 
   A truck that has connected uses its own picks in its files too.
-- **F4 — Downloading a file closes the days in it.** This keeps a file and a later posting identical.
+- **F4 — Downloading a file closes the days in it.** This keeps a file and a later posting identical. Only completed days are closed (§11,
+  6a). A day whose event the truck opened by hand and never closed stays out of files and posting until the event is closed.
 - **F5 — The van filter is not applied to files.** Files cover the whole truck. A second van with its own books gets its own references
   (`-2`).
 - **F6 — Accounting sits after Loyalty in Settings,** because there is no Reviews sub-tab: Reviews is a card inside Order settings.
@@ -181,7 +184,8 @@ later.
 - **F10 — The native app's Connect button needs a browser session.** The OAuth start route reads the cookie session, so connecting works from
   the website. I did not check how the iPad and Android apps handle the button. If it fails there, connect once from the website; posting
   then runs on its own.
-- **F11 — The download block shows only when the accountant card does,** that is, when the chosen period has orders.
+- **F11 — fixed in the review (§11, 6c):** the download block now shows even when the period has no orders, in its own card. When its
+  dates have no sales it says "No sales in these dates." instead of the buttons.
 - **F12 — When Xero's server reports an unknown account** without saying which, the pause names "Food and drink sales" (the most likely
   part).
 - **F13 — The callback's bad-state answer is a bare code** (`{error:'expired_state'}`, 400), not a page. It only happens if someone opens an
@@ -536,8 +540,8 @@ Each program appears only when its own pair **and** the token key are set, so yo
 ## 9. Translations
 
 **Coverage:**
-- **The strings:** all 120 new strings are in each of the 54 used bases. The English is in `docs/accounting-1/strings-en.json`: 68 Reports,
-  47 Settings, 5 email.
+- **The strings:** all 121 new strings are in each of the 54 used bases. The English is in `docs/accounting-1/strings-en.json`: 69 Reports,
+  47 Settings, 5 email. (The review added "No sales in these dates.", which I translated myself.)
 - **The five unused bases** (fil-PH, hi-IN, ta-LK, ur-PK, vi-VN) are untouched.
 - **Regional overrides** (`docs/accounting-1/regional-overrides.json`):
   - es-AR/UY/PY voseo, 29 keys;
@@ -581,8 +585,125 @@ Each program appears only when its own pair **and** the token key are set, so yo
    made **no change** to the privacy policy. Xero and Intuit receive the truck's own sales totals at the truck's request. Say if you want a
    line about it in the operator terms.
 7. **Native review** of the translation notes in §9.
-8. **Delete the old connection on account deletion:** `accounting_connections` cascades with the truck, but there is no call to revoke the
-   token at Xero or Intuit when a truck is deleted. The token simply lapses (60 / 100 days).
+8. ~~Revoke on truck deletion~~: **done in the review (§11, 6b).**
+9. **An event left open blocks its day:** a day whose event the truck opened by hand (auto-close off) and never closed is never closed, so
+   it isn't posted or put in a file until the truck closes that event (§11, 6a). Nothing tells the truck yet. Say if you want a line in
+   Settings › Accounting ("{day} is waiting for its event to be closed").
+
+## 11. The review (6a, 6b, 6c)
+
+### 6a — a download only ever closes COMPLETED trading days
+
+**Confirmed, with one gap found and fixed.** Every download goes through `closeDays` (`lib/accounting/close.ts`), and so does posting.
+
+**What already held:**
+- The range is cut at yesterday's trading day, so today is never closed by a download.
+- A day closes only when `dayComplete` says so: past 04:00 the next morning **and** past the scheduled end of every non-cancelled event
+  that day, including events that run past midnight.
+
+**The gap:**
+- An order linked to an event goes on the **event's** date.
+- An event the truck **opened by hand with auto-close off** (`status = 'open'`, `auto_close = false`) keeps taking orders after its
+  scheduled end, until the truck closes it.
+- The same is true of an open event with **no end time**.
+- In both cases a download after 04:00 could have closed that day while orders were still arriving for it. Those orders would then have
+  turned into credit notes or extra invoices later instead of going on their own day.
+
+**The fix:** `dayCompleteAt` (`lib/accounting/model.ts`) treats such an event as still open. Its day is not complete until the truck closes
+the event. `lib/accounting/store.ts` now reads `auto_close` with the events. Other days in the range still close and download normally, and
+the held day follows once the event is closed (open item 9).
+
+**Checks (§15 of `scripts/accounting-1.cjs`):**
+- an event opened by hand with auto-close off holds its day two days later, and releases it once closed;
+- an open event with no end time holds its day;
+- an open event with auto-close on doesn't hold its day; neither does a cancelled one;
+- a download during the day, or at 03:59 the next morning, closes nothing;
+- a download two days later skips the held day, closes the completed one, and closes the held day (with its order) once the event is
+  closed.
+
+### 6b — a truck's deletion revokes its Xero / QuickBooks token first
+
+**`lib/accounting/revoke.ts`, `revokeAndRemoveConnections(db, truckIds)`.** It is the same call Disconnect now makes:
+1. reads each truck's connection;
+2. revokes the refresh token at Xero or Intuit;
+3. then removes the row.
+
+It **never throws:**
+- a refused revoke, an unreachable program, a program whose environment variables are gone, or rows that can't be read or deleted are
+  all **logged** (`[accounting] …`), and the deletion carries on;
+- an unrevoked token then lapses on its own (Xero 60 days unused, QuickBooks 100 days).
+
+**Wired into both deletion paths:**
+- **Admin hard delete** (`lib/delete-truck.ts`): straight before the truck row is deleted. The day summaries and documents cascade with the
+  truck as before.
+- **Account deletion** (`lib/account-deletion.ts`, new step 3d, after loyalty): here the truck row is **kept**, so the connection would
+  never have cascaded, and the hourly poster would have kept sending a closed account's sales. The day summaries and documents stay: they
+  are accounting records with no customer data, kept like `order_payments`.
+
+**The providers' `revoke` changed:** it used to swallow every failure. It now throws on a refusal (4xx), so it can be logged. Disconnect
+and the deletions both log it and never let it block.
+
+**Checks (§15):**
+- revoked with the decrypted token, then the row removed;
+- a refused revoke logged, the row removed, nothing thrown;
+- no token held: nothing to call;
+- environment variables gone: logged;
+- rows unreadable or undeletable: logged, nothing thrown;
+- both programs' revoke throw on 400 and resolve on 200;
+- both deletion files call it in the right place.
+
+### 6c — the download block shows even when the period has no orders
+
+**One correction to the request:** it says "In the Accounting sub-tab". The download block is in **Manage › Reports**, under the accountant
+card (Part 2 of the brief); Settings › Accounting has no download block. I fixed it where it is. Say if you also want it in Settings ›
+Accounting.
+
+**What changed:**
+- **Where it shows:** whenever the accountant card doesn't (no orders in the Reports period), in its own card. Staff still see nothing: the
+  server refuses them, so the block renders nothing, and its card is drawn inside it.
+- **"No sales" is decided by the block's own dates:** it asks the server whether there are sales again when its dates change (debounced).
+  This is `hasSalesIn` in `close.ts`, the files' own rule, and **asking closes nothing**:
+  - a closed day with an invoice or credit note;
+  - an order whose share falls on those days with something in it (a free-dish-only order at 0 isn't a sale);
+  - or a refund or edit made on those days to an order from an earlier day.
+- **No sales:** the date inputs stay, and "No sales in these dates." replaces the buttons and their help lines.
+- **A range the files would refuse anyway** (back to front, or over a year) keeps the buttons, so the download explains the refusal.
+- **Translated** into all 54 bases (no regional override needed).
+
+**Checks:**
+- **§15:**
+  - a closed day with sales, a closed day without, one with only a credit note;
+  - a refund today to an earlier day's order;
+  - an unclosed day with orders;
+  - no orders;
+  - a free-dish-only order;
+  - the offer's range rules;
+  - the component and the page mount.
+- **Screens harness:** a new "no orders, no sales" screen at 390 and 1280 (`screens-10-reports-no-sales-*.png`), checking:
+  - the accountant card is absent;
+  - the block is in its own card;
+  - the sentence shows, with no buttons;
+  - the dates stay;
+  - nothing overflows.
+
+### Results after the review
+
+- **`scripts/accounting-1.cjs`:** 153 passed, 0 failed (121 before, plus 32 review checks).
+- **`scripts/accounting-1-screens.cjs`:** 108 passed, 0 failed (98 before, plus the new screen at both widths).
+- **tsc:** clean.
+- **eslint:** clean on the new and changed files. page.tsx and route.ts together have the same 360 problems as before.
+- **Named undo chain:** `scripts/fixtures/accounting-1-edits.json` is regenerated against `07c2085b` and now also covers
+  `lib/delete-truck.ts` and `lib/account-deletion.ts`. All seven files give back their exact pre-accounting-1 text, and applying the undo
+  twice changes nothing.
+
+**Re-run after the review:** 85 listed harnesses that read a file the review changed, one at a time through `scripts/run-harnesses.cjs`:
+- **The files:** the deletion modules, the named chains, `lib/accounting`, the Manage page and route, plus messages-parity, emails-i18n-1
+  and messages-split.
+- **The comparison:** every failing check against the earlier wide run (§5).
+- **Same as before:** 50 harnesses fail exactly as they did; their failing checks and counts are unchanged.
+- **Not in the earlier run, all passing:** `france-privacy-1`, `france-privacy-2` and `till-pack-1`, which read the deletion modules.
+- **The only change was `till-pack-4`:** its I7 and I8 count uncommitted files (I8 objects to `lib/delete-truck.ts` while it was
+  uncommitted). **After the commit (`14deea32`) it passes, 56/56.**
 
 ---
 
@@ -604,4 +725,4 @@ drop table if exists public.accounting_connections;
 commit;
 ```
 
-Code: `git revert 6d55ed8d f89b55bd` (then remove the cron from `vercel.json` if reverting by hand).
+Code: `git revert 14deea32 46682d64 6d55ed8d f89b55bd` (then remove the cron from `vercel.json` if reverting by hand).
