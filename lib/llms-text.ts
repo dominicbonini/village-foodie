@@ -23,7 +23,7 @@ import { offerPlans, offerTrialMonths, offerFallback, type OfferPlan } from '@/l
 import { formatAmount, formatWholeAmount, pctLabel } from '@/lib/money-format'
 import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, type MarketingPage } from '@/lib/marketing-country'
 import { appDescriptionOf } from '@/lib/seo-meta'   // seo-wording-2: the standard definition
-import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
+import { SOLUTION_KEY, offeredSolutionPages } from '@/lib/solution-pages'
 import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3
 import { TSE_COUNTRY, TSE_PATH, TSE_WORDS } from '@/lib/tse-page'   // website-content-v3
 import '@/lib/i18n/catalog/guides'
@@ -34,6 +34,12 @@ import { COMPANY } from '@/lib/company'
 import { ABOUT_PATH } from '@/lib/about'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/pricing'
+// website-features-1: the new features' lines, in the features table's English words
+import '@/lib/i18n/catalog/planFeatures'
+import '@/lib/i18n/catalog/featuresPage'
+import { planAllowsFeature } from '@/lib/plans'
+import type { Feature } from '@/lib/features'
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'
 
 /** compare-de-1 (24 October 2026): a LIVE comparison page — /llms.txt lists it under "Comparisons" (only while live). */
 export interface LlmsComparison { country: string; language: string; url: string; md: string; json: string; checked: string }
@@ -54,7 +60,8 @@ function cardSentence(c: CountrySettings): string {
 
 /** The llms.txt body for these switched-on countries — pure, so the harness builds it from fixtures. `faq` (B4): the English FAQ
  *  as the UK page shows it, or nothing. */
-export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, comparisons: LlmsComparison[] = [], faq: PublicFaq | null = null): string {
+export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, comparisons: LlmsComparison[] = [], faq: PublicFaq | null = null,
+  opts: { connection?: boolean } = {}): string {
   const name = BRANDS.HATCHGRAB.name
   const url = (cc: string, page: MarketingPage) => HATCHGRAB_ORIGIN + (countryPagePath(cc, page) ?? '')
   const solutionT = translatorFor('en-GB', 'solutionPages')
@@ -75,6 +82,26 @@ export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, com
   for (const [title, body] of [['slotsTitle', 'slotsBody'], ['capacityTitle', 'capacityBody'], ['devicesTitle', 'devicesBody'], ['postsTitle', 'postsBody'],
     WHATSAPP_LIVE ? ['whatsappTitle', 'whatsappBody'] : ['whatsappSoonTitle', 'whatsappSoonBody'], ['offlineTitle', 'offlineBody']] as const)
     L.push(`- ${plain(`does.${title}`).replace(/\.$/, '')}: ${plain(`does.${body}`)}`)
+  // website-features-1 (26 December 2026): loyalty cards, Google review requests, sales forecasts, the accounting files and — only while
+  // it is switched on — the Xero & QuickBooks connection: the features table's name and detail (planFeatures.row / featuresPage.detail),
+  // with the UK's plans that have it where not every UK plan does (plan_features). Sage is named only for the countries that have it.
+  const row = translatorFor('en-GB', 'planFeatures'), detail = translatorFor('en-GB', 'featuresPage')
+  const ukPlans = offerPlans(catalog, MARKETING_COUNTRY)
+  const sageIn = countries.filter(c => SAGE_COUNTRIES.includes(c.countryCode)).map(c => c.name)
+  const files = sageIn.length ? `${row('row.accounting_files.name' as never)} (and Sage in ${new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(sageIn)})` : row('row.accounting_files.name' as never)
+  const extra: [string, string, Feature | null][] = [
+    [row('row.loyalty_stamp_cards.name' as never), detail('detail.loyalty_stamp_cards' as never), 'loyalty'],
+    [row('row.google_review_requests.name' as never), detail('detail.google_review_requests' as never), null],
+    [row('row.sales_forecasts.name' as never), detail('detail.sales_forecasts' as never), 'forecasting'],
+    [files, detail('detail.accounting_files' as never), null],
+    ...(opts.connection ? [[row('row.accounting_connection.name' as never), detail('detail.accounting_connection' as never), 'accounting_connection'] as [string, string, Feature]] : []),
+  ]
+  for (const [title, body, f] of extra) {
+    const withIt = f ? ukPlans.filter(p => planAllowsFeature(catalog, p.plan.key, f)) : ukPlans
+    if (f && !withIt.length) continue
+    const on = withIt.length === ukPlans.length || !ukPlans.length ? '' : ` (${new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(withIt.map(p => p.plan.name))})`
+    L.push(`- ${title}: ${body}${on}`)
+  }
   L.push('')
 
   L.push('## Plans and prices', '')
@@ -139,7 +166,8 @@ export function llmsText(countries: CountrySettings[], catalog: PlanCatalog, com
   for (const c of countries) {
     L.push(`- ${c.name} — features and plans compared: ${url(c.countryCode, 'features')}`)
     L.push(`- ${c.name} — product information (features, prices, company): ${url(c.countryCode, 'product-information')}`)   // seo-wording
-    for (const p of SOLUTION_PAGES) L.push(`- ${c.name} — ${solutionT(`names.${SOLUTION_KEY[p]}`).toLowerCase()}: ${url(c.countryCode, p)}`)   // seo-wording-2
+    // seo-wording-2; website-features-1: only the pages the country has (the loyalty page where an offered plan has loyalty)
+    for (const p of offeredSolutionPages(catalog, c.countryCode)) L.push(`- ${c.name} — ${solutionT(`names.${SOLUTION_KEY[p]}`).toLowerCase()}: ${url(c.countryCode, p)}`)
     // website-content-v3 (22 December 2026): the guide, named by its English h1 like every line here; and Germany's TSE page (German only).
     for (const p of GUIDE_PAGES) L.push(`- ${c.name} — guide: ${guideT(`${GUIDE_KEY[p]}.linkText`).toLowerCase()}: ${url(c.countryCode, p)}`)
     if (c.countryCode === TSE_COUNTRY) L.push(`- ${c.name} — HatchGrab next to a TSE till (in German: ${TSE_WORDS.title}): ${HATCHGRAB_ORIGIN}${TSE_PATH}`)

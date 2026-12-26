@@ -29,6 +29,7 @@
 // landing it came from is already `index: true`, the content was public on it this morning, and
 // "what's included on each plan" is exactly what an operator types into a search box. Removing it from
 // the landing and NOT indexing it here would have made a public page private by accident.
+import { accountingConnectionShown } from '@/lib/accounting/connection-shown'   // website-features-1
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { headers } from 'next/headers'
@@ -153,7 +154,9 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
   // 🔴 STAGE B: everything below the nav is the plan data, in the country's words.
   const catalog = localizePlans(await getPlanCatalog(), settings.locale)
   const plans = offerPlans(catalog, settings.countryCode)
-  const ups = upgradeSummary(catalog, plans)
+  // website-features-1: the Xero / QuickBooks connection is named (lede, table row) only while it is switched on — accounting-1's check
+  const connection = await accountingConnectionShown()
+  const ups = upgradeSummary(catalog, plans, { connection })
   const t = translatorFor(settings.locale, 'planTable')
   const tPricing = translatorFor(settings.locale, 'pricing')
   const tPrompt = translatorFor(settings.locale, 'planPrompt')
@@ -203,10 +206,10 @@ export default async function FeaturesPage({ params, searchParams }: { params?: 
                 table (the pricing section's `.price-currency`). Billing, which reuses the table, carries it in its footnote. */}
             {currencyLineOf(settings) && <p className="price-currency">{tPricing('currencyLine', currencyLineOf(settings)!)}</p>}
             {kit && look?.on
-              ? <kit.FeaturesPlanTable catalog={catalog} settings={settings} highlight={highlight} details={details} months={offerTrialMonths(catalog)}
+              ? <kit.FeaturesPlanTable catalog={catalog} settings={settings} highlight={highlight} details={details} months={offerTrialMonths(catalog)} connection={connection}
                   copy={look.pseudo ? kit.pseudoCopy(kit.FEATURES_TABLE_COPY) : kit.FEATURES_TABLE_COPY} />
               : <PlanTable catalog={catalog} settings={settings} highlight={plans.find(p => p.highlighted)?.plan.key ?? null}
-              variant="features" details={details} />}
+              variant="features" details={details} connection={connection} />}
             {/* The card-fee footnote (*) and the rows' disclosures (¹ ², pricing-tidy), in the old table's footnote style.
                 pricing-copy-4: the footnote only in a card country (offersOnlineCardPayments); the table's asterisk follows the same rule. */}
             {/* plans-everywhere-1/-2: where our fee is billed monthly and an offered plan charges one, the "How you pay us here" note

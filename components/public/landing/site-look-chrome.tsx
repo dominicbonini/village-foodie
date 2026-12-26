@@ -24,7 +24,7 @@ import './site-look.css'
 
 export { siteLook } from './site-look'
 
-export function newChrome({ visitor, locale, landingHref, comparison, apps, faqHref, pseudo }: {
+export function newChrome({ visitor, locale, landingHref, comparison, apps, faqHref, pseudo, loyaltyPage = false }: {
   visitor: VisitorCountry
   locale: string
   landingHref: string | undefined
@@ -32,6 +32,8 @@ export function newChrome({ visitor, locale, landingHref, comparison, apps, faqH
   apps: { ios: boolean; android: boolean } | undefined
   faqHref: string | null | undefined
   pseudo: boolean
+  /** website-features-1: the footer's "Loyalty cards" link (the page is offered in this country) */
+  loyaltyPage?: boolean
 }): { nav: ReactNode; footer: ReactNode; popup: ReactNode; chromeClass: string } {
   const ps = <T,>(v: T): T => (pseudo ? pseudoCopy(v) : v)
   const dir = isRtlLang(locale) ? 'rtl' : 'ltr'
@@ -41,7 +43,7 @@ export function newChrome({ visitor, locale, landingHref, comparison, apps, faqH
     // and the strip are a fragment in the nav's place, so the page's other children keep their positions (and their React ids).
     nav: <><LocationBanner visitor={visitor} locale={locale} /><LandingHeader locale={locale} dir={dir} hrefs={hrefs} words={ps(landingHeaderWordsFor(locale))} copy={ps(landingHeaderCopyFor(locale))} /></>,
     footer: <NewLandingFooter landingHref={landingHref} featuresHref={visitor.paths.features} country={visitor.menu} locale={locale}
-      comparison={comparison} apps={apps} faqHref={faqHref ?? undefined} />,
+      comparison={comparison} apps={apps} faqHref={faqHref ?? undefined} loyaltyPage={loyaltyPage} />,
     popup: <UploadPopupHost dir={dir} locale={locale} pseudo={pseudo} copy={ps(UPLOAD_POPUP_COPY)} />,
     chromeClass: 'hg-look-new',
   }

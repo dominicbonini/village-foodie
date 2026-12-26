@@ -22,7 +22,8 @@ export const TITLE_MAX = 59
 export const DESCRIPTION_MAX = 154
 
 // seo-wording-2 (22 December 2026, docs/seo-wording-2-report.md): + the three search pages (lib/solution-pages.ts SOLUTION_KEY).
-export type SeoPage = 'home' | 'features' | 'faq' | 'comparison' | 'productInfo' | 'preOrder' | 'onlineOrdering' | 'kds'
+// website-features-1 (26 December 2026): + 'loyalty' (/<country>/food-truck-loyalty-program).
+export type SeoPage = 'home' | 'features' | 'faq' | 'comparison' | 'productInfo' | 'preOrder' | 'onlineOrdering' | 'kds' | 'loyalty'
 
 const chars = (s: string) => [...s].length
 
@@ -76,6 +77,9 @@ export function seoMeta(page: SeoPage, s: Pick<CountrySettings, 'locale' | 'shor
         title: fitTo(TITLE_MAX, t('kds.title', { country }), t('kds.titleNoCountry')),
         description: t(opts.apps ? 'kds.description' : 'kds.descriptionWeb'),
       }
+    // website-features-1: Dominic's title and description (no country in either)
+    case 'loyalty':
+      return { title: t('loyalty.title'), description: t('loyalty.description') }
   }
 }
 

@@ -43,13 +43,18 @@ import { comparisonFlagsOf, comparisonPath } from '@/lib/comparison-server'
 import { faqHrefFor } from '@/lib/faq/public'
 import { productInfoUpdatedAt } from '@/lib/sitemap-hatchgrab'
 import { seoMeta, appDescriptionOf } from '@/lib/seo-meta'
-import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'   // seo-wording-2: the three search pages in "Official pages"
+import { SOLUTION_KEY, offeredSolutionPages } from '@/lib/solution-pages'   // seo-wording-2: the search pages in "Official pages" (website-features-1: the ones the country has)
 import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3: the guide in "Official pages"
 import '@/lib/i18n/catalog/guides'
 import '@/lib/i18n/catalog/solutionPages'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/productInfo'
+// website-features-1: the new features' lines — the features table's own words (planFeatures.row.*.name, featuresPage.detail.*)
+import '@/lib/i18n/catalog/planFeatures'
+import '@/lib/i18n/catalog/featuresPage'
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'
+import { accountingConnectionShown } from '@/lib/accounting/connection-shown'
 import { markMarketingRender } from '@/lib/marketing-render'
 import '../landing/landing.css'
 import './product-info.css'
@@ -162,6 +167,23 @@ function chatItems(catalog: PlanCatalog, plans: OfferPlan[], locale: string, t: 
   return [...(wa.length ? [label('whatsapp', wa)] : []), ...(gr.length ? [label('graphics', gr)] : [])]
 }
 
+/** website-features-1 (26 December 2026): loyalty cards, Google review requests, sales forecasts, the accounting files (Sage only in
+ *  SAGE_COUNTRIES) and — only while it is switched on — the Xero & QuickBooks connection, each in the FEATURES TABLE's words ("{name}:
+ *  {detail}", productInfo.truck.named), with the plans that have it where not every offered plan does (from plan_features). */
+function newFeatureItems(s: CountrySettings, catalog: PlanCatalog, plans: OfferPlan[], connection: boolean, t: T): string[] {
+  const row = translatorFor(s.locale, 'planFeatures'), detail = translatorFor(s.locale, 'featuresPage')
+  const files = SAGE_COUNTRIES.includes(s.countryCode) ? 'accounting_files_sage' : 'accounting_files'
+  const items: [string, Feature | null][] = [['loyalty_stamp_cards', 'loyalty'], ['google_review_requests', null], ['sales_forecasts', 'forecasting'],
+    [files, null], ...(connection ? [['accounting_connection', 'accounting_connection'] as [string, Feature]] : [])]
+  return items.map(([id, f]) => {
+    const text = t('truck.named', { name: row(`row.${id}.name` as never), detail: detail(`detail.${id}` as never) })
+    if (!f) return text
+    const withIt = plansWith(catalog, plans, f)
+    if (!withIt.length) return null
+    return withIt.length === plans.length ? text : t('withPlans', { item: text, plans: listOf(withIt.map(p => p.plan.name), s.locale) })
+  }).filter((x): x is string => !!x)
+}
+
 /** "Which plan is cheapest: Pay as you go below about £2,900 …, Pro from about £2,900 to £8,000, and Unlimited above about £8,000."
  *  The bands are solved from the country's plan rows (lib/plan-offer.ts cheapestBands, rounded to easy numbers); null with fewer than two. */
 function cheapestLine(plans: OfferPlan[], s: CountrySettings, t: T): string | null {
@@ -195,6 +217,7 @@ export default async function ProductInformationPage(props: Props) {
     qrItem(catalog, plans, s.locale, t),
     ...truckItemsAfterQr(s, apps).map(i => gatedText(i, catalog, plans, s.locale, t, 'truck')),
     ...chatItems(catalog, plans, s.locale, t),
+    ...newFeatureItems(s, catalog, plans, await accountingConnectionShown(), t),   // website-features-1
   ].filter((x): x is string => !!x)
   const cardPayments = offersOnlineCardPayments(s)
   const customers = [
@@ -211,7 +234,7 @@ export default async function ProductInformationPage(props: Props) {
     { href: countryPagePath(s.countryCode, 'features'), text: t('pages.features') },
     { href: faqHref ?? null, text: t('pages.faq') },
     { href: comparison, text: t('pages.comparison') },
-    ...SOLUTION_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: sp(`names.${SOLUTION_KEY[p]}`) })),   // seo-wording-2
+    ...offeredSolutionPages(catalog, s.countryCode).map(p => ({ href: countryPagePath(s.countryCode, p), text: sp(`names.${SOLUTION_KEY[p]}`) })),   // seo-wording-2
     ...GUIDE_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: translatorFor(s.locale, 'guides')(`${GUIDE_KEY[p]}.linkText`) })),   // website-content-v3
   ].filter((p): p is { href: string; text: string } => !!p.href)
 

@@ -78,6 +78,14 @@ export const FEATURE_TABLE: readonly FeatureTableRow[] = [
   { id: 'documents_reminders', group: 'run', feature: 'paperwork' },
   { id: 'profit_per_event', group: 'run' },
   { id: 'accountant_reports', group: 'run' },
+  // website-features-1 (Dominic, 26 December 2026): forecasts follow `forecasting` (Pro and Unlimited once 20261184 runs after the deploy);
+  // the accounting files are on every plan — named with Sage only where Sage's files are offered (lib/accounting/offer.ts SAGE_COUNTRIES:
+  // tableGroups' `sage`), else "Xero and QuickBooks"; the connection follows `accounting_connection` and shows ONLY while it is switched on
+  // (tableGroups' `connection` — lib/accounting/connection-shown.ts, accounting-1's own environment check).
+  { id: 'sales_forecasts', group: 'run', feature: 'forecasting' },
+  { id: 'accounting_files_sage', group: 'run' },
+  { id: 'accounting_files', group: 'run' },
+  { id: 'accounting_connection', group: 'run', feature: 'accounting_connection' },
   { id: 'tap_to_pay', group: 'run', comingSoon: true },
   { id: 'customer_display', group: 'run', comingSoon: true },
   // ── ONLINE ORDERS ──
@@ -98,11 +106,15 @@ export const FEATURE_TABLE: readonly FeatureTableRow[] = [
   // DELIVERY_ROWS); placed by byAvailability like every row.
   { id: 'delivery', group: 'online', feature: 'delivery' },
   // ── MARKETING & AUTOMATION ──
+  // website-features-1 (Dominic, 26 December 2026): Google review requests are on every plan (reviews-1: no plan gate); "Loyalty cards" is
+  // live, following its plan switch (`loyalty`: Pro and Unlimited once 20261187 runs after the deploy). First in the hand order, so the
+  // rendered order (byAvailability) moves nothing on today's plan rows (plan-features-1) and they sit before the "Coming soon" rows.
+  { id: 'google_review_requests', group: 'marketing' },
+  { id: 'loyalty_stamp_cards', group: 'marketing', feature: 'loyalty' },
   { id: 'social_media_posts', group: 'marketing', feature: 'schedule_graphics' },
   { id: 'whatsapp_auto_replies', group: 'marketing', feature: 'whatsapp_replies', comingSoon: !WHATSAPP_LIVE, note: 'whatsapp' },
   { id: 'messenger_instagram_replies', group: 'marketing', feature: 'instagram_messenger_replies', comingSoon: !MESSENGER_INSTAGRAM_LIVE },
   { id: 'sms_order_alerts', group: 'marketing', comingSoon: true },
-  { id: 'loyalty_stamp_cards', group: 'marketing', comingSoon: true },
 ]
 
 export const FEATURE_GROUPS: readonly FeatureGroup[] = ['run', 'online', 'marketing']
@@ -128,22 +140,21 @@ export const BASE_CARD_BULLETS: readonly { key: string; feature?: Feature }[] = 
  * `under`: the feature is shown as a small sub-line beneath that one rather than a bullet of its own.
  * `hidden`: the feature is never a card bullet (it stays a /features table row) — Messenger & Instagram replies, taken
  * off the cards on Dominic's request (20 October 2026); its row keeps its coming-soon state.
+ * `connection` (website-features-1): shown only while the Xero / QuickBooks connection is switched on (the callers' `connection` option).
  */
-export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature; comingSoon?: boolean; hidden?: boolean }[] = [
+export const ADDED_FEATURE_BULLETS: readonly { feature: Feature; under?: Feature; comingSoon?: boolean; hidden?: boolean; connection?: boolean }[] = [
   { feature: 'whatsapp_replies', comingSoon: !WHATSAPP_LIVE },
   { feature: 'instagram_messenger_replies', hidden: true },
   // delivery-1 (15 December 2026): delivery is offered by country (delivery_available), so it is never a pricing-card bullet — the
   // cards are the same in every country and the landing is unchanged. It shows as a /features row where the country has it.
   { feature: 'delivery', hidden: true },
-  // forecast-ui-1 (24 December 2026): the forecast is on Pro and Unlimited only (20261184, run after the deploy). It is never a pricing-card
-  // bullet — the pricing and features pages stay as they are (Dominic); what they say about forecasting is an open item.
-  { feature: 'forecasting', hidden: true },
-  // loyalty-2 (25 December 2026): stamp cards, Pro and Unlimited only (20261187 after the deploy). Never a pricing-card bullet — the
-  // pricing, features and landing pages are unchanged (Dominic); the loyalty_stamp_cards row keeps "coming soon".
-  { feature: 'loyalty', hidden: true },
-  // accounting-1 (25 December 2026): the Xero / QuickBooks connection, Pro and Unlimited only (20261190 after the deploy). Never a
-  // pricing-card bullet — the pricing, features and landing pages are unchanged.
-  { feature: 'accounting_connection', hidden: true },
   { feature: 'schedule_graphics' },
   { feature: 'event_types' },
+  // website-features-1 (Dominic, 26 December 2026): on Pro, after "Custom event types & pricing" — "Loyalty cards" and "Sales forecasts & prep
+  // lists" (shown by the plan switches: a card lists them only once the plan before it lacks them, i.e. after 20261187 / 20261184 run), and
+  // "Xero & QuickBooks connection" only while the connection is switched on (`connection`: left out unless the caller says it is on).
+  // (forecast-ui-1, loyalty-2 and accounting-1 had kept all three `hidden`.)
+  { feature: 'loyalty' },
+  { feature: 'forecasting' },
+  { feature: 'accounting_connection', connection: true },
 ]

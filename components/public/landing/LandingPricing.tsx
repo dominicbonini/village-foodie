@@ -41,7 +41,7 @@ function Tick() {
   return <svg className={s.tick} width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>
 }
 
-export function LandingPricing({ locale, dir = 'ltr', catalog, settings, featuresHref, compareHref, id = 'pricing' }: {
+export function LandingPricing({ locale, dir = 'ltr', catalog, settings, featuresHref, compareHref, id = 'pricing', connection = false }: {
   locale: string
   dir?: 'ltr' | 'rtl'
   catalog: PlanCatalog
@@ -51,6 +51,8 @@ export function LandingPricing({ locale, dir = 'ltr', catalog, settings, feature
   /** The live "Compare what you're paying" target (the country's compare page). */
   compareHref: string
   id?: string
+  /** website-features-1: the Xero / QuickBooks connection is switched on (lib/accounting/connection-shown.ts) — Pro's bullet shows only then. */
+  connection?: boolean
 }) {
   const t = translatorFor(locale, 'pricing')
   const tPrompt = translatorFor(locale, 'planPrompt')
@@ -124,7 +126,7 @@ export function LandingPricing({ locale, dir = 'ltr', catalog, settings, feature
                     <>
                       <li className={s.lead}><Tick />{t('card.everything')}</li>
                       {baseBullets(catalog, p).map(k => <li key={k}><Tick />{t(`base.${k}` as never)}</li>)}
-                      {single && singlePlanExtras(catalog, p).map(f => (
+                      {single && singlePlanExtras(catalog, p, { connection }).map(f => (
                         <li key={f.feature}><Tick /><span>{featureWords(f.feature)}{f.comingSoon && soonChip}
                           {f.sub.map(sub => <span key={sub.feature} className={s.sub}>{featureWords(sub.feature)}{sub.comingSoon && soonChip}</span>)}</span></li>
                       ))}
@@ -133,7 +135,7 @@ export function LandingPricing({ locale, dir = 'ltr', catalog, settings, feature
                   ) : (
                     <>
                       <li className={s.lead}><Tick />{t('card.everythingIn', { plan: prev.plan.name })}</li>
-                      {addedFeatureBullets(catalog, p, prev).map(f => (
+                      {addedFeatureBullets(catalog, p, prev, undefined, { connection }).map(f => (
                         <li key={f.feature}><Tick /><span>{featureWords(f.feature)}{f.comingSoon && soonChip}
                           {f.sub.map(sub => <span key={sub.feature} className={s.sub}>{featureWords(sub.feature)}{sub.comingSoon && soonChip}</span>)}</span></li>
                       ))}

@@ -30,6 +30,7 @@ import { translatorFor } from '@/lib/i18n/translator'
 import { DEFAULT_LOCALE, isEnglish } from '@/lib/i18n/locales'
 import { countryEmail } from '@/lib/contact-address'
 import { terminalBrandsIn, type TerminalBrand } from '@/lib/card-terminals'
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'   // website-features-1: {accounting.software}
 import '@/lib/i18n/catalog/faq'
 
 /** One switched-on country, as the FAQ reads it. `apps`: the iPad AND the Android app are in this country's stores
@@ -136,6 +137,12 @@ const FIXED: Record<string, (world: FaqWorld, country: FaqCountry, locale: strin
     const t = translatorFor(locale, 'faq')
     return { value: brands.length ? t('phrases.terminalBrands', { brands: new Intl.ListFormat(locale, { type: 'disjunction' }).format(brands) }) : t('phrases.terminalNoBrands') }
   },
+  // website-features-1 (26 December 2026, Dominic's Q2 B): the accounting packages whose import files HatchGrab writes there — "Xero,
+  // QuickBooks or Sage" where Sage is offered (lib/accounting/offer.ts SAGE_COUNTRIES: the UK and Ireland), "Xero or QuickBooks" elsewhere;
+  // the brand names as they are, the "or" in the page's language.
+  'accounting.software': (_w, country, locale) => ({
+    value: new Intl.ListFormat(locale, { type: 'disjunction' }).format(['Xero', 'QuickBooks', ...(SAGE_COUNTRIES.includes(country.settings.countryCode) ? ['Sage'] : [])]),
+  }),
 }
 
 /** All the token names the "i" lists, with what each one is. Plan tokens are listed per field (K = any plan key). */
@@ -156,6 +163,7 @@ export const TOKEN_HELP: [string, string][] = [
   ['{apps.offline}', 'What keeps working without signal (the app where it is in the stores, else the web dashboard)'],
   ['{email}', "Our email address for that country: its language's alias (hola@, bonjour@ …) where we have one, else hello@"],
   ['{comparison.url}', 'The country\'s comparison page, where it is live — write it as a link: [the comparison page]({comparison.url})'],
+  ['{accounting.software}', '"Xero, QuickBooks or Sage" where Sage is offered (the UK and Ireland), else "Xero or QuickBooks"'],
   ['{terminal.keep}', '"Keep using your existing card terminal, such as …, for walk-up payments." — brands only where they are sold'],
 ]
 

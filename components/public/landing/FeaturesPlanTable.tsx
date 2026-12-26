@@ -10,6 +10,7 @@
 //     a navy rule), one row per feature (the name with a ▾, then ✓ / — / a "Soon" pill under each plan), the description hidden until
 //     the row (a real button, aria-expanded) is tapped; the section labels as now; "Tap a feature to see what it does." at the end.
 // The footnotes, the monthly note and the currency line stay the page's own (unchanged). Colours: landing.css's tokens.
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'   // website-features-1: the accounting-files row names Sage only where it is offered
 import { Fragment, type CSSProperties, type ReactNode } from 'react'
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { planMoneyFormatOf, offersOnlineCardPayments, monthlyFeeBilling } from '@/lib/country-settings-types'
@@ -47,7 +48,7 @@ function amountBreaks(x: string): string {
 // site-look-2 (Dominic, 9 Dec 2026): the trial note has no 🎁 — landing-i18n-2 (10 Dec 2026): it is the key landingNew.features.trialLine
 // (the note's words without the emoji, every language), so the emoji is no longer stripped here.
 
-export function FeaturesPlanTable({ catalog, settings, highlight, details, months, copy = FEATURES_TABLE_COPY }: {
+export function FeaturesPlanTable({ catalog, settings, highlight, details, months, copy = FEATURES_TABLE_COPY, connection = false }: {
   catalog: PlanCatalog
   settings: CountrySettings
   highlight: string | null
@@ -56,6 +57,8 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
   /** The free trial's length in months (offerTrialMonths); no note without one. */
   months: number | null
   copy?: FeaturesTableCopy
+  /** website-features-1: the Xero / QuickBooks connection is switched on (lib/accounting/connection-shown.ts) — its row shows only then. */
+  connection?: boolean
 }) {
   const t = translatorFor(settings.locale, 'planTable')
   const tRow = translatorFor(settings.locale, 'planFeatures')
@@ -70,7 +73,7 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
   const whole = (minor: number) => formatWholeAmount(minor, money)
   const b = (c: ReactNode) => <b className="pt-b">{c}</b>
   const hl = (p: TableColumn) => (p.plan.key === highlight ? ' pt-hl' : '')
-  const groups = tableGroups({ cards: offersOnlineCardPayments(settings), delivery: settings.deliveryOffered === true, catalog, plans })
+  const groups = tableGroups({ cards: offersOnlineCardPayments(settings), delivery: settings.deliveryOffered === true, catalog, plans, connection, sage: SAGE_COUNTRIES.includes(settings.countryCode) })
   const feeLabel = monthlyFeeBilling(settings) && plans.some(p => p.shape !== 'noFee')
     ? t('pay.feeMonthly', { mark: offersOnlineCardPayments(settings) ? '*' : '' })
     : t(offersOnlineCardPayments(settings) ? 'pay.fee' : 'pay.feeNoMark')

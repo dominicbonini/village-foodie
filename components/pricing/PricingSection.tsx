@@ -27,7 +27,7 @@ export function feeLabel(bps: number, locale: string): string {
   return pctLabel(bps / 100, { locale })
 }
 
-export function PricingSection({ catalog, settings, t, tPrompt, brand, featuresHref, cta }: {
+export function PricingSection({ catalog, settings, t, tPrompt, brand, featuresHref, cta, connection = false }: {
   catalog: PlanCatalog
   settings: CountrySettings
   /** `pricing` messages, in the page's locale. */
@@ -39,6 +39,8 @@ export function PricingSection({ catalog, settings, t, tPrompt, brand, featuresH
   featuresHref: string
   /** The page's "Try free" control (the demo/signup entry point), given the button's class. */
   cta: (className: string, label: string) => ReactNode
+  /** website-features-1: the Xero / QuickBooks connection is switched on (lib/accounting/connection-shown.ts) — Pro's bullet shows only then. */
+  connection?: boolean
 }) {
   // native-prices (22 October 2026): our prices in the country's own form ("$49" in New Zealand); where that symbol is shared,
   // one line above the cards names the currency (lib/currencies.ts symbolShared). GB, US and IE: no line, as before.
@@ -118,7 +120,7 @@ export function PricingSection({ catalog, settings, t, tPrompt, brand, featuresH
                     <>
                       <li className="lead">{t('card.everything')}</li>
                       {baseBullets(catalog, p).map(k => <li key={k}>{t(`base.${k}` as never)}</li>)}
-                      {single && singlePlanExtras(catalog, p).map(f => (
+                      {single && singlePlanExtras(catalog, p, { connection }).map(f => (
                         <li key={f.feature}>
                           {featureWords(f.feature)}{f.comingSoon && soonChip}
                           {f.sub.map(sub => (
@@ -131,7 +133,7 @@ export function PricingSection({ catalog, settings, t, tPrompt, brand, featuresH
                   ) : (
                     <>
                       <li className="lead">{t('card.everythingIn', { plan: prev.plan.name })}</li>
-                      {addedFeatureBullets(catalog, p, prev).map(f => (
+                      {addedFeatureBullets(catalog, p, prev, undefined, { connection }).map(f => (
                         <li key={f.feature}>
                           {featureWords(f.feature)}{f.comingSoon && soonChip}
                           {f.sub.map(sub => (

@@ -24,7 +24,7 @@ import { HATCHGRAB_ORIGIN, ROUTER_PATH, countryPagePath } from '@/lib/marketing-
 import { guideGraph } from '@/lib/structured-data'
 import { ldJson } from '@/lib/software-app-ld'
 import { GUIDE_KEY, GUIDES_PUBLISHED, GUIDES_UPDATED, type GuidePage } from '@/lib/guides'
-import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
+import { UNGATED_SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/guides'
 import '@/lib/i18n/catalog/solutionPages'
@@ -86,7 +86,7 @@ export function guidePage(page: GuidePage) {
     })
     // the three search pages and the product information page, in the country's own words (their names, as the product information page)
     const related = [
-      ...SOLUTION_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: sp(`names.${SOLUTION_KEY[p]}`) })),
+      ...UNGATED_SOLUTION_PAGES.map(p => ({ href: countryPagePath(s.countryCode, p), text: sp(`names.${SOLUTION_KEY[p]}`) })),   // website-features-1: unchanged (the three)
     ].filter((l): l is { href: string; text: string } => !!l.href)
 
     return (

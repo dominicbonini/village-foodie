@@ -70,6 +70,7 @@ const RESOURCES = [
   ['food-truck-pre-order-system', 'preOrderSystem'],
   ['food-truck-online-ordering', 'onlineOrdering'],
   ['food-truck-kitchen-display-system', 'kds'],
+  ['food-truck-loyalty-program', 'loyalty'],   // website-features-1: only where `loyaltyPage` (the page is offered there)
   ['product-information', 'productInfo'],
   ['guides/food-truck-pre-orders', 'guides'],
 ] as const satisfies readonly (readonly [MarketingPage, string])[]
@@ -102,7 +103,7 @@ import type { FooterComparison } from '@/components/landing/LandingFooter'
 // ⚠️ DESKTOP PLACEMENT IS A CSS GRID ON .foot-wrap (landing.css): .foot-grid, .foot-right and .foot-links are `display: contents`
 // there, so the brand, the three columns, the country menu, the badges and .foot-base are its items. The country menu sits in the DOM
 // as the links' last item (where the phone needs it) and is placed into the bottom line by `grid-area: base` — never moved in the DOM.
-export function LandingFooter({ landingHref = '', featuresHref = '/features', country, locale, comparison, apps, faqHref }: { landingHref?: string; featuresHref?: string; country?: VisitorCountryMenu; locale?: string; comparison?: FooterComparison; apps?: { ios: boolean; android: boolean }; faqHref?: string } = {}) {
+export function LandingFooter({ landingHref = '', featuresHref = '/features', country, locale, comparison, apps, faqHref, loyaltyPage = false }: { landingHref?: string; featuresHref?: string; country?: VisitorCountryMenu; locale?: string; comparison?: FooterComparison; apps?: { ios: boolean; android: boolean }; faqHref?: string; loyaltyPage?: boolean } = {}) {
   const t = translatorFor(locale, 'landingFooter')
   const tNav = translatorFor(locale, 'landingNav')
   // compare-de-1 / compare-ux-1: 'live' → in the server HTML; 'admin' → in an admin's browser only (AdminOnly); absent → nothing.
@@ -148,7 +149,9 @@ export function LandingFooter({ landingHref = '', featuresHref = '/features', co
                 It takes the old first empty slot, so the country menu is still the seventh child of .foot-links (React's ids unchanged). */}
             <div className="foot-group" data-footer-resources="">
               <h2 className="foot-h">{t('columns.resources')}</h2>
-              {RESOURCES.map(([page, key]) => <a key={key} href={resourceHref(country?.current.code, page)}>{t(key)}</a>)}
+              {/* website-features-1: "Loyalty cards" only when the caller says the page is offered in this country (lib/solution-pages.ts) */}
+              {RESOURCES.filter(([page]) => page !== 'food-truck-loyalty-program' || loyaltyPage)
+                .map(([page, key]) => <a key={key} href={resourceHref(country?.current.code, page)}>{t(key)}</a>)}
             </div>
             {/* COMPANY — the founder's page (about-page) and /contact, whose `?topic=` opens the form on General Enquiry. */}
             <div className="foot-group">

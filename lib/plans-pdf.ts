@@ -22,6 +22,8 @@
 // fee, allowance, switch and the trial length come from public.plans / plan_prices / plan_features (lib/plans.ts, read
 // through lib/plan-offer.ts — the module the landing and /features read); every word from the `pricing` / `planTable`
 // messages. ⛔ NO PLAN KEY, NAME OR NUMBER IS WRITTEN HERE. The frozen display copy it used to read is deleted.
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'   // website-features-1
+import { configuredProviders } from '@/lib/accounting/config'   // website-features-1
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { planMoneyFormatOf, currencyLineOf, offersOnlineCardPayments, monthlyFeeBilling } from '@/lib/country-settings-types'
 import { getCountrySettings } from '@/lib/country-settings'
@@ -147,7 +149,7 @@ const html = (t: unknown, key: string, values: Record<string, string | number> =
  * switched off, whose every amount is masked to the "TBC" / US "TBD" word, exactly as Manage masks a switched-off
  * country's truck (components/usePlanPriceLabel.ts) — a prospect in a country not yet open never gets a price list.
  */
-export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog): string {
+export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog, opts: { connection?: boolean } = {}): string {
   // languages-1: the plans' names in the country's language (lib/plan-names.ts) — the same catalogue for English.
   catalog = localizePlans(catalog, s.locale)
   const wordmark = wordmarkDataUri()
@@ -201,10 +203,10 @@ export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog): str
     const prev = i > 0 ? plans[i - 1] : null
     const items = prev === null
       ? [`<li class="lead">${esc(tp('card.everything'))}</li>`, ...baseBullets(catalog, p).map(k => `<li>${esc(tp(`base.${k}` as never))}</li>`),
-        ...(single ? [...singlePlanExtras(catalog, p).map(f => `<li>${esc(words(f.feature))}${f.comingSoon ? soon : ''}${f.sub.map(x => `<span class="sub">${esc(words(x.feature))}${x.comingSoon ? soon : ''}</span>`).join('')}</li>`),
+        ...(single ? [...singlePlanExtras(catalog, p, opts).map(f => `<li>${esc(words(f.feature))}${f.comingSoon ? soon : ''}${f.sub.map(x => `<span class="sub">${esc(words(x.feature))}${x.comingSoon ? soon : ''}</span>`).join('')}</li>`),
           ...moneyBullets(p).map(m => `<li>${esc(tp(`money.${m}`))}</li>`)] : [])]
       : [`<li class="lead">${esc(tp('card.everythingIn', { plan: prev.plan.name }))}</li>`,
-        ...addedFeatureBullets(catalog, p, prev).map(f => `<li>${esc(words(f.feature))}${f.comingSoon ? soon : ''}${f.sub.map(x => `<span class="sub">${esc(words(x.feature))}${x.comingSoon ? soon : ''}</span>`).join('')}</li>`),
+        ...addedFeatureBullets(catalog, p, prev, undefined, opts).map(f => `<li>${esc(words(f.feature))}${f.comingSoon ? soon : ''}${f.sub.map(x => `<span class="sub">${esc(words(x.feature))}${x.comingSoon ? soon : ''}</span>`).join('')}</li>`),
         ...moneyBullets(p).map(m => `<li>${esc(tp(`money.${m}`))}</li>`)]
     return `<div class="card${p.highlighted ? ' hl' : ''}">
       ${p.highlighted ? `<div class="tag">${esc(tp('card.mostTrucks'))}</div>` : ''}
@@ -246,7 +248,7 @@ export function buildPlansPdfHtml(s: CountrySettings, catalog: PlanCatalog): str
     + row(monthlyOn ? tt('pay.feeMonthly', { mark: cardsOn ? '*' : '' }) : tt(cardsOn ? 'pay.fee' : 'pay.feeNoMark'), tcols.map(p => p.shape === 'noFee' ? `<span class="val">${esc(show(pctLabel(0, s)))}</span>`
       : p.shape === 'included' ? html(tt, 'cell.feeAbove', { fee: fee(p), included: whole(p.includedMinor as number) }) : `<span class="val">${esc(fee(p))}</span>`))
     + row(tt('pay.walkUp'), tcols.map(p => walkUpFree(catalog, p) ? `<span class="val">${esc(tt('cell.free'))}</span>` : none))
-  const sections = tableGroups({ cards: cardsOn, delivery: s.deliveryOffered === true, catalog, plans: tcols }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
+  const sections = tableGroups({ cards: cardsOn, delivery: s.deliveryOffered === true, catalog, plans: tcols, connection: opts.connection === true, sage: SAGE_COUNTRIES.includes(s.countryCode) }).map(g => grp(tt(`group.${g.group}` as never)) + g.rows.map(r => row(tRow(`row.${r.id}.name` as never), tcols.map(p => {
     const c = tableCell(catalog, r, p)
     return c === 'off' ? none : c === 'soon' ? `<span class="soon">${esc(tt('cell.comingSoon'))}</span>` : `<span class="yes">${tick(locale)}</span>`
   }), r.note ? noteMarker(r.note) : undefined)).join('')).join('')
@@ -420,7 +422,8 @@ export async function generatePlansPdf(country: string): Promise<Buffer> {
     const b = browser as { newPage: () => Promise<{ setContent: (h: string, o: object) => Promise<void>; pdf: (o: object) => Promise<Uint8Array> }> }
     const page = await b.newPage()
     // ⚠️ setContent, NOT a navigation to our own URL — the note the route carried, kept with the code.
-    await page.setContent(buildPlansPdfHtml(settings, catalog), { waitUntil: 'load' })
+    // website-features-1: the connection's bullet and row only while it is switched on (accounting-1's environment check)
+    await page.setContent(buildPlansPdfHtml(settings, catalog, { connection: configuredProviders().length > 0 }), { waitUntil: 'load' })
     const pdf = await page.pdf({ format: pdfPaperOf(settings).format, printBackground: true, preferCSSPageSize: true })
     return Buffer.from(pdf)
   } finally {

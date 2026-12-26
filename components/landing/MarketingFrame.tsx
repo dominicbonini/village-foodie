@@ -32,6 +32,8 @@ import { localeOfCountry, type AppLocale } from '@/lib/i18n/locales'
 import { comparisonFooter } from '@/lib/comparison-server'
 import { appsOf } from '@/lib/comparison-flags'
 import { faqHrefFor } from '@/lib/faq/public'
+import { getPlanCatalog } from '@/lib/plans-server'
+import { solutionPageOffered } from '@/lib/solution-pages'
 import type { VisitorCountry } from '@/lib/visitor-country'
 import '@/app/(public)/(site)/landing/landing.css'
 
@@ -78,7 +80,9 @@ export async function MarketingFrame({ visitor, children, variant = 'page', loca
   const dev = process.env.NODE_ENV !== 'production'
   const kit = !landing ? await import('@/components/public/landing/site-look-chrome') : null
   const look = kit ? await kit.siteLook() : null
-  const fresh = kit && look?.on ? kit.newChrome({ visitor, locale: words, landingHref, comparison, apps, faqHref, pseudo: look.pseudo }) : null
+  // website-features-1: the new footer's "Loyalty cards" Resources link — only where the loyalty page is offered (some offered plan has loyalty)
+  const loyaltyPage = kit && look?.on ? solutionPageOffered('food-truck-loyalty-program', await getPlanCatalog(), settings.countryCode) : false
+  const fresh = kit && look?.on ? kit.newChrome({ visitor, locale: words, landingHref, comparison, apps, faqHref, pseudo: look.pseudo, loyaltyPage }) : null
   const nav = !withNav ? null : fresh ? fresh.nav : <LandingNav {...(landing ? { ctaFirst: true } : { landingHref })} featuresHref={visitor.paths.features} locale={words} />
   const footer = !withFooter ? null : fresh ? fresh.footer : (
     <LandingFooter {...(landing ? {} : { landingHref })} featuresHref={visitor.paths.features} country={visitor.menu} locale={words} comparison={comparison}

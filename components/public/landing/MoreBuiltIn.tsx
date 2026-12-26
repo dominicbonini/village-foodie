@@ -11,7 +11,7 @@
 // 🔴 35.ap-1: a public-page SERVER component; every word is real text in the HTML; icons aria-hidden (lucide-react, the project's set).
 // The cards are a list in reading order; on phones the scroller is a focusable region named by the heading, so the keyboard can scroll it.
 // Logical properties throughout; RTL scrolls the other way by itself (the row follows `dir`).
-import { CalendarCheck, Lock, Package, Printer, ShieldCheck, Tag, TrendingUp, Users, type LucideIcon } from 'lucide-react'
+import { CalendarCheck, Gift, Lock, Package, Printer, ShieldCheck, Star, Tag, TrendingUp, Users, type LucideIcon } from 'lucide-react'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/comparison'
 import { AccentText } from './accent-text'
@@ -26,6 +26,7 @@ export const arrowFor = (text: string, dir: 'ltr' | 'rtl') => (dir === 'rtl' ? t
 
 const ICONS: Record<MoreIcon, LucideIcon> = {
   package: Package, tag: Tag, lock: Lock, printer: Printer, users: Users, trendingUp: TrendingUp, calendarCheck: CalendarCheck, shieldCheck: ShieldCheck,
+  gift: Gift, star: Star,   // website-features-1: Loyalty cards, Google reviews
 }
 
 export interface MoreBuiltInWords {

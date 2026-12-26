@@ -81,6 +81,15 @@ export function offerFallback(catalog: PlanCatalog, countryCode: string | null |
 
 export interface CardFeatureBullet { feature: Feature; comingSoon: boolean; sub: { feature: Feature; comingSoon: boolean }[] }
 
+/** website-features-1 (26 December 2026): what the surface may show about accounting. `connection` — the Xero / QuickBooks connection is
+ *  switched on (lib/accounting/connection-shown.ts, accounting-1's environment check); absent or false, its bullet and row are left out.
+ *  `sage` — Sage's files are offered in the country (lib/accounting/offer.ts SAGE_COUNTRIES): the accounting-files row names Sage. */
+export interface AccountingShown { connection?: boolean; sage?: boolean }
+/** The ADDED_FEATURE_BULLETS entries a card may list: not `hidden`, and a `connection` one only while the connection is on. */
+const bulletsShown = (o: AccountingShown = {}) => ADDED_FEATURE_BULLETS.filter(b => !b.hidden && (!b.connection || o.connection === true))
+/** Every feature the bullets list (shown or not) — an added feature not among them still shows under its generic name. */
+const LISTED: readonly Feature[] = ADDED_FEATURE_BULLETS.map(b => b.feature)
+
 /** The first card's base bullets (lib/feature-table.ts BASE_CARD_BULLETS) the first plan actually has. */
 export function baseBullets(catalog: PlanCatalog, first: OfferPlan): string[] {
   return BASE_CARD_BULLETS.filter(b => !b.feature || planAllowsFeature(catalog, first.plan.key, b.feature)).map(b => b.key)
@@ -91,11 +100,11 @@ export function baseBullets(catalog: PlanCatalog, first: OfferPlan): string[] {
  * Ordered as ADDED_FEATURE_BULLETS lists them, then any other added feature in FEATURES order; a feature marked `under`
  * another is shown beneath it when both are added (else on its own).
  */
-export function addedFeatureBullets(catalog: PlanCatalog, plan: OfferPlan, previous: OfferPlan, shown?: readonly Pick<TableColumn, 'plan' | 'trial'>[]): CardFeatureBullet[] {
+export function addedFeatureBullets(catalog: PlanCatalog, plan: OfferPlan, previous: OfferPlan, shown?: readonly Pick<TableColumn, 'plan' | 'trial'>[], opts: AccountingShown = {}): CardFeatureBullet[] {
   const added = FEATURES.filter(f => planAllowsFeature(catalog, plan.plan.key, f) && !planAllowsFeature(catalog, previous.plan.key, f))
-  const listed = ADDED_FEATURE_BULLETS.map(b => b.feature)
+  const listed = LISTED
   // plan-features-1: the standing order (byAvailability) against the plans the cards show (default: this card and the one before).
-  const ordered = byAvailability([...ADDED_FEATURE_BULLETS.filter(b => added.includes(b.feature) && !b.hidden), ...added.filter(f => !listed.includes(f)).map(feature => ({ feature, under: undefined, comingSoon: false }))],
+  const ordered = byAvailability([...bulletsShown(opts).filter(b => added.includes(b.feature)), ...added.filter(f => !listed.includes(f)).map(feature => ({ feature, under: undefined, comingSoon: false }))],
     b => b, catalog, shown ?? [previous, plan])
   const out: CardFeatureBullet[] = []
   for (const b of ordered) {
@@ -114,15 +123,15 @@ export function addedFeatureBullets(catalog: PlanCatalog, plan: OfferPlan, previ
  * it to say "Everything in …, plus", it also lists what makes it more than the base: the features it has that SOME other active
  * public plan switches off (the catalogue's own split, never a list here), in the cards' order. Empty for a plan that adds none.
  */
-export function singlePlanExtras(catalog: PlanCatalog, plan: OfferPlan): CardFeatureBullet[] {
+export function singlePlanExtras(catalog: PlanCatalog, plan: OfferPlan, opts: AccountingShown = {}): CardFeatureBullet[] {
   const others = publicPlans(catalog).filter(p => p.key !== plan.plan.key)
   // plan-features-1 (15 December 2026): a feature the card's base bullets already show (BASE_CARD_BULLETS — e.g. kitchen ticket
   // printing, once Pay as you go lost it) is not listed a second time as an extra.
   const inBase = new Set(BASE_CARD_BULLETS.map(b => b.feature).filter((f): f is Feature => !!f))
   const added = FEATURES.filter(f => planAllowsFeature(catalog, plan.plan.key, f) && others.some(o => !planAllowsFeature(catalog, o.key, f)) && !inBase.has(f))
-  const listed = ADDED_FEATURE_BULLETS.map(b => b.feature)
+  const listed = LISTED
   // plan-features-1: the standing order; one plan is shown, so only "coming soon last" can move anything.
-  const ordered = byAvailability([...ADDED_FEATURE_BULLETS.filter(b => added.includes(b.feature) && !b.hidden), ...added.filter(f => !listed.includes(f)).map(feature => ({ feature, under: undefined, comingSoon: false }))],
+  const ordered = byAvailability([...bulletsShown(opts).filter(b => added.includes(b.feature)), ...added.filter(f => !listed.includes(f)).map(feature => ({ feature, under: undefined, comingSoon: false }))],
     b => b, catalog, [plan])
   return ordered.filter(b => !(b.under && added.includes(b.under))).map(b => ({
     feature: b.feature, comingSoon: !!b.comingSoon,
@@ -258,13 +267,21 @@ export const CARD_ONLY_ROWS: readonly string[] = ['online_payments', 'tap_to_pay
  *  delivery_available AND the lookup ready, the deliveryGate check). */
 export const DELIVERY_ROWS: readonly string[] = ['delivery']
 
+/** website-features-1 (26 December 2026): the accounting rows by what the surface may show — the connection row only while it is switched on;
+ *  the files row named with Sage where Sage's files are offered, the "Xero and QuickBooks" one elsewhere. */
+export const CONNECTION_ROWS: readonly string[] = ['accounting_connection']
+export const SAGE_ROW = 'accounting_files_sage', NO_SAGE_ROW = 'accounting_files'
+const accountingRowShown = (id: string, o: AccountingShown) =>
+  CONNECTION_ROWS.includes(id) ? o.connection === true : id === SAGE_ROW ? o.sage === true : id === NO_SAGE_ROW ? o.sage !== true : true
+
 /** The table's feature rows, by group, in the STANDING ORDER (plan-features-1: `byAvailability` against the plans the table shows).
  *  `cards: false` (a country without online card payments) leaves out the card-only rows; absent or true, every row.
  *  delivery-1: the delivery rows only with `delivery: true` (the country's deliveryOffered) — absent, they are left out. */
-export function tableGroups(opts: { cards?: boolean; delivery?: boolean; catalog: PlanCatalog; plans: readonly Pick<TableColumn, 'plan' | 'trial'>[] }): { group: FeatureGroup; rows: FeatureTableRow[] }[] {
+export function tableGroups(opts: { cards?: boolean; delivery?: boolean; catalog: PlanCatalog; plans: readonly Pick<TableColumn, 'plan' | 'trial'>[] } & AccountingShown): { group: FeatureGroup; rows: FeatureTableRow[] }[] {
   return FEATURE_GROUPS.map(group => ({
     group,
-    rows: byAvailability(FEATURE_TABLE.filter(r => r.group === group && (opts.cards !== false || !CARD_ONLY_ROWS.includes(r.id)) && (opts.delivery === true || !DELIVERY_ROWS.includes(r.id))), r => r, opts.catalog, opts.plans),
+    rows: byAvailability(FEATURE_TABLE.filter(r => r.group === group && (opts.cards !== false || !CARD_ONLY_ROWS.includes(r.id)) && (opts.delivery === true || !DELIVERY_ROWS.includes(r.id))
+      && accountingRowShown(r.id, opts)), r => r, opts.catalog, opts.plans),
   }))
 }
 
@@ -307,15 +324,17 @@ export const walkUpFree = (catalog: PlanCatalog, plan: Pick<OfferPlan, 'plan'>):
  * The plans after the first that ADD features (for the /features lede: "{plans} add {features}…"), and those features —
  * in the cards' order (ADDED_FEATURE_BULLETS, then FEATURES order), a feature the cards show `under` another left to it.
  */
-export function upgradeSummary(catalog: PlanCatalog, plans: OfferPlan[]): { plans: OfferPlan[]; features: Feature[] } {
+export function upgradeSummary(catalog: PlanCatalog, plans: OfferPlan[], opts: AccountingShown = {}): { plans: OfferPlan[]; features: Feature[] } {
   if (plans.length < 2) return { plans: [], features: [] }
   const base = plans[0]
+  // website-features-1: the connection only while it is switched on (as the cards)
   const added = FEATURES.filter(f => !planAllowsFeature(catalog, base.plan.key, f) && plans.slice(1).some(p => planAllowsFeature(catalog, p.plan.key, f)))
-  const listed = ADDED_FEATURE_BULLETS.map(b => b.feature)
+    .filter(f => !ADDED_FEATURE_BULLETS.some(b => b.feature === f && b.connection) || opts.connection === true)
+  const listed = LISTED
   const comingSoon = (f: Feature) => !!ADDED_FEATURE_BULLETS.find(b => b.feature === f)?.comingSoon
   // plan-features-1: the standing order (byAvailability) against the plans shown.
   const features = byAvailability([
-    ...ADDED_FEATURE_BULLETS.filter(b => added.includes(b.feature) && !b.hidden && !(b.under && added.includes(b.under))).map(b => b.feature),
+    ...bulletsShown(opts).filter(b => added.includes(b.feature) && !(b.under && added.includes(b.under))).map(b => b.feature),
     ...added.filter(f => !listed.includes(f)),
   ], f => ({ feature: f, comingSoon: comingSoon(f) }), catalog, plans)
   return { plans: plans.slice(1).filter(p => added.some(f => planAllowsFeature(catalog, p.plan.key, f))), features }

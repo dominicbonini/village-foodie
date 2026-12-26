@@ -5,7 +5,7 @@
 // each by its own name (solutionPages.names.*), on the line below — the same two pages only.
 import { countryPagePath } from '@/lib/marketing-country'
 import { productInfoLinkText } from '@/lib/seo-meta'
-import { SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
+import { UNGATED_SOLUTION_PAGES, SOLUTION_KEY } from '@/lib/solution-pages'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/solutionPages'
 
@@ -13,7 +13,9 @@ export function ProductInfoLink({ code, locale }: { code: string; locale: string
   const href = countryPagePath(code, 'product-information')
   if (!href) return null
   const t = translatorFor(locale, 'solutionPages')
-  const pages = SOLUTION_PAGES.map(p => ({ href: countryPagePath(code, p), text: t(`names.${SOLUTION_KEY[p]}`) }))
+  // website-features-1: the three original pages only — this line was not part of the brief (the loyalty page is linked from the other search
+  // pages, the footer, the product information page, the sitemap and /llms.txt)
+  const pages = UNGATED_SOLUTION_PAGES.map(p => ({ href: countryPagePath(code, p), text: t(`names.${SOLUTION_KEY[p]}`) }))
     .filter((p): p is { href: string; text: string } => !!p.href)
   return (
     <div className="product-info-link" style={{ marginTop: '2rem', textAlign: 'center' }}>

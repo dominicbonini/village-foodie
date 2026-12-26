@@ -42,6 +42,8 @@ import { closingWordsFor } from './ClosingPanel'
 import { pseudoCopy } from './pseudo-locale'
 import { MoreBuiltIn, moreBuiltInWordsFor } from './MoreBuiltIn'
 import { moreBuiltInCopyFor } from './more-built-in-copy'
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'   // website-features-1
+import { accountingConnectionShown } from '@/lib/accounting/connection-shown'   // website-features-1
 import { pseudoHero } from './dev-pseudo'
 
 /** landing-page-2: /dev/landing-preview's ?pseudo=1 — the preview passes `pseudo` in the context; the NEW sections' wrappers then hand
@@ -49,6 +51,7 @@ import { pseudoHero } from './dev-pseudo'
 const isPseudo = (ctx: LandingContext) => !!(ctx as LandingContext & { pseudo?: boolean }).pseudo
 const ps = <T,>(ctx: LandingContext, v: T): T => (isPseudo(ctx) ? pseudoCopy(v) : v)
 import { faqHrefFor } from '@/lib/faq/public'
+import { solutionPageOffered } from '@/lib/solution-pages'   // website-features-1
 import { contactHref } from '@/lib/contact-topics'
 // site-look-1: the preview's new header and footer switch the marketing pages' dev "new look" on (SiteLookAutoOn.tsx)
 import { SiteLookAutoOn } from './SiteLookAutoOn'
@@ -106,10 +109,11 @@ const OrderingNew = (({ ctx }: { ctx: LandingContext }) => {
  *  closing panel (in place of "Want to see how easy setup is?"). Each has a live equivalent, so each offers current / new / hidden. */
 const dirOfLocale = (locale: string) => (isRtlLang(locale) ? 'rtl' : 'ltr') as 'ltr' | 'rtl'
 const StepsNew = (({ ctx }: { ctx: LandingContext }) => createElement(GettingGoing, { locale: ctx.s.locale, dir: dirOfLocale(ctx.s.locale), words: ps(ctx, gettingGoingWordsFor(ctx.s.locale)) })) as LandingSectionComponent
-const PricingNew = (({ ctx }: { ctx: LandingContext }) => createElement(LandingPricing, {
+const PricingNew = (async ({ ctx }: { ctx: LandingContext }) => createElement(LandingPricing, {
   locale: ctx.s.locale, dir: dirOfLocale(ctx.s.locale), catalog: ctx.catalog, settings: ctx.s, featuresHref: ctx.visitor.paths.features, compareHref: ctx.visitor.paths.compare,
+  connection: await accountingConnectionShown(),   // website-features-1: Pro's "Xero & QuickBooks connection" only while it is switched on
   // landing-page-11 (Dominic, 10 Dec 2026): pricing is always the landing's cream (its own stylesheet) — the `cream` switch is gone
-})) as LandingSectionComponent
+})) as unknown as LandingSectionComponent
 const ClosingNew = (({ ctx }: { ctx: LandingContext }) => createElement(ClosingPanel, {
   locale: ctx.s.locale, dir: dirOfLocale(ctx.s.locale), trialMonths: ctx.trialMonths, copy: ps(ctx, closingCopyFor(ctx.s.locale)), words: ps(ctx, closingWordsFor(ctx.s.locale, ctx.trialMonths)),
 })) as LandingSectionComponent
@@ -117,13 +121,15 @@ const ClosingNew = (({ ctx }: { ctx: LandingContext }) => createElement(ClosingP
 /** landing-page-7 (9 Dec 2026): "And there's more built in" — eight small feature cards, a coming-soon line and "Explore all features →"
  *  (the country's /features page, as the header's Features link). The live landing has no such section, so it offers new / hidden only. */
 // ?pseudo=1 lengthens the words but not the icon names (keys, not words)
-const pseudoMore = (ctx: LandingContext) => {
-  const words = moreBuiltInCopyFor(ctx.s.locale), c = ps(ctx, words)
+// website-features-1: card 7 names Sage only where its files are offered (lib/accounting/offer.ts SAGE_COUNTRIES) and says "sent" only while the
+// Xero / QuickBooks connection is switched on (lib/accounting/connection-shown.ts — accounting-1's own check).
+const pseudoMore = (ctx: LandingContext, connection: boolean) => {
+  const words = moreBuiltInCopyFor(ctx.s.locale, { sage: SAGE_COUNTRIES.includes(ctx.s.countryCode), connection }), c = ps(ctx, words)
   return c === words ? c : { ...c, cards: c.cards.map((x, i) => ({ ...x, icon: words.cards[i].icon })) }
 }
-const MoreNew = (({ ctx }: { ctx: LandingContext }) => createElement(MoreBuiltIn, {
-  locale: ctx.s.locale, dir: dirOfLocale(ctx.s.locale), href: ctx.visitor.paths.features, copy: pseudoMore(ctx), words: ps(ctx, moreBuiltInWordsFor(ctx.s.locale)),
-})) as LandingSectionComponent
+const MoreNew = (async ({ ctx }: { ctx: LandingContext }) => createElement(MoreBuiltIn, {
+  locale: ctx.s.locale, dir: dirOfLocale(ctx.s.locale), href: ctx.visitor.paths.features, copy: pseudoMore(ctx, await accountingConnectionShown()), words: ps(ctx, moreBuiltInWordsFor(ctx.s.locale)),
+})) as unknown as LandingSectionComponent
 
 /** landing-page-3 (9 Dec 2026): the new testimonial. landing-i18n-1 (9 Dec 2026): shown in EVERY country on the new landing (its words are
  *  the live landing.testimonial keys, translated in every language; "Pizzeria Gusto" and the names stay). The live landing — and the
@@ -143,6 +149,7 @@ const FooterNew = (async ({ ctx }: { ctx: LandingContext }) => {
   return createElement(Fragment, null, createElement(Footer, {
     featuresHref: ctx.visitor.paths.features, country: ctx.visitor.menu, locale: s.locale,
     comparison: await comparisonFooter(s.countryCode, s.locale), apps: await appsOf(s.countryCode), faqHref: (await faqHrefFor(s)) ?? undefined,
+    loyaltyPage: solutionPageOffered('food-truck-loyalty-program', ctx.catalog, s.countryCode),   // website-features-1
   }), createElement(SiteLookAutoOn))
 }) as unknown as LandingSectionComponent
 

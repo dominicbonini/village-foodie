@@ -19,7 +19,7 @@ import { unstable_cache } from 'next/cache'
 import { HATCHGRAB_ORIGIN, MARKETING_COUNTRY, countryPagePath, routableCountries } from '@/lib/marketing-country'
 import { MARKETING_COPY_UPDATED } from '@/lib/marketing-meta'
 import { PRODUCT_INFO_UPDATED } from '@/lib/seo-meta'   // seo-wording
-import { SOLUTION_PAGES, SOLUTION_PAGES_UPDATED } from '@/lib/solution-pages'   // seo-wording-2
+import { SOLUTION_PAGES_UPDATED, offeredSolutionPages } from '@/lib/solution-pages'   // seo-wording-2; website-features-1: only the pages a country has
 import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guides'   // website-content-v3
 import { TSE_COUNTRY, TSE_PATH, TSE_PAGE_UPDATED } from '@/lib/tse-page'   // website-content-v3
 import { PRIVACY_PATH, TERMS_PATH, COUNTRY_TERMS_PATH, PRIVACY_UPDATED, TERMS_UPDATED, COUNTRY_TERMS_UPDATED, legalUpdatedDate } from '@/lib/legal'
@@ -96,23 +96,27 @@ interface SitemapReads {
   countries(): Promise<import('@/lib/country-settings-types').CountrySettings[]>
   faqs(): Promise<{ code: string; locale: string; updatedAt: string | null }[]>
   liveCount(): Promise<number>
+  /** website-features-1: the plan catalogue — the loyalty page is listed only where an offered plan has loyalty. */
+  catalog(): Promise<import('@/lib/plans').PlanCatalog>
 }
 const STRICT: SitemapReads = {
   countries: async () => (await import('@/lib/marketing-cache')).marketingCountryList(),
   faqs: async () => (await import('@/lib/faq/public-cache')).marketingFaqCountries(),
   liveCount: async () => (await (await import('@/lib/marketing-cache')).marketingComparisonEntries()).filter(([, f]) => f.status === 'live').length,
+  catalog: async () => (await import('@/lib/marketing-cache')).marketingPlanCatalog(),
 }
 const LOOSE: SitemapReads = {
   countries: async () => (await import('@/lib/country-settings')).listCountrySettings(),
   faqs: async () => (await import('@/lib/faq/public')).faqCountries(),
   liveCount: async () => [...(await (await import('@/lib/comparison-flags')).comparisonFlags()).values()].filter(f => f.status === 'live').length,
+  catalog: async () => (await import('@/lib/plans-server')).getPlanCatalog(),
 }
 
 /** Every entry, newest data. 🔴 STRICT: a failed read of the countries, the plan dates or the FAQ THROWS, so a thinned-out sitemap is
  *  never built and kept (Next keeps the last good one). A comparison page that cannot be built is left out and logged, as before. */
 async function buildHatchgrabSitemap(reads: SitemapReads = STRICT): Promise<SitemapEntry[]> {
   const { liveComparisonPages } = await import('@/lib/comparison-server')
-  const [rows, dates, faqs, comparisons, liveCount] = await Promise.all([reads.countries(), planDates(), reads.faqs(), liveComparisonPages(), reads.liveCount()])
+  const [rows, dates, faqs, comparisons, liveCount, catalog] = await Promise.all([reads.countries(), planDates(), reads.faqs(), liveComparisonPages(), reads.liveCount(), reads.catalog()])
   // liveComparisonPages reads the switches tolerantly (a failed read = no page live). The strict read says how many are live: if it
   // names some and none came back, the read failed — throw rather than keep a sitemap with no comparison pages for a day.
   if (comparisons.length === 0 && liveCount > 0) throw new Error('[sitemap] the comparison pages could not be read')
@@ -134,7 +138,7 @@ async function buildHatchgrabSitemap(reads: SitemapReads = STRICT): Promise<Site
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'features'), lastModified, changeFrequency: 'monthly', priority: 0.8 },
       { url: HATCHGRAB_ORIGIN + countryPagePath(code, 'product-information'), lastModified: productAt, changeFrequency: 'monthly', priority: 0.6 },
       // seo-wording-2 (22 December 2026): + the three search pages — the same data, so the same rule, with their own words' date.
-      ...SOLUTION_PAGES.map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: solutionAt, changeFrequency: 'monthly', priority: 0.7 })),
+      ...offeredSolutionPages(catalog, code).map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: solutionAt, changeFrequency: 'monthly', priority: 0.7 })),
       // website-content-v3 (22 December 2026): + the guide (its own words only, so its own date) and, in Germany, the TSE page.
       ...GUIDE_PAGES.map((p): SitemapEntry => ({ url: HATCHGRAB_ORIGIN + countryPagePath(code, p), lastModified: new Date(GUIDES_UPDATED).toISOString(), changeFrequency: 'monthly', priority: 0.6 })),
       ...(code === TSE_COUNTRY ? [{ url: HATCHGRAB_ORIGIN + TSE_PATH, lastModified: new Date(TSE_PAGE_UPDATED).toISOString(), changeFrequency: 'monthly', priority: 0.6 } satisfies SitemapEntry] : []),

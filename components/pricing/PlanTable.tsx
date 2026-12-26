@@ -13,6 +13,7 @@
 // group headings, and a description under each capability row (`details`, the page's `featuresPage.detail` messages).
 // Same columns, cells and rows; its styles are app/landing/landing.css's (the landing tokens). The default variant —
 // Manage › Billing — renders exactly as before.
+import { SAGE_COUNTRIES } from '@/lib/accounting/offer'   // website-features-1: the accounting-files row names Sage only where it is offered
 import type { CSSProperties, ReactNode } from 'react'
 import type { CountrySettings } from '@/lib/country-settings-types'
 import { planMoneyFormatOf, offersOnlineCardPayments, monthlyFeeBilling } from '@/lib/country-settings-types'
@@ -64,7 +65,7 @@ const Check = () => (
   </svg>
 )
 
-export function PlanTable({ catalog, settings, highlight, px = v => v, stickyTop, variant = 'card', details, trialEnds }: {
+export function PlanTable({ catalog, settings, highlight, px = v => v, stickyTop, variant = 'card', details, trialEnds, connection = false }: {
   catalog: PlanCatalog
   settings: CountrySettings
   /** The plan key whose column is highlighted: /features the data's highlighted plan, Billing the truck's effective plan. */
@@ -80,6 +81,8 @@ export function PlanTable({ catalog, settings, highlight, px = v => v, stickyTop
   /** trial-column-1: the truck's trial end date, already written in the truck's date style — Manage › Billing passes it for a truck
    *  on its trial, and the trial column then reads "Ends {date}" instead of its length. Absent everywhere else. */
   trialEnds?: string | null
+  /** website-features-1: the Xero / QuickBooks connection is switched on (lib/accounting/connection-shown.ts) — its row shows only then. */
+  connection?: boolean
 }) {
   const f = variant === 'features'
   const t = translatorFor(settings.locale, 'planTable')
@@ -172,7 +175,7 @@ export function PlanTable({ catalog, settings, highlight, px = v => v, stickyTop
       </div>
 
       {/* plans-everywhere-1: no card-only row ("Online payments") where trucks can't take online card payments. */}
-      {tableGroups({ cards: offersOnlineCardPayments(settings), delivery: settings.deliveryOffered === true, catalog, plans }).map(g => (
+      {tableGroups({ cards: offersOnlineCardPayments(settings), delivery: settings.deliveryOffered === true, catalog, plans, connection, sage: SAGE_COUNTRIES.includes(settings.countryCode) }).map(g => (
         <div key={g.group} className="pt-rowgroup" role="rowgroup">
           <Group label={t(`group.${g.group}` as never)} />
           {g.rows.map(r => (

@@ -1,6 +1,7 @@
-// app/(public)/(site)/_solution/solution-page.tsx — seo-wording-2 (22 December 2026, docs/seo-wording-2-report.md): THE THREE SEARCH
+// app/(public)/(site)/_solution/solution-page.tsx — seo-wording-2 (22 December 2026, docs/seo-wording-2-report.md): THE SEARCH
 // PAGES — /<country>/food-truck-pre-order-system, /<country>/food-truck-online-ordering, /<country>/food-truck-kitchen-display-system
-// (lib/solution-pages.ts). One module for the three; each route file (app/(public)/(site)/<page>/page.tsx, and its country address
+// (lib/solution-pages.ts) and, since website-features-1 (26 December 2026), /<country>/food-truck-loyalty-program — only where an offered plan
+// has loyalty (404 elsewhere). One module for all of them; each route file (app/(public)/(site)/<page>/page.tsx, and its country address
 // app/(public)/[country]/<page>/page.tsx — the same module, not a copy) only names its page. `_solution` is a private folder: no route.
 //
 // WHAT EACH SHOWS (Dominic's final wording, section 5, checked against the code first — the report's §1 lists what changed): its heading,
@@ -35,7 +36,7 @@ import { formatAmount, pctLabel } from '@/lib/money-format'
 import { comparisonFlagsOf } from '@/lib/comparison-flags'
 import { seoMeta } from '@/lib/seo-meta'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
-import { SOLUTION_PAGES, SOLUTION_KEY, type SolutionPage } from '@/lib/solution-pages'
+import { SOLUTION_KEY, SOLUTION_FEATURE, solutionPageOffered, offeredSolutionPages, type SolutionPage } from '@/lib/solution-pages'
 import { GUIDE_PAGES, GUIDE_KEY } from '@/lib/guides'   // website-content-v3
 import '@/lib/i18n/catalog/guides'
 import { translatorFor } from '@/lib/i18n/translator'
@@ -65,6 +66,9 @@ function gated(text: string, f: Feature | null, catalog: PlanCatalog, plans: Off
   if (!withIt.length) return null
   return withIt.length === plans.length ? text : t('withPlans', { item: text, plans: listOf(withIt.map(p => p.plan.name), locale) })
 }
+
+/** website-features-1: whether a page's existence depends on a plan feature (lib/solution-pages.ts SOLUTION_FEATURE). */
+const SOLUTION_FEATURE_PAGE = (page: SolutionPage) => !!SOLUTION_FEATURE[page]
 
 /** One page's sections: [heading, items, ordered?]. */
 type Section = { title: string; items: string[]; ordered?: boolean }
@@ -118,6 +122,16 @@ function sectionsOf(page: SolutionPage, s: CountrySettings, apps: boolean, catal
           t('kds.busy.terminal'),
         ]) },
       ]
+    // website-features-1 (Dominic's wording, 26 December 2026): the page exists only where an offered plan has loyalty (the caller 404s
+    // elsewhere), so every item is the feature's own; the walk-up step needs walk-up orders, the kitchen-screen item the kitchen screen.
+    case 'food-truck-loyalty-program':
+      return [
+        { title: t('loyalty.howTitle'), ordered: true, items: keep([t('loyalty.how.switchOn'), t('loyalty.how.order'), t('loyalty.how.full'),
+          gated(t('loyalty.how.walkUp'), 'walkup_orders', catalog, plans, L, t)]) },
+        { title: t('loyalty.controlTitle'), items: [t('loyalty.control.stamps'), t('loyalty.control.reward'), t('loyalty.control.lasts'), t('loyalty.control.logo')] },
+        { title: t('loyalty.builtTitle'), items: keep([t('loyalty.built.automatic'), t('loyalty.built.everywhere'),
+          t('loyalty.built.kitchen'), t('loyalty.built.dashboard')]) },
+      ]
   }
 }
 
@@ -141,7 +155,12 @@ export function solutionPage(page: SolutionPage) {
     const visitor = await visitorOf(page, props)
     const s = visitor.settings
     const flags = await comparisonFlagsOf(s.countryCode)
-    const at = visitor.countryPage && countryPageAlternates(page, s.countryCode, visitor.countryPage.alternates)
+    // website-features-1: a page that needs a plan feature (the loyalty page) — 404 where no offered plan has it, and its hreflang set
+    // names only the countries where it exists
+    const catalog = SOLUTION_FEATURE_PAGE(page) ? await getPlanCatalog() : null
+    if (catalog && !solutionPageOffered(page, catalog, s.countryCode)) notFound()
+    const alternates = visitor.countryPage ? (catalog ? visitor.countryPage.alternates.filter(a => solutionPageOffered(page, catalog, a.code)) : visitor.countryPage.alternates) : null
+    const at = visitor.countryPage && countryPageAlternates(page, s.countryCode, alternates ?? [])
     const canonical = at ? at.canonical : HATCHGRAB_ORIGIN + ROUTER_PATH[page]
     const { title, description } = seoMeta(key, s, { apps: flags.iosApp && flags.androidApp })
     return {
@@ -163,13 +182,18 @@ export function solutionPage(page: SolutionPage) {
     const s = visitor.settings
     const t = translatorFor(s.locale, 'solutionPages')
     const catalog = localizePlans(await getPlanCatalog(), s.locale)
+    if (!solutionPageOffered(page, catalog, s.countryCode)) notFound()   // website-features-1: the loyalty page, where no offered plan has loyalty
     const plans = offerPlans(catalog, s.countryCode)
     const flags = await comparisonFlagsOf(s.countryCode)
     const apps = flags.iosApp && flags.androidApp
-    const intro = page === 'food-truck-kitchen-display-system' ? t(apps ? 'kds.introApps' : 'kds.introWeb') : t(`${key as 'preOrder' | 'onlineOrdering'}.intro`)
+    // website-features-1: the loyalty page's intro, then the plans that have loyalty where not every offered plan does — "(Pro and Unlimited)"
+    const intro = page === 'food-truck-kitchen-display-system' ? t(apps ? 'kds.introApps' : 'kds.introWeb')
+      : page === 'food-truck-loyalty-program' ? gated(t('loyalty.intro'), 'loyalty', catalog, plans, s.locale, t) ?? t('loyalty.intro')
+      : t(`${key as 'preOrder' | 'onlineOrdering'}.intro`)
     const sections = sectionsOf(page, s, apps, catalog, plans, t)
     const pricing = pricingLine(s, plans, t)
-    const others = SOLUTION_PAGES.filter(p => p !== page).map(p => ({ href: countryPagePath(s.countryCode, p), text: t(`links.${SOLUTION_KEY[p]}`) }))
+    // website-features-1: the other pages this country has (the loyalty page only where it exists — "loyalty cards")
+    const others = offeredSolutionPages(catalog, s.countryCode).filter(p => p !== page).map(p => ({ href: countryPagePath(s.countryCode, p), text: t(`links.${SOLUTION_KEY[p]}`) }))
       .filter((l): l is { href: string; text: string } => !!l.href)
     // website-content-v3 (22 December 2026): + the guide, after the other two pages (its own link words, guides.<key>.linkText).
     const guideT = translatorFor(s.locale, 'guides')
@@ -196,7 +220,8 @@ export function solutionPage(page: SolutionPage) {
                 same order; the links to the other pages stay after it. */}
             <div className="solution-close" data-solution-close="">
               {pricing && <p className="solution-pricing">{pricing}</p>}
-              <p className="solution-cta">{t(`${key}.cta`)}</p>
+              {/* website-features-1: the loyalty page has no upload line of its own (the brief gives none) — the pricing line and the button */}
+              {key !== 'loyalty' && <p className="solution-cta">{t(`${key}.cta`)}</p>}
               <p><DemoCta className="btn btn-primary">{translatorFor(s.locale, 'landingNav')('cta')}</DemoCta></p>
             </div>
             <ul className="solution-links">{others.map(l => <li key={l.href}><a href={l.href}>{l.text}</a></li>)}</ul>

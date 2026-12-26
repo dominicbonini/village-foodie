@@ -16,6 +16,7 @@ import { llmsText } from '@/lib/llms-text'
 // compare-de-1: the live comparison pages, under "Comparisons" (none while every country is off or admin-only).
 import { liveComparisonPages } from '@/lib/comparison-server'
 import { landingFaq } from '@/lib/faq/public'
+import { accountingConnectionShown } from '@/lib/accounting/connection-shown'   // website-features-1: the connection line only while switched on
 
 export async function GET() {
   const host = (await headers()).get('host') ?? ''
@@ -28,7 +29,7 @@ export async function GET() {
   // faq-2-seo-geo-2 B4: the English FAQ as the UK page shows it (the GB row; none → no FAQ section).
   const gb = all.find(c => c.countryCode === MARKETING_COUNTRY && c.enabled)
   const faq = gb ? await landingFaq(gb) : null
-  return new Response(llmsText(countries, catalog, await liveComparisonPages(), faq), {
+  return new Response(llmsText(countries, catalog, await liveComparisonPages(), faq, { connection: await accountingConnectionShown() }), {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
   })
 }
