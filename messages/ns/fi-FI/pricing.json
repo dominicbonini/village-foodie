@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsAppin automaattiset vastaukset",
     "schedule_graphics": "Somejulkaisut — Facebook- ja Instagram-aikataulusi — valmiina julkaistaviksi",
-    "event_types": "Omat tapahtumatyypit ja hinnat"
+    "event_types": "Omat tapahtumatyypit ja hinnat",
+    "loyalty": "Kanta-asiakaskortit",
+    "forecasting": "Myyntiennusteet ja valmistelulistat",
+    "accounting_connection": "Xero- ja QuickBooks-yhteys"
   },
   "money": {
     "unlimitedOrders": "Rajattomasti verkkotilauksia, HatchGrabin maksu 0 %",

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Përgjigje automatike në WhatsApp",
     "schedule_graphics": "Postime për rrjetet sociale — orari juaj për Facebook dhe Instagram — gati për t’u postuar",
-    "event_types": "Lloje eventesh dhe çmime të personalizuara"
+    "event_types": "Lloje eventesh dhe çmime të personalizuara",
+    "loyalty": "Kartat e besnikërisë",
+    "forecasting": "Parashikime shitjesh dhe lista përgatitjeje",
+    "accounting_connection": "Lidhja me Xero dhe QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Porosi online pa limit, 0% tarifë HatchGrab",

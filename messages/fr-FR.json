@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Commande en ligne",
     "kds": "Écran cuisine (KDS)",
     "productInfo": "Infos produit",
-    "guides": "Guides"
+    "guides": "Guides",
+    "loyalty": "Cartes de fidélité"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Écran côté client"
       },
       "loyalty_stamp_cards": {
-        "name": "Cartes de fidélité numériques"
+        "name": "Cartes de fidélité"
       },
       "delivery": {
         "name": "Commandes en livraison"
+      },
+      "sales_forecasts": {
+        "name": "Prévisions de ventes et listes de préparation"
+      },
+      "accounting_files_sage": {
+        "name": "Fichiers comptables pour Xero, QuickBooks et Sage"
+      },
+      "accounting_files": {
+        "name": "Fichiers comptables pour Xero et QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Connexion Xero et QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Demandes d’avis Google"
       }
     },
     "cardRegionOnline": "{region} standard",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Les cartes de fidélité",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Les prévisions de ventes"
+      },
+      "accounting_connection": {
+        "name": "La connexion Xero et QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Réponses automatiques WhatsApp",
       "schedule_graphics": "Publications pour les réseaux sociaux (votre planning Facebook et Instagram) prêtes à publier",
-      "event_types": "Types d’événements et tarifs événementiels personnalisés"
+      "event_types": "Types d’événements et tarifs événementiels personnalisés",
+      "loyalty": "Cartes de fidélité",
+      "forecasting": "Prévisions de ventes et listes de préparation",
+      "accounting_connection": "Connexion Xero et QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Commandes en ligne illimitées, 0 % de frais HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Réponses automatiques WhatsApp aux demandes sur votre carte et votre planning.",
       "messenger_instagram_replies": "Comme les réponses automatiques WhatsApp, pour les demandes Messenger et Instagram.",
       "sms_order_alerts": "Prévenez automatiquement les clients par SMS quand leur commande est prête.",
-      "loyalty_stamp_cards": "Récompensez vos clients fidèles avec des cartes de fidélité numériques — tampons de fidélité cumulés et récompenses utilisées automatiquement.",
-      "delivery": "Livrez les clients à proximité. Vous choisissez la distance, les frais de livraison et la commande minimum."
+      "loyalty_stamp_cards": "Une carte de fidélité numérique pour vos clients. Un tampon par visite, la récompense de votre choix, sans appli ni compte.",
+      "delivery": "Livrez les clients à proximité. Vous choisissez la distance, les frais de livraison et la commande minimum.",
+      "sales_forecasts": "Voyez combien de commandes et quels plats prévoir sur vos prochains marchés, d’après vos commandes passées au même emplacement et le même jour de la semaine.",
+      "accounting_files_sage": "Téléchargez vos ventes du jour au format d’import de votre logiciel comptable.",
+      "accounting_files": "Téléchargez vos ventes du jour au format d’import de votre logiciel comptable.",
+      "accounting_connection": "Vos ventes du jour sont envoyées automatiquement à Xero ou QuickBooks chaque matin.",
+      "google_review_requests": "Après le retrait, un e-mail automatique invite vos clients à vous laisser un avis sur Google. Chaque client est sollicité au maximum une fois tous les 60 jours."
     },
     "metaTitle": "Offres et fonctionnalités comparées — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Tout ce qu’il vous faut en plus",
       "heading": "<o>Bien plus</o> que la commande en ligne.",
-      "line": "Stock, événements, équipe et paperasse, tout au même endroit.",
+      "line": "Fidélité, prévisions, comptabilité, stock et paperasse, tout au même endroit.",
       "stockTitle": "Gestion des stocks",
       "stockText": "Fixez une quantité. Dès qu’un plat est épuisé, les clients ne peuvent plus le commander.",
       "dealsTitle": "Formules et suppléments",
@@ -8319,14 +8349,18 @@
       "eventsText": "Fixez vos propres prix pour les festivals. Donnez aux événements privés leur propre lien de commande et QR code.",
       "printingTitle": "Impression des tickets",
       "printingText": "Imprimez les commandes sur votre propre imprimante Bluetooth ou filaire.",
-      "staffText": "Chacun a son propre identifiant. Tous les écrans restent synchronisés.",
-      "profitTitle": "Bénéfices et rapports",
-      "profitText": "Voyez ce que vous avez gagné à chaque emplacement. Des rapports prêts pour votre comptable.",
-      "importsTitle": "Import automatique du planning",
-      "importsText": "Des dates sur votre site ? Nous les trouvons et les importons, sans double saisie. Vous n’avez qu’à valider.",
+      "profitTitle": "Bénéfices, prévisions et comptabilité",
+      "profitText": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Des fichiers de ventes prêts pour Xero, QuickBooks ou Sage.",
       "certificatesTitle": "Certificats et rappels",
       "certificatesText": "Gardez vos certificats au même endroit. Recevez un rappel avant leur expiration et envoyez-les aux organisateurs de festivals en un geste.",
-      "link": "Découvrir toutes les fonctionnalités →"
+      "link": "Découvrir toutes les fonctionnalités →",
+      "loyaltyTitle": "Cartes de fidélité",
+      "loyaltyText": "Vos clients reçoivent un tampon à chaque visite et gagnent une récompense. Sans appli ni carte papier.",
+      "reviewsTitle": "Avis Google",
+      "reviewsText": "Après le retrait, vos clients sont invités automatiquement à laisser un avis Google.",
+      "profitTextNoSage": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Des fichiers de ventes prêts pour Xero ou QuickBooks.",
+      "profitTextSent": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Ventes envoyées automatiquement à Xero ou QuickBooks, ou fichiers pour Sage.",
+      "profitTextSentNoSage": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Ventes envoyées automatiquement à Xero ou QuickBooks."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 Votre essai gratuit de # mois inclut tout.} many {🎁 Votre essai gratuit de # mois inclut tout.} other {🎁 Votre essai gratuit de # mois inclut tout.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Écran cuisine (KDS) pour food truck | HatchGrab",
       "description": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans un navigateur ou les applis iPad et Android. Essai gratuit.",
       "descriptionWeb": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans n’importe quel navigateur web. Essai gratuit."
+    },
+    "loyalty": {
+      "title": "Cartes de fidélité pour food truck | HatchGrab",
+      "description": "Carte de fidélité numérique pour food truck. Vos clients cumulent des tampons par e-mail ou téléphone, vous fixez la récompense. Sans appli ni papier."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Imprimer les tickets cuisine depuis les applis iPad et Android",
       "whatsappGraphics": "Utiliser les réponses automatiques WhatsApp et les visuels de planning pour les réseaux sociaux",
       "whatsapp": "Utiliser les réponses automatiques WhatsApp",
-      "graphics": "Utiliser les visuels de planning pour les réseaux sociaux"
+      "graphics": "Utiliser les visuels de planning pour les réseaux sociaux",
+      "named": "{name} : {detail}"
     },
     "cheapest": {
       "line": "L’offre la moins chère : {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Système de précommande pour food trucks",
       "onlineOrdering": "Commande en ligne pour food trucks",
-      "kds": "Écran cuisine (KDS) pour food trucks"
+      "kds": "Écran cuisine (KDS) pour food trucks",
+      "loyalty": "Cartes de fidélité pour food trucks"
     },
     "links": {
       "preOrder": "précommandes et click and collect",
       "onlineOrdering": "votre propre page de commande en ligne",
-      "kds": "écran cuisine (KDS)"
+      "kds": "écran cuisine (KDS)",
+      "loyalty": "cartes de fidélité"
     },
     "pricing": {
       "noMonthly": "Pas d’abonnement mensuel avec {plan} ({fee} sur les commandes en ligne).",
@@ -8742,6 +8783,30 @@
         "terminal": "Gardez votre TPE actuel pour les paiements au comptoir : HatchGrab n’est pas une caisse"
       },
       "cta": "Importez une photo de votre carte et voyez votre écran cuisine en moins de 60 secondes."
+    },
+    "loyalty": {
+      "intro": "Donnez à vos habitués une raison de revenir. Une carte de fidélité numérique qui se remplit toute seule : vos clients reçoivent un tampon à chaque visite et gagnent la récompense de votre choix, sans appli, compte ni carte papier.",
+      "howTitle": "Comment ça marche",
+      "how": {
+        "switchOn": "Activez la carte de fidélité et choisissez la récompense, par exemple un plat offert ou une remise.",
+        "order": "Vos clients commandent avec leur e-mail, comme d’habitude. Ils reçoivent un tampon par visite au moment du retrait.",
+        "full": "Quand la carte est pleine, la récompense les attend au moment du paiement de leur prochaine commande.",
+        "walkUp": "Les clients au comptoir cumulent aussi des tampons quand vous ajoutez leur e-mail ou leur numéro de téléphone à la commande."
+      },
+      "controlTitle": "Ce que vous réglez",
+      "control": {
+        "stamps": "Le nombre de tampons pour une récompense",
+        "reward": "La récompense : un plat offert ou une remise",
+        "lasts": "La durée de validité d’une récompense",
+        "logo": "Des tampons à votre logo"
+      },
+      "builtTitle": "Pensé pour les food trucks",
+      "built": {
+        "automatic": "Rien de plus à faire au comptoir : les tampons s’ajoutent automatiquement",
+        "everywhere": "Fonctionne sur chaque emplacement, marché et festival où vous vendez",
+        "kitchen": "Les plats offerts s’affichent sur votre écran cuisine, pour ne rien oublier",
+        "dashboard": "Consultez et corrigez la carte de n’importe quel client depuis votre tableau de bord"
+      }
     }
   },
   "regularPitches": {

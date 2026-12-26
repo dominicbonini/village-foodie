@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Pedidos online",
     "kds": "Pantalla de cocina (KDS)",
     "productInfo": "Información del producto",
-    "guides": "Guías"
+    "guides": "Guías",
+    "loyalty": "Tarjetas de fidelidad"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Pantalla para clientes"
       },
       "loyalty_stamp_cards": {
-        "name": "Tarjetas de fidelidad digitales"
+        "name": "Tarjetas de fidelidad"
       },
       "delivery": {
         "name": "Pedidos a domicilio"
+      },
+      "sales_forecasts": {
+        "name": "Previsiones de ventas y listas de preparación"
+      },
+      "accounting_files_sage": {
+        "name": "Archivos contables para Xero, QuickBooks y Sage"
+      },
+      "accounting_files": {
+        "name": "Archivos contables para Xero y QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Conexión con Xero y QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Solicitudes de reseñas en Google"
       }
     },
     "cardRegionOnline": "{region} estándar",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Las tarjetas de fidelidad",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Las previsiones de ventas"
+      },
+      "accounting_connection": {
+        "name": "La conexión con Xero y QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Respuestas automáticas de WhatsApp",
       "schedule_graphics": "Publicaciones para redes sociales — tu agenda para Facebook e Instagram — listas para publicar",
-      "event_types": "Tipos de evento y precios personalizados"
+      "event_types": "Tipos de evento y precios personalizados",
+      "loyalty": "Tarjetas de fidelidad",
+      "forecasting": "Previsiones de ventas y listas de preparación",
+      "accounting_connection": "Conexión con Xero y QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Pedidos online ilimitados, 0 % de comisión de HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Respuestas automáticas de WhatsApp a las consultas sobre tu carta y tu agenda.",
       "messenger_instagram_replies": "Como las respuestas automáticas de WhatsApp, para las consultas de Messenger e Instagram.",
       "sms_order_alerts": "Avisa a los clientes por SMS automáticamente cuando su pedido está listo.",
-      "loyalty_stamp_cards": "Premia a los clientes que repiten con tarjetas de fidelidad digitales — los sellos de fidelidad se suman y los premios se canjean automáticamente.",
-      "delivery": "Lleva pedidos a clientes cercanos. Tú eliges la distancia, los gastos de envío y el pedido mínimo."
+      "loyalty_stamp_cards": "Una tarjeta de fidelidad digital para tus clientes. Un sello por visita, el premio que tú elijas y sin app ni cuenta.",
+      "delivery": "Lleva pedidos a clientes cercanos. Tú eliges la distancia, los gastos de envío y el pedido mínimo.",
+      "sales_forecasts": "Descubre cuántos pedidos y qué platos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+      "accounting_files_sage": "Descarga tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+      "accounting_files": "Descarga tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+      "accounting_connection": "Tus ventas diarias se envían automáticamente a Xero o QuickBooks cada mañana.",
+      "google_review_requests": "Tras la recogida, un email automático pide a los clientes que te valoren en Google. A cada cliente se le pide como máximo una vez cada 60 días."
     },
     "metaTitle": "Planes y funciones comparados — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Todo lo demás que necesitas",
       "heading": "<o>Mucho más que</o> pedidos online.",
-      "line": "Stock, eventos, equipo y papeleo, todo en un mismo sitio.",
+      "line": "Fidelización, previsiones, contabilidad, stock y papeleo, todo en un mismo sitio.",
       "stockTitle": "Control de stock",
       "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir.",
       "dealsTitle": "Menús y extras",
@@ -8319,14 +8349,18 @@
       "eventsText": "Pon tus propios precios en los festivales. Cada evento privado tiene su propio enlace de pedidos y código QR.",
       "printingTitle": "Impresión de comandas",
       "printingText": "Imprime los pedidos en tu propia impresora Bluetooth o con cable.",
-      "staffText": "Cada persona tiene su propio acceso. Todas las pantallas, siempre sincronizadas.",
-      "profitTitle": "Beneficios e informes",
-      "profitText": "Mira cuánto has ganado en cada ubicación. Informes listos para tu gestor.",
-      "importsTitle": "Importación automática de la agenda",
-      "importsText": "¿Tienes las fechas en tu web? Las encontramos y las importamos para que no las escribas dos veces. Tú solo las confirmas.",
+      "profitTitle": "Beneficios, previsiones y contabilidad",
+      "profitText": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
       "certificatesTitle": "Certificados y recordatorios",
       "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que caduquen y puedes enviarlos a los organizadores de festivales con un toque.",
-      "link": "Ver todas las funciones →"
+      "link": "Ver todas las funciones →",
+      "loyaltyTitle": "Tarjetas de fidelidad",
+      "loyaltyText": "Tus clientes suman un sello en cada visita y consiguen un premio. Sin app ni tarjetas de papel.",
+      "reviewsTitle": "Reseñas en Google",
+      "reviewsText": "Al recoger su pedido, los clientes reciben automáticamente una petición de reseña en Google.",
+      "profitTextNoSage": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+      "profitTextSent": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+      "profitTextSentNoSage": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Tu prueba gratis de {months, plural, one {# mes} other {# meses}} lo incluye todo.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Pantalla de cocina KDS para food trucks | HatchGrab",
       "description": "Pantalla de cocina para food trucks: pedidos anticipados online y pedidos en ventanilla, en el navegador o en las apps de iPad y Android. Pruébalo gratis.",
       "descriptionWeb": "Una pantalla de cocina para pedidos anticipados online y pedidos en ventanilla, en cualquier navegador. Pensada para food trucks. Pruébalo gratis."
+    },
+    "loyalty": {
+      "title": "Tarjetas de fidelidad para food trucks | HatchGrab",
+      "description": "Tarjeta de fidelidad digital para food trucks. Los clientes suman sellos con email o teléfono y ganan el premio que elijas. Sin app ni papel."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Imprimir comandas desde las apps para iPad y Android",
       "whatsappGraphics": "Usar respuestas automáticas de WhatsApp e imágenes de su agenda para redes sociales",
       "whatsapp": "Usar respuestas automáticas de WhatsApp",
-      "graphics": "Usar imágenes de su agenda para redes sociales"
+      "graphics": "Usar imágenes de su agenda para redes sociales",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Qué plan sale más barato: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistema de pedidos anticipados para food trucks",
       "onlineOrdering": "Pedidos online para food trucks",
-      "kds": "Pantalla de cocina (KDS) para food trucks"
+      "kds": "Pantalla de cocina (KDS) para food trucks",
+      "loyalty": "Tarjetas de fidelidad para food trucks"
     },
     "links": {
       "preOrder": "pedidos anticipados y click and collect",
       "onlineOrdering": "tu propia página de pedidos online",
-      "kds": "pantalla de cocina (KDS)"
+      "kds": "pantalla de cocina (KDS)",
+      "loyalty": "tarjetas de fidelidad"
     },
     "pricing": {
       "noMonthly": "Sin cuota mensual con {plan} ({fee} en pedidos online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Sigue usando tu datáfono para cobrar en ventanilla: HatchGrab no es un TPV"
       },
       "cta": "Sube una foto de tu carta y mira tu pantalla de cocina en menos de 60 segundos."
+    },
+    "loyalty": {
+      "intro": "Dales a tus clientes habituales un motivo para volver. Una tarjeta de fidelidad digital que se rellena sola: suman un sello en cada visita y consiguen el premio que tú elijas, sin app, cuenta ni tarjeta de papel.",
+      "howTitle": "Cómo funciona",
+      "how": {
+        "switchOn": "Activa la tarjeta de fidelidad y elige el premio, como un plato gratis o un descuento.",
+        "order": "Los clientes piden con su email como siempre. Reciben un sello por visita al recoger su pedido.",
+        "full": "Cuando la tarjeta está completa, el premio les espera al pagar su siguiente pedido.",
+        "walkUp": "Los clientes de ventanilla también suman sellos cuando añades su email o teléfono al pedido."
+      },
+      "controlTitle": "Lo que tú decides",
+      "control": {
+        "stamps": "Cuántos sellos hacen falta para un premio",
+        "reward": "El premio: un plato gratis o un descuento",
+        "lasts": "Cuánto tiempo dura un premio",
+        "logo": "Sellos con tu propio logo"
+      },
+      "builtTitle": "Pensada para food trucks",
+      "built": {
+        "automatic": "Nada extra que hacer en la ventanilla: los sellos se añaden solos",
+        "everywhere": "Funciona en cada ubicación, mercado y festival en el que vendas",
+        "kitchen": "Los platos gratis aparecen en tu pantalla de cocina, para que no se escape nada",
+        "dashboard": "Consulta y corrige la tarjeta de cualquier cliente desde tu panel"
+      }
     }
   },
   "regularPitches": {

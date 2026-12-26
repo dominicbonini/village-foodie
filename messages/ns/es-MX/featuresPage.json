@@ -9,6 +9,8 @@
     "schedule_import": "Llenamos tu agenda automáticamente — desde tu web o desde una foto que ya publicas en Facebook. Tú solo revisas y confirmas.",
     "whatsapp_auto_replies": "Respuestas automáticas de WhatsApp a las consultas sobre tu menú y tu agenda.",
     "documents_reminders": "Guarda tus certificados en un solo lugar, como higiene alimentaria, seguro y seguridad del gas. Te avisamos antes de que venza algo y puedes enviarlos al organizador de un evento o mercado con un toque.",
-    "accountant_reports": "Ventas, impuestos y reembolsos de cualquier mes, trimestre o año fiscal, listos para descargar para tu contador."
+    "accountant_reports": "Ventas, impuestos y reembolsos de cualquier mes, trimestre o año fiscal, listos para descargar para tu contador.",
+    "sales_forecasts": "Descubre cuántos pedidos y qué platillos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+    "google_review_requests": "Cuando recogen su pedido, un email automático les pide a los clientes que te califiquen en Google. A cada cliente se le pide como máximo una vez cada 60 días."
   }
 }

@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Majibu ya kiotomatiki ya WhatsApp kwa maswali kuhusu menyu na ratiba yako.",
     "messenger_instagram_replies": "Sawa na majibu ya kiotomatiki ya WhatsApp, kwa maswali ya Messenger na Instagram.",
     "sms_order_alerts": "Tuma SMS kwa wateja kiotomatiki oda yao ikiwa tayari.",
-    "loyalty_stamp_cards": "Wazawadie wateja wa kudumu kwa kadi za uaminifu za kidijitali — mihuri ya uaminifu hukusanywa na zawadi hutumiwa kiotomatiki.",
-    "delivery": "Safirisha oda kwa wateja walio karibu. Wewe unachagua umbali, ada ya usafirishaji na oda ya chini kabisa."
+    "loyalty_stamp_cards": "Kadi ya uaminifu ya kidijitali kwa wateja wako. Muhuri mmoja kwa kila ziara, zawadi unayochagua, bila programu wala akaunti.",
+    "delivery": "Safirisha oda kwa wateja walio karibu. Wewe unachagua umbali, ada ya usafirishaji na oda ya chini kabisa.",
+    "sales_forecasts": "Ona idadi ya oda na vyakula vya kutarajia kwenye masoko yako yajayo, kulingana na oda zako za awali kwenye eneo lilelile la kuuzia na siku ileile ya wiki.",
+    "accounting_files_sage": "Pakua mauzo yako ya kila siku katika muundo wa kuingiza wa programu yako ya uhasibu.",
+    "accounting_files": "Pakua mauzo yako ya kila siku katika muundo wa kuingiza wa programu yako ya uhasibu.",
+    "accounting_connection": "Mauzo yako ya kila siku hutumwa kwa Xero au QuickBooks kiotomatiki kila asubuhi.",
+    "google_review_requests": "Barua pepe ya kiotomatiki baada ya kuchukua oda huwaomba wateja wakuandikie maoni kwenye Google. Kila mteja huombwa si zaidi ya mara moja kila siku 60."
   },
   "metaTitle": "Linganisha vifurushi na huduma — HatchGrab {country}"
 }

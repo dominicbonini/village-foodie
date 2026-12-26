@@ -100,10 +100,25 @@
       "name": "Scherm voor klanten"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitale spaarkaarten"
+      "name": "Spaarkaarten"
     },
     "delivery": {
       "name": "Bezorgbestellingen"
+    },
+    "sales_forecasts": {
+      "name": "Verkoopvoorspellingen & voorbereidingslijsten"
+    },
+    "accounting_files_sage": {
+      "name": "Boekhoudbestanden voor Xero, QuickBooks en Sage"
+    },
+    "accounting_files": {
+      "name": "Boekhoudbestanden voor Xero en QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Koppeling met Xero & QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Google-reviewverzoeken"
     }
   },
   "cardRegionOnline": "standaard {region}",

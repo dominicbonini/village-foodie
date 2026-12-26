@@ -100,10 +100,25 @@
       "name": "Екран за клиентите"
     },
     "loyalty_stamp_cards": {
-      "name": "Дигитални карти за лоялност"
+      "name": "Карти за лоялност"
     },
     "delivery": {
       "name": "Поръчки с доставка"
+    },
+    "sales_forecasts": {
+      "name": "Прогнози за продажби и списъци за подготовка"
+    },
+    "accounting_files_sage": {
+      "name": "Счетоводни файлове за Xero, QuickBooks и Sage"
+    },
+    "accounting_files": {
+      "name": "Счетоводни файлове за Xero и QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Връзка с Xero и QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Покани за отзиви в Google"
     }
   },
   "cardRegionOnline": "стандартни {region}",

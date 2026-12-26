@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Food truck iepriekšēju pasūtījumu sistēma",
     "onlineOrdering": "Food truck pasūtījumi tiešsaistē",
-    "kds": "Food truck virtuves ekrāns"
+    "kds": "Food truck virtuves ekrāns",
+    "loyalty": "Food truck lojalitātes kartes"
   },
   "links": {
     "preOrder": "iepriekšēji pasūtījumi un saņemšana uz vietas",
     "onlineOrdering": "jūsu pašu tiešsaistes pasūtījumu lapa",
-    "kds": "virtuves ekrāns (KDS)"
+    "kds": "virtuves ekrāns (KDS)",
+    "loyalty": "lojalitātes kartes"
   },
   "pricing": {
     "noMonthly": "Plānā {plan} nav mēneša maksas ({fee} par tiešsaistes pasūtījumiem).",
@@ -80,5 +82,29 @@
       "terminal": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas: HatchGrab nav kases sistēma"
     },
     "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu virtuves ekrānu mazāk nekā 60 sekundēs."
+  },
+  "loyalty": {
+    "intro": "Dodiet pastāvīgajiem klientiem iemeslu atgriezties. Digitāla lojalitātes karte, kas aizpildās pati: klienti par katru apmeklējumu saņem zīmogu un nopelna jūsu izvēlētu balvu — bez lietotnes, konta vai papīra kartes.",
+    "howTitle": "Kā tas darbojas",
+    "how": {
+      "switchOn": "Ieslēdziet lojalitātes karti un izvēlieties balvu, piemēram, bezmaksas ēdienu vai atlaidi.",
+      "order": "Klienti pasūta kā parasti, norādot savu e-pastu. Saņemot pasūtījumu, viņi iegūst vienu zīmogu par apmeklējumu.",
+      "full": "Kad karte ir pilna, balva gaida pie apmaksas nākamajā pasūtījumā.",
+      "walkUp": "Arī klienti, kas pasūta uz vietas, krāj zīmogus, ja pievienojat pasūtījumam viņu e-pastu vai tālruņa numuru."
+    },
+    "controlTitle": "Ko nosakāt jūs",
+    "control": {
+      "stamps": "Cik zīmogu vajag balvai",
+      "reward": "Balva: bezmaksas ēdiens vai atlaide",
+      "lasts": "Cik ilgi balva ir derīga",
+      "logo": "Zīmogi ar jūsu logotipu"
+    },
+    "builtTitle": "Veidots food truck uzņēmumiem",
+    "built": {
+      "automatic": "Pie lodziņa nekas papildus nav jādara: zīmogi tiek pievienoti automātiski",
+      "everywhere": "Darbojas katrā tirdzniecības vietā, tirgū un festivālā, kur tirgojaties",
+      "kitchen": "Bezmaksas ēdieni parādās jūsu virtuves ekrānā, tāpēc nekas netiek palaists garām",
+      "dashboard": "Skatiet un labojiet jebkura klienta karti savā vadības panelī"
+    }
   }
 }

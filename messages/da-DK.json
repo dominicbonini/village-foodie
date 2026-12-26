@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Onlinebestilling",
     "kds": "Køkkenskærm (KDS)",
     "productInfo": "Produktinformation",
-    "guides": "Guider"
+    "guides": "Guider",
+    "loyalty": "Loyalitetskort"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Kundeskærm"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitale loyalitetskort"
+        "name": "Loyalitetskort"
       },
       "delivery": {
         "name": "Leveringsbestillinger"
+      },
+      "sales_forecasts": {
+        "name": "Salgsprognoser og forberedelseslister"
+      },
+      "accounting_files_sage": {
+        "name": "Regnskabsfiler til Xero, QuickBooks og Sage"
+      },
+      "accounting_files": {
+        "name": "Regnskabsfiler til Xero og QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Forbindelse til Xero og QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Anmodninger om Google-anmeldelser"
       }
     },
     "cardRegionOnline": "almindelige {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Loyalitetskort",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Salgsprognoser"
+      },
+      "accounting_connection": {
+        "name": "Forbindelsen til Xero og QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Automatiske svar på WhatsApp",
       "schedule_graphics": "Opslag på sociale medier — din kalender til Facebook og Instagram — klar til at dele",
-      "event_types": "Egne eventtyper og eventpriser"
+      "event_types": "Egne eventtyper og eventpriser",
+      "loyalty": "Loyalitetskort",
+      "forecasting": "Salgsprognoser og forberedelseslister",
+      "accounting_connection": "Forbindelse til Xero og QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Ubegrænsede onlinebestillinger, 0 % i HatchGrab-gebyr",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatiske svar på WhatsApp-henvendelser om dit menukort og din kalender.",
       "messenger_instagram_replies": "Ligesom de automatiske svar på WhatsApp, men til henvendelser på Messenger og Instagram.",
       "sms_order_alerts": "Send automatisk en sms til kunderne, når deres bestilling er klar.",
-      "loyalty_stamp_cards": "Beløn faste kunder med digitale loyalitetskort — loyalitetsstempler samles og belønninger indløses automatisk.",
-      "delivery": "Lever til kunder i nærheden. Du vælger afstanden, leveringsgebyret og mindstekøbet."
+      "loyalty_stamp_cards": "Et digitalt loyalitetskort til dine kunder. Ét stempel pr. besøg, en belønning, du selv vælger, og ingen app eller konto nødvendig.",
+      "delivery": "Lever til kunder i nærheden. Du vælger afstanden, leveringsgebyret og mindstekøbet.",
+      "sales_forecasts": "Se, hvor mange bestillinger og hvilke retter du kan forvente på dine næste markeder, beregnet ud fra dine tidligere bestillinger på samme stadeplads og samme ugedag.",
+      "accounting_files_sage": "Download dit daglige salg i dit regnskabsprograms eget importformat.",
+      "accounting_files": "Download dit daglige salg i dit regnskabsprograms eget importformat.",
+      "accounting_connection": "Dit daglige salg sendes automatisk til Xero eller QuickBooks hver morgen.",
+      "google_review_requests": "En automatisk e-mail efter afhentning beder kunderne om at anmelde dig på Google. Hver kunde bliver højst spurgt én gang hver 60. dag."
     },
     "metaTitle": "Abonnementer og funktioner sammenlignet — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Alt det andet, du har brug for",
       "heading": "<o>Mere end</o> bare onlinebestilling.",
-      "line": "Lager, arrangementer, personale og papirarbejde – samlet ét sted.",
+      "line": "Loyalitet, prognoser, regnskab, lager og papirarbejde – samlet ét sted.",
       "stockTitle": "Lagerstyring",
       "stockText": "Angiv et antal. Når en ret er udsolgt, kan kunderne ikke bestille den.",
       "dealsTitle": "Menuer og tilvalg",
@@ -8319,14 +8349,18 @@
       "eventsText": "Sæt dine egne priser til festivaler. Giv private arrangementer deres eget bestillingslink og QR-kode.",
       "printingTitle": "Udskrivning af køkkenbonner",
       "printingText": "Udskriv bestillinger på din egen Bluetooth- eller kablede printer.",
-      "staffText": "Alle får deres eget login. Alle skærme holdes synkroniseret.",
-      "profitTitle": "Fortjeneste og rapporter",
-      "profitText": "Se, hvad du tjente på hver stadeplads. Rapporter klar til din revisor.",
-      "importsTitle": "Automatisk import af kalender",
-      "importsText": "Datoer på din hjemmeside? Vi finder og importerer dem, så du ikke skal skrive dem to gange. Du skal bare godkende.",
+      "profitTitle": "Fortjeneste, prognoser og regnskab",
+      "profitText": "Se, hvad du tjente på hver stadeplads, og hvad du skal forberede til den næste. Salgsfiler klar til Xero, QuickBooks eller Sage.",
       "certificatesTitle": "Certifikater og påmindelser",
       "certificatesText": "Hav dine certifikater samlet ét sted. Få en påmindelse, før de udløber, og send dem til festivalarrangører med ét tryk.",
-      "link": "Se alle funktioner →"
+      "link": "Se alle funktioner →",
+      "loyaltyTitle": "Loyalitetskort",
+      "loyaltyText": "Kunderne får et stempel ved hvert besøg og optjener en belønning. Ingen app eller papirkort.",
+      "reviewsTitle": "Google-anmeldelser",
+      "reviewsText": "Kunderne bliver automatisk bedt om en Google-anmeldelse, når de har hentet deres bestilling.",
+      "profitTextNoSage": "Se, hvad du tjente på hver stadeplads, og hvad du skal forberede til den næste. Salgsfiler klar til Xero eller QuickBooks.",
+      "profitTextSent": "Se, hvad du tjente på hver stadeplads, og hvad du skal forberede til den næste. Salget sendes automatisk til Xero eller QuickBooks, eller som filer til Sage.",
+      "profitTextSentNoSage": "Se, hvad du tjente på hver stadeplads, og hvad du skal forberede til den næste. Salget sendes automatisk til Xero eller QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Din gratis prøveperiode på {months, plural, one {# måned} other {# måneder}} omfatter alt.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Køkkenskærm (KDS) til foodtrucks | HatchGrab",
       "description": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i en browser eller i apps til iPad og Android. Bygget til foodtrucks. Prøv gratis.",
       "descriptionWeb": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i enhver webbrowser. Bygget til foodtrucks. Prøv gratis."
+    },
+    "loyalty": {
+      "title": "Loyalitetskort til foodtrucks | HatchGrab",
+      "description": "Digitalt loyalitetskort til foodtrucks. Kunder samler stempler med e-mail eller telefon og får en belønning, du vælger. Ingen app eller papirkort."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Udskrive køkkenbonner fra apps til iPad og Android",
       "whatsappGraphics": "Bruge automatiske svar på WhatsApp og kalendergrafik til sociale medier",
       "whatsapp": "Bruge automatiske svar på WhatsApp",
-      "graphics": "Bruge kalendergrafik til sociale medier"
+      "graphics": "Bruge kalendergrafik til sociale medier",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Billigste abonnement: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Forudbestilling til foodtrucks",
       "onlineOrdering": "Onlinebestilling til foodtrucks",
-      "kds": "Køkkenskærm til foodtrucks"
+      "kds": "Køkkenskærm til foodtrucks",
+      "loyalty": "Loyalitetskort til foodtrucks"
     },
     "links": {
       "preOrder": "forudbestilling og click and collect",
       "onlineOrdering": "din egen bestillingsside online",
-      "kds": "køkkenskærm (KDS)"
+      "kds": "køkkenskærm (KDS)",
+      "loyalty": "loyalitetskort"
     },
     "pricing": {
       "noMonthly": "Intet månedsgebyr på {plan} ({fee} på onlinebestillinger).",
@@ -8742,6 +8783,30 @@
         "terminal": "Behold din nuværende kortterminal til betalinger ved vognen: HatchGrab er ikke et kassesystem"
       },
       "cta": "Upload et foto af dit menukort, og se din køkkenskærm på under 60 sekunder."
+    },
+    "loyalty": {
+      "intro": "Giv dine stamkunder en grund til at komme igen. Et digitalt loyalitetskort, der fylder sig selv: Kunderne får et stempel ved hvert besøg og optjener en belønning, du selv vælger – uden app, konto eller papirkort.",
+      "howTitle": "Sådan virker det",
+      "how": {
+        "switchOn": "Slå loyalitetskortet til, og vælg belønningen, fx en gratis ret eller rabat.",
+        "order": "Kunderne bestiller med deres e-mail som normalt. De får ét stempel pr. besøg, når de henter.",
+        "full": "Når kortet er fuldt, venter belønningen ved betalingen på deres næste bestilling.",
+        "walkUp": "Kunder, der bestiller ved vognen, samler også stempler, når du tilføjer deres e-mail eller telefonnummer til bestillingen."
+      },
+      "controlTitle": "Det bestemmer du",
+      "control": {
+        "stamps": "Hvor mange stempler en belønning kræver",
+        "reward": "Belønningen: en gratis ret eller rabat",
+        "lasts": "Hvor længe en belønning gælder",
+        "logo": "Stempler med dit eget logo"
+      },
+      "builtTitle": "Bygget til foodtrucks",
+      "built": {
+        "automatic": "Intet ekstra at gøre i lugen: Stemplerne tilføjes automatisk",
+        "everywhere": "Virker på alle stadepladser, markeder og festivaler, du står på",
+        "kitchen": "Gratis retter vises på din køkkenskærm, så intet bliver glemt",
+        "dashboard": "Se og ret enhver kundes kort fra din oversigt"
+      }
     }
   },
   "regularPitches": {

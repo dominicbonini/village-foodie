@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Karty lojalnościowe",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Prognozy sprzedaży"
+    },
+    "accounting_connection": {
+      "name": "Połączenie z Xero i QuickBooks"
     }
   }
 }

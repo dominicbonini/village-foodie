@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Lojalumo kortelė",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "Pardavimų prognozės"
+    },
+    "accounting_connection": {
+      "name": "Sujungimas su Xero ir QuickBooks"
     }
   }
 }

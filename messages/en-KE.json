@@ -325,7 +325,9 @@
     "detail": {
       "walkup_orders": "Take and manage orders at the truck, paid on your own PDQ machine.",
       "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate PDQ machine.",
-      "time_slot_selection": "Customers choose a pick-up time slot, spreading demand across your service."
+      "time_slot_selection": "Customers choose a pick-up time slot, spreading demand across your service.",
+      "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same spot and on the same day of the week.",
+      "google_review_requests": "An automatic email after pickup asks customers to review you on Google. Each customer is asked at most once every 60 days."
     },
     "metaTitle": "Food truck ordering plans & features — HatchGrab {country}"
   },
@@ -412,7 +414,11 @@
       "devicesLine": "Phone, tablet, laptop or PDQ machine"
     },
     "more": {
-      "profitText": "See what you made at each spot. Reports ready for your accountant."
+      "profitText": "See what you made at each spot and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+      "profitTextNoSage": "See what you made at each spot and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+      "profitTextSent": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+      "profitTextSentNoSage": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically.",
+      "reviewsText": "Customers are asked for a Google review automatically after they pick up."
     }
   },
   "guides": {
@@ -427,6 +433,16 @@
       "s6": "Customers can pay online when they order, or at the truck when they pick up. Online payment means fewer no-shows, but card processing fees apply. Paying at the truck uses the card terminal you already have, and your card provider charges its usual fees. Make the payment options clear before customers order, and decide how long you’ll hold an order if someone picks up late.",
       "look2": "Customers can choose a pick-up time",
       "closing": "HatchGrab combines online pre-orders and kitchen management in one system built for food trucks and mobile caterers. Customers choose when to pick up, and your team sees online and walk-up orders on one kitchen screen. Try it free, no card needed."
+    }
+  },
+  "solutionPages": {
+    "loyalty": {
+      "built": {
+        "everywhere": "Works at every spot, market and festival you trade at"
+      },
+      "how": {
+        "order": "Customers order with their email as usual. They get one stamp per visit when they pick up."
+      }
     }
   }
 }

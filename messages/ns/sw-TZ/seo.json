@@ -44,5 +44,9 @@
     "titleNoCountry": "Skrini ya jikoni (KDS) kwa food truck | HatchGrab",
     "description": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari au programu za iPad na Android. Kwa food truck. Jaribu bure.",
     "descriptionWeb": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari chochote. Imetengenezwa kwa food truck. Jaribu bure."
+  },
+  "loyalty": {
+    "title": "Kadi za uaminifu kwa food truck | HatchGrab",
+    "description": "Kadi ya uaminifu ya kidijitali kwa food truck yako. Wateja hukusanya mihuri kwa barua pepe au namba ya simu na kupata zawadi unayochagua."
   }
 }

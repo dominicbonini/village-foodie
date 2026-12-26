@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Zamówienia online",
     "kds": "Ekran kuchenny (KDS)",
     "productInfo": "Informacje o produkcie",
-    "guides": "Poradniki"
+    "guides": "Poradniki",
+    "loyalty": "Karty lojalnościowe"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ekran dla klientów"
       },
       "loyalty_stamp_cards": {
-        "name": "Cyfrowe karty lojalnościowe"
+        "name": "Karty lojalnościowe"
       },
       "delivery": {
         "name": "Zamówienia z dostawą"
+      },
+      "sales_forecasts": {
+        "name": "Prognozy sprzedaży i listy przygotowań"
+      },
+      "accounting_files_sage": {
+        "name": "Pliki księgowe dla Xero, QuickBooks i Sage"
+      },
+      "accounting_files": {
+        "name": "Pliki księgowe dla Xero i QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Połączenie z Xero i QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Prośby o opinie w Google"
       }
     },
     "cardRegionOnline": "standardowe {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Karty lojalnościowe",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Prognozy sprzedaży"
+      },
+      "accounting_connection": {
+        "name": "Połączenie z Xero i QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Automatyczne odpowiedzi WhatsApp",
       "schedule_graphics": "Posty w mediach społecznościowych — twój harmonogram na Facebooka i Instagram — gotowe do publikacji",
-      "event_types": "Własne typy wydarzeń i ceny"
+      "event_types": "Własne typy wydarzeń i ceny",
+      "loyalty": "Karty lojalnościowe",
+      "forecasting": "Prognozy sprzedaży i listy przygotowań",
+      "accounting_connection": "Połączenie z Xero i QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Nielimitowane zamówienia online, 0% prowizji HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatyczne odpowiedzi na pytania o menu i harmonogram zadawane na WhatsAppie.",
       "messenger_instagram_replies": "To samo co automatyczne odpowiedzi WhatsApp, dla pytań z Messengera i Instagrama.",
       "sms_order_alerts": "Automatycznie wysyłaj klientom SMS, gdy ich zamówienie jest gotowe.",
-      "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami lojalnościowymi — pieczątki zbierane i nagrody realizowane automatycznie.",
-      "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie."
+      "loyalty_stamp_cards": "Cyfrowa karta lojalnościowa dla twoich klientów. Jedna pieczątka za wizytę, nagroda według twojego wyboru, bez aplikacji i zakładania konta.",
+      "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie.",
+      "sales_forecasts": "Zobacz, ile zamówień i jakich dań spodziewać się na kolejnych targach — na podstawie wcześniejszych zamówień w tym samym miejscu i w ten sam dzień tygodnia.",
+      "accounting_files_sage": "Pobieraj dzienną sprzedaż w formacie importu twojego programu księgowego.",
+      "accounting_files": "Pobieraj dzienną sprzedaż w formacie importu twojego programu księgowego.",
+      "accounting_connection": "Twoja dzienna sprzedaż trafia automatycznie do Xero lub QuickBooks każdego ranka.",
+      "google_review_requests": "Po odbiorze zamówienia automatyczny e-mail prosi klientów o opinię w Google. Każdy klient dostaje taką prośbę najwyżej raz na 60 dni."
     },
     "metaTitle": "Porównanie planów i funkcji — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Wszystko inne, czego potrzebujesz",
       "heading": "<o>Więcej niż</o> tylko zamówienia online.",
-      "line": "Zapasy, wydarzenia, pracownicy i dokumenty — wszystko w jednym miejscu.",
+      "line": "Karty lojalnościowe, prognozy, księgowość, zapasy i dokumenty — wszystko w jednym miejscu.",
       "stockTitle": "Kontrola zapasów",
       "stockText": "Ustaw liczbę sztuk. Gdy danie się wyprzeda, klienci nie mogą go zamówić.",
       "dealsTitle": "Zestawy i dodatki",
@@ -8319,14 +8349,18 @@
       "eventsText": "Ustal własne ceny na festiwale. Wydarzenia prywatne dostają własny link do zamówień i kod QR.",
       "printingTitle": "Drukowanie bonów kuchennych",
       "printingText": "Drukuj zamówienia na własnej drukarce Bluetooth lub przewodowej.",
-      "staffText": "Każdy ma własny login. Wszystkie ekrany są zsynchronizowane.",
-      "profitTitle": "Zysk i raporty",
-      "profitText": "Zobacz zysk z każdego miejsca. Raporty gotowe dla księgowego.",
-      "importsTitle": "Automatyczny import harmonogramu",
-      "importsText": "Daty na twojej stronie? Znajdziemy je i zaimportujemy, więc nie wpisujesz ich drugi raz. Ty tylko potwierdzasz.",
+      "profitTitle": "Zysk, prognozy i księgowość",
+      "profitText": "Zobacz zysk z każdego miejsca i co przygotować na następne. Pliki sprzedaży gotowe dla Xero, QuickBooks lub Sage.",
       "certificatesTitle": "Certyfikaty i przypomnienia",
       "certificatesText": "Trzymaj certyfikaty w jednym miejscu. Dostaniesz przypomnienie, zanim wygasną, i wyślesz je organizatorom festiwali jednym dotknięciem.",
-      "link": "Poznaj wszystkie funkcje →"
+      "link": "Poznaj wszystkie funkcje →",
+      "loyaltyTitle": "Karty lojalnościowe",
+      "loyaltyText": "Klienci zbierają pieczątkę przy każdej wizycie i dostają nagrodę. Bez aplikacji i papierowych kart.",
+      "reviewsTitle": "Opinie w Google",
+      "reviewsText": "Po odbiorze zamówienia klienci automatycznie dostają prośbę o opinię w Google.",
+      "profitTextNoSage": "Zobacz zysk z każdego miejsca i co przygotować na następne. Pliki sprzedaży gotowe dla Xero lub QuickBooks.",
+      "profitTextSent": "Zobacz zysk z każdego miejsca i co przygotować na następne. Sprzedaż trafia automatycznie do Xero lub QuickBooks, a dla Sage są gotowe pliki.",
+      "profitTextSentNoSage": "Zobacz zysk z każdego miejsca i co przygotować na następne. Sprzedaż trafia automatycznie do Xero lub QuickBooks."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} few {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} many {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} other {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Ekran kuchenny (KDS) dla food trucków | HatchGrab",
       "description": "Jeden ekran kuchenny dla zamówień online i na miejscu, w przeglądarce lub w aplikacjach na iPad i Android. Stworzony dla food trucków. Wypróbuj za darmo.",
       "descriptionWeb": "Jeden ekran kuchenny dla zamówień online i na miejscu, w każdej przeglądarce. Stworzony dla food trucków. Wypróbuj za darmo."
+    },
+    "loyalty": {
+      "title": "Karty lojalnościowe dla food trucków | HatchGrab",
+      "description": "Cyfrowa karta lojalnościowa dla food trucka. Klienci zbierają pieczątki przez e-mail lub telefon i dostają wybraną przez ciebie nagrodę. Bez aplikacji."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Drukować bony kuchenne z aplikacji na iPad i Android",
       "whatsapp": "Korzystać z automatycznych odpowiedzi WhatsApp",
       "whatsappGraphics": "Korzystać z automatycznych odpowiedzi WhatsApp i grafik z harmonogramem do mediów społecznościowych",
-      "graphics": "Korzystać z grafik z harmonogramem do mediów społecznościowych"
+      "graphics": "Korzystać z grafik z harmonogramem do mediów społecznościowych",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Który plan jest najtańszy: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "System zamówień z wyprzedzeniem dla food trucków",
       "onlineOrdering": "Zamówienia online dla food trucków",
-      "kds": "Ekran kuchenny (KDS) dla food trucków"
+      "kds": "Ekran kuchenny (KDS) dla food trucków",
+      "loyalty": "Karty lojalnościowe dla food trucków"
     },
     "links": {
       "preOrder": "zamówienia z wyprzedzeniem i odbiór osobisty",
       "onlineOrdering": "własna strona zamówień online",
-      "kds": "ekran kuchenny (KDS)"
+      "kds": "ekran kuchenny (KDS)",
+      "loyalty": "karty lojalnościowe"
     },
     "pricing": {
       "noMonthly": "Bez opłaty miesięcznej w planie {plan} ({fee} od zamówień online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Zachowaj swój terminal płatniczy do płatności na miejscu: HatchGrab to nie kasa fiskalna"
       },
       "cta": "Prześlij zdjęcie swojego menu i zobacz swój ekran kuchenny w niecałe 60 sekund."
+    },
+    "loyalty": {
+      "intro": "Daj stałym klientom powód, by wracali. Cyfrowa karta lojalnościowa, która wypełnia się sama: klienci zbierają pieczątkę przy każdej wizycie i dostają wybraną przez ciebie nagrodę, bez aplikacji, konta i papierowej karty.",
+      "howTitle": "Jak to działa",
+      "how": {
+        "switchOn": "Włącz kartę lojalnościową i wybierz nagrodę, np. darmowe danie lub rabat.",
+        "order": "Klienci zamawiają jak zwykle, podając e-mail. Przy odbiorze dostają jedną pieczątkę za wizytę.",
+        "full": "Gdy karta się zapełni, nagroda czeka na nich przy kolejnym zamówieniu.",
+        "walkUp": "Klienci zamawiający na miejscu też zbierają pieczątki, gdy dodasz ich e-mail lub numer telefonu do zamówienia."
+      },
+      "controlTitle": "Co ustawiasz",
+      "control": {
+        "stamps": "Ile pieczątek potrzeba do nagrody",
+        "reward": "Nagroda: darmowe danie lub rabat",
+        "lasts": "Jak długo nagroda jest ważna",
+        "logo": "Pieczątki z twoim własnym logo"
+      },
+      "builtTitle": "Stworzone dla food trucków",
+      "built": {
+        "automatic": "Nic dodatkowego przy okienku: pieczątki dodają się automatycznie",
+        "everywhere": "Działa w każdym miejscu, na każdym targu i festiwalu, na którym sprzedajesz",
+        "kitchen": "Darmowe dania widać na ekranie kuchennym, więc nic nie umknie",
+        "dashboard": "Sprawdzaj i poprawiaj kartę każdego klienta w panelu"
+      }
     }
   },
   "regularPitches": {

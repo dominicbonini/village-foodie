@@ -60,7 +60,8 @@
     "printing": "Stampare le comande dalle app per iPad e Android",
     "whatsappGraphics": "Usare le risposte automatiche WhatsApp e le grafiche del calendario per i social",
     "whatsapp": "Usare le risposte automatiche WhatsApp",
-    "graphics": "Usare le grafiche del calendario per i social"
+    "graphics": "Usare le grafiche del calendario per i social",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Il piano più conveniente: {bands}.",

@@ -100,10 +100,25 @@
       "name": "Müştəri ekranı"
     },
     "loyalty_stamp_cards": {
-      "name": "Rəqəmsal loyallıq kartları"
+      "name": "Loyallıq kartları"
     },
     "delivery": {
       "name": "Çatdırılma sifarişləri"
+    },
+    "sales_forecasts": {
+      "name": "Satış proqnozları və hazırlıq siyahıları"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks və Sage üçün mühasibat faylları"
+    },
+    "accounting_files": {
+      "name": "Xero və QuickBooks üçün mühasibat faylları"
+    },
+    "accounting_connection": {
+      "name": "Xero və QuickBooks ilə inteqrasiya"
+    },
+    "google_review_requests": {
+      "name": "Google rəy sorğuları"
     }
   },
   "cardRegionOnline": "standart {region}",

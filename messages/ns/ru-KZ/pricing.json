@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Автоответы в WhatsApp",
     "schedule_graphics": "Посты в соцсетях — Ваше расписание для Facebook и Instagram — готовы к публикации",
-    "event_types": "Свои типы мероприятий и цены"
+    "event_types": "Свои типы мероприятий и цены",
+    "loyalty": "Карты лояльности",
+    "forecasting": "Прогнозы продаж и списки заготовок",
+    "accounting_connection": "Интеграция с Xero и QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Онлайн-заказы без ограничений, комиссия HatchGrab 0 %",

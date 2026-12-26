@@ -100,10 +100,25 @@
       "name": "Pantalla per als clients"
     },
     "loyalty_stamp_cards": {
-      "name": "Targetes de fidelitat digitals"
+      "name": "Targetes de fidelitat"
     },
     "delivery": {
       "name": "Comandes a domicili"
+    },
+    "sales_forecasts": {
+      "name": "Previsions de vendes i llistes de preparació"
+    },
+    "accounting_files_sage": {
+      "name": "Fitxers comptables per a Xero, QuickBooks i Sage"
+    },
+    "accounting_files": {
+      "name": "Fitxers comptables per a Xero i QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Connexió amb Xero i QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Peticions de ressenyes a Google"
     }
   },
   "cardRegionOnline": "{region} estàndard",

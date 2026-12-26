@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp 自動回覆",
     "schedule_graphics": "社群貼文——你的 Facebook 與 Instagram 出攤行程——可直接發布",
-    "event_types": "自訂活動類型與價格"
+    "event_types": "自訂活動類型與價格",
+    "loyalty": "集點卡",
+    "forecasting": "銷售預測與備料清單",
+    "accounting_connection": "Xero 與 QuickBooks 串接"
   },
   "money": {
     "unlimitedOrders": "線上訂單無上限，HatchGrab 手續費 0%",

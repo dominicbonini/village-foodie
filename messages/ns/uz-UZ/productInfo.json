@@ -60,7 +60,8 @@
     "printing": "iPad va Android ilovalaridan oshxona cheklarini chop etish",
     "whatsappGraphics": "WhatsApp avtojavoblari va ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish",
     "whatsapp": "WhatsApp avtojavoblaridan foydalanish",
-    "graphics": "Ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish"
+    "graphics": "Ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Qaysi tarif arzonroq: {bands}.",

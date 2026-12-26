@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp автомат хариулт",
     "schedule_graphics": "Сошиал медиа пост — Facebook, Instagram-д зориулсан хуваарь тань — нийтлэхэд бэлэн",
-    "event_types": "Арга хэмжээний төрөл ба тусгай үнэ"
+    "event_types": "Арга хэмжээний төрөл ба тусгай үнэ",
+    "loyalty": "Лоялти карт",
+    "forecasting": "Борлуулалтын таамаг ба бэлтгэлийн жагсаалт",
+    "accounting_connection": "Xero ба QuickBooks холболт"
   },
   "money": {
     "unlimitedOrders": "Хязгааргүй онлайн захиалга, HatchGrab-ийн шимтгэл 0%",

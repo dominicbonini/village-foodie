@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "بطاقات الولاء",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "توقعات المبيعات"
+    },
+    "accounting_connection": {
+      "name": "الربط مع Xero وQuickBooks"
     }
   }
 }

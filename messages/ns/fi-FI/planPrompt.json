@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kanta-asiakaskortit",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Myyntiennusteet"
+    },
+    "accounting_connection": {
+      "name": "Xero- ja QuickBooks-yhteys"
     }
   }
 }

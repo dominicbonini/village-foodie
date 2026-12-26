@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "כרטיסי מועדון",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "תחזיות מכירות"
+    },
+    "accounting_connection": {
+      "name": "החיבור ל-Xero ול-QuickBooks"
     }
   }
 }

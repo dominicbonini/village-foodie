@@ -60,7 +60,8 @@
     "printing": "ከiPad እና Android መተግበሪያዎች የኩሽና የትዕዛዝ ወረቀት ማተም",
     "whatsappGraphics": "የWhatsApp ራስ-ሰር ምላሽና ለማኅበራዊ ሚዲያ የሥራ ፕሮግራም ምስሎችን መጠቀም",
     "whatsapp": "የWhatsApp ራስ-ሰር ምላሽ መጠቀም",
-    "graphics": "ለማኅበራዊ ሚዲያ የሥራ ፕሮግራም ምስሎችን መጠቀም"
+    "graphics": "ለማኅበራዊ ሚዲያ የሥራ ፕሮግራም ምስሎችን መጠቀም",
+    "named": "{name}፦ {detail}"
   },
   "cheapest": {
     "line": "የትኛው ፓኬጅ ርካሽ ነው፦ {bands}።",

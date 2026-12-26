@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Balas pertanyaan WhatsApp tentang menu dan jadual anda secara automatik.",
     "messenger_instagram_replies": "Sama seperti balasan automatik WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
     "sms_order_alerts": "Hantar SMS kepada pelanggan secara automatik apabila pesanan mereka siap.",
-    "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad kesetiaan digital — cop kesetiaan dikumpul dan ganjaran ditebus secara automatik.",
-    "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum."
+    "loyalty_stamp_cards": "Kad kesetiaan digital untuk pelanggan anda. Satu cop setiap lawatan, ganjaran pilihan anda, dan tidak perlu aplikasi atau akaun.",
+    "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum.",
+    "sales_forecasts": "Lihat berapa banyak pesanan dan hidangan apa yang dijangka di pasar anda yang seterusnya, dikira daripada pesanan lalu anda di tapak niaga yang sama dan pada hari yang sama dalam minggu.",
+    "accounting_files_sage": "Muat turun jualan harian anda dalam format import perisian perakaunan anda sendiri.",
+    "accounting_files": "Muat turun jualan harian anda dalam format import perisian perakaunan anda sendiri.",
+    "accounting_connection": "Jualan harian anda dihantar ke Xero atau QuickBooks secara automatik setiap pagi.",
+    "google_review_requests": "E-mel automatik selepas pengambilan meminta pelanggan mengulas anda di Google. Setiap pelanggan diminta paling banyak sekali setiap 60 hari."
   },
   "metaTitle": "Perbandingan pelan & ciri — HatchGrab {country}"
 }

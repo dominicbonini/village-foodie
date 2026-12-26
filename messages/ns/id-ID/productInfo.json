@@ -60,7 +60,8 @@
     "printing": "Mencetak tiket dapur dari aplikasi iPad dan Android",
     "whatsappGraphics": "Memakai balasan otomatis WhatsApp dan grafis jadwal untuk media sosial",
     "whatsapp": "Memakai balasan otomatis WhatsApp",
-    "graphics": "Memakai grafis jadwal untuk media sosial"
+    "graphics": "Memakai grafis jadwal untuk media sosial",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Paket paling hemat: {bands}.",

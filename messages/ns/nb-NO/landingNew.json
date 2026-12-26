@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Alt annet du trenger",
     "heading": "<o>Mer enn</o> bare nettbestilling.",
-    "line": "Lager, arrangementer, ansatte og papirarbeid, alt på ett sted.",
+    "line": "Lojalitet, prognoser, regnskap, lager og papirarbeid, alt på ett sted.",
     "stockTitle": "Lagerstyring",
     "stockText": "Angi et antall. Når en rett er utsolgt, kan ikke kundene bestille den.",
     "dealsTitle": "Måltider og tillegg",
@@ -134,14 +134,18 @@
     "eventsText": "Sett egne priser for festivaler. Gi private arrangementer egen bestillingslenke og QR-kode.",
     "printingTitle": "Utskrift av kjøkkenbonger",
     "printingText": "Skriv ut bestillinger på din egen Bluetooth- eller kablede skriver.",
-    "staffText": "Alle får sin egen innlogging. Alle skjermer holdes synkronisert.",
-    "profitTitle": "Fortjeneste og rapporter",
-    "profitText": "Se hva du tjente på hver standplass. Rapporter klare for regnskapsføreren din.",
-    "importsTitle": "Automatisk import av kalender",
-    "importsText": "Datoer på nettsiden din? Vi finner og importerer dem, så du slipper å skrive dem to ganger. Du bare godkjenner.",
+    "profitTitle": "Fortjeneste, prognoser og regnskap",
+    "profitText": "Se hva du tjente på hver standplass og hva du bør preppe til neste. Salgsfiler klare for Xero, QuickBooks eller Sage.",
     "certificatesTitle": "Sertifikater og påminnelser",
     "certificatesText": "Ha sertifikatene dine samlet på ett sted. Få en påminnelse før de utløper, og send dem til festivalarrangører med ett trykk.",
-    "link": "Utforsk alle funksjoner →"
+    "link": "Utforsk alle funksjoner →",
+    "loyaltyTitle": "Lojalitetskort",
+    "loyaltyText": "Kundene får et stempel hvert besøk og tjener opp en belønning. Ingen app eller papirkort.",
+    "reviewsTitle": "Google-anmeldelser",
+    "reviewsText": "Kundene blir automatisk bedt om en Google-anmeldelse etter at de har hentet.",
+    "profitTextNoSage": "Se hva du tjente på hver standplass og hva du bør preppe til neste. Salgsfiler klare for Xero eller QuickBooks.",
+    "profitTextSent": "Se hva du tjente på hver standplass og hva du bør preppe til neste. Salget sendes automatisk til Xero eller QuickBooks, eller som filer til Sage.",
+    "profitTextSentNoSage": "Se hva du tjente på hver standplass og hva du bør preppe til neste. Salget sendes automatisk til Xero eller QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Den gratis prøveperioden på {months, plural, one {# måned} other {# måneder}} inkluderer alt.",

@@ -60,7 +60,8 @@
     "printing": "Ispisivati kuhinjske listiće iz aplikacija za iPad i Android",
     "whatsappGraphics": "Koristiti automatske odgovore na WhatsAppu i grafike s rasporedom za društvene mreže",
     "whatsapp": "Koristiti automatske odgovore na WhatsAppu",
-    "graphics": "Koristiti grafike s rasporedom za društvene mreže"
+    "graphics": "Koristiti grafike s rasporedom za društvene mreže",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Koji je paket najjeftiniji: {bands}.",

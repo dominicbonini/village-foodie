@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Forpantanakerfi fyrir matarvagna",
     "onlineOrdering": "Netpantanir fyrir matarvagna",
-    "kds": "Eldhússkjár fyrir matarvagna"
+    "kds": "Eldhússkjár fyrir matarvagna",
+    "loyalty": "Vildarkort fyrir matarvagna"
   },
   "links": {
     "preOrder": "forpantanir og pantað og sótt",
     "onlineOrdering": "þín eigin pöntunarsíða á netinu",
-    "kds": "eldhússkjár (KDS)"
+    "kds": "eldhússkjár (KDS)",
+    "loyalty": "vildarkort"
   },
   "pricing": {
     "noMonthly": "Ekkert mánaðargjald í {plan} ({fee} af netpöntunum).",
@@ -80,5 +82,29 @@
       "terminal": "Haltu áfram að nota posann þinn fyrir greiðslur á staðnum: HatchGrab er ekki afgreiðslukerfi"
     },
     "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu eldhússkjáinn þinn á innan við 60 sekúndum."
+  },
+  "loyalty": {
+    "intro": "Gefðu fastakúnnunum ástæðu til að koma aftur. Stafrænt vildarkort sem fyllir sig sjálft: viðskiptavinir fá stimpil í hverri heimsókn og vinna sér inn verðlaun sem þú velur, án apps, aðgangs eða pappírskorts.",
+    "howTitle": "Svona virkar þetta",
+    "how": {
+      "switchOn": "Kveiktu á vildarkortinu og veldu verðlaunin, til dæmis frían rétt eða afslátt.",
+      "order": "Viðskiptavinir panta með netfanginu sínu eins og venjulega. Þeir fá einn stimpil í hverri heimsókn þegar þeir sækja.",
+      "full": "Þegar kortið er fullt bíða verðlaunin við greiðslu í næstu pöntun.",
+      "walkUp": "Viðskiptavinir sem panta á staðnum safna líka stimplum þegar þú bætir netfangi þeirra eða símanúmeri við pöntunina."
+    },
+    "controlTitle": "Það sem þú ræður",
+    "control": {
+      "stamps": "Hve marga stimpla þarf fyrir verðlaun",
+      "reward": "Verðlaunin: frír réttur eða afsláttur",
+      "lasts": "Hve lengi verðlaunin gilda",
+      "logo": "Stimplar með þínu eigin merki"
+    },
+    "builtTitle": "Gert fyrir matarvagna",
+    "built": {
+      "automatic": "Ekkert aukalega að gera við lúguna: stimplunum er bætt við sjálfkrafa",
+      "everywhere": "Virkar á hverju söluplássi, markaði og hátíð þar sem þú selur",
+      "kitchen": "Fríir réttir birtast á eldhússkjánum svo ekkert fari framhjá",
+      "dashboard": "Sjáðu og lagaðu kort hvaða viðskiptavinar sem er í stjórnborðinu"
+    }
   }
 }

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp-ի ավտոմատ պատասխաններ",
     "schedule_graphics": "Գրառումներ սոցիալական ցանցերում — ձեր գրաֆիկը Facebook-ի և Instagram-ի համար — պատրաստ հրապարակման",
-    "event_types": "Միջոցառման անհատական տեսակներ և գներ"
+    "event_types": "Միջոցառման անհատական տեսակներ և գներ",
+    "loyalty": "Հավատարմության քարտեր",
+    "forecasting": "Վաճառքի կանխատեսումներ և պատրաստման ցուցակներ",
+    "accounting_connection": "Կապ Xero-ի և QuickBooks-ի հետ"
   },
   "money": {
     "unlimitedOrders": "Անսահմանափակ առցանց պատվերներ, HatchGrab-ի 0% վճար",

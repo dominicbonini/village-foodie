@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatiske svar på WhatsApp",
     "schedule_graphics": "Opslag på sociale medier — din kalender til Facebook og Instagram — klar til at dele",
-    "event_types": "Egne eventtyper og eventpriser"
+    "event_types": "Egne eventtyper og eventpriser",
+    "loyalty": "Loyalitetskort",
+    "forecasting": "Salgsprognoser og forberedelseslister",
+    "accounting_connection": "Forbindelse til Xero og QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Ubegrænsede onlinebestillinger, 0 % i HatchGrab-gebyr",

@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Kõik muu, mida vajad",
     "heading": "<o>Rohkem kui</o> lihtsalt veebitellimine.",
-    "line": "Laoseis, üritused, töötajad ja paberimajandus — kõik ühes kohas.",
+    "line": "Püsikliendid, prognoosid, raamatupidamine, laoseis ja paberimajandus — kõik ühes kohas.",
     "stockTitle": "Laoseisu haldus",
     "stockText": "Määra kogus. Kui toit on otsas, ei saa kliendid seda tellida.",
     "dealsTitle": "Komplektid ja lisandid",
@@ -134,14 +134,18 @@
     "eventsText": "Määra festivalidele oma hinnad. Anna eraüritustele eraldi tellimislink ja QR-kood.",
     "printingTitle": "Köögitšekkide printimine",
     "printingText": "Prindi tellimused oma Bluetooth- või juhtmega printerisse.",
-    "staffText": "Igaüks saab oma sisselogimise. Kõik ekraanid püsivad sünkroonis.",
-    "profitTitle": "Kasum ja aruanded",
-    "profitText": "Vaata, kui palju igas müügikohas teenisid. Aruanded raamatupidajale valmis.",
-    "importsTitle": "Ajakava automaatne import",
-    "importsText": "Kuupäevad sinu veebisaidil? Leiame ja impordime need, et sa ei peaks neid kaks korda sisestama. Sina ainult kinnitad.",
+    "profitTitle": "Kasum, prognoosid ja raamatupidamine",
+    "profitText": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müügifailid valmis Xero, QuickBooksi või Sage’i jaoks.",
     "certificatesTitle": "Sertifikaadid ja meeldetuletused",
     "certificatesText": "Hoia oma sertifikaate ühes kohas. Saad meeldetuletuse enne, kui need aeguvad, ja saadad need festivalikorraldajatele ühe puudutusega.",
-    "link": "Vaata kõiki funktsioone →"
+    "link": "Vaata kõiki funktsioone →",
+    "loyaltyTitle": "Püsikliendikaardid",
+    "loyaltyText": "Kliendid saavad iga külastusega templi ja teenivad preemia. Ilma äpi ja paberkaartideta.",
+    "reviewsTitle": "Google’i arvustused",
+    "reviewsText": "Pärast tellimuse kättesaamist palutakse klientidelt automaatselt Google’i arvustust.",
+    "profitTextNoSage": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müügifailid valmis Xero või QuickBooksi jaoks.",
+    "profitTextSent": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müük läheb automaatselt Xerosse või QuickBooksi, Sage’i jaoks failidena.",
+    "profitTextSentNoSage": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müük läheb automaatselt Xerosse või QuickBooksi."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",

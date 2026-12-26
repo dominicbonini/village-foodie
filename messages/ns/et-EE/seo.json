@@ -44,5 +44,9 @@
     "titleNoCountry": "Toiduauto köögiekraan (KDS) | HatchGrab",
     "description": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, brauseris või iPadi ja Androidi rakendustes. Loodud toiduautodele. Proovi tasuta.",
     "descriptionWeb": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, igas veebibrauseris. Loodud toiduautodele. Proovi tasuta."
+  },
+  "loyalty": {
+    "title": "Toiduauto püsikliendikaardid | HatchGrab",
+    "description": "Digitaalne püsikliendikaart toiduautole. Kliendid koguvad templeid e-posti või telefoniga ja saavad sinu valitud preemia. Äpita ja paberkaartideta."
   }
 }

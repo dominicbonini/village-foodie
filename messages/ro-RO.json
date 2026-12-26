@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Comenzi online",
     "kds": "Ecran de bucătărie (KDS)",
     "productInfo": "Informații despre produs",
-    "guides": "Ghiduri"
+    "guides": "Ghiduri",
+    "loyalty": "Carduri de fidelitate"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ecran pentru clienți"
       },
       "loyalty_stamp_cards": {
-        "name": "Carduri digitale de fidelitate"
+        "name": "Carduri de fidelitate"
       },
       "delivery": {
         "name": "Comenzi cu livrare"
+      },
+      "sales_forecasts": {
+        "name": "Prognoze de vânzări și liste de pregătire"
+      },
+      "accounting_files_sage": {
+        "name": "Fișiere contabile pentru Xero, QuickBooks și Sage"
+      },
+      "accounting_files": {
+        "name": "Fișiere contabile pentru Xero și QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Conexiune cu Xero și QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Solicitări de recenzii Google"
       }
     },
     "cardRegionOnline": "{region} (standard)",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Cardurile de fidelitate",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Prognozele de vânzări"
+      },
+      "accounting_connection": {
+        "name": "Conexiunea cu Xero și QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Răspunsuri automate pe WhatsApp",
       "schedule_graphics": "Postări pentru rețelele sociale — programul dumneavoastră pentru Facebook și Instagram — gata de publicat",
-      "event_types": "Tipuri de evenimente și prețuri personalizate"
+      "event_types": "Tipuri de evenimente și prețuri personalizate",
+      "loyalty": "Carduri de fidelitate",
+      "forecasting": "Prognoze de vânzări și liste de pregătire",
+      "accounting_connection": "Conexiune cu Xero și QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Comenzi online nelimitate, 0% taxă HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Răspunsuri automate la întrebările de pe WhatsApp despre meniu și program.",
       "messenger_instagram_replies": "La fel ca răspunsurile automate pe WhatsApp, pentru întrebările de pe Messenger și Instagram.",
       "sms_order_alerts": "Trimiteți automat un SMS clienților când comanda lor este gata.",
-      "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate — ștampilele se adună și recompensele se folosesc automat.",
-      "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă."
+      "loyalty_stamp_cards": "Un card de fidelitate digital pentru clienții dvs. O ștampilă pe vizită, o recompensă aleasă de dvs. și fără aplicație sau cont.",
+      "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă.",
+      "sales_forecasts": "Vedeți câte comenzi și ce preparate să așteptați la următoarele târguri, calculat din comenzile anterioare din aceeași locație și din aceeași zi a săptămânii.",
+      "accounting_files_sage": "Descărcați vânzările zilnice în formatul de import al programului dvs. de contabilitate.",
+      "accounting_files": "Descărcați vânzările zilnice în formatul de import al programului dvs. de contabilitate.",
+      "accounting_connection": "Vânzările zilnice sunt trimise automat în Xero sau QuickBooks în fiecare dimineață.",
+      "google_review_requests": "Un e-mail automatic după ridicarea comenzii le cere clienților o recenzie pe Google. Fiecare client este întrebat cel mult o dată la 60 de zile."
     },
     "metaTitle": "Planuri și funcții comparate — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Tot ce vă mai trebuie",
       "heading": "<o>Mai mult decât</o> comenzi online.",
-      "line": "Stoc, evenimente, personal și acte, totul într-un singur loc.",
+      "line": "Fidelizare, prognoze, contabilitate, stoc și acte, totul într-un singur loc.",
       "stockTitle": "Gestionarea stocului",
       "stockText": "Setați o cantitate. Când un preparat se epuizează, clienții nu îl mai pot comanda.",
       "dealsTitle": "Combo-uri și extra",
@@ -8319,14 +8349,18 @@
       "eventsText": "Setați-vă propriile prețuri pentru festivaluri. Evenimentele private primesc propriul link de comandă și cod QR.",
       "printingTitle": "Tipărirea bonurilor",
       "printingText": "Tipăriți comenzile pe propria imprimantă Bluetooth sau cu fir.",
-      "staffText": "Fiecare are propriul cont. Toate ecranele rămân sincronizate.",
-      "profitTitle": "Profit și rapoarte",
-      "profitText": "Vedeți cât ați câștigat în fiecare locație. Rapoarte gata pentru contabil.",
-      "importsTitle": "Import automat al programului",
-      "importsText": "Aveți datele pe site? Le găsim și le importăm, ca să nu le scrieți de două ori. Dumneavoastră doar confirmați.",
+      "profitTitle": "Profit, prognoze și contabilitate",
+      "profitText": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Fișiere de vânzări gata pentru Xero, QuickBooks sau Sage.",
       "certificatesTitle": "Certificate și mementouri",
       "certificatesText": "Păstrați-vă certificatele într-un singur loc. Primiți un memento înainte să expire și le trimiteți organizatorilor de festivaluri dintr-o atingere.",
-      "link": "Explorați toate funcțiile →"
+      "link": "Explorați toate funcțiile →",
+      "loyaltyTitle": "Carduri de fidelitate",
+      "loyaltyText": "Clienții primesc o ștampilă la fiecare vizită și câștigă o recompensă. Fără aplicație sau carduri de hârtie.",
+      "reviewsTitle": "Recenzii Google",
+      "reviewsText": "După ridicarea comenzii, clienților li se cere automat o recenzie pe Google.",
+      "profitTextNoSage": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Fișiere de vânzări gata pentru Xero sau QuickBooks.",
+      "profitTextSent": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Vânzări trimise automat în Xero sau QuickBooks, ori fișiere pentru Sage.",
+      "profitTextSentNoSage": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Vânzări trimise automat în Xero sau QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Ecran de bucătărie KDS pentru food truck | HatchGrab",
       "description": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în browser sau în aplicațiile iPad și Android. Încercați gratuit.",
       "descriptionWeb": "Ecran de bucătărie pentru food truck: precomenzi online și comenzi la fața locului, în orice browser. Încercați gratuit."
+    },
+    "loyalty": {
+      "title": "Carduri de fidelitate pentru food truck | HatchGrab",
+      "description": "Card de fidelitate digital pentru food truck. Clienții adună ștampile cu e-mailul sau telefonul și câștigă o recompensă aleasă de dvs. Fără aplicație."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Tipărește bonuri de bucătărie din aplicațiile pentru iPad și Android",
       "whatsappGraphics": "Folosește răspunsuri automate pe WhatsApp și imagini cu programul pentru rețelele sociale",
       "whatsapp": "Folosește răspunsuri automate pe WhatsApp",
-      "graphics": "Folosește imagini cu programul pentru rețelele sociale"
+      "graphics": "Folosește imagini cu programul pentru rețelele sociale",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Cel mai avantajos plan: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistem de precomenzi pentru food truck-uri",
       "onlineOrdering": "Comenzi online pentru food truck-uri",
-      "kds": "Ecran de bucătărie (KDS) pentru food truck-uri"
+      "kds": "Ecran de bucătărie (KDS) pentru food truck-uri",
+      "loyalty": "Carduri de fidelitate pentru food truck-uri"
     },
     "links": {
       "preOrder": "precomenzi și ridicare personală",
       "onlineOrdering": "propria pagină de comenzi online",
-      "kds": "ecran de bucătărie (KDS)"
+      "kds": "ecran de bucătărie (KDS)",
+      "loyalty": "carduri de fidelitate"
     },
     "pricing": {
       "noMonthly": "Fără abonament lunar în planul {plan} ({fee} la comenzile online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Păstrați terminalul de plată actual pentru plățile la fața locului: HatchGrab nu este casă de marcat"
       },
       "cta": "Încărcați o fotografie a meniului și vedeți ecranul de bucătărie în mai puțin de 60 de secunde."
+    },
+    "loyalty": {
+      "intro": "Dați-le clienților fideli un motiv să revină. Un card de fidelitate digital care se completează singur: clienții primesc o ștampilă la fiecare vizită și câștigă o recompensă aleasă de dvs., fără aplicație, cont sau card de hârtie.",
+      "howTitle": "Cum funcționează",
+      "how": {
+        "switchOn": "Activați cardul de fidelitate și alegeți recompensa, de exemplu un preparat gratuit sau o reducere.",
+        "order": "Clienții comandă ca de obicei cu adresa de e-mail. Primesc o ștampilă pe vizită când ridică comanda.",
+        "full": "Când cardul este plin, recompensa îi așteaptă la finalizarea următoarei comenzi.",
+        "walkUp": "Și clienții de la fața locului primesc ștampile când adăugați e-mailul sau numărul lor de telefon la comandă."
+      },
+      "controlTitle": "Ce controlați",
+      "control": {
+        "stamps": "Câte ștampile sunt necesare pentru o recompensă",
+        "reward": "Recompensa: un preparat gratuit sau o reducere",
+        "lasts": "Cât timp este valabilă recompensa",
+        "logo": "Ștampile cu propriul logo"
+      },
+      "builtTitle": "Creat pentru food truck-uri",
+      "built": {
+        "automatic": "Nimic în plus de făcut la ghișeu: ștampilele se adaugă automat",
+        "everywhere": "Funcționează în fiecare locație, la fiecare târg și festival unde vindeți",
+        "kitchen": "Preparatele gratuite apar pe ecranul de bucătărie, ca nimic să nu fie omis",
+        "dashboard": "Vedeți și corectați cardul oricărui client din panoul de control"
+      }
     }
   },
   "regularPitches": {

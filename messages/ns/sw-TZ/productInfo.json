@@ -60,7 +60,8 @@
     "printing": "Kuchapisha tiketi za jikoni kutoka programu za iPad na Android",
     "whatsappGraphics": "Kutumia majibu ya kiotomatiki ya WhatsApp na picha za ratiba kwa mitandao ya kijamii",
     "whatsapp": "Kutumia majibu ya kiotomatiki ya WhatsApp",
-    "graphics": "Kutumia picha za ratiba kwa mitandao ya kijamii"
+    "graphics": "Kutumia picha za ratiba kwa mitandao ya kijamii",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Kifurushi kipi ni nafuu zaidi: {bands}.",

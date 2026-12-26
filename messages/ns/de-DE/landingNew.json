@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Alles, was Sie sonst brauchen",
     "heading": "<o>Mehr als</o> nur Online-Bestellungen.",
-    "line": "Bestand, Events, Personal und Papierkram – alles an einem Ort.",
+    "line": "Treuekarten, Prognosen, Buchhaltung, Bestand und Papierkram – alles an einem Ort.",
     "stockTitle": "Bestandsverwaltung",
     "stockText": "Legen Sie einen Bestand fest. Ist ein Gericht ausverkauft, können Gäste es nicht mehr bestellen.",
     "dealsTitle": "Menüs & Extras",
@@ -134,14 +134,18 @@
     "eventsText": "Legen Sie eigene Festivalpreise fest. Private Events erhalten einen eigenen Bestelllink und QR-Code.",
     "printingTitle": "Druck von Küchenbons",
     "printingText": "Drucken Sie Bestellungen auf Ihrem eigenen Bluetooth- oder kabelgebundenen Drucker.",
-    "staffText": "Jeder erhält ein eigenes Login. Alle Bildschirme bleiben synchron.",
-    "profitTitle": "Gewinn & Berichte",
-    "profitText": "Sehen Sie, was Sie an jedem Standort verdient haben. Berichte fertig für Ihre Steuerberatung.",
-    "importsTitle": "Automatischer Terminimport",
-    "importsText": "Termine auf Ihrer Website? Wir finden und importieren sie, damit Sie nichts doppelt eintippen. Sie geben sie nur noch frei.",
+    "profitTitle": "Gewinn, Prognosen & Buchhaltung",
+    "profitText": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsatzdateien fertig für Xero, QuickBooks oder Sage.",
     "certificatesTitle": "Zertifikate & Erinnerungen",
     "certificatesText": "Bewahren Sie Ihre Zertifikate an einem Ort auf. Sie werden vor Ablauf erinnert und senden sie mit einem Tipp an Festivalveranstalter.",
-    "link": "Alle Funktionen entdecken →"
+    "link": "Alle Funktionen entdecken →",
+    "loyaltyTitle": "Treuekarten",
+    "loyaltyText": "Gäste sammeln bei jedem Besuch einen Stempel und erhalten eine Prämie. Ohne App, ohne Papierkarten.",
+    "reviewsTitle": "Google-Bewertungen",
+    "reviewsText": "Nach der Abholung werden Gäste automatisch um eine Google-Bewertung gebeten.",
+    "profitTextNoSage": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsatzdateien fertig für Xero oder QuickBooks.",
+    "profitTextSent": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsätze gehen automatisch an Xero oder QuickBooks, als Dateien an Sage.",
+    "profitTextSentNoSage": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsätze gehen automatisch an Xero oder QuickBooks."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.} other {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.}}",

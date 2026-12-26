@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem pre-order food truck",
     "onlineOrdering": "Pemesanan online untuk food truck",
-    "kds": "Kitchen display system untuk food truck"
+    "kds": "Kitchen display system untuk food truck",
+    "loyalty": "Kartu loyalitas untuk food truck"
   },
   "links": {
     "preOrder": "pre-order dan pesan ambil sendiri",
     "onlineOrdering": "halaman pemesanan online milik Anda sendiri",
-    "kds": "kitchen display system (layar dapur)"
+    "kds": "kitchen display system (layar dapur)",
+    "loyalty": "kartu loyalitas"
   },
   "pricing": {
     "noMonthly": "Tanpa biaya bulanan di paket {plan} ({fee} untuk pesanan online).",
@@ -80,5 +82,29 @@
       "terminal": "Tetap pakai mesin EDC Anda untuk pembayaran di tempat: HatchGrab bukan aplikasi kasir"
     },
     "cta": "Unggah foto menu Anda dan lihat layar dapur Anda dalam waktu kurang dari 60 detik."
+  },
+  "loyalty": {
+    "intro": "Beri pelanggan setia alasan untuk kembali. Kartu loyalitas digital yang terisi sendiri: pelanggan mengumpulkan stempel di setiap kunjungan dan mendapat hadiah pilihan Anda, tanpa aplikasi, akun, atau kartu kertas.",
+    "howTitle": "Cara kerjanya",
+    "how": {
+      "switchOn": "Aktifkan kartu loyalitas dan pilih hadiahnya, misalnya menu gratis atau potongan harga.",
+      "order": "Pelanggan memesan dengan email seperti biasa. Mereka mendapat satu stempel per kunjungan saat mengambil pesanan.",
+      "full": "Saat kartu penuh, hadiahnya sudah menunggu saat checkout di pesanan berikutnya.",
+      "walkUp": "Pelanggan yang memesan langsung di tempat juga mengumpulkan stempel saat Anda menambahkan email atau nomor telepon mereka ke pesanan."
+    },
+    "controlTitle": "Yang Anda atur",
+    "control": {
+      "stamps": "Jumlah stempel untuk satu hadiah",
+      "reward": "Hadiahnya: menu gratis atau potongan harga",
+      "lasts": "Masa berlaku hadiah",
+      "logo": "Stempel dengan logo Anda sendiri"
+    },
+    "builtTitle": "Dibuat untuk food truck",
+    "built": {
+      "automatic": "Tidak ada kerja tambahan di truk: stempel ditambahkan otomatis",
+      "everywhere": "Berfungsi di setiap lokasi jualan, pasar, dan festival tempat Anda berjualan",
+      "kitchen": "Menu gratis muncul di layar dapur Anda, jadi tidak ada yang terlewat",
+      "dashboard": "Lihat dan perbaiki kartu pelanggan mana pun dari dasbor Anda"
+    }
   }
 }

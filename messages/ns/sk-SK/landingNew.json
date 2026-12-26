@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Všetko ostatné, čo potrebujete",
     "heading": "<o>Viac než</o> len online objednávky.",
-    "line": "Zásoby, akcie, zamestnanci aj papierovanie, všetko na jednom mieste.",
+    "line": "Vernostné karty, prognózy, účtovníctvo, zásoby aj papierovanie, všetko na jednom mieste.",
     "stockTitle": "Riadenie zásob",
     "stockText": "Nastavte počet kusov. Keď sa jedlo vypredá, zákazníci si ho už neobjednajú.",
     "dealsTitle": "Menu a doplnky",
@@ -134,14 +134,18 @@
     "eventsText": "Nastavte si vlastné ceny pre festivaly. Súkromné akcie dostanú vlastný odkaz na objednávky a QR kód.",
     "printingTitle": "Tlač kuchynských bločkov",
     "printingText": "Tlačte objednávky na vlastnej tlačiarni cez Bluetooth alebo kábel.",
-    "staffText": "Každý má vlastné prihlásenie. Všetky obrazovky sú synchronizované.",
-    "profitTitle": "Zisk a prehľady",
-    "profitText": "Uvidíte, koľko ste zarobili na každom stanovišti. Prehľady pripravené pre účtovníka.",
-    "importsTitle": "Automatický import harmonogramu",
-    "importsText": "Máte termíny na webe? Nájdeme ich a naimportujeme, aby ste ich nemuseli písať dvakrát. Vy ich len potvrdíte.",
+    "profitTitle": "Zisk, prognózy a účtovníctvo",
+    "profitText": "Uvidíte, koľko ste zarobili na každom stanovišti a čo pripraviť na ďalšie. Súbory s tržbami pripravené pre Xero, QuickBooks alebo Sage.",
     "certificatesTitle": "Certifikáty a pripomienky",
     "certificatesText": "Majte certifikáty na jednom mieste. Pred skončením platnosti vám to pripomenieme a organizátorom festivalov ich pošlete jedným ťuknutím.",
-    "link": "Preskúmať všetky funkcie →"
+    "link": "Preskúmať všetky funkcie →",
+    "loyaltyTitle": "Vernostné karty",
+    "loyaltyText": "Zákazníci získajú pečiatku pri každej návšteve a za ne odmenu. Bez aplikácie a papierových kartičiek.",
+    "reviewsTitle": "Recenzie na Google",
+    "reviewsText": "Po vyzdvihnutí objednávky zákazníci automaticky dostanú žiadosť o recenziu na Google.",
+    "profitTextNoSage": "Uvidíte, koľko ste zarobili na každom stanovišti a čo pripraviť na ďalšie. Súbory s tržbami pripravené pre Xero alebo QuickBooks.",
+    "profitTextSent": "Uvidíte, koľko ste zarobili na každom stanovišti a čo pripraviť na ďalšie. Tržby sa automaticky posielajú do Xero alebo QuickBooks, pre Sage sú pripravené súbory.",
+    "profitTextSentNoSage": "Uvidíte, koľko ste zarobili na každom stanovišti a čo pripraviť na ďalšie. Tržby sa automaticky posielajú do Xero alebo QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Vaše skúšobné obdobie zadarmo na {months, plural, one {# mesiac} few {# mesiace} many {# mesiaca} other {# mesiacov}} zahŕňa všetko.",

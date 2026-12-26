@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Sodiqlik kartalari",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Savdo prognozlari"
+    },
+    "accounting_connection": {
+      "name": "Xero va QuickBooks bilan ulanish"
     }
   }
 }

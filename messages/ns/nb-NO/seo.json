@@ -44,5 +44,9 @@
     "titleNoCountry": "Kjøkkenskjerm (KDS) for matbiler | HatchGrab",
     "description": "Én kjøkkenskjerm for forhåndsbestillinger på nett og bestillinger ved bilen, i nettleseren eller appene for iPad og Android. For matbiler. Prøv gratis.",
     "descriptionWeb": "Én kjøkkenskjerm for forhåndsbestillinger på nett og bestillinger ved bilen, i hvilken som helst nettleser. Laget for matbiler. Prøv gratis."
+  },
+  "loyalty": {
+    "title": "Lojalitetskort for matbiler | HatchGrab",
+    "description": "Digitalt lojalitetskort for matbilen din. Kundene samler stempler med e-post eller mobilnummer og får en belønning du velger. Ingen app eller papirkort."
   }
 }

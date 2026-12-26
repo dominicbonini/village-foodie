@@ -44,5 +44,9 @@
     "titleNoCountry": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab",
     "description": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, im Browser oder in den Apps für iPad und Android. Für Foodtrucks. Kostenlos testen.",
     "descriptionWeb": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, in jedem Webbrowser. Für Foodtrucks gemacht. Kostenlos testen."
+  },
+  "loyalty": {
+    "title": "Treuekarten für Foodtrucks | HatchGrab",
+    "description": "Digitale Treuekarte für Foodtrucks. Gäste sammeln Stempel per E-Mail oder Telefon und erhalten eine Prämie Ihrer Wahl. Ohne App und Papierkarten."
   }
 }

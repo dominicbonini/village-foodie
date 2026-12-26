@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatikus válaszok az étlapjával és menetrendjével kapcsolatos WhatsApp-kérdésekre.",
     "messenger_instagram_replies": "Ugyanaz, mint a WhatsApp automatikus válaszok, csak a Messengeren és Instagramon érkező kérdésekre.",
     "sms_order_alerts": "Automatikus SMS a vásárlóknak, amikor elkészült a rendelésük.",
-    "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális hűségkártyákkal — a hűségpecsétek gyűjtése és a jutalmak beváltása automatikus.",
-    "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést."
+    "loyalty_stamp_cards": "Digitális hűségkártya a vásárlóinak. Látogatásonként egy pecsét, az Ön által választott jutalom, app és fiók nélkül.",
+    "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést.",
+    "sales_forecasts": "Lássa, hány rendelésre és milyen ételekre számíthat a következő piacokon, a korábbi rendelései alapján ugyanazon a helyszínen és a hét ugyanazon napján.",
+    "accounting_files_sage": "Töltse le a napi eladásait a könyvelőprogramja saját importformátumában.",
+    "accounting_files": "Töltse le a napi eladásait a könyvelőprogramja saját importformátumában.",
+    "accounting_connection": "A napi eladásai minden reggel automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe.",
+    "google_review_requests": "Átvétel után egy automatikus e-mail arra kéri a vásárlókat, hogy értékeljék Önt a Google-on. Minden vásárlót legfeljebb 60 naponta egyszer kérünk meg."
   },
   "metaTitle": "Csomagok és funkciók összehasonlítása — HatchGrab {country}"
 }

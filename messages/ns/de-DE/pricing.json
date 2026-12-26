@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatische WhatsApp-Antworten",
     "schedule_graphics": "Social-Media-Beiträge – Ihre Termine für Facebook und Instagram – fertig zum Posten",
-    "event_types": "Eigene Event-Typen & Eventpreise"
+    "event_types": "Eigene Event-Typen & Eventpreise",
+    "loyalty": "Treuekarten",
+    "forecasting": "Umsatzprognosen & Vorbereitungslisten",
+    "accounting_connection": "Anbindung an Xero & QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Unbegrenzt Online-Bestellungen, 0 % HatchGrab-Gebühr",

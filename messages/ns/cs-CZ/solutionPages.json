@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Systém předobjednávek pro food trucky",
     "onlineOrdering": "Online objednávky pro food trucky",
-    "kds": "Kuchyňská obrazovka (KDS) pro food trucky"
+    "kds": "Kuchyňská obrazovka (KDS) pro food trucky",
+    "loyalty": "Věrnostní karty pro food trucky"
   },
   "links": {
     "preOrder": "předobjednávky a osobní vyzvednutí",
     "onlineOrdering": "vlastní stránka pro online objednávky",
-    "kds": "kuchyňská obrazovka (KDS)"
+    "kds": "kuchyňská obrazovka (KDS)",
+    "loyalty": "věrnostní karty"
   },
   "pricing": {
     "noMonthly": "Bez měsíčního poplatku v tarifu {plan} ({fee} z online objednávek).",
@@ -80,5 +82,29 @@
       "terminal": "Platby na místě dál přijímejte na svém platebním terminálu: HatchGrab není pokladna"
     },
     "cta": "Nahrajte fotku svého jídelního lístku a za méně než 60 sekund uvidíte svou kuchyňskou obrazovku."
+  },
+  "loyalty": {
+    "intro": "Dejte stálým zákazníkům důvod se vracet. Digitální věrnostní karta, která se plní sama: zákazníci za každou návštěvu získají razítko a za ně odměnu podle vašeho výběru, bez aplikace, účtu nebo papírové karty.",
+    "howTitle": "Jak to funguje",
+    "how": {
+      "switchOn": "Zapněte věrnostní kartu a vyberte odměnu, třeba jídlo zdarma nebo slevu.",
+      "order": "Zákazníci objednávají se svým e-mailem jako obvykle. Při vyzvednutí dostanou jedno razítko za návštěvu.",
+      "full": "Když je karta plná, čeká na ně odměna při dokončení příští objednávky.",
+      "walkUp": "Razítka sbírají i zákazníci, kteří objednávají na místě, když k objednávce přidáte jejich e-mail nebo telefonní číslo."
+    },
+    "controlTitle": "Co máte pod kontrolou",
+    "control": {
+      "stamps": "Kolik razítek je potřeba na odměnu",
+      "reward": "Odměna: jídlo zdarma nebo sleva",
+      "lasts": "Jak dlouho odměna platí",
+      "logo": "Razítka s vaším vlastním logem"
+    },
+    "builtTitle": "Vytvořeno pro food trucky",
+    "built": {
+      "automatic": "U okénka nic navíc: razítka se přidávají automaticky",
+      "everywhere": "Funguje na každém stanovišti, trhu i festivalu, kde prodáváte",
+      "kitchen": "Jídla zdarma se zobrazí na kuchyňské obrazovce, takže se na nic nezapomene",
+      "dashboard": "Kartu kteréhokoli zákazníka zobrazíte a opravíte ve svém přehledu"
+    }
   }
 }

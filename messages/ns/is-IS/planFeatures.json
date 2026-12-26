@@ -100,10 +100,25 @@
       "name": "Skjár fyrir viðskiptavini"
     },
     "loyalty_stamp_cards": {
-      "name": "Stafræn vildarkort"
+      "name": "Vildarkort"
     },
     "delivery": {
       "name": "Heimsendingarpantanir"
+    },
+    "sales_forecasts": {
+      "name": "Söluspár og undirbúningslistar"
+    },
+    "accounting_files_sage": {
+      "name": "Bókhaldsskrár fyrir Xero, QuickBooks og Sage"
+    },
+    "accounting_files": {
+      "name": "Bókhaldsskrár fyrir Xero og QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Tenging við Xero og QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Beiðnir um Google-umsagnir"
     }
   },
   "cardRegionOnline": "venjuleg {region}",

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Răspunsuri automate pe WhatsApp",
     "schedule_graphics": "Postări pentru rețelele sociale — programul dumneavoastră pentru Facebook și Instagram — gata de publicat",
-    "event_types": "Tipuri de evenimente și prețuri personalizate"
+    "event_types": "Tipuri de evenimente și prețuri personalizate",
+    "loyalty": "Carduri de fidelitate",
+    "forecasting": "Prognoze de vânzări și liste de pregătire",
+    "accounting_connection": "Conexiune cu Xero și QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Comenzi online nelimitate, 0% taxă HatchGrab",

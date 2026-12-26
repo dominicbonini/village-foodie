@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Vorbestellsystem für Foodtrucks",
     "onlineOrdering": "Online-Bestellsystem für Foodtrucks",
-    "kds": "Küchenmonitor für Foodtrucks"
+    "kds": "Küchenmonitor für Foodtrucks",
+    "loyalty": "Treuekarten für Foodtrucks"
   },
   "links": {
     "preOrder": "Vorbestellung und Click & Collect",
     "onlineOrdering": "Ihre eigene Online-Bestellseite",
-    "kds": "Küchenmonitor (KDS)"
+    "kds": "Küchenmonitor (KDS)",
+    "loyalty": "Treuekarten"
   },
   "pricing": {
     "noMonthly": "Keine Monatsgebühr bei {plan} ({fee} auf Online-Bestellungen).",
@@ -80,5 +82,29 @@
       "terminal": "Ihr bisheriges Kartenterminal für Zahlungen vor Ort weiter nutzen: HatchGrab ist kein Kassensystem"
     },
     "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihren Küchenmonitor in unter 60 Sekunden."
+  },
+  "loyalty": {
+    "intro": "Geben Sie Ihren Stammgästen einen Grund wiederzukommen. Eine digitale Treuekarte, die sich von selbst füllt: Gäste sammeln bei jedem Besuch einen Stempel und erhalten eine Prämie Ihrer Wahl – ohne App, Konto oder Papierkarte.",
+    "howTitle": "So funktioniert’s",
+    "how": {
+      "switchOn": "Schalten Sie die Treuekarte ein und wählen Sie die Prämie, zum Beispiel ein Gratisgericht oder einen Rabatt.",
+      "order": "Gäste bestellen wie gewohnt mit ihrer E-Mail-Adresse. Bei der Abholung erhalten sie einen Stempel pro Besuch.",
+      "full": "Ist die Karte voll, wartet die Prämie bei der nächsten Bestellung im Bestellabschluss.",
+      "walkUp": "Auch bei Bestellungen vor Ort sammeln Gäste Stempel, wenn Sie ihre E-Mail-Adresse oder Telefonnummer zur Bestellung hinzufügen."
+    },
+    "controlTitle": "Was Sie festlegen",
+    "control": {
+      "stamps": "Wie viele Stempel für eine Prämie nötig sind",
+      "reward": "Die Prämie: ein Gratisgericht oder ein Rabatt",
+      "lasts": "Wie lange eine Prämie gültig ist",
+      "logo": "Stempel mit Ihrem eigenen Logo"
+    },
+    "builtTitle": "Gemacht für Foodtrucks",
+    "built": {
+      "automatic": "Kein Zusatzaufwand an der Ausgabe: Stempel werden automatisch vergeben",
+      "everywhere": "Funktioniert an jedem Standort, auf jedem Markt und Festival, auf dem Sie verkaufen",
+      "kitchen": "Gratisgerichte erscheinen auf Ihrem Küchenmonitor, damit nichts übersehen wird",
+      "dashboard": "Die Karte jedes Gastes im Dashboard ansehen und korrigieren"
+    }
   }
 }

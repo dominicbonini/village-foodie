@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Loyallıq kartları",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Satış proqnozları"
+    },
+    "accounting_connection": {
+      "name": "Xero və QuickBooks ilə inteqrasiya"
     }
   }
 }

@@ -100,10 +100,25 @@
       "name": "Vásárlói kijelző"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitális hűségkártyák"
+      "name": "Hűségkártyák"
     },
     "delivery": {
       "name": "Kiszállításos rendelések"
+    },
+    "sales_forecasts": {
+      "name": "Értékesítési előrejelzések és előkészítési listák"
+    },
+    "accounting_files_sage": {
+      "name": "Könyvelési fájlok Xero, QuickBooks és Sage rendszerhez"
+    },
+    "accounting_files": {
+      "name": "Könyvelési fájlok Xero és QuickBooks rendszerhez"
+    },
+    "accounting_connection": {
+      "name": "Xero- és QuickBooks-kapcsolat"
+    },
+    "google_review_requests": {
+      "name": "Google-értékelések kérése"
     }
   },
   "cardRegionOnline": "normál {region}",

@@ -100,10 +100,25 @@
       "name": "Kundskärm"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitala lojalitetskort"
+      "name": "Lojalitetskort"
     },
     "delivery": {
       "name": "Leveransbeställningar"
+    },
+    "sales_forecasts": {
+      "name": "Försäljningsprognoser och förberedelselistor"
+    },
+    "accounting_files_sage": {
+      "name": "Bokföringsfiler för Xero, QuickBooks och Sage"
+    },
+    "accounting_files": {
+      "name": "Bokföringsfiler för Xero och QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Koppling till Xero och QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Förfrågningar om Google-recensioner"
     }
   },
   "cardRegionOnline": "vanliga {region}",

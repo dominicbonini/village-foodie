@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Картички за лојалност",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Прогнози за продажба"
+    },
+    "accounting_connection": {
+      "name": "Поврзувањето со Xero и QuickBooks"
     }
   }
 }

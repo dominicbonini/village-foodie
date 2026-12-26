@@ -60,7 +60,8 @@
     "printing": "Να εκτυπώνει δελτία κουζίνας από τις εφαρμογές για iPad και Android",
     "whatsappGraphics": "Να χρησιμοποιεί αυτόματες απαντήσεις στο WhatsApp και γραφικά με το πρόγραμμα για τα social media",
     "whatsapp": "Να χρησιμοποιεί αυτόματες απαντήσεις στο WhatsApp",
-    "graphics": "Να χρησιμοποιεί γραφικά με το πρόγραμμα για τα social media"
+    "graphics": "Να χρησιμοποιεί γραφικά με το πρόγραμμα για τα social media",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Ποιο πακέτο βγαίνει φθηνότερο: {bands}.",

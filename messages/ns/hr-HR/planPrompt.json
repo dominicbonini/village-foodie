@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kartice vjernosti",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Prognoze prodaje"
+    },
+    "accounting_connection": {
+      "name": "Povezivanje s Xeroom i QuickBooksom"
     }
   }
 }

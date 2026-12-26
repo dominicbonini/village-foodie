@@ -60,7 +60,8 @@
     "printing": "iPad・Androidアプリからキッチン伝票を印刷",
     "whatsappGraphics": "WhatsAppの自動返信とSNS用の出店スケジュール画像",
     "whatsapp": "WhatsAppの自動返信",
-    "graphics": "SNS用の出店スケジュール画像"
+    "graphics": "SNS用の出店スケジュール画像",
+    "named": "{name}：{detail}"
   },
   "cheapest": {
     "line": "いちばんお得なプラン：{bands}。",

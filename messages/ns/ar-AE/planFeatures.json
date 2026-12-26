@@ -100,10 +100,25 @@
       "name": "شاشة عرض للعملاء"
     },
     "loyalty_stamp_cards": {
-      "name": "بطاقات ولاء رقمية"
+      "name": "بطاقات الولاء"
     },
     "delivery": {
       "name": "طلبات التوصيل"
+    },
+    "sales_forecasts": {
+      "name": "توقعات المبيعات وقوائم التحضير"
+    },
+    "accounting_files_sage": {
+      "name": "ملفات محاسبية لبرامج Xero وQuickBooks وSage"
+    },
+    "accounting_files": {
+      "name": "ملفات محاسبية لبرنامجَي Xero وQuickBooks"
+    },
+    "accounting_connection": {
+      "name": "الربط مع Xero وQuickBooks"
+    },
+    "google_review_requests": {
+      "name": "طلبات التقييم على Google"
     }
   },
   "cardRegionOnline": "بطاقات {region} العادية",

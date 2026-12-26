@@ -44,5 +44,9 @@
     "titleNoCountry": "Konyhai kijelző (KDS) food truckoknak | HatchGrab",
     "description": "Egy konyhai kijelző az online előrendelésekhez és a helyszíni rendelésekhez, böngészőben vagy iPad és Android appban. Food truckoknak. Próbálja ki ingyen.",
     "descriptionWeb": "Egy konyhai kijelző az online előrendelésekhez és a helyszíni rendelésekhez, bármilyen böngészőben. Food truckoknak. Próbálja ki ingyen."
+  },
+  "loyalty": {
+    "title": "Hűségkártyák food truckoknak | HatchGrab",
+    "description": "Digitális hűségkártya food truckoknak. A vásárlók e-maillel vagy telefonnal gyűjtenek pecsétet, és Ön választja a jutalmat. App és papírkártya nélkül."
   }
 }

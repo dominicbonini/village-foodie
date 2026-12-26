@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Vooraf bestellen voor foodtrucks",
     "onlineOrdering": "Online bestellen voor foodtrucks",
-    "kds": "Keukenscherm voor foodtrucks"
+    "kds": "Keukenscherm voor foodtrucks",
+    "loyalty": "Spaarkaarten voor foodtrucks"
   },
   "links": {
     "preOrder": "vooraf bestellen en click & collect",
     "onlineOrdering": "je eigen online bestelpagina",
-    "kds": "keukenscherm (KDS)"
+    "kds": "keukenscherm (KDS)",
+    "loyalty": "spaarkaarten"
   },
   "pricing": {
     "noMonthly": "Geen maandbedrag bij {plan} ({fee} op online bestellingen).",
@@ -80,5 +82,29 @@
       "terminal": "Je huidige pinapparaat blijven gebruiken voor betalingen aan de truck: HatchGrab is geen kassasysteem"
     },
     "cta": "Upload een foto van je menu en zie binnen 60 seconden je keukenscherm."
+  },
+  "loyalty": {
+    "intro": "Geef je vaste klanten een reden om terug te komen. Een digitale spaarkaart die zichzelf vult: klanten krijgen bij elk bezoek een stempel en verdienen een beloning die jij kiest, zonder app, account of papieren kaart.",
+    "howTitle": "Zo werkt het",
+    "how": {
+      "switchOn": "Zet de spaarkaart aan en kies de beloning, zoals een gratis gerecht of korting.",
+      "order": "Klanten bestellen zoals altijd met hun e-mailadres. Bij het ophalen krijgen ze één stempel per bezoek.",
+      "full": "Is de kaart vol, dan staat de beloning bij hun volgende bestelling klaar bij het afrekenen.",
+      "walkUp": "Ook klanten aan de truck sparen stempels als je hun e-mailadres of telefoonnummer aan de bestelling toevoegt."
+    },
+    "controlTitle": "Wat jij bepaalt",
+    "control": {
+      "stamps": "Hoeveel stempels een beloning kost",
+      "reward": "De beloning: een gratis gerecht of korting",
+      "lasts": "Hoe lang een beloning geldig blijft",
+      "logo": "Stempels met je eigen logo"
+    },
+    "builtTitle": "Gemaakt voor foodtrucks",
+    "built": {
+      "automatic": "Niets extra's te doen aan het loket: stempels worden automatisch toegevoegd",
+      "everywhere": "Werkt op elke standplaats, markt en elk festival waar je staat",
+      "kitchen": "Gratis gerechten verschijnen op je keukenscherm, zodat niets wordt gemist",
+      "dashboard": "Bekijk en corrigeer de kaart van elke klant vanuit je dashboard"
+    }
   }
 }

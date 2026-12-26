@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "ຕອບກັບອັດຕະໂນມັດທາງ WhatsApp",
     "schedule_graphics": "ໂພສໂຊຊຽວມີເດຍ — ກຳນົດການຂອງທ່ານສຳລັບ Facebook ແລະ Instagram — ພ້ອມໂພສ",
-    "event_types": "ປະເພດງານ ແລະ ລາຄາທີ່ກຳນົດເອງ"
+    "event_types": "ປະເພດງານ ແລະ ລາຄາທີ່ກຳນົດເອງ",
+    "loyalty": "ບັດລູກຄ້າປະຈຳ",
+    "forecasting": "ການຄາດຄະເນຍອດຂາຍ ແລະ ລາຍການກຽມ",
+    "accounting_connection": "ການເຊື່ອມຕໍ່ Xero ແລະ QuickBooks"
   },
   "money": {
     "unlimitedOrders": "ອໍເດີ້ອອນລາຍບໍ່ຈຳກັດ, ຄ່າທຳນຽມ HatchGrab 0%",

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatski odgovori na WhatsAppu",
     "schedule_graphics": "Objave za društvene mreže — vaš raspored za Facebook i Instagram — spremne za objavu",
-    "event_types": "Prilagođene vrste događaja i cijene"
+    "event_types": "Prilagođene vrste događaja i cijene",
+    "loyalty": "Kartice vjernosti",
+    "forecasting": "Prognoze prodaje i popisi za pripremu",
+    "accounting_connection": "Povezivanje s Xeroom i QuickBooksom"
   },
   "money": {
     "unlimitedOrders": "Neograničene online narudžbe, 0 % HatchGrab naknade",

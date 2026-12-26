@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Vernostné karty",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Prognózy predaja"
+    },
+    "accounting_connection": {
+      "name": "Prepojenie s Xero a QuickBooks"
     }
   }
 }

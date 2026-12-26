@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp自動返信",
     "schedule_graphics": "SNS投稿 — FacebookとInstagram用の出店スケジュールをすぐに投稿可能",
-    "event_types": "出店タイプと料金のカスタマイズ"
+    "event_types": "出店タイプと料金のカスタマイズ",
+    "loyalty": "ポイントカード",
+    "forecasting": "売上予測と仕込みリスト",
+    "accounting_connection": "Xero・QuickBooks連携"
   },
   "money": {
     "unlimitedOrders": "オンライン注文は無制限、HatchGrabの手数料0%",

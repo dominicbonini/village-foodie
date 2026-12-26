@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistema de comandes anticipades per a food trucks",
     "onlineOrdering": "Comandes en línia per a food trucks",
-    "kds": "Pantalla de cuina (KDS) per a food trucks"
+    "kds": "Pantalla de cuina (KDS) per a food trucks",
+    "loyalty": "Targetes de fidelitat per a food trucks"
   },
   "links": {
     "preOrder": "comandes anticipades per recollir",
     "onlineOrdering": "la teva pròpia pàgina de comandes en línia",
-    "kds": "pantalla de cuina (KDS)"
+    "kds": "pantalla de cuina (KDS)",
+    "loyalty": "targetes de fidelitat"
   },
   "pricing": {
     "noMonthly": "Sense quota mensual amb {plan} ({fee} en les comandes en línia).",
@@ -80,5 +82,29 @@
       "terminal": "Continua fent servir el teu datàfon per cobrar les comandes presencials: HatchGrab no és un TPV"
     },
     "cta": "Puja una foto de la teva carta i mira la teva pantalla de cuina en menys de 60 segons."
+  },
+  "loyalty": {
+    "intro": "Dona als teus clients habituals un motiu per tornar. Una targeta de fidelitat digital que s’omple sola: els clients aconsegueixen un segell a cada visita i guanyen un premi que tries tu, sense app, compte ni targeta de paper.",
+    "howTitle": "Com funciona",
+    "how": {
+      "switchOn": "Activa la targeta de fidelitat i tria el premi, com ara un plat gratis o un descompte.",
+      "order": "Els clients fan la comanda amb el seu correu electrònic com sempre. Reben un segell per visita quan la recullen.",
+      "full": "Quan la targeta és plena, el premi els espera en pagar la comanda següent.",
+      "walkUp": "Els clients presencials també acumulen segells quan afegeixes el seu correu electrònic o telèfon a la comanda."
+    },
+    "controlTitle": "Què controles tu",
+    "control": {
+      "stamps": "Quants segells calen per a un premi",
+      "reward": "El premi: un plat gratis o un descompte",
+      "lasts": "Quant de temps dura un premi",
+      "logo": "Segells amb el teu propi logotip"
+    },
+    "builtTitle": "Pensat per a food trucks",
+    "built": {
+      "automatic": "Res més a fer a la finestreta: els segells s’afegeixen automàticament",
+      "everywhere": "Funciona a cada parada, mercat i festival on vens",
+      "kitchen": "Els plats gratis surten a la pantalla de cuina, perquè no se n’oblidi cap",
+      "dashboard": "Consulta i corregeix la targeta de qualsevol client des del teu tauler"
+    }
   }
 }

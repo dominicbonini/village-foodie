@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatische antwoorden via WhatsApp",
     "schedule_graphics": "Social media posts — je planning voor Facebook en Instagram — klaar om te plaatsen",
-    "event_types": "Eigen evenementtypes & prijzen per evenement"
+    "event_types": "Eigen evenementtypes & prijzen per evenement",
+    "loyalty": "Spaarkaarten",
+    "forecasting": "Verkoopvoorspellingen & voorbereidingslijsten",
+    "accounting_connection": "Koppeling met Xero & QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Onbeperkt online bestellingen, 0% HatchGrab-kosten",

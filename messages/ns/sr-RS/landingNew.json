@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Sve ostalo što vam treba",
     "heading": "<o>Više od</o> običnog online poručivanja.",
-    "line": "Zalihe, događaji, osoblje i papirologija, sve na jednom mestu.",
+    "line": "Lojalnost, prognoze, knjigovodstvo, zalihe i papirologija, sve na jednom mestu.",
     "stockTitle": "Kontrola zaliha",
     "stockText": "Unesite količinu. Kada se jelo rasproda, kupci više ne mogu da ga poruče.",
     "dealsTitle": "Kombo ponude i dodaci",
@@ -134,14 +134,18 @@
     "eventsText": "Postavite sopstvene cene za festivale. Privatni događaji dobijaju svoj link za poručivanje i QR kod.",
     "printingTitle": "Štampanje kuhinjskih bonova",
     "printingText": "Štampajte porudžbine na svom Bluetooth ili žičnom štampaču.",
-    "staffText": "Svako dobija svoju prijavu. Svi ekrani ostaju usklađeni.",
-    "profitTitle": "Profit i izveštaji",
-    "profitText": "Pogledajte koliko ste zaradili na svakoj lokaciji. Izveštaji spremni za vašeg knjigovođu.",
-    "importsTitle": "Automatski uvoz rasporeda",
-    "importsText": "Datumi su na vašem sajtu? Pronaći ćemo ih i uvesti, pa ne morate da ih unosite dvaput. Vi samo potvrdite.",
+    "profitTitle": "Profit, prognoze i knjigovodstvo",
+    "profitText": "Pogledajte koliko ste zaradili na svakoj lokaciji i šta da pripremite za sledeću. Fajlovi prodaje spremni za Xero, QuickBooks ili Sage.",
     "certificatesTitle": "Sertifikati i podsetnici",
     "certificatesText": "Čuvajte sertifikate na jednom mestu. Dobijte podsetnik pre nego što isteknu i pošaljite ih organizatorima festivala jednim dodirom.",
-    "link": "Pogledajte sve funkcije →"
+    "link": "Pogledajte sve funkcije →",
+    "loyaltyTitle": "Kartice lojalnosti",
+    "loyaltyText": "Kupci dobijaju pečat pri svakoj poseti i osvajaju nagradu. Bez aplikacije i papirnih kartica.",
+    "reviewsTitle": "Google recenzije",
+    "reviewsText": "Kada preuzmu porudžbinu, kupci automatski dobijaju molbu za Google recenziju.",
+    "profitTextNoSage": "Pogledajte koliko ste zaradili na svakoj lokaciji i šta da pripremite za sledeću. Fajlovi prodaje spremni za Xero ili QuickBooks.",
+    "profitTextSent": "Pogledajte koliko ste zaradili na svakoj lokaciji i šta da pripremite za sledeću. Prodaja se automatski šalje u Xero ili QuickBooks, ili kao fajlovi za Sage.",
+    "profitTextSentNoSage": "Pogledajte koliko ste zaradili na svakoj lokaciji i šta da pripremite za sledeću. Prodaja se automatski šalje u Xero ili QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Vaš besplatni probni period od {months, plural, one {# meseca} few {# meseca} other {# meseci}} uključuje sve.",

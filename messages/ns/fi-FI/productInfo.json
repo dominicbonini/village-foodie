@@ -60,7 +60,8 @@
     "printing": "Tulostaa keittiölappuja iPad- ja Android-sovelluksista",
     "whatsappGraphics": "Käyttää WhatsAppin automaattisia vastauksia ja aikataulukuvia sosiaaliseen mediaan",
     "whatsapp": "Käyttää WhatsAppin automaattisia vastauksia",
-    "graphics": "Käyttää aikataulukuvia sosiaaliseen mediaan"
+    "graphics": "Käyttää aikataulukuvia sosiaaliseen mediaan",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Edullisin paketti: {bands}.",

@@ -60,7 +60,8 @@
     "printing": "Tipărește bonuri de bucătărie din aplicațiile pentru iPad și Android",
     "whatsappGraphics": "Folosește răspunsuri automate pe WhatsApp și imagini cu programul pentru rețelele sociale",
     "whatsapp": "Folosește răspunsuri automate pe WhatsApp",
-    "graphics": "Folosește imagini cu programul pentru rețelele sociale"
+    "graphics": "Folosește imagini cu programul pentru rețelele sociale",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Cel mai avantajos plan: {bands}.",

@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Os cartões fidelidade",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "As previsões de vendas"
+    },
+    "accounting_connection": {
+      "name": "A integração com Xero e QuickBooks"
     }
   }
 }

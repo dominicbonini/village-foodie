@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem porosish paraprake për food truck",
     "onlineOrdering": "Porosi online për food truck",
-    "kds": "Ekran kuzhine (KDS) për food truck"
+    "kds": "Ekran kuzhine (KDS) për food truck",
+    "loyalty": "Kartat e besnikërisë për food truck"
   },
   "links": {
     "preOrder": "porosi paraprake me marrje personale",
     "onlineOrdering": "faqja juaj e porosive online",
-    "kds": "ekran kuzhine (KDS)"
+    "kds": "ekran kuzhine (KDS)",
+    "loyalty": "kartat e besnikërisë"
   },
   "pricing": {
     "noMonthly": "Pa tarifë mujore me {plan} ({fee} për porositë online).",
@@ -80,5 +82,29 @@
       "terminal": "Mbani terminalin tuaj POS për pagesat në vend: HatchGrab nuk është arkë"
     },
     "cta": "Ngarkoni një foto të menusë dhe shikoni ekranin tuaj të kuzhinës për më pak se 60 sekonda."
+  },
+  "loyalty": {
+    "intro": "Jepuni klientëve të rregullt një arsye për t’u kthyer. Një kartë digjitale besnikërie që mbushet vetë: klientët marrin një vulë në çdo vizitë dhe fitojnë shpërblimin që zgjidhni ju, pa aplikacion, llogari apo kartë letre.",
+    "howTitle": "Si funksionon",
+    "how": {
+      "switchOn": "Aktivizoni kartën e besnikërisë dhe zgjidhni shpërblimin, si një pjatë falas ose një zbritje.",
+      "order": "Klientët porosisin me email si zakonisht. Marrin një vulë për çdo vizitë kur tërheqin porosinë.",
+      "full": "Kur karta mbushet, shpërblimi i pret në pagesë te porosia e radhës.",
+      "walkUp": "Edhe klientët në vend mbledhin vula kur shtoni email-in ose numrin e tyre të telefonit te porosia."
+    },
+    "controlTitle": "Çfarë kontrolloni",
+    "control": {
+      "stamps": "Sa vula duhen për një shpërblim",
+      "reward": "Shpërblimi: një pjatë falas ose një zbritje",
+      "lasts": "Sa kohë vlen shpërblimi",
+      "logo": "Vula me logon tuaj"
+    },
+    "builtTitle": "I krijuar për food truck",
+    "built": {
+      "automatic": "Asgjë shtesë te sporteli: vulat shtohen automatikisht",
+      "everywhere": "Funksionon në çdo vend shitjeje, treg dhe festival ku shisni",
+      "kitchen": "Pjatat falas shfaqen në ekranin e kuzhinës, që të mos humbasë asgjë",
+      "dashboard": "Shikoni dhe korrigjoni kartën e çdo klienti nga paneli"
+    }
   }
 }

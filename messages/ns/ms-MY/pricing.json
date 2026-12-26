@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Balasan automatik WhatsApp",
     "schedule_graphics": "Hantaran media sosial — jadual Facebook dan Instagram anda — sedia untuk disiarkan",
-    "event_types": "Jenis acara & harga tersuai"
+    "event_types": "Jenis acara & harga tersuai",
+    "loyalty": "Kad kesetiaan",
+    "forecasting": "Ramalan jualan & senarai penyediaan",
+    "accounting_connection": "Sambungan Xero & QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Pesanan dalam talian tanpa had, yuran HatchGrab 0%",

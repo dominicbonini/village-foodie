@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Карты лояльности",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Прогнозы продаж"
+    },
+    "accounting_connection": {
+      "name": "Интеграция с Xero и QuickBooks"
     }
   }
 }

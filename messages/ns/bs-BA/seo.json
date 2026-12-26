@@ -44,5 +44,9 @@
     "titleNoCountry": "Kuhinjski ekran (KDS) za food truckove | HatchGrab",
     "description": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u pregledniku ili aplikacijama za iPad i Android. Probajte.",
     "descriptionWeb": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u bilo kojem web pregledniku. Besplatna proba."
+  },
+  "loyalty": {
+    "title": "Kartice vjernosti za food truckove | HatchGrab",
+    "description": "Digitalna kartica vjernosti za food truck. Kupci skupljaju pečate e-mailom ili telefonom i osvajaju nagradu koju birate. Bez aplikacije i papira."
   }
 }

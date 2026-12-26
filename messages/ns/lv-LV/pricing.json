@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp automātiskās atbildes",
     "schedule_graphics": "Sociālo tīklu ieraksti — jūsu Facebook un Instagram grafiks — gatavi publicēšanai",
-    "event_types": "Pielāgoti pasākumu veidi un cenas"
+    "event_types": "Pielāgoti pasākumu veidi un cenas",
+    "loyalty": "Lojalitātes kartes",
+    "forecasting": "Pārdošanas prognozes un sagatavošanas saraksti",
+    "accounting_connection": "Savienojums ar Xero un QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Neierobežoti tiešsaistes pasūtījumi, 0% HatchGrab komisija",

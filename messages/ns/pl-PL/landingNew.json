@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Wszystko inne, czego potrzebujesz",
     "heading": "<o>Więcej niż</o> tylko zamówienia online.",
-    "line": "Zapasy, wydarzenia, pracownicy i dokumenty — wszystko w jednym miejscu.",
+    "line": "Karty lojalnościowe, prognozy, księgowość, zapasy i dokumenty — wszystko w jednym miejscu.",
     "stockTitle": "Kontrola zapasów",
     "stockText": "Ustaw liczbę sztuk. Gdy danie się wyprzeda, klienci nie mogą go zamówić.",
     "dealsTitle": "Zestawy i dodatki",
@@ -134,14 +134,18 @@
     "eventsText": "Ustal własne ceny na festiwale. Wydarzenia prywatne dostają własny link do zamówień i kod QR.",
     "printingTitle": "Drukowanie bonów kuchennych",
     "printingText": "Drukuj zamówienia na własnej drukarce Bluetooth lub przewodowej.",
-    "staffText": "Każdy ma własny login. Wszystkie ekrany są zsynchronizowane.",
-    "profitTitle": "Zysk i raporty",
-    "profitText": "Zobacz zysk z każdego miejsca. Raporty gotowe dla księgowego.",
-    "importsTitle": "Automatyczny import harmonogramu",
-    "importsText": "Daty na twojej stronie? Znajdziemy je i zaimportujemy, więc nie wpisujesz ich drugi raz. Ty tylko potwierdzasz.",
+    "profitTitle": "Zysk, prognozy i księgowość",
+    "profitText": "Zobacz zysk z każdego miejsca i co przygotować na następne. Pliki sprzedaży gotowe dla Xero, QuickBooks lub Sage.",
     "certificatesTitle": "Certyfikaty i przypomnienia",
     "certificatesText": "Trzymaj certyfikaty w jednym miejscu. Dostaniesz przypomnienie, zanim wygasną, i wyślesz je organizatorom festiwali jednym dotknięciem.",
-    "link": "Poznaj wszystkie funkcje →"
+    "link": "Poznaj wszystkie funkcje →",
+    "loyaltyTitle": "Karty lojalnościowe",
+    "loyaltyText": "Klienci zbierają pieczątkę przy każdej wizycie i dostają nagrodę. Bez aplikacji i papierowych kart.",
+    "reviewsTitle": "Opinie w Google",
+    "reviewsText": "Po odbiorze zamówienia klienci automatycznie dostają prośbę o opinię w Google.",
+    "profitTextNoSage": "Zobacz zysk z każdego miejsca i co przygotować na następne. Pliki sprzedaży gotowe dla Xero lub QuickBooks.",
+    "profitTextSent": "Zobacz zysk z każdego miejsca i co przygotować na następne. Sprzedaż trafia automatycznie do Xero lub QuickBooks, a dla Sage są gotowe pliki.",
+    "profitTextSentNoSage": "Zobacz zysk z każdego miejsca i co przygotować na następne. Sprzedaż trafia automatycznie do Xero lub QuickBooks."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} few {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} many {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.} other {🎁 Twój #-miesięczny bezpłatny okres próbny obejmuje wszystko.}}",

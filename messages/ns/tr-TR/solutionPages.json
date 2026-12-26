@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Food truck ön sipariş sistemi",
     "onlineOrdering": "Food truck’lar için online sipariş",
-    "kds": "Food truck’lar için mutfak ekranı sistemi"
+    "kds": "Food truck’lar için mutfak ekranı sistemi",
+    "loyalty": "Food truck’lar için sadakat kartları"
   },
   "links": {
     "preOrder": "ön sipariş ve gel al",
     "onlineOrdering": "kendi online sipariş sayfanız",
-    "kds": "mutfak ekranı sistemi"
+    "kds": "mutfak ekranı sistemi",
+    "loyalty": "sadakat kartları"
   },
   "pricing": {
     "noMonthly": "{plan} paketinde aylık ücret yok (online siparişlerde {fee}).",
@@ -80,5 +82,29 @@
       "terminal": "Yerinde ödemeler için mevcut POS cihazınızı kullanmaya devam edin: HatchGrab bir yazarkasa değildir"
     },
     "cta": "Menünüzün fotoğrafını yükleyin, mutfak ekranınızı 60 saniyeden kısa sürede görün."
+  },
+  "loyalty": {
+    "intro": "Müdavimlerinize geri gelmeleri için bir neden verin. Kendiliğinden dolan dijital bir sadakat kartı: müşteriler her ziyarette bir damga toplar ve seçtiğiniz ödülü kazanır; uygulama, hesap veya kâğıt kart gerekmez.",
+    "howTitle": "Nasıl çalışır",
+    "how": {
+      "switchOn": "Sadakat kartını açın ve ödülü seçin; örneğin ücretsiz bir ürün veya indirim.",
+      "order": "Müşteriler her zamanki gibi e-postalarıyla sipariş verir. Siparişi teslim aldıklarında ziyaret başına bir damga kazanırlar.",
+      "full": "Kart dolduğunda ödül, bir sonraki siparişlerinde ödeme adımında onları bekler.",
+      "walkUp": "Siparişe e-posta adreslerini veya telefon numaralarını eklediğinizde yerinde sipariş veren müşteriler de damga toplar."
+    },
+    "controlTitle": "Neleri siz belirlersiniz",
+    "control": {
+      "stamps": "Bir ödül için kaç damga gerektiği",
+      "reward": "Ödül: ücretsiz bir ürün veya indirim",
+      "lasts": "Bir ödülün ne kadar süre geçerli olduğu",
+      "logo": "Kendi logonuzu gösteren damgalar"
+    },
+    "builtTitle": "Food truck’lar için tasarlandı",
+    "built": {
+      "automatic": "Food truck’ta ekstra bir şey yapmanıza gerek yok: damgalar otomatik eklenir",
+      "everywhere": "Kurulduğunuz her satış noktasında, pazarda ve festivalde çalışır",
+      "kitchen": "Ücretsiz ürünler mutfak ekranınızda görünür, böylece hiçbiri atlanmaz",
+      "dashboard": "Herhangi bir müşterinin kartını panelinizden görün ve düzeltin"
+    }
   }
 }

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp 自動回覆",
     "schedule_graphics": "社交媒體帖文——你的 Facebook 及 Instagram 出車時間表——隨時可發佈",
-    "event_types": "自訂活動類型及價錢"
+    "event_types": "自訂活動類型及價錢",
+    "loyalty": "獎賞卡",
+    "forecasting": "銷售預測及備料清單",
+    "accounting_connection": "連接 Xero 及 QuickBooks"
   },
   "money": {
     "unlimitedOrders": "網上訂單無上限，HatchGrab 收費 0%",

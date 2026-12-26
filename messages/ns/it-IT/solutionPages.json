@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistema di preordini per food truck",
     "onlineOrdering": "Ordini online per food truck",
-    "kds": "Monitor cucina (KDS) per food truck"
+    "kds": "Monitor cucina (KDS) per food truck",
+    "loyalty": "Carte fedeltà per food truck"
   },
   "links": {
     "preOrder": "preordini e click and collect",
     "onlineOrdering": "la tua pagina per gli ordini online",
-    "kds": "monitor cucina (KDS)"
+    "kds": "monitor cucina (KDS)",
+    "loyalty": "carte fedeltà"
   },
   "pricing": {
     "noMonthly": "Nessun canone mensile con {plan} ({fee} sugli ordini online).",
@@ -80,5 +82,29 @@
       "terminal": "Continua a usare il tuo POS per i pagamenti al banco: HatchGrab non è una cassa"
     },
     "cta": "Carica una foto del tuo menu e guarda il tuo monitor cucina in meno di 60 secondi."
+  },
+  "loyalty": {
+    "intro": "Dai ai tuoi clienti abituali un motivo per tornare. Una carta fedeltà digitale che si riempie da sola: i clienti ricevono un timbro a ogni visita e guadagnano un premio a tua scelta, senza app, account o carte di carta.",
+    "howTitle": "Come funziona",
+    "how": {
+      "switchOn": "Attiva la carta fedeltà e scegli il premio, ad esempio un piatto gratis o uno sconto.",
+      "order": "I clienti ordinano con la loro email come sempre. Ricevono un timbro per visita al momento del ritiro.",
+      "full": "Quando la carta è completa, al pagamento del loro ordine successivo il premio li aspetta.",
+      "walkUp": "Anche i clienti al banco raccolgono timbri, se aggiungi all’ordine la loro email o il loro numero di telefono."
+    },
+    "controlTitle": "Cosa decidi tu",
+    "control": {
+      "stamps": "Quanti timbri servono per un premio",
+      "reward": "Il premio: un piatto gratis o uno sconto",
+      "lasts": "Quanto dura un premio",
+      "logo": "Timbri con il tuo logo"
+    },
+    "builtTitle": "Pensato per i food truck",
+    "built": {
+      "automatic": "Niente da fare in più al banco: i timbri si aggiungono in automatico",
+      "everywhere": "Funziona in ogni postazione, mercato e festival in cui lavori",
+      "kitchen": "I piatti gratis compaiono sul monitor cucina, così non sfugge niente",
+      "dashboard": "Vedi e correggi la carta di qualsiasi cliente dalla tua dashboard"
+    }
   }
 }

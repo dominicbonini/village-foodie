@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Visa kita, ko jums reikia",
     "heading": "<o>Daugiau nei</o> tik užsakymai internetu.",
-    "line": "Atsargos, renginiai, darbuotojai ir dokumentai – viskas vienoje vietoje.",
+    "line": "Lojalumas, prognozės, apskaita, atsargos ir dokumentai – viskas vienoje vietoje.",
     "stockTitle": "Atsargų valdymas",
     "stockText": "Nustatykite kiekį. Kai patiekalas išparduodamas, klientai jo nebegali užsisakyti.",
     "dealsTitle": "Rinkiniai ir priedai",
@@ -134,14 +134,18 @@
     "eventsText": "Nustatykite savo kainas festivaliams. Privatiems renginiams suteikite atskirą užsakymų nuorodą ir QR kodą.",
     "printingTitle": "Virtuvės kvitų spausdinimas",
     "printingText": "Spausdinkite užsakymus savo Bluetooth ar laidiniu spausdintuvu.",
-    "staffText": "Kiekvienas gauna savo prisijungimą. Visi ekranai lieka sinchronizuoti.",
-    "profitTitle": "Pelnas ir ataskaitos",
-    "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje. Ataskaitos paruoštos jūsų buhalteriui.",
-    "importsTitle": "Automatinis tvarkaraščio importas",
-    "importsText": "Datos jūsų svetainėje? Jas surandame ir importuojame, kad nereikėtų jų vesti dukart. Jums tereikia patvirtinti.",
+    "profitTitle": "Pelnas, prognozės ir apskaita",
+    "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimų failai paruošti Xero, QuickBooks ar Sage.",
     "certificatesTitle": "Sertifikatai ir priminimai",
     "certificatesText": "Laikykite sertifikatus vienoje vietoje. Gaukite priminimus prieš jiems nustojant galioti ir vienu palietimu siųskite juos festivalių organizatoriams.",
-    "link": "Peržiūrėkite visas funkcijas →"
+    "link": "Peržiūrėkite visas funkcijas →",
+    "loyaltyTitle": "Lojalumo kortelės",
+    "loyaltyText": "Klientai už kiekvieną apsilankymą gauna antspaudą ir užsidirba dovaną. Jokių programėlių ar popierinių kortelių.",
+    "reviewsTitle": "Google atsiliepimai",
+    "reviewsText": "Atsiėmę užsakymą klientai automatiškai paprašomi palikti Google atsiliepimą.",
+    "profitTextNoSage": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimų failai paruošti Xero ar QuickBooks.",
+    "profitTextSent": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimai automatiškai siunčiami į Xero ar QuickBooks, o Sage – failais.",
+    "profitTextSentNoSage": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimai automatiškai siunčiami į Xero ar QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",

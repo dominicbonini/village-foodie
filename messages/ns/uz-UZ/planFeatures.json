@@ -100,10 +100,25 @@
       "name": "Mijozlar uchun ekran"
     },
     "loyalty_stamp_cards": {
-      "name": "Raqamli sodiqlik kartalari"
+      "name": "Sodiqlik kartalari"
     },
     "delivery": {
       "name": "Yetkazib berish buyurtmalari"
+    },
+    "sales_forecasts": {
+      "name": "Savdo prognozlari va tayyorgarlik roʻyxatlari"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks va Sage uchun buxgalteriya fayllari"
+    },
+    "accounting_files": {
+      "name": "Xero va QuickBooks uchun buxgalteriya fayllari"
+    },
+    "accounting_connection": {
+      "name": "Xero va QuickBooks bilan ulanish"
+    },
+    "google_review_requests": {
+      "name": "Google sharhi soʻrovlari"
     }
   },
   "cardRegionOnline": "standart {region}",

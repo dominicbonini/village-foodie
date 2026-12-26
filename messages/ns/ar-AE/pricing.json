@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "ردود WhatsApp التلقائية",
     "schedule_graphics": "منشورات وسائل التواصل الاجتماعي: جدول مواقعك على Facebook وInstagram، جاهز للنشر",
-    "event_types": "أنواع فعاليات وأسعار مخصّصة"
+    "event_types": "أنواع فعاليات وأسعار مخصّصة",
+    "loyalty": "بطاقات الولاء",
+    "forecasting": "توقعات المبيعات وقوائم التحضير",
+    "accounting_connection": "الربط مع Xero وQuickBooks"
   },
   "money": {
     "unlimitedOrders": "طلبات غير محدودة عبر الإنترنت، ورسوم HatchGrab بنسبة 0%",

@@ -936,7 +936,9 @@
       "schedule_import": "Llenamos tu agenda automáticamente — desde tu web o desde una foto que ya publicas en Facebook. Tú solo revisas y confirmas.",
       "whatsapp_auto_replies": "Respuestas automáticas de WhatsApp a las consultas sobre tu menú y tu agenda.",
       "documents_reminders": "Guarda tus certificados en un solo lugar, como higiene alimentaria, seguro y seguridad del gas. Te avisamos antes de que venza algo y puedes enviarlos al organizador de un evento o mercado con un toque.",
-      "accountant_reports": "Ventas, impuestos y reembolsos de cualquier mes, trimestre o año fiscal, listos para descargar para tu contador."
+      "accountant_reports": "Ventas, impuestos y reembolsos de cualquier mes, trimestre o año fiscal, listos para descargar para tu contador.",
+      "sales_forecasts": "Descubre cuántos pedidos y qué platillos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+      "google_review_requests": "Cuando recogen su pedido, un email automático les pide a los clientes que te califiquen en Google. A cada cliente se le pide como máximo una vez cada 60 días."
     }
   },
   "compare": {
@@ -1139,13 +1141,16 @@
       "pastePlaceholder": "Pega aquí tu menú: platillos y precios"
     },
     "more": {
-      "line": "Stock, eventos, equipo y papeleo, todo en un solo lugar.",
+      "line": "Fidelización, previsiones, contabilidad, stock y papeleo, todo en un solo lugar.",
       "dealsTitle": "Combos y extras",
       "dealsText": "Agrupa platillos en combos y ofrece extras al pagar.",
-      "profitTitle": "Ganancias y reportes",
-      "profitText": "Mira cuánto ganaste en cada ubicación. Reportes listos para tu contador.",
+      "profitTitle": "Ganancias, previsiones y contabilidad",
+      "profitText": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
       "stockText": "Fija una cantidad. Cuando un platillo se agota, ya no se puede pedir.",
-      "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que venzan y puedes enviarlos a los organizadores de festivales con un toque."
+      "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que venzan y puedes enviarlos a los organizadores de festivales con un toque.",
+      "profitTextNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+      "profitTextSent": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+      "profitTextSentNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks."
     }
   },
   "emailOperator": {
@@ -1344,6 +1349,20 @@
         "terminal": "Sigue usando tu terminal para cobrar en ventanilla: HatchGrab no es un punto de venta"
       },
       "cta": "Sube una foto de tu menú y mira tu pantalla de cocina en menos de 60 segundos."
+    },
+    "loyalty": {
+      "intro": "Dales a tus clientes frecuentes un motivo para volver. Una tarjeta de fidelidad digital que se llena sola: suman un sello en cada visita y obtienen el premio que tú elijas, sin app, cuenta ni tarjeta de papel.",
+      "how": {
+        "switchOn": "Activa la tarjeta de fidelidad y elige el premio, como un platillo gratis o un descuento.",
+        "walkUp": "Los clientes de ventanilla también suman sellos cuando agregas su email o teléfono al pedido."
+      },
+      "control": {
+        "reward": "El premio: un platillo gratis o un descuento"
+      },
+      "built": {
+        "automatic": "Nada extra que hacer en la ventanilla: los sellos se agregan solos",
+        "kitchen": "Los platillos gratis aparecen en tu pantalla de cocina, para que no se te pase nada"
+      }
     }
   },
   "demoExpiryReminder": {

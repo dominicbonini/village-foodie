@@ -60,7 +60,8 @@
     "printing": "Skriva ut köksbongar från apparna för iPad och Android",
     "whatsappGraphics": "Använda automatiska svar på WhatsApp och schemagrafik för sociala medier",
     "whatsapp": "Använda automatiska svar på WhatsApp",
-    "graphics": "Använda schemagrafik för sociala medier"
+    "graphics": "Använda schemagrafik för sociala medier",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Vilket abonnemang som är billigast: {bands}.",

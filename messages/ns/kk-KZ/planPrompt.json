@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Жинақтау карталары",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Сату болжамдары"
+    },
+    "accounting_connection": {
+      "name": "Xero және QuickBooks байланысы"
     }
   }
 }

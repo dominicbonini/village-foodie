@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Forudbestilling til foodtrucks",
     "onlineOrdering": "Onlinebestilling til foodtrucks",
-    "kds": "Køkkenskærm til foodtrucks"
+    "kds": "Køkkenskærm til foodtrucks",
+    "loyalty": "Loyalitetskort til foodtrucks"
   },
   "links": {
     "preOrder": "forudbestilling og click and collect",
     "onlineOrdering": "din egen bestillingsside online",
-    "kds": "køkkenskærm (KDS)"
+    "kds": "køkkenskærm (KDS)",
+    "loyalty": "loyalitetskort"
   },
   "pricing": {
     "noMonthly": "Intet månedsgebyr på {plan} ({fee} på onlinebestillinger).",
@@ -80,5 +82,29 @@
       "terminal": "Behold din nuværende kortterminal til betalinger ved vognen: HatchGrab er ikke et kassesystem"
     },
     "cta": "Upload et foto af dit menukort, og se din køkkenskærm på under 60 sekunder."
+  },
+  "loyalty": {
+    "intro": "Giv dine stamkunder en grund til at komme igen. Et digitalt loyalitetskort, der fylder sig selv: Kunderne får et stempel ved hvert besøg og optjener en belønning, du selv vælger – uden app, konto eller papirkort.",
+    "howTitle": "Sådan virker det",
+    "how": {
+      "switchOn": "Slå loyalitetskortet til, og vælg belønningen, fx en gratis ret eller rabat.",
+      "order": "Kunderne bestiller med deres e-mail som normalt. De får ét stempel pr. besøg, når de henter.",
+      "full": "Når kortet er fuldt, venter belønningen ved betalingen på deres næste bestilling.",
+      "walkUp": "Kunder, der bestiller ved vognen, samler også stempler, når du tilføjer deres e-mail eller telefonnummer til bestillingen."
+    },
+    "controlTitle": "Det bestemmer du",
+    "control": {
+      "stamps": "Hvor mange stempler en belønning kræver",
+      "reward": "Belønningen: en gratis ret eller rabat",
+      "lasts": "Hvor længe en belønning gælder",
+      "logo": "Stempler med dit eget logo"
+    },
+    "builtTitle": "Bygget til foodtrucks",
+    "built": {
+      "automatic": "Intet ekstra at gøre i lugen: Stemplerne tilføjes automatisk",
+      "everywhere": "Virker på alle stadepladser, markeder og festivaler, du står på",
+      "kitchen": "Gratis retter vises på din køkkenskærm, så intet bliver glemt",
+      "dashboard": "Se og ret enhver kundes kort fra din oversigt"
+    }
   }
 }

@@ -44,5 +44,9 @@
     "titleNoCountry": "Kuchyňská obrazovka (KDS) pro food trucky | HatchGrab",
     "description": "Jedna kuchyňská obrazovka pro food trucky: online předobjednávky i objednávky na místě, v prohlížeči či v aplikacích pro iPad a Android. Zkuste zdarma.",
     "descriptionWeb": "Jedna kuchyňská obrazovka pro online předobjednávky i objednávky na místě, v jakémkoli prohlížeči. Vytvořeno pro food trucky. Vyzkoušejte zdarma."
+  },
+  "loyalty": {
+    "title": "Věrnostní karty pro food trucky | HatchGrab",
+    "description": "Digitální věrnostní karta pro food truck. Zákazníci sbírají razítka přes e-mail či telefon a získají vámi zvolenou odměnu. Bez aplikace i papíru."
   }
 }

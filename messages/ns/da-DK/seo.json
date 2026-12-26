@@ -44,5 +44,9 @@
     "titleNoCountry": "Køkkenskærm (KDS) til foodtrucks | HatchGrab",
     "description": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i en browser eller i apps til iPad og Android. Bygget til foodtrucks. Prøv gratis.",
     "descriptionWeb": "Én køkkenskærm til forudbestillinger online og bestillinger ved vognen, i enhver webbrowser. Bygget til foodtrucks. Prøv gratis."
+  },
+  "loyalty": {
+    "title": "Loyalitetskort til foodtrucks | HatchGrab",
+    "description": "Digitalt loyalitetskort til foodtrucks. Kunder samler stempler med e-mail eller telefon og får en belønning, du vælger. Ingen app eller papirkort."
   }
 }

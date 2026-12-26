@@ -100,10 +100,25 @@
       "name": "客人顯示屏"
     },
     "loyalty_stamp_cards": {
-      "name": "電子會員獎賞卡"
+      "name": "獎賞卡"
     },
     "delivery": {
       "name": "送遞訂單"
+    },
+    "sales_forecasts": {
+      "name": "銷售預測及備料清單"
+    },
+    "accounting_files_sage": {
+      "name": "Xero、QuickBooks 及 Sage 會計檔案"
+    },
+    "accounting_files": {
+      "name": "Xero 及 QuickBooks 會計檔案"
+    },
+    "accounting_connection": {
+      "name": "連接 Xero 及 QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Google 評價邀請"
     }
   },
   "cardRegionOnline": "標準{region}",

@@ -100,10 +100,25 @@
       "name": "Ecrã para os clientes"
     },
     "loyalty_stamp_cards": {
-      "name": "Cartões de fidelização digitais"
+      "name": "Cartões de fidelização"
     },
     "delivery": {
       "name": "Encomendas com entrega"
+    },
+    "sales_forecasts": {
+      "name": "Previsões de vendas e listas de preparação"
+    },
+    "accounting_files_sage": {
+      "name": "Ficheiros de contabilidade para Xero, QuickBooks e Sage"
+    },
+    "accounting_files": {
+      "name": "Ficheiros de contabilidade para Xero e QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Ligação a Xero e QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Pedidos de avaliação no Google"
     }
   },
   "cardRegionOnline": "{region} padrão",

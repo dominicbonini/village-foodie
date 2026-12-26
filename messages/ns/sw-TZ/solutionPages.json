@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Mfumo wa oda za mapema kwa food truck",
     "onlineOrdering": "Oda mtandaoni kwa food truck",
-    "kds": "Skrini ya jikoni (KDS) kwa food truck"
+    "kds": "Skrini ya jikoni (KDS) kwa food truck",
+    "loyalty": "Kadi za uaminifu kwa food truck"
   },
   "links": {
     "preOrder": "oda za mapema na agiza, kisha chukua",
     "onlineOrdering": "ukurasa wako wa oda mtandaoni",
-    "kds": "skrini ya jikoni (KDS)"
+    "kds": "skrini ya jikoni (KDS)",
+    "loyalty": "kadi za uaminifu"
   },
   "pricing": {
     "noMonthly": "Hakuna ada ya kila mwezi kwenye {plan} ({fee} kwa oda za mtandaoni).",
@@ -80,5 +82,29 @@
       "terminal": "Endelea kutumia mashine yako ya kadi kwa malipo ya papo hapo: HatchGrab si mashine ya kuuzia (POS)"
     },
     "cta": "Pakia picha ya menyu yako na uone skrini yako ya jikoni kwa chini ya sekunde 60."
+  },
+  "loyalty": {
+    "intro": "Wape wateja wako wa kudumu sababu ya kurudi. Kadi ya uaminifu ya kidijitali inayojijaza yenyewe: wateja hupata muhuri kila ziara na kujishindia zawadi unayochagua, bila programu, akaunti wala kadi ya karatasi.",
+    "howTitle": "Jinsi inavyofanya kazi",
+    "how": {
+      "switchOn": "Washa kadi ya uaminifu na uchague zawadi, kama mlo wa bure au punguzo la bei.",
+      "order": "Wateja huagiza kwa barua pepe yao kama kawaida. Hupata muhuri mmoja kwa kila ziara wanapochukua oda.",
+      "full": "Kadi ikijaa, zawadi inawasubiri wakati wa kulipa kwenye oda yao inayofuata.",
+      "walkUp": "Wateja wa papo hapo nao hukusanya mihuri unapoongeza barua pepe au namba yao ya simu kwenye oda."
+    },
+    "controlTitle": "Unachoamua wewe",
+    "control": {
+      "stamps": "Idadi ya mihuri inayohitajika kwa zawadi",
+      "reward": "Zawadi: mlo wa bure au punguzo la bei",
+      "lasts": "Muda ambao zawadi inadumu",
+      "logo": "Mihuri yenye nembo yako mwenyewe"
+    },
+    "builtTitle": "Imetengenezwa kwa food truck",
+    "built": {
+      "automatic": "Hakuna kazi ya ziada kwenye food truck: mihuri huongezwa kiotomatiki",
+      "everywhere": "Inafanya kazi kwenye kila eneo la kuuzia, soko na tamasha unalouzia",
+      "kitchen": "Milo ya bure huonekana kwenye skrini yako ya jikoni, hivyo hakuna kinachosahaulika",
+      "dashboard": "Ona na urekebishe kadi ya mteja yeyote kwenye dashibodi yako"
+    }
   }
 }

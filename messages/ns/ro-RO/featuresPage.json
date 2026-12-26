@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Răspunsuri automate la întrebările de pe WhatsApp despre meniu și program.",
     "messenger_instagram_replies": "La fel ca răspunsurile automate pe WhatsApp, pentru întrebările de pe Messenger și Instagram.",
     "sms_order_alerts": "Trimiteți automat un SMS clienților când comanda lor este gata.",
-    "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate — ștampilele se adună și recompensele se folosesc automat.",
-    "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă."
+    "loyalty_stamp_cards": "Un card de fidelitate digital pentru clienții dvs. O ștampilă pe vizită, o recompensă aleasă de dvs. și fără aplicație sau cont.",
+    "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă.",
+    "sales_forecasts": "Vedeți câte comenzi și ce preparate să așteptați la următoarele târguri, calculat din comenzile anterioare din aceeași locație și din aceeași zi a săptămânii.",
+    "accounting_files_sage": "Descărcați vânzările zilnice în formatul de import al programului dvs. de contabilitate.",
+    "accounting_files": "Descărcați vânzările zilnice în formatul de import al programului dvs. de contabilitate.",
+    "accounting_connection": "Vânzările zilnice sunt trimise automat în Xero sau QuickBooks în fiecare dimineață.",
+    "google_review_requests": "Un e-mail automatic după ridicarea comenzii le cere clienților o recenzie pe Google. Fiecare client este întrebat cel mult o dată la 60 de zile."
   },
   "metaTitle": "Planuri și funcții comparate — HatchGrab {country}"
 }

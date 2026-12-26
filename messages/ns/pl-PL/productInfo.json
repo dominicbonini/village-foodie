@@ -60,7 +60,8 @@
     "printing": "Drukować bony kuchenne z aplikacji na iPad i Android",
     "whatsapp": "Korzystać z automatycznych odpowiedzi WhatsApp",
     "whatsappGraphics": "Korzystać z automatycznych odpowiedzi WhatsApp i grafik z harmonogramem do mediów społecznościowych",
-    "graphics": "Korzystać z grafik z harmonogramem do mediów społecznościowych"
+    "graphics": "Korzystać z grafik z harmonogramem do mediów społecznościowych",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Który plan jest najtańszy: {bands}.",

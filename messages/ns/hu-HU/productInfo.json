@@ -60,7 +60,8 @@
     "printing": "Konyhai rendelésjegyeket nyomtat az iPad és Android alkalmazásokból",
     "whatsappGraphics": "WhatsApp automatikus válaszokat és közösségi médiás menetrend-grafikákat használ",
     "whatsapp": "WhatsApp automatikus válaszokat használ",
-    "graphics": "Közösségi médiás menetrend-grafikákat használ"
+    "graphics": "Közösségi médiás menetrend-grafikákat használ",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Melyik csomag a legolcsóbb: {bands}.",

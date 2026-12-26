@@ -60,7 +60,8 @@
     "printing": "להדפיס בונים למטבח מהאפליקציות ל-iPad ול-Android",
     "whatsappGraphics": "להשתמש במענה אוטומטי ב-WhatsApp ובגרפיקת לו״ז לרשתות חברתיות",
     "whatsapp": "להשתמש במענה אוטומטי ב-WhatsApp",
-    "graphics": "להשתמש בגרפיקת לו״ז לרשתות חברתיות"
+    "graphics": "להשתמש בגרפיקת לו״ז לרשתות חברתיות",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "איזה מסלול הכי זול: {bands}.",

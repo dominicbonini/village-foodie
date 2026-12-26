@@ -100,10 +100,25 @@
       "name": "Layar untuk pelanggan"
     },
     "loyalty_stamp_cards": {
-      "name": "Kartu loyalitas digital"
+      "name": "Kartu loyalitas"
     },
     "delivery": {
       "name": "Pesanan antar"
+    },
+    "sales_forecasts": {
+      "name": "Prakiraan penjualan & daftar persiapan"
+    },
+    "accounting_files_sage": {
+      "name": "File akuntansi untuk Xero, QuickBooks, dan Sage"
+    },
+    "accounting_files": {
+      "name": "File akuntansi untuk Xero dan QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Koneksi Xero & QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Permintaan ulasan Google"
     }
   },
   "cardRegionOnline": "{region} standar",

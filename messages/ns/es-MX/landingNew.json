@@ -46,12 +46,15 @@
     "pastePlaceholder": "Pega aquí tu menú: platillos y precios"
   },
   "more": {
-    "line": "Stock, eventos, equipo y papeleo, todo en un solo lugar.",
+    "line": "Fidelización, previsiones, contabilidad, stock y papeleo, todo en un solo lugar.",
     "dealsTitle": "Combos y extras",
     "dealsText": "Agrupa platillos en combos y ofrece extras al pagar.",
-    "profitTitle": "Ganancias y reportes",
-    "profitText": "Mira cuánto ganaste en cada ubicación. Reportes listos para tu contador.",
+    "profitTitle": "Ganancias, previsiones y contabilidad",
+    "profitText": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
     "stockText": "Fija una cantidad. Cuando un platillo se agota, ya no se puede pedir.",
-    "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que venzan y puedes enviarlos a los organizadores de festivales con un toque."
+    "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que venzan y puedes enviarlos a los organizadores de festivales con un toque.",
+    "profitTextNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+    "profitTextSent": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+    "profitTextSentNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks."
   }
 }

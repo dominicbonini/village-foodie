@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Pesanan dalam talian",
     "kds": "Skrin dapur (KDS)",
     "productInfo": "Maklumat produk",
-    "guides": "Panduan"
+    "guides": "Panduan",
+    "loyalty": "Kad kesetiaan"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Paparan untuk pelanggan"
       },
       "loyalty_stamp_cards": {
-        "name": "Kad kesetiaan digital"
+        "name": "Kad kesetiaan"
       },
       "delivery": {
         "name": "Pesanan penghantaran"
+      },
+      "sales_forecasts": {
+        "name": "Ramalan jualan & senarai penyediaan"
+      },
+      "accounting_files_sage": {
+        "name": "Fail perakaunan untuk Xero, QuickBooks dan Sage"
+      },
+      "accounting_files": {
+        "name": "Fail perakaunan untuk Xero dan QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Sambungan Xero & QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Permintaan ulasan Google"
       }
     },
     "cardRegionOnline": "{region} standard",
@@ -6873,6 +6889,12 @@
       "loyalty": {
         "name": "Kad kesetiaan",
         "many": "no"
+      },
+      "forecasting": {
+        "name": "Ramalan jualan"
+      },
+      "accounting_connection": {
+        "name": "Sambungan Xero & QuickBooks"
       }
     }
   },
@@ -6913,7 +6935,10 @@
     "added": {
       "whatsapp_replies": "Balasan automatik WhatsApp",
       "schedule_graphics": "Hantaran media sosial — jadual Facebook dan Instagram anda — sedia untuk disiarkan",
-      "event_types": "Jenis acara & harga tersuai"
+      "event_types": "Jenis acara & harga tersuai",
+      "loyalty": "Kad kesetiaan",
+      "forecasting": "Ramalan jualan & senarai penyediaan",
+      "accounting_connection": "Sambungan Xero & QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Pesanan dalam talian tanpa had, yuran HatchGrab 0%",
@@ -7013,8 +7038,13 @@
       "whatsapp_auto_replies": "Balas pertanyaan WhatsApp tentang menu dan jadual anda secara automatik.",
       "messenger_instagram_replies": "Sama seperti balasan automatik WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
       "sms_order_alerts": "Hantar SMS kepada pelanggan secara automatik apabila pesanan mereka siap.",
-      "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad kesetiaan digital — cop kesetiaan dikumpul dan ganjaran ditebus secara automatik.",
-      "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum."
+      "loyalty_stamp_cards": "Kad kesetiaan digital untuk pelanggan anda. Satu cop setiap lawatan, ganjaran pilihan anda, dan tidak perlu aplikasi atau akaun.",
+      "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum.",
+      "sales_forecasts": "Lihat berapa banyak pesanan dan hidangan apa yang dijangka di pasar anda yang seterusnya, dikira daripada pesanan lalu anda di tapak niaga yang sama dan pada hari yang sama dalam minggu.",
+      "accounting_files_sage": "Muat turun jualan harian anda dalam format import perisian perakaunan anda sendiri.",
+      "accounting_files": "Muat turun jualan harian anda dalam format import perisian perakaunan anda sendiri.",
+      "accounting_connection": "Jualan harian anda dihantar ke Xero atau QuickBooks secara automatik setiap pagi.",
+      "google_review_requests": "E-mel automatik selepas pengambilan meminta pelanggan mengulas anda di Google. Setiap pelanggan diminta paling banyak sekali setiap 60 hari."
     },
     "metaTitle": "Perbandingan pelan & ciri — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Semua keperluan lain anda",
       "heading": "<o>Lebih daripada</o> sekadar pesanan dalam talian.",
-      "line": "Stok, acara, kakitangan dan dokumen, semuanya di satu tempat.",
+      "line": "Kesetiaan, ramalan, perakaunan, stok dan dokumen, semuanya di satu tempat.",
       "stockTitle": "Kawalan stok",
       "stockText": "Tetapkan jumlah. Sebaik hidangan habis dijual, pelanggan tidak boleh memesannya.",
       "dealsTitle": "Set kombo & tambahan",
@@ -8319,14 +8349,18 @@
       "eventsText": "Tetapkan harga sendiri untuk festival. Beri acara peribadi pautan pesanan dan kod QR tersendiri.",
       "printingTitle": "Cetakan tiket dapur",
       "printingText": "Cetak pesanan ke pencetak Bluetooth atau berwayar anda sendiri.",
-      "staffText": "Setiap orang mendapat log masuk sendiri. Setiap skrin sentiasa diselaraskan.",
-      "profitTitle": "Keuntungan & laporan",
-      "profitText": "Lihat pendapatan anda di setiap tapak niaga. Laporan sedia untuk akauntan anda.",
-      "importsTitle": "Import jadual automatik",
-      "importsText": "Tarikh ada di laman web anda? Kami cari dan import, jadi anda tidak perlu menaipnya dua kali. Anda hanya perlu meluluskan.",
+      "profitTitle": "Keuntungan, ramalan & perakaunan",
+      "profitText": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Fail jualan sedia untuk Xero, QuickBooks atau Sage.",
       "certificatesTitle": "Sijil & peringatan",
       "certificatesText": "Simpan semua sijil anda di satu tempat. Terima peringatan sebelum tamat tempoh, dan hantar kepada penganjur festival dengan satu ketikan.",
-      "link": "Terokai semua ciri →"
+      "link": "Terokai semua ciri →",
+      "loyaltyTitle": "Kad kesetiaan",
+      "loyaltyText": "Pelanggan mengumpul cop setiap lawatan dan memperoleh ganjaran. Tanpa aplikasi atau kad kertas.",
+      "reviewsTitle": "Ulasan Google",
+      "reviewsText": "Pelanggan diminta memberi ulasan Google secara automatik selepas mengambil pesanan.",
+      "profitTextNoSage": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Fail jualan sedia untuk Xero atau QuickBooks.",
+      "profitTextSent": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Jualan dihantar ke Xero atau QuickBooks secara automatik, atau fail untuk Sage.",
+      "profitTextSentNoSage": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Jualan dihantar ke Xero atau QuickBooks secara automatik."
     },
     "features": {
       "trialNote": "{months, plural, other {🎁 Percubaan percuma # bulan anda merangkumi semua ciri.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Sistem Paparan Dapur (KDS) Food Truck | HatchGrab",
       "description": "Satu skrin dapur untuk pra-pesanan dalam talian dan pesanan walk-in, dalam pelayar atau aplikasi iPad dan Android. Untuk food truck. Cuba percuma.",
       "descriptionWeb": "Satu skrin dapur untuk pra-pesanan dalam talian dan pesanan walk-in, dalam mana-mana pelayar web. Dibina untuk food truck. Cuba percuma."
+    },
+    "loyalty": {
+      "title": "Kad Kesetiaan untuk Food Truck | HatchGrab",
+      "description": "Kad kesetiaan digital untuk food truck anda. Pelanggan mengumpul cop dengan e-mel atau nombor telefon dan mendapat ganjaran pilihan anda. Tanpa aplikasi."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
       "whatsappGraphics": "Guna balasan automatik WhatsApp dan grafik jadual untuk media sosial",
       "whatsapp": "Guna balasan automatik WhatsApp",
-      "graphics": "Guna grafik jadual untuk media sosial"
+      "graphics": "Guna grafik jadual untuk media sosial",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Pelan paling jimat: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistem pre-order food truck",
       "onlineOrdering": "Pesanan dalam talian untuk food truck",
-      "kds": "Sistem paparan dapur untuk food truck"
+      "kds": "Sistem paparan dapur untuk food truck",
+      "loyalty": "Kad kesetiaan untuk food truck"
     },
     "links": {
       "preOrder": "pra-pesanan serta pesan dan ambil sendiri",
       "onlineOrdering": "halaman pesanan dalam talian anda sendiri",
-      "kds": "sistem paparan dapur (KDS)"
+      "kds": "sistem paparan dapur (KDS)",
+      "loyalty": "kad kesetiaan"
     },
     "pricing": {
       "noMonthly": "Tiada yuran bulanan pada {plan} ({fee} untuk pesanan dalam talian).",
@@ -8742,6 +8783,30 @@
         "terminal": "Terus guna terminal kad sedia ada untuk bayaran walk-in: HatchGrab bukan sistem POS"
       },
       "cta": "Muat naik gambar menu anda dan lihat skrin dapur anda dalam masa kurang 60 saat."
+    },
+    "loyalty": {
+      "intro": "Beri pelanggan tetap anda sebab untuk kembali. Kad kesetiaan digital yang terisi sendiri: pelanggan mengumpul cop setiap lawatan dan memperoleh ganjaran pilihan anda, tanpa aplikasi, akaun atau kad kertas.",
+      "howTitle": "Cara ia berfungsi",
+      "how": {
+        "switchOn": "Hidupkan kad kesetiaan dan pilih ganjaran, seperti hidangan percuma atau potongan harga.",
+        "order": "Pelanggan memesan dengan e-mel mereka seperti biasa. Mereka mendapat satu cop setiap lawatan apabila mengambil pesanan.",
+        "full": "Apabila kad penuh, ganjaran menanti semasa pembayaran pada pesanan seterusnya.",
+        "walkUp": "Pelanggan walk-in juga mengumpul cop apabila anda menambah e-mel atau nombor telefon mereka pada pesanan."
+      },
+      "controlTitle": "Apa yang anda kawal",
+      "control": {
+        "stamps": "Berapa cop yang diperlukan untuk ganjaran",
+        "reward": "Ganjaran: hidangan percuma atau potongan harga",
+        "lasts": "Berapa lama ganjaran sah",
+        "logo": "Cop yang memaparkan logo anda sendiri"
+      },
+      "builtTitle": "Dibina untuk food truck",
+      "built": {
+        "automatic": "Tiada kerja tambahan di kaunter: cop ditambah secara automatik",
+        "everywhere": "Berfungsi di setiap tapak niaga, pasar dan festival tempat anda berniaga",
+        "kitchen": "Hidangan percuma dipaparkan di skrin dapur anda, jadi tiada yang terlepas",
+        "dashboard": "Lihat dan betulkan kad mana-mana pelanggan dari papan pemuka anda"
+      }
     }
   },
   "regularPitches": {

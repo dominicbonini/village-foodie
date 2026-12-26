@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Food truck üçün əvvəlcədən sifariş sistemi",
     "onlineOrdering": "Food truck üçün onlayn sifariş",
-    "kds": "Food truck üçün mətbəx ekranı sistemi"
+    "kds": "Food truck üçün mətbəx ekranı sistemi",
+    "loyalty": "Food truck üçün loyallıq kartları"
   },
   "links": {
     "preOrder": "əvvəlcədən sifariş və götürmə",
     "onlineOrdering": "öz onlayn sifariş səhifəniz",
-    "kds": "mətbəx ekranı sistemi"
+    "kds": "mətbəx ekranı sistemi",
+    "loyalty": "loyallıq kartları"
   },
   "pricing": {
     "noMonthly": "{plan} planında aylıq ödəniş yoxdur (onlayn sifarişlərdə {fee}).",
@@ -80,5 +82,29 @@
       "terminal": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin: HatchGrab kassa deyil"
     },
     "cta": "Menyunuzun şəklini yükləyin və mətbəx ekranınızı 60 saniyədən az vaxtda görün."
+  },
+  "loyalty": {
+    "intro": "Daimi müştərilərinizə geri qayıtmaq üçün səbəb verin. Özü dolan rəqəmsal loyallıq kartı: müştərilər hər ziyarətdə möhür toplayır və seçdiyiniz mükafatı qazanır — tətbiq, hesab və ya kağız kart olmadan.",
+    "howTitle": "Necə işləyir",
+    "how": {
+      "switchOn": "Loyallıq kartını aktivləşdirin və mükafatı seçin, məsələn, pulsuz yemək və ya endirim.",
+      "order": "Müştərilər həmişəki kimi e-poçtları ilə sifariş verir. Sifarişi götürəndə hər ziyarətə bir möhür alırlar.",
+      "full": "Kart dolanda mükafat növbəti sifariş zamanı onları gözləyir.",
+      "walkUp": "Yerində sifariş verən müştərilər də möhür toplayır — sadəcə sifarişə onların e-poçtunu və ya telefon nömrəsini əlavə edin."
+    },
+    "controlTitle": "Nələri siz təyin edirsiniz",
+    "control": {
+      "stamps": "Mükafat üçün neçə möhür lazımdır",
+      "reward": "Mükafat: pulsuz yemək və ya endirim",
+      "lasts": "Mükafatın etibarlılıq müddəti",
+      "logo": "Öz loqonuzla möhürlər"
+    },
+    "builtTitle": "Food truck üçün hazırlanıb",
+    "built": {
+      "automatic": "Pəncərədə əlavə iş yoxdur: möhürlər avtomatik əlavə olunur",
+      "everywhere": "Satış etdiyiniz hər ticarət yerində, bazarda və festivalda işləyir",
+      "kitchen": "Pulsuz yeməklər mətbəx ekranında görünür, heç nə unudulmur",
+      "dashboard": "İstənilən müştərinin kartını sifarişlər panelinizdən görün və düzəldin"
+    }
   }
 }

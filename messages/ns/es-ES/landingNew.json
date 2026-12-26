@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Todo lo demás que necesitas",
     "heading": "<o>Mucho más que</o> pedidos online.",
-    "line": "Stock, eventos, equipo y papeleo, todo en un mismo sitio.",
+    "line": "Fidelización, previsiones, contabilidad, stock y papeleo, todo en un mismo sitio.",
     "stockTitle": "Control de stock",
     "stockText": "Fija una cantidad. Cuando un plato se agota, ya no se puede pedir.",
     "dealsTitle": "Menús y extras",
@@ -134,14 +134,18 @@
     "eventsText": "Pon tus propios precios en los festivales. Cada evento privado tiene su propio enlace de pedidos y código QR.",
     "printingTitle": "Impresión de comandas",
     "printingText": "Imprime los pedidos en tu propia impresora Bluetooth o con cable.",
-    "staffText": "Cada persona tiene su propio acceso. Todas las pantallas, siempre sincronizadas.",
-    "profitTitle": "Beneficios e informes",
-    "profitText": "Mira cuánto has ganado en cada ubicación. Informes listos para tu gestor.",
-    "importsTitle": "Importación automática de la agenda",
-    "importsText": "¿Tienes las fechas en tu web? Las encontramos y las importamos para que no las escribas dos veces. Tú solo las confirmas.",
+    "profitTitle": "Beneficios, previsiones y contabilidad",
+    "profitText": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
     "certificatesTitle": "Certificados y recordatorios",
     "certificatesText": "Guarda tus certificados en un solo lugar. Te avisamos antes de que caduquen y puedes enviarlos a los organizadores de festivales con un toque.",
-    "link": "Ver todas las funciones →"
+    "link": "Ver todas las funciones →",
+    "loyaltyTitle": "Tarjetas de fidelidad",
+    "loyaltyText": "Tus clientes suman un sello en cada visita y consiguen un premio. Sin app ni tarjetas de papel.",
+    "reviewsTitle": "Reseñas en Google",
+    "reviewsText": "Al recoger su pedido, los clientes reciben automáticamente una petición de reseña en Google.",
+    "profitTextNoSage": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+    "profitTextSent": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+    "profitTextSentNoSage": "Mira cuánto has ganado en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Tu prueba gratis de {months, plural, one {# mes} other {# meses}} lo incluye todo.",

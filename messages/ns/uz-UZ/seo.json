@@ -44,5 +44,9 @@
     "titleNoCountry": "Fudtrak uchun oshxona ekrani (KDS) | HatchGrab",
     "description": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalar uchun bitta oshxona ekrani — brauzerda yoki iPad va Android ilovalarida. Bepul sinab koʻring.",
     "descriptionWeb": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalar uchun bitta oshxona ekrani — istalgan brauzerda. Fudtraklar uchun. Bepul sinab koʻring."
+  },
+  "loyalty": {
+    "title": "Fudtraklar uchun sodiqlik kartalari | HatchGrab",
+    "description": "Fudtrakingiz uchun raqamli sodiqlik kartasi. Mijozlar e-pochta yoki telefon raqami bilan muhr yigʻib, siz tanlagan mukofotni oladi. Ilova kerak emas."
   }
 }

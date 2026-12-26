@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Semua keperluan lain anda",
     "heading": "<o>Lebih daripada</o> sekadar pesanan dalam talian.",
-    "line": "Stok, acara, kakitangan dan dokumen, semuanya di satu tempat.",
+    "line": "Kesetiaan, ramalan, perakaunan, stok dan dokumen, semuanya di satu tempat.",
     "stockTitle": "Kawalan stok",
     "stockText": "Tetapkan jumlah. Sebaik hidangan habis dijual, pelanggan tidak boleh memesannya.",
     "dealsTitle": "Set kombo & tambahan",
@@ -134,14 +134,18 @@
     "eventsText": "Tetapkan harga sendiri untuk festival. Beri acara peribadi pautan pesanan dan kod QR tersendiri.",
     "printingTitle": "Cetakan tiket dapur",
     "printingText": "Cetak pesanan ke pencetak Bluetooth atau berwayar anda sendiri.",
-    "staffText": "Setiap orang mendapat log masuk sendiri. Setiap skrin sentiasa diselaraskan.",
-    "profitTitle": "Keuntungan & laporan",
-    "profitText": "Lihat pendapatan anda di setiap tapak niaga. Laporan sedia untuk akauntan anda.",
-    "importsTitle": "Import jadual automatik",
-    "importsText": "Tarikh ada di laman web anda? Kami cari dan import, jadi anda tidak perlu menaipnya dua kali. Anda hanya perlu meluluskan.",
+    "profitTitle": "Keuntungan, ramalan & perakaunan",
+    "profitText": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Fail jualan sedia untuk Xero, QuickBooks atau Sage.",
     "certificatesTitle": "Sijil & peringatan",
     "certificatesText": "Simpan semua sijil anda di satu tempat. Terima peringatan sebelum tamat tempoh, dan hantar kepada penganjur festival dengan satu ketikan.",
-    "link": "Terokai semua ciri →"
+    "link": "Terokai semua ciri →",
+    "loyaltyTitle": "Kad kesetiaan",
+    "loyaltyText": "Pelanggan mengumpul cop setiap lawatan dan memperoleh ganjaran. Tanpa aplikasi atau kad kertas.",
+    "reviewsTitle": "Ulasan Google",
+    "reviewsText": "Pelanggan diminta memberi ulasan Google secara automatik selepas mengambil pesanan.",
+    "profitTextNoSage": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Fail jualan sedia untuk Xero atau QuickBooks.",
+    "profitTextSent": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Jualan dihantar ke Xero atau QuickBooks secara automatik, atau fail untuk Sage.",
+    "profitTextSentNoSage": "Lihat pendapatan anda di setiap tapak niaga dan apa yang perlu disediakan untuk seterusnya. Jualan dihantar ke Xero atau QuickBooks secara automatik."
   },
   "features": {
     "trialNote": "{months, plural, other {🎁 Percubaan percuma # bulan anda merangkumi semua ciri.}}",

@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sustav za prednarudžbe za food truck",
     "onlineOrdering": "Online narudžbe za food truckove",
-    "kds": "Kuhinjski zaslon (KDS) za food truckove"
+    "kds": "Kuhinjski zaslon (KDS) za food truckove",
+    "loyalty": "Kartice vjernosti za food truckove"
   },
   "links": {
     "preOrder": "prednarudžbe i preuzimanje",
     "onlineOrdering": "vlastita stranica za online narudžbe",
-    "kds": "kuhinjski zaslon (KDS)"
+    "kds": "kuhinjski zaslon (KDS)",
+    "loyalty": "kartice vjernosti"
   },
   "pricing": {
     "noMonthly": "Bez mjesečne naknade u paketu {plan} ({fee} na online narudžbe).",
@@ -80,5 +82,29 @@
       "terminal": "Za plaćanja na licu mjesta zadržite svoj POS uređaj: HatchGrab nije blagajna"
     },
     "cta": "Prenesite fotografiju svog jelovnika i za manje od 60 sekundi pogledajte svoj kuhinjski zaslon."
+  },
+  "loyalty": {
+    "intro": "Dajte stalnim kupcima razlog da se vrate. Digitalna kartica vjernosti koja se sama puni: kupci skupljaju pečat pri svakom posjetu i osvajaju nagradu po vašem izboru, bez aplikacije, računa ili papirnate kartice.",
+    "howTitle": "Kako funkcionira",
+    "how": {
+      "switchOn": "Uključite karticu vjernosti i odaberite nagradu, primjerice besplatno jelo ili popust.",
+      "order": "Kupci naručuju sa svojom e-adresom kao i obično. Pri preuzimanju dobivaju jedan pečat po posjetu.",
+      "full": "Kad je kartica puna, nagrada ih čeka pri plaćanju sljedeće narudžbe.",
+      "walkUp": "I kupci na licu mjesta skupljaju pečate kad narudžbi dodate njihovu e-adresu ili broj telefona."
+    },
+    "controlTitle": "Što vi određujete",
+    "control": {
+      "stamps": "Koliko pečata treba za nagradu",
+      "reward": "Nagrada: besplatno jelo ili popust",
+      "lasts": "Koliko dugo nagrada vrijedi",
+      "logo": "Pečati s vašim logotipom"
+    },
+    "builtTitle": "Izrađeno za food truckove",
+    "built": {
+      "automatic": "Nema dodatnog posla na pultu: pečati se dodaju automatski",
+      "everywhere": "Radi na svakoj lokaciji, tržnici i festivalu na kojem prodajete",
+      "kitchen": "Besplatna jela prikazuju se na kuhinjskom zaslonu, pa ništa ne promakne",
+      "dashboard": "Pregled i ispravak kartice bilo kojeg kupca s nadzorne ploče"
+    }
   }
 }

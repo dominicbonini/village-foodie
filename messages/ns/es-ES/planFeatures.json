@@ -100,10 +100,25 @@
       "name": "Pantalla para clientes"
     },
     "loyalty_stamp_cards": {
-      "name": "Tarjetas de fidelidad digitales"
+      "name": "Tarjetas de fidelidad"
     },
     "delivery": {
       "name": "Pedidos a domicilio"
+    },
+    "sales_forecasts": {
+      "name": "Previsiones de ventas y listas de preparación"
+    },
+    "accounting_files_sage": {
+      "name": "Archivos contables para Xero, QuickBooks y Sage"
+    },
+    "accounting_files": {
+      "name": "Archivos contables para Xero y QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Conexión con Xero y QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Solicitudes de reseñas en Google"
     }
   },
   "cardRegionOnline": "{region} estándar",

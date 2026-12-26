@@ -60,7 +60,8 @@
     "printing": "Keukenbonnen printen vanuit de iPad- en Android-apps",
     "whatsappGraphics": "Automatische antwoorden via WhatsApp en afbeeldingen van de planning voor social media gebruiken",
     "whatsapp": "Automatische antwoorden via WhatsApp gebruiken",
-    "graphics": "Afbeeldingen van de planning voor social media gebruiken"
+    "graphics": "Afbeeldingen van de planning voor social media gebruiken",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Welk abonnement het goedkoopst is: {bands}.",

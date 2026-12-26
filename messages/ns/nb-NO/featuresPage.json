@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatiske svar på WhatsApp-henvendelser om menyen og kalenderen din.",
     "messenger_instagram_replies": "Det samme som automatiske svar på WhatsApp, for henvendelser på Messenger og Instagram.",
     "sms_order_alerts": "Send kundene en SMS automatisk når bestillingen er klar.",
-    "loyalty_stamp_cards": "Belønn faste kunder med digitale lojalitetskort — lojalitetsstempler samles inn og belønninger løses inn automatisk.",
-    "delivery": "Lever til kunder i nærheten. Du velger avstanden, leveringsgebyret og minstebestillingen."
+    "loyalty_stamp_cards": "Et digitalt lojalitetskort for kundene dine. Ett stempel per besøk, en belønning du velger, og ingen app eller konto.",
+    "delivery": "Lever til kunder i nærheten. Du velger avstanden, leveringsgebyret og minstebestillingen.",
+    "sales_forecasts": "Se hvor mange bestillinger og hvilke retter du kan vente deg på de neste markedene, beregnet ut fra tidligere bestillinger på samme standplass og samme ukedag.",
+    "accounting_files_sage": "Last ned det daglige salget i regnskapsprogrammets eget importformat.",
+    "accounting_files": "Last ned det daglige salget i regnskapsprogrammets eget importformat.",
+    "accounting_connection": "Det daglige salget sendes automatisk til Xero eller QuickBooks hver morgen.",
+    "google_review_requests": "En automatisk e-post etter henting ber kundene anmelde deg på Google. Hver kunde blir spurt høyst én gang per 60 dager."
   },
   "metaTitle": "Abonnementer og funksjoner sammenlignet — HatchGrab {country}"
 }

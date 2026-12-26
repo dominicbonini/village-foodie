@@ -60,7 +60,8 @@
     "printing": "在 iPad 及 Android App 打印廚房單",
     "whatsappGraphics": "使用 WhatsApp 自動回覆及社交媒體出車時間表圖片",
     "whatsapp": "使用 WhatsApp 自動回覆",
-    "graphics": "使用社交媒體出車時間表圖片"
+    "graphics": "使用社交媒體出車時間表圖片",
+    "named": "{name}：{detail}"
   },
   "cheapest": {
     "line": "哪個計劃最划算：{bands}。",

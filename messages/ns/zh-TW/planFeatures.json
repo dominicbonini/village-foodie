@@ -100,10 +100,25 @@
       "name": "顧客取餐顯示螢幕"
     },
     "loyalty_stamp_cards": {
-      "name": "數位集點卡"
+      "name": "集點卡"
     },
     "delivery": {
       "name": "外送訂單"
+    },
+    "sales_forecasts": {
+      "name": "銷售預測與備料清單"
+    },
+    "accounting_files_sage": {
+      "name": "Xero、QuickBooks 與 Sage 會計檔案"
+    },
+    "accounting_files": {
+      "name": "Xero 與 QuickBooks 會計檔案"
+    },
+    "accounting_connection": {
+      "name": "Xero 與 QuickBooks 串接"
+    },
+    "google_review_requests": {
+      "name": "Google 評論邀請"
     }
   },
   "cardRegionOnline": "{region}標準費率",

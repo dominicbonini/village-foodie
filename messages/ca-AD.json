@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Comandes en línia",
     "kds": "Pantalla de cuina (KDS)",
     "productInfo": "Informació del producte",
-    "guides": "Guies"
+    "guides": "Guies",
+    "loyalty": "Targetes de fidelitat"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Pantalla per als clients"
       },
       "loyalty_stamp_cards": {
-        "name": "Targetes de fidelitat digitals"
+        "name": "Targetes de fidelitat"
       },
       "delivery": {
         "name": "Comandes a domicili"
+      },
+      "sales_forecasts": {
+        "name": "Previsions de vendes i llistes de preparació"
+      },
+      "accounting_files_sage": {
+        "name": "Fitxers comptables per a Xero, QuickBooks i Sage"
+      },
+      "accounting_files": {
+        "name": "Fitxers comptables per a Xero i QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Connexió amb Xero i QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Peticions de ressenyes a Google"
       }
     },
     "cardRegionOnline": "{region} estàndard",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Les targetes de fidelitat",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Les previsions de vendes"
+      },
+      "accounting_connection": {
+        "name": "La connexió amb Xero i QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Respostes automàtiques de WhatsApp",
       "schedule_graphics": "Publicacions a les xarxes socials — el teu calendari a Facebook i Instagram — a punt per publicar",
-      "event_types": "Tipus d’esdeveniment i preus personalitzats"
+      "event_types": "Tipus d’esdeveniment i preus personalitzats",
+      "loyalty": "Targetes de fidelitat",
+      "forecasting": "Previsions de vendes i llistes de preparació",
+      "accounting_connection": "Connexió amb Xero i QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Comandes en línia il·limitades, 0 % de comissió de HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Respon automàticament les consultes de WhatsApp sobre la teva carta i el teu calendari.",
       "messenger_instagram_replies": "Com les respostes automàtiques de WhatsApp, per a les consultes de Messenger i Instagram.",
       "sms_order_alerts": "Envia automàticament un SMS als clients quan la comanda és a punt.",
-      "loyalty_stamp_cards": "Premia els clients habituals amb targetes de fidelitat digitals: els segells s’acumulen i els premis es bescanvien automàticament.",
-      "delivery": "Porta les comandes als clients de la zona. Tu tries la distància, el cost d’enviament i la comanda mínima."
+      "loyalty_stamp_cards": "Una targeta de fidelitat digital per als teus clients. Un segell per visita, un premi que tries tu i sense necessitat d’app ni de compte.",
+      "delivery": "Porta les comandes als clients de la zona. Tu tries la distància, el cost d’enviament i la comanda mínima.",
+      "sales_forecasts": "Mira quantes comandes i quins plats pots esperar als teus propers mercats, calculat a partir de les teves comandes anteriors a la mateixa parada i el mateix dia de la setmana.",
+      "accounting_files_sage": "Descarrega les vendes diàries en el format d’importació del teu programa de comptabilitat.",
+      "accounting_files": "Descarrega les vendes diàries en el format d’importació del teu programa de comptabilitat.",
+      "accounting_connection": "Les teves vendes diàries s’envien automàticament a Xero o QuickBooks cada matí.",
+      "google_review_requests": "Un correu automàtic després de la recollida demana als clients que et deixin una ressenya a Google. A cada client se li demana com a màxim un cop cada 60 dies."
     },
     "metaTitle": "Plans i funcions comparats — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Tota la resta que necessites",
       "heading": "<o>Molt més que</o> comandes en línia.",
-      "line": "Estoc, esdeveniments, personal i paperassa, tot en un sol lloc.",
+      "line": "Fidelitat, previsions, comptabilitat, estoc i paperassa, tot en un sol lloc.",
       "stockTitle": "Control de l’estoc",
       "stockText": "Defineix una quantitat. Quan un plat s’esgota, ja no es pot demanar.",
       "dealsTitle": "Menús i extres",
@@ -8319,14 +8349,18 @@
       "eventsText": "Posa els teus propis preus als festivals. Cada esdeveniment privat té el seu propi enllaç de comandes i codi QR.",
       "printingTitle": "Impressió de tiquets de cuina",
       "printingText": "Imprimeix les comandes a la teva impressora Bluetooth o amb cable.",
-      "staffText": "Cada persona té el seu propi accés. Totes les pantalles, sempre sincronitzades.",
-      "profitTitle": "Beneficis i informes",
-      "profitText": "Mira quant has guanyat a cada parada. Informes a punt per al teu gestor.",
-      "importsTitle": "Importació automàtica del calendari",
-      "importsText": "Tens les dates al teu web? Les trobem i les importem perquè no les hagis d’escriure dues vegades. Tu només les confirmes.",
+      "profitTitle": "Beneficis, previsions i comptabilitat",
+      "profitText": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Fitxers de vendes a punt per a Xero, QuickBooks o Sage.",
       "certificatesTitle": "Certificats i recordatoris",
       "certificatesText": "Desa els teus certificats en un sol lloc. T’avisem abans que caduquin i els pots enviar als organitzadors de festivals amb un sol toc.",
-      "link": "Descobreix totes les funcions →"
+      "link": "Descobreix totes les funcions →",
+      "loyaltyTitle": "Targetes de fidelitat",
+      "loyaltyText": "Els clients aconsegueixen un segell a cada visita i guanyen un premi. Sense app ni targetes de paper.",
+      "reviewsTitle": "Ressenyes a Google",
+      "reviewsText": "Després de recollir la comanda, els clients reben automàticament una petició de ressenya a Google.",
+      "profitTextNoSage": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Fitxers de vendes a punt per a Xero o QuickBooks.",
+      "profitTextSent": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Vendes enviades automàticament a Xero o QuickBooks, o fitxers per a Sage.",
+      "profitTextSentNoSage": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Vendes enviades automàticament a Xero o QuickBooks."
     },
     "features": {
       "trialNote": "🎁 La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Pantalla de cuina KDS per a food trucks | HatchGrab",
       "description": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, al navegador o a les apps per a iPad i Android. Prova-ho gratis.",
       "descriptionWeb": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, en qualsevol navegador. Prova-ho gratis."
+    },
+    "loyalty": {
+      "title": "Targetes de fidelitat per a food trucks | HatchGrab",
+      "description": "Targeta de fidelitat digital per a food trucks. Els clients sumen segells amb correu o telèfon i guanyen el premi que triïs. Sense app ni paper."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Imprimir tiquets de cuina des de les apps per a iPad i Android",
       "whatsappGraphics": "Fer servir respostes automàtiques de WhatsApp i imatges del calendari per a les xarxes socials",
       "whatsapp": "Fer servir respostes automàtiques de WhatsApp",
-      "graphics": "Fer servir imatges del calendari per a les xarxes socials"
+      "graphics": "Fer servir imatges del calendari per a les xarxes socials",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Quin pla surt més barat: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistema de comandes anticipades per a food trucks",
       "onlineOrdering": "Comandes en línia per a food trucks",
-      "kds": "Pantalla de cuina (KDS) per a food trucks"
+      "kds": "Pantalla de cuina (KDS) per a food trucks",
+      "loyalty": "Targetes de fidelitat per a food trucks"
     },
     "links": {
       "preOrder": "comandes anticipades per recollir",
       "onlineOrdering": "la teva pròpia pàgina de comandes en línia",
-      "kds": "pantalla de cuina (KDS)"
+      "kds": "pantalla de cuina (KDS)",
+      "loyalty": "targetes de fidelitat"
     },
     "pricing": {
       "noMonthly": "Sense quota mensual amb {plan} ({fee} en les comandes en línia).",
@@ -8742,6 +8783,30 @@
         "terminal": "Continua fent servir el teu datàfon per cobrar les comandes presencials: HatchGrab no és un TPV"
       },
       "cta": "Puja una foto de la teva carta i mira la teva pantalla de cuina en menys de 60 segons."
+    },
+    "loyalty": {
+      "intro": "Dona als teus clients habituals un motiu per tornar. Una targeta de fidelitat digital que s’omple sola: els clients aconsegueixen un segell a cada visita i guanyen un premi que tries tu, sense app, compte ni targeta de paper.",
+      "howTitle": "Com funciona",
+      "how": {
+        "switchOn": "Activa la targeta de fidelitat i tria el premi, com ara un plat gratis o un descompte.",
+        "order": "Els clients fan la comanda amb el seu correu electrònic com sempre. Reben un segell per visita quan la recullen.",
+        "full": "Quan la targeta és plena, el premi els espera en pagar la comanda següent.",
+        "walkUp": "Els clients presencials també acumulen segells quan afegeixes el seu correu electrònic o telèfon a la comanda."
+      },
+      "controlTitle": "Què controles tu",
+      "control": {
+        "stamps": "Quants segells calen per a un premi",
+        "reward": "El premi: un plat gratis o un descompte",
+        "lasts": "Quant de temps dura un premi",
+        "logo": "Segells amb el teu propi logotip"
+      },
+      "builtTitle": "Pensat per a food trucks",
+      "built": {
+        "automatic": "Res més a fer a la finestreta: els segells s’afegeixen automàticament",
+        "everywhere": "Funciona a cada parada, mercat i festival on vens",
+        "kitchen": "Els plats gratis surten a la pantalla de cuina, perquè no se n’oblidi cap",
+        "dashboard": "Consulta i corregeix la targeta de qualsevol client des del teu tauler"
+      }
     }
   },
   "regularPitches": {

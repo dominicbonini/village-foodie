@@ -3,6 +3,9 @@
     "whatsappText": "Your WhatsApp gets answered while you’re driving to your spot or at the grill, using your own menu and schedule."
   },
   "more": {
-    "profitText": "See what you made at each spot. Reports ready for your accountant."
+    "profitText": "See what you made at each spot and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "profitTextNoSage": "See what you made at each spot and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+    "profitTextSent": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+    "profitTextSentNoSage": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically."
   }
 }

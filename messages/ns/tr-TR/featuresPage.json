@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "WhatsApp otomatik yanıt: menünüz ve programınızla ilgili WhatsApp sorularını otomatik olarak yanıtlayın.",
     "messenger_instagram_replies": "WhatsApp otomatik yanıtların aynısı, Messenger ve Instagram soruları için.",
     "sms_order_alerts": "Siparişleri hazır olduğunda müşterilere otomatik olarak SMS gönderin.",
-    "loyalty_stamp_cards": "Tekrar gelen müşterileri dijital sadakat kartlarıyla ödüllendirin — sadakat damgaları toplanır ve ödüller otomatik olarak kullanılır.",
-    "delivery": "Yakındaki müşterilere teslimat yapın. Mesafeyi, teslimat ücretini ve minimum siparişi siz seçersiniz."
+    "loyalty_stamp_cards": "Müşterileriniz için dijital sadakat kartı. Her ziyarette bir damga, seçtiğiniz bir ödül; uygulama veya hesap gerekmez.",
+    "delivery": "Yakındaki müşterilere teslimat yapın. Mesafeyi, teslimat ücretini ve minimum siparişi siz seçersiniz.",
+    "sales_forecasts": "Sonraki pazarlarınızda kaç sipariş ve hangi ürünleri bekleyeceğinizi görün; aynı satış noktasındaki ve haftanın aynı günündeki geçmiş siparişlerinizden hesaplanır.",
+    "accounting_files_sage": "Günlük satışlarınızı muhasebe yazılımınızın kendi içe aktarma biçiminde indirin.",
+    "accounting_files": "Günlük satışlarınızı muhasebe yazılımınızın kendi içe aktarma biçiminde indirin.",
+    "accounting_connection": "Günlük satışlarınız her sabah otomatik olarak Xero veya QuickBooks’a gönderilir.",
+    "google_review_requests": "Sipariş teslim alındıktan sonra otomatik bir e-posta, müşterilerden sizi Google’da değerlendirmelerini ister. Her müşteriye en fazla 60 günde bir sorulur."
   },
   "metaTitle": "Paketler ve özellikler karşılaştırması — HatchGrab {country}"
 }

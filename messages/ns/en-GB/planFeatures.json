@@ -93,6 +93,18 @@
     "accountant_reports": {
       "name": "Reports for your accountant"
     },
+    "sales_forecasts": {
+      "name": "Sales forecasts & prep lists"
+    },
+    "accounting_files_sage": {
+      "name": "Accounting files for Xero, QuickBooks and Sage"
+    },
+    "accounting_files": {
+      "name": "Accounting files for Xero and QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Xero & QuickBooks connection"
+    },
     "ticket_printing": {
       "name": "Kitchen ticket printing"
     },
@@ -100,7 +112,10 @@
       "name": "Customer-facing display"
     },
     "loyalty_stamp_cards": {
-      "name": "Digital loyalty cards"
+      "name": "Loyalty cards"
+    },
+    "google_review_requests": {
+      "name": "Google review requests"
     },
     "delivery": {
       "name": "Delivery orders"

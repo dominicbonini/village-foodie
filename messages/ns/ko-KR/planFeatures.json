@@ -100,10 +100,25 @@
       "name": "손님용 디스플레이"
     },
     "loyalty_stamp_cards": {
-      "name": "디지털 단골 카드"
+      "name": "단골 카드"
     },
     "delivery": {
       "name": "배달 주문"
+    },
+    "sales_forecasts": {
+      "name": "매출 예측 및 준비 목록"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks, Sage용 회계 파일"
+    },
+    "accounting_files": {
+      "name": "Xero, QuickBooks용 회계 파일"
+    },
+    "accounting_connection": {
+      "name": "Xero 및 QuickBooks 연동"
+    },
+    "google_review_requests": {
+      "name": "Google 리뷰 요청"
     }
   },
   "cardRegionOnline": "{region} 표준 요율",

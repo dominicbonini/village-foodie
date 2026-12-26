@@ -60,7 +60,8 @@
     "printing": "iPad·Android 앱에서 주방 주문서 출력",
     "whatsappGraphics": "WhatsApp 자동 응답과 SNS용 영업 일정 이미지 사용",
     "whatsapp": "WhatsApp 자동 응답 사용",
-    "graphics": "SNS용 영업 일정 이미지 사용"
+    "graphics": "SNS용 영업 일정 이미지 사용",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "가장 저렴한 요금제: {bands}.",

@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Tutto il resto che ti serve",
     "heading": "<o>Molto più</o> dei soli ordini online.",
-    "line": "Scorte, eventi, personale e scartoffie, tutto in un unico posto.",
+    "line": "Fedeltà, previsioni, contabilità, scorte e scartoffie, tutto in un unico posto.",
     "stockTitle": "Gestione delle scorte",
     "stockText": "Imposta una quantità. Quando un piatto è esaurito, i clienti non possono più ordinarlo.",
     "dealsTitle": "Menu combo ed extra",
@@ -134,14 +134,18 @@
     "eventsText": "Imposta prezzi tuoi per i festival. Dai agli eventi privati un link per ordinare e un QR code dedicati.",
     "printingTitle": "Stampa delle comande",
     "printingText": "Stampa gli ordini sulla tua stampante Bluetooth o via cavo.",
-    "staffText": "Ognuno ha il proprio accesso. Tutti gli schermi restano sincronizzati.",
-    "profitTitle": "Profitti e report",
-    "profitText": "Scopri quanto hai guadagnato in ogni postazione. Report pronti per il commercialista.",
-    "importsTitle": "Import automatico del calendario",
-    "importsText": "Date sul tuo sito web? Le troviamo e le importiamo, così non le scrivi due volte. Tu devi solo approvare.",
+    "profitTitle": "Profitti, previsioni e contabilità",
+    "profitText": "Scopri quanto hai guadagnato in ogni postazione e cosa preparare per la prossima. File delle vendite pronti per Xero, QuickBooks o Sage.",
     "certificatesTitle": "Certificati e promemoria",
     "certificatesText": "Tieni i tuoi certificati in un unico posto. Ricevi promemoria prima della scadenza e inviali agli organizzatori dei festival con un tocco.",
-    "link": "Scopri tutte le funzioni →"
+    "link": "Scopri tutte le funzioni →",
+    "loyaltyTitle": "Carte fedeltà",
+    "loyaltyText": "I clienti ricevono un timbro a ogni visita e guadagnano un premio. Niente app né carte di carta.",
+    "reviewsTitle": "Recensioni Google",
+    "reviewsText": "Dopo il ritiro, ai clienti viene chiesta in automatico una recensione su Google.",
+    "profitTextNoSage": "Scopri quanto hai guadagnato in ogni postazione e cosa preparare per la prossima. File delle vendite pronti per Xero o QuickBooks.",
+    "profitTextSent": "Scopri quanto hai guadagnato in ogni postazione e cosa preparare per la prossima. Vendite inviate in automatico a Xero o QuickBooks, oppure file per Sage.",
+    "profitTextSentNoSage": "Scopri quanto hai guadagnato in ogni postazione e cosa preparare per la prossima. Vendite inviate in automatico a Xero o QuickBooks."
   },
   "features": {
     "trialNote": "🎁 La tua prova gratuita di {months, plural, one {# mese} many {# mesi} other {# mesi}} include tutto.",

@@ -100,10 +100,25 @@
       "name": "Müşteri ekranı"
     },
     "loyalty_stamp_cards": {
-      "name": "Dijital sadakat kartları"
+      "name": "Sadakat kartları"
     },
     "delivery": {
       "name": "Teslimat siparişleri"
+    },
+    "sales_forecasts": {
+      "name": "Satış tahminleri ve hazırlık listeleri"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks ve Sage için muhasebe dosyaları"
+    },
+    "accounting_files": {
+      "name": "Xero ve QuickBooks için muhasebe dosyaları"
+    },
+    "accounting_connection": {
+      "name": "Xero ve QuickBooks bağlantısı"
+    },
+    "google_review_requests": {
+      "name": "Google yorum istekleri"
     }
   },
   "cardRegionOnline": "standart {region}",

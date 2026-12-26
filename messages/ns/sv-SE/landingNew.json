@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Allt annat du behöver",
     "heading": "<o>Mer än</o> bara onlinebeställning.",
-    "line": "Lager, evenemang, personal och pappersarbete, allt på ett ställe.",
+    "line": "Lojalitet, prognoser, bokföring, lager och pappersarbete, allt på ett ställe.",
     "stockTitle": "Lagerhantering",
     "stockText": "Ange ett antal. När en rätt är slutsåld kan kunderna inte beställa den.",
     "dealsTitle": "Måltider och tillägg",
@@ -134,14 +134,18 @@
     "eventsText": "Sätt egna priser för festivaler. Ge privata evenemang en egen beställningslänk och QR-kod.",
     "printingTitle": "Utskrift av köksbongar",
     "printingText": "Skriv ut beställningar på din egen Bluetooth- eller trådbundna skrivare.",
-    "staffText": "Alla får en egen inloggning. Alla skärmar hålls synkade.",
-    "profitTitle": "Vinst och rapporter",
-    "profitText": "Se vad du tjänade på varje ställplats. Rapporter klara för din redovisningskonsult.",
-    "importsTitle": "Automatisk import av schema",
-    "importsText": "Datum på din webbplats? Vi hittar och importerar dem, så att du slipper skriva dem två gånger. Du godkänner bara.",
+    "profitTitle": "Vinst, prognoser och bokföring",
+    "profitText": "Se vad du tjänade på varje ställplats och vad du ska förbereda till nästa. Försäljningsfiler klara för Xero, QuickBooks eller Sage.",
     "certificatesTitle": "Certifikat och påminnelser",
     "certificatesText": "Samla dina certifikat på ett ställe. Få en påminnelse innan de går ut och skicka dem till festivalarrangörer med ett tryck.",
-    "link": "Utforska alla funktioner →"
+    "link": "Utforska alla funktioner →",
+    "loyaltyTitle": "Lojalitetskort",
+    "loyaltyText": "Kunderna får en stämpel vid varje besök och tjänar ihop en belöning. Ingen app, inga papperskort.",
+    "reviewsTitle": "Google-recensioner",
+    "reviewsText": "Kunderna ombeds automatiskt om en Google-recension när de har hämtat sin beställning.",
+    "profitTextNoSage": "Se vad du tjänade på varje ställplats och vad du ska förbereda till nästa. Försäljningsfiler klara för Xero eller QuickBooks.",
+    "profitTextSent": "Se vad du tjänade på varje ställplats och vad du ska förbereda till nästa. Försäljningen skickas automatiskt till Xero eller QuickBooks, eller som filer för Sage.",
+    "profitTextSentNoSage": "Se vad du tjänade på varje ställplats och vad du ska förbereda till nästa. Försäljningen skickas automatiskt till Xero eller QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Din kostnadsfria provperiod på {months, plural, one {# månad} other {# månader}} innehåller allt.",

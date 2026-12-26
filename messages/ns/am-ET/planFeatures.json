@@ -100,10 +100,25 @@
       "name": "ለደንበኞች የሚታይ ስክሪን"
     },
     "loyalty_stamp_cards": {
-      "name": "ዲጂታል የታማኝነት ካርዶች"
+      "name": "የታማኝነት ካርዶች"
     },
     "delivery": {
       "name": "የማድረስ ትዕዛዞች"
+    },
+    "sales_forecasts": {
+      "name": "የሽያጭ ትንበያዎችና የምግብ ዝግጅት ዝርዝሮች"
+    },
+    "accounting_files_sage": {
+      "name": "ለXero፣ QuickBooks እና Sage የሂሳብ ፋይሎች"
+    },
+    "accounting_files": {
+      "name": "ለXero እና QuickBooks የሂሳብ ፋይሎች"
+    },
+    "accounting_connection": {
+      "name": "ከXero እና QuickBooks ጋር ግንኙነት"
+    },
+    "google_review_requests": {
+      "name": "የGoogle ግምገማ ጥያቄዎች"
     }
   },
   "cardRegionOnline": "መደበኛ {region}",

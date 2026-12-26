@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistema de encomendas antecipadas para food trucks",
     "onlineOrdering": "Encomendas online para food trucks",
-    "kds": "Ecrã de cozinha (KDS) para food trucks"
+    "kds": "Ecrã de cozinha (KDS) para food trucks",
+    "loyalty": "Cartões de fidelização para food trucks"
   },
   "links": {
     "preOrder": "encomendas antecipadas e levantamento",
     "onlineOrdering": "a sua própria página de encomendas online",
-    "kds": "ecrã de cozinha (KDS)"
+    "kds": "ecrã de cozinha (KDS)",
+    "loyalty": "cartões de fidelização"
   },
   "pricing": {
     "noMonthly": "Sem mensalidade no plano {plan} ({fee} nas encomendas online).",
@@ -80,5 +82,29 @@
       "terminal": "Mantenha o seu terminal de pagamento para as encomendas ao balcão: a HatchGrab não é um sistema de caixa"
     },
     "cta": "Carregue uma foto da sua ementa e veja o seu ecrã de cozinha em menos de 60 segundos."
+  },
+  "loyalty": {
+    "intro": "Dê aos seus clientes habituais um motivo para voltar. Um cartão de fidelização digital que se preenche sozinho: os clientes recebem um carimbo em cada visita e ganham a recompensa que escolher, sem app, conta ou cartão de papel.",
+    "howTitle": "Como funciona",
+    "how": {
+      "switchOn": "Ative o cartão de fidelização e escolha a recompensa, como um prato grátis ou um desconto.",
+      "order": "Os clientes encomendam com o e-mail, como habitualmente. Recebem um carimbo por visita ao levantar a encomenda.",
+      "full": "Quando o cartão fica completo, a recompensa espera-os no pagamento da encomenda seguinte.",
+      "walkUp": "Os clientes ao balcão também recebem carimbos quando adiciona o e-mail ou o telemóvel deles à encomenda."
+    },
+    "controlTitle": "O que controla",
+    "control": {
+      "stamps": "Quantos carimbos são precisos para uma recompensa",
+      "reward": "A recompensa: um prato grátis ou um desconto",
+      "lasts": "Durante quanto tempo a recompensa é válida",
+      "logo": "Carimbos com o seu próprio logótipo"
+    },
+    "builtTitle": "Feito para food trucks",
+    "built": {
+      "automatic": "Nada a mais para fazer ao balcão: os carimbos são adicionados automaticamente",
+      "everywhere": "Funciona em cada local, mercado e festival onde vende",
+      "kitchen": "Os pratos grátis aparecem no seu ecrã de cozinha, para que nada falhe",
+      "dashboard": "Veja e corrija o cartão de qualquer cliente a partir do seu painel"
+    }
   }
 }

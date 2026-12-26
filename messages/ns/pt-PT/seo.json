@@ -44,5 +44,9 @@
     "titleNoCountry": "Ecrã de cozinha (KDS) para food trucks | HatchGrab",
     "description": "Ecrã de cozinha para food trucks: encomendas antecipadas online e encomendas ao balcão, no navegador ou nas apps para iPad e Android. Experimente grátis.",
     "descriptionWeb": "Ecrã de cozinha para food trucks: encomendas antecipadas online e encomendas ao balcão, em qualquer navegador. Experimente grátis."
+  },
+  "loyalty": {
+    "title": "Cartões de fidelização para food trucks | HatchGrab",
+    "description": "Cartão de fidelização digital para o seu food truck. Os clientes juntam carimbos com o e-mail ou telemóvel e ganham a recompensa que escolher. Sem app."
   }
 }

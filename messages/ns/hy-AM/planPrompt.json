@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Հավատարմության քարտեր",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Վաճառքի կանխատեսումներ"
+    },
+    "accounting_connection": {
+      "name": "Կապը Xero-ի և QuickBooks-ի հետ"
     }
   }
 }

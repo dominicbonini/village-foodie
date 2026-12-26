@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "İhtiyacınız olan diğer her şey",
     "heading": "Sadece online siparişten <o>çok daha fazlası.</o>",
-    "line": "Stok, etkinlikler, personel ve evrak işleri, hepsi tek bir yerde.",
+    "line": "Sadakat, tahminler, muhasebe, stok ve evrak işleri, hepsi tek bir yerde.",
     "stockTitle": "Stok kontrolü",
     "stockText": "Bir adet belirleyin. Ürün tükenince müşteriler onu sipariş edemez.",
     "dealsTitle": "Kampanyalar ve ekstralar",
@@ -134,14 +134,18 @@
     "eventsText": "Festivaller için kendi fiyatlarınızı belirleyin. Özel etkinliklere ayrı sipariş bağlantısı ve QR kod verin.",
     "printingTitle": "Mutfak fişi yazdırma",
     "printingText": "Siparişleri kendi Bluetooth’lu veya kablolu yazıcınızdan yazdırın.",
-    "staffText": "Herkesin kendi girişi olur. Tüm ekranlar senkronize kalır.",
-    "profitTitle": "Kâr ve raporlar",
-    "profitText": "Her satış noktasında ne kazandığınızı görün. Raporlar muhasebeciniz için hazır.",
-    "importsTitle": "Otomatik program aktarımı",
-    "importsText": "Tarihler web sitenizde mi? Onları bulup aktarıyoruz, iki kez yazmanız gerekmiyor. Siz sadece onaylarsınız.",
+    "profitTitle": "Kâr, tahminler ve muhasebe",
+    "profitText": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satış dosyaları Xero, QuickBooks veya Sage için hazır.",
     "certificatesTitle": "Sertifikalar ve hatırlatmalar",
     "certificatesText": "Sertifikalarınızı tek yerde saklayın. Süreleri dolmadan hatırlatma alın ve tek dokunuşla festival organizatörlerine gönderin.",
-    "link": "Tüm özellikleri keşfedin →"
+    "link": "Tüm özellikleri keşfedin →",
+    "loyaltyTitle": "Sadakat kartları",
+    "loyaltyText": "Müşteriler her ziyarette bir damga toplar ve ödül kazanır. Uygulama veya kâğıt kart gerekmez.",
+    "reviewsTitle": "Google yorumları",
+    "reviewsText": "Müşterilerden, siparişlerini teslim aldıktan sonra otomatik olarak Google yorumu istenir.",
+    "profitTextNoSage": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satış dosyaları Xero veya QuickBooks için hazır.",
+    "profitTextSent": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satışlar otomatik olarak Xero veya QuickBooks’a gönderilir; Sage için dosya hazırlanır.",
+    "profitTextSentNoSage": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satışlar otomatik olarak Xero veya QuickBooks’a gönderilir."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 # aylık ücretsiz deneme sürenize her şey dahil.} other {🎁 # aylık ücretsiz deneme sürenize her şey dahil.}}",

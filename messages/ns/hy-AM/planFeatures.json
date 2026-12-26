@@ -100,10 +100,25 @@
       "name": "Էկրան հաճախորդների համար"
     },
     "loyalty_stamp_cards": {
-      "name": "Թվային հավատարմության քարտեր"
+      "name": "Հավատարմության քարտեր"
     },
     "delivery": {
       "name": "Առաքման պատվերներ"
+    },
+    "sales_forecasts": {
+      "name": "Վաճառքի կանխատեսումներ և պատրաստման ցուցակներ"
+    },
+    "accounting_files_sage": {
+      "name": "Հաշվապահական ֆայլեր Xero-ի, QuickBooks-ի և Sage-ի համար"
+    },
+    "accounting_files": {
+      "name": "Հաշվապահական ֆայլեր Xero-ի և QuickBooks-ի համար"
+    },
+    "accounting_connection": {
+      "name": "Կապ Xero-ի և QuickBooks-ի հետ"
+    },
+    "google_review_requests": {
+      "name": "Google կարծիքի հարցումներ"
     }
   },
   "cardRegionOnline": "ստանդարտ՝ {region}",

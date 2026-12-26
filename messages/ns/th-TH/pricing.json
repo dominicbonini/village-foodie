@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "ตอบกลับ WhatsApp อัตโนมัติ",
     "schedule_graphics": "โพสต์โซเชียลมีเดีย — ตารางออกร้านสำหรับ Facebook และ Instagram พร้อมโพสต์",
-    "event_types": "ประเภทอีเวนต์และราคาที่กำหนดเอง"
+    "event_types": "ประเภทอีเวนต์และราคาที่กำหนดเอง",
+    "loyalty": "บัตรสะสมแต้ม",
+    "forecasting": "พยากรณ์ยอดขายและรายการเตรียมของ",
+    "accounting_connection": "เชื่อมต่อ Xero และ QuickBooks"
   },
   "money": {
     "unlimitedOrders": "ออเดอร์ออนไลน์ไม่จำกัด ค่าธรรมเนียม HatchGrab 0%",

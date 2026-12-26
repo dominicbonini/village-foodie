@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp автожауаптары",
     "schedule_graphics": "Әлеуметтік желі посттары — Facebook пен Instagram үшін кестеңіз — жариялауға дайын",
-    "event_types": "Іс-шараның жеке түрлері мен бағалары"
+    "event_types": "Іс-шараның жеке түрлері мен бағалары",
+    "loyalty": "Жинақтау карталары",
+    "forecasting": "Сату болжамдары мен дайындық тізімдері",
+    "accounting_connection": "Xero және QuickBooks байланысы"
   },
   "money": {
     "unlimitedOrders": "Шексіз онлайн тапсырыс, HatchGrab комиссиясы 0%",

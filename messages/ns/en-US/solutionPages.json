@@ -25,5 +25,14 @@
     "busy": {
       "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a POS"
     }
+  },
+  "loyalty": {
+    "built": {
+      "everywhere": "Works at every spot, market and festival you trade at",
+      "automatic": "Nothing extra to do at the window: stamps are added automatically"
+    },
+    "how": {
+      "order": "Customers order with their email as usual. They get one stamp per visit when they pick up."
+    }
   }
 }

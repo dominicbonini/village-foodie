@@ -100,10 +100,25 @@
       "name": "ეკრანი მომხმარებლებისთვის"
     },
     "loyalty_stamp_cards": {
-      "name": "ციფრული ლოიალობის ბარათები"
+      "name": "ლოიალობის ბარათები"
     },
     "delivery": {
       "name": "მიტანის შეკვეთები"
+    },
+    "sales_forecasts": {
+      "name": "გაყიდვების პროგნოზები და მოსამზადებელი სიები"
+    },
+    "accounting_files_sage": {
+      "name": "საბუღალტრო ფაილები Xero-სთვის, QuickBooks-ისთვის და Sage-ისთვის"
+    },
+    "accounting_files": {
+      "name": "საბუღალტრო ფაილები Xero-სთვის და QuickBooks-ისთვის"
+    },
+    "accounting_connection": {
+      "name": "Xero-სა და QuickBooks-თან კავშირი"
+    },
+    "google_review_requests": {
+      "name": "Google-ის შეფასების მოთხოვნები"
     }
   },
   "cardRegionOnline": "სტანდარტული {region}",

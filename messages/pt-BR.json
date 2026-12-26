@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Pedidos online",
     "kds": "Tela de cozinha (KDS)",
     "productInfo": "Informações do produto",
-    "guides": "Guias"
+    "guides": "Guias",
+    "loyalty": "Cartões fidelidade"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Tela para os clientes"
       },
       "loyalty_stamp_cards": {
-        "name": "Cartões fidelidade digitais"
+        "name": "Cartões fidelidade"
       },
       "delivery": {
         "name": "Pedidos para entrega"
+      },
+      "sales_forecasts": {
+        "name": "Previsões de vendas e listas de preparo"
+      },
+      "accounting_files_sage": {
+        "name": "Arquivos contábeis para Xero, QuickBooks e Sage"
+      },
+      "accounting_files": {
+        "name": "Arquivos contábeis para Xero e QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Integração com Xero e QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Pedidos de avaliação no Google"
       }
     },
     "cardRegionOnline": "{region}, tarifa padrão",
@@ -6873,6 +6889,12 @@
       "loyalty": {
         "name": "Os cartões fidelidade",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "As previsões de vendas"
+      },
+      "accounting_connection": {
+        "name": "A integração com Xero e QuickBooks"
       }
     }
   },
@@ -6913,7 +6935,10 @@
     "added": {
       "whatsapp_replies": "Respostas automáticas no WhatsApp",
       "schedule_graphics": "Posts para redes sociais — sua agenda para Facebook e Instagram — prontos para postar",
-      "event_types": "Tipos de evento e preços personalizados"
+      "event_types": "Tipos de evento e preços personalizados",
+      "loyalty": "Cartões fidelidade",
+      "forecasting": "Previsões de vendas e listas de preparo",
+      "accounting_connection": "Integração com Xero e QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Pedidos online ilimitados, 0% de taxa do HatchGrab",
@@ -7013,8 +7038,13 @@
       "whatsapp_auto_replies": "Responda automaticamente às perguntas no WhatsApp sobre seu cardápio e sua agenda.",
       "messenger_instagram_replies": "Igual às respostas automáticas no WhatsApp, para perguntas no Messenger e no Instagram.",
       "sms_order_alerts": "Avise os clientes por SMS automaticamente quando o pedido estiver pronto.",
-      "loyalty_stamp_cards": "Recompense clientes fiéis com cartões fidelidade digitais — carimbos acumulados e recompensas resgatadas automaticamente.",
-      "delivery": "Entregue para clientes por perto. Você escolhe a distância, a taxa de entrega e o pedido mínimo."
+      "loyalty_stamp_cards": "Um cartão fidelidade digital para os seus clientes. Um carimbo por visita, a recompensa que você escolher, sem app nem cadastro.",
+      "delivery": "Entregue para clientes por perto. Você escolhe a distância, a taxa de entrega e o pedido mínimo.",
+      "sales_forecasts": "Veja quantos pedidos e quais pratos esperar nas suas próximas feiras, com base nos seus pedidos anteriores no mesmo ponto e no mesmo dia da semana.",
+      "accounting_files_sage": "Baixe suas vendas diárias no próprio formato de importação do seu software de contabilidade.",
+      "accounting_files": "Baixe suas vendas diárias no próprio formato de importação do seu software de contabilidade.",
+      "accounting_connection": "Suas vendas diárias são enviadas automaticamente para o Xero ou o QuickBooks todas as manhãs.",
+      "google_review_requests": "Um e-mail automático após a retirada pede aos clientes que avaliem você no Google. Cada cliente recebe o pedido no máximo uma vez a cada 60 dias."
     },
     "metaTitle": "Planos e recursos comparados — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Tudo o mais que você precisa",
       "heading": "<o>Muito mais</o> do que pedidos online.",
-      "line": "Estoque, eventos, equipe e papelada, tudo num só lugar.",
+      "line": "Fidelidade, previsões, contabilidade, estoque e papelada, tudo num só lugar.",
       "stockTitle": "Controle de estoque",
       "stockText": "Defina uma quantidade. Quando um prato esgota, os clientes não conseguem mais pedir.",
       "dealsTitle": "Combos e adicionais",
@@ -8319,14 +8349,18 @@
       "eventsText": "Defina seus próprios preços para festivais. Dê a cada evento privado um link de pedidos e um QR code próprios.",
       "printingTitle": "Impressão de comandas",
       "printingText": "Imprima os pedidos na sua própria impressora Bluetooth ou com fio.",
-      "staffText": "Cada pessoa tem seu próprio login. Todas as telas ficam sincronizadas.",
-      "profitTitle": "Lucro e relatórios",
-      "profitText": "Veja quanto você ganhou em cada ponto. Relatórios prontos para o seu contador.",
-      "importsTitle": "Importação automática da agenda",
-      "importsText": "Datas no seu site? Nós encontramos e importamos, para você não digitar duas vezes. Você só aprova.",
+      "profitTitle": "Lucro, previsões e contabilidade",
+      "profitText": "Veja quanto você ganhou em cada ponto e o que preparar para o próximo. Arquivos de vendas prontos para Xero, QuickBooks ou Sage.",
       "certificatesTitle": "Certificados e lembretes",
       "certificatesText": "Guarde seus certificados em um só lugar. Receba lembretes antes de vencerem e envie para organizadores de festivais com um toque.",
-      "link": "Ver todos os recursos →"
+      "link": "Ver todos os recursos →",
+      "loyaltyTitle": "Cartões fidelidade",
+      "loyaltyText": "Os clientes ganham um carimbo a cada visita e uma recompensa. Sem app nem cartão de papel.",
+      "reviewsTitle": "Avaliações no Google",
+      "reviewsText": "Depois da retirada, os clientes recebem automaticamente um pedido de avaliação no Google.",
+      "profitTextNoSage": "Veja quanto você ganhou em cada ponto e o que preparar para o próximo. Arquivos de vendas prontos para Xero ou QuickBooks.",
+      "profitTextSent": "Veja quanto você ganhou em cada ponto e o que preparar para o próximo. Vendas enviadas automaticamente para Xero ou QuickBooks, ou arquivos para Sage.",
+      "profitTextSentNoSage": "Veja quanto você ganhou em cada ponto e o que preparar para o próximo. Vendas enviadas automaticamente para Xero ou QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Seu teste grátis de {months, plural, one {# mês} many {# meses} other {# meses}} inclui tudo.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Tela de cozinha (KDS) para food truck | HatchGrab",
       "description": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, no navegador ou nos apps para iPad e Android. Teste grátis.",
       "descriptionWeb": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, em qualquer navegador. Teste grátis."
+    },
+    "loyalty": {
+      "title": "Cartão fidelidade para food truck | HatchGrab",
+      "description": "Cartão fidelidade digital para o seu food truck. Os clientes juntam carimbos com e-mail ou celular e ganham a recompensa que você escolher. Sem app."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Imprimir comandas da cozinha pelos apps para iPad e Android",
       "whatsappGraphics": "Usar respostas automáticas no WhatsApp e artes da agenda para redes sociais",
       "whatsapp": "Usar respostas automáticas no WhatsApp",
-      "graphics": "Usar artes da agenda para redes sociais"
+      "graphics": "Usar artes da agenda para redes sociais",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Qual plano sai mais barato: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistema de pedidos antecipados para food truck",
       "onlineOrdering": "Pedidos online para food truck",
-      "kds": "Tela de cozinha (KDS) para food truck"
+      "kds": "Tela de cozinha (KDS) para food truck",
+      "loyalty": "Cartão fidelidade para food truck"
     },
     "links": {
       "preOrder": "pedidos antecipados com retirada",
       "onlineOrdering": "sua própria página de pedidos online",
-      "kds": "tela de cozinha (KDS)"
+      "kds": "tela de cozinha (KDS)",
+      "loyalty": "cartões fidelidade"
     },
     "pricing": {
       "noMonthly": "Sem mensalidade no plano {plan} ({fee} nos pedidos online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Continue usando sua maquininha para os pagamentos no balcão: o HatchGrab não é um PDV"
       },
       "cta": "Envie uma foto do seu cardápio e veja sua tela de cozinha em menos de 60 segundos."
+    },
+    "loyalty": {
+      "intro": "Dê aos seus clientes fiéis um motivo para voltar. Um cartão fidelidade digital que se preenche sozinho: os clientes ganham um carimbo a cada visita e a recompensa que você escolher, sem app, cadastro ou cartão de papel.",
+      "howTitle": "Como funciona",
+      "how": {
+        "switchOn": "Ative o cartão fidelidade e escolha a recompensa, como um prato grátis ou um desconto.",
+        "order": "Os clientes fazem o pedido com o e-mail, como sempre. Eles ganham um carimbo por visita na retirada.",
+        "full": "Quando o cartão fica completo, a recompensa já aparece na finalização do próximo pedido.",
+        "walkUp": "Clientes do balcão também ganham carimbos quando você adiciona o e-mail ou o celular deles ao pedido."
+      },
+      "controlTitle": "O que você controla",
+      "control": {
+        "stamps": "Quantos carimbos são necessários para a recompensa",
+        "reward": "A recompensa: um prato grátis ou um desconto",
+        "lasts": "Por quanto tempo a recompensa vale",
+        "logo": "Carimbos com o seu próprio logo"
+      },
+      "builtTitle": "Feito para food trucks",
+      "built": {
+        "automatic": "Nada a mais para fazer no balcão: os carimbos são adicionados automaticamente",
+        "everywhere": "Funciona em todo ponto, feira e festival em que você vende",
+        "kitchen": "Os pratos grátis aparecem na sua tela de cozinha, para nada passar batido",
+        "dashboard": "Veja e corrija o cartão de qualquer cliente pelo seu painel"
+      }
     }
   },
   "regularPitches": {

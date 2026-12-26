@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Tota la resta que necessites",
     "heading": "<o>Molt més que</o> comandes en línia.",
-    "line": "Estoc, esdeveniments, personal i paperassa, tot en un sol lloc.",
+    "line": "Fidelitat, previsions, comptabilitat, estoc i paperassa, tot en un sol lloc.",
     "stockTitle": "Control de l’estoc",
     "stockText": "Defineix una quantitat. Quan un plat s’esgota, ja no es pot demanar.",
     "dealsTitle": "Menús i extres",
@@ -134,14 +134,18 @@
     "eventsText": "Posa els teus propis preus als festivals. Cada esdeveniment privat té el seu propi enllaç de comandes i codi QR.",
     "printingTitle": "Impressió de tiquets de cuina",
     "printingText": "Imprimeix les comandes a la teva impressora Bluetooth o amb cable.",
-    "staffText": "Cada persona té el seu propi accés. Totes les pantalles, sempre sincronitzades.",
-    "profitTitle": "Beneficis i informes",
-    "profitText": "Mira quant has guanyat a cada parada. Informes a punt per al teu gestor.",
-    "importsTitle": "Importació automàtica del calendari",
-    "importsText": "Tens les dates al teu web? Les trobem i les importem perquè no les hagis d’escriure dues vegades. Tu només les confirmes.",
+    "profitTitle": "Beneficis, previsions i comptabilitat",
+    "profitText": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Fitxers de vendes a punt per a Xero, QuickBooks o Sage.",
     "certificatesTitle": "Certificats i recordatoris",
     "certificatesText": "Desa els teus certificats en un sol lloc. T’avisem abans que caduquin i els pots enviar als organitzadors de festivals amb un sol toc.",
-    "link": "Descobreix totes les funcions →"
+    "link": "Descobreix totes les funcions →",
+    "loyaltyTitle": "Targetes de fidelitat",
+    "loyaltyText": "Els clients aconsegueixen un segell a cada visita i guanyen un premi. Sense app ni targetes de paper.",
+    "reviewsTitle": "Ressenyes a Google",
+    "reviewsText": "Després de recollir la comanda, els clients reben automàticament una petició de ressenya a Google.",
+    "profitTextNoSage": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Fitxers de vendes a punt per a Xero o QuickBooks.",
+    "profitTextSent": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Vendes enviades automàticament a Xero o QuickBooks, o fitxers per a Sage.",
+    "profitTextSentNoSage": "Mira quant has guanyat a cada parada i què has de preparar per a la següent. Vendes enviades automàticament a Xero o QuickBooks."
   },
   "features": {
     "trialNote": "🎁 La prova gratuïta {months, plural, one {d’# mes} other {de # mesos}} ho inclou tot.",

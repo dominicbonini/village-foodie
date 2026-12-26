@@ -6447,6 +6447,7 @@
     "preOrderSystem": "Pre-order system",
     "onlineOrdering": "Online ordering",
     "kds": "Kitchen display (KDS)",
+    "loyalty": "Loyalty cards",
     "productInfo": "Product information",
     "guides": "Guides"
   },
@@ -6697,6 +6698,18 @@
       "accountant_reports": {
         "name": "Reports for your accountant"
       },
+      "sales_forecasts": {
+        "name": "Sales forecasts & prep lists"
+      },
+      "accounting_files_sage": {
+        "name": "Accounting files for Xero, QuickBooks and Sage"
+      },
+      "accounting_files": {
+        "name": "Accounting files for Xero and QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Xero & QuickBooks connection"
+      },
       "ticket_printing": {
         "name": "Kitchen ticket printing"
       },
@@ -6704,7 +6717,10 @@
         "name": "Customer-facing display"
       },
       "loyalty_stamp_cards": {
-        "name": "Digital loyalty cards"
+        "name": "Loyalty cards"
+      },
+      "google_review_requests": {
+        "name": "Google review requests"
       },
       "delivery": {
         "name": "Delivery orders"
@@ -6874,6 +6890,14 @@
       "loyalty": {
         "name": "Loyalty cards",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Sales forecasts",
+        "many": "yes"
+      },
+      "accounting_connection": {
+        "name": "The Xero & QuickBooks connection",
+        "many": "no"
       }
     }
   },
@@ -6914,7 +6938,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp auto-replies",
       "schedule_graphics": "Social media posts — your Facebook and Instagram schedule — ready to post",
-      "event_types": "Custom event types & pricing"
+      "event_types": "Custom event types & pricing",
+      "loyalty": "Loyalty cards",
+      "forecasting": "Sales forecasts & prep lists",
+      "accounting_connection": "Xero & QuickBooks connection"
     },
     "money": {
       "unlimitedOrders": "Unlimited online orders, 0% HatchGrab fee",
@@ -6995,6 +7022,10 @@
       "documents_reminders": "Save your certificates in one place, such as food hygiene, insurance and gas safety. We remind you before anything expires, and you can send them to an event or market organiser in one tap.",
       "profit_per_event": "Add what each dish costs you and see what you actually made at every event, not just your takings.",
       "accountant_reports": "Sales, tax and refunds for any month, quarter or tax year, ready to download for your accountant.",
+      "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same pitch and on the same day of the week.",
+      "accounting_files_sage": "Download your daily sales in your accounting software’s own import format.",
+      "accounting_files": "Download your daily sales in your accounting software’s own import format.",
+      "accounting_connection": "Your daily sales are sent to Xero or QuickBooks automatically each morning.",
       "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate card machine.",
       "customer_display": "A screen customers can see showing order numbers and when they’re ready.",
       "online_payments": "Take card payment upfront when customers order online, via Stripe.",
@@ -7014,7 +7045,8 @@
       "whatsapp_auto_replies": "Auto-reply to WhatsApp enquiries about your menu and schedule.",
       "messenger_instagram_replies": "Same as WhatsApp auto-replies, for Messenger and Instagram enquiries.",
       "sms_order_alerts": "Text customers automatically when their order’s ready.",
-      "loyalty_stamp_cards": "Reward repeat customers with digital loyalty cards — loyalty stamps collected and rewards redeemed automatically.",
+      "loyalty_stamp_cards": "A digital loyalty card for your customers. One stamp per visit, a reward you choose, and no app or account needed.",
+      "google_review_requests": "An automatic email after collection asks customers to review you on Google. Each customer is asked at most once every 60 days.",
       "delivery": "Deliver to customers nearby. You choose the distance, the delivery charge and the minimum order."
     },
     "metaTitle": "Plans & features compared — HatchGrab {country}"
@@ -8306,7 +8338,7 @@
     "more": {
       "eyebrow": "Everything else you need",
       "heading": "<o>More than</o> just online ordering.",
-      "line": "Stock, events, staff and paperwork, all in one place.",
+      "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
       "stockTitle": "Stock control",
       "stockText": "Set a count. Once a dish sells out, customers can’t order it.",
       "dealsTitle": "Meal deals & add-ons",
@@ -8315,11 +8347,15 @@
       "eventsText": "Set your own prices for festivals. Give private events their own order link and QR code.",
       "printingTitle": "Ticket printing",
       "printingText": "Print orders to your own Bluetooth or wired printer.",
-      "staffText": "Everyone gets their own login. Every screen stays in sync.",
-      "profitTitle": "Profit & reports",
-      "profitText": "See what you made at each pitch. Reports ready for your accountant.",
-      "importsTitle": "Automatic schedule import",
-      "importsText": "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+      "loyaltyTitle": "Loyalty cards",
+      "loyaltyText": "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+      "reviewsTitle": "Google reviews",
+      "reviewsText": "Customers are asked for a Google review automatically after they collect.",
+      "profitTitle": "Profit, forecasts & accounting",
+      "profitText": "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+      "profitTextNoSage": "See what you made at each pitch and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+      "profitTextSent": "See what you made at each pitch and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+      "profitTextSentNoSage": "See what you made at each pitch and what to prep for the next. Sales sent to Xero or QuickBooks automatically.",
       "certificatesTitle": "Certificates & reminders",
       "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap.",
       "link": "Explore all features →"
@@ -8580,6 +8616,10 @@
       "titleNoCountry": "Food Truck Kitchen Display System (KDS) | HatchGrab",
       "description": "One kitchen screen for online pre-orders and walk-up orders, in a browser or the iPad and Android apps. Built for food trucks. Free trial.",
       "descriptionWeb": "One kitchen screen for online pre-orders and walk-up orders, in any web browser. Built for food trucks. Free trial."
+    },
+    "loyalty": {
+      "title": "Loyalty cards for food trucks | HatchGrab",
+      "description": "A digital loyalty card for your food truck. Customers collect stamps with their email or phone number and earn a reward you choose. No app or paper cards."
     }
   },
   "productInfo": {
@@ -8644,7 +8684,8 @@
       "printing": "Print kitchen tickets from the iPad and Android apps",
       "whatsappGraphics": "Use WhatsApp auto-replies and social media schedule graphics",
       "whatsapp": "Use WhatsApp auto-replies",
-      "graphics": "Use social media schedule graphics"
+      "graphics": "Use social media schedule graphics",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Which plan is cheapest: {bands}.",
@@ -8660,12 +8701,14 @@
     "names": {
       "preOrder": "Food truck pre-order system",
       "onlineOrdering": "Online ordering for food trucks",
-      "kds": "Kitchen display system for food trucks"
+      "kds": "Kitchen display system for food trucks",
+      "loyalty": "Loyalty cards for food trucks"
     },
     "links": {
       "preOrder": "pre-orders and click and collect",
       "onlineOrdering": "your own online ordering page",
-      "kds": "kitchen display system"
+      "kds": "kitchen display system",
+      "loyalty": "loyalty cards"
     },
     "pricing": {
       "noMonthly": "No monthly fee on {plan} ({fee} on online orders).",
@@ -8738,6 +8781,30 @@
         "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a till"
       },
       "cta": "Upload a photo of your menu and see your kitchen screen in under 60 seconds."
+    },
+    "loyalty": {
+      "intro": "Give your regulars a reason to come back. A digital loyalty card that fills itself: customers collect a stamp every visit and earn a reward you choose, with no app, account or paper card.",
+      "howTitle": "How it works",
+      "how": {
+        "switchOn": "Switch on the loyalty card and choose the reward, such as a free dish or money off.",
+        "order": "Customers order with their email as usual. They get one stamp per visit when they collect.",
+        "full": "When the card is full, the reward is waiting at checkout on their next order.",
+        "walkUp": "Walk-up customers collect stamps too when you add their email or phone number to the order."
+      },
+      "controlTitle": "What you control",
+      "control": {
+        "stamps": "How many stamps a reward needs",
+        "reward": "The reward: a free dish or money off",
+        "lasts": "How long a reward lasts",
+        "logo": "Stamps that show your own logo"
+      },
+      "builtTitle": "Built for food trucks",
+      "built": {
+        "automatic": "Nothing extra to do at the hatch: stamps are added automatically",
+        "everywhere": "Works at every pitch, market and festival you trade at",
+        "kitchen": "Free dishes show on your kitchen screen, so nothing gets missed",
+        "dashboard": "See and fix any customer’s card from your dashboard"
+      }
     }
   },
   "regularPitches": {

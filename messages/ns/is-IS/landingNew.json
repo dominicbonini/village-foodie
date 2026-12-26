@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Allt hitt sem þú þarft",
     "heading": "<o>Meira en</o> bara netpantanir.",
-    "line": "Birgðir, viðburðir, starfsfólk og pappírsvinna, allt á einum stað.",
+    "line": "Vildarkjör, spár, bókhald, birgðir og pappírsvinna, allt á einum stað.",
     "stockTitle": "Birgðastjórnun",
     "stockText": "Skráðu fjölda. Þegar réttur er uppseldur geta viðskiptavinir ekki pantað hann.",
     "dealsTitle": "Tilboð og viðbætur",
@@ -134,14 +134,18 @@
     "eventsText": "Settu eigin verð fyrir hátíðir. Gefðu einkaviðburðum eigin pöntunartengil og QR-kóða.",
     "printingTitle": "Prentun eldhúsmiða",
     "printingText": "Prentaðu pantanir í þínum eigin Bluetooth- eða snúrutengda prentara.",
-    "staffText": "Allir fá sína eigin innskráningu. Allir skjáir haldast samstilltir.",
-    "profitTitle": "Hagnaður og skýrslur",
-    "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi. Skýrslur tilbúnar fyrir bókarann.",
-    "importsTitle": "Sjálfvirk innsetning dagskrár",
-    "importsText": "Dagsetningar á vefsíðunni þinni? Við finnum þær og setjum inn, svo þú þarft ekki að slá þær inn tvisvar. Þú samþykkir bara.",
+    "profitTitle": "Hagnaður, spár og bókhald",
+    "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Sölugögn tilbúin fyrir Xero, QuickBooks eða Sage.",
     "certificatesTitle": "Vottorð og áminningar",
     "certificatesText": "Geymdu vottorðin þín á einum stað. Fáðu áminningu áður en þau renna út og sendu þau til skipuleggjenda hátíða með einni snertingu.",
-    "link": "Skoða alla eiginleika →"
+    "link": "Skoða alla eiginleika →",
+    "loyaltyTitle": "Vildarkort",
+    "loyaltyText": "Viðskiptavinir fá stimpil í hverri heimsókn og vinna sér inn verðlaun. Ekkert app og engin pappírskort.",
+    "reviewsTitle": "Google-umsagnir",
+    "reviewsText": "Viðskiptavinir eru sjálfkrafa beðnir um Google-umsögn eftir að þeir sækja.",
+    "profitTextNoSage": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Sölugögn tilbúin fyrir Xero eða QuickBooks.",
+    "profitTextSent": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Salan send sjálfkrafa í Xero eða QuickBooks, eða skrár fyrir Sage.",
+    "profitTextSentNoSage": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Salan send sjálfkrafa í Xero eða QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",

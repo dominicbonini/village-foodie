@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatiniai atsakymai į WhatsApp užklausas apie jūsų meniu ir tvarkaraštį.",
     "messenger_instagram_replies": "Tas pats, kas WhatsApp automatiniai atsakymai, tik Messenger ir Instagram užklausoms.",
     "sms_order_alerts": "Automatiškai praneškite klientams SMS žinute, kai jų užsakymas paruoštas.",
-    "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – lojalumo antspaudai renkami ir dovanos panaudojamos automatiškai.",
-    "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs."
+    "loyalty_stamp_cards": "Skaitmeninė lojalumo kortelė jūsų klientams. Vienas antspaudas už apsilankymą, jūsų pasirinkta dovana, ir nereikia nei programėlės, nei paskyros.",
+    "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs.",
+    "sales_forecasts": "Matykite, kiek užsakymų ir kokių patiekalų tikėtis kituose turguose – apskaičiuota pagal ankstesnius užsakymus toje pačioje prekybos vietoje ir tą pačią savaitės dieną.",
+    "accounting_files_sage": "Atsisiųskite dienos pardavimus savo apskaitos programos importo formatu.",
+    "accounting_files": "Atsisiųskite dienos pardavimus savo apskaitos programos importo formatu.",
+    "accounting_connection": "Jūsų dienos pardavimai kiekvieną rytą automatiškai siunčiami į Xero ar QuickBooks.",
+    "google_review_requests": "Atsiėmus užsakymą, automatinis el. laiškas paprašo klientų įvertinti jus Google. Kiekvieno kliento prašoma ne dažniau kaip kartą per 60 dienų."
   },
   "metaTitle": "Planų ir funkcijų palyginimas – HatchGrab {country}"
 }

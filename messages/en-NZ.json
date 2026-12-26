@@ -21,7 +21,8 @@
   "featuresPage": {
     "detail": {
       "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate EFTPOS machine.",
-      "walkup_orders": "Take and manage orders at the hatch, paid on your own EFTPOS terminal."
+      "walkup_orders": "Take and manage orders at the hatch, paid on your own EFTPOS terminal.",
+      "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same site and on the same day of the week."
     }
   },
   "landing": {
@@ -79,13 +80,23 @@
       "devicesLine": "Phone, tablet, laptop or EFTPOS machine"
     },
     "more": {
-      "profitText": "See what you made at each site. Reports ready for your accountant."
+      "profitText": "See what you made at each site and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+      "profitTextNoSage": "See what you made at each site and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+      "profitTextSent": "See what you made at each site and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+      "profitTextSentNoSage": "See what you made at each site and what to prep for the next. Sales sent to Xero or QuickBooks automatically."
     }
   },
   "delivery": {
     "flat": "Unit or building",
     "phone": {
       "flat": "Unit — optional"
+    }
+  },
+  "solutionPages": {
+    "loyalty": {
+      "built": {
+        "everywhere": "Works at every site, market and festival you trade at"
+      }
     }
   }
 }

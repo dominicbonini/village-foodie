@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatyczne odpowiedzi na pytania o menu i harmonogram zadawane na WhatsAppie.",
     "messenger_instagram_replies": "To samo co automatyczne odpowiedzi WhatsApp, dla pytań z Messengera i Instagrama.",
     "sms_order_alerts": "Automatycznie wysyłaj klientom SMS, gdy ich zamówienie jest gotowe.",
-    "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami lojalnościowymi — pieczątki zbierane i nagrody realizowane automatycznie.",
-    "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie."
+    "loyalty_stamp_cards": "Cyfrowa karta lojalnościowa dla twoich klientów. Jedna pieczątka za wizytę, nagroda według twojego wyboru, bez aplikacji i zakładania konta.",
+    "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie.",
+    "sales_forecasts": "Zobacz, ile zamówień i jakich dań spodziewać się na kolejnych targach — na podstawie wcześniejszych zamówień w tym samym miejscu i w ten sam dzień tygodnia.",
+    "accounting_files_sage": "Pobieraj dzienną sprzedaż w formacie importu twojego programu księgowego.",
+    "accounting_files": "Pobieraj dzienną sprzedaż w formacie importu twojego programu księgowego.",
+    "accounting_connection": "Twoja dzienna sprzedaż trafia automatycznie do Xero lub QuickBooks każdego ranka.",
+    "google_review_requests": "Po odbiorze zamówienia automatyczny e-mail prosi klientów o opinię w Google. Każdy klient dostaje taką prośbę najwyżej raz na 60 dni."
   },
   "metaTitle": "Porównanie planów i funkcji — HatchGrab {country}"
 }

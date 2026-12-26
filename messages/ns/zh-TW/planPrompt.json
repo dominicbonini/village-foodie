@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "集點卡",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "銷售預測"
+    },
+    "accounting_connection": {
+      "name": "Xero 與 QuickBooks 串接"
     }
   }
 }

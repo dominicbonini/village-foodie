@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Ruokarekan ennakkotilausjärjestelmä",
     "onlineOrdering": "Verkkotilaukset ruokarekoille",
-    "kds": "Ruokarekan keittiönäyttö"
+    "kds": "Ruokarekan keittiönäyttö",
+    "loyalty": "Ruokarekan kanta-asiakaskortit"
   },
   "links": {
     "preOrder": "ennakkotilaukset ja nouto",
     "onlineOrdering": "oma verkkotilaussivu",
-    "kds": "keittiönäyttö (KDS)"
+    "kds": "keittiönäyttö (KDS)",
+    "loyalty": "kanta-asiakaskortit"
   },
   "pricing": {
     "noMonthly": "Ei kuukausimaksua paketissa {plan} ({fee} verkkotilauksista).",
@@ -80,5 +82,29 @@
       "terminal": "Käytä nykyistä maksupäätettäsi paikan päällä maksamiseen: HatchGrab ei ole kassajärjestelmä"
     },
     "cta": "Lataa kuva ruokalistastasi ja näe keittiönäyttösi alle 60 sekunnissa."
+  },
+  "loyalty": {
+    "intro": "Anna kanta-asiakkaillesi syy palata. Digitaalinen kanta-asiakaskortti, joka täyttyy itsestään: asiakkaat saavat leiman joka käynnillä ja ansaitsevat itse valitsemasi palkinnon – ilman sovellusta, tiliä tai paperikorttia.",
+    "howTitle": "Näin se toimii",
+    "how": {
+      "switchOn": "Ota kanta-asiakaskortti käyttöön ja valitse palkinto, esimerkiksi ilmainen annos tai alennus.",
+      "order": "Asiakkaat tilaavat sähköpostillaan tavalliseen tapaan. He saavat yhden leiman per käynti noutaessaan tilauksen.",
+      "full": "Kun kortti on täynnä, palkinto odottaa kassalla seuraavan tilauksen yhteydessä.",
+      "walkUp": "Myös paikan päällä tilaavat asiakkaat keräävät leimoja, kun lisäät heidän sähköpostinsa tai puhelinnumeronsa tilaukseen."
+    },
+    "controlTitle": "Sinä päätät",
+    "control": {
+      "stamps": "Montako leimaa palkintoon tarvitaan",
+      "reward": "Palkinto: ilmainen annos tai alennus",
+      "lasts": "Kuinka kauan palkinto on voimassa",
+      "logo": "Leimat omalla logollasi"
+    },
+    "builtTitle": "Tehty ruokarekoille",
+    "built": {
+      "automatic": "Luukulla ei tarvitse tehdä mitään ylimääräistä: leimat lisätään automaattisesti",
+      "everywhere": "Toimii jokaisella myyntipaikalla, markkinoilla ja festivaalilla, jossa myyt",
+      "kitchen": "Ilmaiset annokset näkyvät keittiönäytölläsi, joten mikään ei unohdu",
+      "dashboard": "Näe ja korjaa kenen tahansa asiakkaan kortti ohjauspaneelista"
+    }
   }
 }

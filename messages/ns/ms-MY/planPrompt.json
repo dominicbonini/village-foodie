@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kad kesetiaan",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "Ramalan jualan"
+    },
+    "accounting_connection": {
+      "name": "Sambungan Xero & QuickBooks"
     }
   }
 }

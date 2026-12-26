@@ -2,7 +2,9 @@
   "detail": {
     "walkup_orders": "Take and manage orders at the truck, paid on your own POS terminal.",
     "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate POS terminal.",
-    "time_slot_selection": "Customers choose a pick-up time slot, spreading demand across your service."
+    "time_slot_selection": "Customers choose a pick-up time slot, spreading demand across your service.",
+    "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same spot and on the same day of the week.",
+    "google_review_requests": "An automatic email after pickup asks customers to review you on Google. Each customer is asked at most once every 60 days."
   },
   "metaTitle": "Food truck ordering plans & features — HatchGrab {country}"
 }

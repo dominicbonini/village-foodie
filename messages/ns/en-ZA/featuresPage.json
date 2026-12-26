@@ -1,6 +1,7 @@
 {
   "detail": {
-    "walkup_orders": "Take and manage orders at the truck, paid on your own card terminal."
+    "walkup_orders": "Take and manage orders at the truck, paid on your own card terminal.",
+    "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same spot and on the same day of the week."
   },
   "metaTitle": "Food truck ordering plans & features — HatchGrab {country}"
 }

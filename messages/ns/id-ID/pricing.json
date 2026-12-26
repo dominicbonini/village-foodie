@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Balasan otomatis WhatsApp",
     "schedule_graphics": "Postingan media sosial — jadwal Facebook dan Instagram Anda — siap diposting",
-    "event_types": "Jenis acara & harga khusus"
+    "event_types": "Jenis acara & harga khusus",
+    "loyalty": "Kartu loyalitas",
+    "forecasting": "Prakiraan penjualan & daftar persiapan",
+    "accounting_connection": "Koneksi Xero & QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Pesanan online tanpa batas, biaya HatchGrab 0%",

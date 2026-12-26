@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatické odpovědi na WhatsAppu",
     "schedule_graphics": "Příspěvky na sociální sítě — váš rozpis pro Facebook a Instagram — připravené ke zveřejnění",
-    "event_types": "Vlastní typy akcí a ceny"
+    "event_types": "Vlastní typy akcí a ceny",
+    "loyalty": "Věrnostní karty",
+    "forecasting": "Prognózy prodeje a seznamy přípravy",
+    "accounting_connection": "Propojení s Xero a QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Neomezené online objednávky, poplatek HatchGrab 0 %",

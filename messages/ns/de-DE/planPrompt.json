@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Treuekarten",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Umsatzprognosen"
+    },
+    "accounting_connection": {
+      "name": "Die Anbindung an Xero & QuickBooks"
     }
   }
 }

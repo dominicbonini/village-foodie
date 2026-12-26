@@ -100,10 +100,25 @@
       "name": "ग्राहकले देख्ने डिस्प्ले"
     },
     "loyalty_stamp_cards": {
-      "name": "डिजिटल लोयल्टी कार्ड"
+      "name": "लोयल्टी कार्ड"
     },
     "delivery": {
       "name": "डेलिभरी अर्डर"
+    },
+    "sales_forecasts": {
+      "name": "बिक्री पूर्वानुमान र तयारी सूची"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks र Sage का लागि लेखा फाइल"
+    },
+    "accounting_files": {
+      "name": "Xero र QuickBooks का लागि लेखा फाइल"
+    },
+    "accounting_connection": {
+      "name": "Xero र QuickBooks कनेक्सन"
+    },
+    "google_review_requests": {
+      "name": "Google रिभ्यु अनुरोध"
     }
   },
   "cardRegionOnline": "स्ट्यान्डर्ड {region}",

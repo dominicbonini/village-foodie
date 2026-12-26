@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "កាតភាពស្មោះត្រង់",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "ការព្យាករការលក់"
+    },
+    "accounting_connection": {
+      "name": "ការភ្ជាប់ Xero និង QuickBooks"
     }
   }
 }

@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Οι κάρτες πιστότητας",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Οι προβλέψεις πωλήσεων"
+    },
+    "accounting_connection": {
+      "name": "Η σύνδεση με Xero & QuickBooks"
     }
   }
 }

@@ -100,10 +100,25 @@
       "name": "អេក្រង់សម្រាប់អតិថិជនមើល"
     },
     "loyalty_stamp_cards": {
-      "name": "កាតភាពស្មោះត្រង់ឌីជីថល"
+      "name": "កាតភាពស្មោះត្រង់"
     },
     "delivery": {
       "name": "ការកុម្ម៉ង់ដឹកជញ្ជូន"
+    },
+    "sales_forecasts": {
+      "name": "ការព្យាករការលក់ និងបញ្ជីរៀបចំម្ហូប"
+    },
+    "accounting_files_sage": {
+      "name": "ឯកសារគណនេយ្យសម្រាប់ Xero, QuickBooks និង Sage"
+    },
+    "accounting_files": {
+      "name": "ឯកសារគណនេយ្យសម្រាប់ Xero និង QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "ការភ្ជាប់ Xero និង QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "សំណើវាយតម្លៃលើ Google"
     }
   },
   "cardRegionOnline": "{region} ស្តង់ដារ",

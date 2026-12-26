@@ -44,5 +44,9 @@
     "titleNoCountry": "Food truck mutfak ekranı sistemi (KDS) | HatchGrab",
     "description": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı; tarayıcıda veya iPad ve Android uygulamalarında. Food truck’lar için. Ücretsiz deneyin.",
     "descriptionWeb": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı, herhangi bir web tarayıcısında. Food truck’lar için. Ücretsiz deneyin."
+  },
+  "loyalty": {
+    "title": "Food truck’lar için sadakat kartları | HatchGrab",
+    "description": "Food truck’ınız için dijital sadakat kartı. Müşteriler e-posta veya telefon numarasıyla damga toplar, seçtiğiniz ödülü kazanır. Uygulama gerekmez."
   }
 }

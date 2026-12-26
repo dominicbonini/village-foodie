@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistema de pedidos anticipados para food trucks",
     "onlineOrdering": "Pedidos online para food trucks",
-    "kds": "Pantalla de cocina (KDS) para food trucks"
+    "kds": "Pantalla de cocina (KDS) para food trucks",
+    "loyalty": "Tarjetas de fidelidad para food trucks"
   },
   "links": {
     "preOrder": "pedidos anticipados y click and collect",
     "onlineOrdering": "tu propia página de pedidos online",
-    "kds": "pantalla de cocina (KDS)"
+    "kds": "pantalla de cocina (KDS)",
+    "loyalty": "tarjetas de fidelidad"
   },
   "pricing": {
     "noMonthly": "Sin cuota mensual con {plan} ({fee} en pedidos online).",
@@ -80,5 +82,29 @@
       "terminal": "Sigue usando tu datáfono para cobrar en ventanilla: HatchGrab no es un TPV"
     },
     "cta": "Sube una foto de tu carta y mira tu pantalla de cocina en menos de 60 segundos."
+  },
+  "loyalty": {
+    "intro": "Dales a tus clientes habituales un motivo para volver. Una tarjeta de fidelidad digital que se rellena sola: suman un sello en cada visita y consiguen el premio que tú elijas, sin app, cuenta ni tarjeta de papel.",
+    "howTitle": "Cómo funciona",
+    "how": {
+      "switchOn": "Activa la tarjeta de fidelidad y elige el premio, como un plato gratis o un descuento.",
+      "order": "Los clientes piden con su email como siempre. Reciben un sello por visita al recoger su pedido.",
+      "full": "Cuando la tarjeta está completa, el premio les espera al pagar su siguiente pedido.",
+      "walkUp": "Los clientes de ventanilla también suman sellos cuando añades su email o teléfono al pedido."
+    },
+    "controlTitle": "Lo que tú decides",
+    "control": {
+      "stamps": "Cuántos sellos hacen falta para un premio",
+      "reward": "El premio: un plato gratis o un descuento",
+      "lasts": "Cuánto tiempo dura un premio",
+      "logo": "Sellos con tu propio logo"
+    },
+    "builtTitle": "Pensada para food trucks",
+    "built": {
+      "automatic": "Nada extra que hacer en la ventanilla: los sellos se añaden solos",
+      "everywhere": "Funciona en cada ubicación, mercado y festival en el que vendas",
+      "kitchen": "Los platos gratis aparecen en tu pantalla de cocina, para que no se escape nada",
+      "dashboard": "Consulta y corrige la tarjeta de cualquier cliente desde tu panel"
+    }
   }
 }

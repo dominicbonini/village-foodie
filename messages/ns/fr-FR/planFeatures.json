@@ -100,10 +100,25 @@
       "name": "Écran côté client"
     },
     "loyalty_stamp_cards": {
-      "name": "Cartes de fidélité numériques"
+      "name": "Cartes de fidélité"
     },
     "delivery": {
       "name": "Commandes en livraison"
+    },
+    "sales_forecasts": {
+      "name": "Prévisions de ventes et listes de préparation"
+    },
+    "accounting_files_sage": {
+      "name": "Fichiers comptables pour Xero, QuickBooks et Sage"
+    },
+    "accounting_files": {
+      "name": "Fichiers comptables pour Xero et QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Connexion Xero et QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Demandes d’avis Google"
     }
   },
   "cardRegionOnline": "{region} standard",

@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "ලෝයල්ටි කාඩ්පත්",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "විකුණුම් පුරෝකථන"
+    },
+    "accounting_connection": {
+      "name": "Xero සහ QuickBooks සම්බන්ධතාවය"
     }
   }
 }

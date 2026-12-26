@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "บัตรสะสมแต้ม",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "พยากรณ์ยอดขาย"
+    },
+    "accounting_connection": {
+      "name": "การเชื่อมต่อ Xero และ QuickBooks"
     }
   }
 }

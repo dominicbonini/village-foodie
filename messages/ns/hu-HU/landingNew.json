@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Minden más, amire szüksége van",
     "heading": "<o>Több mint</o> online rendelés.",
-    "line": "Készlet, események, munkatársak és papírmunka, egy helyen.",
+    "line": "Hűségprogram, előrejelzések, könyvelés, készlet és papírmunka, egy helyen.",
     "stockTitle": "Készletkezelés",
     "stockText": "Adjon meg egy darabszámot. Ha egy étel elfogy, a vásárlók már nem rendelhetik meg.",
     "dealsTitle": "Menük és extrák",
@@ -134,14 +134,18 @@
     "eventsText": "Állítson be saját árakat a fesztiválokra. A privát események saját rendelési linket és QR-kódot kapnak.",
     "printingTitle": "Rendelésjegyek nyomtatása",
     "printingText": "Nyomtassa a rendeléseket saját Bluetooth-os vagy vezetékes nyomtatójára.",
-    "staffText": "Mindenki saját belépést kap. Minden képernyő szinkronban marad.",
-    "profitTitle": "Nyereség és kimutatások",
-    "profitText": "Lássa, mennyit keresett az egyes helyszíneken. Kimutatások a könyvelőnek, készen.",
-    "importsTitle": "Automatikus menetrend-importálás",
-    "importsText": "Időpontok a weboldalán? Megkeressük és importáljuk őket, hogy ne kelljen kétszer beírnia. Önnek csak jóvá kell hagynia.",
+    "profitTitle": "Nyereség, előrejelzés és könyvelés",
+    "profitText": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Értékesítési fájlok készen a Xero, a QuickBooks vagy a Sage számára.",
     "certificatesTitle": "Tanúsítványok és emlékeztetők",
     "certificatesText": "Tartsa egy helyen a tanúsítványait. Emlékeztetőt kap, mielőtt lejárnak, és egy koppintással elküldheti őket a fesztiválszervezőknek.",
-    "link": "Fedezze fel az összes funkciót →"
+    "link": "Fedezze fel az összes funkciót →",
+    "loyaltyTitle": "Hűségkártyák",
+    "loyaltyText": "A vásárlók minden látogatáskor pecsétet gyűjtenek, és jutalmat kapnak. App és papírkártya nélkül.",
+    "reviewsTitle": "Google-értékelések",
+    "reviewsText": "Átvétel után a vásárlók automatikusan felkérést kapnak egy Google-értékelésre.",
+    "profitTextNoSage": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Értékesítési fájlok készen a Xero vagy a QuickBooks számára.",
+    "profitTextSent": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Az eladások automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe, a Sage-hez pedig fájlok készülnek.",
+    "profitTextSentNoSage": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Az eladások automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.} other {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.}}",

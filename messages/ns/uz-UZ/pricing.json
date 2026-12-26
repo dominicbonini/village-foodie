@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp avtojavoblari",
     "schedule_graphics": "Ijtimoiy tarmoq postlari — Facebook va Instagram uchun jadvalingiz — joylashga tayyor",
-    "event_types": "Maxsus tadbir turlari va narxlar"
+    "event_types": "Maxsus tadbir turlari va narxlar",
+    "loyalty": "Sodiqlik kartalari",
+    "forecasting": "Savdo prognozlari va tayyorgarlik roʻyxatlari",
+    "accounting_connection": "Xero va QuickBooks bilan ulanish"
   },
   "money": {
     "unlimitedOrders": "Cheksiz onlayn buyurtmalar, 0% HatchGrab komissiyasi",

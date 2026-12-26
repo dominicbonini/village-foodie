@@ -100,10 +100,25 @@
       "name": "Asiakasnäyttö"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitaaliset kanta-asiakaskortit"
+      "name": "Kanta-asiakaskortit"
     },
     "delivery": {
       "name": "Kotiinkuljetustilaukset"
+    },
+    "sales_forecasts": {
+      "name": "Myyntiennusteet ja valmistelulistat"
+    },
+    "accounting_files_sage": {
+      "name": "Kirjanpitotiedostot Xeroon, QuickBooksiin ja Sageen"
+    },
+    "accounting_files": {
+      "name": "Kirjanpitotiedostot Xeroon ja QuickBooksiin"
+    },
+    "accounting_connection": {
+      "name": "Xero- ja QuickBooks-yhteys"
+    },
+    "google_review_requests": {
+      "name": "Google-arvostelupyynnöt"
     }
   },
   "cardRegionOnline": "tavalliset {region}",

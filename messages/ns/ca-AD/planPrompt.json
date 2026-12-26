@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Les targetes de fidelitat",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Les previsions de vendes"
+    },
+    "accounting_connection": {
+      "name": "La connexió amb Xero i QuickBooks"
     }
   }
 }

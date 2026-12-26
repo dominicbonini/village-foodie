@@ -44,5 +44,9 @@
     "titleNoCountry": "Pantalla de cuina KDS per a food trucks | HatchGrab",
     "description": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, al navegador o a les apps per a iPad i Android. Prova-ho gratis.",
     "descriptionWeb": "Pantalla de cuina per a food trucks: comandes anticipades en línia i presencials, en qualsevol navegador. Prova-ho gratis."
+  },
+  "loyalty": {
+    "title": "Targetes de fidelitat per a food trucks | HatchGrab",
+    "description": "Targeta de fidelitat digital per a food trucks. Els clients sumen segells amb correu o telèfon i guanyen el premi que triïs. Sense app ni paper."
   }
 }

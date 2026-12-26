@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Oda mtandaoni",
     "kds": "Skrini ya jikoni (KDS)",
     "productInfo": "Taarifa za bidhaa",
-    "guides": "Miongozo"
+    "guides": "Miongozo",
+    "loyalty": "Kadi za uaminifu"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Skrini ya kuwaonyesha wateja"
       },
       "loyalty_stamp_cards": {
-        "name": "Kadi za uaminifu za kidijitali"
+        "name": "Kadi za uaminifu"
       },
       "delivery": {
         "name": "Oda za kusafirishwa"
+      },
+      "sales_forecasts": {
+        "name": "Makadirio ya mauzo na orodha za maandalizi"
+      },
+      "accounting_files_sage": {
+        "name": "Faili za uhasibu za Xero, QuickBooks na Sage"
+      },
+      "accounting_files": {
+        "name": "Faili za uhasibu za Xero na QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Muunganisho wa Xero na QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Maombi ya maoni ya Google"
       }
     },
     "cardRegionOnline": "{region} za kawaida",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Kadi za uaminifu",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Makadirio ya mauzo"
+      },
+      "accounting_connection": {
+        "name": "Muunganisho wa Xero na QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Majibu ya kiotomatiki ya WhatsApp",
       "schedule_graphics": "Machapisho ya mitandao ya kijamii — ratiba yako ya Facebook na Instagram — tayari kuchapishwa",
-      "event_types": "Aina maalum za matukio na bei"
+      "event_types": "Aina maalum za matukio na bei",
+      "loyalty": "Kadi za uaminifu",
+      "forecasting": "Makadirio ya mauzo na orodha za maandalizi",
+      "accounting_connection": "Muunganisho wa Xero na QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Oda za mtandaoni bila kikomo, ada ya HatchGrab 0%",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Majibu ya kiotomatiki ya WhatsApp kwa maswali kuhusu menyu na ratiba yako.",
       "messenger_instagram_replies": "Sawa na majibu ya kiotomatiki ya WhatsApp, kwa maswali ya Messenger na Instagram.",
       "sms_order_alerts": "Tuma SMS kwa wateja kiotomatiki oda yao ikiwa tayari.",
-      "loyalty_stamp_cards": "Wazawadie wateja wa kudumu kwa kadi za uaminifu za kidijitali — mihuri ya uaminifu hukusanywa na zawadi hutumiwa kiotomatiki.",
-      "delivery": "Safirisha oda kwa wateja walio karibu. Wewe unachagua umbali, ada ya usafirishaji na oda ya chini kabisa."
+      "loyalty_stamp_cards": "Kadi ya uaminifu ya kidijitali kwa wateja wako. Muhuri mmoja kwa kila ziara, zawadi unayochagua, bila programu wala akaunti.",
+      "delivery": "Safirisha oda kwa wateja walio karibu. Wewe unachagua umbali, ada ya usafirishaji na oda ya chini kabisa.",
+      "sales_forecasts": "Ona idadi ya oda na vyakula vya kutarajia kwenye masoko yako yajayo, kulingana na oda zako za awali kwenye eneo lilelile la kuuzia na siku ileile ya wiki.",
+      "accounting_files_sage": "Pakua mauzo yako ya kila siku katika muundo wa kuingiza wa programu yako ya uhasibu.",
+      "accounting_files": "Pakua mauzo yako ya kila siku katika muundo wa kuingiza wa programu yako ya uhasibu.",
+      "accounting_connection": "Mauzo yako ya kila siku hutumwa kwa Xero au QuickBooks kiotomatiki kila asubuhi.",
+      "google_review_requests": "Barua pepe ya kiotomatiki baada ya kuchukua oda huwaomba wateja wakuandikie maoni kwenye Google. Kila mteja huombwa si zaidi ya mara moja kila siku 60."
     },
     "metaTitle": "Linganisha vifurushi na huduma — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Kila kitu kingine unachohitaji",
       "heading": "<o>Zaidi ya</o> oda za mtandaoni tu.",
-      "line": "Stoku, matukio, wafanyakazi na makaratasi, vyote mahali pamoja.",
+      "line": "Uaminifu, makadirio, uhasibu, stoku na makaratasi, vyote mahali pamoja.",
       "stockTitle": "Udhibiti wa stoku",
       "stockText": "Weka idadi. Chakula kikiisha, wateja hawawezi kukiagiza.",
       "dealsTitle": "Ofa za mlo na nyongeza",
@@ -8319,14 +8349,18 @@
       "eventsText": "Weka bei zako mwenyewe kwa matamasha. Kila shughuli binafsi ipate kiungo chake cha oda na msimbo wa QR.",
       "printingTitle": "Kuchapisha tiketi",
       "printingText": "Chapisha oda kwenye printa yako ya Bluetooth au ya waya.",
-      "staffText": "Kila mtu anapata akaunti yake. Kila skrini inaenda sambamba.",
-      "profitTitle": "Faida na ripoti",
-      "profitText": "Ona ulichopata kwenye kila eneo la kuuzia. Ripoti tayari kwa mhasibu wako.",
-      "importsTitle": "Uingizaji wa ratiba kiotomatiki",
-      "importsText": "Tarehe ziko kwenye tovuti yako? Tunazitafuta na kuziingiza, ili usiziandike mara mbili. Wewe unaidhinisha tu.",
+      "profitTitle": "Faida, makadirio na uhasibu",
+      "profitText": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Faili za mauzo tayari kwa Xero, QuickBooks au Sage.",
       "certificatesTitle": "Vyeti na vikumbusho",
       "certificatesText": "Weka vyeti vyako mahali pamoja. Pata vikumbusho kabla havijaisha muda wake, na uvitume kwa waandaaji wa matamasha kwa mguso mmoja.",
-      "link": "Gundua huduma zote →"
+      "link": "Gundua huduma zote →",
+      "loyaltyTitle": "Kadi za uaminifu",
+      "loyaltyText": "Wateja hupata muhuri kila wanapokuja na kujishindia zawadi. Hakuna programu wala kadi za karatasi.",
+      "reviewsTitle": "Maoni ya Google",
+      "reviewsText": "Wateja huombwa kiotomatiki kuandika maoni kwenye Google baada ya kuchukua oda.",
+      "profitTextNoSage": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Faili za mauzo tayari kwa Xero au QuickBooks.",
+      "profitTextSent": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Mauzo hutumwa kwa Xero au QuickBooks kiotomatiki, au kama faili kwa Sage.",
+      "profitTextSentNoSage": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Mauzo hutumwa kwa Xero au QuickBooks kiotomatiki."
     },
     "features": {
       "trialNote": "🎁 Jaribio lako la bila malipo la {months, plural, one {mwezi #} other {miezi #}} linajumuisha kila kitu.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Skrini ya jikoni (KDS) kwa food truck | HatchGrab",
       "description": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari au programu za iPad na Android. Kwa food truck. Jaribu bure.",
       "descriptionWeb": "Skrini moja ya jikoni kwa oda za mapema mtandaoni na oda za papo hapo, kwenye kivinjari chochote. Imetengenezwa kwa food truck. Jaribu bure."
+    },
+    "loyalty": {
+      "title": "Kadi za uaminifu kwa food truck | HatchGrab",
+      "description": "Kadi ya uaminifu ya kidijitali kwa food truck yako. Wateja hukusanya mihuri kwa barua pepe au namba ya simu na kupata zawadi unayochagua."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Kuchapisha tiketi za jikoni kutoka programu za iPad na Android",
       "whatsappGraphics": "Kutumia majibu ya kiotomatiki ya WhatsApp na picha za ratiba kwa mitandao ya kijamii",
       "whatsapp": "Kutumia majibu ya kiotomatiki ya WhatsApp",
-      "graphics": "Kutumia picha za ratiba kwa mitandao ya kijamii"
+      "graphics": "Kutumia picha za ratiba kwa mitandao ya kijamii",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Kifurushi kipi ni nafuu zaidi: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Mfumo wa oda za mapema kwa food truck",
       "onlineOrdering": "Oda mtandaoni kwa food truck",
-      "kds": "Skrini ya jikoni (KDS) kwa food truck"
+      "kds": "Skrini ya jikoni (KDS) kwa food truck",
+      "loyalty": "Kadi za uaminifu kwa food truck"
     },
     "links": {
       "preOrder": "oda za mapema na agiza, kisha chukua",
       "onlineOrdering": "ukurasa wako wa oda mtandaoni",
-      "kds": "skrini ya jikoni (KDS)"
+      "kds": "skrini ya jikoni (KDS)",
+      "loyalty": "kadi za uaminifu"
     },
     "pricing": {
       "noMonthly": "Hakuna ada ya kila mwezi kwenye {plan} ({fee} kwa oda za mtandaoni).",
@@ -8742,6 +8783,30 @@
         "terminal": "Endelea kutumia mashine yako ya kadi kwa malipo ya papo hapo: HatchGrab si mashine ya kuuzia (POS)"
       },
       "cta": "Pakia picha ya menyu yako na uone skrini yako ya jikoni kwa chini ya sekunde 60."
+    },
+    "loyalty": {
+      "intro": "Wape wateja wako wa kudumu sababu ya kurudi. Kadi ya uaminifu ya kidijitali inayojijaza yenyewe: wateja hupata muhuri kila ziara na kujishindia zawadi unayochagua, bila programu, akaunti wala kadi ya karatasi.",
+      "howTitle": "Jinsi inavyofanya kazi",
+      "how": {
+        "switchOn": "Washa kadi ya uaminifu na uchague zawadi, kama mlo wa bure au punguzo la bei.",
+        "order": "Wateja huagiza kwa barua pepe yao kama kawaida. Hupata muhuri mmoja kwa kila ziara wanapochukua oda.",
+        "full": "Kadi ikijaa, zawadi inawasubiri wakati wa kulipa kwenye oda yao inayofuata.",
+        "walkUp": "Wateja wa papo hapo nao hukusanya mihuri unapoongeza barua pepe au namba yao ya simu kwenye oda."
+      },
+      "controlTitle": "Unachoamua wewe",
+      "control": {
+        "stamps": "Idadi ya mihuri inayohitajika kwa zawadi",
+        "reward": "Zawadi: mlo wa bure au punguzo la bei",
+        "lasts": "Muda ambao zawadi inadumu",
+        "logo": "Mihuri yenye nembo yako mwenyewe"
+      },
+      "builtTitle": "Imetengenezwa kwa food truck",
+      "built": {
+        "automatic": "Hakuna kazi ya ziada kwenye food truck: mihuri huongezwa kiotomatiki",
+        "everywhere": "Inafanya kazi kwenye kila eneo la kuuzia, soko na tamasha unalouzia",
+        "kitchen": "Milo ya bure huonekana kwenye skrini yako ya jikoni, hivyo hakuna kinachosahaulika",
+        "dashboard": "Ona na urekebishe kadi ya mteja yeyote kwenye dashibodi yako"
+      }
     }
   },
   "regularPitches": {

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Respuestas automáticas de WhatsApp",
     "schedule_graphics": "Publicaciones para redes sociales — tu agenda para Facebook e Instagram — listas para publicar",
-    "event_types": "Tipos de evento y precios personalizados"
+    "event_types": "Tipos de evento y precios personalizados",
+    "loyalty": "Tarjetas de fidelidad",
+    "forecasting": "Previsiones de ventas y listas de preparación",
+    "accounting_connection": "Conexión con Xero y QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Pedidos online ilimitados, 0 % de comisión de HatchGrab",

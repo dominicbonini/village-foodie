@@ -60,7 +60,8 @@
     "printing": "Imprimer les tickets cuisine depuis les applis iPad et Android",
     "whatsappGraphics": "Utiliser les réponses automatiques WhatsApp et les visuels de planning pour les réseaux sociaux",
     "whatsapp": "Utiliser les réponses automatiques WhatsApp",
-    "graphics": "Utiliser les visuels de planning pour les réseaux sociaux"
+    "graphics": "Utiliser les visuels de planning pour les réseaux sociaux",
+    "named": "{name} : {detail}"
   },
   "cheapest": {
     "line": "L’offre la moins chère : {bands}.",

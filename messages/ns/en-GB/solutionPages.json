@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Food truck pre-order system",
     "onlineOrdering": "Online ordering for food trucks",
-    "kds": "Kitchen display system for food trucks"
+    "kds": "Kitchen display system for food trucks",
+    "loyalty": "Loyalty cards for food trucks"
   },
   "links": {
     "preOrder": "pre-orders and click and collect",
     "onlineOrdering": "your own online ordering page",
-    "kds": "kitchen display system"
+    "kds": "kitchen display system",
+    "loyalty": "loyalty cards"
   },
   "pricing": {
     "noMonthly": "No monthly fee on {plan} ({fee} on online orders).",
@@ -80,5 +82,29 @@
       "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a till"
     },
     "cta": "Upload a photo of your menu and see your kitchen screen in under 60 seconds."
+  },
+  "loyalty": {
+    "intro": "Give your regulars a reason to come back. A digital loyalty card that fills itself: customers collect a stamp every visit and earn a reward you choose, with no app, account or paper card.",
+    "howTitle": "How it works",
+    "how": {
+      "switchOn": "Switch on the loyalty card and choose the reward, such as a free dish or money off.",
+      "order": "Customers order with their email as usual. They get one stamp per visit when they collect.",
+      "full": "When the card is full, the reward is waiting at checkout on their next order.",
+      "walkUp": "Walk-up customers collect stamps too when you add their email or phone number to the order."
+    },
+    "controlTitle": "What you control",
+    "control": {
+      "stamps": "How many stamps a reward needs",
+      "reward": "The reward: a free dish or money off",
+      "lasts": "How long a reward lasts",
+      "logo": "Stamps that show your own logo"
+    },
+    "builtTitle": "Built for food trucks",
+    "built": {
+      "automatic": "Nothing extra to do at the hatch: stamps are added automatically",
+      "everywhere": "Works at every pitch, market and festival you trade at",
+      "kitchen": "Free dishes show on your kitchen screen, so nothing gets missed",
+      "dashboard": "See and fix any customer’s card from your dashboard"
+    }
   }
 }

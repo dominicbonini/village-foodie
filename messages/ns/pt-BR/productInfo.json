@@ -60,7 +60,8 @@
     "printing": "Imprimir comandas da cozinha pelos apps para iPad e Android",
     "whatsappGraphics": "Usar respostas automáticas no WhatsApp e artes da agenda para redes sociais",
     "whatsapp": "Usar respostas automáticas no WhatsApp",
-    "graphics": "Usar artes da agenda para redes sociais"
+    "graphics": "Usar artes da agenda para redes sociais",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Qual plano sai mais barato: {bands}.",

@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Porosi online",
     "kds": "Ekran kuzhine (KDS)",
     "productInfo": "Informacion për produktin",
-    "guides": "Udhëzues"
+    "guides": "Udhëzues",
+    "loyalty": "Kartat e besnikërisë"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ekran për klientët"
       },
       "loyalty_stamp_cards": {
-        "name": "Karta digjitale besnikërie"
+        "name": "Kartat e besnikërisë"
       },
       "delivery": {
         "name": "Porositë me dorëzim"
+      },
+      "sales_forecasts": {
+        "name": "Parashikime shitjesh dhe lista përgatitjeje"
+      },
+      "accounting_files_sage": {
+        "name": "Skedarë kontabiliteti për Xero, QuickBooks dhe Sage"
+      },
+      "accounting_files": {
+        "name": "Skedarë kontabiliteti për Xero dhe QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Lidhja me Xero dhe QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Kërkesa për vlerësime në Google"
       }
     },
     "cardRegionOnline": "{region} standarde",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Kartat e besnikërisë",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Parashikimet e shitjeve"
+      },
+      "accounting_connection": {
+        "name": "Lidhja me Xero dhe QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Përgjigje automatike në WhatsApp",
       "schedule_graphics": "Postime për rrjetet sociale — orari juaj për Facebook dhe Instagram — gati për t’u postuar",
-      "event_types": "Lloje eventesh dhe çmime të personalizuara"
+      "event_types": "Lloje eventesh dhe çmime të personalizuara",
+      "loyalty": "Kartat e besnikërisë",
+      "forecasting": "Parashikime shitjesh dhe lista përgatitjeje",
+      "accounting_connection": "Lidhja me Xero dhe QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Porosi online pa limit, 0% tarifë HatchGrab",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Përgjigjuni automatikisht pyetjeve në WhatsApp për menunë dhe orarin tuaj.",
       "messenger_instagram_replies": "Njësoj si përgjigjet automatike në WhatsApp, për pyetjet në Messenger dhe Instagram.",
       "sms_order_alerts": "Njoftoni klientët automatikisht me SMS kur porosia e tyre është gati.",
-      "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale besnikërie — vulat mblidhen dhe shpërblimet përdoren automatikisht.",
-      "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale."
+      "loyalty_stamp_cards": "Një kartë digjitale besnikërie për klientët tuaj. Një vulë për çdo vizitë, një shpërblim që e zgjidhni ju dhe pa aplikacion apo llogari.",
+      "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale.",
+      "sales_forecasts": "Shikoni sa porosi dhe cilat pjata të prisni në tregjet e ardhshme, të llogaritura nga porositë tuaja të mëparshme në të njëjtin vend dhe në të njëjtën ditë të javës.",
+      "accounting_files_sage": "Shkarkoni shitjet ditore në formatin e importit të vetë programit tuaj të kontabilitetit.",
+      "accounting_files": "Shkarkoni shitjet ditore në formatin e importit të vetë programit tuaj të kontabilitetit.",
+      "accounting_connection": "Shitjet tuaja ditore dërgohen automatikisht në Xero ose QuickBooks çdo mëngjes.",
+      "google_review_requests": "Një email automatik pas marrjes së porosisë u kërkon klientëve t’ju vlerësojnë në Google. Çdo klienti i kërkohet më së shumti një herë në 60 ditë."
     },
     "metaTitle": "Krahasimi i paketave dhe funksioneve — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Çdo gjë tjetër që ju duhet",
       "heading": "<o>Më shumë se</o> thjesht porosi online.",
-      "line": "Stoku, eventet, stafi dhe dokumentet, të gjitha në një vend.",
+      "line": "Besnikëria, parashikimet, kontabiliteti, stoku dhe dokumentet, të gjitha në një vend.",
       "stockTitle": "Kontrolli i stokut",
       "stockText": "Vendosni një sasi. Kur një pjatë mbaron, klientët nuk mund ta porosisin më.",
       "dealsTitle": "Menu kombo dhe shtesa",
@@ -8319,14 +8349,18 @@
       "eventsText": "Vendosni çmimet tuaja për festivalet. Eventet private marrin lidhjen e tyre të porosive dhe kodin QR.",
       "printingTitle": "Printimi i tiketave të kuzhinës",
       "printingText": "Printoni porositë në printerin tuaj Bluetooth ose me kabllo.",
-      "staffText": "Secili merr hyrjen e vet. Çdo ekran mbetet i sinkronizuar.",
-      "profitTitle": "Fitimi dhe raportet",
-      "profitText": "Shikoni sa fituat në çdo vend shitjeje. Raporte gati për kontabilistin tuaj.",
-      "importsTitle": "Importim automatik i orarit",
-      "importsText": "Datat janë në faqen tuaj të internetit? I gjejmë dhe i importojmë, që të mos i shkruani dy herë. Ju vetëm konfirmoni.",
+      "profitTitle": "Fitimi, parashikimet dhe kontabiliteti",
+      "profitText": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Skedarë shitjesh gati për Xero, QuickBooks ose Sage.",
       "certificatesTitle": "Certifikata dhe kujtesa",
       "certificatesText": "Mbani certifikatat në një vend. Merrni kujtesë para se të skadojnë dhe dërgojuani organizatorëve të festivaleve me një prekje.",
-      "link": "Shikoni të gjitha funksionet →"
+      "link": "Shikoni të gjitha funksionet →",
+      "loyaltyTitle": "Kartat e besnikërisë",
+      "loyaltyText": "Klientët marrin një vulë në çdo vizitë dhe fitojnë një shpërblim. Pa aplikacion dhe pa karta letre.",
+      "reviewsTitle": "Vlerësime në Google",
+      "reviewsText": "Pas marrjes së porosisë, klientëve u kërkohet automatikisht një vlerësim në Google.",
+      "profitTextNoSage": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Skedarë shitjesh gati për Xero ose QuickBooks.",
+      "profitTextSent": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Shitjet dërgohen automatikisht në Xero ose QuickBooks, ose skedarë për Sage.",
+      "profitTextSentNoSage": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Shitjet dërgohen automatikisht në Xero ose QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Prova juaj falas prej {months, plural, one {# muaji} other {# muajsh}} përfshin gjithçka.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Ekran kuzhine (KDS) për food truck | HatchGrab",
       "description": "Ekran kuzhine për food truck: porosi paraprake online dhe porosi në vend, në shfletues ose në aplikacionet për iPad dhe Android. Provojeni falas.",
       "descriptionWeb": "Ekran kuzhine për food truck: porosi paraprake online dhe porosi në vend, në çdo shfletues interneti. Provojeni falas."
+    },
+    "loyalty": {
+      "title": "Kartat e besnikërisë për food truck | HatchGrab",
+      "description": "Kartë digjitale besnikërie për food truck-un. Klientët mbledhin vula me email ose numër telefoni dhe fitojnë shpërblimin që zgjidhni ju. Pa aplikacion."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Printon tiketa kuzhine nga aplikacionet për iPad dhe Android",
       "whatsappGraphics": "Përdor përgjigje automatike në WhatsApp dhe grafika të orarit për rrjetet sociale",
       "whatsapp": "Përdor përgjigje automatike në WhatsApp",
-      "graphics": "Përdor grafika të orarit për rrjetet sociale"
+      "graphics": "Përdor grafika të orarit për rrjetet sociale",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Cila paketë del më lirë: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistem porosish paraprake për food truck",
       "onlineOrdering": "Porosi online për food truck",
-      "kds": "Ekran kuzhine (KDS) për food truck"
+      "kds": "Ekran kuzhine (KDS) për food truck",
+      "loyalty": "Kartat e besnikërisë për food truck"
     },
     "links": {
       "preOrder": "porosi paraprake me marrje personale",
       "onlineOrdering": "faqja juaj e porosive online",
-      "kds": "ekran kuzhine (KDS)"
+      "kds": "ekran kuzhine (KDS)",
+      "loyalty": "kartat e besnikërisë"
     },
     "pricing": {
       "noMonthly": "Pa tarifë mujore me {plan} ({fee} për porositë online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Mbani terminalin tuaj POS për pagesat në vend: HatchGrab nuk është arkë"
       },
       "cta": "Ngarkoni një foto të menusë dhe shikoni ekranin tuaj të kuzhinës për më pak se 60 sekonda."
+    },
+    "loyalty": {
+      "intro": "Jepuni klientëve të rregullt një arsye për t’u kthyer. Një kartë digjitale besnikërie që mbushet vetë: klientët marrin një vulë në çdo vizitë dhe fitojnë shpërblimin që zgjidhni ju, pa aplikacion, llogari apo kartë letre.",
+      "howTitle": "Si funksionon",
+      "how": {
+        "switchOn": "Aktivizoni kartën e besnikërisë dhe zgjidhni shpërblimin, si një pjatë falas ose një zbritje.",
+        "order": "Klientët porosisin me email si zakonisht. Marrin një vulë për çdo vizitë kur tërheqin porosinë.",
+        "full": "Kur karta mbushet, shpërblimi i pret në pagesë te porosia e radhës.",
+        "walkUp": "Edhe klientët në vend mbledhin vula kur shtoni email-in ose numrin e tyre të telefonit te porosia."
+      },
+      "controlTitle": "Çfarë kontrolloni",
+      "control": {
+        "stamps": "Sa vula duhen për një shpërblim",
+        "reward": "Shpërblimi: një pjatë falas ose një zbritje",
+        "lasts": "Sa kohë vlen shpërblimi",
+        "logo": "Vula me logon tuaj"
+      },
+      "builtTitle": "I krijuar për food truck",
+      "built": {
+        "automatic": "Asgjë shtesë te sporteli: vulat shtohen automatikisht",
+        "everywhere": "Funksionon në çdo vend shitjeje, treg dhe festival ku shisni",
+        "kitchen": "Pjatat falas shfaqen në ekranin e kuzhinës, që të mos humbasë asgjë",
+        "dashboard": "Shikoni dhe korrigjoni kartën e çdo klienti nga paneli"
+      }
     }
   },
   "regularPitches": {

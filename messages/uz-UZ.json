@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Onlayn buyurtma",
     "kds": "Oshxona ekrani (KDS)",
     "productInfo": "Mahsulot haqida",
-    "guides": "Qoʻllanmalar"
+    "guides": "Qoʻllanmalar",
+    "loyalty": "Sodiqlik kartalari"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Mijozlar uchun ekran"
       },
       "loyalty_stamp_cards": {
-        "name": "Raqamli sodiqlik kartalari"
+        "name": "Sodiqlik kartalari"
       },
       "delivery": {
         "name": "Yetkazib berish buyurtmalari"
+      },
+      "sales_forecasts": {
+        "name": "Savdo prognozlari va tayyorgarlik roʻyxatlari"
+      },
+      "accounting_files_sage": {
+        "name": "Xero, QuickBooks va Sage uchun buxgalteriya fayllari"
+      },
+      "accounting_files": {
+        "name": "Xero va QuickBooks uchun buxgalteriya fayllari"
+      },
+      "accounting_connection": {
+        "name": "Xero va QuickBooks bilan ulanish"
+      },
+      "google_review_requests": {
+        "name": "Google sharhi soʻrovlari"
       }
     },
     "cardRegionOnline": "standart {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Sodiqlik kartalari",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Savdo prognozlari"
+      },
+      "accounting_connection": {
+        "name": "Xero va QuickBooks bilan ulanish"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp avtojavoblari",
       "schedule_graphics": "Ijtimoiy tarmoq postlari — Facebook va Instagram uchun jadvalingiz — joylashga tayyor",
-      "event_types": "Maxsus tadbir turlari va narxlar"
+      "event_types": "Maxsus tadbir turlari va narxlar",
+      "loyalty": "Sodiqlik kartalari",
+      "forecasting": "Savdo prognozlari va tayyorgarlik roʻyxatlari",
+      "accounting_connection": "Xero va QuickBooks bilan ulanish"
     },
     "money": {
       "unlimitedOrders": "Cheksiz onlayn buyurtmalar, 0% HatchGrab komissiyasi",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "WhatsApp avtojavoblari: menyu va jadvalingiz haqidagi soʻrovlarga avtomatik javob.",
       "messenger_instagram_replies": "WhatsApp avtojavoblari kabi, faqat Messenger va Instagram soʻrovlari uchun.",
       "sms_order_alerts": "Buyurtma tayyor boʻlganda mijozlarga avtomatik SMS yuboriladi.",
-      "loyalty_stamp_cards": "Doimiy mijozlarni raqamli sodiqlik kartalari bilan ragʻbatlantiring — sodiqlik muhrlari avtomatik yigʻiladi, mukofotlar avtomatik ishlatiladi.",
-      "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz."
+      "loyalty_stamp_cards": "Mijozlaringiz uchun raqamli sodiqlik kartasi. Har tashrif uchun bitta muhr, oʻzingiz tanlagan mukofot — ilova yoki akkaunt kerak emas.",
+      "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz.",
+      "sales_forecasts": "Keyingi bozorlarda qancha buyurtma va qaysi taomlar kutilishini koʻring — xuddi shu savdo joyi va haftaning xuddi shu kunidagi oldingi buyurtmalaringiz asosida hisoblanadi.",
+      "accounting_files_sage": "Kunlik savdolaringizni buxgalteriya dasturingizning oʻz import formatida yuklab oling.",
+      "accounting_files": "Kunlik savdolaringizni buxgalteriya dasturingizning oʻz import formatida yuklab oling.",
+      "accounting_connection": "Kunlik savdolaringiz har kuni ertalab Xero yoki QuickBooks dasturiga avtomatik yuboriladi.",
+      "google_review_requests": "Buyurtma olib ketilgach, avtomatik xat mijozlardan sizga Google’da sharh qoldirishni soʻraydi. Har bir mijozdan 60 kunda koʻpi bilan bir marta soʻraladi."
     },
     "metaTitle": "Tariflar va imkoniyatlar — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Kerakli boshqa hamma narsa",
       "heading": "Oddiy onlayn buyurtmadan <o>koʻproq.</o>",
-      "line": "Zaxira, tadbirlar, xodimlar va hujjatlar — barchasi bir joyda.",
+      "line": "Sodiqlik, prognozlar, buxgalteriya, zaxira va hujjatlar — barchasi bir joyda.",
       "stockTitle": "Zaxira nazorati",
       "stockText": "Sonini belgilang. Taom tugagach, mijozlar uni buyurtma qila olmaydi.",
       "dealsTitle": "Kombo va qoʻshimchalar",
@@ -8319,14 +8349,18 @@
       "eventsText": "Festivallar uchun oʻz narxlaringizni belgilang. Shaxsiy tadbirlarga alohida buyurtma havolasi va QR-kod bering.",
       "printingTitle": "Oshxona cheklarini chop etish",
       "printingText": "Buyurtmalarni oʻz Bluetooth yoki simli printeringizda chop eting.",
-      "staffText": "Har kimning oʻz logini bor. Barcha ekranlar sinxron ishlaydi.",
-      "profitTitle": "Foyda va hisobotlar",
-      "profitText": "Har bir savdo joyida qancha ishlaganingizni koʻring. Hisobotlar buxgalteringiz uchun tayyor.",
-      "importsTitle": "Jadvalni avtomatik import qilish",
-      "importsText": "Sanalar saytingizdami? Biz ularni topib, import qilamiz, ikki marta kiritishingiz shart emas. Siz faqat tasdiqlaysiz.",
+      "profitTitle": "Foyda, prognozlar va buxgalteriya",
+      "profitText": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdo fayllari Xero, QuickBooks yoki Sage uchun tayyor.",
       "certificatesTitle": "Sertifikatlar va eslatmalar",
       "certificatesText": "Sertifikatlaringizni bir joyda saqlang. Muddati tugashidan oldin eslatma oling va ularni festival tashkilotchilariga bir bosishda yuboring.",
-      "link": "Barcha imkoniyatlar →"
+      "link": "Barcha imkoniyatlar →",
+      "loyaltyTitle": "Sodiqlik kartalari",
+      "loyaltyText": "Mijozlar har tashrifda muhr yigʻadi va mukofot oladi. Ilova yoki qogʻoz karta kerak emas.",
+      "reviewsTitle": "Google sharhlari",
+      "reviewsText": "Buyurtmani olib ketgach, mijozlardan avtomatik ravishda Google sharhi soʻraladi.",
+      "profitTextNoSage": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdo fayllari Xero yoki QuickBooks uchun tayyor.",
+      "profitTextSent": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdolar Xero yoki QuickBooks dasturiga avtomatik yuboriladi, Sage uchun esa fayllar tayyorlanadi.",
+      "profitTextSentNoSage": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdolar Xero yoki QuickBooks dasturiga avtomatik yuboriladi."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 # oylik bepul sinov davriga hamma narsa kiradi.} other {🎁 # oylik bepul sinov davriga hamma narsa kiradi.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Fudtrak uchun oshxona ekrani (KDS) | HatchGrab",
       "description": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalar uchun bitta oshxona ekrani — brauzerda yoki iPad va Android ilovalarida. Bepul sinab koʻring.",
       "descriptionWeb": "Onlayn oldindan buyurtmalar va oyna oldidagi buyurtmalar uchun bitta oshxona ekrani — istalgan brauzerda. Fudtraklar uchun. Bepul sinab koʻring."
+    },
+    "loyalty": {
+      "title": "Fudtraklar uchun sodiqlik kartalari | HatchGrab",
+      "description": "Fudtrakingiz uchun raqamli sodiqlik kartasi. Mijozlar e-pochta yoki telefon raqami bilan muhr yigʻib, siz tanlagan mukofotni oladi. Ilova kerak emas."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "iPad va Android ilovalaridan oshxona cheklarini chop etish",
       "whatsappGraphics": "WhatsApp avtojavoblari va ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish",
       "whatsapp": "WhatsApp avtojavoblaridan foydalanish",
-      "graphics": "Ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish"
+      "graphics": "Ijtimoiy tarmoqlar uchun jadval rasmlaridan foydalanish",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Qaysi tarif arzonroq: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Fudtrak uchun oldindan buyurtma tizimi",
       "onlineOrdering": "Fudtraklar uchun onlayn buyurtma",
-      "kds": "Fudtraklar uchun oshxona ekrani tizimi"
+      "kds": "Fudtraklar uchun oshxona ekrani tizimi",
+      "loyalty": "Fudtraklar uchun sodiqlik kartalari"
     },
     "links": {
       "preOrder": "oldindan buyurtma va olib ketish",
       "onlineOrdering": "oʻzingizning onlayn buyurtma sahifangiz",
-      "kds": "oshxona ekrani tizimi"
+      "kds": "oshxona ekrani tizimi",
+      "loyalty": "sodiqlik kartalari"
     },
     "pricing": {
       "noMonthly": "{plan} tarifida oylik toʻlov yoʻq (onlayn buyurtmalardan {fee}).",
@@ -8742,6 +8783,30 @@
         "terminal": "Oyna oldidagi toʻlovlar uchun hozirgi toʻlov terminalingizdan foydalanishda davom eting: HatchGrab kassa emas"
       },
       "cta": "Menyuingiz rasmini yuklang va oshxona ekraningizni 60 soniyadan kamroq vaqtda koʻring."
+    },
+    "loyalty": {
+      "intro": "Doimiy mijozlaringizga qaytib kelish uchun sabab bering. Oʻzi toʻladigan raqamli sodiqlik kartasi: mijozlar har tashrifda muhr yigʻadi va siz tanlagan mukofotni oladi — ilova, akkaunt yoki qogʻoz karta kerak emas.",
+      "howTitle": "Qanday ishlaydi",
+      "how": {
+        "switchOn": "Sodiqlik kartasini yoqing va mukofotni tanlang, masalan, bepul taom yoki chegirma.",
+        "order": "Mijozlar odatdagidek e-pochtasi bilan buyurtma beradi. Buyurtmani olib ketganda har tashrif uchun bitta muhr oladi.",
+        "full": "Karta toʻlganda mukofot keyingi buyurtmani rasmiylashtirishda mijozni kutib turadi.",
+        "walkUp": "Buyurtmaga e-pochta yoki telefon raqamini qoʻshsangiz, oyna oldida buyurtma beradigan mijozlar ham muhr yigʻadi."
+      },
+      "controlTitle": "Nimalarni siz belgilaysiz",
+      "control": {
+        "stamps": "Mukofot uchun nechta muhr kerakligi",
+        "reward": "Mukofot: bepul taom yoki chegirma",
+        "lasts": "Mukofot qancha muddat amal qilishi",
+        "logo": "Oʻz logotipingiz tushirilgan muhrlar"
+      },
+      "builtTitle": "Fudtraklar uchun yaratilgan",
+      "built": {
+        "automatic": "Sotuv oynasida ortiqcha ish yoʻq: muhrlar avtomatik qoʻshiladi",
+        "everywhere": "Siz savdo qiladigan har bir joy, bozor va festivalda ishlaydi",
+        "kitchen": "Bepul taomlar oshxona ekraningizda koʻrinadi, shuning uchun hech narsa esdan chiqmaydi",
+        "dashboard": "Istalgan mijozning kartasini panelingizda koʻring va tuzating"
+      }
     }
   },
   "regularPitches": {

@@ -60,7 +60,8 @@
     "printing": "Imprimir tiquets de cuina des de les apps per a iPad i Android",
     "whatsappGraphics": "Fer servir respostes automàtiques de WhatsApp i imatges del calendari per a les xarxes socials",
     "whatsapp": "Fer servir respostes automàtiques de WhatsApp",
-    "graphics": "Fer servir imatges del calendari per a les xarxes socials"
+    "graphics": "Fer servir imatges del calendari per a les xarxes socials",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Quin pla surt més barat: {bands}.",

@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatische antwoorden op WhatsApp-vragen over je menukaart en planning.",
     "messenger_instagram_replies": "Net als de automatische antwoorden via WhatsApp, maar voor vragen via Messenger en Instagram.",
     "sms_order_alerts": "Stuur klanten automatisch een sms als hun bestelling klaar is.",
-    "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — spaarstempels verzamelen en beloningen inwisselen gaat automatisch.",
-    "delivery": "Bezorg bij klanten in de buurt. Jij kiest de afstand, de bezorgkosten en de minimale bestelling."
+    "loyalty_stamp_cards": "Een digitale spaarkaart voor je klanten. Eén stempel per bezoek, een beloning die jij kiest, en geen app of account nodig.",
+    "delivery": "Bezorg bij klanten in de buurt. Jij kiest de afstand, de bezorgkosten en de minimale bestelling.",
+    "sales_forecasts": "Zie hoeveel bestellingen en welke gerechten je op je volgende markten kunt verwachten, berekend uit je eerdere bestellingen op dezelfde standplaats en op dezelfde dag van de week.",
+    "accounting_files_sage": "Download je dagelijkse verkopen in het eigen importformaat van je boekhoudsoftware.",
+    "accounting_files": "Download je dagelijkse verkopen in het eigen importformaat van je boekhoudsoftware.",
+    "accounting_connection": "Je dagelijkse verkopen gaan elke ochtend automatisch naar Xero of QuickBooks.",
+    "google_review_requests": "Na het ophalen vraagt een automatische e-mail klanten om je een review op Google te geven. Elke klant krijgt die vraag hooguit één keer per 60 dagen."
   },
   "metaTitle": "Abonnementen & functies vergeleken — HatchGrab {country}"
 }

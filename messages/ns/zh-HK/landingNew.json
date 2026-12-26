@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "其他所需功能，一應俱全",
     "heading": "<o>不只是</o>網上落單。",
-    "line": "存貨、活動、員工及文件，盡在一處。",
+    "line": "獎賞卡、銷售預測、會計、存貨及文件，盡在一處。",
     "stockTitle": "存貨管理",
     "stockText": "設定數量，食品一賣完，顧客便不能再落單。",
     "dealsTitle": "套餐優惠及附加選項",
@@ -134,14 +134,18 @@
     "eventsText": "為節慶活動設定自訂價錢，並為私人活動提供專屬落單連結及 QR 碼。",
     "printingTitle": "打印廚房單",
     "printingText": "用你自己的 Bluetooth 或有線打印機打印訂單。",
-    "staffText": "每位員工都有自己的登入帳戶，所有畫面保持同步。",
-    "profitTitle": "利潤及報表",
-    "profitText": "查看每個開檔地點賺了多少。報表隨時可交給會計師。",
-    "importsTitle": "自動匯入出車時間表",
-    "importsText": "日期已放在你的網站上？我們會找出並匯入，你毋須輸入兩次，只需批准即可。",
+    "profitTitle": "利潤、預測及會計",
+    "profitText": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售檔案可直接匯入 Xero、QuickBooks 或 Sage。",
     "certificatesTitle": "證書及提醒",
     "certificatesText": "將證書集中一處存放。到期前收到提醒，一按即可傳送給節慶活動主辦單位。",
-    "link": "探索所有功能 →"
+    "link": "探索所有功能 →",
+    "loyaltyTitle": "獎賞卡",
+    "loyaltyText": "顧客每次光顧都儲一個印花，儲滿即可換領獎賞。毋須 App，亦不用紙卡。",
+    "reviewsTitle": "Google 評價",
+    "reviewsText": "顧客取餐後，系統會自動邀請他們留下 Google 評價。",
+    "profitTextNoSage": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售檔案可直接匯入 Xero 或 QuickBooks。",
+    "profitTextSent": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售數據自動傳送至 Xero 或 QuickBooks，亦可匯出檔案供 Sage 使用。",
+    "profitTextSentNoSage": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售數據自動傳送至 Xero 或 QuickBooks。"
   },
   "features": {
     "trialNote": "{months, plural, other {🎁 # 個月免費試用，包含所有功能。}}",

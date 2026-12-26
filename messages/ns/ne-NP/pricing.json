@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp अटो-रिप्लाई",
     "schedule_graphics": "सामाजिक सञ्जाल पोस्ट — तपाईंको Facebook र Instagram तालिका — पोस्ट गर्न तयार",
-    "event_types": "आफ्नै कार्यक्रमका प्रकार र मूल्य"
+    "event_types": "आफ्नै कार्यक्रमका प्रकार र मूल्य",
+    "loyalty": "लोयल्टी कार्ड",
+    "forecasting": "बिक्री पूर्वानुमान र तयारी सूची",
+    "accounting_connection": "Xero र QuickBooks कनेक्सन"
   },
   "money": {
     "unlimitedOrders": "अनलिमिटेड अनलाइन अर्डर, HatchGrab शुल्क 0%",

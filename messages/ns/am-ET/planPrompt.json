@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "የታማኝነት ካርዶች",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "የሽያጭ ትንበያዎች"
+    },
+    "accounting_connection": {
+      "name": "ከXero እና QuickBooks ጋር ያለው ግንኙነት"
     }
   }
 }

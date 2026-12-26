@@ -100,10 +100,25 @@
       "name": "Paparan untuk pelanggan"
     },
     "loyalty_stamp_cards": {
-      "name": "Kad kesetiaan digital"
+      "name": "Kad kesetiaan"
     },
     "delivery": {
       "name": "Pesanan penghantaran"
+    },
+    "sales_forecasts": {
+      "name": "Ramalan jualan & senarai penyediaan"
+    },
+    "accounting_files_sage": {
+      "name": "Fail perakaunan untuk Xero, QuickBooks dan Sage"
+    },
+    "accounting_files": {
+      "name": "Fail perakaunan untuk Xero dan QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Sambungan Xero & QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Permintaan ulasan Google"
     }
   },
   "cardRegionOnline": "{region} standard",

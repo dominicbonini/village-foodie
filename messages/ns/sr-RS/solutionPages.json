@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem za porudžbine unapred za food truck",
     "onlineOrdering": "Online poručivanje za food truckove",
-    "kds": "Kuhinjski ekran (KDS) za food truckove"
+    "kds": "Kuhinjski ekran (KDS) za food truckove",
+    "loyalty": "Kartice lojalnosti za food truckove"
   },
   "links": {
     "preOrder": "porudžbine unapred i preuzimanje",
     "onlineOrdering": "sopstvena stranica za online poručivanje",
-    "kds": "kuhinjski ekran (KDS)"
+    "kds": "kuhinjski ekran (KDS)",
+    "loyalty": "kartice lojalnosti"
   },
   "pricing": {
     "noMonthly": "Bez mesečne naknade u paketu {plan} ({fee} na online porudžbine).",
@@ -80,5 +82,29 @@
       "terminal": "Za plaćanja na licu mesta zadržite svoj POS terminal: HatchGrab nije kasa"
     },
     "cta": "Otpremite fotografiju svog menija i za manje od 60 sekundi pogledajte svoj kuhinjski ekran."
+  },
+  "loyalty": {
+    "intro": "Dajte stalnim kupcima razlog da se vrate. Digitalna kartica lojalnosti koja se sama popunjava: kupci dobijaju pečat pri svakoj poseti i osvajaju nagradu koju vi birate, bez aplikacije, naloga ili papirne kartice.",
+    "howTitle": "Kako funkcioniše",
+    "how": {
+      "switchOn": "Uključite karticu lojalnosti i izaberite nagradu, na primer besplatno jelo ili popust.",
+      "order": "Kupci poručuju sa svojom adresom e-pošte kao i obično. Dobijaju jedan pečat po poseti kada preuzmu porudžbinu.",
+      "full": "Kada se kartica popuni, nagrada ih čeka pri plaćanju sledeće porudžbine.",
+      "walkUp": "Kupci na licu mesta takođe skupljaju pečate kada dodate njihovu e-poštu ili broj telefona u porudžbinu."
+    },
+    "controlTitle": "Šta vi određujete",
+    "control": {
+      "stamps": "Koliko pečata je potrebno za nagradu",
+      "reward": "Nagrada: besplatno jelo ili popust",
+      "lasts": "Koliko dugo nagrada važi",
+      "logo": "Pečati sa vašim logom"
+    },
+    "builtTitle": "Napravljeno za food truckove",
+    "built": {
+      "automatic": "Ništa dodatno kod food trucka: pečati se dodaju automatski",
+      "everywhere": "Radi na svakoj lokaciji, pijaci i festivalu gde prodajete",
+      "kitchen": "Besplatna jela se prikazuju na kuhinjskom ekranu, pa ništa ne promakne",
+      "dashboard": "Pogledajte i ispravite karticu bilo kog kupca na kontrolnoj tabli"
+    }
   }
 }

@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Viss pārējais, kas vajadzīgs",
     "heading": "<o>Vairāk nekā</o> tikai pasūtīšana tiešsaistē.",
-    "line": "Krājumi, pasākumi, darbinieki un dokumenti — viss vienuviet.",
+    "line": "Lojalitāte, prognozes, grāmatvedība, krājumi un dokumenti — viss vienuviet.",
     "stockTitle": "Krājumu kontrole",
     "stockText": "Iestatiet daudzumu. Kad ēdiens izpārdots, klienti to vairs nevar pasūtīt.",
     "dealsTitle": "Komplekti un piedevas",
@@ -134,14 +134,18 @@
     "eventsText": "Iestatiet savas cenas festivāliem. Piešķiriet privātiem pasākumiem savu pasūtīšanas saiti un QR kodu.",
     "printingTitle": "Virtuves čeku drukāšana",
     "printingText": "Drukājiet pasūtījumus savā Bluetooth vai vadu printerī.",
-    "staffText": "Katram savs pieteikšanās konts. Visi ekrāni paliek sinhronizēti.",
-    "profitTitle": "Peļņa un atskaites",
-    "profitText": "Redziet, cik nopelnījāt katrā tirdzniecības vietā. Atskaites gatavas jūsu grāmatvedim.",
-    "importsTitle": "Automātiska grafika importēšana",
-    "importsText": "Datumi ir jūsu tīmekļa vietnē? Mēs tos atrodam un importējam, lai jums tie nav jāievada divreiz. Jums atliek tikai apstiprināt.",
+    "profitTitle": "Peļņa, prognozes un grāmatvedība",
+    "profitText": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas faili gatavi Xero, QuickBooks vai Sage.",
     "certificatesTitle": "Sertifikāti un atgādinājumi",
     "certificatesText": "Glabājiet savus sertifikātus vienuviet. Saņemiet atgādinājumus, pirms tiem beidzas termiņš, un nosūtiet tos festivālu rīkotājiem ar vienu pieskārienu.",
-    "link": "Apskatiet visas funkcijas →"
+    "link": "Apskatiet visas funkcijas →",
+    "loyaltyTitle": "Lojalitātes kartes",
+    "loyaltyText": "Klienti par katru apmeklējumu saņem zīmogu un nopelna balvu. Bez lietotnes vai papīra kartēm.",
+    "reviewsTitle": "Google atsauksmes",
+    "reviewsText": "Pēc pasūtījuma saņemšanas klientiem automātiski tiek lūgta Google atsauksme.",
+    "profitTextNoSage": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas faili gatavi Xero vai QuickBooks.",
+    "profitTextSent": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas dati automātiski nonāk Xero vai QuickBooks, bet Sage — failos.",
+    "profitTextSentNoSage": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas dati automātiski nonāk Xero vai QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Jūsu {months, plural, zero {# mēnešu} one {# mēneša} other {# mēnešu}} bezmaksas izmēģinājums ietver visu.",

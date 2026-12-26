@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Pasūtīšana tiešsaistē",
     "kds": "Virtuves ekrāns (KDS)",
     "productInfo": "Informācija par produktu",
-    "guides": "Ceļveži"
+    "guides": "Ceļveži",
+    "loyalty": "Lojalitātes kartes"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ekrāns klientiem"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitālās lojalitātes kartes"
+        "name": "Lojalitātes kartes"
       },
       "delivery": {
         "name": "Piegādes pasūtījumi"
+      },
+      "sales_forecasts": {
+        "name": "Pārdošanas prognozes un sagatavošanas saraksti"
+      },
+      "accounting_files_sage": {
+        "name": "Grāmatvedības faili Xero, QuickBooks un Sage"
+      },
+      "accounting_files": {
+        "name": "Grāmatvedības faili Xero un QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Savienojums ar Xero un QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Google atsauksmju pieprasījumi"
       }
     },
     "cardRegionOnline": "standarta {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Lojalitātes kartes",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Pārdošanas prognozes"
+      },
+      "accounting_connection": {
+        "name": "Savienojums ar Xero un QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp automātiskās atbildes",
       "schedule_graphics": "Sociālo tīklu ieraksti — jūsu Facebook un Instagram grafiks — gatavi publicēšanai",
-      "event_types": "Pielāgoti pasākumu veidi un cenas"
+      "event_types": "Pielāgoti pasākumu veidi un cenas",
+      "loyalty": "Lojalitātes kartes",
+      "forecasting": "Pārdošanas prognozes un sagatavošanas saraksti",
+      "accounting_connection": "Savienojums ar Xero un QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Neierobežoti tiešsaistes pasūtījumi, 0% HatchGrab komisija",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automātiskās atbildes uz WhatsApp jautājumiem par jūsu ēdienkarti un grafiku.",
       "messenger_instagram_replies": "Tāpat kā WhatsApp automātiskās atbildes, tikai jautājumiem Messenger un Instagram.",
       "sms_order_alerts": "Automātiski nosūtiet klientiem īsziņu, kad viņu pasūtījums ir gatavs.",
-      "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām lojalitātes kartēm — lojalitātes zīmogi tiek krāti un balvas izmantotas automātiski.",
-      "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs."
+      "loyalty_stamp_cards": "Digitāla lojalitātes karte jūsu klientiem. Viens zīmogs par apmeklējumu, jūsu izvēlēta balva, un nav vajadzīga ne lietotne, ne konts.",
+      "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs.",
+      "sales_forecasts": "Redziet, cik pasūtījumu un kādus ēdienus gaidīt nākamajos tirgos, aprēķināts pēc jūsu iepriekšējiem pasūtījumiem tajā pašā tirdzniecības vietā un tajā pašā nedēļas dienā.",
+      "accounting_files_sage": "Lejupielādējiet dienas pārdošanas datus savas grāmatvedības programmas importa formātā.",
+      "accounting_files": "Lejupielādējiet dienas pārdošanas datus savas grāmatvedības programmas importa formātā.",
+      "accounting_connection": "Jūsu dienas pārdošanas dati katru rītu automātiski tiek nosūtīti uz Xero vai QuickBooks.",
+      "google_review_requests": "Pēc pasūtījuma saņemšanas automātisks e-pasts aicina klientus novērtēt jūs Google. Katram klientam to lūdz ne biežāk kā reizi 60 dienās."
     },
     "metaTitle": "Plānu un funkciju salīdzinājums — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Viss pārējais, kas vajadzīgs",
       "heading": "<o>Vairāk nekā</o> tikai pasūtīšana tiešsaistē.",
-      "line": "Krājumi, pasākumi, darbinieki un dokumenti — viss vienuviet.",
+      "line": "Lojalitāte, prognozes, grāmatvedība, krājumi un dokumenti — viss vienuviet.",
       "stockTitle": "Krājumu kontrole",
       "stockText": "Iestatiet daudzumu. Kad ēdiens izpārdots, klienti to vairs nevar pasūtīt.",
       "dealsTitle": "Komplekti un piedevas",
@@ -8319,14 +8349,18 @@
       "eventsText": "Iestatiet savas cenas festivāliem. Piešķiriet privātiem pasākumiem savu pasūtīšanas saiti un QR kodu.",
       "printingTitle": "Virtuves čeku drukāšana",
       "printingText": "Drukājiet pasūtījumus savā Bluetooth vai vadu printerī.",
-      "staffText": "Katram savs pieteikšanās konts. Visi ekrāni paliek sinhronizēti.",
-      "profitTitle": "Peļņa un atskaites",
-      "profitText": "Redziet, cik nopelnījāt katrā tirdzniecības vietā. Atskaites gatavas jūsu grāmatvedim.",
-      "importsTitle": "Automātiska grafika importēšana",
-      "importsText": "Datumi ir jūsu tīmekļa vietnē? Mēs tos atrodam un importējam, lai jums tie nav jāievada divreiz. Jums atliek tikai apstiprināt.",
+      "profitTitle": "Peļņa, prognozes un grāmatvedība",
+      "profitText": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas faili gatavi Xero, QuickBooks vai Sage.",
       "certificatesTitle": "Sertifikāti un atgādinājumi",
       "certificatesText": "Glabājiet savus sertifikātus vienuviet. Saņemiet atgādinājumus, pirms tiem beidzas termiņš, un nosūtiet tos festivālu rīkotājiem ar vienu pieskārienu.",
-      "link": "Apskatiet visas funkcijas →"
+      "link": "Apskatiet visas funkcijas →",
+      "loyaltyTitle": "Lojalitātes kartes",
+      "loyaltyText": "Klienti par katru apmeklējumu saņem zīmogu un nopelna balvu. Bez lietotnes vai papīra kartēm.",
+      "reviewsTitle": "Google atsauksmes",
+      "reviewsText": "Pēc pasūtījuma saņemšanas klientiem automātiski tiek lūgta Google atsauksme.",
+      "profitTextNoSage": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas faili gatavi Xero vai QuickBooks.",
+      "profitTextSent": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas dati automātiski nonāk Xero vai QuickBooks, bet Sage — failos.",
+      "profitTextSentNoSage": "Redziet, cik nopelnījāt katrā tirdzniecības vietā un ko sagatavot nākamajai. Pārdošanas dati automātiski nonāk Xero vai QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Jūsu {months, plural, zero {# mēnešu} one {# mēneša} other {# mēnešu}} bezmaksas izmēģinājums ietver visu.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Food truck virtuves ekrāns (KDS) | HatchGrab",
       "description": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem, pārlūkā vai iPad un Android lietotnēs. Izmēģiniet bez maksas.",
       "descriptionWeb": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem jebkurā tīmekļa pārlūkā. Food truck busiņiem. Izmēģiniet bez maksas."
+    },
+    "loyalty": {
+      "title": "Food truck lojalitātes kartes | HatchGrab",
+      "description": "Digitāla lojalitātes karte jūsu food truck. Klienti krāj zīmogus ar e-pastu vai tālruni un saņem jūsu izvēlētu balvu. Bez lietotnes vai papīra kartēm."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Drukāt virtuves čekus no iPad un Android lietotnēm",
       "whatsappGraphics": "Izmantot WhatsApp automātiskās atbildes un darba grafika attēlus sociālajiem tīkliem",
       "whatsapp": "Izmantot WhatsApp automātiskās atbildes",
-      "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem"
+      "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Izdevīgākais plāns: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Food truck iepriekšēju pasūtījumu sistēma",
       "onlineOrdering": "Food truck pasūtījumi tiešsaistē",
-      "kds": "Food truck virtuves ekrāns"
+      "kds": "Food truck virtuves ekrāns",
+      "loyalty": "Food truck lojalitātes kartes"
     },
     "links": {
       "preOrder": "iepriekšēji pasūtījumi un saņemšana uz vietas",
       "onlineOrdering": "jūsu pašu tiešsaistes pasūtījumu lapa",
-      "kds": "virtuves ekrāns (KDS)"
+      "kds": "virtuves ekrāns (KDS)",
+      "loyalty": "lojalitātes kartes"
     },
     "pricing": {
       "noMonthly": "Plānā {plan} nav mēneša maksas ({fee} par tiešsaistes pasūtījumiem).",
@@ -8742,6 +8783,30 @@
         "terminal": "Turpiniet izmantot savu esošo maksājumu termināli maksājumiem uz vietas: HatchGrab nav kases sistēma"
       },
       "cta": "Augšupielādējiet ēdienkartes fotoattēlu un skatiet savu virtuves ekrānu mazāk nekā 60 sekundēs."
+    },
+    "loyalty": {
+      "intro": "Dodiet pastāvīgajiem klientiem iemeslu atgriezties. Digitāla lojalitātes karte, kas aizpildās pati: klienti par katru apmeklējumu saņem zīmogu un nopelna jūsu izvēlētu balvu — bez lietotnes, konta vai papīra kartes.",
+      "howTitle": "Kā tas darbojas",
+      "how": {
+        "switchOn": "Ieslēdziet lojalitātes karti un izvēlieties balvu, piemēram, bezmaksas ēdienu vai atlaidi.",
+        "order": "Klienti pasūta kā parasti, norādot savu e-pastu. Saņemot pasūtījumu, viņi iegūst vienu zīmogu par apmeklējumu.",
+        "full": "Kad karte ir pilna, balva gaida pie apmaksas nākamajā pasūtījumā.",
+        "walkUp": "Arī klienti, kas pasūta uz vietas, krāj zīmogus, ja pievienojat pasūtījumam viņu e-pastu vai tālruņa numuru."
+      },
+      "controlTitle": "Ko nosakāt jūs",
+      "control": {
+        "stamps": "Cik zīmogu vajag balvai",
+        "reward": "Balva: bezmaksas ēdiens vai atlaide",
+        "lasts": "Cik ilgi balva ir derīga",
+        "logo": "Zīmogi ar jūsu logotipu"
+      },
+      "builtTitle": "Veidots food truck uzņēmumiem",
+      "built": {
+        "automatic": "Pie lodziņa nekas papildus nav jādara: zīmogi tiek pievienoti automātiski",
+        "everywhere": "Darbojas katrā tirdzniecības vietā, tirgū un festivālā, kur tirgojaties",
+        "kitchen": "Bezmaksas ēdieni parādās jūsu virtuves ekrānā, tāpēc nekas netiek palaists garām",
+        "dashboard": "Skatiet un labojiet jebkura klienta karti savā vadības panelī"
+      }
     }
   },
   "regularPitches": {

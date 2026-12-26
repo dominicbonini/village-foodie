@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Kaikki muu, mitä tarvitset",
     "heading": "<o>Enemmän kuin</o> pelkät verkkotilaukset.",
-    "line": "Varasto, tapahtumat, henkilökunta ja paperityöt samassa paikassa.",
+    "line": "Kanta-asiakkuus, ennusteet, kirjanpito, varasto ja paperityöt samassa paikassa.",
     "stockTitle": "Varastonhallinta",
     "stockText": "Aseta määrä. Kun annos on loppuunmyyty, asiakkaat eivät voi enää tilata sitä.",
     "dealsTitle": "Ateriat ja lisät",
@@ -134,14 +134,18 @@
     "eventsText": "Aseta omat hinnat festivaaleille. Anna yksityistilaisuuksille oma tilauslinkki ja QR-koodi.",
     "printingTitle": "Keittiölappujen tulostus",
     "printingText": "Tulosta tilaukset omalle Bluetooth- tai johdolliselle tulostimellesi.",
-    "staffText": "Jokainen saa omat tunnukset. Kaikki näytöt pysyvät ajan tasalla.",
-    "profitTitle": "Tuotto ja raportit",
-    "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla. Raportit valmiina kirjanpitäjällesi.",
-    "importsTitle": "Aikataulun automaattinen tuonti",
-    "importsText": "Päivämäärät verkkosivustollasi? Etsimme ja tuomme ne, joten sinun ei tarvitse kirjoittaa niitä kahdesti. Sinä vain hyväksyt.",
+    "profitTitle": "Tuotto, ennusteet ja kirjanpito",
+    "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myyntitiedostot valmiina Xeroon, QuickBooksiin tai Sageen.",
     "certificatesTitle": "Todistukset ja muistutukset",
     "certificatesText": "Pidä todistuksesi yhdessä paikassa. Saat muistutuksen ennen vanhenemista ja lähetät ne festivaalijärjestäjille yhdellä napautuksella.",
-    "link": "Tutustu kaikkiin ominaisuuksiin →"
+    "link": "Tutustu kaikkiin ominaisuuksiin →",
+    "loyaltyTitle": "Kanta-asiakaskortit",
+    "loyaltyText": "Asiakkaat saavat leiman joka käynnillä ja ansaitsevat palkinnon. Ei sovellusta eikä paperikortteja.",
+    "reviewsTitle": "Google-arvostelut",
+    "reviewsText": "Asiakkailta pyydetään Google-arvostelua automaattisesti noudon jälkeen.",
+    "profitTextNoSage": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myyntitiedostot valmiina Xeroon tai QuickBooksiin.",
+    "profitTextSent": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myynti siirtyy automaattisesti Xeroon tai QuickBooksiin, tai tiedostoina Sageen.",
+    "profitTextSentNoSage": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myynti siirtyy automaattisesti Xeroon tai QuickBooksiin."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",

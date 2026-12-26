@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Автоматски одговори на WhatsApp",
     "schedule_graphics": "Објави на друштвените мрежи — вашиот распоред за Facebook и Instagram — подготвени за објавување",
-    "event_types": "Сопствени типови настани и цени"
+    "event_types": "Сопствени типови настани и цени",
+    "loyalty": "Картички за лојалност",
+    "forecasting": "Прогнози за продажба и листи за подготовка",
+    "accounting_connection": "Поврзување со Xero и QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Неограничени онлајн нарачки, 0% надомест на HatchGrab",

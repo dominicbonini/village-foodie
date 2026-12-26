@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kartu loyalitas",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "Prakiraan penjualan"
+    },
+    "accounting_connection": {
+      "name": "Koneksi Xero & QuickBooks"
     }
   }
 }

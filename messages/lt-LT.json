@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Užsakymai internetu",
     "kds": "Virtuvės ekranas (KDS)",
     "productInfo": "Informacija apie produktą",
-    "guides": "Gidai"
+    "guides": "Gidai",
+    "loyalty": "Lojalumo kortelės"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ekranas klientams"
       },
       "loyalty_stamp_cards": {
-        "name": "Skaitmeninės lojalumo kortelės"
+        "name": "Lojalumo kortelės"
       },
       "delivery": {
         "name": "Pristatymo užsakymai"
+      },
+      "sales_forecasts": {
+        "name": "Pardavimų prognozės ir paruošimo sąrašai"
+      },
+      "accounting_files_sage": {
+        "name": "Apskaitos failai Xero, QuickBooks ir Sage"
+      },
+      "accounting_files": {
+        "name": "Apskaitos failai Xero ir QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Sujungimas su Xero ir QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Google atsiliepimų prašymai"
       }
     },
     "cardRegionOnline": "standartinės {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Lojalumo kortelė",
         "many": "no"
+      },
+      "forecasting": {
+        "name": "Pardavimų prognozės"
+      },
+      "accounting_connection": {
+        "name": "Sujungimas su Xero ir QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp automatiniai atsakymai",
       "schedule_graphics": "Socialinių tinklų įrašai – jūsų Facebook ir Instagram tvarkaraštis – paruošti skelbti",
-      "event_types": "Savi renginių tipai ir kainos"
+      "event_types": "Savi renginių tipai ir kainos",
+      "loyalty": "Lojalumo kortelės",
+      "forecasting": "Pardavimų prognozės ir paruošimo sąrašai",
+      "accounting_connection": "Sujungimas su Xero ir QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Neriboti užsakymai internetu, 0 % HatchGrab komisinių",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatiniai atsakymai į WhatsApp užklausas apie jūsų meniu ir tvarkaraštį.",
       "messenger_instagram_replies": "Tas pats, kas WhatsApp automatiniai atsakymai, tik Messenger ir Instagram užklausoms.",
       "sms_order_alerts": "Automatiškai praneškite klientams SMS žinute, kai jų užsakymas paruoštas.",
-      "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – lojalumo antspaudai renkami ir dovanos panaudojamos automatiškai.",
-      "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs."
+      "loyalty_stamp_cards": "Skaitmeninė lojalumo kortelė jūsų klientams. Vienas antspaudas už apsilankymą, jūsų pasirinkta dovana, ir nereikia nei programėlės, nei paskyros.",
+      "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs.",
+      "sales_forecasts": "Matykite, kiek užsakymų ir kokių patiekalų tikėtis kituose turguose – apskaičiuota pagal ankstesnius užsakymus toje pačioje prekybos vietoje ir tą pačią savaitės dieną.",
+      "accounting_files_sage": "Atsisiųskite dienos pardavimus savo apskaitos programos importo formatu.",
+      "accounting_files": "Atsisiųskite dienos pardavimus savo apskaitos programos importo formatu.",
+      "accounting_connection": "Jūsų dienos pardavimai kiekvieną rytą automatiškai siunčiami į Xero ar QuickBooks.",
+      "google_review_requests": "Atsiėmus užsakymą, automatinis el. laiškas paprašo klientų įvertinti jus Google. Kiekvieno kliento prašoma ne dažniau kaip kartą per 60 dienų."
     },
     "metaTitle": "Planų ir funkcijų palyginimas – HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Visa kita, ko jums reikia",
       "heading": "<o>Daugiau nei</o> tik užsakymai internetu.",
-      "line": "Atsargos, renginiai, darbuotojai ir dokumentai – viskas vienoje vietoje.",
+      "line": "Lojalumas, prognozės, apskaita, atsargos ir dokumentai – viskas vienoje vietoje.",
       "stockTitle": "Atsargų valdymas",
       "stockText": "Nustatykite kiekį. Kai patiekalas išparduodamas, klientai jo nebegali užsisakyti.",
       "dealsTitle": "Rinkiniai ir priedai",
@@ -8319,14 +8349,18 @@
       "eventsText": "Nustatykite savo kainas festivaliams. Privatiems renginiams suteikite atskirą užsakymų nuorodą ir QR kodą.",
       "printingTitle": "Virtuvės kvitų spausdinimas",
       "printingText": "Spausdinkite užsakymus savo Bluetooth ar laidiniu spausdintuvu.",
-      "staffText": "Kiekvienas gauna savo prisijungimą. Visi ekranai lieka sinchronizuoti.",
-      "profitTitle": "Pelnas ir ataskaitos",
-      "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje. Ataskaitos paruoštos jūsų buhalteriui.",
-      "importsTitle": "Automatinis tvarkaraščio importas",
-      "importsText": "Datos jūsų svetainėje? Jas surandame ir importuojame, kad nereikėtų jų vesti dukart. Jums tereikia patvirtinti.",
+      "profitTitle": "Pelnas, prognozės ir apskaita",
+      "profitText": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimų failai paruošti Xero, QuickBooks ar Sage.",
       "certificatesTitle": "Sertifikatai ir priminimai",
       "certificatesText": "Laikykite sertifikatus vienoje vietoje. Gaukite priminimus prieš jiems nustojant galioti ir vienu palietimu siųskite juos festivalių organizatoriams.",
-      "link": "Peržiūrėkite visas funkcijas →"
+      "link": "Peržiūrėkite visas funkcijas →",
+      "loyaltyTitle": "Lojalumo kortelės",
+      "loyaltyText": "Klientai už kiekvieną apsilankymą gauna antspaudą ir užsidirba dovaną. Jokių programėlių ar popierinių kortelių.",
+      "reviewsTitle": "Google atsiliepimai",
+      "reviewsText": "Atsiėmę užsakymą klientai automatiškai paprašomi palikti Google atsiliepimą.",
+      "profitTextNoSage": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimų failai paruošti Xero ar QuickBooks.",
+      "profitTextSent": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimai automatiškai siunčiami į Xero ar QuickBooks, o Sage – failais.",
+      "profitTextSentNoSage": "Matykite, kiek uždirbote kiekvienoje prekybos vietoje ir ką paruošti kitai. Pardavimai automatiškai siunčiami į Xero ar QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Jūsų {months, plural, one {# mėnesio} few {# mėnesių} many {# mėnesio} other {# mėnesių}} nemokamas bandomasis laikotarpis apima viską.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Food truck virtuvės ekranas (KDS) | HatchGrab",
       "description": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, naršyklėje arba iPad ir Android programėlėse. Išbandykite nemokamai.",
       "descriptionWeb": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, bet kurioje naršyklėje. Sukurta food truck. Išbandykite nemokamai."
+    },
+    "loyalty": {
+      "title": "Food truck lojalumo kortelės | HatchGrab",
+      "description": "Skaitmeninė lojalumo kortelė jūsų food truck. Klientai renka antspaudus el. paštu ar telefono numeriu ir gauna jūsų pasirinktą dovaną. Be programėlių."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Spausdinti virtuvės kvitus iš iPad ir Android programėlių",
       "whatsappGraphics": "Naudoti WhatsApp automatinius atsakymus ir tvarkaraščio grafiką socialiniams tinklams",
       "whatsapp": "Naudoti WhatsApp automatinius atsakymus",
-      "graphics": "Naudoti tvarkaraščio grafiką socialiniams tinklams"
+      "graphics": "Naudoti tvarkaraščio grafiką socialiniams tinklams",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Kuris planas pigiausias: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Food truck išankstinių užsakymų sistema",
       "onlineOrdering": "Food truck užsakymai internetu",
-      "kds": "Food truck virtuvės ekranas (KDS)"
+      "kds": "Food truck virtuvės ekranas (KDS)",
+      "loyalty": "Food truck lojalumo kortelės"
     },
     "links": {
       "preOrder": "išankstiniai užsakymai ir atsiėmimas",
       "onlineOrdering": "savas užsakymų internetu puslapis",
-      "kds": "virtuvės ekranas (KDS)"
+      "kds": "virtuvės ekranas (KDS)",
+      "loyalty": "lojalumo kortelės"
     },
     "pricing": {
       "noMonthly": "Plane {plan} nėra mėnesinio mokesčio ({fee} nuo užsakymų internetu).",
@@ -8742,6 +8783,30 @@
         "terminal": "Mokėjimams vietoje naudokite savo mokėjimo terminalą: HatchGrab nėra kasa"
       },
       "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo virtuvės ekraną."
+    },
+    "loyalty": {
+      "intro": "Suteikite nuolatiniams klientams priežastį sugrįžti. Skaitmeninė lojalumo kortelė, kuri pildosi pati: klientai už kiekvieną apsilankymą gauna antspaudą ir užsidirba jūsų pasirinktą dovaną – be programėlės, paskyros ar popierinės kortelės.",
+      "howTitle": "Kaip tai veikia",
+      "how": {
+        "switchOn": "Įjunkite lojalumo kortelę ir pasirinkite dovaną, pavyzdžiui, nemokamą patiekalą ar nuolaidą.",
+        "order": "Klientai užsisako kaip įprastai, nurodydami savo el. paštą. Atsiimdami užsakymą jie gauna vieną antspaudą už apsilankymą.",
+        "full": "Kai kortelė pilna, kitą kartą užsisakant dovana laukia apmokėjimo metu.",
+        "walkUp": "Klientai, užsisakantys vietoje, taip pat renka antspaudus, kai prie užsakymo pridedate jų el. paštą ar telefono numerį."
+      },
+      "controlTitle": "Ką valdote jūs",
+      "control": {
+        "stamps": "Kiek antspaudų reikia dovanai",
+        "reward": "Dovana: nemokamas patiekalas ar nuolaida",
+        "lasts": "Kiek laiko galioja dovana",
+        "logo": "Antspaudai su jūsų logotipu"
+      },
+      "builtTitle": "Sukurta food truck verslui",
+      "built": {
+        "automatic": "Prie langelio nieko papildomai daryti nereikia: antspaudai pridedami automatiškai",
+        "everywhere": "Veikia kiekvienoje prekybos vietoje, turguje ir festivalyje, kur prekiaujate",
+        "kitchen": "Nemokami patiekalai rodomi virtuvės ekrane, todėl niekas nepraleidžiama",
+        "dashboard": "Bet kurio kliento kortelę matykite ir taisykite savo valdymo skydelyje"
+      }
     }
   },
   "regularPitches": {

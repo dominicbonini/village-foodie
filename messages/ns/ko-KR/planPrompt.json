@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "단골 카드",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "매출 예측"
+    },
+    "accounting_connection": {
+      "name": "Xero 및 QuickBooks 연동"
     }
   }
 }

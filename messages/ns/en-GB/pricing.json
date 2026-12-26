@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp auto-replies",
     "schedule_graphics": "Social media posts — your Facebook and Instagram schedule — ready to post",
-    "event_types": "Custom event types & pricing"
+    "event_types": "Custom event types & pricing",
+    "loyalty": "Loyalty cards",
+    "forecasting": "Sales forecasts & prep lists",
+    "accounting_connection": "Xero & QuickBooks connection"
   },
   "money": {
     "unlimitedOrders": "Unlimited online orders, 0% HatchGrab fee",

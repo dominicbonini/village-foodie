@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "מענה אוטומטי ב-WhatsApp",
     "schedule_graphics": "פוסטים לרשתות החברתיות — הלו״ז שלכם ל-Facebook ול-Instagram — מוכנים לפרסום",
-    "event_types": "סוגי אירועים ותמחור מותאמים"
+    "event_types": "סוגי אירועים ותמחור מותאמים",
+    "loyalty": "כרטיסי מועדון",
+    "forecasting": "תחזיות מכירות ורשימות הכנה",
+    "accounting_connection": "חיבור ל-Xero ול-QuickBooks"
   },
   "money": {
     "unlimitedOrders": "הזמנות אונליין ללא הגבלה, 0% עמלת HatchGrab",

@@ -60,7 +60,8 @@
     "printing": "Print kitchen tickets from the iPad and Android apps",
     "whatsappGraphics": "Use WhatsApp auto-replies and social media schedule graphics",
     "whatsapp": "Use WhatsApp auto-replies",
-    "graphics": "Use social media schedule graphics"
+    "graphics": "Use social media schedule graphics",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Which plan is cheapest: {bands}.",

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp অটো-রিপ্লাই",
     "schedule_graphics": "সোশ্যাল মিডিয়া পোস্ট — Facebook ও Instagram-এর জন্য আপনার সময়সূচি — পোস্ট করার জন্য তৈরি",
-    "event_types": "নিজস্ব ইভেন্টের ধরন ও দাম"
+    "event_types": "নিজস্ব ইভেন্টের ধরন ও দাম",
+    "loyalty": "লয়্যালটি কার্ড",
+    "forecasting": "বিক্রির পূর্বাভাস ও প্রস্তুতির তালিকা",
+    "accounting_connection": "Xero ও QuickBooks সংযোগ"
   },
   "money": {
     "unlimitedOrders": "আনলিমিটেড অনলাইন অর্ডার, HatchGrab ফি 0%",

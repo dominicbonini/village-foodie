@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Lojalitetskort",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Salgsprognoser"
+    },
+    "accounting_connection": {
+      "name": "Koblingen til Xero og QuickBooks"
     }
   }
 }

@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem pre-order food truck",
     "onlineOrdering": "Pesanan dalam talian untuk food truck",
-    "kds": "Sistem paparan dapur untuk food truck"
+    "kds": "Sistem paparan dapur untuk food truck",
+    "loyalty": "Kad kesetiaan untuk food truck"
   },
   "links": {
     "preOrder": "pra-pesanan serta pesan dan ambil sendiri",
     "onlineOrdering": "halaman pesanan dalam talian anda sendiri",
-    "kds": "sistem paparan dapur (KDS)"
+    "kds": "sistem paparan dapur (KDS)",
+    "loyalty": "kad kesetiaan"
   },
   "pricing": {
     "noMonthly": "Tiada yuran bulanan pada {plan} ({fee} untuk pesanan dalam talian).",
@@ -80,5 +82,29 @@
       "terminal": "Terus guna terminal kad sedia ada untuk bayaran walk-in: HatchGrab bukan sistem POS"
     },
     "cta": "Muat naik gambar menu anda dan lihat skrin dapur anda dalam masa kurang 60 saat."
+  },
+  "loyalty": {
+    "intro": "Beri pelanggan tetap anda sebab untuk kembali. Kad kesetiaan digital yang terisi sendiri: pelanggan mengumpul cop setiap lawatan dan memperoleh ganjaran pilihan anda, tanpa aplikasi, akaun atau kad kertas.",
+    "howTitle": "Cara ia berfungsi",
+    "how": {
+      "switchOn": "Hidupkan kad kesetiaan dan pilih ganjaran, seperti hidangan percuma atau potongan harga.",
+      "order": "Pelanggan memesan dengan e-mel mereka seperti biasa. Mereka mendapat satu cop setiap lawatan apabila mengambil pesanan.",
+      "full": "Apabila kad penuh, ganjaran menanti semasa pembayaran pada pesanan seterusnya.",
+      "walkUp": "Pelanggan walk-in juga mengumpul cop apabila anda menambah e-mel atau nombor telefon mereka pada pesanan."
+    },
+    "controlTitle": "Apa yang anda kawal",
+    "control": {
+      "stamps": "Berapa cop yang diperlukan untuk ganjaran",
+      "reward": "Ganjaran: hidangan percuma atau potongan harga",
+      "lasts": "Berapa lama ganjaran sah",
+      "logo": "Cop yang memaparkan logo anda sendiri"
+    },
+    "builtTitle": "Dibina untuk food truck",
+    "built": {
+      "automatic": "Tiada kerja tambahan di kaunter: cop ditambah secara automatik",
+      "everywhere": "Berfungsi di setiap tapak niaga, pasar dan festival tempat anda berniaga",
+      "kitchen": "Hidangan percuma dipaparkan di skrin dapur anda, jadi tiada yang terlepas",
+      "dashboard": "Lihat dan betulkan kad mana-mana pelanggan dari papan pemuka anda"
+    }
   }
 }

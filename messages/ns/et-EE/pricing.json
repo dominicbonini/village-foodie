@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsAppi automaatvastused",
     "schedule_graphics": "Sotsiaalmeedia postitused — sinu Facebooki ja Instagrami ajakava — postitamiseks valmis",
-    "event_types": "Kohandatud ürituse tüübid ja hinnad"
+    "event_types": "Kohandatud ürituse tüübid ja hinnad",
+    "loyalty": "Püsikliendikaardid",
+    "forecasting": "Müügiprognoosid ja ettevalmistusnimekirjad",
+    "accounting_connection": "Xero ja QuickBooksi ühendus"
   },
   "money": {
     "unlimitedOrders": "Piiramatult veebitellimusi, HatchGrabi tasu 0%",

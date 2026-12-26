@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Përgjigjuni automatikisht pyetjeve në WhatsApp për menunë dhe orarin tuaj.",
     "messenger_instagram_replies": "Njësoj si përgjigjet automatike në WhatsApp, për pyetjet në Messenger dhe Instagram.",
     "sms_order_alerts": "Njoftoni klientët automatikisht me SMS kur porosia e tyre është gati.",
-    "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale besnikërie — vulat mblidhen dhe shpërblimet përdoren automatikisht.",
-    "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale."
+    "loyalty_stamp_cards": "Një kartë digjitale besnikërie për klientët tuaj. Një vulë për çdo vizitë, një shpërblim që e zgjidhni ju dhe pa aplikacion apo llogari.",
+    "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale.",
+    "sales_forecasts": "Shikoni sa porosi dhe cilat pjata të prisni në tregjet e ardhshme, të llogaritura nga porositë tuaja të mëparshme në të njëjtin vend dhe në të njëjtën ditë të javës.",
+    "accounting_files_sage": "Shkarkoni shitjet ditore në formatin e importit të vetë programit tuaj të kontabilitetit.",
+    "accounting_files": "Shkarkoni shitjet ditore në formatin e importit të vetë programit tuaj të kontabilitetit.",
+    "accounting_connection": "Shitjet tuaja ditore dërgohen automatikisht në Xero ose QuickBooks çdo mëngjes.",
+    "google_review_requests": "Një email automatik pas marrjes së porosisë u kërkon klientëve t’ju vlerësojnë në Google. Çdo klienti i kërkohet më së shumti një herë në 60 ditë."
   },
   "metaTitle": "Krahasimi i paketave dhe funksioneve — HatchGrab {country}"
 }

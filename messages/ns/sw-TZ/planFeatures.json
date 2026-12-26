@@ -100,10 +100,25 @@
       "name": "Skrini ya kuwaonyesha wateja"
     },
     "loyalty_stamp_cards": {
-      "name": "Kadi za uaminifu za kidijitali"
+      "name": "Kadi za uaminifu"
     },
     "delivery": {
       "name": "Oda za kusafirishwa"
+    },
+    "sales_forecasts": {
+      "name": "Makadirio ya mauzo na orodha za maandalizi"
+    },
+    "accounting_files_sage": {
+      "name": "Faili za uhasibu za Xero, QuickBooks na Sage"
+    },
+    "accounting_files": {
+      "name": "Faili za uhasibu za Xero na QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Muunganisho wa Xero na QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Maombi ya maoni ya Google"
     }
   },
   "cardRegionOnline": "{region} za kawaida",

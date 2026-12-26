@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatiske svar på WhatsApp",
     "schedule_graphics": "Innlegg i sosiale medier — kalenderen din for Facebook og Instagram — klare til å legges ut",
-    "event_types": "Egne arrangementstyper og arrangementspriser"
+    "event_types": "Egne arrangementstyper og arrangementspriser",
+    "loyalty": "Lojalitetskort",
+    "forecasting": "Salgsprognoser og preppelister",
+    "accounting_connection": "Kobling til Xero og QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Ubegrenset med nettbestillinger, 0 % HatchGrab-gebyr",

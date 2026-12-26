@@ -100,10 +100,25 @@
       "name": "ໜ້າຈໍສະແດງຜົນສຳລັບລູກຄ້າ"
     },
     "loyalty_stamp_cards": {
-      "name": "ບັດລູກຄ້າປະຈຳດິຈິຕອນ"
+      "name": "ບັດລູກຄ້າປະຈຳ"
     },
     "delivery": {
       "name": "ອໍເດີ້ສົ່ງອາຫານ"
+    },
+    "sales_forecasts": {
+      "name": "ການຄາດຄະເນຍອດຂາຍ ແລະ ລາຍການກຽມ"
+    },
+    "accounting_files_sage": {
+      "name": "ໄຟລ໌ບັນຊີສຳລັບ Xero, QuickBooks ແລະ Sage"
+    },
+    "accounting_files": {
+      "name": "ໄຟລ໌ບັນຊີສຳລັບ Xero ແລະ QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "ການເຊື່ອມຕໍ່ Xero ແລະ QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "ການຂໍຣີວິວ Google"
     }
   },
   "cardRegionOnline": "{region} ມາດຕະຖານ",

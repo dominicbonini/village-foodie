@@ -60,7 +60,8 @@
     "printing": "iPad ve Android uygulamalarından mutfak fişi yazdırmak",
     "whatsappGraphics": "WhatsApp otomatik yanıtlarını ve sosyal medya için program görsellerini kullanmak",
     "whatsapp": "WhatsApp otomatik yanıtlarını kullanmak",
-    "graphics": "Sosyal medya için program görsellerini kullanmak"
+    "graphics": "Sosyal medya için program görsellerini kullanmak",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Hangi paket daha uygun: {bands}.",

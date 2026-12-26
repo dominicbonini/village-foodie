@@ -60,7 +60,8 @@
     "printing": "Tlačiť kuchynské bločky z aplikácií pre iPad a Android",
     "whatsappGraphics": "Používať automatické odpovede pre WhatsApp a grafiku s harmonogramom pre sociálne siete",
     "whatsapp": "Používať automatické odpovede pre WhatsApp",
-    "graphics": "Používať grafiku s harmonogramom pre sociálne siete"
+    "graphics": "Používať grafiku s harmonogramom pre sociálne siete",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Ktorý plán je najlacnejší: {bands}.",

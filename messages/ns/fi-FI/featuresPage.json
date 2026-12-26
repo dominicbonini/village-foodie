@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automaattiset vastaukset WhatsApp-kyselyihin ruokalistastasi ja aikataulustasi.",
     "messenger_instagram_replies": "Kuten WhatsAppin automaattiset vastaukset, mutta Messengerin ja Instagramin kyselyihin.",
     "sms_order_alerts": "Lähetä asiakkaille automaattisesti tekstiviesti, kun tilaus on valmis.",
-    "loyalty_stamp_cards": "Palkitse palaavat asiakkaat digitaalisilla kanta-asiakaskorteilla — kanta-asiakasleimat kerätään ja palkinnot lunastetaan automaattisesti.",
-    "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen."
+    "loyalty_stamp_cards": "Digitaalinen kanta-asiakaskortti asiakkaillesi. Yksi leima per käynti, itse valitsemasi palkinto, eikä sovellusta tai tiliä tarvita.",
+    "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen.",
+    "sales_forecasts": "Näe, kuinka monta tilausta ja mitä annoksia seuraavilla markkinoilla on odotettavissa – laskettu aiemmista tilauksistasi samalla myyntipaikalla ja samana viikonpäivänä.",
+    "accounting_files_sage": "Lataa päivittäinen myyntisi kirjanpito-ohjelmasi omassa tuontimuodossa.",
+    "accounting_files": "Lataa päivittäinen myyntisi kirjanpito-ohjelmasi omassa tuontimuodossa.",
+    "accounting_connection": "Päivittäinen myyntisi siirtyy joka aamu automaattisesti Xeroon tai QuickBooksiin.",
+    "google_review_requests": "Automaattinen sähköposti noudon jälkeen pyytää asiakkaita arvioimaan sinut Googlessa. Kultakin asiakkaalta kysytään enintään kerran 60 päivässä."
   },
   "metaTitle": "Paketit ja ominaisuudet vertailussa — HatchGrab {country}"
 }

@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "লয়্যালটি কার্ড",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "বিক্রির পূর্বাভাস"
+    },
+    "accounting_connection": {
+      "name": "Xero ও QuickBooks সংযোগ"
     }
   }
 }

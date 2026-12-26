@@ -60,7 +60,8 @@
     "printing": "Tiska kuhinjske listke iz aplikacij za iPad in Android",
     "whatsappGraphics": "Uporablja samodejne odgovore v WhatsAppu in grafike z urnikom za družbena omrežja",
     "whatsapp": "Uporablja samodejne odgovore v WhatsAppu",
-    "graphics": "Uporablja grafike z urnikom za družbena omrežja"
+    "graphics": "Uporablja grafike z urnikom za družbena omrežja",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Kateri paket je najcenejši: {bands}.",

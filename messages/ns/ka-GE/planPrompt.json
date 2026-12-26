@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "ლოიალობის ბარათები",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "გაყიდვების პროგნოზები"
+    },
+    "accounting_connection": {
+      "name": "Xero-სა და QuickBooks-თან კავშირი"
     }
   }
 }

@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automaatvastused WhatsAppi päringutele sinu menüü ja ajakava kohta.",
     "messenger_instagram_replies": "Sama mis WhatsAppi automaatvastused, aga Messengeri ja Instagrami päringutele.",
     "sms_order_alerts": "Saada klientidele automaatselt SMS, kui nende tellimus on valmis.",
-    "loyalty_stamp_cards": "Premeeri korduvkliente digitaalsete püsikliendikaartidega — templid kogutakse ja preemiad lunastatakse automaatselt.",
-    "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise."
+    "loyalty_stamp_cards": "Digitaalne püsikliendikaart sinu klientidele. Üks tempel külastuse kohta, sinu valitud preemia ning äppi ega kontot pole vaja.",
+    "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise.",
+    "sales_forecasts": "Vaata, kui palju tellimusi ja milliseid roogasid järgmistel turgudel oodata — arvutatud sinu varasematest tellimustest samas müügikohas ja samal nädalapäeval.",
+    "accounting_files_sage": "Laadi oma päevane müük alla oma raamatupidamistarkvara impordivormingus.",
+    "accounting_files": "Laadi oma päevane müük alla oma raamatupidamistarkvara impordivormingus.",
+    "accounting_connection": "Sinu päevane müük saadetakse igal hommikul automaatselt Xerosse või QuickBooksi.",
+    "google_review_requests": "Pärast tellimuse kättesaamist palub automaatne e-kiri klientidel sind Google’is hinnata. Igalt kliendilt küsitakse kõige rohkem kord 60 päeva jooksul."
   },
   "metaTitle": "Paketid ja funktsioonid võrdluses — HatchGrab {country}"
 }

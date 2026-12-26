@@ -100,10 +100,25 @@
       "name": "පාරිභෝගිකයන්ට පෙනෙන තිරය"
     },
     "loyalty_stamp_cards": {
-      "name": "ඩිජිටල් ලෝයල්ටි කාඩ්පත්"
+      "name": "ලෝයල්ටි කාඩ්පත්"
     },
     "delivery": {
       "name": "ඩිලිවරි ඇණවුම්"
+    },
+    "sales_forecasts": {
+      "name": "විකුණුම් පුරෝකථන සහ සූදානම් කිරීමේ ලැයිස්තු"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks සහ Sage සඳහා ගිණුම් ගොනු"
+    },
+    "accounting_files": {
+      "name": "Xero සහ QuickBooks සඳහා ගිණුම් ගොනු"
+    },
+    "accounting_connection": {
+      "name": "Xero සහ QuickBooks සම්බන්ධතාවය"
+    },
+    "google_review_requests": {
+      "name": "Google සමාලෝචන ඉල්ලීම්"
     }
   },
   "cardRegionOnline": "සාමාන්‍ය {region}",

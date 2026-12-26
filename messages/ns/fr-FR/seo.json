@@ -44,5 +44,9 @@
     "titleNoCountry": "Écran cuisine (KDS) pour food truck | HatchGrab",
     "description": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans un navigateur ou les applis iPad et Android. Essai gratuit.",
     "descriptionWeb": "Un écran cuisine pour food trucks : précommandes en ligne et commandes au comptoir, dans n’importe quel navigateur web. Essai gratuit."
+  },
+  "loyalty": {
+    "title": "Cartes de fidélité pour food truck | HatchGrab",
+    "description": "Carte de fidélité numérique pour food truck. Vos clients cumulent des tampons par e-mail ou téléphone, vous fixez la récompense. Sans appli ni papier."
   }
 }

@@ -100,10 +100,25 @@
       "name": "Zaslon za kupce"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitalne kartice zvestobe"
+      "name": "Kartice zvestobe"
     },
     "delivery": {
       "name": "Naročila z dostavo"
+    },
+    "sales_forecasts": {
+      "name": "Napovedi prodaje in seznami priprave"
+    },
+    "accounting_files_sage": {
+      "name": "Računovodske datoteke za Xero, QuickBooks in Sage"
+    },
+    "accounting_files": {
+      "name": "Računovodske datoteke za Xero in QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Povezava z Xero in QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Prošnje za Google ocene"
     }
   },
   "cardRegionOnline": "standardne {region}",

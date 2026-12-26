@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Előrendelési rendszer food truckoknak",
     "onlineOrdering": "Online rendelés food truckoknak",
-    "kds": "Konyhai kijelzőrendszer food truckoknak"
+    "kds": "Konyhai kijelzőrendszer food truckoknak",
+    "loyalty": "Hűségkártyák food truckoknak"
   },
   "links": {
     "preOrder": "előrendelés és személyes átvétel",
     "onlineOrdering": "saját online rendelési oldal",
-    "kds": "konyhai kijelzőrendszer"
+    "kds": "konyhai kijelzőrendszer",
+    "loyalty": "hűségkártyák"
   },
   "pricing": {
     "noMonthly": "{plan} csomag: nincs havidíj (online rendeléseknél {fee}).",
@@ -80,5 +82,29 @@
       "terminal": "Helyszíni fizetéshez maradhat a meglévő kártyaterminálja: a HatchGrab nem kassza"
     },
     "cta": "Töltsön fel egy fotót az étlapjáról, és 60 másodpercen belül megnézheti a konyhai kijelzőjét."
+  },
+  "loyalty": {
+    "intro": "Adjon okot a törzsvendégeinek a visszatérésre. Digitális hűségkártya, amely magától telik meg: a vásárlók minden látogatáskor pecsétet gyűjtenek, és az Ön által választott jutalmat kapják — app, fiók és papírkártya nélkül.",
+    "howTitle": "Hogyan működik?",
+    "how": {
+      "switchOn": "Kapcsolja be a hűségkártyát, és válassza ki a jutalmat, például egy ingyenes ételt vagy kedvezményt.",
+      "order": "A vásárlók a szokásos módon, e-mail-címükkel rendelnek. Átvételkor látogatásonként egy pecsétet kapnak.",
+      "full": "Ha megtelt a kártya, a jutalom a következő rendelésnél, a fizetésnél várja őket.",
+      "walkUp": "A helyszínen rendelő vásárlók is gyűjtenek pecsétet, ha hozzáadja a rendeléshez az e-mail-címüket vagy telefonszámukat."
+    },
+    "controlTitle": "Amit Ön határoz meg",
+    "control": {
+      "stamps": "Hány pecsét kell egy jutalomhoz",
+      "reward": "A jutalom: ingyenes étel vagy kedvezmény",
+      "lasts": "Meddig érvényes egy jutalom",
+      "logo": "Pecsétek a saját logójával"
+    },
+    "builtTitle": "Food truckokra tervezve",
+    "built": {
+      "automatic": "Nincs plusz teendő a pultnál: a pecsétek automatikusan kerülnek fel",
+      "everywhere": "Működik minden helyszínen, piacon és fesztiválon, ahol árusít",
+      "kitchen": "Az ingyenes ételek megjelennek a konyhai kijelzőn, így semmi sem sikkad el",
+      "dashboard": "Bármely vásárló kártyájának megtekintése és javítása a vezérlőpultról"
+    }
   }
 }

@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Çdo gjë tjetër që ju duhet",
     "heading": "<o>Më shumë se</o> thjesht porosi online.",
-    "line": "Stoku, eventet, stafi dhe dokumentet, të gjitha në një vend.",
+    "line": "Besnikëria, parashikimet, kontabiliteti, stoku dhe dokumentet, të gjitha në një vend.",
     "stockTitle": "Kontrolli i stokut",
     "stockText": "Vendosni një sasi. Kur një pjatë mbaron, klientët nuk mund ta porosisin më.",
     "dealsTitle": "Menu kombo dhe shtesa",
@@ -134,14 +134,18 @@
     "eventsText": "Vendosni çmimet tuaja për festivalet. Eventet private marrin lidhjen e tyre të porosive dhe kodin QR.",
     "printingTitle": "Printimi i tiketave të kuzhinës",
     "printingText": "Printoni porositë në printerin tuaj Bluetooth ose me kabllo.",
-    "staffText": "Secili merr hyrjen e vet. Çdo ekran mbetet i sinkronizuar.",
-    "profitTitle": "Fitimi dhe raportet",
-    "profitText": "Shikoni sa fituat në çdo vend shitjeje. Raporte gati për kontabilistin tuaj.",
-    "importsTitle": "Importim automatik i orarit",
-    "importsText": "Datat janë në faqen tuaj të internetit? I gjejmë dhe i importojmë, që të mos i shkruani dy herë. Ju vetëm konfirmoni.",
+    "profitTitle": "Fitimi, parashikimet dhe kontabiliteti",
+    "profitText": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Skedarë shitjesh gati për Xero, QuickBooks ose Sage.",
     "certificatesTitle": "Certifikata dhe kujtesa",
     "certificatesText": "Mbani certifikatat në një vend. Merrni kujtesë para se të skadojnë dhe dërgojuani organizatorëve të festivaleve me një prekje.",
-    "link": "Shikoni të gjitha funksionet →"
+    "link": "Shikoni të gjitha funksionet →",
+    "loyaltyTitle": "Kartat e besnikërisë",
+    "loyaltyText": "Klientët marrin një vulë në çdo vizitë dhe fitojnë një shpërblim. Pa aplikacion dhe pa karta letre.",
+    "reviewsTitle": "Vlerësime në Google",
+    "reviewsText": "Pas marrjes së porosisë, klientëve u kërkohet automatikisht një vlerësim në Google.",
+    "profitTextNoSage": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Skedarë shitjesh gati për Xero ose QuickBooks.",
+    "profitTextSent": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Shitjet dërgohen automatikisht në Xero ose QuickBooks, ose skedarë për Sage.",
+    "profitTextSentNoSage": "Shikoni sa fituat në çdo vend shitjeje dhe çfarë të përgatisni për tjetrin. Shitjet dërgohen automatikisht në Xero ose QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Prova juaj falas prej {months, plural, one {# muaji} other {# muajsh}} përfshin gjithçka.",

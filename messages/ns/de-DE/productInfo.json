@@ -60,7 +60,8 @@
     "printing": "Küchenbons aus den Apps für iPad und Android drucken",
     "whatsappGraphics": "Automatische WhatsApp-Antworten und Social-Media-Grafiken mit den Terminen nutzen",
     "whatsapp": "Automatische WhatsApp-Antworten nutzen",
-    "graphics": "Social-Media-Grafiken mit den Terminen nutzen"
+    "graphics": "Social-Media-Grafiken mit den Terminen nutzen",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Welcher Tarif am günstigsten ist: {bands}.",

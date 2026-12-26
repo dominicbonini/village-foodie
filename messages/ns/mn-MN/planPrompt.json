@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Лоялти карт",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "Борлуулалтын таамаг"
+    },
+    "accounting_connection": {
+      "name": "Xero ба QuickBooks холболт"
     }
   }
 }

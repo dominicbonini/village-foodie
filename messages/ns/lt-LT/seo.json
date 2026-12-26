@@ -44,5 +44,9 @@
     "titleNoCountry": "Food truck virtuvės ekranas (KDS) | HatchGrab",
     "description": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, naršyklėje arba iPad ir Android programėlėse. Išbandykite nemokamai.",
     "descriptionWeb": "Vienas virtuvės ekranas išankstiniams užsakymams internetu ir užsakymams vietoje, bet kurioje naršyklėje. Sukurta food truck. Išbandykite nemokamai."
+  },
+  "loyalty": {
+    "title": "Food truck lojalumo kortelės | HatchGrab",
+    "description": "Skaitmeninė lojalumo kortelė jūsų food truck. Klientai renka antspaudus el. paštu ar telefono numeriu ir gauna jūsų pasirinktą dovaną. Be programėlių."
   }
 }

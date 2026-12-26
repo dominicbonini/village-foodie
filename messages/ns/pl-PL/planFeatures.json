@@ -100,10 +100,25 @@
       "name": "Ekran dla klientów"
     },
     "loyalty_stamp_cards": {
-      "name": "Cyfrowe karty lojalnościowe"
+      "name": "Karty lojalnościowe"
     },
     "delivery": {
       "name": "Zamówienia z dostawą"
+    },
+    "sales_forecasts": {
+      "name": "Prognozy sprzedaży i listy przygotowań"
+    },
+    "accounting_files_sage": {
+      "name": "Pliki księgowe dla Xero, QuickBooks i Sage"
+    },
+    "accounting_files": {
+      "name": "Pliki księgowe dla Xero i QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Połączenie z Xero i QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Prośby o opinie w Google"
     }
   },
   "cardRegionOnline": "standardowe {region}",

@@ -60,7 +60,8 @@
     "printing": "Spausdinti virtuvės kvitus iš iPad ir Android programėlių",
     "whatsappGraphics": "Naudoti WhatsApp automatinius atsakymus ir tvarkaraščio grafiką socialiniams tinklams",
     "whatsapp": "Naudoti WhatsApp automatinius atsakymus",
-    "graphics": "Naudoti tvarkaraščio grafiką socialiniams tinklams"
+    "graphics": "Naudoti tvarkaraščio grafiką socialiniams tinklams",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Kuris planas pigiausias: {bands}.",

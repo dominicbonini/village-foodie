@@ -172,7 +172,7 @@
     "kitchenHeading": "此廚房處理的致敏原",
     "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。",
     "loyalty": {
-      "cardTitle": "{truck} 會員獎賞卡",
+      "cardTitle": "{truck} 獎賞卡",
       "willEarn": "領取此訂單後，你會獲得 1 個印花。",
       "alreadyEarned": "你今次光顧已獲得印花。",
       "progressFree": "{n, plural, other {# 個印花}} · 再集 {left} 個即可免費享用 {dish}",
@@ -180,9 +180,9 @@
       "progressOther": "{n, plural, other {# 個印花}} · 再集 {left} 個 · 獎賞：{reward}",
       "perVisit": "每次光顧可得 1 個印花",
       "ready": "你的獎賞已準備好：{reward}",
-      "linked": "你的會員獎賞卡已與你的電郵地址或電話號碼連結，毋須開立帳戶。",
+      "linked": "你的獎賞卡已與你的電郵地址或電話號碼連結，毋須開立帳戶。",
       "boxTitle": "你有一份獎賞：{reward}",
-      "boxFrom": "來自你的 {truck} 會員獎賞卡",
+      "boxFrom": "來自你的 {truck} 獎賞卡",
       "useIt": "使用",
       "soldOut": "{dish} 已售罄，你的獎賞會保留至下次使用。",
       "promoClash": "獎賞不能與優惠碼同時使用。",
@@ -199,7 +199,7 @@
       "free": "免費",
       "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞"
     },
-    "emailNoteLoyalty": "用於確認通知及會員獎賞卡"
+    "emailNoteLoyalty": "用於確認通知及獎賞卡"
   },
   "plansPdf": {
     "title": "計劃及功能",
@@ -672,14 +672,14 @@
       "hRemoved": "已扣印花 · 由 {name} 操作",
       "hPhoneOther": "此電話號碼亦用於另一張卡",
       "dashboardActor": "訂單控制台",
-      "lineNew": "✓ 新會員獎賞卡 · 取餐時獲得第一個印花",
-      "lineFound": "✓ 已找到會員獎賞卡 · {n}/{target} · 取餐時加印花",
-      "lineReady": "✓ 已找到會員獎賞卡 · 🎁 {reward} 已準備好",
+      "lineNew": "✓ 新獎賞卡 · 取餐時獲得第一個印花",
+      "lineFound": "✓ 已找到獎賞卡 · {n}/{target} · 取餐時加印花",
+      "lineReady": "✓ 已找到獎賞卡 · 🎁 {reward} 已準備好",
       "lineAdded": "✓ 已加入 {reward}",
-      "lineAlready": "✓ 已找到會員獎賞卡 · 今次光顧已獲得印花",
+      "lineAlready": "✓ 已找到獎賞卡 · 今次光顧已獲得印花",
       "useIt": "使用",
       "undo": "復原",
-      "openCustomer": "開啟此顧客的會員獎賞卡"
+      "openCustomer": "開啟此顧客的獎賞卡"
     }
   },
   "soldOut": {
@@ -4456,10 +4456,10 @@
       "saveFailed": "未能儲存。請再試一次。"
     },
     "loyalty": {
-      "title": "會員獎賞卡",
+      "title": "獎賞卡",
       "badge": "Pro 及無上限",
       "subtitle": "每次光顧一個印花。顧客以電郵地址或電話號碼累積印花。",
-      "switchLabel": "開啟或關閉會員獎賞卡",
+      "switchLabel": "開啟或關閉獎賞卡",
       "locked": "適用於 Pro 及無上限計劃",
       "stampsLabel": "換領獎賞所需印花",
       "stampsHelp": "如更改此設定，已開始累積印花的顧客會保留其目前目標。",
@@ -4495,16 +4495,16 @@
       },
       "logoFallback": "你的標誌在這麼小的尺寸下效果欠佳，所以我們改用了圖示。你可以更改。",
       "previewTitle": "顧客看到的內容",
-      "previewNote": "印花由你開啟會員獎賞卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
-      "needReward": "開啟會員獎賞卡前，請先選擇獎賞。",
-      "saved": "已儲存會員獎賞卡",
-      "previewCardTitle": "{truck} 會員獎賞卡",
+      "previewNote": "印花由你開啟獎賞卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
+      "needReward": "開啟獎賞卡前，請先選擇獎賞。",
+      "saved": "已儲存獎賞卡",
+      "previewCardTitle": "{truck} 獎賞卡",
       "previewFree": "再集 {left} 個即可免費享用 {dish}",
       "previewMoney": "再集 {left} 個即可減 {amount}",
       "previewOther": "再集 {left} 個 · 獎賞：{reward}",
       "stampAlt": "印花",
       "stampEmptyAlt": "未集印花",
-      "saveFailed": "未能儲存會員獎賞卡，請再試一次。"
+      "saveFailed": "未能儲存獎賞卡，請再試一次。"
     },
     "accounting": {
       "title": "會計",
@@ -6448,7 +6448,8 @@
     "onlineOrdering": "網上落單",
     "kds": "廚房顯示屏（KDS）",
     "productInfo": "產品資料",
-    "guides": "指南"
+    "guides": "指南",
+    "loyalty": "獎賞卡"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "客人顯示屏"
       },
       "loyalty_stamp_cards": {
-        "name": "電子會員獎賞卡"
+        "name": "獎賞卡"
       },
       "delivery": {
         "name": "送遞訂單"
+      },
+      "sales_forecasts": {
+        "name": "銷售預測及備料清單"
+      },
+      "accounting_files_sage": {
+        "name": "Xero、QuickBooks 及 Sage 會計檔案"
+      },
+      "accounting_files": {
+        "name": "Xero 及 QuickBooks 會計檔案"
+      },
+      "accounting_connection": {
+        "name": "連接 Xero 及 QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Google 評價邀請"
       }
     },
     "cardRegionOnline": "標準{region}",
@@ -6871,8 +6887,14 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "會員獎賞卡",
+        "name": "獎賞卡",
         "many": "no"
+      },
+      "forecasting": {
+        "name": "銷售預測"
+      },
+      "accounting_connection": {
+        "name": "Xero 及 QuickBooks 連接功能"
       }
     }
   },
@@ -6913,7 +6935,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp 自動回覆",
       "schedule_graphics": "社交媒體帖文——你的 Facebook 及 Instagram 出車時間表——隨時可發佈",
-      "event_types": "自訂活動類型及價錢"
+      "event_types": "自訂活動類型及價錢",
+      "loyalty": "獎賞卡",
+      "forecasting": "銷售預測及備料清單",
+      "accounting_connection": "連接 Xero 及 QuickBooks"
     },
     "money": {
       "unlimitedOrders": "網上訂單無上限，HatchGrab 收費 0%",
@@ -7013,8 +7038,13 @@
       "whatsapp_auto_replies": "自動回覆關於你餐牌及出車時間表的 WhatsApp 查詢。",
       "messenger_instagram_replies": "與 WhatsApp 自動回覆相同，適用於 Messenger 及 Instagram 查詢。",
       "sms_order_alerts": "客人的訂單可取餐時，自動發短訊通知他們。",
-      "loyalty_stamp_cards": "用電子會員獎賞卡獎勵回頭客——自動儲會員印花及換領獎賞。",
-      "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。"
+      "loyalty_stamp_cards": "為顧客而設的電子獎賞卡。每次光顧一個印花，獎賞由你決定，毋須 App 或帳戶。",
+      "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。",
+      "sales_forecasts": "根據你過往在同一開檔地點、一星期中同一天的訂單，預計下幾場市集會有多少訂單，以及會賣出哪些食品。",
+      "accounting_files_sage": "以你會計軟件專用的匯入格式下載每日銷售。",
+      "accounting_files": "以你會計軟件專用的匯入格式下載每日銷售。",
+      "accounting_connection": "每日銷售會於每天早上自動傳送至 Xero 或 QuickBooks。",
+      "google_review_requests": "取餐後會自動發送電郵，邀請顧客在 Google 為你留下評價。每位顧客每 60 日最多只會收到一次。"
     },
     "metaTitle": "計劃及功能比較 — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "其他所需功能，一應俱全",
       "heading": "<o>不只是</o>網上落單。",
-      "line": "存貨、活動、員工及文件，盡在一處。",
+      "line": "獎賞卡、銷售預測、會計、存貨及文件，盡在一處。",
       "stockTitle": "存貨管理",
       "stockText": "設定數量，食品一賣完，顧客便不能再落單。",
       "dealsTitle": "套餐優惠及附加選項",
@@ -8319,14 +8349,18 @@
       "eventsText": "為節慶活動設定自訂價錢，並為私人活動提供專屬落單連結及 QR 碼。",
       "printingTitle": "打印廚房單",
       "printingText": "用你自己的 Bluetooth 或有線打印機打印訂單。",
-      "staffText": "每位員工都有自己的登入帳戶，所有畫面保持同步。",
-      "profitTitle": "利潤及報表",
-      "profitText": "查看每個開檔地點賺了多少。報表隨時可交給會計師。",
-      "importsTitle": "自動匯入出車時間表",
-      "importsText": "日期已放在你的網站上？我們會找出並匯入，你毋須輸入兩次，只需批准即可。",
+      "profitTitle": "利潤、預測及會計",
+      "profitText": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售檔案可直接匯入 Xero、QuickBooks 或 Sage。",
       "certificatesTitle": "證書及提醒",
       "certificatesText": "將證書集中一處存放。到期前收到提醒，一按即可傳送給節慶活動主辦單位。",
-      "link": "探索所有功能 →"
+      "link": "探索所有功能 →",
+      "loyaltyTitle": "獎賞卡",
+      "loyaltyText": "顧客每次光顧都儲一個印花，儲滿即可換領獎賞。毋須 App，亦不用紙卡。",
+      "reviewsTitle": "Google 評價",
+      "reviewsText": "顧客取餐後，系統會自動邀請他們留下 Google 評價。",
+      "profitTextNoSage": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售檔案可直接匯入 Xero 或 QuickBooks。",
+      "profitTextSent": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售數據自動傳送至 Xero 或 QuickBooks，亦可匯出檔案供 Sage 使用。",
+      "profitTextSentNoSage": "查看每個開檔地點賺了多少，以及下一場要準備甚麼。銷售數據自動傳送至 Xero 或 QuickBooks。"
     },
     "features": {
       "trialNote": "{months, plural, other {🎁 # 個月免費試用，包含所有功能。}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "美食車廚房顯示系統 (KDS) | HatchGrab",
       "description": "網上預先落單及現場訂單在同一個廚房畫面處理，可用網頁瀏覽器或 iPad、Android App。專為美食車而設。免費試用。",
       "descriptionWeb": "網上預先落單及現場訂單在同一個廚房畫面處理，用任何網頁瀏覽器即可。專為美食車而設。免費試用。"
+    },
+    "loyalty": {
+      "title": "美食車獎賞卡 | HatchGrab",
+      "description": "為你的美食車而設的電子獎賞卡。顧客以電郵或電話號碼儲印花，儲滿即可換領你設定的獎賞。毋須 App，亦不用紙卡。"
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "在 iPad 及 Android App 打印廚房單",
       "whatsappGraphics": "使用 WhatsApp 自動回覆及社交媒體出車時間表圖片",
       "whatsapp": "使用 WhatsApp 自動回覆",
-      "graphics": "使用社交媒體出車時間表圖片"
+      "graphics": "使用社交媒體出車時間表圖片",
+      "named": "{name}：{detail}"
     },
     "cheapest": {
       "line": "哪個計劃最划算：{bands}。",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "美食車預先落單系統",
       "onlineOrdering": "美食車網上落單",
-      "kds": "美食車廚房顯示系統"
+      "kds": "美食車廚房顯示系統",
+      "loyalty": "美食車獎賞卡"
     },
     "links": {
       "preOrder": "預先落單及網上落單自取",
       "onlineOrdering": "你專屬的網上落單頁面",
-      "kds": "廚房顯示系統"
+      "kds": "廚房顯示系統",
+      "loyalty": "獎賞卡"
     },
     "pricing": {
       "noMonthly": "{plan} 無月費（網上訂單收取 {fee}）。",
@@ -8742,6 +8783,30 @@
         "terminal": "現場付款繼續用你現有的信用卡機：HatchGrab 不是收銀系統"
       },
       "cta": "上載餐牌相片，60 秒內即可看到你的廚房畫面。"
+    },
+    "loyalty": {
+      "intro": "給熟客多一個回頭的理由。會自動儲印花的電子獎賞卡：顧客每次光顧都會獲得一個印花，儲滿即可換領你設定的獎賞，毋須 App、帳戶或紙卡。",
+      "howTitle": "運作方式",
+      "how": {
+        "switchOn": "開啟獎賞卡並設定獎賞，例如免費食品或現金折扣。",
+        "order": "顧客照常以電郵落單，每次光顧取餐時可獲一個印花。",
+        "full": "獎賞卡儲滿後，顧客下次落單時便可在結帳時使用獎賞。",
+        "walkUp": "只要你在訂單中加入顧客的電郵或電話號碼，現場顧客同樣可以儲印花。"
+      },
+      "controlTitle": "由你決定",
+      "control": {
+        "stamps": "換領獎賞所需的印花數目",
+        "reward": "獎賞：免費食品或現金折扣",
+        "lasts": "獎賞的有效期",
+        "logo": "印上你自家標誌的印花"
+      },
+      "builtTitle": "專為美食車而設",
+      "built": {
+        "automatic": "窗口前毋須額外操作：印花會自動加入",
+        "everywhere": "適用於你開檔的每個地點、市集及節慶活動",
+        "kitchen": "免費食品會顯示在廚房畫面上，不會遺漏",
+        "dashboard": "在控制台查看及修正任何顧客的獎賞卡"
+      }
     }
   },
   "regularPitches": {

@@ -60,7 +60,8 @@
     "printing": "Skrive ut kjøkkenbonger fra appene for iPad og Android",
     "whatsappGraphics": "Bruke automatiske svar på WhatsApp og kalendergrafikk for sosiale medier",
     "whatsapp": "Bruke automatiske svar på WhatsApp",
-    "graphics": "Bruke kalendergrafikk for sosiale medier"
+    "graphics": "Bruke kalendergrafikk for sosiale medier",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Hvilket abonnement som er billigst: {bands}.",

@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Netpantanir",
     "kds": "Eldhússkjár (KDS)",
     "productInfo": "Vöruupplýsingar",
-    "guides": "Leiðarvísar"
+    "guides": "Leiðarvísar",
+    "loyalty": "Vildarkort"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Skjár fyrir viðskiptavini"
       },
       "loyalty_stamp_cards": {
-        "name": "Stafræn vildarkort"
+        "name": "Vildarkort"
       },
       "delivery": {
         "name": "Heimsendingarpantanir"
+      },
+      "sales_forecasts": {
+        "name": "Söluspár og undirbúningslistar"
+      },
+      "accounting_files_sage": {
+        "name": "Bókhaldsskrár fyrir Xero, QuickBooks og Sage"
+      },
+      "accounting_files": {
+        "name": "Bókhaldsskrár fyrir Xero og QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Tenging við Xero og QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Beiðnir um Google-umsagnir"
       }
     },
     "cardRegionOnline": "venjuleg {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Vildarkort",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Söluspár"
+      },
+      "accounting_connection": {
+        "name": "Tengingin við Xero og QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Sjálfvirk svör á WhatsApp",
       "schedule_graphics": "Færslur á samfélagsmiðla — dagskráin þín fyrir Facebook og Instagram — tilbúnar til birtingar",
-      "event_types": "Eigin viðburðategundir og verð"
+      "event_types": "Eigin viðburðategundir og verð",
+      "loyalty": "Vildarkort",
+      "forecasting": "Söluspár og undirbúningslistar",
+      "accounting_connection": "Tenging við Xero og QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Ótakmarkaðar netpantanir, 0% HatchGrab-gjald",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Sjálfvirk svör við fyrirspurnum á WhatsApp um matseðilinn og dagskrána.",
       "messenger_instagram_replies": "Eins og sjálfvirk svör á WhatsApp, fyrir fyrirspurnir á Messenger og Instagram.",
       "sms_order_alerts": "Sendu viðskiptavinum SMS sjálfkrafa þegar pöntunin er tilbúin.",
-      "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum vildarkortum — vildarstimplum er safnað og verðlaun innleyst sjálfkrafa.",
-      "delivery": "Sendu heim til viðskiptavina í nágrenninu. Þú velur fjarlægðina, heimsendingargjaldið og lágmarkspöntunina."
+      "loyalty_stamp_cards": "Stafrænt vildarkort fyrir viðskiptavinina þína. Einn stimpill í hverri heimsókn, verðlaun sem þú velur og hvorki app né aðgangur nauðsynlegur.",
+      "delivery": "Sendu heim til viðskiptavina í nágrenninu. Þú velur fjarlægðina, heimsendingargjaldið og lágmarkspöntunina.",
+      "sales_forecasts": "Sjáðu hve margar pantanir og hvaða réttum má búast við á næstu mörkuðum, reiknað út frá fyrri pöntunum þínum á sama söluplássi og á sama vikudegi.",
+      "accounting_files_sage": "Sæktu daglega sölu á því innflutningssniði sem bókhaldskerfið þitt notar.",
+      "accounting_files": "Sæktu daglega sölu á því innflutningssniði sem bókhaldskerfið þitt notar.",
+      "accounting_connection": "Dagleg sala er send sjálfkrafa í Xero eða QuickBooks á hverjum morgni.",
+      "google_review_requests": "Sjálfvirkur tölvupóstur eftir afhendingu biður viðskiptavini um að gefa þér umsögn á Google. Hver viðskiptavinur er í mesta lagi beðinn einu sinni á 60 daga fresti."
     },
     "metaTitle": "Verðleiðir og eiginleikar — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Allt hitt sem þú þarft",
       "heading": "<o>Meira en</o> bara netpantanir.",
-      "line": "Birgðir, viðburðir, starfsfólk og pappírsvinna, allt á einum stað.",
+      "line": "Vildarkjör, spár, bókhald, birgðir og pappírsvinna, allt á einum stað.",
       "stockTitle": "Birgðastjórnun",
       "stockText": "Skráðu fjölda. Þegar réttur er uppseldur geta viðskiptavinir ekki pantað hann.",
       "dealsTitle": "Tilboð og viðbætur",
@@ -8319,14 +8349,18 @@
       "eventsText": "Settu eigin verð fyrir hátíðir. Gefðu einkaviðburðum eigin pöntunartengil og QR-kóða.",
       "printingTitle": "Prentun eldhúsmiða",
       "printingText": "Prentaðu pantanir í þínum eigin Bluetooth- eða snúrutengda prentara.",
-      "staffText": "Allir fá sína eigin innskráningu. Allir skjáir haldast samstilltir.",
-      "profitTitle": "Hagnaður og skýrslur",
-      "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi. Skýrslur tilbúnar fyrir bókarann.",
-      "importsTitle": "Sjálfvirk innsetning dagskrár",
-      "importsText": "Dagsetningar á vefsíðunni þinni? Við finnum þær og setjum inn, svo þú þarft ekki að slá þær inn tvisvar. Þú samþykkir bara.",
+      "profitTitle": "Hagnaður, spár og bókhald",
+      "profitText": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Sölugögn tilbúin fyrir Xero, QuickBooks eða Sage.",
       "certificatesTitle": "Vottorð og áminningar",
       "certificatesText": "Geymdu vottorðin þín á einum stað. Fáðu áminningu áður en þau renna út og sendu þau til skipuleggjenda hátíða með einni snertingu.",
-      "link": "Skoða alla eiginleika →"
+      "link": "Skoða alla eiginleika →",
+      "loyaltyTitle": "Vildarkort",
+      "loyaltyText": "Viðskiptavinir fá stimpil í hverri heimsókn og vinna sér inn verðlaun. Ekkert app og engin pappírskort.",
+      "reviewsTitle": "Google-umsagnir",
+      "reviewsText": "Viðskiptavinir eru sjálfkrafa beðnir um Google-umsögn eftir að þeir sækja.",
+      "profitTextNoSage": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Sölugögn tilbúin fyrir Xero eða QuickBooks.",
+      "profitTextSent": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Salan send sjálfkrafa í Xero eða QuickBooks, eða skrár fyrir Sage.",
+      "profitTextSentNoSage": "Sjáðu hvað þú þénaðir á hverju söluplássi og hvað þarf að undirbúa fyrir það næsta. Salan send sjálfkrafa í Xero eða QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Ókeypis prufutíminn þinn í {months, plural, one {# mánuð} other {# mánuði}} inniheldur allt.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Eldhússkjár (KDS) fyrir matarvagna | HatchGrab",
       "description": "Einn eldhússkjár fyrir forpantanir á netinu og pantanir á staðnum, í vafra eða í iPad- og Android-öppunum. Gerður fyrir matarvagna. Prófaðu frítt.",
       "descriptionWeb": "Einn eldhússkjár fyrir forpantanir á netinu og pantanir á staðnum, í hvaða vafra sem er. Gerður fyrir matarvagna. Prófaðu frítt."
+    },
+    "loyalty": {
+      "title": "Vildarkort fyrir matarvagna | HatchGrab",
+      "description": "Stafrænt vildarkort fyrir matarvagna. Viðskiptavinir safna stimplum með netfangi eða síma og fá verðlaun sem þú velur. Ekkert app, engin pappírskort."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Prentað eldhúsmiða úr iPad- og Android-öppunum",
       "whatsappGraphics": "Notað sjálfvirk svör á WhatsApp og dagskrármyndir fyrir samfélagsmiðla",
       "whatsapp": "Notað sjálfvirk svör á WhatsApp",
-      "graphics": "Notað dagskrármyndir fyrir samfélagsmiðla"
+      "graphics": "Notað dagskrármyndir fyrir samfélagsmiðla",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Hvaða leið er ódýrust: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Forpantanakerfi fyrir matarvagna",
       "onlineOrdering": "Netpantanir fyrir matarvagna",
-      "kds": "Eldhússkjár fyrir matarvagna"
+      "kds": "Eldhússkjár fyrir matarvagna",
+      "loyalty": "Vildarkort fyrir matarvagna"
     },
     "links": {
       "preOrder": "forpantanir og pantað og sótt",
       "onlineOrdering": "þín eigin pöntunarsíða á netinu",
-      "kds": "eldhússkjár (KDS)"
+      "kds": "eldhússkjár (KDS)",
+      "loyalty": "vildarkort"
     },
     "pricing": {
       "noMonthly": "Ekkert mánaðargjald í {plan} ({fee} af netpöntunum).",
@@ -8742,6 +8783,30 @@
         "terminal": "Haltu áfram að nota posann þinn fyrir greiðslur á staðnum: HatchGrab er ekki afgreiðslukerfi"
       },
       "cta": "Hladdu upp mynd af matseðlinum þínum og sjáðu eldhússkjáinn þinn á innan við 60 sekúndum."
+    },
+    "loyalty": {
+      "intro": "Gefðu fastakúnnunum ástæðu til að koma aftur. Stafrænt vildarkort sem fyllir sig sjálft: viðskiptavinir fá stimpil í hverri heimsókn og vinna sér inn verðlaun sem þú velur, án apps, aðgangs eða pappírskorts.",
+      "howTitle": "Svona virkar þetta",
+      "how": {
+        "switchOn": "Kveiktu á vildarkortinu og veldu verðlaunin, til dæmis frían rétt eða afslátt.",
+        "order": "Viðskiptavinir panta með netfanginu sínu eins og venjulega. Þeir fá einn stimpil í hverri heimsókn þegar þeir sækja.",
+        "full": "Þegar kortið er fullt bíða verðlaunin við greiðslu í næstu pöntun.",
+        "walkUp": "Viðskiptavinir sem panta á staðnum safna líka stimplum þegar þú bætir netfangi þeirra eða símanúmeri við pöntunina."
+      },
+      "controlTitle": "Það sem þú ræður",
+      "control": {
+        "stamps": "Hve marga stimpla þarf fyrir verðlaun",
+        "reward": "Verðlaunin: frír réttur eða afsláttur",
+        "lasts": "Hve lengi verðlaunin gilda",
+        "logo": "Stimplar með þínu eigin merki"
+      },
+      "builtTitle": "Gert fyrir matarvagna",
+      "built": {
+        "automatic": "Ekkert aukalega að gera við lúguna: stimplunum er bætt við sjálfkrafa",
+        "everywhere": "Virkar á hverju söluplássi, markaði og hátíð þar sem þú selur",
+        "kitchen": "Fríir réttir birtast á eldhússkjánum svo ekkert fari framhjá",
+        "dashboard": "Sjáðu og lagaðu kort hvaða viðskiptavinar sem er í stjórnborðinu"
+      }
     }
   },
   "regularPitches": {

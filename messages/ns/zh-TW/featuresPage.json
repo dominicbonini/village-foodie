@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "以 WhatsApp 自動回覆關於菜單和行程的詢問。",
     "messenger_instagram_replies": "和 WhatsApp 自動回覆一樣，但用於 Messenger 與 Instagram 的詢問。",
     "sms_order_alerts": "訂單完成時，自動傳簡訊通知顧客。",
-    "loyalty_stamp_cards": "用數位集點卡回饋回頭客——集點與兌換獎勵都自動完成。",
-    "delivery": "為附近的顧客外送。外送距離、外送費和最低消費都由你決定。"
+    "loyalty_stamp_cards": "給顧客的數位集點卡。每次消費集 1 點，獎勵由你決定，不需要 App 或帳號。",
+    "delivery": "為附近的顧客外送。外送距離、外送費和最低消費都由你決定。",
+    "sales_forecasts": "根據你過去在同一個擺攤地點、同一個星期幾的訂單，預估接下來幾場市集會有多少訂單、會賣出哪些餐點。",
+    "accounting_files_sage": "以會計軟體專用的匯入格式下載每日銷售。",
+    "accounting_files": "以會計軟體專用的匯入格式下載每日銷售。",
+    "accounting_connection": "每日銷售會在每天早上自動傳送到 Xero 或 QuickBooks。",
+    "google_review_requests": "取餐後自動寄出電子郵件，邀請顧客在 Google 上評論你。每位顧客每 60 天最多只會收到一次。"
   },
   "metaTitle": "方案與功能比較 — HatchGrab {country}"
 }

@@ -60,7 +60,8 @@
     "printing": "Cetak tiket dapur dari aplikasi iPad dan Android",
     "whatsappGraphics": "Guna balasan automatik WhatsApp dan grafik jadual untuk media sosial",
     "whatsapp": "Guna balasan automatik WhatsApp",
-    "graphics": "Guna grafik jadual untuk media sosial"
+    "graphics": "Guna grafik jadual untuk media sosial",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Pelan paling jimat: {bands}.",

@@ -100,10 +100,25 @@
       "name": "Клиенттерге арналған экран"
     },
     "loyalty_stamp_cards": {
-      "name": "Цифрлық жинақтау карталары"
+      "name": "Жинақтау карталары"
     },
     "delivery": {
       "name": "Жеткізу тапсырыстары"
+    },
+    "sales_forecasts": {
+      "name": "Сату болжамдары мен дайындық тізімдері"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks және Sage үшін бухгалтерлік файлдар"
+    },
+    "accounting_files": {
+      "name": "Xero және QuickBooks үшін бухгалтерлік файлдар"
+    },
+    "accounting_connection": {
+      "name": "Xero және QuickBooks байланысы"
+    },
+    "google_review_requests": {
+      "name": "Google пікірлерін сұрау"
     }
   },
   "cardRegionOnline": "{region} (стандартты)",

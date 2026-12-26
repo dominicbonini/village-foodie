@@ -100,10 +100,25 @@
       "name": "Екран для клієнтів"
     },
     "loyalty_stamp_cards": {
-      "name": "Цифрові картки лояльності"
+      "name": "Картки лояльності"
     },
     "delivery": {
       "name": "Замовлення з доставкою"
+    },
+    "sales_forecasts": {
+      "name": "Прогнози продажів і списки заготовок"
+    },
+    "accounting_files_sage": {
+      "name": "Бухгалтерські файли для Xero, QuickBooks і Sage"
+    },
+    "accounting_files": {
+      "name": "Бухгалтерські файли для Xero і QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Підключення до Xero і QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Запити на відгуки в Google"
     }
   },
   "cardRegionOnline": "стандартні {region}",

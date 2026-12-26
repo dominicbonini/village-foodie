@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Fudtrak uchun oldindan buyurtma tizimi",
     "onlineOrdering": "Fudtraklar uchun onlayn buyurtma",
-    "kds": "Fudtraklar uchun oshxona ekrani tizimi"
+    "kds": "Fudtraklar uchun oshxona ekrani tizimi",
+    "loyalty": "Fudtraklar uchun sodiqlik kartalari"
   },
   "links": {
     "preOrder": "oldindan buyurtma va olib ketish",
     "onlineOrdering": "oʻzingizning onlayn buyurtma sahifangiz",
-    "kds": "oshxona ekrani tizimi"
+    "kds": "oshxona ekrani tizimi",
+    "loyalty": "sodiqlik kartalari"
   },
   "pricing": {
     "noMonthly": "{plan} tarifida oylik toʻlov yoʻq (onlayn buyurtmalardan {fee}).",
@@ -80,5 +82,29 @@
       "terminal": "Oyna oldidagi toʻlovlar uchun hozirgi toʻlov terminalingizdan foydalanishda davom eting: HatchGrab kassa emas"
     },
     "cta": "Menyuingiz rasmini yuklang va oshxona ekraningizni 60 soniyadan kamroq vaqtda koʻring."
+  },
+  "loyalty": {
+    "intro": "Doimiy mijozlaringizga qaytib kelish uchun sabab bering. Oʻzi toʻladigan raqamli sodiqlik kartasi: mijozlar har tashrifda muhr yigʻadi va siz tanlagan mukofotni oladi — ilova, akkaunt yoki qogʻoz karta kerak emas.",
+    "howTitle": "Qanday ishlaydi",
+    "how": {
+      "switchOn": "Sodiqlik kartasini yoqing va mukofotni tanlang, masalan, bepul taom yoki chegirma.",
+      "order": "Mijozlar odatdagidek e-pochtasi bilan buyurtma beradi. Buyurtmani olib ketganda har tashrif uchun bitta muhr oladi.",
+      "full": "Karta toʻlganda mukofot keyingi buyurtmani rasmiylashtirishda mijozni kutib turadi.",
+      "walkUp": "Buyurtmaga e-pochta yoki telefon raqamini qoʻshsangiz, oyna oldida buyurtma beradigan mijozlar ham muhr yigʻadi."
+    },
+    "controlTitle": "Nimalarni siz belgilaysiz",
+    "control": {
+      "stamps": "Mukofot uchun nechta muhr kerakligi",
+      "reward": "Mukofot: bepul taom yoki chegirma",
+      "lasts": "Mukofot qancha muddat amal qilishi",
+      "logo": "Oʻz logotipingiz tushirilgan muhrlar"
+    },
+    "builtTitle": "Fudtraklar uchun yaratilgan",
+    "built": {
+      "automatic": "Sotuv oynasida ortiqcha ish yoʻq: muhrlar avtomatik qoʻshiladi",
+      "everywhere": "Siz savdo qiladigan har bir joy, bozor va festivalda ishlaydi",
+      "kitchen": "Bepul taomlar oshxona ekraningizda koʻrinadi, shuning uchun hech narsa esdan chiqmaydi",
+      "dashboard": "Istalgan mijozning kartasini panelingizda koʻring va tuzating"
+    }
   }
 }

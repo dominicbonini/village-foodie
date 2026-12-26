@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem de precomenzi pentru food truck-uri",
     "onlineOrdering": "Comenzi online pentru food truck-uri",
-    "kds": "Ecran de bucătărie (KDS) pentru food truck-uri"
+    "kds": "Ecran de bucătărie (KDS) pentru food truck-uri",
+    "loyalty": "Carduri de fidelitate pentru food truck-uri"
   },
   "links": {
     "preOrder": "precomenzi și ridicare personală",
     "onlineOrdering": "propria pagină de comenzi online",
-    "kds": "ecran de bucătărie (KDS)"
+    "kds": "ecran de bucătărie (KDS)",
+    "loyalty": "carduri de fidelitate"
   },
   "pricing": {
     "noMonthly": "Fără abonament lunar în planul {plan} ({fee} la comenzile online).",
@@ -80,5 +82,29 @@
       "terminal": "Păstrați terminalul de plată actual pentru plățile la fața locului: HatchGrab nu este casă de marcat"
     },
     "cta": "Încărcați o fotografie a meniului și vedeți ecranul de bucătărie în mai puțin de 60 de secunde."
+  },
+  "loyalty": {
+    "intro": "Dați-le clienților fideli un motiv să revină. Un card de fidelitate digital care se completează singur: clienții primesc o ștampilă la fiecare vizită și câștigă o recompensă aleasă de dvs., fără aplicație, cont sau card de hârtie.",
+    "howTitle": "Cum funcționează",
+    "how": {
+      "switchOn": "Activați cardul de fidelitate și alegeți recompensa, de exemplu un preparat gratuit sau o reducere.",
+      "order": "Clienții comandă ca de obicei cu adresa de e-mail. Primesc o ștampilă pe vizită când ridică comanda.",
+      "full": "Când cardul este plin, recompensa îi așteaptă la finalizarea următoarei comenzi.",
+      "walkUp": "Și clienții de la fața locului primesc ștampile când adăugați e-mailul sau numărul lor de telefon la comandă."
+    },
+    "controlTitle": "Ce controlați",
+    "control": {
+      "stamps": "Câte ștampile sunt necesare pentru o recompensă",
+      "reward": "Recompensa: un preparat gratuit sau o reducere",
+      "lasts": "Cât timp este valabilă recompensa",
+      "logo": "Ștampile cu propriul logo"
+    },
+    "builtTitle": "Creat pentru food truck-uri",
+    "built": {
+      "automatic": "Nimic în plus de făcut la ghișeu: ștampilele se adaugă automat",
+      "everywhere": "Funcționează în fiecare locație, la fiecare târg și festival unde vindeți",
+      "kitchen": "Preparatele gratuite apar pe ecranul de bucătărie, ca nimic să nu fie omis",
+      "dashboard": "Vedeți și corectați cardul oricărui client din panoul de control"
+    }
   }
 }

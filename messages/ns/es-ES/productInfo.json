@@ -60,7 +60,8 @@
     "printing": "Imprimir comandas desde las apps para iPad y Android",
     "whatsappGraphics": "Usar respuestas automáticas de WhatsApp e imágenes de su agenda para redes sociales",
     "whatsapp": "Usar respuestas automáticas de WhatsApp",
-    "graphics": "Usar imágenes de su agenda para redes sociales"
+    "graphics": "Usar imágenes de su agenda para redes sociales",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Qué plan sale más barato: {bands}.",

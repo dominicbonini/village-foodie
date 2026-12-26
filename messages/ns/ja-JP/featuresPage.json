@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "メニューや出店スケジュールに関するWhatsAppの問い合わせに自動で返信します。",
     "messenger_instagram_replies": "WhatsApp自動返信と同じ機能を、MessengerとInstagramの問い合わせにも。",
     "sms_order_alerts": "注文の準備ができたら、お客様にSMSで自動通知します。",
-    "loyalty_stamp_cards": "デジタルロイヤルティカードでリピーターに特典を。ロイヤルティスタンプの付与も特典の利用も自動です。",
-    "delivery": "近くのお客さまに配達できます。配達距離、配達料、最低注文金額はご自身で決められます。"
+    "loyalty_stamp_cards": "お客様向けのデジタルポイントカード。ご来店1回につきスタンプ1個、特典は自由に設定でき、アプリもアカウントも不要です。",
+    "delivery": "近くのお客さまに配達できます。配達距離、配達料、最低注文金額はご自身で決められます。",
+    "sales_forecasts": "次のマーケットで見込める注文数と売れそうな料理がわかります。同じ出店場所・同じ曜日の過去の注文をもとに算出します。",
+    "accounting_files_sage": "毎日の売上を、お使いの会計ソフト専用のインポート形式でダウンロードできます。",
+    "accounting_files": "毎日の売上を、お使いの会計ソフト専用のインポート形式でダウンロードできます。",
+    "accounting_connection": "毎日の売上が、毎朝自動でXeroまたはQuickBooksに送信されます。",
+    "google_review_requests": "受け取り後に自動メールでGoogleでのレビューをお願いします。同じお客様への依頼は60日に1回までです。"
   },
   "metaTitle": "プランと機能の比較 — HatchGrab {country}"
 }

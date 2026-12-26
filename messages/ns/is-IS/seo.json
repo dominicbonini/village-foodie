@@ -44,5 +44,9 @@
     "titleNoCountry": "Eldhússkjár (KDS) fyrir matarvagna | HatchGrab",
     "description": "Einn eldhússkjár fyrir forpantanir á netinu og pantanir á staðnum, í vafra eða í iPad- og Android-öppunum. Gerður fyrir matarvagna. Prófaðu frítt.",
     "descriptionWeb": "Einn eldhússkjár fyrir forpantanir á netinu og pantanir á staðnum, í hvaða vafra sem er. Gerður fyrir matarvagna. Prófaðu frítt."
+  },
+  "loyalty": {
+    "title": "Vildarkort fyrir matarvagna | HatchGrab",
+    "description": "Stafrænt vildarkort fyrir matarvagna. Viðskiptavinir safna stimplum með netfangi eða síma og fá verðlaun sem þú velur. Ekkert app, engin pappírskort."
   }
 }

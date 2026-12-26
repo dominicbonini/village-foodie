@@ -44,5 +44,9 @@
     "titleNoCountry": "Ruokarekan keittiönäyttö (KDS) | HatchGrab",
     "description": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, selaimessa tai iPad- ja Android-sovelluksissa. Kokeile ilmaiseksi.",
     "descriptionWeb": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, missä tahansa selaimessa. Tehty ruokarekoille. Kokeile ilmaiseksi."
+  },
+  "loyalty": {
+    "title": "Ruokarekan kanta-asiakaskortit | HatchGrab",
+    "description": "Ruokarekan sähköinen kanta-asiakaskortti. Asiakas kerää leimoja sähköpostilla tai puhelimella ja saa valitsemasi palkinnon. Ei sovellusta, ei paperia."
   }
 }

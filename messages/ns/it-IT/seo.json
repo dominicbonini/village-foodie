@@ -44,5 +44,9 @@
     "titleNoCountry": "Monitor cucina (KDS) per food truck | HatchGrab",
     "description": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, nel browser o nelle app per iPad e Android. Provalo gratis.",
     "descriptionWeb": "Monitor cucina per food truck: preordini online e ordini al banco su un unico schermo, in qualsiasi browser. Provalo gratis."
+  },
+  "loyalty": {
+    "title": "Carte fedeltà per food truck | HatchGrab",
+    "description": "Carta fedeltà digitale per food truck. I clienti raccolgono timbri con email o telefono e vincono un premio a tua scelta. Senza app né carte di carta."
   }
 }

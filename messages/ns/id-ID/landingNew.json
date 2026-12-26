@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Semua kebutuhan lainnya",
     "heading": "<o>Lebih dari</o> sekadar pemesanan online.",
-    "line": "Stok, acara, staf, dan dokumen, semuanya di satu tempat.",
+    "line": "Loyalitas, prakiraan, akuntansi, stok, dan dokumen, semuanya di satu tempat.",
     "stockTitle": "Kontrol stok",
     "stockText": "Atur jumlahnya. Begitu hidangan habis, pelanggan tidak bisa memesannya.",
     "dealsTitle": "Paket & tambahan",
@@ -134,14 +134,18 @@
     "eventsText": "Atur harga sendiri untuk festival. Beri acara pribadi link pemesanan dan kode QR sendiri.",
     "printingTitle": "Cetak tiket dapur",
     "printingText": "Cetak pesanan ke printer Bluetooth atau printer kabel milik Anda.",
-    "staffText": "Setiap orang punya login sendiri. Semua layar selalu sinkron.",
-    "profitTitle": "Keuntungan & laporan",
-    "profitText": "Lihat hasil Anda di setiap lokasi jualan. Laporan siap untuk akuntan Anda.",
-    "importsTitle": "Impor jadwal otomatis",
-    "importsText": "Tanggal ada di situs web Anda? Kami temukan dan impor, jadi Anda tak perlu mengetik dua kali. Anda tinggal menyetujui.",
+    "profitTitle": "Keuntungan, prakiraan & akuntansi",
+    "profitText": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. File penjualan siap untuk Xero, QuickBooks, atau Sage.",
     "certificatesTitle": "Sertifikat & pengingat",
     "certificatesText": "Simpan sertifikat Anda di satu tempat. Dapatkan pengingat sebelum masa berlakunya habis, dan kirim ke penyelenggara festival dengan sekali ketuk.",
-    "link": "Lihat semua fitur →"
+    "link": "Lihat semua fitur →",
+    "loyaltyTitle": "Kartu loyalitas",
+    "loyaltyText": "Pelanggan mengumpulkan stempel di setiap kunjungan dan mendapat hadiah. Tanpa aplikasi atau kartu kertas.",
+    "reviewsTitle": "Ulasan Google",
+    "reviewsText": "Setelah mengambil pesanan, pelanggan otomatis diminta memberi ulasan Google.",
+    "profitTextNoSage": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. File penjualan siap untuk Xero atau QuickBooks.",
+    "profitTextSent": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. Penjualan otomatis dikirim ke Xero atau QuickBooks, atau berupa file untuk Sage.",
+    "profitTextSentNoSage": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. Penjualan otomatis dikirim ke Xero atau QuickBooks."
   },
   "features": {
     "trialNote": "{months, plural, other {🎁 Masa coba gratis # bulan sudah mencakup semua fitur.}}",

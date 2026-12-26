@@ -44,5 +44,9 @@
     "titleNoCountry": "Food truck virtuves ekrāns (KDS) | HatchGrab",
     "description": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem, pārlūkā vai iPad un Android lietotnēs. Izmēģiniet bez maksas.",
     "descriptionWeb": "Viens virtuves ekrāns iepriekšējiem tiešsaistes un uz vietas veiktiem pasūtījumiem jebkurā tīmekļa pārlūkā. Food truck busiņiem. Izmēģiniet bez maksas."
+  },
+  "loyalty": {
+    "title": "Food truck lojalitātes kartes | HatchGrab",
+    "description": "Digitāla lojalitātes karte jūsu food truck. Klienti krāj zīmogus ar e-pastu vai tālruni un saņem jūsu izvēlētu balvu. Bez lietotnes vai papīra kartēm."
   }
 }

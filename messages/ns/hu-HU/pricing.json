@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp automatikus válaszok",
     "schedule_graphics": "Közösségimédia-bejegyzések — Facebook- és Instagram-menetrendje — közzétételre készen",
-    "event_types": "Egyedi eseménytípusok és árazás"
+    "event_types": "Egyedi eseménytípusok és árazás",
+    "loyalty": "Hűségkártyák",
+    "forecasting": "Értékesítési előrejelzések és előkészítési listák",
+    "accounting_connection": "Xero- és QuickBooks-kapcsolat"
   },
   "money": {
     "unlimitedOrders": "Korlátlan online rendelés, 0% HatchGrab-díj",

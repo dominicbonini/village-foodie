@@ -100,10 +100,25 @@
       "name": "গ্রাহকদের জন্য ডিসপ্লে"
     },
     "loyalty_stamp_cards": {
-      "name": "ডিজিটাল লয়্যালটি কার্ড"
+      "name": "লয়্যালটি কার্ড"
     },
     "delivery": {
       "name": "ডেলিভারি অর্ডার"
+    },
+    "sales_forecasts": {
+      "name": "বিক্রির পূর্বাভাস ও প্রস্তুতির তালিকা"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks ও Sage-এর জন্য অ্যাকাউন্টিং ফাইল"
+    },
+    "accounting_files": {
+      "name": "Xero ও QuickBooks-এর জন্য অ্যাকাউন্টিং ফাইল"
+    },
+    "accounting_connection": {
+      "name": "Xero ও QuickBooks সংযোগ"
+    },
+    "google_review_requests": {
+      "name": "Google রিভিউয়ের অনুরোধ"
     }
   },
   "cardRegionOnline": "স্ট্যান্ডার্ড {region}",

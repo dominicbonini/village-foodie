@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kartat e besnikërisë",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Parashikimet e shitjeve"
+    },
+    "accounting_connection": {
+      "name": "Lidhja me Xero dhe QuickBooks"
     }
   }
 }

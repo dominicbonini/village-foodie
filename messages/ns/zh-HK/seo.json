@@ -44,5 +44,9 @@
     "titleNoCountry": "美食車廚房顯示系統 (KDS) | HatchGrab",
     "description": "網上預先落單及現場訂單在同一個廚房畫面處理，可用網頁瀏覽器或 iPad、Android App。專為美食車而設。免費試用。",
     "descriptionWeb": "網上預先落單及現場訂單在同一個廚房畫面處理，用任何網頁瀏覽器即可。專為美食車而設。免費試用。"
+  },
+  "loyalty": {
+    "title": "美食車獎賞卡 | HatchGrab",
+    "description": "為你的美食車而設的電子獎賞卡。顧客以電郵或電話號碼儲印花，儲滿即可換領你設定的獎賞。毋須 App，亦不用紙卡。"
   }
 }

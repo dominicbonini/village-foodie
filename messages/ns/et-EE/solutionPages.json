@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Toiduauto ettetellimissüsteem",
     "onlineOrdering": "Veebitellimused toiduautodele",
-    "kds": "Toiduauto köögiekraan"
+    "kds": "Toiduauto köögiekraan",
+    "loyalty": "Toiduauto püsikliendikaardid"
   },
   "links": {
     "preOrder": "ettetellimused ja kättesaamine",
     "onlineOrdering": "sinu oma veebitellimuste leht",
-    "kds": "köögiekraan (KDS)"
+    "kds": "köögiekraan (KDS)",
+    "loyalty": "püsikliendikaardid"
   },
   "pricing": {
     "noMonthly": "Paketiga {plan} kuutasu pole ({fee} veebitellimustelt).",
@@ -80,5 +82,29 @@
       "terminal": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali: HatchGrab ei ole kassasüsteem"
     },
     "cta": "Laadi üles foto oma menüüst ja näe oma köögiekraani vähem kui 60 sekundiga."
+  },
+  "loyalty": {
+    "intro": "Anna püsiklientidele põhjus tagasi tulla. Digitaalne püsikliendikaart, mis täitub ise: kliendid saavad iga külastusega templi ja teenivad sinu valitud preemia — ilma äpi, konto ja paberkaardita.",
+    "howTitle": "Kuidas see töötab",
+    "how": {
+      "switchOn": "Lülita püsikliendikaart sisse ja vali preemia, näiteks tasuta roog või allahindlus.",
+      "order": "Kliendid tellivad nagu ikka oma e-posti aadressiga. Tellimuse kättesaamisel saavad nad ühe templi külastuse kohta.",
+      "full": "Kui kaart on täis, ootab preemia neid järgmise tellimuse maksmisel.",
+      "walkUp": "Ka kohapeal tellivad kliendid koguvad templeid, kui lisad tellimusele nende e-posti aadressi või telefoninumbri."
+    },
+    "controlTitle": "Mida sina määrad",
+    "control": {
+      "stamps": "Mitu templit on preemiaks vaja",
+      "reward": "Preemia: tasuta roog või allahindlus",
+      "lasts": "Kui kaua preemia kehtib",
+      "logo": "Templid sinu enda logoga"
+    },
+    "builtTitle": "Loodud toiduautodele",
+    "built": {
+      "automatic": "Leti juures pole midagi lisaks teha: templid lisanduvad automaatselt",
+      "everywhere": "Töötab igas müügikohas, turul ja festivalil, kus kaupled",
+      "kitchen": "Tasuta toidud on näha köögiekraanil, nii et midagi ei jää märkamata",
+      "dashboard": "Vaata ja paranda iga kliendi kaarti oma töölaualt"
+    }
   }
 }

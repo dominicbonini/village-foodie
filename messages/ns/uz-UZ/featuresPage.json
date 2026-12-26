@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "WhatsApp avtojavoblari: menyu va jadvalingiz haqidagi soʻrovlarga avtomatik javob.",
     "messenger_instagram_replies": "WhatsApp avtojavoblari kabi, faqat Messenger va Instagram soʻrovlari uchun.",
     "sms_order_alerts": "Buyurtma tayyor boʻlganda mijozlarga avtomatik SMS yuboriladi.",
-    "loyalty_stamp_cards": "Doimiy mijozlarni raqamli sodiqlik kartalari bilan ragʻbatlantiring — sodiqlik muhrlari avtomatik yigʻiladi, mukofotlar avtomatik ishlatiladi.",
-    "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz."
+    "loyalty_stamp_cards": "Mijozlaringiz uchun raqamli sodiqlik kartasi. Har tashrif uchun bitta muhr, oʻzingiz tanlagan mukofot — ilova yoki akkaunt kerak emas.",
+    "delivery": "Yaqin atrofdagi mijozlarga yetkazib bering. Masofa, yetkazib berish narxi va eng kam buyurtmani o‘zingiz tanlaysiz.",
+    "sales_forecasts": "Keyingi bozorlarda qancha buyurtma va qaysi taomlar kutilishini koʻring — xuddi shu savdo joyi va haftaning xuddi shu kunidagi oldingi buyurtmalaringiz asosida hisoblanadi.",
+    "accounting_files_sage": "Kunlik savdolaringizni buxgalteriya dasturingizning oʻz import formatida yuklab oling.",
+    "accounting_files": "Kunlik savdolaringizni buxgalteriya dasturingizning oʻz import formatida yuklab oling.",
+    "accounting_connection": "Kunlik savdolaringiz har kuni ertalab Xero yoki QuickBooks dasturiga avtomatik yuboriladi.",
+    "google_review_requests": "Buyurtma olib ketilgach, avtomatik xat mijozlardan sizga Google’da sharh qoldirishni soʻraydi. Har bir mijozdan 60 kunda koʻpi bilan bir marta soʻraladi."
   },
   "metaTitle": "Tariflar va imkoniyatlar — HatchGrab {country}"
 }

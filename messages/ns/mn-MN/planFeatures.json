@@ -100,10 +100,25 @@
       "name": "Үйлчлүүлэгчдэд зориулсан дэлгэц"
     },
     "loyalty_stamp_cards": {
-      "name": "Дижитал лоялти карт"
+      "name": "Лоялти карт"
     },
     "delivery": {
       "name": "Хүргэлтийн захиалга"
+    },
+    "sales_forecasts": {
+      "name": "Борлуулалтын таамаг ба бэлтгэлийн жагсаалт"
+    },
+    "accounting_files_sage": {
+      "name": "Xero, QuickBooks, Sage-д зориулсан санхүүгийн файл"
+    },
+    "accounting_files": {
+      "name": "Xero, QuickBooks-д зориулсан санхүүгийн файл"
+    },
+    "accounting_connection": {
+      "name": "Xero ба QuickBooks холболт"
+    },
+    "google_review_requests": {
+      "name": "Google сэтгэгдлийн хүсэлт"
     }
   },
   "cardRegionOnline": "стандарт {region}",

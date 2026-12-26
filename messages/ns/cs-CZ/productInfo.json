@@ -60,7 +60,8 @@
     "printing": "Tisknout kuchyňské lístky z aplikací pro iPad a Android",
     "whatsappGraphics": "Používat automatické odpovědi na WhatsAppu a grafiku s rozpisem pro sociální sítě",
     "whatsapp": "Používat automatické odpovědi na WhatsAppu",
-    "graphics": "Používat grafiku s rozpisem pro sociální sítě"
+    "graphics": "Používat grafiku s rozpisem pro sociální sítě",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Který tarif je nejlevnější: {bands}.",

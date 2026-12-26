@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Responda automaticamente às perguntas no WhatsApp sobre seu cardápio e sua agenda.",
     "messenger_instagram_replies": "Igual às respostas automáticas no WhatsApp, para perguntas no Messenger e no Instagram.",
     "sms_order_alerts": "Avise os clientes por SMS automaticamente quando o pedido estiver pronto.",
-    "loyalty_stamp_cards": "Recompense clientes fiéis com cartões fidelidade digitais — carimbos acumulados e recompensas resgatadas automaticamente.",
-    "delivery": "Entregue para clientes por perto. Você escolhe a distância, a taxa de entrega e o pedido mínimo."
+    "loyalty_stamp_cards": "Um cartão fidelidade digital para os seus clientes. Um carimbo por visita, a recompensa que você escolher, sem app nem cadastro.",
+    "delivery": "Entregue para clientes por perto. Você escolhe a distância, a taxa de entrega e o pedido mínimo.",
+    "sales_forecasts": "Veja quantos pedidos e quais pratos esperar nas suas próximas feiras, com base nos seus pedidos anteriores no mesmo ponto e no mesmo dia da semana.",
+    "accounting_files_sage": "Baixe suas vendas diárias no próprio formato de importação do seu software de contabilidade.",
+    "accounting_files": "Baixe suas vendas diárias no próprio formato de importação do seu software de contabilidade.",
+    "accounting_connection": "Suas vendas diárias são enviadas automaticamente para o Xero ou o QuickBooks todas as manhãs.",
+    "google_review_requests": "Um e-mail automático após a retirada pede aos clientes que avaliem você no Google. Cada cliente recebe o pedido no máximo uma vez a cada 60 dias."
   },
   "metaTitle": "Planos e recursos comparados — HatchGrab {country}"
 }

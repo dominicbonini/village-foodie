@@ -100,10 +100,25 @@
       "name": "Tela para os clientes"
     },
     "loyalty_stamp_cards": {
-      "name": "Cartões fidelidade digitais"
+      "name": "Cartões fidelidade"
     },
     "delivery": {
       "name": "Pedidos para entrega"
+    },
+    "sales_forecasts": {
+      "name": "Previsões de vendas e listas de preparo"
+    },
+    "accounting_files_sage": {
+      "name": "Arquivos contábeis para Xero, QuickBooks e Sage"
+    },
+    "accounting_files": {
+      "name": "Arquivos contábeis para Xero e QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Integração com Xero e QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Pedidos de avaliação no Google"
     }
   },
   "cardRegionOnline": "{region}, tarifa padrão",

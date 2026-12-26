@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistema de pedidos antecipados para food truck",
     "onlineOrdering": "Pedidos online para food truck",
-    "kds": "Tela de cozinha (KDS) para food truck"
+    "kds": "Tela de cozinha (KDS) para food truck",
+    "loyalty": "Cartão fidelidade para food truck"
   },
   "links": {
     "preOrder": "pedidos antecipados com retirada",
     "onlineOrdering": "sua própria página de pedidos online",
-    "kds": "tela de cozinha (KDS)"
+    "kds": "tela de cozinha (KDS)",
+    "loyalty": "cartões fidelidade"
   },
   "pricing": {
     "noMonthly": "Sem mensalidade no plano {plan} ({fee} nos pedidos online).",
@@ -80,5 +82,29 @@
       "terminal": "Continue usando sua maquininha para os pagamentos no balcão: o HatchGrab não é um PDV"
     },
     "cta": "Envie uma foto do seu cardápio e veja sua tela de cozinha em menos de 60 segundos."
+  },
+  "loyalty": {
+    "intro": "Dê aos seus clientes fiéis um motivo para voltar. Um cartão fidelidade digital que se preenche sozinho: os clientes ganham um carimbo a cada visita e a recompensa que você escolher, sem app, cadastro ou cartão de papel.",
+    "howTitle": "Como funciona",
+    "how": {
+      "switchOn": "Ative o cartão fidelidade e escolha a recompensa, como um prato grátis ou um desconto.",
+      "order": "Os clientes fazem o pedido com o e-mail, como sempre. Eles ganham um carimbo por visita na retirada.",
+      "full": "Quando o cartão fica completo, a recompensa já aparece na finalização do próximo pedido.",
+      "walkUp": "Clientes do balcão também ganham carimbos quando você adiciona o e-mail ou o celular deles ao pedido."
+    },
+    "controlTitle": "O que você controla",
+    "control": {
+      "stamps": "Quantos carimbos são necessários para a recompensa",
+      "reward": "A recompensa: um prato grátis ou um desconto",
+      "lasts": "Por quanto tempo a recompensa vale",
+      "logo": "Carimbos com o seu próprio logo"
+    },
+    "builtTitle": "Feito para food trucks",
+    "built": {
+      "automatic": "Nada a mais para fazer no balcão: os carimbos são adicionados automaticamente",
+      "everywhere": "Funciona em todo ponto, feira e festival em que você vende",
+      "kitchen": "Os pratos grátis aparecem na sua tela de cozinha, para nada passar batido",
+      "dashboard": "Veja e corrija o cartão de qualquer cliente pelo seu painel"
+    }
   }
 }

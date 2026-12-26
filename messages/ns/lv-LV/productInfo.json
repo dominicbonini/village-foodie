@@ -60,7 +60,8 @@
     "printing": "Drukāt virtuves čekus no iPad un Android lietotnēm",
     "whatsappGraphics": "Izmantot WhatsApp automātiskās atbildes un darba grafika attēlus sociālajiem tīkliem",
     "whatsapp": "Izmantot WhatsApp automātiskās atbildes",
-    "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem"
+    "graphics": "Izmantot darba grafika attēlus sociālajiem tīkliem",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Izdevīgākais plāns: {bands}.",

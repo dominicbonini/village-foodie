@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "የWhatsApp ራስ-ሰር ምላሽ",
     "schedule_graphics": "የማኅበራዊ ሚዲያ ልጥፎች — የFacebook እና የInstagram የሥራ ፕሮግራምዎ — ለመለጠፍ ዝግጁ",
-    "event_types": "ብጁ የዝግጅት ዓይነቶች እና ዋጋዎች"
+    "event_types": "ብጁ የዝግጅት ዓይነቶች እና ዋጋዎች",
+    "loyalty": "የታማኝነት ካርዶች",
+    "forecasting": "የሽያጭ ትንበያዎችና የምግብ ዝግጅት ዝርዝሮች",
+    "accounting_connection": "ከXero እና QuickBooks ጋር ግንኙነት"
   },
   "money": {
     "unlimitedOrders": "ያልተገደበ የኦንላይን ትዕዛዝ፣ የHatchGrab ክፍያ 0%",

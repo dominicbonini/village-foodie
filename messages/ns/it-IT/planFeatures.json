@@ -100,10 +100,25 @@
       "name": "Schermo per i clienti"
     },
     "loyalty_stamp_cards": {
-      "name": "Carte fedeltà digitali"
+      "name": "Carte fedeltà"
     },
     "delivery": {
       "name": "Ordini con consegna"
+    },
+    "sales_forecasts": {
+      "name": "Previsioni di vendita e liste di preparazione"
+    },
+    "accounting_files_sage": {
+      "name": "File contabili per Xero, QuickBooks e Sage"
+    },
+    "accounting_files": {
+      "name": "File contabili per Xero e QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Collegamento a Xero e QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Richieste di recensioni Google"
     }
   },
   "cardRegionOnline": "{region} standard",

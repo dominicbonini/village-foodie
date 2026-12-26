@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "ავტომატური პასუხები WhatsApp-ში",
     "schedule_graphics": "სოციალური ქსელების პოსტები — თქვენი განრიგი Facebook-ისა და Instagram-ისთვის — გამოსაქვეყნებლად მზად",
-    "event_types": "ღონისძიების საკუთარი ტიპები და ფასები"
+    "event_types": "ღონისძიების საკუთარი ტიპები და ფასები",
+    "loyalty": "ლოიალობის ბარათები",
+    "forecasting": "გაყიდვების პროგნოზები და მოსამზადებელი სიები",
+    "accounting_connection": "Xero-სა და QuickBooks-თან კავშირი"
   },
   "money": {
     "unlimitedOrders": "ულიმიტო ონლაინ შეკვეთები, HatchGrab-ის საკომისიო 0%",

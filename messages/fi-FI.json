@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Verkkotilaukset",
     "kds": "Keittiönäyttö (KDS)",
     "productInfo": "Tuotetiedot",
-    "guides": "Oppaat"
+    "guides": "Oppaat",
+    "loyalty": "Kanta-asiakaskortit"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Asiakasnäyttö"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitaaliset kanta-asiakaskortit"
+        "name": "Kanta-asiakaskortit"
       },
       "delivery": {
         "name": "Kotiinkuljetustilaukset"
+      },
+      "sales_forecasts": {
+        "name": "Myyntiennusteet ja valmistelulistat"
+      },
+      "accounting_files_sage": {
+        "name": "Kirjanpitotiedostot Xeroon, QuickBooksiin ja Sageen"
+      },
+      "accounting_files": {
+        "name": "Kirjanpitotiedostot Xeroon ja QuickBooksiin"
+      },
+      "accounting_connection": {
+        "name": "Xero- ja QuickBooks-yhteys"
+      },
+      "google_review_requests": {
+        "name": "Google-arvostelupyynnöt"
       }
     },
     "cardRegionOnline": "tavalliset {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Kanta-asiakaskortit",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Myyntiennusteet"
+      },
+      "accounting_connection": {
+        "name": "Xero- ja QuickBooks-yhteys"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsAppin automaattiset vastaukset",
       "schedule_graphics": "Somejulkaisut — Facebook- ja Instagram-aikataulusi — valmiina julkaistaviksi",
-      "event_types": "Omat tapahtumatyypit ja hinnat"
+      "event_types": "Omat tapahtumatyypit ja hinnat",
+      "loyalty": "Kanta-asiakaskortit",
+      "forecasting": "Myyntiennusteet ja valmistelulistat",
+      "accounting_connection": "Xero- ja QuickBooks-yhteys"
     },
     "money": {
       "unlimitedOrders": "Rajattomasti verkkotilauksia, HatchGrabin maksu 0 %",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automaattiset vastaukset WhatsApp-kyselyihin ruokalistastasi ja aikataulustasi.",
       "messenger_instagram_replies": "Kuten WhatsAppin automaattiset vastaukset, mutta Messengerin ja Instagramin kyselyihin.",
       "sms_order_alerts": "Lähetä asiakkaille automaattisesti tekstiviesti, kun tilaus on valmis.",
-      "loyalty_stamp_cards": "Palkitse palaavat asiakkaat digitaalisilla kanta-asiakaskorteilla — kanta-asiakasleimat kerätään ja palkinnot lunastetaan automaattisesti.",
-      "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen."
+      "loyalty_stamp_cards": "Digitaalinen kanta-asiakaskortti asiakkaillesi. Yksi leima per käynti, itse valitsemasi palkinto, eikä sovellusta tai tiliä tarvita.",
+      "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen.",
+      "sales_forecasts": "Näe, kuinka monta tilausta ja mitä annoksia seuraavilla markkinoilla on odotettavissa – laskettu aiemmista tilauksistasi samalla myyntipaikalla ja samana viikonpäivänä.",
+      "accounting_files_sage": "Lataa päivittäinen myyntisi kirjanpito-ohjelmasi omassa tuontimuodossa.",
+      "accounting_files": "Lataa päivittäinen myyntisi kirjanpito-ohjelmasi omassa tuontimuodossa.",
+      "accounting_connection": "Päivittäinen myyntisi siirtyy joka aamu automaattisesti Xeroon tai QuickBooksiin.",
+      "google_review_requests": "Automaattinen sähköposti noudon jälkeen pyytää asiakkaita arvioimaan sinut Googlessa. Kultakin asiakkaalta kysytään enintään kerran 60 päivässä."
     },
     "metaTitle": "Paketit ja ominaisuudet vertailussa — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Kaikki muu, mitä tarvitset",
       "heading": "<o>Enemmän kuin</o> pelkät verkkotilaukset.",
-      "line": "Varasto, tapahtumat, henkilökunta ja paperityöt samassa paikassa.",
+      "line": "Kanta-asiakkuus, ennusteet, kirjanpito, varasto ja paperityöt samassa paikassa.",
       "stockTitle": "Varastonhallinta",
       "stockText": "Aseta määrä. Kun annos on loppuunmyyty, asiakkaat eivät voi enää tilata sitä.",
       "dealsTitle": "Ateriat ja lisät",
@@ -8319,14 +8349,18 @@
       "eventsText": "Aseta omat hinnat festivaaleille. Anna yksityistilaisuuksille oma tilauslinkki ja QR-koodi.",
       "printingTitle": "Keittiölappujen tulostus",
       "printingText": "Tulosta tilaukset omalle Bluetooth- tai johdolliselle tulostimellesi.",
-      "staffText": "Jokainen saa omat tunnukset. Kaikki näytöt pysyvät ajan tasalla.",
-      "profitTitle": "Tuotto ja raportit",
-      "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla. Raportit valmiina kirjanpitäjällesi.",
-      "importsTitle": "Aikataulun automaattinen tuonti",
-      "importsText": "Päivämäärät verkkosivustollasi? Etsimme ja tuomme ne, joten sinun ei tarvitse kirjoittaa niitä kahdesti. Sinä vain hyväksyt.",
+      "profitTitle": "Tuotto, ennusteet ja kirjanpito",
+      "profitText": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myyntitiedostot valmiina Xeroon, QuickBooksiin tai Sageen.",
       "certificatesTitle": "Todistukset ja muistutukset",
       "certificatesText": "Pidä todistuksesi yhdessä paikassa. Saat muistutuksen ennen vanhenemista ja lähetät ne festivaalijärjestäjille yhdellä napautuksella.",
-      "link": "Tutustu kaikkiin ominaisuuksiin →"
+      "link": "Tutustu kaikkiin ominaisuuksiin →",
+      "loyaltyTitle": "Kanta-asiakaskortit",
+      "loyaltyText": "Asiakkaat saavat leiman joka käynnillä ja ansaitsevat palkinnon. Ei sovellusta eikä paperikortteja.",
+      "reviewsTitle": "Google-arvostelut",
+      "reviewsText": "Asiakkailta pyydetään Google-arvostelua automaattisesti noudon jälkeen.",
+      "profitTextNoSage": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myyntitiedostot valmiina Xeroon tai QuickBooksiin.",
+      "profitTextSent": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myynti siirtyy automaattisesti Xeroon tai QuickBooksiin, tai tiedostoina Sageen.",
+      "profitTextSentNoSage": "Näe, paljonko tienasit kullakin myyntipaikalla ja mitä valmistella seuraavaan. Myynti siirtyy automaattisesti Xeroon tai QuickBooksiin."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.} other {🎁 # kuukauden ilmainen kokeilujaksosi sisältää kaiken.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Ruokarekan keittiönäyttö (KDS) | HatchGrab",
       "description": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, selaimessa tai iPad- ja Android-sovelluksissa. Kokeile ilmaiseksi.",
       "descriptionWeb": "Yksi keittiönäyttö verkon ennakkotilauksille ja paikan päällä tehdyille tilauksille, missä tahansa selaimessa. Tehty ruokarekoille. Kokeile ilmaiseksi."
+    },
+    "loyalty": {
+      "title": "Ruokarekan kanta-asiakaskortit | HatchGrab",
+      "description": "Ruokarekan sähköinen kanta-asiakaskortti. Asiakas kerää leimoja sähköpostilla tai puhelimella ja saa valitsemasi palkinnon. Ei sovellusta, ei paperia."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Tulostaa keittiölappuja iPad- ja Android-sovelluksista",
       "whatsappGraphics": "Käyttää WhatsAppin automaattisia vastauksia ja aikataulukuvia sosiaaliseen mediaan",
       "whatsapp": "Käyttää WhatsAppin automaattisia vastauksia",
-      "graphics": "Käyttää aikataulukuvia sosiaaliseen mediaan"
+      "graphics": "Käyttää aikataulukuvia sosiaaliseen mediaan",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Edullisin paketti: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Ruokarekan ennakkotilausjärjestelmä",
       "onlineOrdering": "Verkkotilaukset ruokarekoille",
-      "kds": "Ruokarekan keittiönäyttö"
+      "kds": "Ruokarekan keittiönäyttö",
+      "loyalty": "Ruokarekan kanta-asiakaskortit"
     },
     "links": {
       "preOrder": "ennakkotilaukset ja nouto",
       "onlineOrdering": "oma verkkotilaussivu",
-      "kds": "keittiönäyttö (KDS)"
+      "kds": "keittiönäyttö (KDS)",
+      "loyalty": "kanta-asiakaskortit"
     },
     "pricing": {
       "noMonthly": "Ei kuukausimaksua paketissa {plan} ({fee} verkkotilauksista).",
@@ -8742,6 +8783,30 @@
         "terminal": "Käytä nykyistä maksupäätettäsi paikan päällä maksamiseen: HatchGrab ei ole kassajärjestelmä"
       },
       "cta": "Lataa kuva ruokalistastasi ja näe keittiönäyttösi alle 60 sekunnissa."
+    },
+    "loyalty": {
+      "intro": "Anna kanta-asiakkaillesi syy palata. Digitaalinen kanta-asiakaskortti, joka täyttyy itsestään: asiakkaat saavat leiman joka käynnillä ja ansaitsevat itse valitsemasi palkinnon – ilman sovellusta, tiliä tai paperikorttia.",
+      "howTitle": "Näin se toimii",
+      "how": {
+        "switchOn": "Ota kanta-asiakaskortti käyttöön ja valitse palkinto, esimerkiksi ilmainen annos tai alennus.",
+        "order": "Asiakkaat tilaavat sähköpostillaan tavalliseen tapaan. He saavat yhden leiman per käynti noutaessaan tilauksen.",
+        "full": "Kun kortti on täynnä, palkinto odottaa kassalla seuraavan tilauksen yhteydessä.",
+        "walkUp": "Myös paikan päällä tilaavat asiakkaat keräävät leimoja, kun lisäät heidän sähköpostinsa tai puhelinnumeronsa tilaukseen."
+      },
+      "controlTitle": "Sinä päätät",
+      "control": {
+        "stamps": "Montako leimaa palkintoon tarvitaan",
+        "reward": "Palkinto: ilmainen annos tai alennus",
+        "lasts": "Kuinka kauan palkinto on voimassa",
+        "logo": "Leimat omalla logollasi"
+      },
+      "builtTitle": "Tehty ruokarekoille",
+      "built": {
+        "automatic": "Luukulla ei tarvitse tehdä mitään ylimääräistä: leimat lisätään automaattisesti",
+        "everywhere": "Toimii jokaisella myyntipaikalla, markkinoilla ja festivaalilla, jossa myyt",
+        "kitchen": "Ilmaiset annokset näkyvät keittiönäytölläsi, joten mikään ei unohdu",
+        "dashboard": "Näe ja korjaa kenen tahansa asiakkaan kortti ohjauspaneelista"
+      }
     }
   },
   "regularPitches": {

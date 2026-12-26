@@ -26,7 +26,11 @@
     "event_types": "Creá tus propios tipos de evento, con precios y ajustes personalizados para eventos y festivales.",
     "social_media_posts": "Subí tus diseños — añadimos automáticamente tus fechas, lugares y horarios para cada semana y cada evento.",
     "sms_order_alerts": "Avisá a los clientes por SMS automáticamente cuando su pedido está listo.",
-    "loyalty_stamp_cards": "Premiá a los clientes que repiten con tarjetas de fidelidad digitales — los sellos de fidelidad se suman y los premios se canjean automáticamente."
+    "loyalty_stamp_cards": "Una tarjeta de fidelidad digital para tus clientes. Un sello por visita, el premio que vos elijas y sin app ni cuenta.",
+    "sales_forecasts": "Descubrí cuántos pedidos y qué platos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+    "accounting_files_sage": "Descargá tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+    "accounting_files": "Descargá tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+    "google_review_requests": "Después del retiro, un email automático les pide a los clientes que te califiquen en Google. A cada cliente se le pide como máximo una vez cada 60 días."
   },
   "metaTitle": "Planes, precios y funciones — HatchGrab {country}"
 }

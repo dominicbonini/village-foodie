@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Online narudžbe",
     "kds": "Kuhinjski ekran (KDS)",
     "productInfo": "Informacije o proizvodu",
-    "guides": "Vodiči"
+    "guides": "Vodiči",
+    "loyalty": "Kartice vjernosti"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Ekran za kupce"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitalne kartice vjernosti"
+        "name": "Kartice vjernosti"
       },
       "delivery": {
         "name": "Narudžbe s dostavom"
+      },
+      "sales_forecasts": {
+        "name": "Prognoze prodaje i liste pripreme"
+      },
+      "accounting_files_sage": {
+        "name": "Računovodstvene datoteke za Xero, QuickBooks i Sage"
+      },
+      "accounting_files": {
+        "name": "Računovodstvene datoteke za Xero i QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Povezivanje s Xero i QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Zahtjevi za Google recenzije"
       }
     },
     "cardRegionOnline": "standardne {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Kartice vjernosti",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Prognoze prodaje"
+      },
+      "accounting_connection": {
+        "name": "Povezivanje s Xero i QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Automatski odgovori na WhatsAppu",
       "schedule_graphics": "Objave za društvene mreže — vaš raspored za Facebook i Instagram — spremne za objavu",
-      "event_types": "Prilagođene vrste događaja i cijene"
+      "event_types": "Prilagođene vrste događaja i cijene",
+      "loyalty": "Kartice vjernosti",
+      "forecasting": "Prognoze prodaje i liste pripreme",
+      "accounting_connection": "Povezivanje s Xero i QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Neograničene online narudžbe, 0% HatchGrab naknade",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatski odgovarajte na upite na WhatsAppu o vašem meniju i rasporedu.",
       "messenger_instagram_replies": "Isto kao automatski odgovori na WhatsAppu, za upite na Messengeru i Instagramu.",
       "sms_order_alerts": "Automatski pošaljite kupcima SMS kada je njihova narudžba spremna.",
-      "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama vjernosti — pečati vjernosti se automatski skupljaju, a nagrade iskorištavaju.",
-      "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu narudžbu."
+      "loyalty_stamp_cards": "Digitalna kartica vjernosti za vaše kupce. Jedan pečat po posjeti, nagrada koju sami birate, bez aplikacije ili računa.",
+      "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu narudžbu.",
+      "sales_forecasts": "Pogledajte koliko narudžbi i koja jela da očekujete na sljedećim pijacama, izračunato iz vaših ranijih narudžbi na istom prodajnom mjestu i istog dana u sedmici.",
+      "accounting_files_sage": "Preuzmite dnevnu prodaju u formatu za uvoz vašeg računovodstvenog programa.",
+      "accounting_files": "Preuzmite dnevnu prodaju u formatu za uvoz vašeg računovodstvenog programa.",
+      "accounting_connection": "Vaša dnevna prodaja se svakog jutra automatski šalje u Xero ili QuickBooks.",
+      "google_review_requests": "Automatski e-mail nakon preuzimanja moli kupce da vas ocijene na Googleu. Svaki kupac dobije molbu najviše jednom u 60 dana."
     },
     "metaTitle": "Poređenje paketa i funkcija — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Sve ostalo što vam treba",
       "heading": "<o>Više od</o> online narudžbi.",
-      "line": "Zalihe, događaji, osoblje i papirologija, sve na jednom mjestu.",
+      "line": "Vjernost, prognoze, računovodstvo, zalihe i papirologija, sve na jednom mjestu.",
       "stockTitle": "Upravljanje zalihama",
       "stockText": "Postavite količinu. Kad se jelo rasproda, kupci ga više ne mogu naručiti.",
       "dealsTitle": "Kombo meniji i dodaci",
@@ -8319,14 +8349,18 @@
       "eventsText": "Postavite vlastite cijene za festivale. Privatni događaji dobijaju vlastiti link za narudžbe i QR kod.",
       "printingTitle": "Štampanje kuhinjskih listića",
       "printingText": "Štampajte narudžbe na vlastitom Bluetooth ili žičanom štampaču.",
-      "staffText": "Svako ima vlastitu prijavu. Svi ekrani ostaju usklađeni.",
-      "profitTitle": "Dobit i izvještaji",
-      "profitText": "Pogledajte koliko ste zaradili na svakom prodajnom mjestu. Izvještaji spremni za računovođu.",
-      "importsTitle": "Automatski uvoz rasporeda",
-      "importsText": "Datumi su na vašoj web stranici? Pronaći ćemo ih i uvesti, pa ih ne morate dvaput upisivati. Vi samo potvrdite.",
+      "profitTitle": "Dobit, prognoze i računovodstvo",
+      "profitText": "Pogledajte koliko ste zaradili na svakom prodajnom mjestu i šta pripremiti za sljedeće. Datoteke prodaje spremne za Xero, QuickBooks ili Sage.",
       "certificatesTitle": "Certifikati i podsjetnici",
       "certificatesText": "Čuvajte certifikate na jednom mjestu. Dobit ćete podsjetnik prije nego što isteknu, a organizatorima festivala šaljete ih jednim dodirom.",
-      "link": "Istražite sve funkcije →"
+      "link": "Istražite sve funkcije →",
+      "loyaltyTitle": "Kartice vjernosti",
+      "loyaltyText": "Kupci za svaku posjetu dobiju pečat i osvoje nagradu. Bez aplikacije i papirnih kartica.",
+      "reviewsTitle": "Google recenzije",
+      "reviewsText": "Nakon preuzimanja kupci automatski dobiju molbu za Google recenziju.",
+      "profitTextNoSage": "Pogledajte koliko ste zaradili na svakom prodajnom mjestu i šta pripremiti za sljedeće. Datoteke prodaje spremne za Xero ili QuickBooks.",
+      "profitTextSent": "Pogledajte koliko ste zaradili na svakom prodajnom mjestu i šta pripremiti za sljedeće. Prodaja se automatski šalje u Xero ili QuickBooks, a za Sage dobijate datoteke.",
+      "profitTextSentNoSage": "Pogledajte koliko ste zaradili na svakom prodajnom mjestu i šta pripremiti za sljedeće. Prodaja se automatski šalje u Xero ili QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Vaš besplatni probni period od {months, plural, one {# mjesec} few {# mjeseca} other {# mjeseci}} uključuje sve.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Kuhinjski ekran (KDS) za food truckove | HatchGrab",
       "description": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u pregledniku ili aplikacijama za iPad i Android. Probajte.",
       "descriptionWeb": "Jedan kuhinjski ekran za food truckove: online narudžbe unaprijed i narudžbe na licu mjesta, u bilo kojem web pregledniku. Besplatna proba."
+    },
+    "loyalty": {
+      "title": "Kartice vjernosti za food truckove | HatchGrab",
+      "description": "Digitalna kartica vjernosti za food truck. Kupci skupljaju pečate e-mailom ili telefonom i osvajaju nagradu koju birate. Bez aplikacije i papira."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Štampati kuhinjske listiće iz aplikacija za iPad i Android",
       "whatsappGraphics": "Koristiti automatske odgovore na WhatsAppu i grafike s rasporedom za društvene mreže",
       "whatsapp": "Koristiti automatske odgovore na WhatsAppu",
-      "graphics": "Koristiti grafike s rasporedom za društvene mreže"
+      "graphics": "Koristiti grafike s rasporedom za društvene mreže",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Koji je paket najjeftiniji: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistem za narudžbe unaprijed za food truck",
       "onlineOrdering": "Online narudžbe za food truckove",
-      "kds": "Kuhinjski ekran (KDS) za food truckove"
+      "kds": "Kuhinjski ekran (KDS) za food truckove",
+      "loyalty": "Kartice vjernosti za food truckove"
     },
     "links": {
       "preOrder": "narudžbe unaprijed i preuzimanje",
       "onlineOrdering": "vlastita stranica za online narudžbe",
-      "kds": "kuhinjski ekran (KDS)"
+      "kds": "kuhinjski ekran (KDS)",
+      "loyalty": "kartice vjernosti"
     },
     "pricing": {
       "noMonthly": "Bez mjesečne naknade u paketu {plan} ({fee} na online narudžbe).",
@@ -8742,6 +8783,30 @@
         "terminal": "Za plaćanja na licu mjesta zadržite svoj POS terminal: HatchGrab nije kasa"
       },
       "cta": "Postavite fotografiju svog menija i za manje od 60 sekundi pogledajte svoj kuhinjski ekran."
+    },
+    "loyalty": {
+      "intro": "Dajte stalnim kupcima razlog da se vrate. Digitalna kartica vjernosti koja se sama popunjava: kupci za svaku posjetu dobiju pečat i osvoje nagradu koju vi birate, bez aplikacije, računa ili papirne kartice.",
+      "howTitle": "Kako funkcioniše",
+      "how": {
+        "switchOn": "Uključite karticu vjernosti i odaberite nagradu, npr. besplatno jelo ili popust.",
+        "order": "Kupci naručuju sa svojim e-mailom kao i obično. Pri preuzimanju dobiju jedan pečat po posjeti.",
+        "full": "Kada je kartica puna, nagrada ih čeka pri plaćanju sljedeće narudžbe.",
+        "walkUp": "I kupci koji naručuju na licu mjesta skupljaju pečate kada narudžbi dodate njihov e-mail ili broj telefona."
+      },
+      "controlTitle": "Šta vi određujete",
+      "control": {
+        "stamps": "Koliko pečata treba za nagradu",
+        "reward": "Nagrada: besplatno jelo ili popust",
+        "lasts": "Koliko dugo nagrada vrijedi",
+        "logo": "Pečati s vašim logom"
+      },
+      "builtTitle": "Napravljeno za food truckove",
+      "built": {
+        "automatic": "Ništa dodatno na prozorčiću: pečati se dodaju automatski",
+        "everywhere": "Radi na svakom prodajnom mjestu, pijaci i festivalu gdje prodajete",
+        "kitchen": "Besplatna jela se prikazuju na kuhinjskom ekranu, pa ništa ne promakne",
+        "dashboard": "Pregledajte i ispravite karticu bilo kojeg kupca na svojoj kontrolnoj tabli"
+      }
     }
   },
   "regularPitches": {

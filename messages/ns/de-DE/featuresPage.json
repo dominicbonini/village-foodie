@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatische Antworten auf WhatsApp-Anfragen zu Ihrer Speisekarte und Ihren Terminen.",
     "messenger_instagram_replies": "Wie die automatischen WhatsApp-Antworten, nur für Anfragen über Messenger und Instagram.",
     "sms_order_alerts": "Kunden automatisch per SMS benachrichtigen, wenn ihre Bestellung fertig ist.",
-    "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Treuekarten – Treuestempel werden automatisch gesammelt und Prämien automatisch eingelöst.",
-    "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest."
+    "loyalty_stamp_cards": "Eine digitale Treuekarte für Ihre Gäste. Ein Stempel pro Besuch, eine Prämie Ihrer Wahl – ohne App und ohne Konto.",
+    "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest.",
+    "sales_forecasts": "Sehen Sie, wie viele Bestellungen und welche Gerichte Sie bei Ihren nächsten Märkten erwarten können – berechnet aus Ihren bisherigen Bestellungen am selben Standort und am selben Wochentag.",
+    "accounting_files_sage": "Laden Sie Ihre Tagesumsätze im Importformat Ihrer Buchhaltungssoftware herunter.",
+    "accounting_files": "Laden Sie Ihre Tagesumsätze im Importformat Ihrer Buchhaltungssoftware herunter.",
+    "accounting_connection": "Ihre Tagesumsätze werden jeden Morgen automatisch an Xero oder QuickBooks übertragen.",
+    "google_review_requests": "Nach der Abholung bittet eine automatische E-Mail Ihre Gäste um eine Bewertung bei Google. Jeder Gast wird höchstens einmal alle 60 Tage gefragt."
   },
   "metaTitle": "Tarife & Funktionen im Vergleich – HatchGrab {country}"
 }

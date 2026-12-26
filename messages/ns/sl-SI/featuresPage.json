@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Samodejni odgovori na vprašanja o jedilniku in urniku v WhatsAppu.",
     "messenger_instagram_replies": "Enako kot samodejni odgovori v WhatsAppu, za vprašanja v Messengerju in Instagramu.",
     "sms_order_alerts": "Kupcem samodejno pošljite SMS, ko je njihovo naročilo pripravljeno.",
-    "loyalty_stamp_cards": "Nagradite stalne kupce z digitalnimi karticami zvestobe — žigi se zbirajo in nagrade unovčijo samodejno.",
-    "delivery": "Dostavljajte strankam v bližini. Razdaljo, strošek dostave in najmanjše naročilo izberete sami."
+    "loyalty_stamp_cards": "Digitalna kartica zvestobe za vaše kupce. En žig na obisk, nagrada po vaši izbiri ter brez aplikacije ali računa.",
+    "delivery": "Dostavljajte strankam v bližini. Razdaljo, strošek dostave in najmanjše naročilo izberete sami.",
+    "sales_forecasts": "Poglejte, koliko naročil in katere jedi pričakovati na naslednjih tržnicah, izračunano iz preteklih naročil na istem prodajnem mestu in na isti dan v tednu.",
+    "accounting_files_sage": "Prenesite dnevno prodajo v uvoznem formatu svojega računovodskega programa.",
+    "accounting_files": "Prenesite dnevno prodajo v uvoznem formatu svojega računovodskega programa.",
+    "accounting_connection": "Vaša dnevna prodaja se vsako jutro samodejno pošlje v Xero ali QuickBooks.",
+    "google_review_requests": "Samodejno e-poštno sporočilo po prevzemu prosi kupce za Google oceno. Vsakega kupca prosimo največ enkrat na 60 dni."
   },
   "metaTitle": "Primerjava paketov in funkcij — HatchGrab {country}"
 }

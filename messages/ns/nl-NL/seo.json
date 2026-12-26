@@ -44,5 +44,9 @@
     "titleNoCountry": "Keukenscherm (KDS) voor foodtrucks | HatchGrab",
     "description": "Eén keukenscherm voor online voorbestellingen en bestellingen aan de truck, in een browser of de iPad- en Android-apps. Voor foodtrucks. Probeer gratis.",
     "descriptionWeb": "Eén keukenscherm voor online voorbestellingen en bestellingen aan de truck, in elke webbrowser. Gemaakt voor foodtrucks. Probeer het gratis."
+  },
+  "loyalty": {
+    "title": "Spaarkaarten voor foodtrucks | HatchGrab",
+    "description": "Digitale spaarkaart voor je foodtruck. Klanten sparen stempels via e-mail of telefoonnummer voor een beloning naar keuze. Geen app of papieren kaarten."
   }
 }

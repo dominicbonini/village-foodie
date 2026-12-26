@@ -44,5 +44,9 @@
     "titleNoCountry": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab",
     "description": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — veb-brauzerdə və ya iPad və Android tətbiqlərində. Food truck üçün. Pulsuz sınayın.",
     "descriptionWeb": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — istənilən veb-brauzerdə. Food truck üçün. Pulsuz sınayın."
+  },
+  "loyalty": {
+    "title": "Food truck üçün loyallıq kartları | HatchGrab",
+    "description": "Food truck üçün rəqəmsal loyallıq kartı. Müştərilər e-poçt və ya telefonla möhür toplayıb seçdiyiniz mükafatı qazanır. Tətbiqsiz, kağız kartsız."
   }
 }

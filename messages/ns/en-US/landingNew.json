@@ -12,8 +12,12 @@
     "devicesLine": "Phone, tablet, laptop or card reader"
   },
   "more": {
-    "profitText": "See what you made at each spot. Reports ready for your accountant.",
-    "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organizers in one tap."
+    "profitText": "See what you made at each spot and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organizers in one tap.",
+    "profitTextNoSage": "See what you made at each spot and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+    "profitTextSent": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+    "profitTextSentNoSage": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically.",
+    "reviewsText": "Customers are asked for a Google review automatically after they pick up."
   },
   "ordering": {
     "photoAlt": "Customers lining up at a food truck’s serving window",

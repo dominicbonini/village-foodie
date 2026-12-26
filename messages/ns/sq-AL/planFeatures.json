@@ -100,10 +100,25 @@
       "name": "Ekran për klientët"
     },
     "loyalty_stamp_cards": {
-      "name": "Karta digjitale besnikërie"
+      "name": "Kartat e besnikërisë"
     },
     "delivery": {
       "name": "Porositë me dorëzim"
+    },
+    "sales_forecasts": {
+      "name": "Parashikime shitjesh dhe lista përgatitjeje"
+    },
+    "accounting_files_sage": {
+      "name": "Skedarë kontabiliteti për Xero, QuickBooks dhe Sage"
+    },
+    "accounting_files": {
+      "name": "Skedarë kontabiliteti për Xero dhe QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Lidhja me Xero dhe QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Kërkesa për vlerësime në Google"
     }
   },
   "cardRegionOnline": "{region} standarde",

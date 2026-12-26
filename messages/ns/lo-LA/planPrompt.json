@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "ບັດລູກຄ້າປະຈຳ",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "ການຄາດຄະເນຍອດຂາຍ"
+    },
+    "accounting_connection": {
+      "name": "ການເຊື່ອມຕໍ່ Xero ແລະ QuickBooks"
     }
   }
 }

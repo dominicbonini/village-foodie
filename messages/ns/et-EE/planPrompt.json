@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Püsikliendikaardid",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Müügiprognoosid"
+    },
+    "accounting_connection": {
+      "name": "Xero ja QuickBooksi ühendus"
     }
   }
 }

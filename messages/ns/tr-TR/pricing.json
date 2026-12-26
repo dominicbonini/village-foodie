@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp otomatik yanıtlar",
     "schedule_graphics": "Sosyal medya paylaşımları — Facebook ve Instagram programınız — paylaşmaya hazır",
-    "event_types": "Özelleştirilebilir etkinlik türleri ve fiyatlandırma"
+    "event_types": "Özelleştirilebilir etkinlik türleri ve fiyatlandırma",
+    "loyalty": "Sadakat kartları",
+    "forecasting": "Satış tahminleri ve hazırlık listeleri",
+    "accounting_connection": "Xero ve QuickBooks bağlantısı"
   },
   "money": {
     "unlimitedOrders": "Sınırsız online sipariş, %0 HatchGrab ücreti",

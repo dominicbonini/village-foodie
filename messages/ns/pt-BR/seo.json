@@ -44,5 +44,9 @@
     "titleNoCountry": "Tela de cozinha (KDS) para food truck | HatchGrab",
     "description": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, no navegador ou nos apps para iPad e Android. Teste grátis.",
     "descriptionWeb": "Tela de cozinha para food trucks: pedidos antecipados online e pedidos no balcão, em qualquer navegador. Teste grátis."
+  },
+  "loyalty": {
+    "title": "Cartão fidelidade para food truck | HatchGrab",
+    "description": "Cartão fidelidade digital para o seu food truck. Os clientes juntam carimbos com e-mail ou celular e ganham a recompensa que você escolher. Sem app."
   }
 }

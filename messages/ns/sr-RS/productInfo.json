@@ -60,7 +60,8 @@
     "printing": "Da štampa kuhinjske bonove iz aplikacija za iPad i Android",
     "whatsappGraphics": "Da koristi automatske odgovore na WhatsApp-u i grafike sa rasporedom za društvene mreže",
     "whatsapp": "Da koristi automatske odgovore na WhatsApp-u",
-    "graphics": "Da koristi grafike sa rasporedom za društvene mreže"
+    "graphics": "Da koristi grafike sa rasporedom za društvene mreže",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Koji je paket najjeftiniji: {bands}.",

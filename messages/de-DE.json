@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Online-Bestellung",
     "kds": "Küchenmonitor (KDS)",
     "productInfo": "Produktinformationen",
-    "guides": "Ratgeber"
+    "guides": "Ratgeber",
+    "loyalty": "Treuekarten"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Kundendisplay"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitale Treuekarten"
+        "name": "Treuekarten"
       },
       "delivery": {
         "name": "Lieferbestellungen"
+      },
+      "sales_forecasts": {
+        "name": "Umsatzprognosen & Vorbereitungslisten"
+      },
+      "accounting_files_sage": {
+        "name": "Buchhaltungsdateien für Xero, QuickBooks und Sage"
+      },
+      "accounting_files": {
+        "name": "Buchhaltungsdateien für Xero und QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Anbindung an Xero & QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Anfragen für Google-Bewertungen"
       }
     },
     "cardRegionOnline": "{region} (Standardkarten)",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Treuekarten",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Umsatzprognosen"
+      },
+      "accounting_connection": {
+        "name": "Die Anbindung an Xero & QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Automatische WhatsApp-Antworten",
       "schedule_graphics": "Social-Media-Beiträge – Ihre Termine für Facebook und Instagram – fertig zum Posten",
-      "event_types": "Eigene Event-Typen & Eventpreise"
+      "event_types": "Eigene Event-Typen & Eventpreise",
+      "loyalty": "Treuekarten",
+      "forecasting": "Umsatzprognosen & Vorbereitungslisten",
+      "accounting_connection": "Anbindung an Xero & QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Unbegrenzt Online-Bestellungen, 0 % HatchGrab-Gebühr",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatische Antworten auf WhatsApp-Anfragen zu Ihrer Speisekarte und Ihren Terminen.",
       "messenger_instagram_replies": "Wie die automatischen WhatsApp-Antworten, nur für Anfragen über Messenger und Instagram.",
       "sms_order_alerts": "Kunden automatisch per SMS benachrichtigen, wenn ihre Bestellung fertig ist.",
-      "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Treuekarten – Treuestempel werden automatisch gesammelt und Prämien automatisch eingelöst.",
-      "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest."
+      "loyalty_stamp_cards": "Eine digitale Treuekarte für Ihre Gäste. Ein Stempel pro Besuch, eine Prämie Ihrer Wahl – ohne App und ohne Konto.",
+      "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest.",
+      "sales_forecasts": "Sehen Sie, wie viele Bestellungen und welche Gerichte Sie bei Ihren nächsten Märkten erwarten können – berechnet aus Ihren bisherigen Bestellungen am selben Standort und am selben Wochentag.",
+      "accounting_files_sage": "Laden Sie Ihre Tagesumsätze im Importformat Ihrer Buchhaltungssoftware herunter.",
+      "accounting_files": "Laden Sie Ihre Tagesumsätze im Importformat Ihrer Buchhaltungssoftware herunter.",
+      "accounting_connection": "Ihre Tagesumsätze werden jeden Morgen automatisch an Xero oder QuickBooks übertragen.",
+      "google_review_requests": "Nach der Abholung bittet eine automatische E-Mail Ihre Gäste um eine Bewertung bei Google. Jeder Gast wird höchstens einmal alle 60 Tage gefragt."
     },
     "metaTitle": "Tarife & Funktionen im Vergleich – HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Alles, was Sie sonst brauchen",
       "heading": "<o>Mehr als</o> nur Online-Bestellungen.",
-      "line": "Bestand, Events, Personal und Papierkram – alles an einem Ort.",
+      "line": "Treuekarten, Prognosen, Buchhaltung, Bestand und Papierkram – alles an einem Ort.",
       "stockTitle": "Bestandsverwaltung",
       "stockText": "Legen Sie einen Bestand fest. Ist ein Gericht ausverkauft, können Gäste es nicht mehr bestellen.",
       "dealsTitle": "Menüs & Extras",
@@ -8319,14 +8349,18 @@
       "eventsText": "Legen Sie eigene Festivalpreise fest. Private Events erhalten einen eigenen Bestelllink und QR-Code.",
       "printingTitle": "Druck von Küchenbons",
       "printingText": "Drucken Sie Bestellungen auf Ihrem eigenen Bluetooth- oder kabelgebundenen Drucker.",
-      "staffText": "Jeder erhält ein eigenes Login. Alle Bildschirme bleiben synchron.",
-      "profitTitle": "Gewinn & Berichte",
-      "profitText": "Sehen Sie, was Sie an jedem Standort verdient haben. Berichte fertig für Ihre Steuerberatung.",
-      "importsTitle": "Automatischer Terminimport",
-      "importsText": "Termine auf Ihrer Website? Wir finden und importieren sie, damit Sie nichts doppelt eintippen. Sie geben sie nur noch frei.",
+      "profitTitle": "Gewinn, Prognosen & Buchhaltung",
+      "profitText": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsatzdateien fertig für Xero, QuickBooks oder Sage.",
       "certificatesTitle": "Zertifikate & Erinnerungen",
       "certificatesText": "Bewahren Sie Ihre Zertifikate an einem Ort auf. Sie werden vor Ablauf erinnert und senden sie mit einem Tipp an Festivalveranstalter.",
-      "link": "Alle Funktionen entdecken →"
+      "link": "Alle Funktionen entdecken →",
+      "loyaltyTitle": "Treuekarten",
+      "loyaltyText": "Gäste sammeln bei jedem Besuch einen Stempel und erhalten eine Prämie. Ohne App, ohne Papierkarten.",
+      "reviewsTitle": "Google-Bewertungen",
+      "reviewsText": "Nach der Abholung werden Gäste automatisch um eine Google-Bewertung gebeten.",
+      "profitTextNoSage": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsatzdateien fertig für Xero oder QuickBooks.",
+      "profitTextSent": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsätze gehen automatisch an Xero oder QuickBooks, als Dateien an Sage.",
+      "profitTextSentNoSage": "Sehen Sie, was Sie an jedem Standort verdient haben und was Sie für den nächsten vorbereiten sollten. Umsätze gehen automatisch an Xero oder QuickBooks."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.} other {🎁 Ihre #-monatige kostenlose Testphase umfasst alles.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Küchenmonitor (KDS) für Foodtrucks | HatchGrab",
       "description": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, im Browser oder in den Apps für iPad und Android. Für Foodtrucks. Kostenlos testen.",
       "descriptionWeb": "Ein Küchenmonitor für Online-Vorbestellungen und Bestellungen vor Ort, in jedem Webbrowser. Für Foodtrucks gemacht. Kostenlos testen."
+    },
+    "loyalty": {
+      "title": "Treuekarten für Foodtrucks | HatchGrab",
+      "description": "Digitale Treuekarte für Foodtrucks. Gäste sammeln Stempel per E-Mail oder Telefon und erhalten eine Prämie Ihrer Wahl. Ohne App und Papierkarten."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Küchenbons aus den Apps für iPad und Android drucken",
       "whatsappGraphics": "Automatische WhatsApp-Antworten und Social-Media-Grafiken mit den Terminen nutzen",
       "whatsapp": "Automatische WhatsApp-Antworten nutzen",
-      "graphics": "Social-Media-Grafiken mit den Terminen nutzen"
+      "graphics": "Social-Media-Grafiken mit den Terminen nutzen",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Welcher Tarif am günstigsten ist: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Vorbestellsystem für Foodtrucks",
       "onlineOrdering": "Online-Bestellsystem für Foodtrucks",
-      "kds": "Küchenmonitor für Foodtrucks"
+      "kds": "Küchenmonitor für Foodtrucks",
+      "loyalty": "Treuekarten für Foodtrucks"
     },
     "links": {
       "preOrder": "Vorbestellung und Click & Collect",
       "onlineOrdering": "Ihre eigene Online-Bestellseite",
-      "kds": "Küchenmonitor (KDS)"
+      "kds": "Küchenmonitor (KDS)",
+      "loyalty": "Treuekarten"
     },
     "pricing": {
       "noMonthly": "Keine Monatsgebühr bei {plan} ({fee} auf Online-Bestellungen).",
@@ -8742,6 +8783,30 @@
         "terminal": "Ihr bisheriges Kartenterminal für Zahlungen vor Ort weiter nutzen: HatchGrab ist kein Kassensystem"
       },
       "cta": "Laden Sie ein Foto Ihrer Speisekarte hoch und sehen Sie Ihren Küchenmonitor in unter 60 Sekunden."
+    },
+    "loyalty": {
+      "intro": "Geben Sie Ihren Stammgästen einen Grund wiederzukommen. Eine digitale Treuekarte, die sich von selbst füllt: Gäste sammeln bei jedem Besuch einen Stempel und erhalten eine Prämie Ihrer Wahl – ohne App, Konto oder Papierkarte.",
+      "howTitle": "So funktioniert’s",
+      "how": {
+        "switchOn": "Schalten Sie die Treuekarte ein und wählen Sie die Prämie, zum Beispiel ein Gratisgericht oder einen Rabatt.",
+        "order": "Gäste bestellen wie gewohnt mit ihrer E-Mail-Adresse. Bei der Abholung erhalten sie einen Stempel pro Besuch.",
+        "full": "Ist die Karte voll, wartet die Prämie bei der nächsten Bestellung im Bestellabschluss.",
+        "walkUp": "Auch bei Bestellungen vor Ort sammeln Gäste Stempel, wenn Sie ihre E-Mail-Adresse oder Telefonnummer zur Bestellung hinzufügen."
+      },
+      "controlTitle": "Was Sie festlegen",
+      "control": {
+        "stamps": "Wie viele Stempel für eine Prämie nötig sind",
+        "reward": "Die Prämie: ein Gratisgericht oder ein Rabatt",
+        "lasts": "Wie lange eine Prämie gültig ist",
+        "logo": "Stempel mit Ihrem eigenen Logo"
+      },
+      "builtTitle": "Gemacht für Foodtrucks",
+      "built": {
+        "automatic": "Kein Zusatzaufwand an der Ausgabe: Stempel werden automatisch vergeben",
+        "everywhere": "Funktioniert an jedem Standort, auf jedem Markt und Festival, auf dem Sie verkaufen",
+        "kitchen": "Gratisgerichte erscheinen auf Ihrem Küchenmonitor, damit nichts übersehen wird",
+        "dashboard": "Die Karte jedes Gastes im Dashboard ansehen und korrigieren"
+      }
     }
   },
   "regularPitches": {

@@ -60,7 +60,8 @@
     "printing": "iPad və Android tətbiqlərindən mətbəx çekləri çap etmək",
     "whatsappGraphics": "WhatsApp-da avtomatik cavablardan və sosial media üçün cədvəl qrafikalarından istifadə etmək",
     "whatsapp": "WhatsApp-da avtomatik cavablardan istifadə etmək",
-    "graphics": "Sosial media üçün cədvəl qrafikalarından istifadə etmək"
+    "graphics": "Sosial media üçün cədvəl qrafikalarından istifadə etmək",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Hansı plan daha sərfəlidir: {bands}.",

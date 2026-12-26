@@ -100,10 +100,25 @@
       "name": "お客様向けディスプレイ"
     },
     "loyalty_stamp_cards": {
-      "name": "デジタルロイヤルティカード"
+      "name": "ポイントカード"
     },
     "delivery": {
       "name": "デリバリー注文"
+    },
+    "sales_forecasts": {
+      "name": "売上予測と仕込みリスト"
+    },
+    "accounting_files_sage": {
+      "name": "Xero・QuickBooks・Sage用の会計ファイル"
+    },
+    "accounting_files": {
+      "name": "Xero・QuickBooks用の会計ファイル"
+    },
+    "accounting_connection": {
+      "name": "Xero・QuickBooks連携"
+    },
+    "google_review_requests": {
+      "name": "Googleレビューの依頼"
     }
   },
   "cardRegionOnline": "{region}の標準料金",

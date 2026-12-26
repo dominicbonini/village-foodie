@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "ការឆ្លើយតបស្វ័យប្រវត្តិតាម WhatsApp",
     "schedule_graphics": "ការបង្ហោះលើបណ្តាញសង្គម — កាលវិភាគរបស់អ្នកសម្រាប់ Facebook និង Instagram — ត្រៀមរួចសម្រាប់បង្ហោះ",
-    "event_types": "ប្រភេទព្រឹត្តិការណ៍ និងតម្លៃតាមចិត្ត"
+    "event_types": "ប្រភេទព្រឹត្តិការណ៍ និងតម្លៃតាមចិត្ត",
+    "loyalty": "កាតភាពស្មោះត្រង់",
+    "forecasting": "ការព្យាករការលក់ និងបញ្ជីរៀបចំម្ហូប",
+    "accounting_connection": "ការភ្ជាប់ Xero និង QuickBooks"
   },
   "money": {
     "unlimitedOrders": "ការកុម្ម៉ង់អនឡាញមិនកំណត់ចំនួន ថ្លៃ HatchGrab 0%",

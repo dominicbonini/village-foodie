@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Online objednávky",
     "kds": "Kuchyňská obrazovka (KDS)",
     "productInfo": "Informace o produktu",
-    "guides": "Návody"
+    "guides": "Návody",
+    "loyalty": "Věrnostní karty"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Displej pro zákazníky"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitální věrnostní karty"
+        "name": "Věrnostní karty"
       },
       "delivery": {
         "name": "Objednávky s doručením"
+      },
+      "sales_forecasts": {
+        "name": "Prognózy prodeje a seznamy přípravy"
+      },
+      "accounting_files_sage": {
+        "name": "Účetní soubory pro Xero, QuickBooks a Sage"
+      },
+      "accounting_files": {
+        "name": "Účetní soubory pro Xero a QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Propojení s Xero a QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Žádosti o recenze Google"
       }
     },
     "cardRegionOnline": "standardní {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Věrnostní karty",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Prognózy prodeje"
+      },
+      "accounting_connection": {
+        "name": "Propojení s Xero a QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Automatické odpovědi na WhatsAppu",
       "schedule_graphics": "Příspěvky na sociální sítě — váš rozpis pro Facebook a Instagram — připravené ke zveřejnění",
-      "event_types": "Vlastní typy akcí a ceny"
+      "event_types": "Vlastní typy akcí a ceny",
+      "loyalty": "Věrnostní karty",
+      "forecasting": "Prognózy prodeje a seznamy přípravy",
+      "accounting_connection": "Propojení s Xero a QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Neomezené online objednávky, poplatek HatchGrab 0 %",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatické odpovědi na dotazy přes WhatsApp k vašemu jídelnímu lístku a rozpisu.",
       "messenger_instagram_replies": "Totéž co automatické odpovědi na WhatsAppu, pro dotazy přes Messenger a Instagram.",
       "sms_order_alerts": "Automaticky pošlete zákazníkům SMS, když je jejich objednávka hotová.",
-      "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami — věrnostní razítka se sbírají a odměny uplatňují automaticky.",
-      "delivery": "Doručujte zákazníkům v okolí. Vzdálenost, poplatek za doručení i minimální objednávku si určíte sami."
+      "loyalty_stamp_cards": "Digitální věrnostní karta pro vaše zákazníky. Jedno razítko za návštěvu, odměna podle vašeho výběru a žádná aplikace ani účet.",
+      "delivery": "Doručujte zákazníkům v okolí. Vzdálenost, poplatek za doručení i minimální objednávku si určíte sami.",
+      "sales_forecasts": "Uvidíte, kolik objednávek a jaká jídla čekat na dalších trzích, spočítané z vašich dřívějších objednávek na stejném stanovišti a ve stejný den v týdnu.",
+      "accounting_files_sage": "Stáhněte si denní tržby ve formátu pro import do vašeho účetního softwaru.",
+      "accounting_files": "Stáhněte si denní tržby ve formátu pro import do vašeho účetního softwaru.",
+      "accounting_connection": "Vaše denní tržby se každé ráno automaticky odešlou do Xero nebo QuickBooks.",
+      "google_review_requests": "Automatický e-mail po vyzvednutí požádá zákazníky o recenzi na Google. Každý zákazník je požádán nejvýše jednou za 60 dní."
     },
     "metaTitle": "Srovnání tarifů a funkcí — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Vše ostatní, co potřebujete",
       "heading": "<o>Víc než</o> jen online objednávky.",
-      "line": "Zásoby, akce, zaměstnanci i papírování, vše na jednom místě.",
+      "line": "Věrnost, prognózy, účetnictví, zásoby i papírování, vše na jednom místě.",
       "stockTitle": "Řízení zásob",
       "stockText": "Nastavte počet kusů. Jakmile se jídlo vyprodá, zákazníci si ho už neobjednají.",
       "dealsTitle": "Menu a doplňky",
@@ -8319,14 +8349,18 @@
       "eventsText": "Nastavte si vlastní ceny pro festivaly. Soukromé akce dostanou vlastní odkaz na objednávky a QR kód.",
       "printingTitle": "Tisk kuchyňských lístků",
       "printingText": "Tiskněte objednávky na vlastní tiskárně přes Bluetooth nebo kabel.",
-      "staffText": "Každý má vlastní přihlášení. Všechny obrazovky jsou synchronizované.",
-      "profitTitle": "Zisk a přehledy",
-      "profitText": "Uvidíte, kolik jste vydělali na každém stanovišti. Přehledy připravené pro účetní.",
-      "importsTitle": "Automatický import rozpisu",
-      "importsText": "Máte termíny na webu? Najdeme je a naimportujeme, abyste je nemuseli psát dvakrát. Vy je jen potvrdíte.",
+      "profitTitle": "Zisk, prognózy a účetnictví",
+      "profitText": "Uvidíte, kolik jste vydělali na každém stanovišti a co připravit na další. Soubory s tržbami připravené pro Xero, QuickBooks nebo Sage.",
       "certificatesTitle": "Certifikáty a připomenutí",
       "certificatesText": "Mějte certifikáty na jednom místě. Před vypršením platnosti vám připomeneme a organizátorům festivalů je pošlete jedním klepnutím.",
-      "link": "Prozkoumat všechny funkce →"
+      "link": "Prozkoumat všechny funkce →",
+      "loyaltyTitle": "Věrnostní karty",
+      "loyaltyText": "Zákazníci za každou návštěvu získají razítko a za ně odměnu. Bez aplikace a papírových karet.",
+      "reviewsTitle": "Recenze Google",
+      "reviewsText": "Po vyzvednutí objednávky jsou zákazníci automaticky požádáni o recenzi na Google.",
+      "profitTextNoSage": "Uvidíte, kolik jste vydělali na každém stanovišti a co připravit na další. Soubory s tržbami připravené pro Xero nebo QuickBooks.",
+      "profitTextSent": "Uvidíte, kolik jste vydělali na každém stanovišti a co připravit na další. Tržby se automaticky odesílají do Xero nebo QuickBooks, pro Sage jako soubory.",
+      "profitTextSentNoSage": "Uvidíte, kolik jste vydělali na každém stanovišti a co připravit na další. Tržby se automaticky odesílají do Xero nebo QuickBooks."
     },
     "features": {
       "trialNote": "🎁 Vaše zkušební období zdarma na {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}} zahrnuje vše.",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Kuchyňská obrazovka (KDS) pro food trucky | HatchGrab",
       "description": "Jedna kuchyňská obrazovka pro food trucky: online předobjednávky i objednávky na místě, v prohlížeči či v aplikacích pro iPad a Android. Zkuste zdarma.",
       "descriptionWeb": "Jedna kuchyňská obrazovka pro online předobjednávky i objednávky na místě, v jakémkoli prohlížeči. Vytvořeno pro food trucky. Vyzkoušejte zdarma."
+    },
+    "loyalty": {
+      "title": "Věrnostní karty pro food trucky | HatchGrab",
+      "description": "Digitální věrnostní karta pro food truck. Zákazníci sbírají razítka přes e-mail či telefon a získají vámi zvolenou odměnu. Bez aplikace i papíru."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Tisknout kuchyňské lístky z aplikací pro iPad a Android",
       "whatsappGraphics": "Používat automatické odpovědi na WhatsAppu a grafiku s rozpisem pro sociální sítě",
       "whatsapp": "Používat automatické odpovědi na WhatsAppu",
-      "graphics": "Používat grafiku s rozpisem pro sociální sítě"
+      "graphics": "Používat grafiku s rozpisem pro sociální sítě",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Který tarif je nejlevnější: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Systém předobjednávek pro food trucky",
       "onlineOrdering": "Online objednávky pro food trucky",
-      "kds": "Kuchyňská obrazovka (KDS) pro food trucky"
+      "kds": "Kuchyňská obrazovka (KDS) pro food trucky",
+      "loyalty": "Věrnostní karty pro food trucky"
     },
     "links": {
       "preOrder": "předobjednávky a osobní vyzvednutí",
       "onlineOrdering": "vlastní stránka pro online objednávky",
-      "kds": "kuchyňská obrazovka (KDS)"
+      "kds": "kuchyňská obrazovka (KDS)",
+      "loyalty": "věrnostní karty"
     },
     "pricing": {
       "noMonthly": "Bez měsíčního poplatku v tarifu {plan} ({fee} z online objednávek).",
@@ -8742,6 +8783,30 @@
         "terminal": "Platby na místě dál přijímejte na svém platebním terminálu: HatchGrab není pokladna"
       },
       "cta": "Nahrajte fotku svého jídelního lístku a za méně než 60 sekund uvidíte svou kuchyňskou obrazovku."
+    },
+    "loyalty": {
+      "intro": "Dejte stálým zákazníkům důvod se vracet. Digitální věrnostní karta, která se plní sama: zákazníci za každou návštěvu získají razítko a za ně odměnu podle vašeho výběru, bez aplikace, účtu nebo papírové karty.",
+      "howTitle": "Jak to funguje",
+      "how": {
+        "switchOn": "Zapněte věrnostní kartu a vyberte odměnu, třeba jídlo zdarma nebo slevu.",
+        "order": "Zákazníci objednávají se svým e-mailem jako obvykle. Při vyzvednutí dostanou jedno razítko za návštěvu.",
+        "full": "Když je karta plná, čeká na ně odměna při dokončení příští objednávky.",
+        "walkUp": "Razítka sbírají i zákazníci, kteří objednávají na místě, když k objednávce přidáte jejich e-mail nebo telefonní číslo."
+      },
+      "controlTitle": "Co máte pod kontrolou",
+      "control": {
+        "stamps": "Kolik razítek je potřeba na odměnu",
+        "reward": "Odměna: jídlo zdarma nebo sleva",
+        "lasts": "Jak dlouho odměna platí",
+        "logo": "Razítka s vaším vlastním logem"
+      },
+      "builtTitle": "Vytvořeno pro food trucky",
+      "built": {
+        "automatic": "U okénka nic navíc: razítka se přidávají automaticky",
+        "everywhere": "Funguje na každém stanovišti, trhu i festivalu, kde prodáváte",
+        "kitchen": "Jídla zdarma se zobrazí na kuchyňské obrazovce, takže se na nic nezapomene",
+        "dashboard": "Kartu kteréhokoli zákazníka zobrazíte a opravíte ve svém přehledu"
+      }
     }
   },
   "regularPitches": {

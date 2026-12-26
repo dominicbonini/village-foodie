@@ -80,5 +80,19 @@
       "terminal": "Sigue usando tu terminal para cobrar en ventanilla: HatchGrab no es un punto de venta"
     },
     "cta": "Sube una foto de tu menú y mira tu pantalla de cocina en menos de 60 segundos."
+  },
+  "loyalty": {
+    "intro": "Dales a tus clientes frecuentes un motivo para volver. Una tarjeta de fidelidad digital que se llena sola: suman un sello en cada visita y obtienen el premio que tú elijas, sin app, cuenta ni tarjeta de papel.",
+    "how": {
+      "switchOn": "Activa la tarjeta de fidelidad y elige el premio, como un platillo gratis o un descuento.",
+      "walkUp": "Los clientes de ventanilla también suman sellos cuando agregas su email o teléfono al pedido."
+    },
+    "control": {
+      "reward": "El premio: un platillo gratis o un descuento"
+    },
+    "built": {
+      "automatic": "Nada extra que hacer en la ventanilla: los sellos se agregan solos",
+      "kitchen": "Los platillos gratis aparecen en tu pantalla de cocina, para que no se te pase nada"
+    }
   }
 }

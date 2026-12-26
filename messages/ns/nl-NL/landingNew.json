@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Alles wat je verder nodig hebt",
     "heading": "<o>Meer dan</o> alleen online bestellen.",
-    "line": "Voorraad, evenementen, personeel en papierwerk, alles op één plek.",
+    "line": "Spaarkaarten, voorspellingen, boekhouding, voorraad en papierwerk, alles op één plek.",
     "stockTitle": "Voorraadbeheer",
     "stockText": "Stel een voorraad in. Is een gerecht uitverkocht, dan kunnen klanten het niet meer bestellen.",
     "dealsTitle": "Combideals & extra's",
@@ -134,14 +134,18 @@
     "eventsText": "Stel je eigen prijzen in voor festivals. Geef privé-evenementen een eigen bestellink en QR-code.",
     "printingTitle": "Keukenbonnen printen",
     "printingText": "Print bestellingen op je eigen Bluetooth- of bekabelde printer.",
-    "staffText": "Iedereen krijgt een eigen login. Alle schermen blijven synchroon.",
-    "profitTitle": "Winst & rapporten",
-    "profitText": "Zie wat je op elke standplaats hebt verdiend. Rapporten klaar voor je boekhouder.",
-    "importsTitle": "Planning automatisch importeren",
-    "importsText": "Data op je website? Wij vinden en importeren ze, zodat je ze niet twee keer typt. Jij keurt alleen goed.",
+    "profitTitle": "Winst, voorspellingen & boekhouding",
+    "profitText": "Zie wat je op elke standplaats hebt verdiend en wat je voor de volgende moet voorbereiden. Verkoopbestanden klaar voor Xero, QuickBooks of Sage.",
     "certificatesTitle": "Certificaten & herinneringen",
     "certificatesText": "Bewaar je certificaten op één plek. Krijg een herinnering voordat ze verlopen en stuur ze met één tik naar festivalorganisatoren.",
-    "link": "Bekijk alle functies →"
+    "link": "Bekijk alle functies →",
+    "loyaltyTitle": "Spaarkaarten",
+    "loyaltyText": "Klanten krijgen bij elk bezoek een stempel en verdienen een beloning. Geen app of papieren kaarten.",
+    "reviewsTitle": "Google-reviews",
+    "reviewsText": "Na het ophalen krijgen klanten automatisch de vraag om een Google-review.",
+    "profitTextNoSage": "Zie wat je op elke standplaats hebt verdiend en wat je voor de volgende moet voorbereiden. Verkoopbestanden klaar voor Xero of QuickBooks.",
+    "profitTextSent": "Zie wat je op elke standplaats hebt verdiend en wat je voor de volgende moet voorbereiden. Verkopen gaan automatisch naar Xero of QuickBooks, of als bestand naar Sage.",
+    "profitTextSentNoSage": "Zie wat je op elke standplaats hebt verdiend en wat je voor de volgende moet voorbereiden. Verkopen gaan automatisch naar Xero of QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Je gratis proefperiode van {months, plural, one {# maand} other {# maanden}} omvat alles.",

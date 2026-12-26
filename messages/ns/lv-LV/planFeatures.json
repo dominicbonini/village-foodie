@@ -100,10 +100,25 @@
       "name": "Ekrāns klientiem"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitālās lojalitātes kartes"
+      "name": "Lojalitātes kartes"
     },
     "delivery": {
       "name": "Piegādes pasūtījumi"
+    },
+    "sales_forecasts": {
+      "name": "Pārdošanas prognozes un sagatavošanas saraksti"
+    },
+    "accounting_files_sage": {
+      "name": "Grāmatvedības faili Xero, QuickBooks un Sage"
+    },
+    "accounting_files": {
+      "name": "Grāmatvedības faili Xero un QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Savienojums ar Xero un QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Google atsauksmju pieprasījumi"
     }
   },
   "cardRegionOnline": "standarta {region}",

@@ -15,6 +15,10 @@
     "documents_reminders": "Save your certificates in one place, such as food hygiene, insurance and gas safety. We remind you before anything expires, and you can send them to an event or market organiser in one tap.",
     "profit_per_event": "Add what each dish costs you and see what you actually made at every event, not just your takings.",
     "accountant_reports": "Sales, tax and refunds for any month, quarter or tax year, ready to download for your accountant.",
+    "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same pitch and on the same day of the week.",
+    "accounting_files_sage": "Download your daily sales in your accounting software’s own import format.",
+    "accounting_files": "Download your daily sales in your accounting software’s own import format.",
+    "accounting_connection": "Your daily sales are sent to Xero or QuickBooks automatically each morning.",
     "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate card machine.",
     "customer_display": "A screen customers can see showing order numbers and when they’re ready.",
     "online_payments": "Take card payment upfront when customers order online, via Stripe.",
@@ -34,7 +38,8 @@
     "whatsapp_auto_replies": "Auto-reply to WhatsApp enquiries about your menu and schedule.",
     "messenger_instagram_replies": "Same as WhatsApp auto-replies, for Messenger and Instagram enquiries.",
     "sms_order_alerts": "Text customers automatically when their order’s ready.",
-    "loyalty_stamp_cards": "Reward repeat customers with digital loyalty cards — loyalty stamps collected and rewards redeemed automatically.",
+    "loyalty_stamp_cards": "A digital loyalty card for your customers. One stamp per visit, a reward you choose, and no app or account needed.",
+    "google_review_requests": "An automatic email after collection asks customers to review you on Google. Each customer is asked at most once every 60 days.",
     "delivery": "Deliver to customers nearby. You choose the distance, the delivery charge and the minimum order."
   },
   "metaTitle": "Plans & features compared — HatchGrab {country}"

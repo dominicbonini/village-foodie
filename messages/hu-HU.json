@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Online rendelés",
     "kds": "Konyhai kijelző (KDS)",
     "productInfo": "Termékinformációk",
-    "guides": "Útmutatók"
+    "guides": "Útmutatók",
+    "loyalty": "Hűségkártyák"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Vásárlói kijelző"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitális hűségkártyák"
+        "name": "Hűségkártyák"
       },
       "delivery": {
         "name": "Kiszállításos rendelések"
+      },
+      "sales_forecasts": {
+        "name": "Értékesítési előrejelzések és előkészítési listák"
+      },
+      "accounting_files_sage": {
+        "name": "Könyvelési fájlok Xero, QuickBooks és Sage rendszerhez"
+      },
+      "accounting_files": {
+        "name": "Könyvelési fájlok Xero és QuickBooks rendszerhez"
+      },
+      "accounting_connection": {
+        "name": "Xero- és QuickBooks-kapcsolat"
+      },
+      "google_review_requests": {
+        "name": "Google-értékelések kérése"
       }
     },
     "cardRegionOnline": "normál {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "A hűségkártyák",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Az értékesítési előrejelzések"
+      },
+      "accounting_connection": {
+        "name": "A Xero- és QuickBooks-kapcsolat"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp automatikus válaszok",
       "schedule_graphics": "Közösségimédia-bejegyzések — Facebook- és Instagram-menetrendje — közzétételre készen",
-      "event_types": "Egyedi eseménytípusok és árazás"
+      "event_types": "Egyedi eseménytípusok és árazás",
+      "loyalty": "Hűségkártyák",
+      "forecasting": "Értékesítési előrejelzések és előkészítési listák",
+      "accounting_connection": "Xero- és QuickBooks-kapcsolat"
     },
     "money": {
       "unlimitedOrders": "Korlátlan online rendelés, 0% HatchGrab-díj",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automatikus válaszok az étlapjával és menetrendjével kapcsolatos WhatsApp-kérdésekre.",
       "messenger_instagram_replies": "Ugyanaz, mint a WhatsApp automatikus válaszok, csak a Messengeren és Instagramon érkező kérdésekre.",
       "sms_order_alerts": "Automatikus SMS a vásárlóknak, amikor elkészült a rendelésük.",
-      "loyalty_stamp_cards": "Jutalmazza a visszatérő vásárlókat digitális hűségkártyákkal — a hűségpecsétek gyűjtése és a jutalmak beváltása automatikus.",
-      "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést."
+      "loyalty_stamp_cards": "Digitális hűségkártya a vásárlóinak. Látogatásonként egy pecsét, az Ön által választott jutalom, app és fiók nélkül.",
+      "delivery": "Szállíts ki a közeli vásárlóknak. Te választod meg a távolságot, a kiszállítási díjat és a minimális rendelést.",
+      "sales_forecasts": "Lássa, hány rendelésre és milyen ételekre számíthat a következő piacokon, a korábbi rendelései alapján ugyanazon a helyszínen és a hét ugyanazon napján.",
+      "accounting_files_sage": "Töltse le a napi eladásait a könyvelőprogramja saját importformátumában.",
+      "accounting_files": "Töltse le a napi eladásait a könyvelőprogramja saját importformátumában.",
+      "accounting_connection": "A napi eladásai minden reggel automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe.",
+      "google_review_requests": "Átvétel után egy automatikus e-mail arra kéri a vásárlókat, hogy értékeljék Önt a Google-on. Minden vásárlót legfeljebb 60 naponta egyszer kérünk meg."
     },
     "metaTitle": "Csomagok és funkciók összehasonlítása — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Minden más, amire szüksége van",
       "heading": "<o>Több mint</o> online rendelés.",
-      "line": "Készlet, események, munkatársak és papírmunka, egy helyen.",
+      "line": "Hűségprogram, előrejelzések, könyvelés, készlet és papírmunka, egy helyen.",
       "stockTitle": "Készletkezelés",
       "stockText": "Adjon meg egy darabszámot. Ha egy étel elfogy, a vásárlók már nem rendelhetik meg.",
       "dealsTitle": "Menük és extrák",
@@ -8319,14 +8349,18 @@
       "eventsText": "Állítson be saját árakat a fesztiválokra. A privát események saját rendelési linket és QR-kódot kapnak.",
       "printingTitle": "Rendelésjegyek nyomtatása",
       "printingText": "Nyomtassa a rendeléseket saját Bluetooth-os vagy vezetékes nyomtatójára.",
-      "staffText": "Mindenki saját belépést kap. Minden képernyő szinkronban marad.",
-      "profitTitle": "Nyereség és kimutatások",
-      "profitText": "Lássa, mennyit keresett az egyes helyszíneken. Kimutatások a könyvelőnek, készen.",
-      "importsTitle": "Automatikus menetrend-importálás",
-      "importsText": "Időpontok a weboldalán? Megkeressük és importáljuk őket, hogy ne kelljen kétszer beírnia. Önnek csak jóvá kell hagynia.",
+      "profitTitle": "Nyereség, előrejelzés és könyvelés",
+      "profitText": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Értékesítési fájlok készen a Xero, a QuickBooks vagy a Sage számára.",
       "certificatesTitle": "Tanúsítványok és emlékeztetők",
       "certificatesText": "Tartsa egy helyen a tanúsítványait. Emlékeztetőt kap, mielőtt lejárnak, és egy koppintással elküldheti őket a fesztiválszervezőknek.",
-      "link": "Fedezze fel az összes funkciót →"
+      "link": "Fedezze fel az összes funkciót →",
+      "loyaltyTitle": "Hűségkártyák",
+      "loyaltyText": "A vásárlók minden látogatáskor pecsétet gyűjtenek, és jutalmat kapnak. App és papírkártya nélkül.",
+      "reviewsTitle": "Google-értékelések",
+      "reviewsText": "Átvétel után a vásárlók automatikusan felkérést kapnak egy Google-értékelésre.",
+      "profitTextNoSage": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Értékesítési fájlok készen a Xero vagy a QuickBooks számára.",
+      "profitTextSent": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Az eladások automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe, a Sage-hez pedig fájlok készülnek.",
+      "profitTextSentNoSage": "Lássa, mennyit keresett az egyes helyszíneken, és mit készítsen elő a következőre. Az eladások automatikusan bekerülnek a Xero vagy a QuickBooks rendszerébe."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.} other {🎁 Az Ön # hónapos ingyenes próbaidőszaka mindent tartalmaz.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Konyhai kijelző (KDS) food truckoknak | HatchGrab",
       "description": "Egy konyhai kijelző az online előrendelésekhez és a helyszíni rendelésekhez, böngészőben vagy iPad és Android appban. Food truckoknak. Próbálja ki ingyen.",
       "descriptionWeb": "Egy konyhai kijelző az online előrendelésekhez és a helyszíni rendelésekhez, bármilyen böngészőben. Food truckoknak. Próbálja ki ingyen."
+    },
+    "loyalty": {
+      "title": "Hűségkártyák food truckoknak | HatchGrab",
+      "description": "Digitális hűségkártya food truckoknak. A vásárlók e-maillel vagy telefonnal gyűjtenek pecsétet, és Ön választja a jutalmat. App és papírkártya nélkül."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Konyhai rendelésjegyeket nyomtat az iPad és Android alkalmazásokból",
       "whatsappGraphics": "WhatsApp automatikus válaszokat és közösségi médiás menetrend-grafikákat használ",
       "whatsapp": "WhatsApp automatikus válaszokat használ",
-      "graphics": "Közösségi médiás menetrend-grafikákat használ"
+      "graphics": "Közösségi médiás menetrend-grafikákat használ",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Melyik csomag a legolcsóbb: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Előrendelési rendszer food truckoknak",
       "onlineOrdering": "Online rendelés food truckoknak",
-      "kds": "Konyhai kijelzőrendszer food truckoknak"
+      "kds": "Konyhai kijelzőrendszer food truckoknak",
+      "loyalty": "Hűségkártyák food truckoknak"
     },
     "links": {
       "preOrder": "előrendelés és személyes átvétel",
       "onlineOrdering": "saját online rendelési oldal",
-      "kds": "konyhai kijelzőrendszer"
+      "kds": "konyhai kijelzőrendszer",
+      "loyalty": "hűségkártyák"
     },
     "pricing": {
       "noMonthly": "{plan} csomag: nincs havidíj (online rendeléseknél {fee}).",
@@ -8742,6 +8783,30 @@
         "terminal": "Helyszíni fizetéshez maradhat a meglévő kártyaterminálja: a HatchGrab nem kassza"
       },
       "cta": "Töltsön fel egy fotót az étlapjáról, és 60 másodpercen belül megnézheti a konyhai kijelzőjét."
+    },
+    "loyalty": {
+      "intro": "Adjon okot a törzsvendégeinek a visszatérésre. Digitális hűségkártya, amely magától telik meg: a vásárlók minden látogatáskor pecsétet gyűjtenek, és az Ön által választott jutalmat kapják — app, fiók és papírkártya nélkül.",
+      "howTitle": "Hogyan működik?",
+      "how": {
+        "switchOn": "Kapcsolja be a hűségkártyát, és válassza ki a jutalmat, például egy ingyenes ételt vagy kedvezményt.",
+        "order": "A vásárlók a szokásos módon, e-mail-címükkel rendelnek. Átvételkor látogatásonként egy pecsétet kapnak.",
+        "full": "Ha megtelt a kártya, a jutalom a következő rendelésnél, a fizetésnél várja őket.",
+        "walkUp": "A helyszínen rendelő vásárlók is gyűjtenek pecsétet, ha hozzáadja a rendeléshez az e-mail-címüket vagy telefonszámukat."
+      },
+      "controlTitle": "Amit Ön határoz meg",
+      "control": {
+        "stamps": "Hány pecsét kell egy jutalomhoz",
+        "reward": "A jutalom: ingyenes étel vagy kedvezmény",
+        "lasts": "Meddig érvényes egy jutalom",
+        "logo": "Pecsétek a saját logójával"
+      },
+      "builtTitle": "Food truckokra tervezve",
+      "built": {
+        "automatic": "Nincs plusz teendő a pultnál: a pecsétek automatikusan kerülnek fel",
+        "everywhere": "Működik minden helyszínen, piacon és fesztiválon, ahol árusít",
+        "kitchen": "Az ingyenes ételek megjelennek a konyhai kijelzőn, így semmi sem sikkad el",
+        "dashboard": "Bármely vásárló kártyájának megtekintése és javítása a vezérlőpultról"
+      }
     }
   },
   "regularPitches": {

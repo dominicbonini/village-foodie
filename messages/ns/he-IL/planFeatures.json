@@ -100,10 +100,25 @@
       "name": "מסך ללקוחות"
     },
     "loyalty_stamp_cards": {
-      "name": "כרטיסי מועדון דיגיטליים"
+      "name": "כרטיסי מועדון"
     },
     "delivery": {
       "name": "הזמנות משלוח"
+    },
+    "sales_forecasts": {
+      "name": "תחזיות מכירות ורשימות הכנה"
+    },
+    "accounting_files_sage": {
+      "name": "קובצי הנהלת חשבונות ל-Xero, ל-QuickBooks ול-Sage"
+    },
+    "accounting_files": {
+      "name": "קובצי הנהלת חשבונות ל-Xero ול-QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "חיבור ל-Xero ול-QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "בקשות לביקורות ב-Google"
     }
   },
   "cardRegionOnline": "{region} רגילים",

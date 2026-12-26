@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Spaarkaarten",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Verkoopvoorspellingen"
+    },
+    "accounting_connection": {
+      "name": "De koppeling met Xero & QuickBooks"
     }
   }
 }

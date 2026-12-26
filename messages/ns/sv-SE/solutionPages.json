@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Förbeställning för foodtruckar",
     "onlineOrdering": "Onlinebeställning för foodtruckar",
-    "kds": "Köksskärm för foodtruckar"
+    "kds": "Köksskärm för foodtruckar",
+    "loyalty": "Lojalitetskort för foodtruckar"
   },
   "links": {
     "preOrder": "förbeställning och upphämtning",
     "onlineOrdering": "din egen beställningssida online",
-    "kds": "köksskärm (KDS)"
+    "kds": "köksskärm (KDS)",
+    "loyalty": "lojalitetskort"
   },
   "pricing": {
     "noMonthly": "Ingen månadsavgift med {plan} ({fee} på onlinebeställningar).",
@@ -80,5 +82,29 @@
       "terminal": "Behåll din nuvarande kortterminal för betalningar på plats: HatchGrab är inget kassasystem"
     },
     "cta": "Ladda upp ett foto av din meny och se din köksskärm på under 60 sekunder."
+  },
+  "loyalty": {
+    "intro": "Ge dina stamkunder en anledning att komma tillbaka. Ett digitalt lojalitetskort som fyller sig självt: kunderna får en stämpel vid varje besök och tjänar ihop en belöning du väljer, utan app, konto eller papperskort.",
+    "howTitle": "Så fungerar det",
+    "how": {
+      "switchOn": "Slå på lojalitetskortet och välj belöning, till exempel en gratis rätt eller en rabatt.",
+      "order": "Kunderna beställer med sin e-postadress som vanligt. De får en stämpel per besök när de hämtar.",
+      "full": "När kortet är fullt väntar belöningen i kassan vid nästa beställning.",
+      "walkUp": "Kunder som beställer på plats samlar också stämplar när du lägger till deras e-postadress eller telefonnummer i beställningen."
+    },
+    "controlTitle": "Det här bestämmer du",
+    "control": {
+      "stamps": "Hur många stämplar en belöning kräver",
+      "reward": "Belöningen: en gratis rätt eller en rabatt",
+      "lasts": "Hur länge en belöning gäller",
+      "logo": "Stämplar med din egen logga"
+    },
+    "builtTitle": "Byggt för foodtruckar",
+    "built": {
+      "automatic": "Inget extra att göra i luckan: stämplarna läggs till automatiskt",
+      "everywhere": "Fungerar på varje ställplats, marknad och festival där du står",
+      "kitchen": "Gratisrätter syns på köksskärmen, så inget missas",
+      "dashboard": "Se och rätta varje kunds kort i översikten"
+    }
   }
 }

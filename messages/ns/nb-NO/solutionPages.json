@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Forhåndsbestilling for matbiler",
     "onlineOrdering": "Nettbestilling for matbiler",
-    "kds": "Kjøkkenskjerm for matbiler"
+    "kds": "Kjøkkenskjerm for matbiler",
+    "loyalty": "Lojalitetskort for matbiler"
   },
   "links": {
     "preOrder": "forhåndsbestilling og klikk og hent",
     "onlineOrdering": "din egen bestillingsside på nett",
-    "kds": "kjøkkenskjerm (KDS)"
+    "kds": "kjøkkenskjerm (KDS)",
+    "loyalty": "lojalitetskort"
   },
   "pricing": {
     "noMonthly": "Ingen månedsavgift på {plan} ({fee} på nettbestillinger).",
@@ -80,5 +82,29 @@
       "terminal": "Behold betalingsterminalen du har for betalinger ved bilen: HatchGrab er ikke et kassasystem"
     },
     "cta": "Last opp et bilde av menyen din og se kjøkkenskjermen din på under 60 sekunder."
+  },
+  "loyalty": {
+    "intro": "Gi stamkundene en grunn til å komme tilbake. Et digitalt lojalitetskort som fyller seg selv: kundene får et stempel hvert besøk og tjener opp en belønning du velger, uten app, konto eller papirkort.",
+    "howTitle": "Slik fungerer det",
+    "how": {
+      "switchOn": "Slå på lojalitetskortet og velg belønningen, for eksempel en gratis rett eller rabatt.",
+      "order": "Kundene bestiller med e-postadressen sin som vanlig. De får ett stempel per besøk når de henter.",
+      "full": "Når kortet er fullt, venter belønningen i kassen ved neste bestilling.",
+      "walkUp": "Kunder som bestiller ved bilen, samler også stempler når du legger til e-postadressen eller telefonnummeret deres i bestillingen."
+    },
+    "controlTitle": "Dette styrer du",
+    "control": {
+      "stamps": "Hvor mange stempler en belønning krever",
+      "reward": "Belønningen: en gratis rett eller rabatt",
+      "lasts": "Hvor lenge en belønning varer",
+      "logo": "Stempler med din egen logo"
+    },
+    "builtTitle": "Laget for matbiler",
+    "built": {
+      "automatic": "Ingenting ekstra å gjøre i luka: stempler legges til automatisk",
+      "everywhere": "Fungerer på hver standplass, hvert marked og hver festival du står på",
+      "kitchen": "Gratisretter vises på kjøkkenskjermen, så ingenting blir glemt",
+      "dashboard": "Se og rett opp kortet til enhver kunde i oversikten din"
+    }
   }
 }

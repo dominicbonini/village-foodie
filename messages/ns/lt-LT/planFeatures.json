@@ -100,10 +100,25 @@
       "name": "Ekranas klientams"
     },
     "loyalty_stamp_cards": {
-      "name": "Skaitmeninės lojalumo kortelės"
+      "name": "Lojalumo kortelės"
     },
     "delivery": {
       "name": "Pristatymo užsakymai"
+    },
+    "sales_forecasts": {
+      "name": "Pardavimų prognozės ir paruošimo sąrašai"
+    },
+    "accounting_files_sage": {
+      "name": "Apskaitos failai Xero, QuickBooks ir Sage"
+    },
+    "accounting_files": {
+      "name": "Apskaitos failai Xero ir QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Sujungimas su Xero ir QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Google atsiliepimų prašymai"
     }
   },
   "cardRegionOnline": "standartinės {region}",

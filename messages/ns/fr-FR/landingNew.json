@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Tout ce qu’il vous faut en plus",
     "heading": "<o>Bien plus</o> que la commande en ligne.",
-    "line": "Stock, événements, équipe et paperasse, tout au même endroit.",
+    "line": "Fidélité, prévisions, comptabilité, stock et paperasse, tout au même endroit.",
     "stockTitle": "Gestion des stocks",
     "stockText": "Fixez une quantité. Dès qu’un plat est épuisé, les clients ne peuvent plus le commander.",
     "dealsTitle": "Formules et suppléments",
@@ -134,14 +134,18 @@
     "eventsText": "Fixez vos propres prix pour les festivals. Donnez aux événements privés leur propre lien de commande et QR code.",
     "printingTitle": "Impression des tickets",
     "printingText": "Imprimez les commandes sur votre propre imprimante Bluetooth ou filaire.",
-    "staffText": "Chacun a son propre identifiant. Tous les écrans restent synchronisés.",
-    "profitTitle": "Bénéfices et rapports",
-    "profitText": "Voyez ce que vous avez gagné à chaque emplacement. Des rapports prêts pour votre comptable.",
-    "importsTitle": "Import automatique du planning",
-    "importsText": "Des dates sur votre site ? Nous les trouvons et les importons, sans double saisie. Vous n’avez qu’à valider.",
+    "profitTitle": "Bénéfices, prévisions et comptabilité",
+    "profitText": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Des fichiers de ventes prêts pour Xero, QuickBooks ou Sage.",
     "certificatesTitle": "Certificats et rappels",
     "certificatesText": "Gardez vos certificats au même endroit. Recevez un rappel avant leur expiration et envoyez-les aux organisateurs de festivals en un geste.",
-    "link": "Découvrir toutes les fonctionnalités →"
+    "link": "Découvrir toutes les fonctionnalités →",
+    "loyaltyTitle": "Cartes de fidélité",
+    "loyaltyText": "Vos clients reçoivent un tampon à chaque visite et gagnent une récompense. Sans appli ni carte papier.",
+    "reviewsTitle": "Avis Google",
+    "reviewsText": "Après le retrait, vos clients sont invités automatiquement à laisser un avis Google.",
+    "profitTextNoSage": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Des fichiers de ventes prêts pour Xero ou QuickBooks.",
+    "profitTextSent": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Ventes envoyées automatiquement à Xero ou QuickBooks, ou fichiers pour Sage.",
+    "profitTextSentNoSage": "Voyez ce que vous avez gagné à chaque emplacement et ce qu’il faut préparer pour le suivant. Ventes envoyées automatiquement à Xero ou QuickBooks."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 Votre essai gratuit de # mois inclut tout.} many {🎁 Votre essai gratuit de # mois inclut tout.} other {🎁 Votre essai gratuit de # mois inclut tout.}}",

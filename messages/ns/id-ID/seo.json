@@ -44,5 +44,9 @@
     "titleNoCountry": "Layar Dapur (KDS) untuk Food Truck | HatchGrab",
     "description": "Satu layar dapur untuk pre-order online dan pesanan di tempat, di browser atau aplikasi iPad dan Android. Dibuat untuk food truck. Coba gratis.",
     "descriptionWeb": "Satu layar dapur untuk pre-order online dan pesanan di tempat, di browser web apa pun. Dibuat untuk food truck. Coba gratis."
+  },
+  "loyalty": {
+    "title": "Kartu Loyalitas untuk Food Truck | HatchGrab",
+    "description": "Kartu loyalitas digital untuk food truck. Pelanggan kumpulkan stempel via email atau ponsel dan dapat hadiah pilihan Anda. Tanpa aplikasi atau kertas."
   }
 }

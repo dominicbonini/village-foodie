@@ -100,10 +100,25 @@
       "name": "จอแสดงผลสำหรับลูกค้า"
     },
     "loyalty_stamp_cards": {
-      "name": "บัตรสะสมแต้มดิจิทัล"
+      "name": "บัตรสะสมแต้ม"
     },
     "delivery": {
       "name": "ออเดอร์เดลิเวอรี"
+    },
+    "sales_forecasts": {
+      "name": "พยากรณ์ยอดขายและรายการเตรียมของ"
+    },
+    "accounting_files_sage": {
+      "name": "ไฟล์บัญชีสำหรับ Xero, QuickBooks และ Sage"
+    },
+    "accounting_files": {
+      "name": "ไฟล์บัญชีสำหรับ Xero และ QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "เชื่อมต่อ Xero และ QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "ขอรีวิว Google"
     }
   },
   "cardRegionOnline": "{region} มาตรฐาน",

@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "自動回覆關於你餐牌及出車時間表的 WhatsApp 查詢。",
     "messenger_instagram_replies": "與 WhatsApp 自動回覆相同，適用於 Messenger 及 Instagram 查詢。",
     "sms_order_alerts": "客人的訂單可取餐時，自動發短訊通知他們。",
-    "loyalty_stamp_cards": "用電子會員獎賞卡獎勵回頭客——自動儲會員印花及換領獎賞。",
-    "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。"
+    "loyalty_stamp_cards": "為顧客而設的電子獎賞卡。每次光顧一個印花，獎賞由你決定，毋須 App 或帳戶。",
+    "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。",
+    "sales_forecasts": "根據你過往在同一開檔地點、一星期中同一天的訂單，預計下幾場市集會有多少訂單，以及會賣出哪些食品。",
+    "accounting_files_sage": "以你會計軟件專用的匯入格式下載每日銷售。",
+    "accounting_files": "以你會計軟件專用的匯入格式下載每日銷售。",
+    "accounting_connection": "每日銷售會於每天早上自動傳送至 Xero 或 QuickBooks。",
+    "google_review_requests": "取餐後會自動發送電郵，邀請顧客在 Google 為你留下評價。每位顧客每 60 日最多只會收到一次。"
   },
   "metaTitle": "計劃及功能比較 — HatchGrab {country}"
 }

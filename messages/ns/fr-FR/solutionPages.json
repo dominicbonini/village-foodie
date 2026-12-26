@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Système de précommande pour food trucks",
     "onlineOrdering": "Commande en ligne pour food trucks",
-    "kds": "Écran cuisine (KDS) pour food trucks"
+    "kds": "Écran cuisine (KDS) pour food trucks",
+    "loyalty": "Cartes de fidélité pour food trucks"
   },
   "links": {
     "preOrder": "précommandes et click and collect",
     "onlineOrdering": "votre propre page de commande en ligne",
-    "kds": "écran cuisine (KDS)"
+    "kds": "écran cuisine (KDS)",
+    "loyalty": "cartes de fidélité"
   },
   "pricing": {
     "noMonthly": "Pas d’abonnement mensuel avec {plan} ({fee} sur les commandes en ligne).",
@@ -80,5 +82,29 @@
       "terminal": "Gardez votre TPE actuel pour les paiements au comptoir : HatchGrab n’est pas une caisse"
     },
     "cta": "Importez une photo de votre carte et voyez votre écran cuisine en moins de 60 secondes."
+  },
+  "loyalty": {
+    "intro": "Donnez à vos habitués une raison de revenir. Une carte de fidélité numérique qui se remplit toute seule : vos clients reçoivent un tampon à chaque visite et gagnent la récompense de votre choix, sans appli, compte ni carte papier.",
+    "howTitle": "Comment ça marche",
+    "how": {
+      "switchOn": "Activez la carte de fidélité et choisissez la récompense, par exemple un plat offert ou une remise.",
+      "order": "Vos clients commandent avec leur e-mail, comme d’habitude. Ils reçoivent un tampon par visite au moment du retrait.",
+      "full": "Quand la carte est pleine, la récompense les attend au moment du paiement de leur prochaine commande.",
+      "walkUp": "Les clients au comptoir cumulent aussi des tampons quand vous ajoutez leur e-mail ou leur numéro de téléphone à la commande."
+    },
+    "controlTitle": "Ce que vous réglez",
+    "control": {
+      "stamps": "Le nombre de tampons pour une récompense",
+      "reward": "La récompense : un plat offert ou une remise",
+      "lasts": "La durée de validité d’une récompense",
+      "logo": "Des tampons à votre logo"
+    },
+    "builtTitle": "Pensé pour les food trucks",
+    "built": {
+      "automatic": "Rien de plus à faire au comptoir : les tampons s’ajoutent automatiquement",
+      "everywhere": "Fonctionne sur chaque emplacement, marché et festival où vous vendez",
+      "kitchen": "Les plats offerts s’affichent sur votre écran cuisine, pour ne rien oublier",
+      "dashboard": "Consultez et corrigez la carte de n’importe quel client depuis votre tableau de bord"
+    }
   }
 }

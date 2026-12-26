@@ -123,8 +123,14 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "會員獎賞卡",
+      "name": "獎賞卡",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "銷售預測"
+    },
+    "accounting_connection": {
+      "name": "Xero 及 QuickBooks 連接功能"
     }
   }
 }

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp 자동 응답",
     "schedule_graphics": "SNS 게시물 — Facebook·Instagram용 일정 이미지를 바로 게시",
-    "event_types": "맞춤 영업 일정 유형 및 가격"
+    "event_types": "맞춤 영업 일정 유형 및 가격",
+    "loyalty": "단골 카드",
+    "forecasting": "매출 예측 및 준비 목록",
+    "accounting_connection": "Xero 및 QuickBooks 연동"
   },
   "money": {
     "unlimitedOrders": "온라인 주문 무제한, HatchGrab 수수료 0%",

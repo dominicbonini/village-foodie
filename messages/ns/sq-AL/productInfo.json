@@ -60,7 +60,8 @@
     "printing": "Printon tiketa kuzhine nga aplikacionet për iPad dhe Android",
     "whatsappGraphics": "Përdor përgjigje automatike në WhatsApp dhe grafika të orarit për rrjetet sociale",
     "whatsapp": "Përdor përgjigje automatike në WhatsApp",
-    "graphics": "Përdor grafika të orarit për rrjetet sociale"
+    "graphics": "Përdor grafika të orarit për rrjetet sociale",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Cila paketë del më lirë: {bands}.",

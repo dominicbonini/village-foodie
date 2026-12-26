@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Kila kitu kingine unachohitaji",
     "heading": "<o>Zaidi ya</o> oda za mtandaoni tu.",
-    "line": "Stoku, matukio, wafanyakazi na makaratasi, vyote mahali pamoja.",
+    "line": "Uaminifu, makadirio, uhasibu, stoku na makaratasi, vyote mahali pamoja.",
     "stockTitle": "Udhibiti wa stoku",
     "stockText": "Weka idadi. Chakula kikiisha, wateja hawawezi kukiagiza.",
     "dealsTitle": "Ofa za mlo na nyongeza",
@@ -134,14 +134,18 @@
     "eventsText": "Weka bei zako mwenyewe kwa matamasha. Kila shughuli binafsi ipate kiungo chake cha oda na msimbo wa QR.",
     "printingTitle": "Kuchapisha tiketi",
     "printingText": "Chapisha oda kwenye printa yako ya Bluetooth au ya waya.",
-    "staffText": "Kila mtu anapata akaunti yake. Kila skrini inaenda sambamba.",
-    "profitTitle": "Faida na ripoti",
-    "profitText": "Ona ulichopata kwenye kila eneo la kuuzia. Ripoti tayari kwa mhasibu wako.",
-    "importsTitle": "Uingizaji wa ratiba kiotomatiki",
-    "importsText": "Tarehe ziko kwenye tovuti yako? Tunazitafuta na kuziingiza, ili usiziandike mara mbili. Wewe unaidhinisha tu.",
+    "profitTitle": "Faida, makadirio na uhasibu",
+    "profitText": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Faili za mauzo tayari kwa Xero, QuickBooks au Sage.",
     "certificatesTitle": "Vyeti na vikumbusho",
     "certificatesText": "Weka vyeti vyako mahali pamoja. Pata vikumbusho kabla havijaisha muda wake, na uvitume kwa waandaaji wa matamasha kwa mguso mmoja.",
-    "link": "Gundua huduma zote →"
+    "link": "Gundua huduma zote →",
+    "loyaltyTitle": "Kadi za uaminifu",
+    "loyaltyText": "Wateja hupata muhuri kila wanapokuja na kujishindia zawadi. Hakuna programu wala kadi za karatasi.",
+    "reviewsTitle": "Maoni ya Google",
+    "reviewsText": "Wateja huombwa kiotomatiki kuandika maoni kwenye Google baada ya kuchukua oda.",
+    "profitTextNoSage": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Faili za mauzo tayari kwa Xero au QuickBooks.",
+    "profitTextSent": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Mauzo hutumwa kwa Xero au QuickBooks kiotomatiki, au kama faili kwa Sage.",
+    "profitTextSentNoSage": "Ona ulichopata kwenye kila eneo la kuuzia na cha kuandaa kwa linalofuata. Mauzo hutumwa kwa Xero au QuickBooks kiotomatiki."
   },
   "features": {
     "trialNote": "🎁 Jaribio lako la bila malipo la {months, plural, one {mwezi #} other {miezi #}} linajumuisha kila kitu.",

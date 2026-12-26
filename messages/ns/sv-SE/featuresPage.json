@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatiska svar på frågor om din meny och ditt schema på WhatsApp.",
     "messenger_instagram_replies": "Samma som de automatiska svaren på WhatsApp, för frågor på Messenger och Instagram.",
     "sms_order_alerts": "Skicka automatiskt ett sms till kunderna när beställningen är klar.",
-    "loyalty_stamp_cards": "Belöna återkommande kunder med digitala lojalitetskort – lojalitetsstämplar samlas och belöningar löses in automatiskt.",
-    "delivery": "Leverera till kunder i närheten. Du väljer avståndet, leveransavgiften och minsta beställning."
+    "loyalty_stamp_cards": "Ett digitalt lojalitetskort för dina kunder. En stämpel per besök, en belöning du själv väljer – ingen app eller konto behövs.",
+    "delivery": "Leverera till kunder i närheten. Du väljer avståndet, leveransavgiften och minsta beställning.",
+    "sales_forecasts": "Se hur många beställningar och vilka rätter du kan räkna med på dina nästa marknader, beräknat utifrån dina tidigare beställningar på samma ställplats och samma veckodag.",
+    "accounting_files_sage": "Ladda ner din dagliga försäljning i bokföringsprogrammets eget importformat.",
+    "accounting_files": "Ladda ner din dagliga försäljning i bokföringsprogrammets eget importformat.",
+    "accounting_connection": "Din dagliga försäljning skickas automatiskt till Xero eller QuickBooks varje morgon.",
+    "google_review_requests": "Ett automatiskt mejl efter upphämtningen ber kunderna recensera dig på Google. Varje kund tillfrågas högst en gång per 60 dagar."
   },
   "metaTitle": "Abonnemang och funktioner jämförda – HatchGrab {country}"
 }

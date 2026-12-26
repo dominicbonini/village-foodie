@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatski odgovarajte na upite na WhatsApp-u o vašem meniju i rasporedu.",
     "messenger_instagram_replies": "Isto kao automatski odgovori na WhatsApp-u, ali za upite na Messengeru i Instagramu.",
     "sms_order_alerts": "Automatski pošaljite kupcima SMS kada im je porudžbina spremna.",
-    "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama lojalnosti — pečati za lojalnost se sakupljaju, a nagrade iskorišćavaju automatski.",
-    "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu porudžbinu."
+    "loyalty_stamp_cards": "Digitalna kartica lojalnosti za vaše kupce. Jedan pečat po poseti, nagrada koju sami birate, bez aplikacije i naloga.",
+    "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu porudžbinu.",
+    "sales_forecasts": "Pogledajte koliko porudžbina i koja jela da očekujete na sledećim pijacama, na osnovu ranijih porudžbina na istoj lokaciji i istog dana u nedelji.",
+    "accounting_files_sage": "Preuzmite dnevnu prodaju u formatu za uvoz vašeg knjigovodstvenog softvera.",
+    "accounting_files": "Preuzmite dnevnu prodaju u formatu za uvoz vašeg knjigovodstvenog softvera.",
+    "accounting_connection": "Vaša dnevna prodaja se svakog jutra automatski šalje u Xero ili QuickBooks.",
+    "google_review_requests": "Automatska poruka e-pošte posle preuzimanja moli kupce da vas ocene na Google-u. Svaki kupac dobija molbu najviše jednom u 60 dana."
   },
   "metaTitle": "Paketi i funkcije uporedo — HatchGrab {country}"
 }

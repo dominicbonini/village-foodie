@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Sistem za prednaročila za food truck",
     "onlineOrdering": "Spletno naročanje za food trucke",
-    "kds": "Kuhinjski zaslon (KDS) za food trucke"
+    "kds": "Kuhinjski zaslon (KDS) za food trucke",
+    "loyalty": "Kartice zvestobe za food trucke"
   },
   "links": {
     "preOrder": "prednaročila in osebni prevzem",
     "onlineOrdering": "lastna stran za spletno naročanje",
-    "kds": "kuhinjski zaslon (KDS)"
+    "kds": "kuhinjski zaslon (KDS)",
+    "loyalty": "kartice zvestobe"
   },
   "pricing": {
     "noMonthly": "Brez mesečne naročnine v paketu {plan} ({fee} na spletna naročila).",
@@ -80,5 +82,29 @@
       "terminal": "Za plačila na mestu obdržite svoj plačilni terminal: HatchGrab ni blagajna"
     },
     "cta": "Naložite fotografijo svojega jedilnika in v manj kot 60 sekundah si oglejte svoj kuhinjski zaslon."
+  },
+  "loyalty": {
+    "intro": "Dajte stalnim kupcem razlog, da se vrnejo. Digitalna kartica zvestobe, ki se polni sama: kupci ob vsakem obisku zberejo žig in prejmejo nagrado po vaši izbiri, brez aplikacije, računa ali papirnate kartice.",
+    "howTitle": "Kako deluje",
+    "how": {
+      "switchOn": "Vklopite kartico zvestobe in izberite nagrado, na primer brezplačno jed ali popust.",
+      "order": "Kupci naročajo kot običajno s svojim e-poštnim naslovom. Ob prevzemu prejmejo en žig na obisk.",
+      "full": "Ko je kartica polna, jih nagrada čaka ob naslednjem naročilu.",
+      "walkUp": "Tudi kupci na mestu zbirajo žige, ko naročilu dodate njihov e-poštni naslov ali telefonsko številko."
+    },
+    "controlTitle": "Kaj nastavite",
+    "control": {
+      "stamps": "Koliko žigov je potrebnih za nagrado",
+      "reward": "Nagrada: brezplačna jed ali popust",
+      "lasts": "Kako dolgo nagrada velja",
+      "logo": "Žigi z vašim logotipom"
+    },
+    "builtTitle": "Narejeno za food trucke",
+    "built": {
+      "automatic": "Ob okencu nič dodatnega: žigi se dodajo samodejno",
+      "everywhere": "Deluje na vsakem prodajnem mestu, tržnici in festivalu, kjer prodajate",
+      "kitchen": "Brezplačne jedi so vidne na kuhinjskem zaslonu, zato nič ne uide",
+      "dashboard": "Kartico kateregakoli kupca si oglejte in popravite na nadzorni plošči"
+    }
   }
 }

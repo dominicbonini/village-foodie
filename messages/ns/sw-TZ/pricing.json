@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Majibu ya kiotomatiki ya WhatsApp",
     "schedule_graphics": "Machapisho ya mitandao ya kijamii — ratiba yako ya Facebook na Instagram — tayari kuchapishwa",
-    "event_types": "Aina maalum za matukio na bei"
+    "event_types": "Aina maalum za matukio na bei",
+    "loyalty": "Kadi za uaminifu",
+    "forecasting": "Makadirio ya mauzo na orodha za maandalizi",
+    "accounting_connection": "Muunganisho wa Xero na QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Oda za mtandaoni bila kikomo, ada ya HatchGrab 0%",

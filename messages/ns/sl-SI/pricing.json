@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Samodejni odgovori v WhatsAppu",
     "schedule_graphics": "Objave za družbena omrežja — vaš urnik za Facebook in Instagram — pripravljene za objavo",
-    "event_types": "Tipi dogodkov in cene po meri"
+    "event_types": "Tipi dogodkov in cene po meri",
+    "loyalty": "Kartice zvestobe",
+    "forecasting": "Napovedi prodaje in seznami priprave",
+    "accounting_connection": "Povezava z Xero in QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Neomejeno spletnih naročil, 0 % provizije HatchGrab",

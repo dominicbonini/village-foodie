@@ -60,7 +60,8 @@
     "printing": "Prentað eldhúsmiða úr iPad- og Android-öppunum",
     "whatsappGraphics": "Notað sjálfvirk svör á WhatsApp og dagskrármyndir fyrir samfélagsmiðla",
     "whatsapp": "Notað sjálfvirk svör á WhatsApp",
-    "graphics": "Notað dagskrármyndir fyrir samfélagsmiðla"
+    "graphics": "Notað dagskrármyndir fyrir samfélagsmiðla",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Hvaða leið er ódýrust: {bands}.",

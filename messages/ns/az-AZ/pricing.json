@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp-da avtomatik cavablar",
     "schedule_graphics": "Sosial media postları — Facebook və Instagram üçün cədvəliniz — paylaşmağa hazır",
-    "event_types": "Fərdi tədbir növləri və qiymətlər"
+    "event_types": "Fərdi tədbir növləri və qiymətlər",
+    "loyalty": "Loyallıq kartları",
+    "forecasting": "Satış proqnozları və hazırlıq siyahıları",
+    "accounting_connection": "Xero və QuickBooks ilə inteqrasiya"
   },
   "money": {
     "unlimitedOrders": "Limitsiz onlayn sifariş, 0% HatchGrab haqqı",

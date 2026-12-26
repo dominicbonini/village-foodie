@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "Food truck išankstinių užsakymų sistema",
     "onlineOrdering": "Food truck užsakymai internetu",
-    "kds": "Food truck virtuvės ekranas (KDS)"
+    "kds": "Food truck virtuvės ekranas (KDS)",
+    "loyalty": "Food truck lojalumo kortelės"
   },
   "links": {
     "preOrder": "išankstiniai užsakymai ir atsiėmimas",
     "onlineOrdering": "savas užsakymų internetu puslapis",
-    "kds": "virtuvės ekranas (KDS)"
+    "kds": "virtuvės ekranas (KDS)",
+    "loyalty": "lojalumo kortelės"
   },
   "pricing": {
     "noMonthly": "Plane {plan} nėra mėnesinio mokesčio ({fee} nuo užsakymų internetu).",
@@ -80,5 +82,29 @@
       "terminal": "Mokėjimams vietoje naudokite savo mokėjimo terminalą: HatchGrab nėra kasa"
     },
     "cta": "Įkelkite savo meniu nuotrauką ir greičiau nei per 60 sekundžių pamatysite savo virtuvės ekraną."
+  },
+  "loyalty": {
+    "intro": "Suteikite nuolatiniams klientams priežastį sugrįžti. Skaitmeninė lojalumo kortelė, kuri pildosi pati: klientai už kiekvieną apsilankymą gauna antspaudą ir užsidirba jūsų pasirinktą dovaną – be programėlės, paskyros ar popierinės kortelės.",
+    "howTitle": "Kaip tai veikia",
+    "how": {
+      "switchOn": "Įjunkite lojalumo kortelę ir pasirinkite dovaną, pavyzdžiui, nemokamą patiekalą ar nuolaidą.",
+      "order": "Klientai užsisako kaip įprastai, nurodydami savo el. paštą. Atsiimdami užsakymą jie gauna vieną antspaudą už apsilankymą.",
+      "full": "Kai kortelė pilna, kitą kartą užsisakant dovana laukia apmokėjimo metu.",
+      "walkUp": "Klientai, užsisakantys vietoje, taip pat renka antspaudus, kai prie užsakymo pridedate jų el. paštą ar telefono numerį."
+    },
+    "controlTitle": "Ką valdote jūs",
+    "control": {
+      "stamps": "Kiek antspaudų reikia dovanai",
+      "reward": "Dovana: nemokamas patiekalas ar nuolaida",
+      "lasts": "Kiek laiko galioja dovana",
+      "logo": "Antspaudai su jūsų logotipu"
+    },
+    "builtTitle": "Sukurta food truck verslui",
+    "built": {
+      "automatic": "Prie langelio nieko papildomai daryti nereikia: antspaudai pridedami automatiškai",
+      "everywhere": "Veikia kiekvienoje prekybos vietoje, turguje ir festivalyje, kur prekiaujate",
+      "kitchen": "Nemokami patiekalai rodomi virtuvės ekrane, todėl niekas nepraleidžiama",
+      "dashboard": "Bet kurio kliento kortelę matykite ir taisykite savo valdymo skydelyje"
+    }
   }
 }

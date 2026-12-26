@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automātiskās atbildes uz WhatsApp jautājumiem par jūsu ēdienkarti un grafiku.",
     "messenger_instagram_replies": "Tāpat kā WhatsApp automātiskās atbildes, tikai jautājumiem Messenger un Instagram.",
     "sms_order_alerts": "Automātiski nosūtiet klientiem īsziņu, kad viņu pasūtījums ir gatavs.",
-    "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām lojalitātes kartēm — lojalitātes zīmogi tiek krāti un balvas izmantotas automātiski.",
-    "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs."
+    "loyalty_stamp_cards": "Digitāla lojalitātes karte jūsu klientiem. Viens zīmogs par apmeklējumu, jūsu izvēlēta balva, un nav vajadzīga ne lietotne, ne konts.",
+    "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs.",
+    "sales_forecasts": "Redziet, cik pasūtījumu un kādus ēdienus gaidīt nākamajos tirgos, aprēķināts pēc jūsu iepriekšējiem pasūtījumiem tajā pašā tirdzniecības vietā un tajā pašā nedēļas dienā.",
+    "accounting_files_sage": "Lejupielādējiet dienas pārdošanas datus savas grāmatvedības programmas importa formātā.",
+    "accounting_files": "Lejupielādējiet dienas pārdošanas datus savas grāmatvedības programmas importa formātā.",
+    "accounting_connection": "Jūsu dienas pārdošanas dati katru rītu automātiski tiek nosūtīti uz Xero vai QuickBooks.",
+    "google_review_requests": "Pēc pasūtījuma saņemšanas automātisks e-pasts aicina klientus novērtēt jūs Google. Katram klientam to lūdz ne biežāk kā reizi 60 dienās."
   },
   "metaTitle": "Plānu un funkciju salīdzinājums — HatchGrab {country}"
 }

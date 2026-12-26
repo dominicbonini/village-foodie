@@ -60,7 +60,8 @@
     "printing": "Udskrive køkkenbonner fra apps til iPad og Android",
     "whatsappGraphics": "Bruge automatiske svar på WhatsApp og kalendergrafik til sociale medier",
     "whatsapp": "Bruge automatiske svar på WhatsApp",
-    "graphics": "Bruge kalendergrafik til sociale medier"
+    "graphics": "Bruge kalendergrafik til sociale medier",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Billigste abonnement: {bands}.",

@@ -100,10 +100,25 @@
       "name": "Kliendiekraan"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitaalsed püsikliendikaardid"
+      "name": "Püsikliendikaardid"
     },
     "delivery": {
       "name": "Kojuveo tellimused"
+    },
+    "sales_forecasts": {
+      "name": "Müügiprognoosid ja ettevalmistusnimekirjad"
+    },
+    "accounting_files_sage": {
+      "name": "Raamatupidamisfailid Xero, QuickBooksi ja Sage’i jaoks"
+    },
+    "accounting_files": {
+      "name": "Raamatupidamisfailid Xero ja QuickBooksi jaoks"
+    },
+    "accounting_connection": {
+      "name": "Xero ja QuickBooksi ühendus"
+    },
+    "google_review_requests": {
+      "name": "Google’i arvustuste palved"
     }
   },
   "cardRegionOnline": "tavalised {region}",

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp automatiniai atsakymai",
     "schedule_graphics": "Socialinių tinklų įrašai – jūsų Facebook ir Instagram tvarkaraštis – paruošti skelbti",
-    "event_types": "Savi renginių tipai ir kainos"
+    "event_types": "Savi renginių tipai ir kainos",
+    "loyalty": "Lojalumo kortelės",
+    "forecasting": "Pardavimų prognozės ir paruošimo sąrašai",
+    "accounting_connection": "Sujungimas su Xero ir QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Neriboti užsakymai internetu, 0 % HatchGrab komisinių",

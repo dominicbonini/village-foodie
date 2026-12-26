@@ -100,10 +100,25 @@
       "name": "Ecran pentru clienți"
     },
     "loyalty_stamp_cards": {
-      "name": "Carduri digitale de fidelitate"
+      "name": "Carduri de fidelitate"
     },
     "delivery": {
       "name": "Comenzi cu livrare"
+    },
+    "sales_forecasts": {
+      "name": "Prognoze de vânzări și liste de pregătire"
+    },
+    "accounting_files_sage": {
+      "name": "Fișiere contabile pentru Xero, QuickBooks și Sage"
+    },
+    "accounting_files": {
+      "name": "Fișiere contabile pentru Xero și QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Conexiune cu Xero și QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Solicitări de recenzii Google"
     }
   },
   "cardRegionOnline": "{region} (standard)",

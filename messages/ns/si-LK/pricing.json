@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "WhatsApp ස්වයංක්‍රීය පිළිතුරු",
     "schedule_graphics": "සමාජ මාධ්‍ය පළ කිරීම් — ඔබේ Facebook සහ Instagram කාලසටහන — පළ කිරීමට සූදානම්",
-    "event_types": "අභිරුචි සිදුවීම් වර්ග සහ මිල ගණන්"
+    "event_types": "අභිරුචි සිදුවීම් වර්ග සහ මිල ගණන්",
+    "loyalty": "ලෝයල්ටි කාඩ්පත්",
+    "forecasting": "විකුණුම් පුරෝකථන සහ සූදානම් කිරීමේ ලැයිස්තු",
+    "accounting_connection": "Xero සහ QuickBooks සම්බන්ධතාවය"
   },
   "money": {
     "unlimitedOrders": "අසීමිත ඔන්ලයින් ඇණවුම්, HatchGrab ගාස්තුව 0%",

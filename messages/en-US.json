@@ -970,7 +970,9 @@
       "messenger_instagram_replies": "Same as WhatsApp auto-replies, for Messenger and Instagram inquiries.",
       "tap_to_pay": "Take card payments on a supported phone, so you don’t need a separate card reader.",
       "documents_reminders": "Save your certificates in one place, such as food hygiene, insurance and gas safety. We remind you before anything expires, and you can send them to an event or market organizer in one tap.",
-      "profit_per_event": "Add what each dish costs you and see what you actually made at every event, not just your sales."
+      "profit_per_event": "Add what each dish costs you and see what you actually made at every event, not just your sales.",
+      "sales_forecasts": "See how many orders and which dishes to expect at your next markets, worked out from your past orders at the same spot and on the same day of the week.",
+      "google_review_requests": "An automatic email after pickup asks customers to review you on Google. Each customer is asked at most once every 60 days."
     }
   },
   "planPrompt": {
@@ -1096,8 +1098,12 @@
       "devicesLine": "Phone, tablet, laptop or card reader"
     },
     "more": {
-      "profitText": "See what you made at each spot. Reports ready for your accountant.",
-      "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organizers in one tap."
+      "profitText": "See what you made at each spot and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+      "certificatesText": "Keep your certificates in one place. Get reminders before they expire, and send them to festival organizers in one tap.",
+      "profitTextNoSage": "See what you made at each spot and what to prep for the next. Sales files ready for Xero or QuickBooks.",
+      "profitTextSent": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically, or files for Sage.",
+      "profitTextSentNoSage": "See what you made at each spot and what to prep for the next. Sales sent to Xero or QuickBooks automatically.",
+      "reviewsText": "Customers are asked for a Google review automatically after they pick up."
     },
     "ordering": {
       "photoAlt": "Customers lining up at a food truck’s serving window",
@@ -1170,6 +1176,15 @@
     "kds": {
       "busy": {
         "terminal": "Keep your existing card terminal for walk-up payments: HatchGrab isn’t a POS"
+      }
+    },
+    "loyalty": {
+      "built": {
+        "everywhere": "Works at every spot, market and festival you trade at",
+        "automatic": "Nothing extra to do at the window: stamps are added automatically"
+      },
+      "how": {
+        "order": "Customers order with their email as usual. They get one stamp per visit when they pick up."
       }
     }
   },

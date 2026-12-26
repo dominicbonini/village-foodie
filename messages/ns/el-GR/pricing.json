@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Αυτόματες απαντήσεις στο WhatsApp",
     "schedule_graphics": "Αναρτήσεις στα social media — το πρόγραμμά σας για Facebook και Instagram — έτοιμες για δημοσίευση",
-    "event_types": "Προσαρμοσμένοι τύποι εκδηλώσεων & τιμές"
+    "event_types": "Προσαρμοσμένοι τύποι εκδηλώσεων & τιμές",
+    "loyalty": "Κάρτες πιστότητας",
+    "forecasting": "Προβλέψεις πωλήσεων & λίστες προετοιμασίας",
+    "accounting_connection": "Σύνδεση με Xero & QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Απεριόριστες online παραγγελίες, 0% προμήθεια HatchGrab",

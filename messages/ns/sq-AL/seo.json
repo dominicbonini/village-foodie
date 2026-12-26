@@ -44,5 +44,9 @@
     "titleNoCountry": "Ekran kuzhine (KDS) për food truck | HatchGrab",
     "description": "Ekran kuzhine për food truck: porosi paraprake online dhe porosi në vend, në shfletues ose në aplikacionet për iPad dhe Android. Provojeni falas.",
     "descriptionWeb": "Ekran kuzhine për food truck: porosi paraprake online dhe porosi në vend, në çdo shfletues interneti. Provojeni falas."
+  },
+  "loyalty": {
+    "title": "Kartat e besnikërisë për food truck | HatchGrab",
+    "description": "Kartë digjitale besnikërie për food truck-un. Klientët mbledhin vula me email ose numër telefoni dhe fitojnë shpërblimin që zgjidhni ju. Pa aplikacion."
   }
 }

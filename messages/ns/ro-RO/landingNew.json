@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Tot ce vă mai trebuie",
     "heading": "<o>Mai mult decât</o> comenzi online.",
-    "line": "Stoc, evenimente, personal și acte, totul într-un singur loc.",
+    "line": "Fidelizare, prognoze, contabilitate, stoc și acte, totul într-un singur loc.",
     "stockTitle": "Gestionarea stocului",
     "stockText": "Setați o cantitate. Când un preparat se epuizează, clienții nu îl mai pot comanda.",
     "dealsTitle": "Combo-uri și extra",
@@ -134,14 +134,18 @@
     "eventsText": "Setați-vă propriile prețuri pentru festivaluri. Evenimentele private primesc propriul link de comandă și cod QR.",
     "printingTitle": "Tipărirea bonurilor",
     "printingText": "Tipăriți comenzile pe propria imprimantă Bluetooth sau cu fir.",
-    "staffText": "Fiecare are propriul cont. Toate ecranele rămân sincronizate.",
-    "profitTitle": "Profit și rapoarte",
-    "profitText": "Vedeți cât ați câștigat în fiecare locație. Rapoarte gata pentru contabil.",
-    "importsTitle": "Import automat al programului",
-    "importsText": "Aveți datele pe site? Le găsim și le importăm, ca să nu le scrieți de două ori. Dumneavoastră doar confirmați.",
+    "profitTitle": "Profit, prognoze și contabilitate",
+    "profitText": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Fișiere de vânzări gata pentru Xero, QuickBooks sau Sage.",
     "certificatesTitle": "Certificate și mementouri",
     "certificatesText": "Păstrați-vă certificatele într-un singur loc. Primiți un memento înainte să expire și le trimiteți organizatorilor de festivaluri dintr-o atingere.",
-    "link": "Explorați toate funcțiile →"
+    "link": "Explorați toate funcțiile →",
+    "loyaltyTitle": "Carduri de fidelitate",
+    "loyaltyText": "Clienții primesc o ștampilă la fiecare vizită și câștigă o recompensă. Fără aplicație sau carduri de hârtie.",
+    "reviewsTitle": "Recenzii Google",
+    "reviewsText": "După ridicarea comenzii, clienților li se cere automat o recenzie pe Google.",
+    "profitTextNoSage": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Fișiere de vânzări gata pentru Xero sau QuickBooks.",
+    "profitTextSent": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Vânzări trimise automat în Xero sau QuickBooks, ori fișiere pentru Sage.",
+    "profitTextSentNoSage": "Vedeți cât ați câștigat în fiecare locație și ce să pregătiți pentru următoarea. Vânzări trimise automat în Xero sau QuickBooks."
   },
   "features": {
     "trialNote": "🎁 Perioada de probă gratuită de {months, plural, one {# lună} few {# luni} other {# de luni}} include totul.",

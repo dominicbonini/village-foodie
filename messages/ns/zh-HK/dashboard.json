@@ -460,13 +460,13 @@
     "hRemoved": "已扣印花 · 由 {name} 操作",
     "hPhoneOther": "此電話號碼亦用於另一張卡",
     "dashboardActor": "訂單控制台",
-    "lineNew": "✓ 新會員獎賞卡 · 取餐時獲得第一個印花",
-    "lineFound": "✓ 已找到會員獎賞卡 · {n}/{target} · 取餐時加印花",
-    "lineReady": "✓ 已找到會員獎賞卡 · 🎁 {reward} 已準備好",
+    "lineNew": "✓ 新獎賞卡 · 取餐時獲得第一個印花",
+    "lineFound": "✓ 已找到獎賞卡 · {n}/{target} · 取餐時加印花",
+    "lineReady": "✓ 已找到獎賞卡 · 🎁 {reward} 已準備好",
     "lineAdded": "✓ 已加入 {reward}",
-    "lineAlready": "✓ 已找到會員獎賞卡 · 今次光顧已獲得印花",
+    "lineAlready": "✓ 已找到獎賞卡 · 今次光顧已獲得印花",
     "useIt": "使用",
     "undo": "復原",
-    "openCustomer": "開啟此顧客的會員獎賞卡"
+    "openCustomer": "開啟此顧客的獎賞卡"
   }
 }

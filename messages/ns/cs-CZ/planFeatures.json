@@ -100,10 +100,25 @@
       "name": "Displej pro zákazníky"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitální věrnostní karty"
+      "name": "Věrnostní karty"
     },
     "delivery": {
       "name": "Objednávky s doručením"
+    },
+    "sales_forecasts": {
+      "name": "Prognózy prodeje a seznamy přípravy"
+    },
+    "accounting_files_sage": {
+      "name": "Účetní soubory pro Xero, QuickBooks a Sage"
+    },
+    "accounting_files": {
+      "name": "Účetní soubory pro Xero a QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Propojení s Xero a QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Žádosti o recenze Google"
     }
   },
   "cardRegionOnline": "standardní {region}",

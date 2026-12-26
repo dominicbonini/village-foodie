@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Pemesanan online",
     "kds": "Layar dapur (KDS)",
     "productInfo": "Informasi produk",
-    "guides": "Panduan"
+    "guides": "Panduan",
+    "loyalty": "Kartu loyalitas"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Layar untuk pelanggan"
       },
       "loyalty_stamp_cards": {
-        "name": "Kartu loyalitas digital"
+        "name": "Kartu loyalitas"
       },
       "delivery": {
         "name": "Pesanan antar"
+      },
+      "sales_forecasts": {
+        "name": "Prakiraan penjualan & daftar persiapan"
+      },
+      "accounting_files_sage": {
+        "name": "File akuntansi untuk Xero, QuickBooks, dan Sage"
+      },
+      "accounting_files": {
+        "name": "File akuntansi untuk Xero dan QuickBooks"
+      },
+      "accounting_connection": {
+        "name": "Koneksi Xero & QuickBooks"
+      },
+      "google_review_requests": {
+        "name": "Permintaan ulasan Google"
       }
     },
     "cardRegionOnline": "{region} standar",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Kartu loyalitas",
         "many": "no"
+      },
+      "forecasting": {
+        "name": "Prakiraan penjualan"
+      },
+      "accounting_connection": {
+        "name": "Koneksi Xero & QuickBooks"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "Balasan otomatis WhatsApp",
       "schedule_graphics": "Postingan media sosial — jadwal Facebook dan Instagram Anda — siap diposting",
-      "event_types": "Jenis acara & harga khusus"
+      "event_types": "Jenis acara & harga khusus",
+      "loyalty": "Kartu loyalitas",
+      "forecasting": "Prakiraan penjualan & daftar persiapan",
+      "accounting_connection": "Koneksi Xero & QuickBooks"
     },
     "money": {
       "unlimitedOrders": "Pesanan online tanpa batas, biaya HatchGrab 0%",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Balasan otomatis WhatsApp untuk pertanyaan tentang menu dan jadwal Anda.",
       "messenger_instagram_replies": "Sama seperti balasan otomatis WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
       "sms_order_alerts": "Kirim SMS otomatis ke pelanggan saat pesanan mereka siap.",
-      "loyalty_stamp_cards": "Beri hadiah pelanggan setia dengan kartu loyalitas digital — stempel loyalitas dikumpulkan dan hadiah ditukar secara otomatis.",
-      "delivery": "Antar pesanan ke pelanggan di sekitar. Anda yang menentukan jarak, biaya pengantaran, dan minimal pesanan."
+      "loyalty_stamp_cards": "Kartu loyalitas digital untuk pelanggan Anda. Satu stempel per kunjungan, hadiah pilihan Anda, tanpa perlu aplikasi atau akun.",
+      "delivery": "Antar pesanan ke pelanggan di sekitar. Anda yang menentukan jarak, biaya pengantaran, dan minimal pesanan.",
+      "sales_forecasts": "Lihat berapa banyak pesanan dan menu apa saja yang bisa diharapkan di pasar berikutnya, dihitung dari pesanan Anda sebelumnya di lokasi jualan yang sama dan pada hari yang sama dalam seminggu.",
+      "accounting_files_sage": "Unduh penjualan harian Anda dalam format impor milik software akuntansi Anda.",
+      "accounting_files": "Unduh penjualan harian Anda dalam format impor milik software akuntansi Anda.",
+      "accounting_connection": "Penjualan harian Anda dikirim otomatis ke Xero atau QuickBooks setiap pagi.",
+      "google_review_requests": "Email otomatis setelah pengambilan pesanan meminta pelanggan memberi ulasan untuk Anda di Google. Setiap pelanggan diminta paling banyak sekali setiap 60 hari."
     },
     "metaTitle": "Perbandingan paket & fitur — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Semua kebutuhan lainnya",
       "heading": "<o>Lebih dari</o> sekadar pemesanan online.",
-      "line": "Stok, acara, staf, dan dokumen, semuanya di satu tempat.",
+      "line": "Loyalitas, prakiraan, akuntansi, stok, dan dokumen, semuanya di satu tempat.",
       "stockTitle": "Kontrol stok",
       "stockText": "Atur jumlahnya. Begitu hidangan habis, pelanggan tidak bisa memesannya.",
       "dealsTitle": "Paket & tambahan",
@@ -8319,14 +8349,18 @@
       "eventsText": "Atur harga sendiri untuk festival. Beri acara pribadi link pemesanan dan kode QR sendiri.",
       "printingTitle": "Cetak tiket dapur",
       "printingText": "Cetak pesanan ke printer Bluetooth atau printer kabel milik Anda.",
-      "staffText": "Setiap orang punya login sendiri. Semua layar selalu sinkron.",
-      "profitTitle": "Keuntungan & laporan",
-      "profitText": "Lihat hasil Anda di setiap lokasi jualan. Laporan siap untuk akuntan Anda.",
-      "importsTitle": "Impor jadwal otomatis",
-      "importsText": "Tanggal ada di situs web Anda? Kami temukan dan impor, jadi Anda tak perlu mengetik dua kali. Anda tinggal menyetujui.",
+      "profitTitle": "Keuntungan, prakiraan & akuntansi",
+      "profitText": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. File penjualan siap untuk Xero, QuickBooks, atau Sage.",
       "certificatesTitle": "Sertifikat & pengingat",
       "certificatesText": "Simpan sertifikat Anda di satu tempat. Dapatkan pengingat sebelum masa berlakunya habis, dan kirim ke penyelenggara festival dengan sekali ketuk.",
-      "link": "Lihat semua fitur →"
+      "link": "Lihat semua fitur →",
+      "loyaltyTitle": "Kartu loyalitas",
+      "loyaltyText": "Pelanggan mengumpulkan stempel di setiap kunjungan dan mendapat hadiah. Tanpa aplikasi atau kartu kertas.",
+      "reviewsTitle": "Ulasan Google",
+      "reviewsText": "Setelah mengambil pesanan, pelanggan otomatis diminta memberi ulasan Google.",
+      "profitTextNoSage": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. File penjualan siap untuk Xero atau QuickBooks.",
+      "profitTextSent": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. Penjualan otomatis dikirim ke Xero atau QuickBooks, atau berupa file untuk Sage.",
+      "profitTextSentNoSage": "Lihat hasil Anda di setiap lokasi jualan dan apa yang perlu disiapkan untuk berikutnya. Penjualan otomatis dikirim ke Xero atau QuickBooks."
     },
     "features": {
       "trialNote": "{months, plural, other {🎁 Masa coba gratis # bulan sudah mencakup semua fitur.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Layar Dapur (KDS) untuk Food Truck | HatchGrab",
       "description": "Satu layar dapur untuk pre-order online dan pesanan di tempat, di browser atau aplikasi iPad dan Android. Dibuat untuk food truck. Coba gratis.",
       "descriptionWeb": "Satu layar dapur untuk pre-order online dan pesanan di tempat, di browser web apa pun. Dibuat untuk food truck. Coba gratis."
+    },
+    "loyalty": {
+      "title": "Kartu Loyalitas untuk Food Truck | HatchGrab",
+      "description": "Kartu loyalitas digital untuk food truck. Pelanggan kumpulkan stempel via email atau ponsel dan dapat hadiah pilihan Anda. Tanpa aplikasi atau kertas."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Mencetak tiket dapur dari aplikasi iPad dan Android",
       "whatsappGraphics": "Memakai balasan otomatis WhatsApp dan grafis jadwal untuk media sosial",
       "whatsapp": "Memakai balasan otomatis WhatsApp",
-      "graphics": "Memakai grafis jadwal untuk media sosial"
+      "graphics": "Memakai grafis jadwal untuk media sosial",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Paket paling hemat: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Sistem pre-order food truck",
       "onlineOrdering": "Pemesanan online untuk food truck",
-      "kds": "Kitchen display system untuk food truck"
+      "kds": "Kitchen display system untuk food truck",
+      "loyalty": "Kartu loyalitas untuk food truck"
     },
     "links": {
       "preOrder": "pre-order dan pesan ambil sendiri",
       "onlineOrdering": "halaman pemesanan online milik Anda sendiri",
-      "kds": "kitchen display system (layar dapur)"
+      "kds": "kitchen display system (layar dapur)",
+      "loyalty": "kartu loyalitas"
     },
     "pricing": {
       "noMonthly": "Tanpa biaya bulanan di paket {plan} ({fee} untuk pesanan online).",
@@ -8742,6 +8783,30 @@
         "terminal": "Tetap pakai mesin EDC Anda untuk pembayaran di tempat: HatchGrab bukan aplikasi kasir"
       },
       "cta": "Unggah foto menu Anda dan lihat layar dapur Anda dalam waktu kurang dari 60 detik."
+    },
+    "loyalty": {
+      "intro": "Beri pelanggan setia alasan untuk kembali. Kartu loyalitas digital yang terisi sendiri: pelanggan mengumpulkan stempel di setiap kunjungan dan mendapat hadiah pilihan Anda, tanpa aplikasi, akun, atau kartu kertas.",
+      "howTitle": "Cara kerjanya",
+      "how": {
+        "switchOn": "Aktifkan kartu loyalitas dan pilih hadiahnya, misalnya menu gratis atau potongan harga.",
+        "order": "Pelanggan memesan dengan email seperti biasa. Mereka mendapat satu stempel per kunjungan saat mengambil pesanan.",
+        "full": "Saat kartu penuh, hadiahnya sudah menunggu saat checkout di pesanan berikutnya.",
+        "walkUp": "Pelanggan yang memesan langsung di tempat juga mengumpulkan stempel saat Anda menambahkan email atau nomor telepon mereka ke pesanan."
+      },
+      "controlTitle": "Yang Anda atur",
+      "control": {
+        "stamps": "Jumlah stempel untuk satu hadiah",
+        "reward": "Hadiahnya: menu gratis atau potongan harga",
+        "lasts": "Masa berlaku hadiah",
+        "logo": "Stempel dengan logo Anda sendiri"
+      },
+      "builtTitle": "Dibuat untuk food truck",
+      "built": {
+        "automatic": "Tidak ada kerja tambahan di truk: stempel ditambahkan otomatis",
+        "everywhere": "Berfungsi di setiap lokasi jualan, pasar, dan festival tempat Anda berjualan",
+        "kitchen": "Menu gratis muncul di layar dapur Anda, jadi tidak ada yang terlewat",
+        "dashboard": "Lihat dan perbaiki kartu pelanggan mana pun dari dasbor Anda"
+      }
     }
   },
   "regularPitches": {

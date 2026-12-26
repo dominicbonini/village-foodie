@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Onlayn sifariş",
     "kds": "Mətbəx ekranı (KDS)",
     "productInfo": "Məhsul haqqında məlumat",
-    "guides": "Bələdçilər"
+    "guides": "Bələdçilər",
+    "loyalty": "Loyallıq kartları"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Müştəri ekranı"
       },
       "loyalty_stamp_cards": {
-        "name": "Rəqəmsal loyallıq kartları"
+        "name": "Loyallıq kartları"
       },
       "delivery": {
         "name": "Çatdırılma sifarişləri"
+      },
+      "sales_forecasts": {
+        "name": "Satış proqnozları və hazırlıq siyahıları"
+      },
+      "accounting_files_sage": {
+        "name": "Xero, QuickBooks və Sage üçün mühasibat faylları"
+      },
+      "accounting_files": {
+        "name": "Xero və QuickBooks üçün mühasibat faylları"
+      },
+      "accounting_connection": {
+        "name": "Xero və QuickBooks ilə inteqrasiya"
+      },
+      "google_review_requests": {
+        "name": "Google rəy sorğuları"
       }
     },
     "cardRegionOnline": "standart {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Loyallıq kartları",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Satış proqnozları"
+      },
+      "accounting_connection": {
+        "name": "Xero və QuickBooks ilə inteqrasiya"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp-da avtomatik cavablar",
       "schedule_graphics": "Sosial media postları — Facebook və Instagram üçün cədvəliniz — paylaşmağa hazır",
-      "event_types": "Fərdi tədbir növləri və qiymətlər"
+      "event_types": "Fərdi tədbir növləri və qiymətlər",
+      "loyalty": "Loyallıq kartları",
+      "forecasting": "Satış proqnozları və hazırlıq siyahıları",
+      "accounting_connection": "Xero və QuickBooks ilə inteqrasiya"
     },
     "money": {
       "unlimitedOrders": "Limitsiz onlayn sifariş, 0% HatchGrab haqqı",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Menyunuz və cədvəlinizlə bağlı WhatsApp sorğularına avtomatik cavab verin.",
       "messenger_instagram_replies": "WhatsApp-da avtomatik cavablar kimi, Messenger və Instagram sorğuları üçün.",
       "sms_order_alerts": "Sifariş hazır olanda müştərilərə avtomatik SMS göndərin.",
-      "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal loyallıq kartları ilə mükafatlandırın — loyallıq möhürləri avtomatik toplanır, mükafatlar avtomatik istifadə olunur.",
-      "delivery": "Yaxınlıqdakı müştərilərə çatdırın. Çatdırılma məsafəsini, çatdırılma haqqını və minimum sifarişi siz seçirsiniz."
+      "loyalty_stamp_cards": "Müştəriləriniz üçün rəqəmsal loyallıq kartı. Hər ziyarətə bir möhür, seçdiyiniz mükafat — tətbiq və ya hesab tələb olunmur.",
+      "delivery": "Yaxınlıqdakı müştərilərə çatdırın. Çatdırılma məsafəsini, çatdırılma haqqını və minimum sifarişi siz seçirsiniz.",
+      "sales_forecasts": "Növbəti bazarlarda neçə sifariş və hansı yeməkləri gözləyəcəyinizi görün — eyni ticarət yerində və həftənin eyni günündəki keçmiş sifarişlərinizə əsasən hesablanır.",
+      "accounting_files_sage": "Gündəlik satışlarınızı mühasibat proqramınızın öz idxal formatında yükləyin.",
+      "accounting_files": "Gündəlik satışlarınızı mühasibat proqramınızın öz idxal formatında yükləyin.",
+      "accounting_connection": "Gündəlik satışlarınız hər səhər avtomatik olaraq Xero və ya QuickBooks-a göndərilir.",
+      "google_review_requests": "Sifariş götürüldükdən sonra avtomatik e-poçt müştərilərdən sizin haqqınızda Google-da rəy yazmağı xahiş edir. Hər müştəriyə ən çoxu 60 gündə bir dəfə müraciət olunur."
     },
     "metaTitle": "Planlar və funksiyaların müqayisəsi — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Lazım olan digər hər şey",
       "heading": "Sadəcə onlayn sifarişdən <o>daha çox.</o>",
-      "line": "Stok, tədbirlər, işçilər və sənədlər — hamısı bir yerdə.",
+      "line": "Loyallıq, proqnozlar, mühasibat, stok və sənədlər — hamısı bir yerdə.",
       "stockTitle": "Stok nəzarəti",
       "stockText": "Sayı təyin edin. Yemək satılıb qurtardıqda müştərilər onu sifariş edə bilmir.",
       "dealsTitle": "Kombo menyular və əlavələr",
@@ -8319,14 +8349,18 @@
       "eventsText": "Festivallar üçün öz qiymətlərinizi təyin edin. Özəl tədbirlərə ayrıca sifariş linki və QR kod verin.",
       "printingTitle": "Mətbəx çeklərinin çapı",
       "printingText": "Sifarişləri öz Bluetooth və ya kabelli printerinizdə çap edin.",
-      "staffText": "Hər kəsin öz girişi var. Bütün ekranlar sinxron qalır.",
-      "profitTitle": "Mənfəət və hesabatlar",
-      "profitText": "Hər ticarət yerində nə qədər qazandığınızı görün. Hesabatlar mühasibiniz üçün hazırdır.",
-      "importsTitle": "Cədvəlin avtomatik idxalı",
-      "importsText": "Tarixlər saytınızdadır? Onları tapıb idxal edirik ki, iki dəfə yazmayasınız. Siz sadəcə təsdiqləyirsiniz.",
+      "profitTitle": "Mənfəət, proqnozlar və mühasibat",
+      "profitText": "Hər ticarət yerində nə qədər qazandığınızı və növbətisi üçün nə hazırlayacağınızı görün. Satış faylları Xero, QuickBooks və ya Sage üçün hazırdır.",
       "certificatesTitle": "Sertifikatlar və xatırlatmalar",
       "certificatesText": "Sertifikatlarınızı bir yerdə saxlayın. Müddəti bitməzdən əvvəl xatırlatma alın və onları bir toxunuşla festival təşkilatçılarına göndərin.",
-      "link": "Bütün funksiyalar →"
+      "link": "Bütün funksiyalar →",
+      "loyaltyTitle": "Loyallıq kartları",
+      "loyaltyText": "Müştərilər hər ziyarətdə möhür toplayır və mükafat qazanır. Tətbiq və ya kağız kart lazım deyil.",
+      "reviewsTitle": "Google rəyləri",
+      "reviewsText": "Müştərilər sifarişi götürdükdən sonra avtomatik olaraq Google-da rəy yazmağa dəvət olunur.",
+      "profitTextNoSage": "Hər ticarət yerində nə qədər qazandığınızı və növbətisi üçün nə hazırlayacağınızı görün. Satış faylları Xero və ya QuickBooks üçün hazırdır.",
+      "profitTextSent": "Hər ticarət yerində nə qədər qazandığınızı və növbətisi üçün nə hazırlayacağınızı görün. Satışlar avtomatik olaraq Xero və ya QuickBooks-a göndərilir, Sage üçün isə fayllar hazırdır.",
+      "profitTextSentNoSage": "Hər ticarət yerində nə qədər qazandığınızı və növbətisi üçün nə hazırlayacağınızı görün. Satışlar avtomatik olaraq Xero və ya QuickBooks-a göndərilir."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.} other {🎁 # aylıq pulsuz sınaq müddətinə hər şey daxildir.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Food truck üçün mətbəx ekranı (KDS) | HatchGrab",
       "description": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — veb-brauzerdə və ya iPad və Android tətbiqlərində. Food truck üçün. Pulsuz sınayın.",
       "descriptionWeb": "Onlayn əvvəlcədən və yerində sifarişlər üçün bir mətbəx ekranı — istənilən veb-brauzerdə. Food truck üçün. Pulsuz sınayın."
+    },
+    "loyalty": {
+      "title": "Food truck üçün loyallıq kartları | HatchGrab",
+      "description": "Food truck üçün rəqəmsal loyallıq kartı. Müştərilər e-poçt və ya telefonla möhür toplayıb seçdiyiniz mükafatı qazanır. Tətbiqsiz, kağız kartsız."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "iPad və Android tətbiqlərindən mətbəx çekləri çap etmək",
       "whatsappGraphics": "WhatsApp-da avtomatik cavablardan və sosial media üçün cədvəl qrafikalarından istifadə etmək",
       "whatsapp": "WhatsApp-da avtomatik cavablardan istifadə etmək",
-      "graphics": "Sosial media üçün cədvəl qrafikalarından istifadə etmək"
+      "graphics": "Sosial media üçün cədvəl qrafikalarından istifadə etmək",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Hansı plan daha sərfəlidir: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Food truck üçün əvvəlcədən sifariş sistemi",
       "onlineOrdering": "Food truck üçün onlayn sifariş",
-      "kds": "Food truck üçün mətbəx ekranı sistemi"
+      "kds": "Food truck üçün mətbəx ekranı sistemi",
+      "loyalty": "Food truck üçün loyallıq kartları"
     },
     "links": {
       "preOrder": "əvvəlcədən sifariş və götürmə",
       "onlineOrdering": "öz onlayn sifariş səhifəniz",
-      "kds": "mətbəx ekranı sistemi"
+      "kds": "mətbəx ekranı sistemi",
+      "loyalty": "loyallıq kartları"
     },
     "pricing": {
       "noMonthly": "{plan} planında aylıq ödəniş yoxdur (onlayn sifarişlərdə {fee}).",
@@ -8742,6 +8783,30 @@
         "terminal": "Yerində ödənişlər üçün mövcud POS-terminalınızdan istifadə etməyə davam edin: HatchGrab kassa deyil"
       },
       "cta": "Menyunuzun şəklini yükləyin və mətbəx ekranınızı 60 saniyədən az vaxtda görün."
+    },
+    "loyalty": {
+      "intro": "Daimi müştərilərinizə geri qayıtmaq üçün səbəb verin. Özü dolan rəqəmsal loyallıq kartı: müştərilər hər ziyarətdə möhür toplayır və seçdiyiniz mükafatı qazanır — tətbiq, hesab və ya kağız kart olmadan.",
+      "howTitle": "Necə işləyir",
+      "how": {
+        "switchOn": "Loyallıq kartını aktivləşdirin və mükafatı seçin, məsələn, pulsuz yemək və ya endirim.",
+        "order": "Müştərilər həmişəki kimi e-poçtları ilə sifariş verir. Sifarişi götürəndə hər ziyarətə bir möhür alırlar.",
+        "full": "Kart dolanda mükafat növbəti sifariş zamanı onları gözləyir.",
+        "walkUp": "Yerində sifariş verən müştərilər də möhür toplayır — sadəcə sifarişə onların e-poçtunu və ya telefon nömrəsini əlavə edin."
+      },
+      "controlTitle": "Nələri siz təyin edirsiniz",
+      "control": {
+        "stamps": "Mükafat üçün neçə möhür lazımdır",
+        "reward": "Mükafat: pulsuz yemək və ya endirim",
+        "lasts": "Mükafatın etibarlılıq müddəti",
+        "logo": "Öz loqonuzla möhürlər"
+      },
+      "builtTitle": "Food truck üçün hazırlanıb",
+      "built": {
+        "automatic": "Pəncərədə əlavə iş yoxdur: möhürlər avtomatik əlavə olunur",
+        "everywhere": "Satış etdiyiniz hər ticarət yerində, bazarda və festivalda işləyir",
+        "kitchen": "Pulsuz yeməklər mətbəx ekranında görünür, heç nə unudulmur",
+        "dashboard": "İstənilən müştərinin kartını sifarişlər panelinizdən görün və düzəldin"
+      }
     }
   },
   "regularPitches": {

@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Las tarjetas de fidelidad",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Las previsiones de ventas"
+    },
+    "accounting_connection": {
+      "name": "La conexión con Xero y QuickBooks"
     }
   }
 }

@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Sjálfvirk svör á WhatsApp",
     "schedule_graphics": "Færslur á samfélagsmiðla — dagskráin þín fyrir Facebook og Instagram — tilbúnar til birtingar",
-    "event_types": "Eigin viðburðategundir og verð"
+    "event_types": "Eigin viðburðategundir og verð",
+    "loyalty": "Vildarkort",
+    "forecasting": "Söluspár og undirbúningslistar",
+    "accounting_connection": "Tenging við Xero og QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Ótakmarkaðar netpantanir, 0% HatchGrab-gjald",

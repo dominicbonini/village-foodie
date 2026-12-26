@@ -34,8 +34,13 @@
     "whatsapp_auto_replies": "Automatické odpovede na otázky cez WhatsApp o vašom jedálnom lístku a harmonograme.",
     "messenger_instagram_replies": "To isté ako automatické odpovede pre WhatsApp, len pre otázky cez Messenger a Instagram.",
     "sms_order_alerts": "Automaticky pošlite zákazníkom SMS, keď je ich objednávka pripravená.",
-    "loyalty_stamp_cards": "Odmeňte stálych zákazníkov digitálnymi vernostnými kartami — pečiatky sa zbierajú a odmeny uplatňujú automaticky.",
-    "delivery": "Doručujte zákazníkom v okolí. Vzdialenosť, poplatok za doručenie aj minimálnu objednávku si určíte sami."
+    "loyalty_stamp_cards": "Digitálna vernostná karta pre vašich zákazníkov. Jedna pečiatka za návštevu, odmena podľa vášho výberu a bez aplikácie či účtu.",
+    "delivery": "Doručujte zákazníkom v okolí. Vzdialenosť, poplatok za doručenie aj minimálnu objednávku si určíte sami.",
+    "sales_forecasts": "Uvidíte, koľko objednávok a ktoré jedlá čakať na ďalších trhoch, vypočítané z vašich minulých objednávok na rovnakom stanovišti a v rovnaký deň v týždni.",
+    "accounting_files_sage": "Stiahnite si denné tržby priamo v importnom formáte vášho účtovného softvéru.",
+    "accounting_files": "Stiahnite si denné tržby priamo v importnom formáte vášho účtovného softvéru.",
+    "accounting_connection": "Vaše denné tržby sa každé ráno automaticky odošlú do Xero alebo QuickBooks.",
+    "google_review_requests": "Automatický e-mail po vyzdvihnutí požiada zákazníkov o recenziu na Google. Každý zákazník dostane žiadosť najviac raz za 60 dní."
   },
   "metaTitle": "Porovnanie plánov a funkcií — HatchGrab {country}"
 }

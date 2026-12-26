@@ -60,7 +60,8 @@
     "printing": "Imprimir talões da cozinha a partir das apps para iPad e Android",
     "whatsappGraphics": "Usar respostas automáticas do WhatsApp e imagens da agenda para as redes sociais",
     "whatsapp": "Usar respostas automáticas do WhatsApp",
-    "graphics": "Usar imagens da agenda para as redes sociais"
+    "graphics": "Usar imagens da agenda para as redes sociais",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Qual é o plano mais barato: {bands}.",

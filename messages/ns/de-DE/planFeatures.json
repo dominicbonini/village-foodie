@@ -100,10 +100,25 @@
       "name": "Kundendisplay"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitale Treuekarten"
+      "name": "Treuekarten"
     },
     "delivery": {
       "name": "Lieferbestellungen"
+    },
+    "sales_forecasts": {
+      "name": "Umsatzprognosen & Vorbereitungslisten"
+    },
+    "accounting_files_sage": {
+      "name": "Buchhaltungsdateien für Xero, QuickBooks und Sage"
+    },
+    "accounting_files": {
+      "name": "Buchhaltungsdateien für Xero und QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Anbindung an Xero & QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Anfragen für Google-Bewertungen"
     }
   },
   "cardRegionOnline": "{region} (Standardkarten)",

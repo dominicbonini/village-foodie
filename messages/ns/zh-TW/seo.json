@@ -44,5 +44,9 @@
     "titleNoCountry": "餐車廚房顯示系統 (KDS) | HatchGrab",
     "description": "線上預約點餐與現場點餐在同一個廚房畫面處理，可用網頁瀏覽器或 iPad、Android App。專為餐車打造。免費試用。",
     "descriptionWeb": "線上預約點餐與現場點餐在同一個廚房畫面處理，用任何網頁瀏覽器即可。專為餐車打造。免費試用。"
+  },
+  "loyalty": {
+    "title": "餐車集點卡 | HatchGrab",
+    "description": "專為餐車打造的數位集點卡。顧客用電子郵件或手機號碼集點，集滿即可兌換你設定的獎勵。不需要 App 或紙本卡。"
   }
 }

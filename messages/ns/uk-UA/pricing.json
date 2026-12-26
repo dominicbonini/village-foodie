@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Автовідповіді у WhatsApp",
     "schedule_graphics": "Дописи в соцмережах — ваш графік для Facebook та Instagram, готовий до публікації",
-    "event_types": "Власні типи заходів і ціни"
+    "event_types": "Власні типи заходів і ціни",
+    "loyalty": "Картки лояльності",
+    "forecasting": "Прогнози продажів і списки заготовок",
+    "accounting_connection": "Підключення до Xero і QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Необмежені онлайн-замовлення, 0% комісії HatchGrab",

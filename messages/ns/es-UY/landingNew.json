@@ -43,12 +43,15 @@
   "more": {
     "dealsText": "Agrupá platos en combos y ofrecé extras al pagar.",
     "printingText": "Imprimí los pedidos en tu propia impresora Bluetooth o con cable.",
-    "profitText": "Mirá cuánto ganaste en cada ubicación. Reportes listos para tu contador.",
+    "profitText": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
     "eyebrow": "Todo lo demás que necesitás",
     "stockText": "Fijá una cantidad. Cuando un plato se agota, ya no se puede pedir.",
     "eventsText": "Poné tus propios precios en los festivales. Cada evento privado tiene su propio enlace de pedidos y código QR.",
-    "importsText": "¿Tenés las fechas en tu web? Las encontramos y las importamos para que no las escribas dos veces. Vos solo las confirmás.",
-    "certificatesText": "Guardá tus certificados en un solo lugar. Te avisamos antes de que venzan y podés enviarlos a los organizadores de festivales con un toque."
+    "certificatesText": "Guardá tus certificados en un solo lugar. Te avisamos antes de que venzan y podés enviarlos a los organizadores de festivales con un toque.",
+    "reviewsText": "Cuando retiran su pedido, los clientes reciben automáticamente una solicitud de reseña en Google.",
+    "profitTextNoSage": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+    "profitTextSent": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+    "profitTextSentNoSage": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks."
   },
   "features": {
     "hint": "Tocá una función para ver qué hace."

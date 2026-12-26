@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Respostes automàtiques de WhatsApp",
     "schedule_graphics": "Publicacions a les xarxes socials — el teu calendari a Facebook i Instagram — a punt per publicar",
-    "event_types": "Tipus d’esdeveniment i preus personalitzats"
+    "event_types": "Tipus d’esdeveniment i preus personalitzats",
+    "loyalty": "Targetes de fidelitat",
+    "forecasting": "Previsions de vendes i llistes de preparació",
+    "accounting_connection": "Connexió amb Xero i QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Comandes en línia il·limitades, 0 % de comissió de HatchGrab",

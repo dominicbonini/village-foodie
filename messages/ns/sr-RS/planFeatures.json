@@ -100,10 +100,25 @@
       "name": "Ekran za kupce"
     },
     "loyalty_stamp_cards": {
-      "name": "Digitalne kartice lojalnosti"
+      "name": "Kartice lojalnosti"
     },
     "delivery": {
       "name": "Porudžbine sa dostavom"
+    },
+    "sales_forecasts": {
+      "name": "Prognoze prodaje i liste pripreme"
+    },
+    "accounting_files_sage": {
+      "name": "Knjigovodstveni fajlovi za Xero, QuickBooks i Sage"
+    },
+    "accounting_files": {
+      "name": "Knjigovodstveni fajlovi za Xero i QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Povezivanje sa Xero i QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Zahtevi za Google recenzije"
     }
   },
   "cardRegionOnline": "standardne {region}",

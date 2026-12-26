@@ -2,12 +2,14 @@
   "names": {
     "preOrder": "System zamówień z wyprzedzeniem dla food trucków",
     "onlineOrdering": "Zamówienia online dla food trucków",
-    "kds": "Ekran kuchenny (KDS) dla food trucków"
+    "kds": "Ekran kuchenny (KDS) dla food trucków",
+    "loyalty": "Karty lojalnościowe dla food trucków"
   },
   "links": {
     "preOrder": "zamówienia z wyprzedzeniem i odbiór osobisty",
     "onlineOrdering": "własna strona zamówień online",
-    "kds": "ekran kuchenny (KDS)"
+    "kds": "ekran kuchenny (KDS)",
+    "loyalty": "karty lojalnościowe"
   },
   "pricing": {
     "noMonthly": "Bez opłaty miesięcznej w planie {plan} ({fee} od zamówień online).",
@@ -80,5 +82,29 @@
       "terminal": "Zachowaj swój terminal płatniczy do płatności na miejscu: HatchGrab to nie kasa fiskalna"
     },
     "cta": "Prześlij zdjęcie swojego menu i zobacz swój ekran kuchenny w niecałe 60 sekund."
+  },
+  "loyalty": {
+    "intro": "Daj stałym klientom powód, by wracali. Cyfrowa karta lojalnościowa, która wypełnia się sama: klienci zbierają pieczątkę przy każdej wizycie i dostają wybraną przez ciebie nagrodę, bez aplikacji, konta i papierowej karty.",
+    "howTitle": "Jak to działa",
+    "how": {
+      "switchOn": "Włącz kartę lojalnościową i wybierz nagrodę, np. darmowe danie lub rabat.",
+      "order": "Klienci zamawiają jak zwykle, podając e-mail. Przy odbiorze dostają jedną pieczątkę za wizytę.",
+      "full": "Gdy karta się zapełni, nagroda czeka na nich przy kolejnym zamówieniu.",
+      "walkUp": "Klienci zamawiający na miejscu też zbierają pieczątki, gdy dodasz ich e-mail lub numer telefonu do zamówienia."
+    },
+    "controlTitle": "Co ustawiasz",
+    "control": {
+      "stamps": "Ile pieczątek potrzeba do nagrody",
+      "reward": "Nagroda: darmowe danie lub rabat",
+      "lasts": "Jak długo nagroda jest ważna",
+      "logo": "Pieczątki z twoim własnym logo"
+    },
+    "builtTitle": "Stworzone dla food trucków",
+    "built": {
+      "automatic": "Nic dodatkowego przy okienku: pieczątki dodają się automatycznie",
+      "everywhere": "Działa w każdym miejscu, na każdym targu i festiwalu, na którym sprzedajesz",
+      "kitchen": "Darmowe dania widać na ekranie kuchennym, więc nic nie umknie",
+      "dashboard": "Sprawdzaj i poprawiaj kartę każdego klienta w panelu"
+    }
   }
 }

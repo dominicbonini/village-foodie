@@ -100,10 +100,25 @@
       "name": "Οθόνη για τους πελάτες"
     },
     "loyalty_stamp_cards": {
-      "name": "Ψηφιακές κάρτες πιστότητας"
+      "name": "Κάρτες πιστότητας"
     },
     "delivery": {
       "name": "Παραγγελίες για παράδοση"
+    },
+    "sales_forecasts": {
+      "name": "Προβλέψεις πωλήσεων & λίστες προετοιμασίας"
+    },
+    "accounting_files_sage": {
+      "name": "Λογιστικά αρχεία για Xero, QuickBooks και Sage"
+    },
+    "accounting_files": {
+      "name": "Λογιστικά αρχεία για Xero και QuickBooks"
+    },
+    "accounting_connection": {
+      "name": "Σύνδεση με Xero & QuickBooks"
+    },
+    "google_review_requests": {
+      "name": "Αιτήματα για κριτικές Google"
     }
   },
   "cardRegionOnline": "τυπικές {region}",

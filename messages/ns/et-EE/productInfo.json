@@ -60,7 +60,8 @@
     "printing": "Printida köögitšekke iPadi ja Androidi rakendustest",
     "whatsappGraphics": "Kasutada WhatsAppi automaatvastuseid ja ajakavagraafikat sotsiaalmeedia jaoks",
     "whatsapp": "Kasutada WhatsAppi automaatvastuseid",
-    "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks"
+    "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks",
+    "named": "{name}: {detail}"
   },
   "cheapest": {
     "line": "Kõige soodsam pakett: {bands}.",

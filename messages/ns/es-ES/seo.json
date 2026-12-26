@@ -44,5 +44,9 @@
     "titleNoCountry": "Pantalla de cocina KDS para food trucks | HatchGrab",
     "description": "Pantalla de cocina para food trucks: pedidos anticipados online y pedidos en ventanilla, en el navegador o en las apps de iPad y Android. Pruébalo gratis.",
     "descriptionWeb": "Una pantalla de cocina para pedidos anticipados online y pedidos en ventanilla, en cualquier navegador. Pensada para food trucks. Pruébalo gratis."
+  },
+  "loyalty": {
+    "title": "Tarjetas de fidelidad para food trucks | HatchGrab",
+    "description": "Tarjeta de fidelidad digital para food trucks. Los clientes suman sellos con email o teléfono y ganan el premio que elijas. Sin app ni papel."
   }
 }

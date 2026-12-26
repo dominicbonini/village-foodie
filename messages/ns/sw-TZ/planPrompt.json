@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "Kadi za uaminifu",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Makadirio ya mauzo"
+    },
+    "accounting_connection": {
+      "name": "Muunganisho wa Xero na QuickBooks"
     }
   }
 }

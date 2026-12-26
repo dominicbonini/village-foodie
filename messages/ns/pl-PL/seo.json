@@ -44,5 +44,9 @@
     "titleNoCountry": "Ekran kuchenny (KDS) dla food trucków | HatchGrab",
     "description": "Jeden ekran kuchenny dla zamówień online i na miejscu, w przeglądarce lub w aplikacjach na iPad i Android. Stworzony dla food trucków. Wypróbuj za darmo.",
     "descriptionWeb": "Jeden ekran kuchenny dla zamówień online i na miejscu, w każdej przeglądarce. Stworzony dla food trucków. Wypróbuj za darmo."
+  },
+  "loyalty": {
+    "title": "Karty lojalnościowe dla food trucków | HatchGrab",
+    "description": "Cyfrowa karta lojalnościowa dla food trucka. Klienci zbierają pieczątki przez e-mail lub telefon i dostają wybraną przez ciebie nagrodę. Bez aplikacji."
   }
 }

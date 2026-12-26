@@ -123,8 +123,14 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "ロイヤルティカード",
+      "name": "ポイントカード",
       "many": "no"
+    },
+    "forecasting": {
+      "name": "売上予測"
+    },
+    "accounting_connection": {
+      "name": "Xero・QuickBooks連携"
     }
   }
 }

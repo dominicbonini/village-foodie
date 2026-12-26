@@ -35,7 +35,10 @@
   "added": {
     "whatsapp_replies": "Automatické odpovede pre WhatsApp",
     "schedule_graphics": "Príspevky na sociálne siete — váš harmonogram pre Facebook a Instagram — pripravené na zverejnenie",
-    "event_types": "Vlastné typy akcií a ceny"
+    "event_types": "Vlastné typy akcií a ceny",
+    "loyalty": "Vernostné karty",
+    "forecasting": "Prognózy predaja a zoznamy na prípravu",
+    "accounting_connection": "Prepojenie s Xero a QuickBooks"
   },
   "money": {
     "unlimitedOrders": "Neobmedzené online objednávky, poplatok HatchGrab 0 %",

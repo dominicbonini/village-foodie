@@ -125,6 +125,12 @@
     "loyalty": {
       "name": "A hűségkártyák",
       "many": "yes"
+    },
+    "forecasting": {
+      "name": "Az értékesítési előrejelzések"
+    },
+    "accounting_connection": {
+      "name": "A Xero- és QuickBooks-kapcsolat"
     }
   }
 }

@@ -125,7 +125,7 @@
   "more": {
     "eyebrow": "Kerakli boshqa hamma narsa",
     "heading": "Oddiy onlayn buyurtmadan <o>koʻproq.</o>",
-    "line": "Zaxira, tadbirlar, xodimlar va hujjatlar — barchasi bir joyda.",
+    "line": "Sodiqlik, prognozlar, buxgalteriya, zaxira va hujjatlar — barchasi bir joyda.",
     "stockTitle": "Zaxira nazorati",
     "stockText": "Sonini belgilang. Taom tugagach, mijozlar uni buyurtma qila olmaydi.",
     "dealsTitle": "Kombo va qoʻshimchalar",
@@ -134,14 +134,18 @@
     "eventsText": "Festivallar uchun oʻz narxlaringizni belgilang. Shaxsiy tadbirlarga alohida buyurtma havolasi va QR-kod bering.",
     "printingTitle": "Oshxona cheklarini chop etish",
     "printingText": "Buyurtmalarni oʻz Bluetooth yoki simli printeringizda chop eting.",
-    "staffText": "Har kimning oʻz logini bor. Barcha ekranlar sinxron ishlaydi.",
-    "profitTitle": "Foyda va hisobotlar",
-    "profitText": "Har bir savdo joyida qancha ishlaganingizni koʻring. Hisobotlar buxgalteringiz uchun tayyor.",
-    "importsTitle": "Jadvalni avtomatik import qilish",
-    "importsText": "Sanalar saytingizdami? Biz ularni topib, import qilamiz, ikki marta kiritishingiz shart emas. Siz faqat tasdiqlaysiz.",
+    "profitTitle": "Foyda, prognozlar va buxgalteriya",
+    "profitText": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdo fayllari Xero, QuickBooks yoki Sage uchun tayyor.",
     "certificatesTitle": "Sertifikatlar va eslatmalar",
     "certificatesText": "Sertifikatlaringizni bir joyda saqlang. Muddati tugashidan oldin eslatma oling va ularni festival tashkilotchilariga bir bosishda yuboring.",
-    "link": "Barcha imkoniyatlar →"
+    "link": "Barcha imkoniyatlar →",
+    "loyaltyTitle": "Sodiqlik kartalari",
+    "loyaltyText": "Mijozlar har tashrifda muhr yigʻadi va mukofot oladi. Ilova yoki qogʻoz karta kerak emas.",
+    "reviewsTitle": "Google sharhlari",
+    "reviewsText": "Buyurtmani olib ketgach, mijozlardan avtomatik ravishda Google sharhi soʻraladi.",
+    "profitTextNoSage": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdo fayllari Xero yoki QuickBooks uchun tayyor.",
+    "profitTextSent": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdolar Xero yoki QuickBooks dasturiga avtomatik yuboriladi, Sage uchun esa fayllar tayyorlanadi.",
+    "profitTextSentNoSage": "Har bir savdo joyida qancha ishlaganingizni va keyingisiga nima tayyorlashni koʻring. Savdolar Xero yoki QuickBooks dasturiga avtomatik yuboriladi."
   },
   "features": {
     "trialNote": "{months, plural, one {🎁 # oylik bepul sinov davriga hamma narsa kiradi.} other {🎁 # oylik bepul sinov davriga hamma narsa kiradi.}}",

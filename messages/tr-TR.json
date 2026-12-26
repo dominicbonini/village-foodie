@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Online sipariş",
     "kds": "Mutfak ekranı (KDS)",
     "productInfo": "Ürün bilgileri",
-    "guides": "Rehberler"
+    "guides": "Rehberler",
+    "loyalty": "Sadakat kartları"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Müşteri ekranı"
       },
       "loyalty_stamp_cards": {
-        "name": "Dijital sadakat kartları"
+        "name": "Sadakat kartları"
       },
       "delivery": {
         "name": "Teslimat siparişleri"
+      },
+      "sales_forecasts": {
+        "name": "Satış tahminleri ve hazırlık listeleri"
+      },
+      "accounting_files_sage": {
+        "name": "Xero, QuickBooks ve Sage için muhasebe dosyaları"
+      },
+      "accounting_files": {
+        "name": "Xero ve QuickBooks için muhasebe dosyaları"
+      },
+      "accounting_connection": {
+        "name": "Xero ve QuickBooks bağlantısı"
+      },
+      "google_review_requests": {
+        "name": "Google yorum istekleri"
       }
     },
     "cardRegionOnline": "standart {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Sadakat kartları",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Satış tahminleri"
+      },
+      "accounting_connection": {
+        "name": "Xero ve QuickBooks bağlantısı"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsApp otomatik yanıtlar",
       "schedule_graphics": "Sosyal medya paylaşımları — Facebook ve Instagram programınız — paylaşmaya hazır",
-      "event_types": "Özelleştirilebilir etkinlik türleri ve fiyatlandırma"
+      "event_types": "Özelleştirilebilir etkinlik türleri ve fiyatlandırma",
+      "loyalty": "Sadakat kartları",
+      "forecasting": "Satış tahminleri ve hazırlık listeleri",
+      "accounting_connection": "Xero ve QuickBooks bağlantısı"
     },
     "money": {
       "unlimitedOrders": "Sınırsız online sipariş, %0 HatchGrab ücreti",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "WhatsApp otomatik yanıt: menünüz ve programınızla ilgili WhatsApp sorularını otomatik olarak yanıtlayın.",
       "messenger_instagram_replies": "WhatsApp otomatik yanıtların aynısı, Messenger ve Instagram soruları için.",
       "sms_order_alerts": "Siparişleri hazır olduğunda müşterilere otomatik olarak SMS gönderin.",
-      "loyalty_stamp_cards": "Tekrar gelen müşterileri dijital sadakat kartlarıyla ödüllendirin — sadakat damgaları toplanır ve ödüller otomatik olarak kullanılır.",
-      "delivery": "Yakındaki müşterilere teslimat yapın. Mesafeyi, teslimat ücretini ve minimum siparişi siz seçersiniz."
+      "loyalty_stamp_cards": "Müşterileriniz için dijital sadakat kartı. Her ziyarette bir damga, seçtiğiniz bir ödül; uygulama veya hesap gerekmez.",
+      "delivery": "Yakındaki müşterilere teslimat yapın. Mesafeyi, teslimat ücretini ve minimum siparişi siz seçersiniz.",
+      "sales_forecasts": "Sonraki pazarlarınızda kaç sipariş ve hangi ürünleri bekleyeceğinizi görün; aynı satış noktasındaki ve haftanın aynı günündeki geçmiş siparişlerinizden hesaplanır.",
+      "accounting_files_sage": "Günlük satışlarınızı muhasebe yazılımınızın kendi içe aktarma biçiminde indirin.",
+      "accounting_files": "Günlük satışlarınızı muhasebe yazılımınızın kendi içe aktarma biçiminde indirin.",
+      "accounting_connection": "Günlük satışlarınız her sabah otomatik olarak Xero veya QuickBooks’a gönderilir.",
+      "google_review_requests": "Sipariş teslim alındıktan sonra otomatik bir e-posta, müşterilerden sizi Google’da değerlendirmelerini ister. Her müşteriye en fazla 60 günde bir sorulur."
     },
     "metaTitle": "Paketler ve özellikler karşılaştırması — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "İhtiyacınız olan diğer her şey",
       "heading": "Sadece online siparişten <o>çok daha fazlası.</o>",
-      "line": "Stok, etkinlikler, personel ve evrak işleri, hepsi tek bir yerde.",
+      "line": "Sadakat, tahminler, muhasebe, stok ve evrak işleri, hepsi tek bir yerde.",
       "stockTitle": "Stok kontrolü",
       "stockText": "Bir adet belirleyin. Ürün tükenince müşteriler onu sipariş edemez.",
       "dealsTitle": "Kampanyalar ve ekstralar",
@@ -8319,14 +8349,18 @@
       "eventsText": "Festivaller için kendi fiyatlarınızı belirleyin. Özel etkinliklere ayrı sipariş bağlantısı ve QR kod verin.",
       "printingTitle": "Mutfak fişi yazdırma",
       "printingText": "Siparişleri kendi Bluetooth’lu veya kablolu yazıcınızdan yazdırın.",
-      "staffText": "Herkesin kendi girişi olur. Tüm ekranlar senkronize kalır.",
-      "profitTitle": "Kâr ve raporlar",
-      "profitText": "Her satış noktasında ne kazandığınızı görün. Raporlar muhasebeciniz için hazır.",
-      "importsTitle": "Otomatik program aktarımı",
-      "importsText": "Tarihler web sitenizde mi? Onları bulup aktarıyoruz, iki kez yazmanız gerekmiyor. Siz sadece onaylarsınız.",
+      "profitTitle": "Kâr, tahminler ve muhasebe",
+      "profitText": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satış dosyaları Xero, QuickBooks veya Sage için hazır.",
       "certificatesTitle": "Sertifikalar ve hatırlatmalar",
       "certificatesText": "Sertifikalarınızı tek yerde saklayın. Süreleri dolmadan hatırlatma alın ve tek dokunuşla festival organizatörlerine gönderin.",
-      "link": "Tüm özellikleri keşfedin →"
+      "link": "Tüm özellikleri keşfedin →",
+      "loyaltyTitle": "Sadakat kartları",
+      "loyaltyText": "Müşteriler her ziyarette bir damga toplar ve ödül kazanır. Uygulama veya kâğıt kart gerekmez.",
+      "reviewsTitle": "Google yorumları",
+      "reviewsText": "Müşterilerden, siparişlerini teslim aldıktan sonra otomatik olarak Google yorumu istenir.",
+      "profitTextNoSage": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satış dosyaları Xero veya QuickBooks için hazır.",
+      "profitTextSent": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satışlar otomatik olarak Xero veya QuickBooks’a gönderilir; Sage için dosya hazırlanır.",
+      "profitTextSentNoSage": "Her satış noktasında ne kazandığınızı ve bir sonrakine ne hazırlamanız gerektiğini görün. Satışlar otomatik olarak Xero veya QuickBooks’a gönderilir."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 # aylık ücretsiz deneme sürenize her şey dahil.} other {🎁 # aylık ücretsiz deneme sürenize her şey dahil.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Food truck mutfak ekranı sistemi (KDS) | HatchGrab",
       "description": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı; tarayıcıda veya iPad ve Android uygulamalarında. Food truck’lar için. Ücretsiz deneyin.",
       "descriptionWeb": "Online ön siparişler ve yerinde siparişler için tek mutfak ekranı, herhangi bir web tarayıcısında. Food truck’lar için. Ücretsiz deneyin."
+    },
+    "loyalty": {
+      "title": "Food truck’lar için sadakat kartları | HatchGrab",
+      "description": "Food truck’ınız için dijital sadakat kartı. Müşteriler e-posta veya telefon numarasıyla damga toplar, seçtiğiniz ödülü kazanır. Uygulama gerekmez."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "iPad ve Android uygulamalarından mutfak fişi yazdırmak",
       "whatsappGraphics": "WhatsApp otomatik yanıtlarını ve sosyal medya için program görsellerini kullanmak",
       "whatsapp": "WhatsApp otomatik yanıtlarını kullanmak",
-      "graphics": "Sosyal medya için program görsellerini kullanmak"
+      "graphics": "Sosyal medya için program görsellerini kullanmak",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Hangi paket daha uygun: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Food truck ön sipariş sistemi",
       "onlineOrdering": "Food truck’lar için online sipariş",
-      "kds": "Food truck’lar için mutfak ekranı sistemi"
+      "kds": "Food truck’lar için mutfak ekranı sistemi",
+      "loyalty": "Food truck’lar için sadakat kartları"
     },
     "links": {
       "preOrder": "ön sipariş ve gel al",
       "onlineOrdering": "kendi online sipariş sayfanız",
-      "kds": "mutfak ekranı sistemi"
+      "kds": "mutfak ekranı sistemi",
+      "loyalty": "sadakat kartları"
     },
     "pricing": {
       "noMonthly": "{plan} paketinde aylık ücret yok (online siparişlerde {fee}).",
@@ -8742,6 +8783,30 @@
         "terminal": "Yerinde ödemeler için mevcut POS cihazınızı kullanmaya devam edin: HatchGrab bir yazarkasa değildir"
       },
       "cta": "Menünüzün fotoğrafını yükleyin, mutfak ekranınızı 60 saniyeden kısa sürede görün."
+    },
+    "loyalty": {
+      "intro": "Müdavimlerinize geri gelmeleri için bir neden verin. Kendiliğinden dolan dijital bir sadakat kartı: müşteriler her ziyarette bir damga toplar ve seçtiğiniz ödülü kazanır; uygulama, hesap veya kâğıt kart gerekmez.",
+      "howTitle": "Nasıl çalışır",
+      "how": {
+        "switchOn": "Sadakat kartını açın ve ödülü seçin; örneğin ücretsiz bir ürün veya indirim.",
+        "order": "Müşteriler her zamanki gibi e-postalarıyla sipariş verir. Siparişi teslim aldıklarında ziyaret başına bir damga kazanırlar.",
+        "full": "Kart dolduğunda ödül, bir sonraki siparişlerinde ödeme adımında onları bekler.",
+        "walkUp": "Siparişe e-posta adreslerini veya telefon numaralarını eklediğinizde yerinde sipariş veren müşteriler de damga toplar."
+      },
+      "controlTitle": "Neleri siz belirlersiniz",
+      "control": {
+        "stamps": "Bir ödül için kaç damga gerektiği",
+        "reward": "Ödül: ücretsiz bir ürün veya indirim",
+        "lasts": "Bir ödülün ne kadar süre geçerli olduğu",
+        "logo": "Kendi logonuzu gösteren damgalar"
+      },
+      "builtTitle": "Food truck’lar için tasarlandı",
+      "built": {
+        "automatic": "Food truck’ta ekstra bir şey yapmanıza gerek yok: damgalar otomatik eklenir",
+        "everywhere": "Kurulduğunuz her satış noktasında, pazarda ve festivalde çalışır",
+        "kitchen": "Ücretsiz ürünler mutfak ekranınızda görünür, böylece hiçbiri atlanmaz",
+        "dashboard": "Herhangi bir müşterinin kartını panelinizden görün ve düzeltin"
+      }
     }
   },
   "regularPitches": {

@@ -44,5 +44,9 @@
     "titleNoCountry": "Food Truck Kitchen Display System (KDS) | HatchGrab",
     "description": "One kitchen screen for online pre-orders and walk-up orders, in a browser or the iPad and Android apps. Built for food trucks. Free trial.",
     "descriptionWeb": "One kitchen screen for online pre-orders and walk-up orders, in any web browser. Built for food trucks. Free trial."
+  },
+  "loyalty": {
+    "title": "Loyalty cards for food trucks | HatchGrab",
+    "description": "A digital loyalty card for your food truck. Customers collect stamps with their email or phone number and earn a reward you choose. No app or paper cards."
   }
 }

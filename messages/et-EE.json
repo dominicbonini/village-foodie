@@ -6448,7 +6448,8 @@
     "onlineOrdering": "Veebitellimine",
     "kds": "Köögiekraan (KDS)",
     "productInfo": "Tooteinfo",
-    "guides": "Juhendid"
+    "guides": "Juhendid",
+    "loyalty": "Püsikliendikaardid"
   },
   "contactPage": {
     "meta": {
@@ -6704,10 +6705,25 @@
         "name": "Kliendiekraan"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitaalsed püsikliendikaardid"
+        "name": "Püsikliendikaardid"
       },
       "delivery": {
         "name": "Kojuveo tellimused"
+      },
+      "sales_forecasts": {
+        "name": "Müügiprognoosid ja ettevalmistusnimekirjad"
+      },
+      "accounting_files_sage": {
+        "name": "Raamatupidamisfailid Xero, QuickBooksi ja Sage’i jaoks"
+      },
+      "accounting_files": {
+        "name": "Raamatupidamisfailid Xero ja QuickBooksi jaoks"
+      },
+      "accounting_connection": {
+        "name": "Xero ja QuickBooksi ühendus"
+      },
+      "google_review_requests": {
+        "name": "Google’i arvustuste palved"
       }
     },
     "cardRegionOnline": "tavalised {region}",
@@ -6901,6 +6917,12 @@
       "loyalty": {
         "name": "Püsikliendikaardid",
         "many": "yes"
+      },
+      "forecasting": {
+        "name": "Müügiprognoosid"
+      },
+      "accounting_connection": {
+        "name": "Xero ja QuickBooksi ühendus"
       }
     }
   },
@@ -6941,7 +6963,10 @@
     "added": {
       "whatsapp_replies": "WhatsAppi automaatvastused",
       "schedule_graphics": "Sotsiaalmeedia postitused — sinu Facebooki ja Instagrami ajakava — postitamiseks valmis",
-      "event_types": "Kohandatud ürituse tüübid ja hinnad"
+      "event_types": "Kohandatud ürituse tüübid ja hinnad",
+      "loyalty": "Püsikliendikaardid",
+      "forecasting": "Müügiprognoosid ja ettevalmistusnimekirjad",
+      "accounting_connection": "Xero ja QuickBooksi ühendus"
     },
     "money": {
       "unlimitedOrders": "Piiramatult veebitellimusi, HatchGrabi tasu 0%",
@@ -7041,8 +7066,13 @@
       "whatsapp_auto_replies": "Automaatvastused WhatsAppi päringutele sinu menüü ja ajakava kohta.",
       "messenger_instagram_replies": "Sama mis WhatsAppi automaatvastused, aga Messengeri ja Instagrami päringutele.",
       "sms_order_alerts": "Saada klientidele automaatselt SMS, kui nende tellimus on valmis.",
-      "loyalty_stamp_cards": "Premeeri korduvkliente digitaalsete püsikliendikaartidega — templid kogutakse ja preemiad lunastatakse automaatselt.",
-      "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise."
+      "loyalty_stamp_cards": "Digitaalne püsikliendikaart sinu klientidele. Üks tempel külastuse kohta, sinu valitud preemia ning äppi ega kontot pole vaja.",
+      "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise.",
+      "sales_forecasts": "Vaata, kui palju tellimusi ja milliseid roogasid järgmistel turgudel oodata — arvutatud sinu varasematest tellimustest samas müügikohas ja samal nädalapäeval.",
+      "accounting_files_sage": "Laadi oma päevane müük alla oma raamatupidamistarkvara impordivormingus.",
+      "accounting_files": "Laadi oma päevane müük alla oma raamatupidamistarkvara impordivormingus.",
+      "accounting_connection": "Sinu päevane müük saadetakse igal hommikul automaatselt Xerosse või QuickBooksi.",
+      "google_review_requests": "Pärast tellimuse kättesaamist palub automaatne e-kiri klientidel sind Google’is hinnata. Igalt kliendilt küsitakse kõige rohkem kord 60 päeva jooksul."
     },
     "metaTitle": "Paketid ja funktsioonid võrdluses — HatchGrab {country}"
   },
@@ -8310,7 +8340,7 @@
     "more": {
       "eyebrow": "Kõik muu, mida vajad",
       "heading": "<o>Rohkem kui</o> lihtsalt veebitellimine.",
-      "line": "Laoseis, üritused, töötajad ja paberimajandus — kõik ühes kohas.",
+      "line": "Püsikliendid, prognoosid, raamatupidamine, laoseis ja paberimajandus — kõik ühes kohas.",
       "stockTitle": "Laoseisu haldus",
       "stockText": "Määra kogus. Kui toit on otsas, ei saa kliendid seda tellida.",
       "dealsTitle": "Komplektid ja lisandid",
@@ -8319,14 +8349,18 @@
       "eventsText": "Määra festivalidele oma hinnad. Anna eraüritustele eraldi tellimislink ja QR-kood.",
       "printingTitle": "Köögitšekkide printimine",
       "printingText": "Prindi tellimused oma Bluetooth- või juhtmega printerisse.",
-      "staffText": "Igaüks saab oma sisselogimise. Kõik ekraanid püsivad sünkroonis.",
-      "profitTitle": "Kasum ja aruanded",
-      "profitText": "Vaata, kui palju igas müügikohas teenisid. Aruanded raamatupidajale valmis.",
-      "importsTitle": "Ajakava automaatne import",
-      "importsText": "Kuupäevad sinu veebisaidil? Leiame ja impordime need, et sa ei peaks neid kaks korda sisestama. Sina ainult kinnitad.",
+      "profitTitle": "Kasum, prognoosid ja raamatupidamine",
+      "profitText": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müügifailid valmis Xero, QuickBooksi või Sage’i jaoks.",
       "certificatesTitle": "Sertifikaadid ja meeldetuletused",
       "certificatesText": "Hoia oma sertifikaate ühes kohas. Saad meeldetuletuse enne, kui need aeguvad, ja saadad need festivalikorraldajatele ühe puudutusega.",
-      "link": "Vaata kõiki funktsioone →"
+      "link": "Vaata kõiki funktsioone →",
+      "loyaltyTitle": "Püsikliendikaardid",
+      "loyaltyText": "Kliendid saavad iga külastusega templi ja teenivad preemia. Ilma äpi ja paberkaartideta.",
+      "reviewsTitle": "Google’i arvustused",
+      "reviewsText": "Pärast tellimuse kättesaamist palutakse klientidelt automaatselt Google’i arvustust.",
+      "profitTextNoSage": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müügifailid valmis Xero või QuickBooksi jaoks.",
+      "profitTextSent": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müük läheb automaatselt Xerosse või QuickBooksi, Sage’i jaoks failidena.",
+      "profitTextSentNoSage": "Vaata, kui palju igas müügikohas teenisid ja mida järgmiseks ette valmistada. Müük läheb automaatselt Xerosse või QuickBooksi."
     },
     "features": {
       "trialNote": "{months, plural, one {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.} other {🎁 Sinu #-kuuline tasuta prooviperiood sisaldab kõike.}}",
@@ -8584,6 +8618,10 @@
       "titleNoCountry": "Toiduauto köögiekraan (KDS) | HatchGrab",
       "description": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, brauseris või iPadi ja Androidi rakendustes. Loodud toiduautodele. Proovi tasuta.",
       "descriptionWeb": "Üks köögiekraan veebi ettetellimustele ja kohapealsetele tellimustele, igas veebibrauseris. Loodud toiduautodele. Proovi tasuta."
+    },
+    "loyalty": {
+      "title": "Toiduauto püsikliendikaardid | HatchGrab",
+      "description": "Digitaalne püsikliendikaart toiduautole. Kliendid koguvad templeid e-posti või telefoniga ja saavad sinu valitud preemia. Äpita ja paberkaartideta."
     }
   },
   "productInfo": {
@@ -8648,7 +8686,8 @@
       "printing": "Printida köögitšekke iPadi ja Androidi rakendustest",
       "whatsappGraphics": "Kasutada WhatsAppi automaatvastuseid ja ajakavagraafikat sotsiaalmeedia jaoks",
       "whatsapp": "Kasutada WhatsAppi automaatvastuseid",
-      "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks"
+      "graphics": "Kasutada ajakavagraafikat sotsiaalmeedia jaoks",
+      "named": "{name}: {detail}"
     },
     "cheapest": {
       "line": "Kõige soodsam pakett: {bands}.",
@@ -8664,12 +8703,14 @@
     "names": {
       "preOrder": "Toiduauto ettetellimissüsteem",
       "onlineOrdering": "Veebitellimused toiduautodele",
-      "kds": "Toiduauto köögiekraan"
+      "kds": "Toiduauto köögiekraan",
+      "loyalty": "Toiduauto püsikliendikaardid"
     },
     "links": {
       "preOrder": "ettetellimused ja kättesaamine",
       "onlineOrdering": "sinu oma veebitellimuste leht",
-      "kds": "köögiekraan (KDS)"
+      "kds": "köögiekraan (KDS)",
+      "loyalty": "püsikliendikaardid"
     },
     "pricing": {
       "noMonthly": "Paketiga {plan} kuutasu pole ({fee} veebitellimustelt).",
@@ -8742,6 +8783,30 @@
         "terminal": "Kasuta kohapealsete maksete jaoks edasi oma praegust makseterminali: HatchGrab ei ole kassasüsteem"
       },
       "cta": "Laadi üles foto oma menüüst ja näe oma köögiekraani vähem kui 60 sekundiga."
+    },
+    "loyalty": {
+      "intro": "Anna püsiklientidele põhjus tagasi tulla. Digitaalne püsikliendikaart, mis täitub ise: kliendid saavad iga külastusega templi ja teenivad sinu valitud preemia — ilma äpi, konto ja paberkaardita.",
+      "howTitle": "Kuidas see töötab",
+      "how": {
+        "switchOn": "Lülita püsikliendikaart sisse ja vali preemia, näiteks tasuta roog või allahindlus.",
+        "order": "Kliendid tellivad nagu ikka oma e-posti aadressiga. Tellimuse kättesaamisel saavad nad ühe templi külastuse kohta.",
+        "full": "Kui kaart on täis, ootab preemia neid järgmise tellimuse maksmisel.",
+        "walkUp": "Ka kohapeal tellivad kliendid koguvad templeid, kui lisad tellimusele nende e-posti aadressi või telefoninumbri."
+      },
+      "controlTitle": "Mida sina määrad",
+      "control": {
+        "stamps": "Mitu templit on preemiaks vaja",
+        "reward": "Preemia: tasuta roog või allahindlus",
+        "lasts": "Kui kaua preemia kehtib",
+        "logo": "Templid sinu enda logoga"
+      },
+      "builtTitle": "Loodud toiduautodele",
+      "built": {
+        "automatic": "Leti juures pole midagi lisaks teha: templid lisanduvad automaatselt",
+        "everywhere": "Töötab igas müügikohas, turul ja festivalil, kus kaupled",
+        "kitchen": "Tasuta toidud on näha köögiekraanil, nii et midagi ei jää märkamata",
+        "dashboard": "Vaata ja paranda iga kliendi kaarti oma töölaualt"
+      }
     }
   },
   "regularPitches": {
