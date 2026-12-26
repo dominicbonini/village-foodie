@@ -391,6 +391,8 @@
       "cash": "Bareinnahmen",
       "unmarked": "Einnahmen vor Ort",
       "tips": "Trinkgelder"
-    }
+    },
+    "seeSent": "Gesendetes ansehen ›",
+    "waiting": "{day} wartet darauf, dass {event} beendet wird."
   }
 }

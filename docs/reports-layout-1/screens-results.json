@@ -1,0 +1,918 @@
+{
+ "pass": 228,
+ "fail": 0,
+ "results": [
+  {
+   "name": "390 before (accounting-1's page): the download block is on Sales & profit",
+   "ok": true
+  },
+  {
+   "name": "390 before: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 three pills: \"Sales & profit\" (selected, the default) / \"Forecasts\" / \"Accounting\"",
+   "ok": true
+  },
+  {
+   "name": "390 the pills are Settings' pill style (subtabBtn: rounded-full, slate-900 when on)",
+   "ok": true
+  },
+  {
+   "name": "390 the pill bar is labelled \"Report pages\"",
+   "ok": true
+  },
+  {
+   "name": "390 Sales & profit: no download block any more",
+   "ok": true
+  },
+  {
+   "name": "390 Sales & profit: otherwise word for word the same as before (the two accountant CSVs stay)",
+   "ok": true
+  },
+  {
+   "name": "390 sales: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 sales: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 sales: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 sales: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 the Forecasts pill is selected",
+   "ok": true
+  },
+  {
+   "name": "390 forecasts: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 forecasts: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 forecasts: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET: forecast state; day and market, the time, the weather",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET: \"14 pre-orders so far\", \"Expect 70–95 orders\"",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET: \"Prep\" lists the top 5 dishes with ranges (Tiramisu, 6th, only in the full list), ran-out tag",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET: notes from last time, \"+ Add a note\", the MET credit",
+   "ok": true
+  },
+  {
+   "name": "390 + Add a note saves to the market (add_event_note) and reads again",
+   "ok": true
+  },
+  {
+   "name": "390 Show details: markets compared, forecast vs actual (68–92 → 84), sold out, left out, weather",
+   "ok": true
+  },
+  {
+   "name": "390 Full list ›: every dish, ordered and expected (6 rows, Tiramisu 0 · 5–12)",
+   "ok": true
+  },
+  {
+   "name": "390 full list: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 full list: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 full list: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 Print: a printable page with the market, the range, every dish, then print()",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT 7 DAYS — FOR BUYING STOCK: one row per market (4), day, market, range, the three busiest dishes",
+   "ok": true
+  },
+  {
+   "name": "390 a new pitch in the week: \"No forecast yet — we need a few markets here first.\"",
+   "ok": true
+  },
+  {
+   "name": "390 \"This week: about 175–242 orders\" (70+45+60 … 95+64+83)",
+   "ok": true
+  },
+  {
+   "name": "390 \"⬇ Prep list for the week\": a CSV (BOM, CRLF), Dish / Low / High",
+   "ok": true
+  },
+  {
+   "name": "390 the prep list's totals: each dish summed across the week's forecast markets (Margherita 100–139, Pepperoni 74–107, Nduja 39–59, Garlic Bread 57–88, San Pellegrino 24–42, Tiramisu 5–12), busiest first",
+   "ok": true
+  },
+  {
+   "name": "390 HOW CLOSE WERE WE? — LAST MARKETS: day, market, expected range, actual, In range / Busier / Quieter",
+   "ok": true
+  },
+  {
+   "name": "390 the note: \"Markets that closed early or stopped orders are left out automatically. Based only on orders taken in HatchGrab.\"",
+   "ok": true
+  },
+  {
+   "name": "390 forecasts: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET, a new pitch: state \"new\", \"First market here\", \"No forecast yet — we need a few markets here first.\", what's ordered, notes",
+   "ok": true
+  },
+  {
+   "name": "390 new pitch: no weather yet → \"no weather\" line, no MET credit",
+   "ok": true
+  },
+  {
+   "name": "390 new pitch: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 new pitch: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 new pitch: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 new pitch: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 NEXT MARKET, prep only (no forecast): state \"prep\", what's ordered so far, notes, Full list ›, no Expect line",
+   "ok": true
+  },
+  {
+   "name": "390 prep only: the full list has Dish / Ordered (no Expected column)",
+   "ok": true
+  },
+  {
+   "name": "390 prep only: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 prep only: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 prep only: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 prep only: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 Pay as you go: \"Available on Pro and Unlimited\" (top, the 7 days, the accuracy); no week rows, no accuracy rows, no review asked",
+   "ok": true
+  },
+  {
+   "name": "390 Pay as you go: the Next market card still shows what's ordered (prep-only, as the dashboard did on every plan)",
+   "ok": true
+  },
+  {
+   "name": "390 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 too little history anywhere: every week row \"No forecast yet — …\", no week total, no CSV link",
+   "ok": true
+  },
+  {
+   "name": "390 sparse: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 no markets in the next 7 days: \"No markets in the next 7 days.\"",
+   "ok": true
+  },
+  {
+   "name": "390 none: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 accounting connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 accounting connected: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 accounting connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 status card: \"✓ Sending to Xero · Pizza Kitchen Ltd\", \"As drafts\", the line, Send now, Settings ›",
+   "ok": true
+  },
+  {
+   "name": "390 DAILY SUMMARIES: the last 14 days by default (no range sent; the server's 26 Nov – 9 Dec), newest first",
+   "ok": true
+  },
+  {
+   "name": "390 Wed 9 Dec: \"Waiting — close Night Market to finish this day\"",
+   "ok": true
+  },
+  {
+   "name": "390 Tue 8 Dec: \"Sent as draft\"",
+   "ok": true
+  },
+  {
+   "name": "390 Mon 7 Dec: \"Sent\"",
+   "ok": true
+  },
+  {
+   "name": "390 Sun 6 Dec: \"Not trading\"",
+   "ok": true
+  },
+  {
+   "name": "390 Sat 5 Dec: \"Nothing to send\"",
+   "ok": true
+  },
+  {
+   "name": "390 Fri 4 Dec: \"Couldn't send — retrying\"",
+   "ok": true
+  },
+  {
+   "name": "390 Thu 3 Dec: \"Paused — pick an account again\"",
+   "ok": true
+  },
+  {
+   "name": "390 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\", both references",
+   "ok": true
+  },
+  {
+   "name": "390 an extra invoice that day: \"+ £2.50\"",
+   "ok": true
+  },
+  {
+   "name": "390 Sent: its market, total and reference",
+   "ok": true
+  },
+  {
+   "name": "390 Waiting: no total, no Details; Not trading: no total, no Details",
+   "ok": true
+  },
+  {
+   "name": "390 Details: that day's audit report (the accountant row: reference, orders, gross sales, payments, events)",
+   "ok": true
+  },
+  {
+   "name": "390 details: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 details: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 details: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 Details › \"⬇ Download\": the accountant file for that one day, saved as the server names it, bytes unchanged",
+   "ok": true
+  },
+  {
+   "name": "390 Send now: accounting_send_now, \"1 document sent\", the days read again",
+   "ok": true
+  },
+  {
+   "name": "390 Settings › opens Settings › Accounting (onOpenSettings)",
+   "ok": true
+  },
+  {
+   "name": "390 the range picker reads the chosen days (from 1 Dec to 9 Dec)",
+   "ok": true
+  },
+  {
+   "name": "390 the download block is here, in its own card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ For your accountant",
+   "ok": true
+  },
+  {
+   "name": "390 accounting connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 the import buttons: the same four requests (format, from, to) and the same file names and bytes as from Sales & profit before",
+   "ok": true
+  },
+  {
+   "name": "390 connected, drafts off: no \"As drafts\" tag",
+   "ok": true
+  },
+  {
+   "name": "390 drafts off: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 drafts off: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 drafts off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 drafts off: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 connected but paused: Send now is off",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: \"Connect Xero or QuickBooks to send your sales automatically.\" and \"Settings ›\"",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 Pay as you go: the locked line only (\"Available on Pro and Unlimited\")",
+   "ok": true
+  },
+  {
+   "name": "390 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 connections switched off: no status card; the days and the download block still show",
+   "ok": true
+  },
+  {
+   "name": "390 off: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 off: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 off: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 the moved block, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
+   "ok": true
+  },
+  {
+   "name": "390 no sales: no page error",
+   "ok": true
+  },
+  {
+   "name": "390 settings: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "390 settings: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "390 settings: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 Settings keeps the connection, the mapping, the drafts switch and \"Last sent\"",
+   "ok": true
+  },
+  {
+   "name": "390 \"See what's been sent ›\" → Reports › Accounting",
+   "ok": true
+  },
+  {
+   "name": "390 See what's been sent › calls onSeeSent",
+   "ok": true
+  },
+  {
+   "name": "390 \"Wed 9 Dec is waiting for Night Market to be closed.\"",
+   "ok": true
+  },
+  {
+   "name": "390 settings: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 before (accounting-1's page): the download block is on Sales & profit",
+   "ok": true
+  },
+  {
+   "name": "1280 before: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 three pills: \"Sales & profit\" (selected, the default) / \"Forecasts\" / \"Accounting\"",
+   "ok": true
+  },
+  {
+   "name": "1280 the pills are Settings' pill style (subtabBtn: rounded-full, slate-900 when on)",
+   "ok": true
+  },
+  {
+   "name": "1280 the pill bar is labelled \"Report pages\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Sales & profit: no download block any more",
+   "ok": true
+  },
+  {
+   "name": "1280 Sales & profit: otherwise word for word the same as before (the two accountant CSVs stay)",
+   "ok": true
+  },
+  {
+   "name": "1280 sales: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 sales: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 sales: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 sales: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 the Forecasts pill is selected",
+   "ok": true
+  },
+  {
+   "name": "1280 forecasts: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 forecasts: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 forecasts: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET: forecast state; day and market, the time, the weather",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET: \"14 pre-orders so far\", \"Expect 70–95 orders\"",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET: \"Prep\" lists the top 5 dishes with ranges (Tiramisu, 6th, only in the full list), ran-out tag",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET: notes from last time, \"+ Add a note\", the MET credit",
+   "ok": true
+  },
+  {
+   "name": "1280 + Add a note saves to the market (add_event_note) and reads again",
+   "ok": true
+  },
+  {
+   "name": "1280 Show details: markets compared, forecast vs actual (68–92 → 84), sold out, left out, weather",
+   "ok": true
+  },
+  {
+   "name": "1280 Full list ›: every dish, ordered and expected (6 rows, Tiramisu 0 · 5–12)",
+   "ok": true
+  },
+  {
+   "name": "1280 full list: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 full list: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 full list: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 Print: a printable page with the market, the range, every dish, then print()",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT 7 DAYS — FOR BUYING STOCK: one row per market (4), day, market, range, the three busiest dishes",
+   "ok": true
+  },
+  {
+   "name": "1280 a new pitch in the week: \"No forecast yet — we need a few markets here first.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 \"This week: about 175–242 orders\" (70+45+60 … 95+64+83)",
+   "ok": true
+  },
+  {
+   "name": "1280 \"⬇ Prep list for the week\": a CSV (BOM, CRLF), Dish / Low / High",
+   "ok": true
+  },
+  {
+   "name": "1280 the prep list's totals: each dish summed across the week's forecast markets (Margherita 100–139, Pepperoni 74–107, Nduja 39–59, Garlic Bread 57–88, San Pellegrino 24–42, Tiramisu 5–12), busiest first",
+   "ok": true
+  },
+  {
+   "name": "1280 HOW CLOSE WERE WE? — LAST MARKETS: day, market, expected range, actual, In range / Busier / Quieter",
+   "ok": true
+  },
+  {
+   "name": "1280 the note: \"Markets that closed early or stopped orders are left out automatically. Based only on orders taken in HatchGrab.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 forecasts: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET, a new pitch: state \"new\", \"First market here\", \"No forecast yet — we need a few markets here first.\", what's ordered, notes",
+   "ok": true
+  },
+  {
+   "name": "1280 new pitch: no weather yet → \"no weather\" line, no MET credit",
+   "ok": true
+  },
+  {
+   "name": "1280 new pitch: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 new pitch: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 new pitch: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 new pitch: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 NEXT MARKET, prep only (no forecast): state \"prep\", what's ordered so far, notes, Full list ›, no Expect line",
+   "ok": true
+  },
+  {
+   "name": "1280 prep only: the full list has Dish / Ordered (no Expected column)",
+   "ok": true
+  },
+  {
+   "name": "1280 prep only: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 prep only: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 prep only: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 prep only: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 Pay as you go: \"Available on Pro and Unlimited\" (top, the 7 days, the accuracy); no week rows, no accuracy rows, no review asked",
+   "ok": true
+  },
+  {
+   "name": "1280 Pay as you go: the Next market card still shows what's ordered (prep-only, as the dashboard did on every plan)",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 too little history anywhere: every week row \"No forecast yet — …\", no week total, no CSV link",
+   "ok": true
+  },
+  {
+   "name": "1280 sparse: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 no markets in the next 7 days: \"No markets in the next 7 days.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 none: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 accounting connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 accounting connected: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 accounting connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 status card: \"✓ Sending to Xero · Pizza Kitchen Ltd\", \"As drafts\", the line, Send now, Settings ›",
+   "ok": true
+  },
+  {
+   "name": "1280 DAILY SUMMARIES: the last 14 days by default (no range sent; the server's 26 Nov – 9 Dec), newest first",
+   "ok": true
+  },
+  {
+   "name": "1280 Wed 9 Dec: \"Waiting — close Night Market to finish this day\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Tue 8 Dec: \"Sent as draft\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Mon 7 Dec: \"Sent\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Sun 6 Dec: \"Not trading\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Sat 5 Dec: \"Nothing to send\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Fri 4 Dec: \"Couldn't send — retrying\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Thu 3 Dec: \"Paused — pick an account again\"",
+   "ok": true
+  },
+  {
+   "name": "1280 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\", both references",
+   "ok": true
+  },
+  {
+   "name": "1280 an extra invoice that day: \"+ £2.50\"",
+   "ok": true
+  },
+  {
+   "name": "1280 Sent: its market, total and reference",
+   "ok": true
+  },
+  {
+   "name": "1280 Waiting: no total, no Details; Not trading: no total, no Details",
+   "ok": true
+  },
+  {
+   "name": "1280 Details: that day's audit report (the accountant row: reference, orders, gross sales, payments, events)",
+   "ok": true
+  },
+  {
+   "name": "1280 details: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 details: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 details: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 Details › \"⬇ Download\": the accountant file for that one day, saved as the server names it, bytes unchanged",
+   "ok": true
+  },
+  {
+   "name": "1280 Send now: accounting_send_now, \"1 document sent\", the days read again",
+   "ok": true
+  },
+  {
+   "name": "1280 Settings › opens Settings › Accounting (onOpenSettings)",
+   "ok": true
+  },
+  {
+   "name": "1280 the range picker reads the chosen days (from 1 Dec to 9 Dec)",
+   "ok": true
+  },
+  {
+   "name": "1280 the download block is here, in its own card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ For your accountant",
+   "ok": true
+  },
+  {
+   "name": "1280 accounting connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 the import buttons: the same four requests (format, from, to) and the same file names and bytes as from Sales & profit before",
+   "ok": true
+  },
+  {
+   "name": "1280 connected, drafts off: no \"As drafts\" tag",
+   "ok": true
+  },
+  {
+   "name": "1280 drafts off: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 drafts off: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 drafts off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 drafts off: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 connected but paused: Send now is off",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: \"Connect Xero or QuickBooks to send your sales automatically.\" and \"Settings ›\"",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 Pay as you go: the locked line only (\"Available on Pro and Unlimited\")",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 payg: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 connections switched off: no status card; the days and the download block still show",
+   "ok": true
+  },
+  {
+   "name": "1280 off: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 off: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 off: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 off: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 the moved block, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
+   "ok": true
+  },
+  {
+   "name": "1280 no sales: no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 settings: nothing sticks out of the section or the screen",
+   "ok": true
+  },
+  {
+   "name": "1280 settings: no word broken over two lines",
+   "ok": true
+  },
+  {
+   "name": "1280 settings: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 Settings keeps the connection, the mapping, the drafts switch and \"Last sent\"",
+   "ok": true
+  },
+  {
+   "name": "1280 \"See what's been sent ›\" → Reports › Accounting",
+   "ok": true
+  },
+  {
+   "name": "1280 See what's been sent › calls onSeeSent",
+   "ok": true
+  },
+  {
+   "name": "1280 \"Wed 9 Dec is waiting for Night Market to be closed.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 settings: no page error",
+   "ok": true
+  }
+ ]
+}

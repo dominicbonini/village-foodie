@@ -391,6 +391,8 @@
       "cash": "Arkëtime në kesh",
       "unmarked": "Arkëtime në vend",
       "tips": "Bakshishet"
-    }
+    },
+    "seeSent": "Shihni çfarë është dërguar ›",
+    "waiting": "{day} pret që të mbyllet {event}."
   }
 }

@@ -4490,7 +4490,9 @@
         "cash": "Încasări în numerar",
         "unmarked": "Încasări la fața locului",
         "tips": "Bacșișuri"
-      }
+      },
+      "seeSent": "Vedeți ce s-a trimis ›",
+      "waiting": "{day} așteaptă închiderea evenimentului {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Fără eveniment",
       "creditNote": "Factură de stornare",
       "extraInvoice": "Factură suplimentară"
+    },
+    "sections": {
+      "label": "Pagini de rapoarte",
+      "sales": "Vânzări și profit",
+      "forecasts": "Prognoze",
+      "accounting": "Contabilitate"
+    },
+    "forecasts": {
+      "locked": "Disponibil în planurile Pro și Nelimitat",
+      "preorders": "{n, plural, one {# precomandă până acum} few {# precomenzi până acum} other {# de precomenzi până acum}}",
+      "prep": "Preparare",
+      "fullList": "Lista completă ›",
+      "colDish": "Preparat",
+      "colOrdered": "Comandate",
+      "colExpected": "Așteptate",
+      "print": "Imprimați",
+      "close": "Închideți",
+      "weekTitle": "Următoarele 7 zile — pentru aprovizionare",
+      "rangeOrders": "Comenzi: {low}–{high}",
+      "weekTotal": "Comenzi săptămâna aceasta: aproximativ {low}–{high}",
+      "weekCsv": "⬇ Lista de preparare pentru săptămână",
+      "csvLow": "Minim",
+      "csvHigh": "Maxim",
+      "noForecastYet": "Încă nu există prognoză — mai întâi avem nevoie de câteva piețe aici.",
+      "noMarkets": "Nicio piață în următoarele 7 zile.",
+      "accTitle": "Cât de aproape am fost? — ultimele piețe",
+      "colDay": "Zi",
+      "colMarket": "Piață",
+      "colActual": "Real",
+      "colResult": "Rezultat",
+      "inRange": "În interval",
+      "busier": "Mai aglomerat",
+      "quieter": "Mai liniștit",
+      "accNote": "Piețele închise mai devreme sau cu comenzile oprite sunt excluse automat. Se bazează doar pe comenzile primite în HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Se trimite către {program} · {organisation}",
+      "asDrafts": "Ca ciorne",
+      "eachMorning": "În fiecare dimineață, vânzările de ieri sunt trimise ca un singur rezumat zilnic.",
+      "settings": "Setări ›",
+      "notConnected": "Conectați Xero sau QuickBooks pentru a trimite automat vânzările.",
+      "summariesTitle": "Rezumate zilnice",
+      "colDay": "Zi",
+      "colMarkets": "Piețe",
+      "colTotal": "Total",
+      "colStatus": "Stare",
+      "colReference": "Referință",
+      "refund": "+ rambursare −{amount}",
+      "details": "Detalii",
+      "download": "⬇ Descărcați",
+      "loadError": "Nu s-a putut încărca. Încercați din nou mai târziu.",
+      "status": {
+        "sent": "Trimis",
+        "draft": "Trimis ca ciornă",
+        "failed": "Nu s-a putut trimite — se reîncearcă",
+        "paused": "Suspendat — alegeți din nou un cont",
+        "nothing": "Nimic de trimis",
+        "notTrading": "Fără activitate",
+        "waiting": "În așteptare — închideți {event} pentru a încheia această zi"
+      }
     }
   },
   "socialPosts": {

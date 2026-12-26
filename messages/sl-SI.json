@@ -4490,7 +4490,9 @@
         "cash": "Gotovinski izkupiček",
         "unmarked": "Izkupiček na mestu",
         "tips": "Napitnine"
-      }
+      },
+      "seeSent": "Oglejte si, kaj je bilo poslano ›",
+      "waiting": "{day} čaka, da se zapre {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Brez dogodka",
       "creditNote": "Dobropis",
       "extraInvoice": "Dodatni račun"
+    },
+    "sections": {
+      "label": "Strani poročil",
+      "sales": "Prodaja in dobiček",
+      "forecasts": "Napovedi",
+      "accounting": "Računovodstvo"
+    },
+    "forecasts": {
+      "locked": "Na voljo v paketih Pro in Neomejeno",
+      "preorders": "{n, plural, one {Doslej # prednaročilo} two {Doslej # prednaročili} few {Doslej # prednaročila} other {Doslej # prednaročil}}",
+      "prep": "Priprava",
+      "fullList": "Celoten seznam ›",
+      "colDish": "Jed",
+      "colOrdered": "Naročeno",
+      "colExpected": "Pričakovano",
+      "print": "Natisni",
+      "close": "Zapri",
+      "weekTitle": "Naslednjih 7 dni — za nakup zalog",
+      "rangeOrders": "{low}–{high} naročil",
+      "weekTotal": "Ta teden: približno {low}–{high} naročil",
+      "weekCsv": "⬇ Seznam priprave za teden",
+      "csvLow": "Min.",
+      "csvHigh": "Maks.",
+      "noForecastYet": "Napovedi še ni — najprej potrebujemo nekaj tržnic tukaj.",
+      "noMarkets": "V naslednjih 7 dneh ni tržnic.",
+      "accTitle": "Kako natančni smo bili? — zadnje tržnice",
+      "colDay": "Dan",
+      "colMarket": "Tržnica",
+      "colActual": "Dejansko",
+      "colResult": "Rezultat",
+      "inRange": "V razponu",
+      "busier": "Bolj živahno",
+      "quieter": "Bolj mirno",
+      "accNote": "Tržnice, ki so se zaprle predčasno ali ustavile naročila, so samodejno izpuščene. Upoštevana so le naročila, prejeta v HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Pošiljanje v {program} · {organisation}",
+      "asDrafts": "Kot osnutki",
+      "eachMorning": "Vsako jutro se včerajšnja prodaja pošlje kot en dnevni povzetek.",
+      "settings": "Nastavitve ›",
+      "notConnected": "Povežite Xero ali QuickBooks za samodejno pošiljanje prodaje.",
+      "summariesTitle": "Dnevni povzetki",
+      "colDay": "Dan",
+      "colMarkets": "Tržnice",
+      "colTotal": "Skupaj",
+      "colStatus": "Stanje",
+      "colReference": "Sklic",
+      "refund": "+ vračilo −{amount}",
+      "details": "Podrobnosti",
+      "download": "⬇ Prenesi",
+      "loadError": "Nalaganje ni uspelo. Poskusite znova pozneje.",
+      "status": {
+        "sent": "Poslano",
+        "draft": "Poslano kot osnutek",
+        "failed": "Pošiljanje ni uspelo — poskušamo znova",
+        "paused": "Ustavljeno — znova izberite konto",
+        "nothing": "Ni česa poslati",
+        "notTrading": "Zaprto",
+        "waiting": "Čaka — zaprite {event}, da zaključite ta dan"
+      }
     }
   },
   "socialPosts": {

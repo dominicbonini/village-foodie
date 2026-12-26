@@ -4490,7 +4490,9 @@
         "cash": "Arkëtime në kesh",
         "unmarked": "Arkëtime në vend",
         "tips": "Bakshishet"
-      }
+      },
+      "seeSent": "Shihni çfarë është dërguar ›",
+      "waiting": "{day} pret që të mbyllet {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Pa event",
       "creditNote": "Notë krediti",
       "extraInvoice": "Faturë shtesë"
+    },
+    "sections": {
+      "label": "Faqet e raporteve",
+      "sales": "Shitjet dhe fitimi",
+      "forecasts": "Parashikimet",
+      "accounting": "Kontabiliteti"
+    },
+    "forecasts": {
+      "locked": "E disponueshme në paketat Pro dhe Pa limit",
+      "preorders": "{n, plural, one {# porosi paraprake deri tani} other {# porosi paraprake deri tani}}",
+      "prep": "Përgatitja",
+      "fullList": "Lista e plotë ›",
+      "colDish": "Pjata",
+      "colOrdered": "Porositur",
+      "colExpected": "Pritet",
+      "print": "Printo",
+      "close": "Mbyll",
+      "weekTitle": "7 ditët e ardhshme — për blerjen e mallit",
+      "rangeOrders": "{low}–{high} porosi",
+      "weekTotal": "Këtë javë: rreth {low}–{high} porosi",
+      "weekCsv": "⬇ Lista e përgatitjes për javën",
+      "csvLow": "Min.",
+      "csvHigh": "Maks.",
+      "noForecastYet": "Ende pa parashikim — na duhen fillimisht disa tregje këtu.",
+      "noMarkets": "Asnjë treg në 7 ditët e ardhshme.",
+      "accTitle": "Sa afër qemë? — tregjet e fundit",
+      "colDay": "Dita",
+      "colMarket": "Tregu",
+      "colActual": "Faktike",
+      "colResult": "Rezultati",
+      "inRange": "Brenda intervalit",
+      "busier": "Më shumë porosi",
+      "quieter": "Më pak porosi",
+      "accNote": "Tregjet që u mbyllën herët ose ndalën porositë përjashtohen automatikisht. Bazuar vetëm në porositë e marra në HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Po dërgohet te {program} · {organisation}",
+      "asDrafts": "Si drafte",
+      "eachMorning": "Çdo mëngjes, shitjet e djeshme dërgohen si një përmbledhje ditore.",
+      "settings": "Cilësimet ›",
+      "notConnected": "Lidhni Xero ose QuickBooks për t’i dërguar shitjet automatikisht.",
+      "summariesTitle": "Përmbledhjet ditore",
+      "colDay": "Dita",
+      "colMarkets": "Tregjet",
+      "colTotal": "Totali",
+      "colStatus": "Statusi",
+      "colReference": "Referenca",
+      "refund": "+ rimbursim −{amount}",
+      "details": "Detaje",
+      "download": "⬇ Shkarko",
+      "loadError": "Nuk u ngarkua. Provoni sërish më vonë.",
+      "status": {
+        "sent": "U dërgua",
+        "draft": "U dërgua si draft",
+        "failed": "Nuk u dërgua — po provojmë sërish",
+        "paused": "Në pauzë — zgjidhni sërish një llogari",
+        "nothing": "Asgjë për të dërguar",
+        "notTrading": "Pa aktivitet",
+        "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë"
+      }
     }
   },
   "socialPosts": {

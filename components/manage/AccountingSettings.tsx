@@ -7,6 +7,9 @@
 //   • "WHERE EACH PART GOES" — one dropdown per part from the program's own accounts and tax rates (refreshed on open), "Create these for me";
 //   • "Send as drafts" (Xero only — QuickBooks has no drafts), "Send now", the Stripe feed note;
 //   • paused ("Pick the account for {part} again", the row marked), revoked, and a day of failures ("Couldn't send {day}. We'll keep trying.").
+//   • reports-layout-1 (26 Dec 2026): "See what's been sent ›" (Reports › Accounting — the daily summaries and their statuses) under the
+//     one-line "Last sent", and "{day} is waiting for {event} to be closed." when an event left open holds a day back (get_accounting_settings
+//     `waiting`, lib/accounting/history.ts waitingDay).
 // Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts, accounting_send_now,
 // accounting_disconnect (app/api/manage/route.ts).
 import { useCallback, useEffect, useState } from 'react'
@@ -28,7 +31,7 @@ type Conn = {
   taxRows: { key: string; rateMilli: number | null; picked: string | null; choices: Choice[] }[]
   creatable: Row[]; chartAt: string | null; stale: boolean
 }
-type Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null }
+type Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null; waiting?: { day: string; label: string; event: string } | null }
 
 const PROGRAM: Record<ProviderId, string> = { xero: 'Xero', quickbooks: 'QuickBooks' }
 /** The brief's rows, in its order: the tax row sits after Food and drink sales. */
@@ -36,12 +39,14 @@ const ORDER: (Row | 'tax')[] = ['sales', 'tax', 'delivery', 'tips', 'online', 'c
 const selectCls = 'w-full sm:w-64 text-sm rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-800 disabled:opacity-50'
 const btn = 'inline-flex items-center justify-center text-sm font-semibold px-4 py-2 rounded-xl border disabled:opacity-50'
 
-export function AccountingSettings({ api, showToast, onAvailable, connectHref }: {
+export function AccountingSettings({ api, showToast, onAvailable, connectHref, onSeeSent }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape
   api: (action: string, extra?: Record<string, unknown>) => Promise<any>
   showToast: (msg: string, kind?: 'success' | 'error') => void
   onAvailable?: (available: boolean) => void
   connectHref: (p: ProviderId) => string
+  /** reports-layout-1: opens Reports › Accounting. */
+  onSeeSent?: () => void
 }) {
   const t = useT('manageSettings')
   const [page, setPage] = useState<Page | null>(null)
@@ -161,7 +166,9 @@ export function AccountingSettings({ api, showToast, onAvailable, connectHref }:
             <p className="text-xs text-slate-500" data-accounting-last-sent="">{c.lastSent
               ? t('accounting.lastSent', { when: c.lastSent.at, day: c.lastSent.day, amount: c.lastSent.amount, reference: c.lastSent.reference })
               : t('accounting.notSentYet')}</p>
+            {onSeeSent && <button type="button" onClick={onSeeSent} className="text-sm font-semibold text-orange-600 hover:text-orange-700" data-accounting-see-sent="">{t('accounting.seeSent')}</button>}
           </div>
+          {page.waiting && <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-800" data-accounting-waiting="">{t('accounting.waiting', { day: page.waiting.label, event: page.waiting.event || page.waiting.label })}</p>}
           {paused && c.pausePartLabel && (
             <div className="rounded-xl border border-red-200 bg-red-50 p-3" data-accounting-paused="">
               <p className="text-sm font-semibold text-red-700">{t('accounting.paused', { part: c.pausePartLabel })}</p>

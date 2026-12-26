@@ -391,6 +391,8 @@
       "cash": "Gotovinski promet",
       "unmarked": "Promet na licu mesta",
       "tips": "Bakšiš"
-    }
+    },
+    "seeSent": "Pogledajte šta je poslato ›",
+    "waiting": "{day} čeka da se {event} zatvori."
   }
 }

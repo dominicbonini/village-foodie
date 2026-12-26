@@ -391,6 +391,8 @@
       "cash": "Utarg gotówkowy",
       "unmarked": "Utarg na miejscu",
       "tips": "Napiwki"
-    }
+    },
+    "seeSent": "Zobacz, co zostało wysłane ›",
+    "waiting": "{day}: czeka na zamknięcie wydarzenia {event}."
   }
 }

@@ -4490,7 +4490,9 @@
         "cash": "Készpénzes bevétel",
         "unmarked": "Helyszíni bevétel",
         "tips": "Borravalók"
-      }
+      },
+      "seeSent": "Elküldött tételek megtekintése ›",
+      "waiting": "{day}: várakozás, amíg {event} befejeződik."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Nincs esemény",
       "creditNote": "Jóváíró számla",
       "extraInvoice": "Kiegészítő számla"
+    },
+    "sections": {
+      "label": "Kimutatásoldalak",
+      "sales": "Értékesítés és nyereség",
+      "forecasts": "Előrejelzések",
+      "accounting": "Könyvelés"
+    },
+    "forecasts": {
+      "locked": "A Pro és a Korlátlan csomagban érhető el",
+      "preorders": "{n, plural, one {Eddig # előrendelés} other {Eddig # előrendelés}}",
+      "prep": "Elkészítés",
+      "fullList": "Teljes lista ›",
+      "colDish": "Étel",
+      "colOrdered": "Rendelve",
+      "colExpected": "Várható",
+      "print": "Nyomtatás",
+      "close": "Bezárás",
+      "weekTitle": "Következő 7 nap — a beszerzéshez",
+      "rangeOrders": "{low}–{high} rendelés",
+      "weekTotal": "Ezen a héten: kb. {low}–{high} rendelés",
+      "weekCsv": "⬇ Heti elkészítési lista",
+      "csvLow": "Min.",
+      "csvHigh": "Max.",
+      "noForecastYet": "Még nincs előrejelzés — előbb néhány piac kell ezen a helyszínen.",
+      "noMarkets": "A következő 7 napban nincs piac.",
+      "accTitle": "Mennyire voltunk pontosak? — legutóbbi piacok",
+      "colDay": "Nap",
+      "colMarket": "Piac",
+      "colActual": "Tényleges",
+      "colResult": "Eredmény",
+      "inRange": "Sávon belül",
+      "busier": "Forgalmasabb",
+      "quieter": "Csendesebb",
+      "accNote": "A korán zárt vagy a rendeléseket korán leállító piacok automatikusan kimaradnak. Csak a HatchGrabben felvett rendelések alapján."
+    },
+    "accountingTab": {
+      "sending": "✓ Küldés ide: {program} · {organisation}",
+      "asDrafts": "Piszkozatként",
+      "eachMorning": "Minden reggel a tegnapi értékesítés egyetlen napi összesítőként megy el.",
+      "settings": "Beállítások ›",
+      "notConnected": "Csatlakoztassa a Xero vagy a QuickBooks programot, hogy az értékesítés automatikusan elmenjen.",
+      "summariesTitle": "Napi összesítők",
+      "colDay": "Nap",
+      "colMarkets": "Piacok",
+      "colTotal": "Összesen",
+      "colStatus": "Állapot",
+      "colReference": "Hivatkozás",
+      "refund": "+ visszatérítés −{amount}",
+      "details": "Részletek",
+      "download": "⬇ Letöltés",
+      "loadError": "Nem sikerült betölteni. Próbálja újra később.",
+      "status": {
+        "sent": "Elküldve",
+        "draft": "Piszkozatként elküldve",
+        "failed": "Nem sikerült elküldeni — újrapróbálkozás",
+        "paused": "Szünetel — válasszon újra számlát",
+        "nothing": "Nincs mit küldeni",
+        "notTrading": "Nem volt árusítás",
+        "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson"
+      }
     }
   },
   "socialPosts": {

@@ -391,6 +391,8 @@
       "cash": "Terimaan tunai",
       "unmarked": "Terimaan walk-in",
       "tips": "Tip"
-    }
+    },
+    "seeSent": "Lihat apa yang telah dihantar ›",
+    "waiting": "{day} sedang menunggu {event} ditutup."
   }
 }

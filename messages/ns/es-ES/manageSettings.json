@@ -391,6 +391,8 @@
       "cash": "Cobros en efectivo",
       "unmarked": "Cobros en ventanilla",
       "tips": "Propinas"
-    }
+    },
+    "seeSent": "Ver lo enviado ›",
+    "waiting": "{day} está a la espera de que termine {event}."
   }
 }

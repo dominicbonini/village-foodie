@@ -226,9 +226,12 @@ const world = () => applyingDb({
   // ⚠️ components/admin's discovery panels have an unrelated `event_notes` FIELD (a scraped event's notes, 7a9b8232): the check is
   //    for the new TABLE (from('event_notes')), the four actions and MET.
   const NOTES_OR_MET = /from\(['"]event_notes['"]\)|(add|update|delete|list)_event_notes?\b|met_norway/
+  // ⚠️ RE-PINNED (reports-layout-1, 26 Dec 2026): the panel left the dashboard — its logic moved to Manage › Reports › Forecasts
+  //    (components/manage/reports/ReportsForecasts.tsx, the agreed screen now); the old dashboard path is kept for an older tree.
+  const AGREED_SCREENS = [path.join('dashboard', 'NextMarketPanel.tsx'), path.join('manage', 'reports', 'ReportsForecasts.tsx')]
   // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the dashboard's Next market panel (components/dashboard/NextMarketPanel.tsx) is the agreed
   //    screen for the notes ("+ Add a note" → add_event_note); every other component still may not mention them.
-  t('no screen, no message file, no ordering or stock code mentions the notes or MET', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && String(f) !== path.join('dashboard', 'NextMarketPanel.tsx') && NOTES_OR_MET.test(read(path.join('components', String(f)))))
+  t('no screen, no message file, no ordering or stock code mentions the notes or MET', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && !AGREED_SCREENS.includes(String(f)) && NOTES_OR_MET.test(read(path.join('components', String(f)))))
     && !NOTES_OR_MET.test(read('messages/en-GB.json')) && !NOTES_OR_MET.test(read('lib/stock-availability.ts')) && !NOTES_OR_MET.test(read('lib/stock-availability.ts')))
 
   console.log(`\n${fail ? '🔴' : '✅'} forecast-2: ${pass} passed, ${fail} failed`)

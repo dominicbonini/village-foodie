@@ -1,0 +1,797 @@
+{
+ "ok": true,
+ "available": true,
+ "planAllows": true,
+ "connection": {
+  "provider": "xero",
+  "program": "Xero",
+  "orgName": "Pizza Kitchen Ltd",
+  "status": "active",
+  "drafts": true
+ },
+ "from": "2026-11-26",
+ "to": "2026-12-09",
+ "currency": "GBP",
+ "days": [
+  {
+   "day": "2026-12-09",
+   "markets": [
+    "Night Market"
+   ],
+   "totalMinor": null,
+   "adjustment": null,
+   "status": "waiting",
+   "waitingEvent": "Night Market",
+   "references": [],
+   "closed": false,
+   "summary": null,
+   "label": "D:2026-12-09",
+   "total": null,
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-08",
+   "markets": [
+    "Market Square"
+   ],
+   "totalMinor": 2000,
+   "adjustment": null,
+   "status": null,
+   "waitingEvent": null,
+   "references": [
+    "HG-20261208-SALES"
+   ],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-08",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261208-SALES",
+     "lines": [
+      {
+       "part": "sales",
+       "treatment": "taxable",
+       "rateMilli": 20000,
+       "inclusive": true,
+       "netMinor": 1667,
+       "taxMinor": 333,
+       "grossMinor": 2000
+      }
+     ],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 2000
+     },
+     "totalMinor": 2000
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 2,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 2,
+      "grossMinor": 2000
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": [
+      {
+       "id": "e8",
+       "name": "Market Square",
+       "orders": 2,
+       "grossMinor": 2000
+      }
+     ]
+    }
+   },
+   "label": "D:2026-12-08",
+   "total": "£20.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-07",
+   "markets": [
+    "Market Square"
+   ],
+   "totalMinor": 950,
+   "adjustment": null,
+   "status": "sent",
+   "waitingEvent": null,
+   "references": [
+    "HG-20261207-SALES"
+   ],
+   "closed": true,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-07",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261207-SALES",
+     "lines": [
+      {
+       "part": "sales",
+       "treatment": "taxable",
+       "rateMilli": 20000,
+       "inclusive": true,
+       "netMinor": 792,
+       "taxMinor": 158,
+       "grossMinor": 950
+      }
+     ],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 950
+     },
+     "totalMinor": 950
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 1,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 1,
+      "grossMinor": 950
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": [
+      {
+       "id": "e7",
+       "name": "Market Square",
+       "orders": 1,
+       "grossMinor": 950
+      }
+     ]
+    }
+   },
+   "label": "D:2026-12-07",
+   "total": "£9.50",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-06",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-06",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261206-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-06",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-05",
+   "markets": [
+    "Market Square"
+   ],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "nothing",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-05",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261205-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-05",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-04",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-04",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261204-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-04",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-03",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-03",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261203-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-03",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-02",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-02",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261202-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-02",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-12-01",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-12-01",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261201-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-12-01",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-11-30",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-11-30",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261130-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-11-30",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-11-29",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-11-29",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261129-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-11-29",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-11-28",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-11-28",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261128-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-11-28",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-11-27",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-11-27",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261127-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-11-27",
+   "total": "£0.00",
+   "adjustmentText": null
+  },
+  {
+   "day": "2026-11-26",
+   "markets": [],
+   "totalMinor": 0,
+   "adjustment": null,
+   "status": "not_trading",
+   "waitingEvent": null,
+   "references": [],
+   "closed": false,
+   "summary": {
+    "version": 1,
+    "day": "2026-11-26",
+    "book": "",
+    "currency": "GBP",
+    "sales": {
+     "kind": "sales",
+     "credit": false,
+     "reference": "HG-20261126-SALES",
+     "lines": [],
+     "payments": {
+      "online": 0,
+      "cash": 0,
+      "card": 0,
+      "unmarked": 0
+     },
+     "totalMinor": 0
+    },
+    "adjustment": null,
+    "audit": {
+     "orders": 0,
+     "online": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "walkup": {
+      "orders": 0,
+      "grossMinor": 0
+     },
+     "freeDishes": 0,
+     "freeDishValueMinor": 0,
+     "moneyOffMinor": 0,
+     "promoMinor": 0,
+     "refundsMinor": 0,
+     "refundDueMinor": 0,
+     "changedOrders": 0,
+     "movedPaymentsMinor": 0,
+     "estimatedTax": false,
+     "otherCurrencyOrders": 0,
+     "events": []
+    }
+   },
+   "label": "D:2026-11-26",
+   "total": "£0.00",
+   "adjustmentText": null
+  }
+ ],
+ "waiting": {
+  "day": "2026-12-09",
+  "label": "D:2026-12-09",
+  "event": "Night Market"
+ }
+}

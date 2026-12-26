@@ -4490,7 +4490,9 @@
         "cash": "Grynųjų pinigų pajamos",
         "unmarked": "Pajamos vietoje",
         "tips": "Arbatpinigiai"
-      }
+      },
+      "seeSent": "Žiūrėti, kas išsiųsta ›",
+      "waiting": "{day} laukia, kol bus uždaryta: {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Be renginio",
       "creditNote": "Kreditinė sąskaita",
       "extraInvoice": "Papildoma sąskaita"
+    },
+    "sections": {
+      "label": "Ataskaitų puslapiai",
+      "sales": "Pardavimai ir pelnas",
+      "forecasts": "Prognozės",
+      "accounting": "Apskaita"
+    },
+    "forecasts": {
+      "locked": "Prieinama planuose Pro ir Neribotas",
+      "preorders": "{n, plural, one {# išankstinis užsakymas iki šiol} few {# išankstiniai užsakymai iki šiol} many {# išankstinio užsakymo iki šiol} other {# išankstinių užsakymų iki šiol}}",
+      "prep": "Paruošimas",
+      "fullList": "Visas sąrašas ›",
+      "colDish": "Patiekalas",
+      "colOrdered": "Užsakyta",
+      "colExpected": "Laukiama",
+      "print": "Spausdinti",
+      "close": "Uždaryti",
+      "weekTitle": "Kitos 7 dienos — atsargoms pirkti",
+      "rangeOrders": "Užsakymai: {low}–{high}",
+      "weekTotal": "Šią savaitę užsakymų: apie {low}–{high}",
+      "weekCsv": "⬇ Savaitės paruošimo sąrašas",
+      "csvLow": "Min.",
+      "csvHigh": "Maks.",
+      "noForecastYet": "Prognozės dar nėra — pirmiausia čia reikia kelių turgų.",
+      "noMarkets": "Per artimiausias 7 dienas turgų nėra.",
+      "accTitle": "Kiek tiksliai prognozavome? — paskutiniai turgūs",
+      "colDay": "Diena",
+      "colMarket": "Turgus",
+      "colActual": "Faktiškai",
+      "colResult": "Rezultatas",
+      "inRange": "Ribose",
+      "busier": "Judriau",
+      "quieter": "Ramiau",
+      "accNote": "Turgūs, kurie užsidarė anksčiau arba sustabdė užsakymus, automatiškai neįtraukiami. Remiamasi tik HatchGrab priimtais užsakymais."
+    },
+    "accountingTab": {
+      "sending": "✓ Siunčiama į {program} · {organisation}",
+      "asDrafts": "Kaip juodraščiai",
+      "eachMorning": "Kiekvieną rytą vakarykščiai pardavimai siunčiami kaip viena dienos suvestinė.",
+      "settings": "Nustatymai ›",
+      "notConnected": "Prijunkite Xero arba QuickBooks, kad pardavimai būtų siunčiami automatiškai.",
+      "summariesTitle": "Dienos suvestinės",
+      "colDay": "Diena",
+      "colMarkets": "Turgūs",
+      "colTotal": "Iš viso",
+      "colStatus": "Būsena",
+      "colReference": "Nuoroda",
+      "refund": "+ grąžinimas −{amount}",
+      "details": "Išsamiau",
+      "download": "⬇ Atsisiųsti",
+      "loadError": "Nepavyko įkelti. Bandykite vėliau.",
+      "status": {
+        "sent": "Išsiųsta",
+        "draft": "Išsiųsta kaip juodraštis",
+        "failed": "Nepavyko išsiųsti — bandoma dar kartą",
+        "paused": "Sustabdyta — iš naujo pasirinkite sąskaitą",
+        "nothing": "Nėra ką siųsti",
+        "notTrading": "Neprekiauta",
+        "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta"
+      }
     }
   },
   "socialPosts": {

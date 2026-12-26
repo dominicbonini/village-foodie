@@ -4490,7 +4490,9 @@
         "cash": "Terimaan tunai",
         "unmarked": "Terimaan walk-in",
         "tips": "Tip"
-      }
+      },
+      "seeSent": "Lihat apa yang telah dihantar ›",
+      "waiting": "{day} sedang menunggu {event} ditutup."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Tiada acara",
       "creditNote": "Nota kredit",
       "extraInvoice": "Invois tambahan"
+    },
+    "sections": {
+      "label": "Halaman laporan",
+      "sales": "Jualan & untung",
+      "forecasts": "Ramalan",
+      "accounting": "Perakaunan"
+    },
+    "forecasts": {
+      "locked": "Tersedia dalam pelan Pro dan Tanpa had",
+      "preorders": "{n, plural, other {# prapesanan setakat ini}}",
+      "prep": "Sedia",
+      "fullList": "Senarai penuh ›",
+      "colDish": "Hidangan",
+      "colOrdered": "Dipesan",
+      "colExpected": "Jangkaan",
+      "print": "Cetak",
+      "close": "Tutup",
+      "weekTitle": "7 hari akan datang — untuk membeli stok",
+      "rangeOrders": "{low}–{high} pesanan",
+      "weekTotal": "Minggu ini: kira-kira {low}–{high} pesanan",
+      "weekCsv": "⬇ Senarai persediaan untuk minggu ini",
+      "csvLow": "Rendah",
+      "csvHigh": "Tinggi",
+      "noForecastYet": "Belum ada ramalan — kami perlukan beberapa pasar di sini dahulu.",
+      "noMarkets": "Tiada pasar dalam 7 hari akan datang.",
+      "accTitle": "Sejauh mana tepatnya? — pasar terakhir",
+      "colDay": "Hari",
+      "colMarket": "Pasar",
+      "colActual": "Sebenar",
+      "colResult": "Keputusan",
+      "inRange": "Dalam julat",
+      "busier": "Lebih sibuk",
+      "quieter": "Lebih lengang",
+      "accNote": "Pasar yang tutup awal atau menghentikan pesanan dikecualikan secara automatik. Berdasarkan pesanan yang diambil dalam HatchGrab sahaja."
+    },
+    "accountingTab": {
+      "sending": "✓ Menghantar ke {program} · {organisation}",
+      "asDrafts": "Sebagai draf",
+      "eachMorning": "Setiap pagi, jualan semalam dihantar sebagai satu ringkasan harian.",
+      "settings": "Tetapan ›",
+      "notConnected": "Sambungkan Xero atau QuickBooks untuk menghantar jualan anda secara automatik.",
+      "summariesTitle": "Ringkasan harian",
+      "colDay": "Hari",
+      "colMarkets": "Pasar",
+      "colTotal": "Jumlah",
+      "colStatus": "Status",
+      "colReference": "Rujukan",
+      "refund": "+ bayaran balik −{amount}",
+      "details": "Butiran",
+      "download": "⬇ Muat turun",
+      "loadError": "Tidak dapat memuatkan ini. Cuba lagi nanti.",
+      "status": {
+        "sent": "Dihantar",
+        "draft": "Dihantar sebagai draf",
+        "failed": "Tidak dapat dihantar — mencuba semula",
+        "paused": "Dijeda — pilih akaun semula",
+        "nothing": "Tiada apa-apa untuk dihantar",
+        "notTrading": "Tidak berniaga",
+        "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut"
+      }
     }
   },
   "socialPosts": {

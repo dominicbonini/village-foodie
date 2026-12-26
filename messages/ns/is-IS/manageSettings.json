@@ -391,6 +391,8 @@
       "cash": "Reiðufjársala",
       "unmarked": "Sala á staðnum",
       "tips": "Þjórfé"
-    }
+    },
+    "seeSent": "Sjá hvað hefur verið sent ›",
+    "waiting": "{day} bíður eftir að {event} verði lokað."
   }
 }

@@ -4490,7 +4490,9 @@
         "cash": "Nakit tahsilatlar",
         "unmarked": "Yerinde tahsilatlar",
         "tips": "Bahşişler"
-      }
+      },
+      "seeSent": "Gönderilenleri görün ›",
+      "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Etkinlik yok",
       "creditNote": "İade faturası",
       "extraInvoice": "Ek fatura"
+    },
+    "sections": {
+      "label": "Rapor sayfaları",
+      "sales": "Satış ve kâr",
+      "forecasts": "Tahminler",
+      "accounting": "Muhasebe"
+    },
+    "forecasts": {
+      "locked": "Pro ve Sınırsız paketlerinde kullanılabilir",
+      "preorders": "{n, plural, one {Şu ana kadar # ön sipariş} other {Şu ana kadar # ön sipariş}}",
+      "prep": "Hazırlık",
+      "fullList": "Tam liste ›",
+      "colDish": "Ürün",
+      "colOrdered": "Sipariş edilen",
+      "colExpected": "Beklenen",
+      "print": "Yazdır",
+      "close": "Kapat",
+      "weekTitle": "Sonraki 7 gün — stok alımı için",
+      "rangeOrders": "{low}–{high} sipariş",
+      "weekTotal": "Bu hafta: yaklaşık {low}–{high} sipariş",
+      "weekCsv": "⬇ Haftalık hazırlık listesi",
+      "csvLow": "En az",
+      "csvHigh": "En çok",
+      "noForecastYet": "Henüz tahmin yok — önce burada birkaç pazar gerekiyor.",
+      "noMarkets": "Önümüzdeki 7 günde pazar yok.",
+      "accTitle": "Ne kadar isabetliydik? — son pazarlar",
+      "colDay": "Gün",
+      "colMarket": "Pazar",
+      "colActual": "Gerçekleşen",
+      "colResult": "Sonuç",
+      "inRange": "Aralıkta",
+      "busier": "Daha yoğun",
+      "quieter": "Daha sakin",
+      "accNote": "Erken kapanan veya siparişleri erken durdurulan pazarlar otomatik olarak hesaba katılmaz. Yalnızca HatchGrab üzerinden alınan siparişlere dayanır."
+    },
+    "accountingTab": {
+      "sending": "✓ {program} hesabına gönderiliyor · {organisation}",
+      "asDrafts": "Taslak olarak",
+      "eachMorning": "Her sabah dünkü satışlar tek bir günlük özet olarak gönderilir.",
+      "settings": "Ayarlar ›",
+      "notConnected": "Satışlarınızı otomatik olarak göndermek için Xero veya QuickBooks hesabınızı bağlayın.",
+      "summariesTitle": "Günlük özetler",
+      "colDay": "Gün",
+      "colMarkets": "Pazarlar",
+      "colTotal": "Toplam",
+      "colStatus": "Durum",
+      "colReference": "Referans",
+      "refund": "+ iade −{amount}",
+      "details": "Ayrıntılar",
+      "download": "⬇ İndir",
+      "loadError": "Yüklenemedi. Daha sonra tekrar deneyin.",
+      "status": {
+        "sent": "Gönderildi",
+        "draft": "Taslak olarak gönderildi",
+        "failed": "Gönderilemedi — yeniden deneniyor",
+        "paused": "Duraklatıldı — hesabı yeniden seçin",
+        "nothing": "Gönderilecek bir şey yok",
+        "notTrading": "Satış yapılmadı",
+        "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın"
+      }
     }
   },
   "socialPosts": {

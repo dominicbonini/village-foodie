@@ -195,22 +195,18 @@ function memDb(seed) {
 
   head('6 · wiring')
   {
+    // ⚠️ RE-PINNED (reports-layout-1, 26 Dec 2026, docs/reports-layout-1-report.md): "the dashboard is for live service only" — the Next market
+    //    panel left the dashboard's Orders tab (the page is again exactly the page before forecast-ui-1) and its logic moved, unchanged, to
+    //    Manage › Reports › Forecasts (components/manage/reports/ReportsForecasts.tsx). The checks below follow it there.
     const page = read('app/(app)/dashboard/[token]/page.tsx')
-    const at = page.indexOf('<NextMarketPanel')
-    const guard = page.slice(Math.max(0, at - 900), at)
-    t('the panel renders only for an approved, not-started market whose start is ahead; never on a demo or the walk-through', at > 0 && /!isDemo&&!inWalk&&activeEvent&&activeEvent\.status==='confirmed'/.test(guard) && /startAt=\{startAt\}/.test(page.slice(at, at + 300))
-      // the start check lives in the panel (no Date.now() in the dashboard's render): nothing once started, a timer flips it at the start
-      && /useState\(\(\) => Date\.now\(\) >= startAt\)/.test(read('components/dashboard/NextMarketPanel.tsx')) && /setTimeout\(\(\) => setStarted\(true\)/.test(read('components/dashboard/NextMarketPanel.tsx'))
-      && /if \(started\) return null/.test(read('components/dashboard/NextMarketPanel.tsx')))
-    t('it sits in the Orders tab above the counts; the counts, strip and orders below are untouched', page.indexOf('<NextMarketPanel') < page.indexOf("{id:'new',label:tDash('orders.statNew')"))
-    const panel = read('components/dashboard/NextMarketPanel.tsx')
-    // Q1 = B (Dominic, 25 Dec 2026): the event bar shows the market's venue, date and time; the panel's header never repeats them.
-    t('Q1 B: the panel has no venue heading and no date/time line (formatTime unused); the weather has its own line', !/<h2[^>]*>\{ev\.venue/.test(panel) && !/formatTime/.test(panel) && !/const when =/.test(panel) && /data-next-market-weather>\{weatherLine\}/.test(panel))
-    t('the panel says orders and has no upsell or plan wording', !/upgrade|Pro plan|Unlimited|unlock/i.test(panel))
+    t('the dashboard has no Next market panel any more (reports-layout-1: live service only)', !/NextMarketPanel|get_market_outlook|data-next-market/.test(page))
+    const panel = read('components/manage/reports/ReportsForecasts.tsx')
+    t('the panel\'s content lives in Manage › Reports › Forecasts: the three states, notes with + Add a note, Show details', /data-state=\{ok \? 'forecast' : f \? 'new' : 'prep'\}/.test(panel) && /add_event_note/.test(panel) && /data-next-market-details-toggle/.test(panel))
+    t('it reads the same outlook (get_market_outlook, the next 7 days) and says ORDERS', /api\('get_market_outlook', \{ days: 7 \}\)/.test(panel) && /nextMarket\.expectRange/.test(panel))
     const en = JSON.parse(read('messages/en-GB.json')).dashboard.nextMarket
-    // every 'nextMarket.x' literal: t('nextMarket.x') and the ternaries that pick a key (the history label, the left-out reason)
     const used = [...new Set([...panel.matchAll(/'nextMarket\.([a-zA-Z]+)'/g)].map(x => x[1]))]
-    t('every word the panel uses is in en-GB (and only those)', used.every(k => en[k]) && Object.keys(en).every(k => used.includes(k)), { missing: used.filter(k => !en[k]), unused: Object.keys(en).filter(k => !used.includes(k)) })
+    // "Orders so far" and "Expected sales by dish" gave way to reports-layout-1's "{n} pre-orders so far" and "Prep" (the brief's words).
+    t('every nextMarket word the card uses is in en-GB (all but ordersSoFar / byDish / noForecast / needMarkets, replaced by the brief\'s words)', used.every(k => en[k]) && Object.keys(en).filter(k => !used.includes(k)).sort().join() === 'byDish,needMarkets,noForecast,ordersSoFar', { missing: used.filter(k => !en[k]), unused: Object.keys(en).filter(k => !used.includes(k)) })
     t('the brief\'s English, exactly', en.expectRange === 'Expect {low}–{high} orders' && en.basedPlace === 'Based on your previous markets at {place} and the orders received so far.' && en.basedLimited === 'Based on limited trading history. It will improve as you trade more.'
       && en.labelGood === 'Good history' && en.labelSome === 'Some history' && en.labelEarly === 'Early estimate' && en.firstHere === 'First market here' && en.noForecast === 'No forecast yet'
       && en.needMarkets === 'We need a few markets here first. Your forecast starts after your third market at this pitch.' && en.addNote === '+ Add a note' && en.notesTitle === 'Notes from last time' && en.ranOut === 'ran out last time')

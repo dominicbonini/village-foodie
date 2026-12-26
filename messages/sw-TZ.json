@@ -4490,7 +4490,9 @@
         "cash": "Mapato ya taslimu",
         "unmarked": "Mapato ya papo hapo",
         "tips": "Bakshishi"
-      }
+      },
+      "seeSent": "Angalia kilichotumwa ›",
+      "waiting": "{day} inasubiri {event} ifungwe."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Hakuna tukio",
       "creditNote": "Hati ya marejesho",
       "extraInvoice": "Ankara ya ziada"
+    },
+    "sections": {
+      "label": "Kurasa za ripoti",
+      "sales": "Mauzo na faida",
+      "forecasts": "Utabiri",
+      "accounting": "Uhasibu"
+    },
+    "forecasts": {
+      "locked": "Inapatikana kwenye vifurushi vya Pro na Bila kikomo",
+      "preorders": "{n, plural, one {Oda # ya mapema hadi sasa} other {Oda # za mapema hadi sasa}}",
+      "prep": "Maandalizi",
+      "fullList": "Orodha kamili ›",
+      "colDish": "Chakula",
+      "colOrdered": "Zilizoagizwa",
+      "colExpected": "Zinazotarajiwa",
+      "print": "Chapisha",
+      "close": "Funga",
+      "weekTitle": "Siku 7 zijazo — kwa kununua bidhaa",
+      "rangeOrders": "Oda {low}–{high}",
+      "weekTotal": "Wiki hii: takriban oda {low}–{high}",
+      "weekCsv": "⬇ Orodha ya maandalizi ya wiki",
+      "csvLow": "Chini",
+      "csvHigh": "Juu",
+      "noForecastYet": "Bado hakuna utabiri — kwanza tunahitaji masoko machache hapa.",
+      "noMarkets": "Hakuna masoko katika siku 7 zijazo.",
+      "accTitle": "Tulikaribia kiasi gani? — masoko ya karibuni",
+      "colDay": "Siku",
+      "colMarket": "Soko",
+      "colActual": "Halisi",
+      "colResult": "Matokeo",
+      "inRange": "Ndani ya kiwango",
+      "busier": "Shughuli zaidi",
+      "quieter": "Shughuli kidogo",
+      "accNote": "Masoko yaliyofungwa mapema au yaliyosimamisha oda mapema huachwa nje kiotomatiki. Inategemea tu oda zilizopokelewa kupitia HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Inatuma kwenda {program} · {organisation}",
+      "asDrafts": "Kama rasimu",
+      "eachMorning": "Kila asubuhi, mauzo ya jana hutumwa kama muhtasari mmoja wa siku.",
+      "settings": "Mipangilio ›",
+      "notConnected": "Unganisha Xero au QuickBooks ili kutuma mauzo yako kiotomatiki.",
+      "summariesTitle": "Muhtasari wa kila siku",
+      "colDay": "Siku",
+      "colMarkets": "Masoko",
+      "colTotal": "Jumla",
+      "colStatus": "Hali",
+      "colReference": "Kumbukumbu",
+      "refund": "+ marejesho −{amount}",
+      "details": "Maelezo",
+      "download": "⬇ Pakua",
+      "loadError": "Imeshindwa kupakia. Jaribu tena baadaye.",
+      "status": {
+        "sent": "Imetumwa",
+        "draft": "Imetumwa kama rasimu",
+        "failed": "Imeshindwa kutuma — inajaribu tena",
+        "paused": "Imesitishwa — chagua akaunti tena",
+        "nothing": "Hakuna cha kutuma",
+        "notTrading": "Hakukuwa na biashara",
+        "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii"
+      }
     }
   },
   "socialPosts": {

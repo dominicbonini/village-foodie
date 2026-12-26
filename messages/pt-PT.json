@@ -4490,7 +4490,9 @@
         "cash": "Recebimentos em numerário",
         "unmarked": "Recebimentos ao balcão",
         "tips": "Gorjetas"
-      }
+      },
+      "seeSent": "Ver o que foi enviado ›",
+      "waiting": "{day} está a aguardar o fecho de {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Sem evento",
       "creditNote": "Nota de crédito",
       "extraInvoice": "Fatura adicional"
+    },
+    "sections": {
+      "label": "Páginas de relatórios",
+      "sales": "Vendas e lucro",
+      "forecasts": "Previsões",
+      "accounting": "Contabilidade"
+    },
+    "forecasts": {
+      "locked": "Disponível nos planos Pro e Ilimitado",
+      "preorders": "{n, plural, one {# encomenda antecipada até agora} other {# encomendas antecipadas até agora}}",
+      "prep": "Preparar",
+      "fullList": "Lista completa ›",
+      "colDish": "Prato",
+      "colOrdered": "Encomendados",
+      "colExpected": "Previstos",
+      "print": "Imprimir",
+      "close": "Fechar",
+      "weekTitle": "Próximos 7 dias — para comprar stock",
+      "rangeOrders": "{low}–{high} encomendas",
+      "weekTotal": "Esta semana: cerca de {low}–{high} encomendas",
+      "weekCsv": "⬇ Lista de preparação da semana",
+      "csvLow": "Mínimo",
+      "csvHigh": "Máximo",
+      "noForecastYet": "Ainda sem previsão — primeiro precisamos de alguns mercados aqui.",
+      "noMarkets": "Sem mercados nos próximos 7 dias.",
+      "accTitle": "Quão perto ficámos? — últimos mercados",
+      "colDay": "Dia",
+      "colMarket": "Mercado",
+      "colActual": "Real",
+      "colResult": "Resultado",
+      "inRange": "Dentro do previsto",
+      "busier": "Mais movimento",
+      "quieter": "Menos movimento",
+      "accNote": "Os mercados que fecharam mais cedo ou pararam as encomendas ficam de fora automaticamente. Com base apenas nas encomendas recebidas no HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ A enviar para {program} · {organisation}",
+      "asDrafts": "Como rascunhos",
+      "eachMorning": "Todas as manhãs, as vendas do dia anterior seguem como um único resumo diário.",
+      "settings": "Definições ›",
+      "notConnected": "Ligue o Xero ou o QuickBooks para enviar as suas vendas automaticamente.",
+      "summariesTitle": "Resumos diários",
+      "colDay": "Dia",
+      "colMarkets": "Mercados",
+      "colTotal": "Total",
+      "colStatus": "Estado",
+      "colReference": "Referência",
+      "refund": "+ reembolso −{amount}",
+      "details": "Detalhes",
+      "download": "⬇ Transferir",
+      "loadError": "Não foi possível carregar. Tente mais tarde.",
+      "status": {
+        "sent": "Enviado",
+        "draft": "Enviado como rascunho",
+        "failed": "Não foi possível enviar — a tentar de novo",
+        "paused": "Em pausa — escolha novamente uma conta",
+        "nothing": "Nada a enviar",
+        "notTrading": "Não abriu",
+        "waiting": "A aguardar — feche {event} para concluir este dia"
+      }
     }
   },
   "socialPosts": {

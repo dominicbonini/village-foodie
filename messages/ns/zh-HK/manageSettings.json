@@ -391,6 +391,8 @@
       "cash": "現金收入",
       "unmarked": "現場收入",
       "tips": "小費"
-    }
+    },
+    "seeSent": "查看已傳送的內容 ›",
+    "waiting": "{day} 正等待 {event} 關閉。"
   }
 }

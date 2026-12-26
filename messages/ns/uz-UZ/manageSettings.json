@@ -391,6 +391,8 @@
       "cash": "Naqd tushum",
       "unmarked": "Oyna oldidagi tushum",
       "tips": "Choychaqa"
-    }
+    },
+    "seeSent": "Nima yuborilganini koʻring ›",
+    "waiting": "{day} {event} tadbiri yopilishini kutmoqda."
   }
 }

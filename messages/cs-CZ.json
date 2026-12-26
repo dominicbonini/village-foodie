@@ -4490,7 +4490,9 @@
         "cash": "Hotovostní tržby",
         "unmarked": "Tržby na místě",
         "tips": "Spropitné"
-      }
+      },
+      "seeSent": "Zobrazit, co bylo odesláno ›",
+      "waiting": "{day} čeká na uzavření akce {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Bez akce",
       "creditNote": "Dobropis",
       "extraInvoice": "Dodatečná faktura"
+    },
+    "sections": {
+      "label": "Stránky přehledů",
+      "sales": "Prodeje a zisk",
+      "forecasts": "Prognózy",
+      "accounting": "Účetnictví"
+    },
+    "forecasts": {
+      "locked": "K dispozici v tarifech Pro a Neomezený",
+      "preorders": "{n, plural, one {Zatím # předobjednávka} few {Zatím # předobjednávky} many {Zatím # předobjednávky} other {Zatím # předobjednávek}}",
+      "prep": "Příprava",
+      "fullList": "Celý seznam ›",
+      "colDish": "Jídlo",
+      "colOrdered": "Objednáno",
+      "colExpected": "Očekáváno",
+      "print": "Tisk",
+      "close": "Zavřít",
+      "weekTitle": "Příštích 7 dní — pro nákup zásob",
+      "rangeOrders": "{low}–{high} objednávek",
+      "weekTotal": "Tento týden: asi {low}–{high} objednávek",
+      "weekCsv": "⬇ Seznam přípravy na týden",
+      "csvLow": "Minimum",
+      "csvHigh": "Maximum",
+      "noForecastYet": "Zatím bez prognózy — nejdřív tu potřebujeme pár trhů.",
+      "noMarkets": "V příštích 7 dnech žádné trhy.",
+      "accTitle": "Jak přesní jsme byli? — poslední trhy",
+      "colDay": "Den",
+      "colMarket": "Trh",
+      "colActual": "Skutečnost",
+      "colResult": "Výsledek",
+      "inRange": "V rozmezí",
+      "busier": "Rušnější",
+      "quieter": "Klidnější",
+      "accNote": "Trhy, které zavřely dřív nebo dřív zastavily objednávky, se automaticky vynechávají. Vychází jen z objednávek přijatých v HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Odesílá se do {program} · {organisation}",
+      "asDrafts": "Jako koncepty",
+      "eachMorning": "Každé ráno se včerejší prodeje odešlou jako jeden denní souhrn.",
+      "settings": "Nastavení ›",
+      "notConnected": "Propojte Xero nebo QuickBooks a prodeje se budou odesílat automaticky.",
+      "summariesTitle": "Denní souhrny",
+      "colDay": "Den",
+      "colMarkets": "Trhy",
+      "colTotal": "Celkem",
+      "colStatus": "Stav",
+      "colReference": "Číslo dokladu",
+      "refund": "+ vrácení −{amount}",
+      "details": "Podrobnosti",
+      "download": "⬇ Stáhnout",
+      "loadError": "Nepodařilo se načíst. Zkuste to později znovu.",
+      "status": {
+        "sent": "Odesláno",
+        "draft": "Odesláno jako koncept",
+        "failed": "Nepodařilo se odeslat — zkoušíme znovu",
+        "paused": "Pozastaveno — znovu vyberte účet",
+        "nothing": "Nic k odeslání",
+        "notTrading": "Neprodávalo se",
+        "waiting": "Čeká — uzavřete {event}, aby se den dokončil"
+      }
     }
   },
   "socialPosts": {

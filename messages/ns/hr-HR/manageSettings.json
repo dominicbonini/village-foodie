@@ -391,6 +391,8 @@
       "cash": "Gotovinski utržak",
       "unmarked": "Utržak na licu mjesta",
       "tips": "Napojnice"
-    }
+    },
+    "seeSent": "Pogledajte što je poslano ›",
+    "waiting": "{day} čeka da se {event} završi."
   }
 }

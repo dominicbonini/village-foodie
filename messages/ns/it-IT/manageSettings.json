@@ -391,6 +391,8 @@
       "cash": "Incassi in contanti",
       "unmarked": "Incassi al banco",
       "tips": "Mance"
-    }
+    },
+    "seeSent": "Vedi cosa è stato inviato ›",
+    "waiting": "{day}: in attesa della chiusura di {event}."
   }
 }

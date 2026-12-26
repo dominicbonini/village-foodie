@@ -391,6 +391,8 @@
       "cash": "Készpénzes bevétel",
       "unmarked": "Helyszíni bevétel",
       "tips": "Borravalók"
-    }
+    },
+    "seeSent": "Elküldött tételek megtekintése ›",
+    "waiting": "{day}: várakozás, amíg {event} befejeződik."
   }
 }

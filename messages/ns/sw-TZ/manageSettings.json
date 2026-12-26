@@ -391,6 +391,8 @@
       "cash": "Mapato ya taslimu",
       "unmarked": "Mapato ya papo hapo",
       "tips": "Bakshishi"
-    }
+    },
+    "seeSent": "Angalia kilichotumwa ›",
+    "waiting": "{day} inasubiri {event} ifungwe."
   }
 }

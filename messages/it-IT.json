@@ -4490,7 +4490,9 @@
         "cash": "Incassi in contanti",
         "unmarked": "Incassi al banco",
         "tips": "Mance"
-      }
+      },
+      "seeSent": "Vedi cosa è stato inviato ›",
+      "waiting": "{day}: in attesa della chiusura di {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Nessun evento",
       "creditNote": "Nota di credito",
       "extraInvoice": "Fattura integrativa"
+    },
+    "sections": {
+      "label": "Pagine dei report",
+      "sales": "Vendite e profitti",
+      "forecasts": "Previsioni",
+      "accounting": "Contabilità"
+    },
+    "forecasts": {
+      "locked": "Disponibile con Pro e Illimitato",
+      "preorders": "{n, plural, one {# preordine finora} other {# preordini finora}}",
+      "prep": "Prepara",
+      "fullList": "Elenco completo ›",
+      "colDish": "Piatto",
+      "colOrdered": "Ordinati",
+      "colExpected": "Previsti",
+      "print": "Stampa",
+      "close": "Chiudi",
+      "weekTitle": "Prossimi 7 giorni — per gli acquisti",
+      "rangeOrders": "{low}–{high} ordini",
+      "weekTotal": "Questa settimana: circa {low}–{high} ordini",
+      "weekCsv": "⬇ Preparazioni della settimana",
+      "csvLow": "Min",
+      "csvHigh": "Max",
+      "noForecastYet": "Ancora nessuna previsione — prima servono alcuni mercati qui.",
+      "noMarkets": "Nessun mercato nei prossimi 7 giorni.",
+      "accTitle": "Quanto ci siamo avvicinati? — ultimi mercati",
+      "colDay": "Giorno",
+      "colMarket": "Mercato",
+      "colActual": "Effettivi",
+      "colResult": "Esito",
+      "inRange": "In linea",
+      "busier": "Più movimentato",
+      "quieter": "Più tranquillo",
+      "accNote": "I mercati chiusi in anticipo o con ordini fermati vengono esclusi automaticamente. Basato solo sugli ordini ricevuti in HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Invio a {program} · {organisation}",
+      "asDrafts": "Come bozze",
+      "eachMorning": "Ogni mattina le vendite del giorno prima vengono inviate come un unico riepilogo giornaliero.",
+      "settings": "Impostazioni ›",
+      "notConnected": "Collega Xero o QuickBooks per inviare le vendite in automatico.",
+      "summariesTitle": "Riepiloghi giornalieri",
+      "colDay": "Giorno",
+      "colMarkets": "Mercati",
+      "colTotal": "Totale",
+      "colStatus": "Stato",
+      "colReference": "Riferimento",
+      "refund": "+ rimborso −{amount}",
+      "details": "Dettagli",
+      "download": "⬇ Scarica",
+      "loadError": "Impossibile caricare. Riprova più tardi.",
+      "status": {
+        "sent": "Inviato",
+        "draft": "Inviato come bozza",
+        "failed": "Invio non riuscito — nuovo tentativo in corso",
+        "paused": "In pausa — scegli di nuovo il conto",
+        "nothing": "Niente da inviare",
+        "notTrading": "Nessuna attività",
+        "waiting": "In attesa — chiudi {event} per completare la giornata"
+      }
     }
   },
   "socialPosts": {

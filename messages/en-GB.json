@@ -4490,7 +4490,9 @@
         "cash": "Cash takings",
         "unmarked": "Walk-up takings",
         "tips": "Tips"
-      }
+      },
+      "seeSent": "See what's been sent ›",
+      "waiting": "{day} is waiting for {event} to be closed."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "extraInvoice": "Extra invoice",
       "rangeFrom": "From",
       "rangeTo": "To"
+    },
+    "sections": {
+      "label": "Report pages",
+      "sales": "Sales & profit",
+      "forecasts": "Forecasts",
+      "accounting": "Accounting"
+    },
+    "forecasts": {
+      "locked": "Available on Pro and Unlimited",
+      "preorders": "{n, plural, one {# pre-order so far} other {# pre-orders so far}}",
+      "prep": "Prep",
+      "fullList": "Full list ›",
+      "colDish": "Dish",
+      "colOrdered": "Ordered",
+      "colExpected": "Expected",
+      "print": "Print",
+      "close": "Close",
+      "weekTitle": "Next 7 days — for buying stock",
+      "rangeOrders": "{low}–{high} orders",
+      "weekTotal": "This week: about {low}–{high} orders",
+      "weekCsv": "⬇ Prep list for the week",
+      "csvLow": "Low",
+      "csvHigh": "High",
+      "noForecastYet": "No forecast yet — we need a few markets here first.",
+      "noMarkets": "No markets in the next 7 days.",
+      "accTitle": "How close were we? — last markets",
+      "colDay": "Day",
+      "colMarket": "Market",
+      "colActual": "Actual",
+      "colResult": "Result",
+      "inRange": "In range",
+      "busier": "Busier",
+      "quieter": "Quieter",
+      "accNote": "Markets that closed early or stopped orders are left out automatically. Based only on orders taken in HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Sending to {program} · {organisation}",
+      "asDrafts": "As drafts",
+      "eachMorning": "Each morning, yesterday's sales go over as one daily summary.",
+      "settings": "Settings ›",
+      "notConnected": "Connect Xero or QuickBooks to send your sales automatically.",
+      "summariesTitle": "Daily summaries",
+      "colDay": "Day",
+      "colMarkets": "Markets",
+      "colTotal": "Total",
+      "colStatus": "Status",
+      "colReference": "Reference",
+      "refund": "+ refund −{amount}",
+      "details": "Details",
+      "download": "⬇ Download",
+      "loadError": "Couldn’t load this. Try again later.",
+      "status": {
+        "sent": "Sent",
+        "draft": "Sent as draft",
+        "failed": "Couldn't send — retrying",
+        "paused": "Paused — pick an account again",
+        "nothing": "Nothing to send",
+        "notTrading": "Not trading",
+        "waiting": "Waiting — close {event} to finish this day"
+      }
     }
   },
   "socialPosts": {

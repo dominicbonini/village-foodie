@@ -88,7 +88,6 @@ import { EventActionsModal } from '@/components/shared/EventActionsModal'
 import { ApproveEventDialog, StartEventDialog } from '@/components/shared/EventGateDialogs'
 import { CreateEventSheet, type CreatePlace, type CreateVan } from '@/components/shared/CreateEventSheet'   // events-create-2
 import { NoEventBox } from '@/components/dashboard/NoEventBox'   // events-create-2
-import { NextMarketPanel } from '@/components/dashboard/NextMarketPanel'   // forecast-ui-1: the "Next market" panel before a market starts
 import '@/lib/i18n/catalog/kitchenModals'
 import { pickDashboardDefaultEvent, onlyUnapprovedToday, approvedOverlaps, overlapTarget } from '@/lib/event-default'
 import { ExtraWaitModal } from '@/components/shared/ExtraWaitModal'
@@ -4751,15 +4750,6 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
               {offlineCase&&<button onClick={dismissOfflinePauseBlock} className="mt-2 text-red-600 text-xs font-bold underline">{tDash('banner.dismiss')}</button>}
             </div>})()}
             {waitMinutes>0&&!paused&&<div className="bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 mb-3 text-center"><p className="text-orange-700 font-black text-sm">⏱ {tDash('banner.extraWait',{mins:String(waitMinutes)})}</p></div>}
-            {/* ── forecast-ui-1 (24 December 2026): THE "NEXT MARKET" PANEL — only BEFORE the market starts (the selected market is
-                approved, not started, and its start is still ahead: that day or the days before). Once it is started or its start
-                time passes, nothing here renders, so the live service screen is exactly as it was. Never on a demo or in the walk-
-                through. Everything below it (the counts, the strip, the orders) is unchanged. */}
-            {!isDemo&&!inWalk&&activeEvent&&activeEvent.status==='confirmed'&&activeEvent.start_time&&(()=>{
-              const startAt=instantOfLocal(activeEvent.event_date,activeEvent.start_time.slice(0,5),dashTz)
-              if(!Number.isFinite(startAt)) return null
-              return <NextMarketPanel key={activeEvent.id} token={token} eventId={activeEvent.id} startAt={startAt} time={dashTime} country={truck?.country} refreshKey={eventOrders.length*1000+eventOrders.filter(o=>o.status!=='pending').length} />
-            })()}
             {!walkCards&&(
             <div className="flex flex-col sm:flex-row sm:items-center lg:items-start sm:justify-between mb-3">
               <div className="grid grid-cols-3 gap-2 mb-2 sm:mb-0 sm:flex-1">

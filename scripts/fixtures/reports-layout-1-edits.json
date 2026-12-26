@@ -1,0 +1,134 @@
+{
+ "app/(app)/manage/[token]/page.tsx": [
+  [
+   "import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1\nimport { ReportsForecasts } from '@/components/manage/reports/ReportsForecasts'   // reports-layout-1: Reports › Forecasts\nimport { ReportsAccounting } from '@/components/manage/reports/ReportsAccounting'   // reports-layout-1: Reports › Accounting (with accounting-1's downloads)\nimport '@/lib/i18n/catalog/delivery'\n",
+   "import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1\nimport { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // accounting-1\nimport '@/lib/i18n/catalog/delivery'\n"
+  ],
+  [
+   "\n// reports-layout-1: Reports has a bar too (Sales & profit / Forecasts / Accounting).\nconst TABS_WITH_SUBTABS: Tab[] = ['menu', 'schedule', 'social', 'settings', 'reports']\n/* ⚠️ `snap-start` PAIRS WITH THE BAR'S `snap-x snap-proximity`: a swipe settles with a pill's left\n",
+   "\nconst TABS_WITH_SUBTABS: Tab[] = ['menu', 'schedule', 'social', 'settings']\n/* ⚠️ `snap-start` PAIRS WITH THE BAR'S `snap-x snap-proximity`: a swipe settles with a pill's left\n"
+  ],
+  [
+   "  v === 'items' || v === 'capacity' || v === 'extras' || v === 'deals'\n/* reports-layout-1 (26 December 2026): REPORTS' THREE PILLS, in Settings' pill style. Sales & profit is the default and writes no `?section=`;\n * the ids can't collide with Menu's, Schedule's or Social's (each validator knows only its own). */\ntype ReportsSection = 'sales' | 'forecasts' | 'accounting'\nconst REPORTS_SECTIONS: ReportsSection[] = ['sales', 'forecasts', 'accounting']\nconst isReportsSection = (v: unknown): v is ReportsSection => v === 'forecasts' || v === 'accounting' || v === 'sales'\n/* 🔴 THE OLD TAB KEYS, MAPPED. `?tab=deals` and `?tab=modifiers` are links that exist in the wild —\n",
+   "  v === 'items' || v === 'capacity' || v === 'extras' || v === 'deals'\n/* 🔴 THE OLD TAB KEYS, MAPPED. `?tab=deals` and `?tab=modifiers` are links that exist in the wild —\n"
+  ],
+  [
+   "  const [menuSection, setMenuSection] = useState<MenuSection>('items')\n  const [reportsSection, setReportsSection] = useState<ReportsSection>('sales')   // reports-layout-1\n  const [allergenWizardOpen, setAllergenWizardOpen] = useState(false)   // Slice-3 allergen wizard overlay (lives in MenuTab)\n",
+   "  const [menuSection, setMenuSection] = useState<MenuSection>('items')\n  const [allergenWizardOpen, setAllergenWizardOpen] = useState(false)   // Slice-3 allergen wizard overlay (lives in MenuTab)\n"
+  ],
+  [
+   "      if (!tabParam) setActiveTab('menu')\n    } else if (isReportsSection(sectionParam)) {\n      setReportsSection(sectionParam)   // reports-layout-1\n      if (!tabParam) setActiveTab('reports')\n    }\n",
+   "      if (!tabParam) setActiveTab('menu')\n    }\n"
+  ],
+  [
+   "      !!(tabParam && (allTabIds.includes(tabParam as Tab) || LEGACY_TAB_TO_MENU_SECTION[tabParam]))\n      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam)\n  }, [])\n",
+   "      !!(tabParam && (allTabIds.includes(tabParam as Tab) || LEGACY_TAB_TO_MENU_SECTION[tabParam]))\n      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam)\n  }, [])\n"
+  ],
+  [
+   "        ? (menuSection === 'items' ? null : menuSection)\n      : activeTab === 'reports'\n        ? (reportsSection === 'sales' ? null : reportsSection)\n        : null\n",
+   "        ? (menuSection === 'items' ? null : menuSection)\n        : null\n"
+  ],
+  [
+   "    window.history.replaceState(window.history.state, '', url.toString())\n  }, [activeTab, scheduleSection, socialSection, menuSection, reportsSection])\n\n",
+   "    window.history.replaceState(window.history.state, '', url.toString())\n  }, [activeTab, scheduleSection, socialSection, menuSection])\n\n"
+  ],
+  [
+   "        {activeTab === 'menu' && menuSection === 'capacity' && <KitchenCapacitySection categories={categories} api={api} showToast={showToast} onFirstVanCategoryChange={(id, next) => setCategories(prev => prev.map(c => c.id === id ? { ...c, prep_secs: next.prep_secs ?? 0, batch_size: next.batch_size ?? 0, counts_toward_capacity: next.counts_toward_capacity } : c))} />}\n        {/* reports-layout-1: three pills — Sales & profit (everything Reports had, less the accounting downloads), Forecasts, Accounting. */}\n        {activeTab === 'reports' && (\n          <ReportsArea truck={truck} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast}\n            onOpenSettings={() => {\n              // Settings › Accounting: the tab reads `#accounting` when it mounts and jumps there.\n              try { const u = new URL(window.location.href); u.hash = 'accounting'; window.history.replaceState(window.history.state, '', u.toString()) } catch { /* no URL */ }\n              setActiveTab('settings')\n            }} />\n        )}\n        <ScheduleTab isActive={activeTab === 'schedule'} section={scheduleSection} onSectionChange={setScheduleSection} truck={truck} token={token} bundles={bundles} categories={categories} api={api} showToast={showToast} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab}\n",
+   "        {activeTab === 'menu' && menuSection === 'capacity' && <KitchenCapacitySection categories={categories} api={api} showToast={showToast} onFirstVanCategoryChange={(id, next) => setCategories(prev => prev.map(c => c.id === id ? { ...c, prep_secs: next.prep_secs ?? 0, batch_size: next.batch_size ?? 0, counts_toward_capacity: next.counts_toward_capacity } : c))} />}\n        {activeTab === 'reports'   && <ReportsTab   truck={truck} api={api} />}\n        <ScheduleTab isActive={activeTab === 'schedule'} section={scheduleSection} onSectionChange={setScheduleSection} truck={truck} token={token} bundles={bundles} categories={categories} api={api} showToast={showToast} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab}\n"
+  ],
+  [
+   "        />}\n        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} onOpenReportsAccounting={() => {\n            // reports-layout-1: drop the #accounting that \"Settings ›\" left, so a later visit to Settings opens at the top again\n            try { const u = new URL(window.location.href); if (u.hash) { u.hash = ''; window.history.replaceState(window.history.state, '', u.toString()) } } catch { /* no URL */ }\n            setReportsSection('accounting'); setActiveTab('reports')\n          }} />}\n        {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast}\n",
+   "        />}\n        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} />}\n        {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast}\n"
+  ],
+  [
+   "  const didHash = useRef(false)\n  // reports-layout-1: a section that appears only after its own read (Accounting — \"Settings ›\" in Reports › Accounting lands here with\n  // #accounting) asks for the jump again once it has mounted; nothing else re-runs this effect then.\n  const [hashTry, setHashTry] = useState(0)\n  const retryHash = useCallback(() => setHashTry(n => n + 1), [])\n  useEffect(() => {\n",
+   "  const didHash = useRef(false)\n  useEffect(() => {\n"
+  ],
+  [
+   "    jumpTo(id)\n  }, [active, pinnedTop, jumpTo, hashTry])\n\n",
+   "    jumpTo(id)\n  }, [active, pinnedTop, jumpTo])\n\n"
+  ],
+  [
+   "\n  return { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight, retryHash }\n}\n",
+   "\n  return { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight }\n}\n"
+  ],
+  [
+   "\nfunction SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices, onOpenReportsAccounting }: {\n  /** store-badges-1: the truck's country's app flags — the app-download card shows only where at least one app is available.\n",
+   "\nfunction SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices }: {\n  /** store-badges-1: the truck's country's app flags — the app-download card shows only where at least one app is available.\n"
+  ],
+  [
+   "  onOpenWalkthrough: () => void\n  /** reports-layout-1: Settings › Accounting's \"See what's been sent ›\" — opens Reports › Accounting. */\n  onOpenReportsAccounting?: () => void\n  /** Opens Schedule › Events with the Schedule settings modal already up — one press. */\n",
+   "  onOpenWalkthrough: () => void\n  /** Opens Schedule › Events with the Schedule settings modal already up — one press. */\n"
+  ],
+  [
+   "        <h2 className=\"text-lg font-black text-slate-900\">{t('sections.accounting')}</h2>\n        <AccountingSettings api={api} showToast={showToast} onAvailable={a => { setAccountingShown(a); if (a) jump.retryHash() }}\n          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} onSeeSent={onOpenReportsAccounting} />\n      </section>\n",
+   "        <h2 className=\"text-lg font-black text-slate-900\">{t('sections.accounting')}</h2>\n        <AccountingSettings api={api} showToast={showToast} onAvailable={setAccountingShown}\n          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} />\n      </section>\n"
+  ],
+  [
+   "      )}\n      {orders.length > 0 && (\n",
+   "      )}\n      {/* accounting-1 review: \"Download for your accounting software\" stays when the accountant card doesn't show (no orders in the\n          period) — in its own card, with its own dates; \"No sales in these dates.\" when they have none. For staff the server refuses its\n          offer and it renders nothing, as the card isn't sent to them. */}\n      {reportLoaded && !(orders.length > 0 && accounts && accountRowsInScope.length > 0) && (\n        <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} standalone />\n      )}\n\n      {orders.length > 0 && (\n"
+  ],
+  [
+   "                {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}\n              </div>\n",
+   "                {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}\n                {/* accounting-1: \"Download for your accounting software\" — Xero, QuickBooks, Sage and the accountant's daily summary (every plan). */}\n                <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} />\n              </div>\n"
+  ],
+  [
+   "type PendingEmailChange = { id: string; new_email: string; requested_at: string; expired_at: string }\n\n\n/* ══ reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md): MANAGE › REPORTS' THREE PILLS ══════════════════════════════\n * The bar is the first thing in the scroller (so it pins flush, like Menu's), the notices under it, then the chosen pill's page:\n *   • Sales & profit — ReportsTab, exactly as it was, less accounting-1's \"Download for your accounting software\" (moved to Accounting);\n *   • Forecasts — components/manage/reports/ReportsForecasts.tsx (the dashboard's former \"Next market\" panel, the next 7 days, accuracy);\n *     Pro and Unlimited ('forecasting'), Pay as you go sees it locked;\n *   • Accounting — components/manage/reports/ReportsAccounting.tsx (the connection's status, the daily summaries, the import files). */\nfunction ReportsArea({ truck, api, notices, section, onSection, showToast, onOpenSettings }: {\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the page's api() answers any action's shape (as ReportsTab's)\n  truck: Truck | null; api: (a: string, e?: any) => Promise<any>; notices: React.ReactNode\n  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast; onOpenSettings: () => void\n}) {\n  const t = useT('manageReports')\n  const features = useFeatures(truck)\n  const ts = useTruckTime()\n  const fmt = moneyFormatOf(useCountrySettings())\n  const today = getLocalDateInTz(ts.timeZone)\n  return (\n    <>\n      <SubTabBar label={t('sections.label')} className=\"mb-4\">\n        {REPORTS_SECTIONS.map(id => (\n          <button key={id} role=\"tab\" aria-selected={section === id} onClick={() => onSection(id)} className={subtabBtn(section === id)} data-reports-section={id}>\n            {t(`sections.${id}`)}\n          </button>\n        ))}\n      </SubTabBar>\n      {notices}\n      {section === 'sales' && <ReportsTab truck={truck} api={api} />}\n      {section === 'forecasts' && <ReportsForecasts api={api} time={ts} country={truck?.country} allowed={truck ? features.can('forecasting') : false} />}\n      {section === 'accounting' && (\n        <ReportsAccounting api={api} fmt={fmt} defaultFrom={addDaysYmd(today, -7)} defaultTo={addDaysYmd(today, -1)}\n          showToast={(m, k) => showToast(m, k === 'error' ? 'error' : 'success')} onOpenSettings={onOpenSettings} />\n      )}\n    </>\n  )\n}\n\n",
+   "type PendingEmailChange = { id: string; new_email: string; requested_at: string; expired_at: string }\n\n"
+  ]
+ ],
+ "app/api/manage/route.ts": [
+  [
+   "  'get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',\n  // reports-layout-1: Reports › Forecasts (how close the forecasts were) and Reports › Accounting (what's been sent) — read-only; refusals are\n  // existing `errorsManage` codes (insufficient_permissions, feature_not_on_plan, settings_save_failed).\n  'get_forecast_review', 'get_accounting_history',\n])\n",
+   "  'get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',\n])\n"
+  ],
+  [
+   "    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',\n    // reports-layout-1: Reports is an owner / manager tab — its Forecasts and Accounting reads are too.\n    'get_forecast_review', 'get_accounting_history',\n  ]\n",
+   "    'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',\n  ]\n"
+  ],
+  [
+   "    try {\n      const page = await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature))\n      // reports-layout-1: \"{day} is waiting for {event} to be closed.\" — the oldest day an event left open holds back (connected trucks).\n      if (page.available && page.connection) {\n        const { waitingDay } = await import('@/lib/accounting/history')\n        const { truckBooks } = await import('@/lib/accounting/export')\n        const b = await truckBooks(truck as never)\n        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone) })\n      }\n      return NextResponse.json(page)\n    } catch (e) {\n",
+   "    try {\n      return NextResponse.json(await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature)))\n    } catch (e) {\n"
+  ],
+  [
+   "\n  /* ── reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md) ─────────────────────────────────────────────────────────────\n   * get_forecast_review → { markets: [{ eventId, date, venue, expected, low, high, actual, tag }] } — Reports › Forecasts' \"How close were\n   * we?\": the latest recorded forecasts against what happened (forecast_snapshots), early-closed and stopped markets left out. Pro and\n   * Unlimited ('forecasting'). Read-only. */\n  if (action === 'get_forecast_review') {\n    const refused = await gateFeature('forecasting' as Feature); if (refused) return refused\n    const { forecastReview } = await import('@/lib/forecast/review')\n    try {\n      return NextResponse.json({ ok: true, markets: await forecastReview(supabase, truck as never, await truckTimeZone(truck), new Date()) })\n    } catch (e) {\n      console.error('[forecast] review failed:', e instanceof Error ? e.message : e)\n      return refuse('settings_save_failed', 500)\n    }\n  }\n  /* get_accounting_history { from?, to? } → the status card's connection and \"DAILY SUMMARIES\" (lib/accounting/history.ts): one row per\n   * trading day, newest first (default the last 14), read-only — nothing is closed by looking. Every plan (the files are); the\n   * connection part says whether the plan allows it. */\n  if (action === 'get_accounting_history') {\n    const { accountingHistory } = await import('@/lib/accounting/history')\n    try {\n      const r = await accountingHistory(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature), body.from, body.to)\n      return NextResponse.json(r, { status: r.ok ? 200 : 400 })\n    } catch (e) {\n      console.error('[accounting] history failed:', e instanceof Error ? e.message : e)\n      return refuse('settings_save_failed', 500)\n    }\n  }\n\n  return refuse('unknown_action', 400)\n",
+   "\n  return refuse('unknown_action', 400)\n"
+  ]
+ ],
+ "components/manage/AccountingSettings.tsx": [
+  [
+   "//   • paused (\"Pick the account for {part} again\", the row marked), revoked, and a day of failures (\"Couldn't send {day}. We'll keep trying.\").\n//   • reports-layout-1 (26 Dec 2026): \"See what's been sent ›\" (Reports › Accounting — the daily summaries and their statuses) under the\n//     one-line \"Last sent\", and \"{day} is waiting for {event} to be closed.\" when an event left open holds a day back (get_accounting_settings\n//     `waiting`, lib/accounting/history.ts waitingDay).\n// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts, accounting_send_now,\n",
+   "//   • paused (\"Pick the account for {part} again\", the row marked), revoked, and a day of failures (\"Couldn't send {day}. We'll keep trying.\").\n// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts, accounting_send_now,\n"
+  ],
+  [
+   "}\ntype Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null; waiting?: { day: string; label: string; event: string } | null }\n\n",
+   "}\ntype Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null }\n\n"
+  ],
+  [
+   "\nexport function AccountingSettings({ api, showToast, onAvailable, connectHref, onSeeSent }: {\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape\n",
+   "\nexport function AccountingSettings({ api, showToast, onAvailable, connectHref }: {\n  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape\n"
+  ],
+  [
+   "  connectHref: (p: ProviderId) => string\n  /** reports-layout-1: opens Reports › Accounting. */\n  onSeeSent?: () => void\n}) {\n",
+   "  connectHref: (p: ProviderId) => string\n}) {\n"
+  ],
+  [
+   "              : t('accounting.notSentYet')}</p>\n            {onSeeSent && <button type=\"button\" onClick={onSeeSent} className=\"text-sm font-semibold text-orange-600 hover:text-orange-700\" data-accounting-see-sent=\"\">{t('accounting.seeSent')}</button>}\n          </div>\n",
+   "              : t('accounting.notSentYet')}</p>\n          </div>\n"
+  ],
+  [
+   "          </div>\n          {page.waiting && <p className=\"rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-800\" data-accounting-waiting=\"\">{t('accounting.waiting', { day: page.waiting.label, event: page.waiting.event || page.waiting.label })}</p>}\n          {paused && c.pausePartLabel && (\n",
+   "          </div>\n          {paused && c.pausePartLabel && (\n"
+  ]
+ ],
+ "app/(app)/dashboard/[token]/page.tsx": [
+  [
+   "import { NoEventBox } from '@/components/dashboard/NoEventBox'   // events-create-2\nimport '@/lib/i18n/catalog/kitchenModals'\n",
+   "import { NoEventBox } from '@/components/dashboard/NoEventBox'   // events-create-2\nimport { NextMarketPanel } from '@/components/dashboard/NextMarketPanel'   // forecast-ui-1: the \"Next market\" panel before a market starts\nimport '@/lib/i18n/catalog/kitchenModals'\n"
+  ],
+  [
+   "            {waitMinutes>0&&!paused&&<div className=\"bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 mb-3 text-center\"><p className=\"text-orange-700 font-black text-sm\">⏱ {tDash('banner.extraWait',{mins:String(waitMinutes)})}</p></div>}\n            {!walkCards&&(\n",
+   "            {waitMinutes>0&&!paused&&<div className=\"bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 mb-3 text-center\"><p className=\"text-orange-700 font-black text-sm\">⏱ {tDash('banner.extraWait',{mins:String(waitMinutes)})}</p></div>}\n            {/* ── forecast-ui-1 (24 December 2026): THE \"NEXT MARKET\" PANEL — only BEFORE the market starts (the selected market is\n                approved, not started, and its start is still ahead: that day or the days before). Once it is started or its start\n                time passes, nothing here renders, so the live service screen is exactly as it was. Never on a demo or in the walk-\n                through. Everything below it (the counts, the strip, the orders) is unchanged. */}\n            {!isDemo&&!inWalk&&activeEvent&&activeEvent.status==='confirmed'&&activeEvent.start_time&&(()=>{\n              const startAt=instantOfLocal(activeEvent.event_date,activeEvent.start_time.slice(0,5),dashTz)\n              if(!Number.isFinite(startAt)) return null\n              return <NextMarketPanel key={activeEvent.id} token={token} eventId={activeEvent.id} startAt={startAt} time={dashTime} country={truck?.country} refreshKey={eventOrders.length*1000+eventOrders.filter(o=>o.status!=='pending').length} />\n            })()}\n            {!walkCards&&(\n"
+  ]
+ ]
+}

@@ -391,6 +391,8 @@
       "cash": "Käteismyynti",
       "unmarked": "Myynti paikan päällä",
       "tips": "Juomarahat"
-    }
+    },
+    "seeSent": "Katso, mitä on lähetetty ›",
+    "waiting": "{day} odottaa, että {event} päätetään."
   }
 }

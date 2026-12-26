@@ -391,6 +391,8 @@
       "cash": "Nağd gəlir",
       "unmarked": "Yerində satış gəliri",
       "tips": "Çaypulu"
-    }
+    },
+    "seeSent": "Nələrin göndərildiyinə baxın ›",
+    "waiting": "{day} {event} tədbirinin bağlanmasını gözləyir."
   }
 }

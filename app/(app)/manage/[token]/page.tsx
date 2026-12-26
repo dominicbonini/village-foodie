@@ -52,7 +52,8 @@ import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard' 
 import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // reviews-1
 import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2
 import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1
-import { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // accounting-1
+import { ReportsForecasts } from '@/components/manage/reports/ReportsForecasts'   // reports-layout-1: Reports › Forecasts
+import { ReportsAccounting } from '@/components/manage/reports/ReportsAccounting'   // reports-layout-1: Reports › Accounting (with accounting-1's downloads)
 import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
@@ -449,7 +450,8 @@ function SubTabBar({ label, className = '', barRef, children }: {
   )
 }
 
-const TABS_WITH_SUBTABS: Tab[] = ['menu', 'schedule', 'social', 'settings']
+// reports-layout-1: Reports has a bar too (Sales & profit / Forecasts / Accounting).
+const TABS_WITH_SUBTABS: Tab[] = ['menu', 'schedule', 'social', 'settings', 'reports']
 /* ⚠️ `snap-start` PAIRS WITH THE BAR'S `snap-x snap-proximity`: a swipe settles with a pill's left
  * edge against the bar's left edge rather than halfway through one. ⛔ **PROXIMITY, NOT MANDATORY** —
  * mandatory would fight `SubTabBar`'s scroll-the-active-pill-into-view on open and re-snap away from
@@ -493,6 +495,11 @@ const MENU_SECTIONS: { id: MenuSection; label: string }[] = [
 ]
 const isMenuSection = (v: unknown): v is MenuSection =>
   v === 'items' || v === 'capacity' || v === 'extras' || v === 'deals'
+/* reports-layout-1 (26 December 2026): REPORTS' THREE PILLS, in Settings' pill style. Sales & profit is the default and writes no `?section=`;
+ * the ids can't collide with Menu's, Schedule's or Social's (each validator knows only its own). */
+type ReportsSection = 'sales' | 'forecasts' | 'accounting'
+const REPORTS_SECTIONS: ReportsSection[] = ['sales', 'forecasts', 'accounting']
+const isReportsSection = (v: unknown): v is ReportsSection => v === 'forecasts' || v === 'accounting' || v === 'sales'
 /* 🔴 THE OLD TAB KEYS, MAPPED. `?tab=deals` and `?tab=modifiers` are links that exist in the wild —
  * bookmarks, and anything that was ever pasted. They must land on Menu with the right pill, not on
  * the default tab with no explanation.
@@ -690,6 +697,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
   /** 🔴 Set when "Make post" on Schedule › Events hands an event to the social tab — see TABS below. */
   const [socialOpenEvent, setSocialOpenEvent] = useState<string | null>(null)
   const [menuSection, setMenuSection] = useState<MenuSection>('items')
+  const [reportsSection, setReportsSection] = useState<ReportsSection>('sales')   // reports-layout-1
   const [allergenWizardOpen, setAllergenWizardOpen] = useState(false)   // Slice-3 allergen wizard overlay (lives in MenuTab)
   const [pendingVerifyEvents, setPendingVerifyEvents] = useState<any[] | null>(null)
   // ── T1: ONE TRIGGER, TWO CALLERS, AND A COMPLETION CALLBACK ONLY THE WIZARD SUPPLIES ─────────────
@@ -1055,6 +1063,9 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
     } else if (isMenuSection(sectionParam)) {
       setMenuSection(sectionParam)
       if (!tabParam) setActiveTab('menu')
+    } else if (isReportsSection(sectionParam)) {
+      setReportsSection(sectionParam)   // reports-layout-1
+      if (!tabParam) setActiveTab('reports')
     }
     /* 🔴 RECORDED AFTER ALL FOUR BRANCHES, so it is true whenever the URL named a tab OR a section
      * that implies one — which is exactly the set of cases where the trial default must stand aside.
@@ -1062,7 +1073,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
      * nothing for the default to override. */
     urlAskedForTab.current =
       !!(tabParam && (allTabIds.includes(tabParam as Tab) || LEGACY_TAB_TO_MENU_SECTION[tabParam]))
-      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam)
+      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam)
   }, [])
 
   /* ── 🔴 THE SECTION, WRITTEN BACK INTO THE URL ───────────────────────────────────────────────────
@@ -1084,13 +1095,15 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
         ? (socialSection === 'create' ? null : socialSection)
       : activeTab === 'menu'
         ? (menuSection === 'items' ? null : menuSection)
+      : activeTab === 'reports'
+        ? (reportsSection === 'sales' ? null : reportsSection)
         : null
     const url = new URL(window.location.href)
     const have = url.searchParams.get('section')
     if (want === have) return
     if (want) url.searchParams.set('section', want); else url.searchParams.delete('section')
     window.history.replaceState(window.history.state, '', url.toString())
-  }, [activeTab, scheduleSection, socialSection, menuSection])
+  }, [activeTab, scheduleSection, socialSection, menuSection, reportsSection])
 
   // ── ?verify= — the signup confirmation outcome, surfaced here (A2) ────────────────────────────────
   // /api/auth/verify-signup now lands an operator who ALREADY has a truck on this page instead of on
@@ -1662,7 +1675,15 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             and the moved table — is inside components/manage/KitchenCapacitySection.tsx, so the Menu
             tab gains one line rather than eight of SettingsTab's internals. */}
         {activeTab === 'menu' && menuSection === 'capacity' && <KitchenCapacitySection categories={categories} api={api} showToast={showToast} onFirstVanCategoryChange={(id, next) => setCategories(prev => prev.map(c => c.id === id ? { ...c, prep_secs: next.prep_secs ?? 0, batch_size: next.batch_size ?? 0, counts_toward_capacity: next.counts_toward_capacity } : c))} />}
-        {activeTab === 'reports'   && <ReportsTab   truck={truck} api={api} />}
+        {/* reports-layout-1: three pills — Sales & profit (everything Reports had, less the accounting downloads), Forecasts, Accounting. */}
+        {activeTab === 'reports' && (
+          <ReportsArea truck={truck} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast}
+            onOpenSettings={() => {
+              // Settings › Accounting: the tab reads `#accounting` when it mounts and jumps there.
+              try { const u = new URL(window.location.href); u.hash = 'accounting'; window.history.replaceState(window.history.state, '', u.toString()) } catch { /* no URL */ }
+              setActiveTab('settings')
+            }} />
+        )}
         <ScheduleTab isActive={activeTab === 'schedule'} section={scheduleSection} onSectionChange={setScheduleSection} truck={truck} token={token} bundles={bundles} categories={categories} api={api} showToast={showToast} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab}
           /* 🔴 ONE HANDOFF INTO THE SOCIAL TAB. `eventId` is optional: "Make post" passes one so the
            * post modal opens on arrival, "No design yet" passes none and just lands on Designs. */
@@ -1703,7 +1724,11 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             setCurrentUserPhone(phone)
           }}
         />}
-        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} />}
+        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} onOpenReportsAccounting={() => {
+            // reports-layout-1: drop the #accounting that "Settings ›" left, so a later visit to Settings opens at the top again
+            try { const u = new URL(window.location.href); if (u.hash) { u.hash = ''; window.history.replaceState(window.history.state, '', u.toString()) } } catch { /* no URL */ }
+            setReportsSection('accounting'); setActiveTab('reports')
+          }} />}
         {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast}
           /* Phase 3 screens: after the online payments section and before "Walk-up payments" — the new
            * "Tax, tips and fees" card (only where tax is added at checkout), then "Taking payment", moved
@@ -11653,6 +11678,10 @@ function useSettingsJumpBar(active: boolean) {
    * document never scrolls on this page — so `?tab=settings#order-settings` would land at the top with
    * no indication why. One jump on mount, once the sections have mounted. */
   const didHash = useRef(false)
+  // reports-layout-1: a section that appears only after its own read (Accounting — "Settings ›" in Reports › Accounting lands here with
+  // #accounting) asks for the jump again once it has mounted; nothing else re-runs this effect then.
+  const [hashTry, setHashTry] = useState(0)
+  const retryHash = useCallback(() => setHashTry(n => n + 1), [])
   useEffect(() => {
     if (!active || didHash.current) return
     const id = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '')
@@ -11660,7 +11689,7 @@ function useSettingsJumpBar(active: boolean) {
     if (!sectionEls.current.has(id)) return      // not mounted yet — try again on the next render
     didHash.current = true
     jumpTo(id)
-  }, [active, pinnedTop, jumpTo])
+  }, [active, pinnedTop, jumpTo, hashTry])
 
   /* ── 🔴 KEEP THE ACTIVE TAB IN VIEW — HORIZONTALLY, AND ONLY HORIZONTALLY ──────────────────────
    * THIS IS WHY A TAB NEEDED TWO PRESSES. It was `btn.scrollIntoView({ block: 'nearest' })`, and
@@ -11695,13 +11724,13 @@ function useSettingsJumpBar(active: boolean) {
    * measured in the layout effect above. */
   const lastSectionMinHeight = scrollerH > 0 ? `${Math.max(0, scrollerH - pinnedTop)}px` : undefined
 
-  return { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight }
+  return { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight, retryHash }
 }
 
 /** store-badges-1: no app in the truck's country's stores — the default until /api/manage says otherwise. */
 const NO_APPS = { ios: false, android: false } as const
 
-function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices }: {
+function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices, onOpenReportsAccounting }: {
   /** store-badges-1: the truck's country's app flags — the app-download card shows only where at least one app is available.
    *  Absent → none (no card). */
   appsAvailable?: { ios: boolean; android: boolean }
@@ -11739,6 +11768,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   onTruckUpdate: (partial: Partial<Truck>) => void
   /** K4: the re-open entry point. Opens the page-level walkthrough; stores nothing itself. */
   onOpenWalkthrough: () => void
+  /** reports-layout-1: Settings › Accounting's "See what's been sent ›" — opens Reports › Accounting. */
+  onOpenReportsAccounting?: () => void
   /** Opens Schedule › Events with the Schedule settings modal already up — one press. */
 }) {
   // Stage A2: override → the truck's EFFECTIVE plan's switch → allowed (lib/useFeatures.ts, the plan catalogue).
@@ -13340,8 +13371,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
         data-settings-accounting=""
       >
         <h2 className="text-lg font-black text-slate-900">{t('sections.accounting')}</h2>
-        <AccountingSettings api={api} showToast={showToast} onAvailable={setAccountingShown}
-          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} />
+        <AccountingSettings api={api} showToast={showToast} onAvailable={a => { setAccountingShown(a); if (a) jump.retryHash() }}
+          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} onSeeSent={onOpenReportsAccounting} />
       </section>
       {/* ══ SECTION: Truck settings ══ */}
       <section
@@ -15915,13 +15946,6 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
       {filterMode === 'event' && !reportEventId && !reportLoaded && (
         <p className="text-sm text-slate-400 text-center py-10">{t('empty.selectEvent')}</p>
       )}
-      {/* accounting-1 review: "Download for your accounting software" stays when the accountant card doesn't show (no orders in the
-          period) — in its own card, with its own dates; "No sales in these dates." when they have none. For staff the server refuses its
-          offer and it renders nothing, as the card isn't sent to them. */}
-      {reportLoaded && !(orders.length > 0 && accounts && accountRowsInScope.length > 0) && (
-        <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} standalone />
-      )}
-
       {orders.length > 0 && (
         <>
           {/* ── Summary line ── */}
@@ -16159,8 +16183,6 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
                 <p className="text-xs text-slate-400 mt-2">{t('accounts.downloadHelp')}</p>
                 {/* france-records-1: daily totals by VAT rate, for the truck's e-reporting platform — its own period picker. */}
                 {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}
-                {/* accounting-1: "Download for your accounting software" — Xero, QuickBooks, Sage and the accountant's daily summary (every plan). */}
-                <AccountingDownloads api={api} defaultFrom={dateFrom} defaultTo={dateTo} />
               </div>
             )
           })()}
@@ -16320,6 +16342,43 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
 
 // ── TeamTab ────────────────────────────────────────────────────
 type PendingEmailChange = { id: string; new_email: string; requested_at: string; expired_at: string }
+
+
+/* ══ reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md): MANAGE › REPORTS' THREE PILLS ══════════════════════════════
+ * The bar is the first thing in the scroller (so it pins flush, like Menu's), the notices under it, then the chosen pill's page:
+ *   • Sales & profit — ReportsTab, exactly as it was, less accounting-1's "Download for your accounting software" (moved to Accounting);
+ *   • Forecasts — components/manage/reports/ReportsForecasts.tsx (the dashboard's former "Next market" panel, the next 7 days, accuracy);
+ *     Pro and Unlimited ('forecasting'), Pay as you go sees it locked;
+ *   • Accounting — components/manage/reports/ReportsAccounting.tsx (the connection's status, the daily summaries, the import files). */
+function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpenSettings }: {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the page's api() answers any action's shape (as ReportsTab's)
+  truck: Truck | null; api: (a: string, e?: any) => Promise<any>; notices: React.ReactNode
+  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast; onOpenSettings: () => void
+}) {
+  const t = useT('manageReports')
+  const features = useFeatures(truck)
+  const ts = useTruckTime()
+  const fmt = moneyFormatOf(useCountrySettings())
+  const today = getLocalDateInTz(ts.timeZone)
+  return (
+    <>
+      <SubTabBar label={t('sections.label')} className="mb-4">
+        {REPORTS_SECTIONS.map(id => (
+          <button key={id} role="tab" aria-selected={section === id} onClick={() => onSection(id)} className={subtabBtn(section === id)} data-reports-section={id}>
+            {t(`sections.${id}`)}
+          </button>
+        ))}
+      </SubTabBar>
+      {notices}
+      {section === 'sales' && <ReportsTab truck={truck} api={api} />}
+      {section === 'forecasts' && <ReportsForecasts api={api} time={ts} country={truck?.country} allowed={truck ? features.can('forecasting') : false} />}
+      {section === 'accounting' && (
+        <ReportsAccounting api={api} fmt={fmt} defaultFrom={addDaysYmd(today, -7)} defaultTo={addDaysYmd(today, -1)}
+          showToast={(m, k) => showToast(m, k === 'error' ? 'error' : 'success')} onOpenSettings={onOpenSettings} />
+      )}
+    </>
+  )
+}
 
 function TeamTab({ truck, token, api, showToast, currentUserEmail, currentUserFirstName, currentUserLastName, currentUserPhone, currentUserId, ownerEmail, ownerAuthUserId, userRole, initialPendingEmailChange, onProfileSaved }: {
   truck: Truck; token: string

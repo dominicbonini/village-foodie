@@ -391,6 +391,8 @@
       "cash": "Kontantsalg",
       "unmarked": "Salg i lugen",
       "tips": "Drikkepenge"
-    }
+    },
+    "seeSent": "Se, hvad der er sendt ›",
+    "waiting": "{day} venter på, at {event} bliver lukket."
   }
 }

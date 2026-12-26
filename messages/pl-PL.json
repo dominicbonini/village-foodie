@@ -4490,7 +4490,9 @@
         "cash": "Utarg gotówkowy",
         "unmarked": "Utarg na miejscu",
         "tips": "Napiwki"
-      }
+      },
+      "seeSent": "Zobacz, co zostało wysłane ›",
+      "waiting": "{day}: czeka na zamknięcie wydarzenia {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Bez wydarzenia",
       "creditNote": "Faktura korygująca",
       "extraInvoice": "Faktura dodatkowa"
+    },
+    "sections": {
+      "label": "Strony raportów",
+      "sales": "Sprzedaż i zysk",
+      "forecasts": "Prognozy",
+      "accounting": "Księgowość"
+    },
+    "forecasts": {
+      "locked": "Dostępne w planach Pro i Bez limitu",
+      "preorders": "{n, plural, one {Dotychczas # zamówienie z wyprzedzeniem} few {Dotychczas # zamówienia z wyprzedzeniem} many {Dotychczas # zamówień z wyprzedzeniem} other {Dotychczas # zamówienia z wyprzedzeniem}}",
+      "prep": "Przygotowanie",
+      "fullList": "Pełna lista ›",
+      "colDish": "Danie",
+      "colOrdered": "Zamówiono",
+      "colExpected": "Spodziewane",
+      "print": "Drukuj",
+      "close": "Zamknij",
+      "weekTitle": "Najbliższe 7 dni — do zakupu towaru",
+      "rangeOrders": "{low}–{high} zamówień",
+      "weekTotal": "Ten tydzień: około {low}–{high} zamówień",
+      "weekCsv": "⬇ Lista przygotowań na tydzień",
+      "csvLow": "Min.",
+      "csvHigh": "Maks.",
+      "noForecastYet": "Na razie brak prognozy — najpierw potrzebujemy tu kilku targów.",
+      "noMarkets": "Brak targów w najbliższych 7 dniach.",
+      "accTitle": "Jak trafne były prognozy? — ostatnie targi",
+      "colDay": "Dzień",
+      "colMarket": "Targ",
+      "colActual": "Faktycznie",
+      "colResult": "Wynik",
+      "inRange": "W zakresie",
+      "busier": "Więcej ruchu",
+      "quieter": "Mniej ruchu",
+      "accNote": "Targi zamknięte wcześniej lub ze wstrzymanymi zamówieniami są pomijane automatycznie. Tylko na podstawie zamówień przyjętych w HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Wysyłanie do {program} · {organisation}",
+      "asDrafts": "Jako wersje robocze",
+      "eachMorning": "Każdego ranka wczorajsza sprzedaż trafia tam jako jedno dzienne podsumowanie.",
+      "settings": "Ustawienia ›",
+      "notConnected": "Połącz Xero lub QuickBooks, aby automatycznie wysyłać sprzedaż.",
+      "summariesTitle": "Dzienne podsumowania",
+      "colDay": "Dzień",
+      "colMarkets": "Targi",
+      "colTotal": "Razem",
+      "colStatus": "Status",
+      "colReference": "Numer referencyjny",
+      "refund": "+ zwrot −{amount}",
+      "details": "Szczegóły",
+      "download": "⬇ Pobierz",
+      "loadError": "Nie udało się tego wczytać. Spróbuj ponownie później.",
+      "status": {
+        "sent": "Wysłano",
+        "draft": "Wysłano jako wersję roboczą",
+        "failed": "Nie udało się wysłać — ponawiamy",
+        "paused": "Wstrzymane — wybierz konto ponownie",
+        "nothing": "Nic do wysłania",
+        "notTrading": "Nieczynne",
+        "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień"
+      }
     }
   },
   "socialPosts": {

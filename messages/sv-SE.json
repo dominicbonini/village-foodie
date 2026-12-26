@@ -4490,7 +4490,9 @@
         "cash": "Kontantförsäljning",
         "unmarked": "Försäljning på plats",
         "tips": "Dricks"
-      }
+      },
+      "seeSent": "Se vad som har skickats ›",
+      "waiting": "{day} väntar på att {event} stängs."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Inget evenemang",
       "creditNote": "Kreditnota",
       "extraInvoice": "Extra faktura"
+    },
+    "sections": {
+      "label": "Rapportsidor",
+      "sales": "Försäljning och vinst",
+      "forecasts": "Prognoser",
+      "accounting": "Bokföring"
+    },
+    "forecasts": {
+      "locked": "Ingår i abonnemangen Pro och Obegränsad",
+      "preorders": "{n, plural, one {# förbeställning hittills} other {# förbeställningar hittills}}",
+      "prep": "Förbered",
+      "fullList": "Hela listan ›",
+      "colDish": "Rätt",
+      "colOrdered": "Beställt",
+      "colExpected": "Väntat",
+      "print": "Skriv ut",
+      "close": "Stäng",
+      "weekTitle": "Kommande 7 dagar — för inköp",
+      "rangeOrders": "{low}–{high} beställningar",
+      "weekTotal": "Den här veckan: cirka {low}–{high} beställningar",
+      "weekCsv": "⬇ Förberedelselista för veckan",
+      "csvLow": "Lägst",
+      "csvHigh": "Högst",
+      "noForecastYet": "Ingen prognos än — vi behöver några marknader här först.",
+      "noMarkets": "Inga marknader de kommande 7 dagarna.",
+      "accTitle": "Hur nära kom vi? — senaste marknaderna",
+      "colDay": "Dag",
+      "colMarket": "Marknad",
+      "colActual": "Faktiskt",
+      "colResult": "Resultat",
+      "inRange": "Inom intervallet",
+      "busier": "Livligare",
+      "quieter": "Lugnare",
+      "accNote": "Marknader som stängde tidigt eller där beställningarna stoppades tidigt räknas automatiskt bort. Bygger bara på beställningar som tagits i HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Skickar till {program} · {organisation}",
+      "asDrafts": "Som utkast",
+      "eachMorning": "Varje morgon skickas gårdagens försäljning över som en daglig sammanställning.",
+      "settings": "Inställningar ›",
+      "notConnected": "Anslut Xero eller QuickBooks för att skicka din försäljning automatiskt.",
+      "summariesTitle": "Dagliga sammanställningar",
+      "colDay": "Dag",
+      "colMarkets": "Marknader",
+      "colTotal": "Totalt",
+      "colStatus": "Status",
+      "colReference": "Referens",
+      "refund": "+ återbetalning −{amount}",
+      "details": "Detaljer",
+      "download": "⬇ Ladda ner",
+      "loadError": "Det gick inte att ladda. Försök igen senare.",
+      "status": {
+        "sent": "Skickat",
+        "draft": "Skickat som utkast",
+        "failed": "Kunde inte skicka — försöker igen",
+        "paused": "Pausat — välj ett konto igen",
+        "nothing": "Inget att skicka",
+        "notTrading": "Stängt",
+        "waiting": "Väntar — stäng {event} för att slutföra dagen"
+      }
     }
   },
   "socialPosts": {

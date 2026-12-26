@@ -1437,6 +1437,15 @@
         "failed": "No se pudo crear el archivo. Intentá de nuevo."
       },
       "creditNote": "Nota de crédito"
+    },
+    "accountingTab": {
+      "notConnected": "Conectá Xero o QuickBooks para enviar tus ventas automáticamente.",
+      "loadError": "No se pudo cargar. Intentalo más tarde.",
+      "status": {
+        "failed": "No se pudo enviar — reintentando",
+        "paused": "En pausa — volvé a elegir una cuenta",
+        "waiting": "En espera — terminá {event} para cerrar este día"
+      }
     }
   },
   "socialPosts": {

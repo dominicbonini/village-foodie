@@ -57,5 +57,18 @@
       "freeDishValue": "Platillos gratis de premio (precio del menú)"
     },
     "creditNote": "Nota de crédito"
+  },
+  "sections": {
+    "sales": "Ventas y ganancia"
+  },
+  "accountingTab": {
+    "loadError": "No se pudo cargar. Inténtalo más tarde.",
+    "status": {
+      "failed": "No se pudo enviar — reintentando"
+    }
+  },
+  "forecasts": {
+    "weekTitle": "Próximos 7 días — para comprar insumos",
+    "colDish": "Platillo"
   }
 }

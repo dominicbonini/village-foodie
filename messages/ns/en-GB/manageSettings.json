@@ -391,6 +391,8 @@
       "cash": "Cash takings",
       "unmarked": "Walk-up takings",
       "tips": "Tips"
-    }
+    },
+    "seeSent": "See what's been sent ›",
+    "waiting": "{day} is waiting for {event} to be closed."
   }
 }

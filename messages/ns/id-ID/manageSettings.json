@@ -391,6 +391,8 @@
       "cash": "Penerimaan tunai",
       "unmarked": "Penerimaan langsung di tempat",
       "tips": "Tip"
-    }
+    },
+    "seeSent": "Lihat yang sudah dikirim ›",
+    "waiting": "{day} menunggu {event} ditutup."
   }
 }

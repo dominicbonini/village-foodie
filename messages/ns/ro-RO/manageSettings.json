@@ -391,6 +391,8 @@
       "cash": "Încasări în numerar",
       "unmarked": "Încasări la fața locului",
       "tips": "Bacșișuri"
-    }
+    },
+    "seeSent": "Vedeți ce s-a trimis ›",
+    "waiting": "{day} așteaptă închiderea evenimentului {event}."
   }
 }

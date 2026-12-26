@@ -391,6 +391,8 @@
       "cash": "Hotovostné tržby",
       "unmarked": "Tržby na mieste",
       "tips": "Prepitné"
-    }
+    },
+    "seeSent": "Pozrite si, čo sa odoslalo ›",
+    "waiting": "{day} čaká na uzavretie udalosti {event}."
   }
 }

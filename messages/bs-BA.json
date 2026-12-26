@@ -4490,7 +4490,9 @@
         "cash": "Gotovinski promet",
         "unmarked": "Promet na licu mjesta",
         "tips": "Napojnice"
-      }
+      },
+      "seeSent": "Pogledajte šta je poslano ›",
+      "waiting": "{day} čeka da se zatvori {event}."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Bez događaja",
       "creditNote": "Knjižno odobrenje",
       "extraInvoice": "Dodatna faktura"
+    },
+    "sections": {
+      "label": "Stranice izvještaja",
+      "sales": "Prodaja i dobit",
+      "forecasts": "Prognoze",
+      "accounting": "Računovodstvo"
+    },
+    "forecasts": {
+      "locked": "Dostupno u paketima Pro i Neograničeno",
+      "preorders": "{n, plural, one {# prednarudžba dosad} few {# prednarudžbe dosad} other {# prednarudžbi dosad}}",
+      "prep": "Priprema",
+      "fullList": "Cijela lista ›",
+      "colDish": "Jelo",
+      "colOrdered": "Naručeno",
+      "colExpected": "Očekivano",
+      "print": "Štampaj",
+      "close": "Zatvori",
+      "weekTitle": "Sljedećih 7 dana — za nabavku robe",
+      "rangeOrders": "{low}–{high} narudžbi",
+      "weekTotal": "Ove sedmice: oko {low}–{high} narudžbi",
+      "weekCsv": "⬇ Lista pripreme za sedmicu",
+      "csvLow": "Najmanje",
+      "csvHigh": "Najviše",
+      "noForecastYet": "Još nema prognoze — prvo nam treba nekoliko pijaca ovdje.",
+      "noMarkets": "Nema pijaca u sljedećih 7 dana.",
+      "accTitle": "Koliko smo bili blizu? — posljednje pijace",
+      "colDay": "Dan",
+      "colMarket": "Pijaca",
+      "colActual": "Stvarno",
+      "colResult": "Rezultat",
+      "inRange": "U rasponu",
+      "busier": "Prometnije",
+      "quieter": "Mirnije",
+      "accNote": "Pijace koje su ranije zatvorene ili su ranije zaustavile narudžbe automatski se izostavljaju. Zasnovano samo na narudžbama primljenim u aplikaciji HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Šalje se u {program} · {organisation}",
+      "asDrafts": "Kao nacrti",
+      "eachMorning": "Svakog jutra jučerašnja prodaja šalje se kao jedan dnevni sažetak.",
+      "settings": "Postavke ›",
+      "notConnected": "Povežite Xero ili QuickBooks da biste prodaju slali automatski.",
+      "summariesTitle": "Dnevni sažeci",
+      "colDay": "Dan",
+      "colMarkets": "Pijace",
+      "colTotal": "Ukupno",
+      "colStatus": "Status",
+      "colReference": "Referenca",
+      "refund": "+ povrat −{amount}",
+      "details": "Detalji",
+      "download": "⬇ Preuzmi",
+      "loadError": "Učitavanje nije uspjelo. Pokušajte ponovo kasnije.",
+      "status": {
+        "sent": "Poslano",
+        "draft": "Poslano kao nacrt",
+        "failed": "Slanje nije uspjelo — ponovni pokušaj",
+        "paused": "Pauzirano — ponovo odaberite konto",
+        "nothing": "Nema ništa za slanje",
+        "notTrading": "Neradni dan",
+        "waiting": "Čeka — zatvorite {event} da završite ovaj dan"
+      }
     }
   },
   "socialPosts": {

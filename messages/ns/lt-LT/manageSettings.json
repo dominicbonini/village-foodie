@@ -391,6 +391,8 @@
       "cash": "Grynųjų pinigų pajamos",
       "unmarked": "Pajamos vietoje",
       "tips": "Arbatpinigiai"
-    }
+    },
+    "seeSent": "Žiūrėti, kas išsiųsta ›",
+    "waiting": "{day} laukia, kol bus uždaryta: {event}."
   }
 }

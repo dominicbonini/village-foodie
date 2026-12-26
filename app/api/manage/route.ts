@@ -287,6 +287,9 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // accounting-1: Settings › Accounting (the Xero / QuickBooks connection) and Reports' "Download for your accounting software" —
   // refusals are existing `errorsManage` codes (settings_save_failed, feature_not_on_plan, insufficient_permissions, business_owner_only).
   'get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',
+  // reports-layout-1: Reports › Forecasts (how close the forecasts were) and Reports › Accounting (what's been sent) — read-only; refusals are
+  // existing `errorsManage` codes (insufficient_permissions, feature_not_on_plan, settings_save_failed).
+  'get_forecast_review', 'get_accounting_history',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -687,6 +690,8 @@ export async function POST(req: NextRequest) {
     'update_loyalty_settings',
     // accounting-1: the accounting connection, and the import files (downloading one closes the days in it).
     'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',
+    // reports-layout-1: Reports is an owner / manager tab — its Forecasts and Accounting reads are too.
+    'get_forecast_review', 'get_accounting_history',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -4423,7 +4428,15 @@ export async function POST(req: NextRequest) {
   if (action === 'get_accounting_settings') {
     const { accountingPage } = await import('@/lib/accounting/service')
     try {
-      return NextResponse.json(await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature)))
+      const page = await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature))
+      // reports-layout-1: "{day} is waiting for {event} to be closed." — the oldest day an event left open holds back (connected trucks).
+      if (page.available && page.connection) {
+        const { waitingDay } = await import('@/lib/accounting/history')
+        const { truckBooks } = await import('@/lib/accounting/export')
+        const b = await truckBooks(truck as never)
+        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone) })
+      }
+      return NextResponse.json(page)
     } catch (e) {
       console.error('[accounting] settings read failed:', e instanceof Error ? e.message : e)
       return refuse('settings_save_failed', 500)
@@ -4443,6 +4456,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(r, { status: r.ok ? 200 : 400 })
     } catch (e) {
       console.error(`[accounting] ${action} failed:`, e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+
+  /* ── reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md) ─────────────────────────────────────────────────────────────
+   * get_forecast_review → { markets: [{ eventId, date, venue, expected, low, high, actual, tag }] } — Reports › Forecasts' "How close were
+   * we?": the latest recorded forecasts against what happened (forecast_snapshots), early-closed and stopped markets left out. Pro and
+   * Unlimited ('forecasting'). Read-only. */
+  if (action === 'get_forecast_review') {
+    const refused = await gateFeature('forecasting' as Feature); if (refused) return refused
+    const { forecastReview } = await import('@/lib/forecast/review')
+    try {
+      return NextResponse.json({ ok: true, markets: await forecastReview(supabase, truck as never, await truckTimeZone(truck), new Date()) })
+    } catch (e) {
+      console.error('[forecast] review failed:', e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+  /* get_accounting_history { from?, to? } → the status card's connection and "DAILY SUMMARIES" (lib/accounting/history.ts): one row per
+   * trading day, newest first (default the last 14), read-only — nothing is closed by looking. Every plan (the files are); the
+   * connection part says whether the plan allows it. */
+  if (action === 'get_accounting_history') {
+    const { accountingHistory } = await import('@/lib/accounting/history')
+    try {
+      const r = await accountingHistory(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature), body.from, body.to)
+      return NextResponse.json(r, { status: r.ok ? 200 : 400 })
+    } catch (e) {
+      console.error('[accounting] history failed:', e instanceof Error ? e.message : e)
       return refuse('settings_save_failed', 500)
     }
   }

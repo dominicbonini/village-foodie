@@ -4490,7 +4490,9 @@
         "cash": "Naqd tushum",
         "unmarked": "Oyna oldidagi tushum",
         "tips": "Choychaqa"
-      }
+      },
+      "seeSent": "Nima yuborilganini koʻring ›",
+      "waiting": "{day} {event} tadbiri yopilishini kutmoqda."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Tadbirsiz",
       "creditNote": "Kredit nota",
       "extraInvoice": "Qoʻshimcha hisob-faktura"
+    },
+    "sections": {
+      "label": "Hisobot sahifalari",
+      "sales": "Savdo va foyda",
+      "forecasts": "Prognozlar",
+      "accounting": "Buxgalteriya"
+    },
+    "forecasts": {
+      "locked": "Pro va Cheksiz tariflarida mavjud",
+      "preorders": "{n, plural, one {Hozircha # ta oldindan buyurtma} other {Hozircha # ta oldindan buyurtma}}",
+      "prep": "Tayyorlov",
+      "fullList": "Toʻliq roʻyxat ›",
+      "colDish": "Taom",
+      "colOrdered": "Buyurtma qilingan",
+      "colExpected": "Kutilayotgan",
+      "print": "Chop etish",
+      "close": "Yopish",
+      "weekTitle": "Keyingi 7 kun — mahsulot xarid qilish uchun",
+      "rangeOrders": "{low}–{high} ta buyurtma",
+      "weekTotal": "Bu hafta: taxminan {low}–{high} ta buyurtma",
+      "weekCsv": "⬇ Haftalik tayyorlov roʻyxati",
+      "csvLow": "Eng kam",
+      "csvHigh": "Eng koʻp",
+      "noForecastYet": "Hozircha prognoz yoʻq — avval bu yerda bir nechta bozor kerak.",
+      "noMarkets": "Keyingi 7 kunda bozorlar yoʻq.",
+      "accTitle": "Qanchalik aniq boʻldi? — oxirgi bozorlar",
+      "colDay": "Kun",
+      "colMarket": "Bozor",
+      "colActual": "Amalda",
+      "colResult": "Natija",
+      "inRange": "Oraliqda",
+      "busier": "Gavjumroq",
+      "quieter": "Sokinroq",
+      "accNote": "Erta yopilgan yoki buyurtmalar erta toʻxtatilgan bozorlar avtomatik ravishda hisobga olinmaydi. Faqat HatchGrab orqali qabul qilingan buyurtmalarga asoslanadi."
+    },
+    "accountingTab": {
+      "sending": "✓ {program} dasturiga yuborilmoqda · {organisation}",
+      "asDrafts": "Qoralama sifatida",
+      "eachMorning": "Har kuni ertalab kechagi savdo bitta kunlik xulosa sifatida yuboriladi.",
+      "settings": "Sozlamalar ›",
+      "notConnected": "Savdoni avtomatik yuborish uchun Xero yoki QuickBooks dasturini ulang.",
+      "summariesTitle": "Kunlik xulosalar",
+      "colDay": "Kun",
+      "colMarkets": "Bozorlar",
+      "colTotal": "Jami",
+      "colStatus": "Holat",
+      "colReference": "Hujjat raqami",
+      "refund": "+ qaytarish −{amount}",
+      "details": "Batafsil",
+      "download": "⬇ Yuklab olish",
+      "loadError": "Yuklab boʻlmadi. Keyinroq qaytadan urinib koʻring.",
+      "status": {
+        "sent": "Yuborildi",
+        "draft": "Qoralama sifatida yuborildi",
+        "failed": "Yuborib boʻlmadi — qayta urinilmoqda",
+        "paused": "Toʻxtatildi — hisobni qayta tanlang",
+        "nothing": "Yuboriladigan narsa yoʻq",
+        "notTrading": "Savdo boʻlmagan",
+        "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping"
+      }
     }
   },
   "socialPosts": {

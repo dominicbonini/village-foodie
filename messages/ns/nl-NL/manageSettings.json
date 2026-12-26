@@ -391,6 +391,8 @@
       "cash": "Contante ontvangsten",
       "unmarked": "Ontvangsten aan de truck",
       "tips": "Fooien"
-    }
+    },
+    "seeSent": "Bekijk wat er is verstuurd ›",
+    "waiting": "{day} wacht tot {event} is gesloten."
   }
 }

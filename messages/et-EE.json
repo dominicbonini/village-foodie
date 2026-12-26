@@ -4490,7 +4490,9 @@
         "cash": "Sularahamüük",
         "unmarked": "Kohapealne müük",
         "tips": "Jootraha"
-      }
+      },
+      "seeSent": "Vaata, mis on saadetud ›",
+      "waiting": "{day} ootab, kuni {event} lõpetatakse."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Üritus puudub",
       "creditNote": "Kreeditarve",
       "extraInvoice": "Lisaarve"
+    },
+    "sections": {
+      "label": "Aruannete lehed",
+      "sales": "Müük ja kasum",
+      "forecasts": "Prognoosid",
+      "accounting": "Raamatupidamine"
+    },
+    "forecasts": {
+      "locked": "Saadaval paketis Pro ja Piiramatu",
+      "preorders": "{n, plural, one {# ettetellimus seni} other {# ettetellimust seni}}",
+      "prep": "Eeltöö",
+      "fullList": "Kogu nimekiri ›",
+      "colDish": "Roog",
+      "colOrdered": "Tellitud",
+      "colExpected": "Oodatav",
+      "print": "Prindi",
+      "close": "Sulge",
+      "weekTitle": "Järgmised 7 päeva — sisseostude jaoks",
+      "rangeOrders": "{low}–{high} tellimust",
+      "weekTotal": "Sel nädalal: umbes {low}–{high} tellimust",
+      "weekCsv": "⬇ Nädala eeltööde nimekiri",
+      "csvLow": "Min",
+      "csvHigh": "Max",
+      "noForecastYet": "Prognoosi veel pole — kõigepealt on vaja siin mõnda turgu.",
+      "noMarkets": "Järgmise 7 päeva jooksul turge pole.",
+      "accTitle": "Kui täpsed olime? — viimased turud",
+      "colDay": "Päev",
+      "colMarket": "Turg",
+      "colActual": "Tegelik",
+      "colResult": "Tulemus",
+      "inRange": "Vahemikus",
+      "busier": "Tihedam",
+      "quieter": "Vaiksem",
+      "accNote": "Turud, mis suleti varem või kus tellimused peatati, jäetakse automaatselt välja. Põhineb ainult HatchGrabis tehtud tellimustel."
+    },
+    "accountingTab": {
+      "sending": "✓ Saadetakse: {program} · {organisation}",
+      "asDrafts": "Mustanditena",
+      "eachMorning": "Igal hommikul läheb eilne müük teele ühe päevakokkuvõttena.",
+      "settings": "Seaded ›",
+      "notConnected": "Ühenda Xero või QuickBooks, et müük läheks automaatselt teele.",
+      "summariesTitle": "Päevakokkuvõtted",
+      "colDay": "Päev",
+      "colMarkets": "Turud",
+      "colTotal": "Kokku",
+      "colStatus": "Olek",
+      "colReference": "Viide",
+      "refund": "+ tagastus −{amount}",
+      "details": "Üksikasjad",
+      "download": "⬇ Laadi alla",
+      "loadError": "Laadimine ebaõnnestus. Proovi hiljem uuesti.",
+      "status": {
+        "sent": "Saadetud",
+        "draft": "Saadetud mustandina",
+        "failed": "Saatmine ebaõnnestus — proovime uuesti",
+        "paused": "Peatatud — vali konto uuesti",
+        "nothing": "Pole midagi saata",
+        "notTrading": "Ei kauplenud",
+        "waiting": "Ootel — lõpeta {event}, et päev valmis saaks"
+      }
     }
   },
   "socialPosts": {

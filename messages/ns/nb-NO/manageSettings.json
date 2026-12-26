@@ -391,6 +391,8 @@
       "cash": "Kontantsalg",
       "unmarked": "Salg ved bilen",
       "tips": "Tips"
-    }
+    },
+    "seeSent": "Se hva som er sendt ›",
+    "waiting": "{day} venter på at {event} blir avsluttet."
   }
 }

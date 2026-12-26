@@ -391,6 +391,8 @@
       "cash": "Kontantförsäljning",
       "unmarked": "Försäljning på plats",
       "tips": "Dricks"
-    }
+    },
+    "seeSent": "Se vad som har skickats ›",
+    "waiting": "{day} väntar på att {event} stängs."
   }
 }

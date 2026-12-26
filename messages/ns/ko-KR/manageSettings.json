@@ -391,6 +391,8 @@
       "cash": "현금 매출",
       "unmarked": "현장 매출",
       "tips": "팁"
-    }
+    },
+    "seeSent": "보낸 내역 보기 ›",
+    "waiting": "{day}: {event} 마감을 기다리는 중입니다."
   }
 }

@@ -5,8 +5,8 @@
 // lib/feature-table.ts), the hourly cron (vercel.json) and — the review — the Xero / QuickBooks revoke in both truck deletions
 // (lib/delete-truck.ts, lib/account-deletion.ts).
 // Pairs [now, before] in scripts/fixtures/accounting-1-edits.json give batch-2's 07c2085b text back byte for byte.
-// THE NEWEST LINK: CHAINED FIRST by scripts/_named-loyalty-2.cjs undoCode (newest change first), so every older `_named-*` chain
-// includes it. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
+// CHAINED FIRST by scripts/_named-loyalty-2.cjs undoCode (newest change first), so every older `_named-*` chain includes it — and it takes back
+// scripts/_named-reports-layout-1.cjs (the newest link) first of all. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
 // Files accounting-1 CREATED are listed in NEW_FILES: they did not exist before it.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness module, like every scripts/*.cjs */
 'use strict'
@@ -14,6 +14,8 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/accounting-1-edits.json')
 
 function undoCode(file, src) {
+  // reports-layout-1 (26 December 2026): the newer edits (scripts/_named-reports-layout-1.cjs) are taken back FIRST — newest change first.
+  if (typeof src === 'string') { src = require('./_named-reports-layout-1.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src

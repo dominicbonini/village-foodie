@@ -4490,7 +4490,9 @@
         "cash": "Nağd gəlir",
         "unmarked": "Yerində satış gəliri",
         "tips": "Çaypulu"
-      }
+      },
+      "seeSent": "Nələrin göndərildiyinə baxın ›",
+      "waiting": "{day} {event} tədbirinin bağlanmasını gözləyir."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Tədbirsiz",
       "creditNote": "Kredit notası",
       "extraInvoice": "Əlavə faktura"
+    },
+    "sections": {
+      "label": "Hesabat səhifələri",
+      "sales": "Satış və mənfəət",
+      "forecasts": "Proqnozlar",
+      "accounting": "Mühasibat"
+    },
+    "forecasts": {
+      "locked": "Pro və Limitsiz planlarında mövcuddur",
+      "preorders": "{n, plural, one {İndiyədək # ön sifariş} other {İndiyədək # ön sifariş}}",
+      "prep": "Hazırlıq",
+      "fullList": "Tam siyahı ›",
+      "colDish": "Yemək",
+      "colOrdered": "Sifariş edilib",
+      "colExpected": "Gözlənilən",
+      "print": "Çap et",
+      "close": "Bağla",
+      "weekTitle": "Növbəti 7 gün — məhsul alışı üçün",
+      "rangeOrders": "{low}–{high} sifariş",
+      "weekTotal": "Bu həftə: təxminən {low}–{high} sifariş",
+      "weekCsv": "⬇ Həftəlik hazırlıq siyahısı",
+      "csvLow": "Minimum",
+      "csvHigh": "Maksimum",
+      "noForecastYet": "Hələ proqnoz yoxdur — əvvəlcə burada bir neçə bazar olmalıdır.",
+      "noMarkets": "Növbəti 7 gündə bazar yoxdur.",
+      "accTitle": "Nə qədər dəqiq olduq? — son bazarlar",
+      "colDay": "Gün",
+      "colMarket": "Bazar",
+      "colActual": "Faktiki",
+      "colResult": "Nəticə",
+      "inRange": "Aralıqda",
+      "busier": "Daha çox sifariş",
+      "quieter": "Daha az sifariş",
+      "accNote": "Tez bağlanan və ya sifarişləri tez dayandıran bazarlar avtomatik çıxarılır. Yalnız HatchGrab-da qəbul edilən sifarişlərə əsaslanır."
+    },
+    "accountingTab": {
+      "sending": "✓ {program} sisteminə göndərilir · {organisation}",
+      "asDrafts": "Qaralama kimi",
+      "eachMorning": "Hər səhər dünənki satışlar bir gündəlik xülasə kimi göndərilir.",
+      "settings": "Ayarlar ›",
+      "notConnected": "Satışlarınızı avtomatik göndərmək üçün Xero və ya QuickBooks qoşun.",
+      "summariesTitle": "Gündəlik xülasələr",
+      "colDay": "Gün",
+      "colMarkets": "Bazarlar",
+      "colTotal": "Cəmi",
+      "colStatus": "Status",
+      "colReference": "Sənəd nömrəsi",
+      "refund": "+ geri qaytarma −{amount}",
+      "details": "Ətraflı",
+      "download": "⬇ Yüklə",
+      "loadError": "Yükləmək alınmadı. Bir az sonra yenidən cəhd edin.",
+      "status": {
+        "sent": "Göndərildi",
+        "draft": "Qaralama kimi göndərildi",
+        "failed": "Göndərilmədi — yenidən cəhd edilir",
+        "paused": "Dayandırılıb — hesabı yenidən seçin",
+        "nothing": "Göndəriləcək heç nə yoxdur",
+        "notTrading": "İş günü deyil",
+        "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın"
+      }
     }
   },
   "socialPosts": {

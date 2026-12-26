@@ -4490,7 +4490,9 @@
         "cash": "Bareinnahmen",
         "unmarked": "Einnahmen vor Ort",
         "tips": "Trinkgelder"
-      }
+      },
+      "seeSent": "Gesendetes ansehen ›",
+      "waiting": "{day} wartet darauf, dass {event} beendet wird."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Kein Event",
       "creditNote": "Gutschrift",
       "extraInvoice": "Zusatzrechnung"
+    },
+    "sections": {
+      "label": "Berichtsseiten",
+      "sales": "Umsatz & Gewinn",
+      "forecasts": "Prognosen",
+      "accounting": "Buchhaltung"
+    },
+    "forecasts": {
+      "locked": "Verfügbar in Pro und Unlimited",
+      "preorders": "{n, plural, one {# Vorbestellung bisher} other {# Vorbestellungen bisher}}",
+      "prep": "Vorbereitung",
+      "fullList": "Vollständige Liste ›",
+      "colDish": "Gericht",
+      "colOrdered": "Bestellt",
+      "colExpected": "Erwartet",
+      "print": "Drucken",
+      "close": "Schließen",
+      "weekTitle": "Nächste 7 Tage — für den Einkauf",
+      "rangeOrders": "{low}–{high} Bestellungen",
+      "weekTotal": "Diese Woche: etwa {low}–{high} Bestellungen",
+      "weekCsv": "⬇ Vorbereitungsliste für die Woche",
+      "csvLow": "Min",
+      "csvHigh": "Max",
+      "noForecastYet": "Noch keine Prognose — wir brauchen erst ein paar Märkte hier.",
+      "noMarkets": "Keine Märkte in den nächsten 7 Tagen.",
+      "accTitle": "Wie genau lagen wir? — letzte Märkte",
+      "colDay": "Tag",
+      "colMarket": "Markt",
+      "colActual": "Tatsächlich",
+      "colResult": "Ergebnis",
+      "inRange": "Im Rahmen",
+      "busier": "Mehr los",
+      "quieter": "Ruhiger",
+      "accNote": "Märkte, die früher geschlossen oder Bestellungen gestoppt haben, werden automatisch ausgelassen. Basiert nur auf Bestellungen in HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Wird an {program} · {organisation} gesendet",
+      "asDrafts": "Als Entwürfe",
+      "eachMorning": "Jeden Morgen gehen die Umsätze vom Vortag als eine Tageszusammenfassung raus.",
+      "settings": "Einstellungen ›",
+      "notConnected": "Verbinden Sie Xero oder QuickBooks, um Ihre Umsätze automatisch zu senden.",
+      "summariesTitle": "Tageszusammenfassungen",
+      "colDay": "Tag",
+      "colMarkets": "Märkte",
+      "colTotal": "Gesamt",
+      "colStatus": "Status",
+      "colReference": "Referenz",
+      "refund": "+ Erstattung −{amount}",
+      "details": "Details",
+      "download": "⬇ Herunterladen",
+      "loadError": "Konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+      "status": {
+        "sent": "Gesendet",
+        "draft": "Als Entwurf gesendet",
+        "failed": "Senden fehlgeschlagen — neuer Versuch läuft",
+        "paused": "Pausiert — Konto erneut wählen",
+        "nothing": "Nichts zu senden",
+        "notTrading": "Kein Verkaufstag",
+        "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen"
+      }
     }
   },
   "socialPosts": {

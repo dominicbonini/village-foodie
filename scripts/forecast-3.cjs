@@ -296,6 +296,9 @@ function applyingDb(seed) {
   t('owner, no arguments: the upcoming market within 7 days (not the one in 40 days, not another truck\'s, not a cancelled one)', ow.status === 200 && ow.body.markets.length === 1 && m0.event.id === EV.up && J(ow.body.withheld) === '[]' && ow.body.forecastOff === false, ow)
   if (!m0) { console.log('  (stopping: no market)'); process.exit(1) }
   t('…its prep: 3 counted, 1 pending apart, the order and line notes', m0.prep.units === 3 && m0.prep.counts.pending === 1 && m0.prep.pending.units === 1 && J(m0.prep.notes.map(n => n.note)) === J(['allergy: nuts', 'Call on arrival']))
+  // ⚠️ RE-PINNED (reports-layout-1, 26 Dec 2026): the panel left the dashboard — its logic moved to Manage › Reports › Forecasts
+  //    (components/manage/reports/ReportsForecasts.tsx, the agreed screen now); the old dashboard path is kept for an older tree.
+  const AGREED_SCREENS = [path.join('dashboard', 'NextMarketPanel.tsx'), path.join('manage', 'reports', 'ReportsForecasts.tsx')]
   // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the outlook now runs model 2 (lib/forecast/forecast2.ts, outlook.ts MODEL = 'v2'): the level is
   //    kind_place (a regular pitch at the same place), the markets are in `compared`, the ahead count in units.aheadNow, and model 2 forecasts
   //    dishes only (model 1's per-option split of past markets, Olives, is not forecast).
@@ -349,7 +352,7 @@ function applyingDb(seed) {
     && !route.slice(route.indexOf('const staffBlockedActions'), route.indexOf('if (staffBlockedActions.includes')).includes('market_outlook'))
   const NOTES_OR_FC = /lib\/forecast\/|get_market_outlook/
   // ⚠️ RE-PINNED (forecast-ui-1, 24 Dec 2026): the dashboard's Next market panel is the agreed screen for the outlook; no other component.
-  t('no screen, message file or order-path file uses the new code', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && String(f) !== path.join('dashboard', 'NextMarketPanel.tsx') && NOTES_OR_FC.test(read(path.join('components', String(f)))))
+  t('no screen, message file or order-path file uses the new code', !fs.readdirSync(path.join(REPO, 'components'), { recursive: true }).some(f => /\.(tsx?|jsx?)$/.test(String(f)) && !AGREED_SCREENS.includes(String(f)) && NOTES_OR_FC.test(read(path.join('components', String(f)))))
     && !NOTES_OR_FC.test(read('messages/en-GB.json')) && !NOTES_OR_FC.test(read('lib/stock-availability.ts') + read('lib/slot-bookings.ts') + read('app/api/orders/submit/route.ts')))
 
   console.log(`\n${fail ? '🔴' : '✅'} forecast-3: ${pass} passed, ${fail} failed`)

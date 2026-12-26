@@ -391,6 +391,8 @@
       "cash": "Nakit tahsilatlar",
       "unmarked": "Yerinde tahsilatlar",
       "tips": "Bahşişler"
-    }
+    },
+    "seeSent": "Gönderilenleri görün ›",
+    "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor."
   }
 }

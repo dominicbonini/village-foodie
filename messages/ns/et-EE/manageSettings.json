@@ -391,6 +391,8 @@
       "cash": "Sularahamüük",
       "unmarked": "Kohapealne müük",
       "tips": "Jootraha"
-    }
+    },
+    "seeSent": "Vaata, mis on saadetud ›",
+    "waiting": "{day} ootab, kuni {event} lõpetatakse."
   }
 }

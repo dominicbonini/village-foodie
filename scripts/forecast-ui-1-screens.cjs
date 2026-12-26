@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // scripts/forecast-ui-1-screens.cjs — forecast-ui-1 (24 December 2026, docs/forecast-ui-1-report.md). THE "NEXT MARKET" PANEL, ON SCREEN.
+// ⚠️ reports-layout-1 (26 Dec 2026): the panel left the dashboard; every scenario now checks it is NOT there (its content: reports-layout-1-screens).
 //
 //   1 · the ONE dev server is running:  npm run dev   (http://localhost:3000)
 //   2 · node scripts/forecast-ui-1-screens.cjs        WIDTHS=390,1280 (default)  ONLY_SCEN=forecast,details,newpitch,staff,planoff,live
@@ -152,33 +153,7 @@ async function wire(page, sc, token, asked) {
   return errors
 }
 
-/** Geometry of the panel: anything sticking out of it, and whether its key parts are covered by something else. */
-function geometry() {
-  const p = document.querySelector('section[data-next-market]')
-  if (!p) return null
-  const pr = p.getBoundingClientRect()
-  const out = []
-  for (const el of p.querySelectorAll('*')) {
-    const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue
-    if (r.left < pr.left - 0.5 || r.right > pr.right + 0.5) out.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 40)}" ${Math.round(r.left)}–${Math.round(r.right)} vs ${Math.round(pr.left)}–${Math.round(pr.right)}`)
-    if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'visible' && el.children.length === 0) out.push(`text overflow: ${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 40)}"`)
-  }
-  const covered = []
-  for (const sel of ['[data-next-market-expect]', '[data-next-market-label]', '[data-next-market-first]', '[data-next-market-dishes] li', '[data-next-market-ordered] li', '[data-next-market-add-note]', 'h2']) {
-    for (const el of p.querySelectorAll(sel)) {
-      el.scrollIntoView({ block: 'center' })
-      const r = el.getBoundingClientRect(); if (r.width < 1) continue
-      for (const [x, y] of [[r.left + 2, r.top + r.height / 2], [r.right - 2, r.top + r.height / 2], [r.left + r.width / 2, r.top + r.height / 2]]) {
-        const hit = document.elementFromPoint(x, y)
-        if (!hit || !(el === hit || el.contains(hit) || hit.contains(el))) { covered.push(`${sel} at ${Math.round(x)},${Math.round(y)} → ${hit ? hit.tagName.toLowerCase() + '.' + String(hit.className).slice(0, 60) : 'nothing'}`); break }
-      }
-    }
-  }
-  // back to the top: the dashboard scrolls inside its own container, so reset every scrolled ancestor, not just the window
-  for (let el = p.parentElement; el; el = el.parentElement) el.scrollTop = 0
-  window.scrollTo(0, 0)
-  return { out, covered, text: p.innerText, width: Math.round(pr.width), left: Math.round(pr.left) }
-}
+// (reports-layout-1: the panel's geometry check went with the panel — its layout is checked in Manage › Reports › Forecasts, scripts/reports-layout-1-screens.cjs)
 
 async function run() {
   const browser = await pw.chromium.launch()
@@ -199,67 +174,16 @@ async function run() {
         try {
           await page.goto(`${BASE}/dashboard/${token}?tab=orders`, { waitUntil: 'domcontentloaded', timeout: 120000 })
           await page.waitForSelector('#dashboard-event-bar', { timeout: 60000 })
-          if (scName === 'live') {
-            await page.waitForTimeout(3500)
-            t(`${id}: live market — no Next market panel`, (await page.locator('[data-next-market]').count()) === 0)
-            t(`${id}: live market — get_market_outlook never asked`, asked.n === 0, `asked ${asked.n}×`)
-          } else {
-            await page.waitForSelector('section[data-next-market]', { timeout: 30000 })
-            if (sc.details) { await page.getByRole('button', { name: 'Show details' }).click(); await page.waitForTimeout(400) }
-            await page.waitForTimeout(600)
-            const g = await page.evaluate(geometry)
-            const txt = g ? g.text.replace(/\s+/g, ' ') : ''
-            t(`${id}: nothing sticks out of the panel`, g && g.out.length === 0, g && g.out.slice(0, 6).join(' / '))
-            t(`${id}: nothing covers the panel's parts`, g && g.covered.length === 0, g && g.covered.slice(0, 6).join(' / '))
-            // Q1 = B (Dominic, 25 Dec 2026): the event bar shows the market's venue, date and time; the panel never repeats them (the event-once
-            // rule). "Next market" and the weather stay. The venue may still appear in the based-on line ("…at Market Square…") and past
-            // markets' rows in Show details, never as the panel's heading.
-            const head = await page.evaluate(() => { const p = document.querySelector('section[data-next-market]'); const h = p.firstElementChild; return { h2: p.querySelectorAll('h2').length, head: h ? h.innerText.replace(/\s+/g, ' ') : '' } })
-            const ownDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(`${sc.date}T12:00:00Z`)).replace('Sept', 'Sep')
-            t(`${id}: Q1 B — no venue heading, no market date or time in the panel`, head.h2 === 0 && !txt.includes(`${sc.s}–${sc.e}`) && !txt.includes(ownDate) && !head.head.includes(sc.venue || VENUE), JSON.stringify(head) + ' / ' + ownDate)
-            t(`${id}: Q1 B — "Next market" label and the weather in the header`, /^NEXT MARKET/i.test(head.head) && /9–14°C · 1\.4 mm rain/.test(head.head), head.head)
-            if (sc.outlook === 'new' || sc.outlook === 'prep') t(`${id}: Q1 B — the venue appears nowhere in this panel`, !txt.includes(sc.venue || VENUE), txt.slice(0, 300))
-            t(`${id}: weather shown with the MET credit`, /9–14°C/.test(txt) && /1\.4 mm rain/.test(txt) && /Weather data from MET Norway \(CC BY 4\.0\)/.test(txt), txt.slice(0, 300))
-            t(`${id}: notes from last time + "+ Add a note"`, /Notes from last time/i.test(txt) && (sc.outlook === 'new' ? /No notes/i.test(txt) || /Add a note/.test(txt) : /Nduja ran out at 19:40/.test(txt)) && /\+ Add a note/.test(txt), txt.slice(0, 400))
-            if (sc.outlook === 'full') {
-              t(`${id}: "Expect 70–95 orders"`, /Expect 70–95 orders/.test(txt), txt.slice(0, 300))
-              t(`${id}: based on previous markets at Market Square`, txt.includes('Based on your previous markets at Market Square and the orders received so far.'), txt.slice(0, 400))
-              t(`${id}: "Good history" label`, /Good history/.test(txt))
-              t(`${id}: "Orders so far" 14`, /Orders so far\s*14/.test(txt), txt.slice(0, 400))
-              t(`${id}: expected sales by dish with "{n} ordered" and ranges`, /Expected sales by dish/i.test(txt) && /Margherita\s*9 ordered\s*41–56/.test(txt) && /Garlic Bread\s*5 ordered\s*24–35/.test(txt), txt.slice(0, 600))
-              t(`${id}: "ran out last time" on Nduja only`, (await page.locator('[data-next-market-ran-out]').count()) === 1 && /Nduja & Honey\s*4 ordered\s*Ran out last time/i.test(txt), txt.slice(0, 600))
-              t(`${id}: "Show details"/"Hide details"`, sc.details ? /Hide details/.test(txt) : /Show details/.test(txt))
-              if (sc.details) {
-                t(`${id}: details — markets compared (6)`, /Markets compared \(6\)/.test(txt) && /84 orders/.test(txt), txt.slice(-900))
-                t(`${id}: details — recent forecast vs actual`, /Forecast 68–92 · actual 84/.test(txt), txt.slice(-900))
-                t(`${id}: details — sell-out adjustment`, /Nduja & Honey ran out \([^)]+\): \+6 added/.test(txt), txt.slice(-900))
-                t(`${id}: details — left out and why`, /closed early/i.test(txt), txt.slice(-900))
-              }
-            }
-            if (sc.outlook === 'new') {
-              t(`${id}: "First market here"`, /First market here/.test(txt))
-              t(`${id}: "No forecast yet" + the sentence`, /No forecast yet/.test(txt) && txt.includes('We need a few markets here first. Your forecast starts after your third market at this pitch.'), txt.slice(0, 400))
-              t(`${id}: "Ordered so far" list`, /Ordered so far/i.test(txt) && /Margherita\s*9/.test(txt) && /Garlic Bread\s*5/.test(txt), txt.slice(0, 500))
-              t(`${id}: no number, no label`, !/Expect /.test(txt) && !/history|Early estimate/i.test(txt))
-            }
-            if (sc.outlook === 'prep') {
-              t(`${id}: prep only — "Ordered so far" per dish`, /Ordered so far/i.test(txt) && /Pepperoni\s*6/.test(txt), txt.slice(0, 500))
-              t(`${id}: prep only — no forecast number, no label, no "No forecast yet"`, !/Expect /.test(txt) && !/Good history|Some history|Early estimate|No forecast yet|First market here/.test(txt), txt)
-              t(`${id}: prep only — no upsell wording`, !/upgrade|Pro plan|Unlimited|unlock|subscribe/i.test(txt), txt)
-              t(`${id}: prep only — no Show details`, !/Show details/.test(txt))
-            }
-          }
+          // ⚠️ RE-PINNED (reports-layout-1, 26 Dec 2026, docs/reports-layout-1-report.md): the dashboard is for live service only — the Next
+          //    market panel is gone from the Orders tab in EVERY state (before a market, during it), and the outlook is never asked here. Its
+          //    content is checked on Manage › Reports › Forecasts by scripts/reports-layout-1-screens.cjs.
+          await page.waitForTimeout(3500)
+          t(`${id}: no Next market panel on the dashboard (reports-layout-1)`, (await page.locator('[data-next-market]').count()) === 0)
+          t(`${id}: get_market_outlook never asked by the dashboard`, asked.n === 0, `asked ${asked.n}×`)
+          t(`${id}: the Orders tab's counts are there (New / Confirmed / Done)`, await page.getByText('Confirmed', { exact: true }).first().isVisible())
           t(`${id}: no page error`, errors.length === 0, errors.join(' / '))
           t(`${id}: no sideways scroll`, !(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)))
           await page.screenshot({ path: path.join(OUT, `screens-${scName}-${width}.png`) })   // the viewport, as the operator sees it
-          // the whole panel (the dashboard scrolls inside its own container, so a full-page shot is only the viewport)
-          if (sc.details) {   // the details, scrolled to their end inside the dashboard's scroller (a viewport shot: nothing hidden)
-            await page.evaluate(() => document.querySelector('[data-next-market-details]').scrollIntoView({ block: 'end' }))
-            await page.waitForTimeout(300)
-            await page.screenshot({ path: path.join(OUT, `screens-${scName}-${width}-end.png`) })
-            await page.evaluate(() => window.scrollTo(0, 0))
-          }
-          if (scName !== 'live') await page.locator('section[data-next-market]').screenshot({ path: path.join(OUT, `screens-${scName}-${width}-panel.png`) })
         } catch (e) { t(`${id}: loaded`, false, e.message) }
         await page.close(); await ctx.close()
       }

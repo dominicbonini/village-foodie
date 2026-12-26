@@ -1,0 +1,62 @@
+{
+ "pass": 14,
+ "fail": 0,
+ "results": [
+  {
+   "name": "390 ?tab=reports opens Sales & profit (selected), no ?section=",
+   "ok": true
+  },
+  {
+   "name": "390 the Forecasts pill → ?section=forecasts (the tab stays reports)",
+   "ok": true
+  },
+  {
+   "name": "390 a link to ?section=accounting opens Reports › Accounting",
+   "ok": true
+  },
+  {
+   "name": "390 \"Settings ›\" → Settings (its bar shown, no ?section=) with #accounting, the Accounting section scrolled to just below the bar, its tab lit",
+   "ok": true
+  },
+  {
+   "name": "390 Settings › Accounting: \"Wed 9 Dec is waiting for Night Market to be closed.\"",
+   "ok": true
+  },
+  {
+   "name": "390 \"See what's been sent ›\" → Reports › Accounting (?section=accounting, the #accounting dropped)",
+   "ok": true
+  },
+  {
+   "name": "390 no page error",
+   "ok": true
+  },
+  {
+   "name": "1280 ?tab=reports opens Sales & profit (selected), no ?section=",
+   "ok": true
+  },
+  {
+   "name": "1280 the Forecasts pill → ?section=forecasts (the tab stays reports)",
+   "ok": true
+  },
+  {
+   "name": "1280 a link to ?section=accounting opens Reports › Accounting",
+   "ok": true
+  },
+  {
+   "name": "1280 \"Settings ›\" → Settings (its bar shown, no ?section=) with #accounting, the Accounting section scrolled to just below the bar, its tab lit",
+   "ok": true
+  },
+  {
+   "name": "1280 Settings › Accounting: \"Wed 9 Dec is waiting for Night Market to be closed.\"",
+   "ok": true
+  },
+  {
+   "name": "1280 \"See what's been sent ›\" → Reports › Accounting (?section=accounting, the #accounting dropped)",
+   "ok": true
+  },
+  {
+   "name": "1280 no page error",
+   "ok": true
+  }
+ ]
+}

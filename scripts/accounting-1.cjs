@@ -565,7 +565,8 @@ const COUNTRY = {
     t('QUICKBOOKS_ENVIRONMENT: sandbox unless "production"', Cfg.quickBooksEnvironment() === 'sandbox')
     const st = Cr.signState({ truckId: 'test-truck', provider: 'xero', userId: 'u', nonce: 'n', exp: Date.now() + 60000, back: '' })
     t('the OAuth state is signed; a changed one or an expired one is refused', Cr.readState(st)?.truckId === 'test-truck' && Cr.readState(st.replace(/^./, c => (c === 'A' ? 'B' : 'A'))) === null && Cr.readState(Cr.signState({ truckId: 't', provider: 'xero', userId: null, nonce: 'n', exp: Date.now() - 1, back: '' })) === null)
-    const route = read('app/api/manage/route.ts')
+    // reports-layout-1 (26 Dec 2026) added two Reports reads beside these lists: read as accounting-1 left them (scripts/_named-reports-layout-1.cjs).
+    const route = require('./_named-reports-layout-1.cjs').asBefore('app/api/manage/route.ts', read('app/api/manage/route.ts'))
     t('Manage actions registered, writes refused for staff and demo identities', ['get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file'].every(a => route.includes(`'${a}'`)) && /'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',\n  \]/.test(route))
     t('the connection is gated by accounting_connection (Pay as you go locked); the files are not', /gateFeature\('accounting_connection' as Feature\)/.test(route) && !/get_accounting_file[\s\S]{0,300}gateFeature/.test(route.slice(route.indexOf("action === 'get_accounting_file'"), route.indexOf("action === 'get_accounting_settings'"))))
     t('the feature key: lib/features.ts, never a pricing-card bullet', /'accounting_connection',/.test(read('lib/features.ts')) && /\{ feature: 'accounting_connection', hidden: true \}/.test(read('lib/feature-table.ts')))
@@ -685,7 +686,9 @@ const COUNTRY = {
     const offerBad = await E.accountingOffer(null, { id: 'test-truck', country: 'GB' }, '2026-12-05', '2026-12-01')
     const offerNone = await E.accountingOffer(null, { id: 'test-truck', country: 'GB' })
     t('the offer: a range the files refuse anyway keeps the buttons (hasSales true); no range → no hasSales', offerBad.hasSales === true && !('hasSales' in offerNone) && offerNone.quickbooks === true)
-    const comp = read('components/manage/AccountingDownloads.tsx'), page = read('app/(app)/manage/[token]/page.tsx'), route = read('app/api/manage/route.ts')
+    // reports-layout-1 (26 Dec 2026) moved the block to Reports › Accounting (its own card, always): the page and route as accounting-1 left them.
+    const RL1 = require('./_named-reports-layout-1.cjs')
+    const comp = read('components/manage/AccountingDownloads.tsx'), page = RL1.asBefore('app/(app)/manage/[token]/page.tsx', read('app/(app)/manage/[token]/page.tsx')), route = RL1.asBefore('app/api/manage/route.ts', read('app/api/manage/route.ts'))
     t('the block: "No sales in these dates." instead of the buttons when its dates have none', /hasSales === false\s*\n\s*\? <p [^>]*data-accounting-no-sales=""[^>]*>\{t\('accounting\.noSales'\)\}/.test(comp) && L.translatorFor('en-GB', 'manageReports')('accounting.noSales') === 'No sales in these dates.')
     t('the block asks again when its dates change (offer with from/to)', /api\('get_accounting_file', \{ format: 'offer', from, to \}\)/.test(comp) && /\[api, from, to\]/.test(comp))
     t('Reports: the block shows in its own card whenever the accountant card doesn\'t (no orders in the period); staff still see nothing (the offer is refused, so it renders nothing — the card is drawn inside it)', /\{reportLoaded && !\(orders\.length > 0 && accounts && accountRowsInScope\.length > 0\) && \(\s*\n\s*<AccountingDownloads api=\{api\} defaultFrom=\{dateFrom\} defaultTo=\{dateTo\} standalone \/>/.test(page) && /if \(!offer\) return null/.test(comp) && /standalone \? 'bg-white border border-slate-200 rounded-xl p-4 space-y-2'/.test(comp) && /'get_accounting_file', 'get_accounting_settings',\n  \]\n  if \(staffBlockedActions/.test(route))

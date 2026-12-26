@@ -4490,7 +4490,9 @@
         "cash": "Kontantsalg",
         "unmarked": "Salg ved bilen",
         "tips": "Tips"
-      }
+      },
+      "seeSent": "Se hva som er sendt ›",
+      "waiting": "{day} venter på at {event} blir avsluttet."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Ingen arrangement",
       "creditNote": "Kreditnota",
       "extraInvoice": "Ekstra faktura"
+    },
+    "sections": {
+      "label": "Rapportsider",
+      "sales": "Salg og fortjeneste",
+      "forecasts": "Prognoser",
+      "accounting": "Regnskap"
+    },
+    "forecasts": {
+      "locked": "Tilgjengelig i abonnementene Pro og Ubegrenset",
+      "preorders": "{n, plural, one {# forhåndsbestilling så langt} other {# forhåndsbestillinger så langt}}",
+      "prep": "Prepp",
+      "fullList": "Hele listen ›",
+      "colDish": "Rett",
+      "colOrdered": "Bestilt",
+      "colExpected": "Forventet",
+      "print": "Skriv ut",
+      "close": "Lukk",
+      "weekTitle": "Neste 7 dager — for innkjøp",
+      "rangeOrders": "{low}–{high} bestillinger",
+      "weekTotal": "Denne uken: rundt {low}–{high} bestillinger",
+      "weekCsv": "⬇ Prepp-liste for uken",
+      "csvLow": "Lav",
+      "csvHigh": "Høy",
+      "noForecastYet": "Ingen prognose ennå — vi trenger noen markeder her først.",
+      "noMarkets": "Ingen markeder de neste 7 dagene.",
+      "accTitle": "Hvor nærme var vi? — siste markeder",
+      "colDay": "Dag",
+      "colMarket": "Marked",
+      "colActual": "Faktisk",
+      "colResult": "Resultat",
+      "inRange": "Innenfor",
+      "busier": "Travlere",
+      "quieter": "Roligere",
+      "accNote": "Markeder som stengte tidlig eller stoppet bestillinger, utelates automatisk. Basert bare på bestillinger tatt i HatchGrab."
+    },
+    "accountingTab": {
+      "sending": "✓ Sender til {program} · {organisation}",
+      "asDrafts": "Som utkast",
+      "eachMorning": "Hver morgen sendes gårsdagens salg over som én daglig oppsummering.",
+      "settings": "Innstillinger ›",
+      "notConnected": "Koble til Xero eller QuickBooks for å sende salget ditt automatisk.",
+      "summariesTitle": "Daglige oppsummeringer",
+      "colDay": "Dag",
+      "colMarkets": "Markeder",
+      "colTotal": "Totalt",
+      "colStatus": "Status",
+      "colReference": "Referanse",
+      "refund": "+ refusjon −{amount}",
+      "details": "Detaljer",
+      "download": "⬇ Last ned",
+      "loadError": "Kunne ikke laste inn. Prøv igjen senere.",
+      "status": {
+        "sent": "Sendt",
+        "draft": "Sendt som utkast",
+        "failed": "Kunne ikke sende — prøver igjen",
+        "paused": "På pause — velg en konto på nytt",
+        "nothing": "Ingenting å sende",
+        "notTrading": "Ikke salgsdag",
+        "waiting": "Venter — avslutt {event} for å fullføre denne dagen"
+      }
     }
   },
   "socialPosts": {

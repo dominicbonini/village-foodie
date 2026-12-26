@@ -391,6 +391,8 @@
       "cash": "Skaidras naudas ieņēmumi",
       "unmarked": "Ieņēmumi uz vietas",
       "tips": "Dzeramnauda"
-    }
+    },
+    "seeSent": "Skatīt, kas nosūtīts ›",
+    "waiting": "{day} gaida, kad tiks aizvērts pasākums {event}."
   }
 }

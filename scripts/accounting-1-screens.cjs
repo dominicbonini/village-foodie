@@ -50,7 +50,9 @@ async function bundle(entrySrc) {
       b.onResolve({ filter: /^next\/(navigation|link|image)$/ }, a => ({ path: a.path, namespace: 'stub' }))
       b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({ contents: STUBS[a.path], loader: 'js', resolveDir: REPO }))
       b.onLoad({ filter: /app\/\(app\)\/manage\/\[token\]\/page\.tsx$/ }, a => (a.path === MANAGE
-        ? { contents: fs.readFileSync(MANAGE, 'utf8') + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) } : undefined))
+        // reports-layout-1 (26 Dec 2026) moved the download block to Reports › Accounting: this harness checks accounting-1's own layout, so it
+        // bundles the page as accounting-1 left it (scripts/_named-reports-layout-1.cjs); the block's component is unchanged.
+        ? { contents: require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', fs.readFileSync(MANAGE, 'utf8')) + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) } : undefined))
     } }],
   })
   return fs.readFileSync(path.join(dir, 'bundle.js'), 'utf8')

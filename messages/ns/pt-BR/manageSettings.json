@@ -391,6 +391,8 @@
       "cash": "Recebimentos em dinheiro",
       "unmarked": "Recebimentos presenciais",
       "tips": "Gorjetas"
-    }
+    },
+    "seeSent": "Ver o que já foi enviado ›",
+    "waiting": "{day} está aguardando o encerramento de {event}."
   }
 }

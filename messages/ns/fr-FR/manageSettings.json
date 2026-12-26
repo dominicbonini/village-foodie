@@ -391,6 +391,8 @@
       "cash": "Recettes en espèces",
       "unmarked": "Recettes au comptoir",
       "tips": "Pourboires"
-    }
+    },
+    "seeSent": "Voir ce qui a été envoyé ›",
+    "waiting": "{day} attend la fin de {event}."
   }
 }

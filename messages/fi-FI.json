@@ -4490,7 +4490,9 @@
         "cash": "Käteismyynti",
         "unmarked": "Myynti paikan päällä",
         "tips": "Juomarahat"
-      }
+      },
+      "seeSent": "Katso, mitä on lähetetty ›",
+      "waiting": "{day} odottaa, että {event} päätetään."
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "Ei tapahtumaa",
       "creditNote": "Hyvityslasku",
       "extraInvoice": "Lisälasku"
+    },
+    "sections": {
+      "label": "Raporttisivut",
+      "sales": "Myynti ja voitto",
+      "forecasts": "Ennusteet",
+      "accounting": "Kirjanpito"
+    },
+    "forecasts": {
+      "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
+      "preorders": "{n, plural, one {# ennakkotilaus tähän mennessä} other {# ennakkotilausta tähän mennessä}}",
+      "prep": "Valmistelu",
+      "fullList": "Koko lista ›",
+      "colDish": "Annos",
+      "colOrdered": "Tilattu",
+      "colExpected": "Odotettu",
+      "print": "Tulosta",
+      "close": "Sulje",
+      "weekTitle": "Seuraavat 7 päivää — ostoja varten",
+      "rangeOrders": "{low}–{high} tilausta",
+      "weekTotal": "Tällä viikolla: noin {low}–{high} tilausta",
+      "weekCsv": "⬇ Viikon valmistelulista",
+      "csvLow": "Min",
+      "csvHigh": "Max",
+      "noForecastYet": "Ei vielä ennustetta — tarvitsemme ensin muutaman torin täältä.",
+      "noMarkets": "Ei toreja seuraavan 7 päivän aikana.",
+      "accTitle": "Kuinka lähelle osuimme? — viimeisimmät torit",
+      "colDay": "Päivä",
+      "colMarket": "Tori",
+      "colActual": "Toteutunut",
+      "colResult": "Tulos",
+      "inRange": "Haarukassa",
+      "busier": "Vilkkaampi",
+      "quieter": "Hiljaisempi",
+      "accNote": "Torit, jotka suljettiin aikaisin tai joilla tilaukset pysäytettiin, jätetään automaattisesti pois. Perustuu vain HatchGrabissa tehtyihin tilauksiin."
+    },
+    "accountingTab": {
+      "sending": "✓ Lähetetään: {program} · {organisation}",
+      "asDrafts": "Luonnoksina",
+      "eachMorning": "Joka aamu eilinen myynti lähtee yhtenä päiväkoosteena.",
+      "settings": "Asetukset ›",
+      "notConnected": "Yhdistä Xero tai QuickBooks, niin myyntisi lähtee automaattisesti.",
+      "summariesTitle": "Päiväkoosteet",
+      "colDay": "Päivä",
+      "colMarkets": "Torit",
+      "colTotal": "Yhteensä",
+      "colStatus": "Tila",
+      "colReference": "Viite",
+      "refund": "+ hyvitys −{amount}",
+      "details": "Tiedot",
+      "download": "⬇ Lataa",
+      "loadError": "Lataus ei onnistunut. Yritä myöhemmin uudelleen.",
+      "status": {
+        "sent": "Lähetetty",
+        "draft": "Lähetetty luonnoksena",
+        "failed": "Lähetys epäonnistui — yritetään uudelleen",
+        "paused": "Keskeytetty — valitse tili uudelleen",
+        "nothing": "Ei lähetettävää",
+        "notTrading": "Ei myyntipäivä",
+        "waiting": "Odottaa — päätä {event}, niin päivä valmistuu"
+      }
     }
   },
   "socialPosts": {

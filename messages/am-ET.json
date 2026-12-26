@@ -4490,7 +4490,9 @@
         "cash": "የጥሬ ገንዘብ ገቢ",
         "unmarked": "በቦታው የተገኘ ገቢ",
         "tips": "ጉርሻዎች"
-      }
+      },
+      "seeSent": "የተላከውን ይመልከቱ ›",
+      "waiting": "{day} ዝግጅቱ {event} እስኪዘጋ እየጠበቀ ነው።"
     }
   },
   "manageReports": {
@@ -4765,6 +4767,66 @@
       "noEvent": "ዝግጅት የለም",
       "creditNote": "የክሬዲት ማስታወሻ",
       "extraInvoice": "ተጨማሪ ኢንቮይስ"
+    },
+    "sections": {
+      "label": "የሪፖርት ገጾች",
+      "sales": "ሽያጭ እና ትርፍ",
+      "forecasts": "ትንበያዎች",
+      "accounting": "ሂሳብ አያያዝ"
+    },
+    "forecasts": {
+      "locked": "በPro እና በያልተገደበ ዕቅዶች ላይ ይገኛል",
+      "preorders": "{n, plural, one {እስካሁን # ቅድመ-ትዕዛዝ} other {እስካሁን # ቅድመ-ትዕዛዞች}}",
+      "prep": "ማዘጋጀት",
+      "fullList": "ሙሉ ዝርዝር ›",
+      "colDish": "ምግብ",
+      "colOrdered": "የታዘዘ",
+      "colExpected": "የሚጠበቅ",
+      "print": "ያትሙ",
+      "close": "ይዝጉ",
+      "weekTitle": "ቀጣዮቹ 7 ቀናት — ዕቃ ለመግዛት",
+      "rangeOrders": "{low}–{high} ትዕዛዞች",
+      "weekTotal": "በዚህ ሳምንት፦ {low}–{high} ትዕዛዞች ገደማ",
+      "weekCsv": "⬇ የሳምንቱ የማዘጋጃ ዝርዝር",
+      "csvLow": "ዝቅተኛ",
+      "csvHigh": "ከፍተኛ",
+      "noForecastYet": "እስካሁን ትንበያ የለም — መጀመሪያ እዚህ ጥቂት ገበያዎች ያስፈልጉናል።",
+      "noMarkets": "በሚቀጥሉት 7 ቀናት ውስጥ ምንም ገበያ የለም።",
+      "accTitle": "ምን ያህል ተቃረብን? — ያለፉት ገበያዎች",
+      "colDay": "ቀን",
+      "colMarket": "ገበያ",
+      "colActual": "ትክክለኛ",
+      "colResult": "ውጤት",
+      "inRange": "በክልሉ ውስጥ",
+      "busier": "ከተጠበቀው በላይ",
+      "quieter": "ከተጠበቀው በታች",
+      "accNote": "ቀደም ብለው የተዘጉ ወይም ትዕዛዞችን ቀደም ብለው ያቆሙ ገበያዎች በራስ-ሰር አይቆጠሩም። በHatchGrab በተወሰዱ ትዕዛዞች ላይ ብቻ የተመሠረተ።"
+    },
+    "accountingTab": {
+      "sending": "✓ ወደ {program} በመላክ ላይ · {organisation}",
+      "asDrafts": "እንደ ረቂቅ",
+      "eachMorning": "በየማለዳው የትናንትናው ሽያጭ እንደ አንድ ዕለታዊ ማጠቃለያ ይላካል።",
+      "settings": "ቅንብሮች ›",
+      "notConnected": "ሽያጭዎን በራስ-ሰር ለመላክ Xeroን ወይም QuickBooksን ያገናኙ።",
+      "summariesTitle": "ዕለታዊ ማጠቃለያዎች",
+      "colDay": "ቀን",
+      "colMarkets": "ገበያዎች",
+      "colTotal": "ጠቅላላ ድምር",
+      "colStatus": "ሁኔታ",
+      "colReference": "ማጣቀሻ",
+      "refund": "+ ተመላሽ −{amount}",
+      "details": "ዝርዝሮች",
+      "download": "⬇ ያውርዱ",
+      "loadError": "ይህን መጫን አልተቻለም። ቆይተው እንደገና ይሞክሩ።",
+      "status": {
+        "sent": "ተልኳል",
+        "draft": "እንደ ረቂቅ ተልኳል",
+        "failed": "መላክ አልተቻለም — እንደገና በመሞከር ላይ",
+        "paused": "ቆሟል — ሂሳቡን እንደገና ይምረጡ",
+        "nothing": "የሚላክ ነገር የለም",
+        "notTrading": "የሽያጭ ቀን አልነበረም",
+        "waiting": "በመጠባበቅ ላይ — ይህን ቀን ለመጨረስ {event} የሚለውን ዝግጅት ይዝጉ"
+      }
     }
   },
   "socialPosts": {

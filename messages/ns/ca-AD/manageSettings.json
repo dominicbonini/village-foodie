@@ -391,6 +391,8 @@
       "cash": "Cobraments en efectiu",
       "unmarked": "Cobraments presencials",
       "tips": "Propines"
-    }
+    },
+    "seeSent": "Mira què s’ha enviat ›",
+    "waiting": "{day} està esperant que es tanqui {event}."
   }
 }
