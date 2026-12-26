@@ -13,6 +13,8 @@
 //     flags are on (country_settings, comparisonFlagsOf);
 //   • the pricing line from the country's plan rows (lib/plan-offer.ts offerPlans): "No monthly fee on <plan> (<fee> on online orders)."
 //     for the plan with no monthly price; its card-processing sentence only where trucks take online card payments.
+//     website-features-2: lib/solution-pricing.ts — on the loyalty page only the offered plans WITH loyalty count, so after 20261187 GB reads
+//     "From £29 a month on Pro." (never a plan without loyalty).
 // NOTHING IS TYPED: no plan, price, fee, currency or country is written here. Every word is a `solutionPages` or `seo` message.
 // Built ahead and kept like /faq and the product information page (the country route): no database read per request.
 // JSON-LD: the landing's graph (Organization HatchGrab Ltd, WebSite, SoftwareApplication with the standard definition and the
@@ -31,8 +33,8 @@ import { localizePlans } from '@/lib/plan-names'
 import { offerPlans, type OfferPlan } from '@/lib/plan-offer'
 import { planAllowsFeature, type PlanCatalog } from '@/lib/plans'
 import type { Feature } from '@/lib/features'
-import { planMoneyFormatOf, offersOnlineCardPayments, type CountrySettings } from '@/lib/country-settings-types'
-import { formatAmount, pctLabel } from '@/lib/money-format'
+import type { CountrySettings } from '@/lib/country-settings-types'
+import { solutionPricingLine } from '@/lib/solution-pricing'   // website-features-2
 import { comparisonFlagsOf } from '@/lib/comparison-flags'
 import { seoMeta } from '@/lib/seo-meta'
 import { softwareGraph, ldJson } from '@/lib/software-app-ld'
@@ -135,16 +137,7 @@ function sectionsOf(page: SolutionPage, s: CountrySettings, apps: boolean, catal
   }
 }
 
-/** "No monthly fee on Pay as you go (0.99% on online orders). Card processing fees apply to online orders." — from the plan rows. */
-function pricingLine(s: CountrySettings, plans: OfferPlan[], t: T): string | null {
-  const free = plans.find(p => p.monthlyMinor === 0 && p.shape !== 'noFee')
-  const cheapest = [...plans].sort((a, b) => a.monthlyMinor - b.monthlyMinor)[0]
-  const first = free ? t('pricing.noMonthly', { plan: free.plan.name, fee: pctLabel(free.feeBps / 100, { locale: s.locale }) })
-    : cheapest ? t('pricing.from', { plan: cheapest.plan.name, price: formatAmount(cheapest.monthlyMinor, planMoneyFormatOf(s)) })
-    : null
-  if (!first) return null
-  return offersOnlineCardPayments(s) ? `${first} ${t('pricing.cardFees')}` : first
-}
+// website-features-2: the pricing line lives in lib/solution-pricing.ts (solutionPricingLine), with the feature-gated plans rule.
 
 /** The module for one page: its <head> and its body. */
 export function solutionPage(page: SolutionPage) {
@@ -191,7 +184,10 @@ export function solutionPage(page: SolutionPage) {
       : page === 'food-truck-loyalty-program' ? gated(t('loyalty.intro'), 'loyalty', catalog, plans, s.locale, t) ?? t('loyalty.intro')
       : t(`${key as 'preOrder' | 'onlineOrdering'}.intro`)
     const sections = sectionsOf(page, s, apps, catalog, plans, t)
-    const pricing = pricingLine(s, plans, t)
+    // website-features-2 (26 December 2026, docs/website-features-2-report.md): a page gated by a plan feature (the loyalty page) prices only
+    // the offered plans that HAVE that feature — the cheapest of them, from plan_features — so it never names a plan without loyalty (GB after
+    // 20261187: "From £29 a month on Pro."). The other three pages keep every offered plan, as before.
+    const pricing = solutionPricingLine(page, s, catalog, plans, t)
     // website-features-1: the other pages this country has (the loyalty page only where it exists — "loyalty cards")
     const others = offeredSolutionPages(catalog, s.countryCode).filter(p => p !== page).map(p => ({ href: countryPagePath(s.countryCode, p), text: t(`links.${SOLUTION_KEY[p]}`) }))
       .filter((l): l is { href: string; text: string } => !!l.href)
