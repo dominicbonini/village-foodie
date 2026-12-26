@@ -5,12 +5,12 @@
 //   • not connected: "Connect Xero" / "Connect QuickBooks" (a full-page visit to /api/accounting/connect/<program>);
 //   • connected: "✓ Connected to {program} · {organisation}", the last day sent, Disconnect;
 //   • "WHERE EACH PART GOES" — one dropdown per part from the program's own accounts and tax rates (refreshed on open), "Create these for me";
-//   • "Send as drafts" (Xero only — QuickBooks has no drafts), "Send now", the Stripe feed note;
+//   • "Send as drafts" (Xero only — QuickBooks has no drafts), the Stripe feed note ("Send now" moved to Reports › Accounting only, loyalty-3 9b);
 //   • paused ("Pick the account for {part} again", the row marked), revoked, and a day of failures ("Couldn't send {day}. We'll keep trying.").
 //   • reports-layout-1 (26 Dec 2026): "See what's been sent ›" (Reports › Accounting — the daily summaries and their statuses) under the
 //     one-line "Last sent", and "{day} is waiting for {event} to be closed." when an event left open holds a day back (get_accounting_settings
 //     `waiting`, lib/accounting/history.ts waitingDay).
-// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts, accounting_send_now,
+// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts,
 // accounting_disconnect (app/api/manage/route.ts).
 import { useCallback, useEffect, useState } from 'react'
 import { Card, Toggle } from './primitives'
@@ -212,12 +212,7 @@ export function AccountingSettings({ api, showToast, onAvailable, connectHref, o
             </div>
           )}
           <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
-            <button type="button" className={`${btn} bg-slate-900 border-slate-900 text-white`} disabled={!!busy || paused} data-accounting-send-now=""
-              onClick={() => { void run('send', 'accounting_send_now', {}, r => {
-                const res = (r?.result ?? {}) as { sent?: string[]; drafted?: string[] }
-                const n = (res.sent?.length ?? 0) + (res.drafted?.length ?? 0)
-                return n ? t('accounting.sendNowDone', { n }) : t('accounting.sendNowNothing')
-              }) }}>{t('accounting.sendNow')}</button>
+            {/* loyalty-3 9b: "Send now" lives only on Reports › Accounting now — Settings keeps "See what's been sent ›". */}
             <button type="button" className={`${btn} bg-white border-slate-300 text-red-700`} disabled={!!busy} data-accounting-disconnect=""
               onClick={() => { if (window.confirm(t('accounting.disconnectConfirm', { program }))) void run('disconnect', 'accounting_disconnect') }}>{t('accounting.disconnect')}</button>
           </div>

@@ -10,7 +10,9 @@
 //       nothing ("Nothing to send") — a trading day with nothing in it;
 //       not_trading ("Not trading") — no market and no sales;
 //       waiting ("Waiting — close {event} to finish this day") — an event that day is still open (accounting-1 open item 9);
-//       null — closed but not sent (no connection, before it started, or due at the next run), or still in progress.
+//       sending ("Sending soon", loyalty-3 9c) — complete but not sent yet, and the truck is connected (active, the day on or after its start):
+//         the next run sends it;
+//       null — complete but never going (no connection, revoked, before it started), or still in progress.
 //   • `waiting` (for Settings): the oldest day held open by an event the truck left open, whatever the range.
 // Service role only. Never reads a customer's name, email or phone.
 import 'server-only'
@@ -25,7 +27,7 @@ import { formatMinor } from '@/lib/money-format'
 
 export const HISTORY_DEFAULT_DAYS = 14
 export const HISTORY_MAX_DAYS = 93
-export type DayStatus = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | null
+export type DayStatus = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | 'sending' | null
 export interface HistEvent extends AccEvent { label: string }
 export interface DocLite { trading_day: string; kind: 'sales' | 'adjustment'; reference: string; status: 'pending' | 'sent' | 'failed' | 'draft'; total_minor: number }
 export interface ConnLite { provider: ProviderId; status: 'active' | 'paused' | 'revoked'; start_day: string }
@@ -70,13 +72,15 @@ export function historyDays(input: {
     const row = { ...base, totalMinor: total, adjustment: adj, references }
     if (total === 0 && !adj) return { ...row, status: (evs.length === 0 && sum.audit.orders === 0 ? 'not_trading' : 'nothing') as DayStatus }
     const docs = input.docs.filter(d => d.trading_day === day && d.total_minor > 0)
-    if (!s.closed || !docs.length) return row
-    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }
     const c = input.conn
+    // loyalty-3 9c: complete, not sent, and the next run will send it → "Sending soon"; with no connection it stays blank
+    const goesNext = !!c && c.status === 'active' && day >= c.start_day
+    if (!s.closed || !docs.length) return goesNext ? { ...row, status: 'sending' as DayStatus } : row
+    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }
     if (!c || c.status === 'revoked' || day < c.start_day) return row          // never going: the files are how this day reaches the books
     if (c.status === 'paused') return { ...row, status: 'paused' as DayStatus }
     if (docs.some(d => d.status === 'failed')) return { ...row, status: 'failed' as DayStatus }
-    return row                                                                // pending: goes at the next run
+    return { ...row, status: 'sending' as DayStatus }                          // pending: goes at the next run
   })
 }
 

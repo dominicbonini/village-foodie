@@ -36,7 +36,7 @@
    ],
    "totalMinor": 2000,
    "adjustment": null,
-   "status": null,
+   "status": "sending",
    "waitingEvent": null,
    "references": [
     "HG-20261208-SALES"

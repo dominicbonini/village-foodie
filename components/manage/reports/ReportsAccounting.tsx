@@ -23,7 +23,7 @@ import type { AccountantColumn } from '@/lib/accounting/files'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape
 type Api = (action: string, extra?: Record<string, unknown>) => Promise<any>
-type Status = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | null
+type Status = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | 'sending' | null
 type Day = {
   day: string; label: string; markets: string[]; totalMinor: number | null; total: string | null
   adjustment: { credit: boolean; totalMinor: number } | null; adjustmentText: string | null
@@ -37,11 +37,12 @@ type History = {
 const CARD = 'bg-white border border-slate-200 rounded-xl p-4'
 const btn = 'inline-flex items-center justify-center text-sm font-semibold px-4 py-2 rounded-xl border disabled:opacity-50'
 const STATUS_TONE: Record<Exclude<Status, null>, string> = {
-  sent: 'text-emerald-700', draft: 'text-emerald-700', failed: 'text-amber-700', paused: 'text-red-700', nothing: 'text-slate-500', not_trading: 'text-slate-400', waiting: 'text-amber-700',
+  sent: 'text-emerald-700', draft: 'text-emerald-700', failed: 'text-amber-700', paused: 'text-red-700', nothing: 'text-slate-500', not_trading: 'text-slate-400', waiting: 'text-amber-700', sending: 'text-slate-600',
 }
 const STATUS_KEY = {
   sent: 'accountingTab.status.sent', draft: 'accountingTab.status.draft', failed: 'accountingTab.status.failed', paused: 'accountingTab.status.paused',
   nothing: 'accountingTab.status.nothing', not_trading: 'accountingTab.status.notTrading', waiting: 'accountingTab.status.waiting',
+  sending: 'accountingTab.status.sending',
 } as const
 const REASON_KEY: Record<string, string> = { no_days: 'noDays', too_long: 'tooLong', qb_too_many: 'qbTooMany', sage_rate: 'sageRate' }
 

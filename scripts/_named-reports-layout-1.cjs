@@ -5,8 +5,8 @@
 // components/manage/AccountingSettings.tsx (the link and the waiting line) and the dashboard page (the "Next market" panel taken off — back
 // to the page before forecast-ui-1).
 // Pairs [now, before] in scripts/fixtures/reports-layout-1-edits.json give batch-2's 6774c813 text back byte for byte.
-// THE NEWEST LINK: CHAINED FIRST by scripts/_named-accounting-1.cjs undoCode (newest change first), so every older `_named-*` chain
-// includes it. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
+// CHAINED FIRST by scripts/_named-accounting-1.cjs undoCode (newest change first), so every older `_named-*` chain includes it; it in turn
+// chains scripts/_named-loyalty-3.cjs (the newest link) first. IDEMPOTENT, the chain's rule: a pair whose `now` is there exactly once is put back; not there → left alone; more than once → null.
 // Files this round CREATED are in NEW_FILES; components/dashboard/NextMarketPanel.tsx was REMOVED (REMOVED_FILES; git show 6774c813:<file>).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness module, like every scripts/*.cjs */
 'use strict'
@@ -14,6 +14,8 @@ const fs = require('fs'), path = require('path')
 const EDITS = require('./fixtures/reports-layout-1-edits.json')
 
 function undoCode(file, src) {
+  // loyalty-3 (26 December 2026): the newer edits (scripts/_named-loyalty-3.cjs) are taken back FIRST — newest change first.
+  if (typeof src === 'string') { src = require('./_named-loyalty-3.cjs').undoCode(file, src); if (src === null) return null }
   const pairs = EDITS[file]
   if (!pairs || typeof src !== 'string') return src
   let out = src

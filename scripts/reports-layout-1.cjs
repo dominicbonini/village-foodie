@@ -82,7 +82,11 @@ function memDb(seed) {
   {
     const now = read('app/(app)/dashboard/[token]/page.tsx')
     const before = git('show', 'c2385518~1:app/(app)/dashboard/[token]/page.tsx')
-    t('the dashboard page is byte for byte the page before forecast-ui-1 (c2385518~1)', now === before, { now: now.length, before: before.length })
+    // loyalty-3 (26 Dec 2026) changes this page on purpose (the Loyalty link and panel, the reward line in Edit order), so "byte for byte"
+    // became: nothing forecast-ui-1 added is back — every line added since c2385518~1 is free of forecast / outlook / Next market words.
+    const beforeLines = new Set(before.split('\n'))
+    const added = now.split('\n').filter(l => !beforeLines.has(l))
+    t('the dashboard page adds nothing of forecast-ui-1 to the page before it (c2385518~1); later changes are loyalty-3\'s', !added.some(l => /forecast|outlook|NextMarket|next-market/i.test(l)), added.filter(l => /forecast|outlook/i.test(l)).slice(0, 3))
     t('no Next market panel on the dashboard at any width (no import, no mount)', !/NextMarketPanel|data-next-market|get_market_outlook/.test(now))
     t('the panel component left the dashboard folder (its logic lives in Manage › Reports › Forecasts)', !fs.existsSync(path.join(REPO, 'components/dashboard/NextMarketPanel.tsx')) && fs.existsSync(path.join(REPO, 'components/manage/reports/ReportsForecasts.tsx')))
     t('nothing else imports the old panel', (() => { try { return !git('grep', '-l', 'NextMarketPanel', '--', 'app', 'components', 'lib').trim() } catch (e) { return e.status === 1 } })())
@@ -207,15 +211,16 @@ function memDb(seed) {
     t('Sent as draft — every document accepted, one still a draft; the refund shows as a credit with its own reference', by['2026-12-08'].status === 'draft' && by['2026-12-08'].adjustment.credit && by['2026-12-08'].adjustment.totalMinor === 250 && by['2026-12-08'].references.join() === 'HG-20261208-SALES,HG-20261208-ADJ')
     t('Sent', by['2026-12-07'].status === 'sent')
     t('Couldn\'t send — retrying (a failed document, connection active)', by['2026-12-06'].status === 'failed')
-    t('pending and due at the next run: no status yet', by['2026-12-05'].status === null && by['2026-12-05'].totalMinor === 1000)
+    t('pending and due at the next run: "Sending soon" (loyalty-3 9c)', by['2026-12-05'].status === 'sending' && by['2026-12-05'].totalMinor === 1000)
     t('Nothing to send — a trading day (a market) with nothing in it', by['2026-12-04'].status === 'nothing' && by['2026-12-04'].references.length === 0)
     t('Not trading — no market and no sales', by['2026-12-03'].status === 'not_trading')
-    t('a day worked out but not closed (no download, no posting yet) has its total and no status', by['2026-12-02'].status === null && by['2026-12-02'].closed === false && by['2026-12-02'].totalMinor === 1000)
+    t('a day worked out but not closed (no download, no posting yet) has its total and, connected, "Sending soon" (loyalty-3 9c)', by['2026-12-02'].status === 'sending' && by['2026-12-02'].closed === false && by['2026-12-02'].totalMinor === 1000)
     t('a day before the connection started: no status (the files are how it reaches the books)', by['2026-12-01'].status === null)
     const paused = HI.historyDays({ days, summaries, events, docs, conn: { ...conn, status: 'paused' } })
     t('Paused — pick an account again (the connection is paused; days not sent wait)', paused.find(r => r.day === '2026-12-06').status === 'paused' && paused.find(r => r.day === '2026-12-05').status === 'paused' && paused.find(r => r.day === '2026-12-07').status === 'sent')
     const none = HI.historyDays({ days, summaries, events, docs, conn: null })
-    t('not connected: closed days carry no sending status (sent ones still say Sent)', none.find(r => r.day === '2026-12-06').status === null && none.find(r => r.day === '2026-12-07').status === 'sent')
+    t('not connected: closed days carry no sending status (sent ones still say Sent); complete-but-unsent days stay blank (loyalty-3 9c)', none.find(r => r.day === '2026-12-06').status === null && none.find(r => r.day === '2026-12-05').status === null && none.find(r => r.day === '2026-12-02').status === null && none.find(r => r.day === '2026-12-07').status === 'sent')
+    t('paused: a day not closed yet is not "Sending soon" (loyalty-3 9c)', paused.find(r => r.day === '2026-12-02').status === null)
     t('markets come from the day\'s events (cancelled ones left out)', HI.historyDays({ days: ['2026-12-07'], summaries, events: [ev('x', '2026-12-07', { label: 'A' }), ev('y', '2026-12-07', { label: 'B', status: 'cancelled' })], docs: [], conn: null })[0].markets.join() === 'A')
   }
 
@@ -247,7 +252,7 @@ function memDb(seed) {
     // the screens harness (scripts/reports-layout-1-screens.cjs) draws this real answer
     fs.mkdirSync(path.join(REPO, 'docs/reports-layout-1'), { recursive: true }); fs.writeFileSync(path.join(REPO, 'docs/reports-layout-1/history-example.json'), JSON.stringify(r, null, 1) + '\n')
     t('9 Dec: Waiting — close Night Market to finish this day (the open event, auto-close off)', by['2026-12-09'].status === 'waiting' && by['2026-12-09'].waitingEvent === 'Night Market' && by['2026-12-09'].total === null)
-    t('8 Dec: worked out now, exactly as a download would freeze it (£20.00), not closed, no status yet', by['2026-12-08'].totalMinor === 2000 && by['2026-12-08'].closed === false && by['2026-12-08'].status === null && by['2026-12-08'].total === '£20.00', by['2026-12-08'])
+    t('8 Dec: worked out now, exactly as a download would freeze it (£20.00), not closed, connected → "Sending soon" (loyalty-3 9c)', by['2026-12-08'].totalMinor === 2000 && by['2026-12-08'].closed === false && by['2026-12-08'].status === 'sending' && by['2026-12-08'].total === '£20.00', by['2026-12-08'])
     t('7 Dec: Sent, its reference, its total', by['2026-12-07'].status === 'sent' && by['2026-12-07'].references.join() === 'HG-20261207-SALES' && by['2026-12-07'].totalMinor === 950)
     t('5 Dec: a market with no orders → Nothing to send; 6 Dec: no market → Not trading', by['2026-12-05'].status === 'nothing' && by['2026-12-06'].status === 'not_trading')
     t('the status card: connected to Xero, drafts on, organisation', r.available && r.connection.program === 'Xero' && r.connection.orgName === 'Pizza Kitchen Ltd' && r.connection.drafts === true && r.planAllows === true)

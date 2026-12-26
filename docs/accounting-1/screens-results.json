@@ -1,5 +1,5 @@
 {
- "pass": 108,
+ "pass": 106,
  "fail": 0,
  "results": [
   {
@@ -59,7 +59,7 @@
    "ok": true
   },
   {
-   "name": "390 connected: \"Create these for me\", the drafts switch (on), \"Send now\", \"Disconnect\"",
+   "name": "390 connected: \"Create these for me\", the drafts switch (on), \"Disconnect\" — and no \"Send now\" (loyalty-3 9b)",
    "ok": true
   },
   {
@@ -68,10 +68,6 @@
   },
   {
    "name": "390 the drafts switch saves (drafts: false)",
-   "ok": true
-  },
-  {
-   "name": "390 Send now: \"1 document sent\"",
    "ok": true
   },
   {
@@ -91,7 +87,7 @@
    "ok": true
   },
   {
-   "name": "390 paused: the cash row is marked, \"Send now\" is off",
+   "name": "390 paused: the cash row is marked (no \"Send now\" in Settings since loyalty-3 9b)",
    "ok": true
   },
   {
@@ -275,7 +271,7 @@
    "ok": true
   },
   {
-   "name": "1280 connected: \"Create these for me\", the drafts switch (on), \"Send now\", \"Disconnect\"",
+   "name": "1280 connected: \"Create these for me\", the drafts switch (on), \"Disconnect\" — and no \"Send now\" (loyalty-3 9b)",
    "ok": true
   },
   {
@@ -284,10 +280,6 @@
   },
   {
    "name": "1280 the drafts switch saves (drafts: false)",
-   "ok": true
-  },
-  {
-   "name": "1280 Send now: \"1 document sent\"",
    "ok": true
   },
   {
@@ -307,7 +299,7 @@
    "ok": true
   },
   {
-   "name": "1280 paused: the cash row is marked, \"Send now\" is off",
+   "name": "1280 paused: the cash row is marked (no \"Send now\" in Settings since loyalty-3 9b)",
    "ok": true
   },
   {

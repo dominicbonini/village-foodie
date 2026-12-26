@@ -1,5 +1,5 @@
 {
- "pass": 228,
+ "pass": 232,
  "fail": 0,
  "results": [
   {
@@ -275,6 +275,10 @@
    "ok": true
   },
   {
+   "name": "390 Tue 1 Dec: \"Sending soon\"",
+   "ok": true
+  },
+  {
    "name": "390 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\", both references",
    "ok": true
   },
@@ -372,6 +376,10 @@
   },
   {
    "name": "390 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: the complete-but-unsent day's status is blank (no \"Sending soon\")",
    "ok": true
   },
   {
@@ -731,6 +739,10 @@
    "ok": true
   },
   {
+   "name": "1280 Tue 1 Dec: \"Sending soon\"",
+   "ok": true
+  },
+  {
    "name": "1280 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\", both references",
    "ok": true
   },
@@ -828,6 +840,10 @@
   },
   {
    "name": "1280 not connected: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: the complete-but-unsent day's status is blank (no \"Sending soon\")",
    "ok": true
   },
   {

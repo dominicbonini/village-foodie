@@ -110,6 +110,8 @@ function historyAll() {
   h.days[i('2026-12-08')] = copy('2026-12-08', 'draft', { totalMinor: 2000, total: '£20.00', adjustment: { credit: true, totalMinor: 450 }, adjustmentText: '£4.50', references: ['HG-20261208-SALES', 'HG-20261208-ADJ'] })
   h.days[i('2026-12-04')] = copy('2026-12-04', 'failed', { totalMinor: 1250, total: '£12.50' })
   h.days[i('2026-12-03')] = copy('2026-12-03', 'paused', { totalMinor: 3100, total: '£31.00' })
+  // loyalty-3 9c: complete, not sent yet, connected → "Sending soon" (the server gives null with no connection — see HISTORY.notconnected)
+  h.days[i('2026-12-01')] = copy('2026-12-01', 'sending', { totalMinor: 1800, total: '£18.00', closed: false })
   h.days[i('2026-12-02')] = copy('2026-12-02', 'sent', { totalMinor: 700, total: '£7.00', adjustment: { credit: false, totalMinor: 250 }, adjustmentText: '£2.50' })
   if (h.waiting) h.waiting.label = dayLabel(h.waiting.day)
   return h
@@ -120,7 +122,7 @@ const HISTORY = {
   connected: { ...HALL, connection: conn() },
   draftsoff: { ...HALL, connection: conn({ drafts: false }) },
   paused: { ...HALL, connection: conn({ status: 'paused' }) },
-  notconnected: { ...HALL, connection: null },
+  notconnected: { ...HALL, connection: null, days: HALL.days.map(d => d.status === 'sending' ? { ...d, status: null } : d) },
   payg: { ...HALL, planAllows: false, connection: null },
   off: { ...HALL, available: false, connection: null },
 }
@@ -452,6 +454,7 @@ function salesText(dropDownloads) {
         const want = [
           ['2026-12-09', 'Waiting — close Night Market to finish this day'], ['2026-12-08', 'Sent as draft'], ['2026-12-07', 'Sent'], ['2026-12-06', 'Not trading'],
           ['2026-12-05', 'Nothing to send'], ['2026-12-04', "Couldn't send — retrying"], ['2026-12-03', 'Paused — pick an account again'],
+          ['2026-12-01', 'Sending soon'],
         ]
         for (const [day, s] of want) { const r = await statusOf(day); t(`${W} ${dayLabel(day)}: "${s}"`, r.includes(s) && r.includes(dayLabel(day)), r) }
         const r8 = await statusOf('2026-12-08'), r7 = await statusOf('2026-12-07'), r2 = await statusOf('2026-12-02'), r9 = await statusOf('2026-12-09'), r6 = await statusOf('2026-12-06')
@@ -523,6 +526,10 @@ function salesText(dropDownloads) {
         const s = await page.locator('[data-accounting-tab-status]').innerText()
         t(`${W} not connected: "Connect Xero or QuickBooks to send your sales automatically." and "Settings ›"`, s.includes('Connect Xero or QuickBooks to send your sales automatically.') && s.includes('Settings ›') && !s.includes('Send now'))
         await check(page, 'not connected', ROOT)
+        // loyalty-3 9c: with no connection a complete-but-unsent day keeps a blank status
+        await page.waitForSelector('[data-accounting-tab-day="2026-12-01"]', { state: 'attached', timeout: 15000 }).catch(() => {})
+        const st1 = await page.locator('[data-accounting-tab-day="2026-12-01"]').getAttribute('data-status').catch(() => 'missing')
+        t(`${W} not connected: the complete-but-unsent day's status is blank (no "Sending soon")`, st1 === '' && !(await page.locator('body').innerText()).includes('Sending soon'), st1)
         await shot(page, '13-accounting-not-connected', '[data-accounting-tab-status]')
         t(`${W} not connected: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()

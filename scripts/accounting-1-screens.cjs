@@ -6,7 +6,7 @@
 //                                              costs-accounts-1-screens pattern; every api() call is answered from fixtures, nothing leaves
 //                                              the machine)
 //   • SETTINGS — the real AccountingSettings card inside a Settings-style section: not connected (Connect Xero / Connect QuickBooks),
-//     connected to Xero (drafts on, last sent, the eight rows, Create these for me, Send now, the Stripe note), paused (cash account
+//     connected to Xero (drafts on, last sent, the eight rows, Create these for me, the Stripe note — Send now gone since loyalty-3 9b), paused (cash account
 //     deleted: the message and the row marked), a day of failures, revoked, connected to QuickBooks (no drafts switch), Pay as you go (locked).
 //   • REPORTS — the real ReportsTab: the accountant card with the four buttons and the line (GB: Xero, QuickBooks, Sage, For your
 //     accountant), a download (the note and Xero's help), and a US truck with sales tax (QuickBooks hidden, its line; no Sage).
@@ -201,14 +201,13 @@ function geometry(sel) {
         const order = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-row]')].map(r => r.getAttribute('data-accounting-row')))
         t(`${W} connected: the eight rows in the brief's order, each a dropdown`, labels.every(l => txt.includes(l)) && order.join() === 'sales,tax,delivery,tips,online,cash,card,unmarked' && (await page.locator('[data-accounting-row] select').count()) === 9, order)
         t(`${W} connected: the picks shown (200 · Sales, 610 · Stripe clearing, 20% (VAT on Income))`, (await page.locator('[data-accounting-row="sales"] select').inputValue()) === 'A200' && (await page.locator('[data-accounting-row="online"] select').inputValue()) === 'ASTR' && await page.evaluate(() => [...document.querySelectorAll('[data-accounting-row="tax"] select')].some(s => s.selectedOptions[0]?.textContent === '20% (VAT on Income)')))
-        t(`${W} connected: "Create these for me", the drafts switch (on), "Send now", "Disconnect"`, txt.includes('Create these for me') && txt.includes("Send as drafts — check them in Xero first. Turn off when you're happy.") && (await page.locator('[data-accounting-drafts] [role=switch]').getAttribute('aria-checked')) === 'true' && txt.includes('Send now') && txt.includes('Disconnect'))
+        // loyalty-3 9b: "Send now" left Settings (it stays on Reports › Accounting); "See what's been sent ›" stays
+        t(`${W} connected: "Create these for me", the drafts switch (on), "Disconnect" — and no "Send now" (loyalty-3 9b)`, txt.includes('Create these for me') && txt.includes("Send as drafts — check them in Xero first. Turn off when you're happy.") && (await page.locator('[data-accounting-drafts] [role=switch]').getAttribute('aria-checked')) === 'true' && !txt.includes('Send now') && (await page.locator('[data-accounting-send-now]').count()) === 0 && txt.includes('Disconnect'))
         await shot(page, '2-connected', SEL)
         await page.locator('[data-accounting-row="cash"] select').selectOption('A090'); await page.waitForTimeout(300)
         t(`${W} a new pick saves straight away ("Saved")`, await page.evaluate(() => window.__calls.some(c => c.action === 'update_accounting_settings' && c.body.accounts && c.body.accounts.cash === 'A090') && window.__toasts.some(x => x[0] === 'Saved')))
         await page.locator('[data-accounting-drafts] [role=switch]').click(); await page.waitForTimeout(300)
         t(`${W} the drafts switch saves (drafts: false)`, await page.evaluate(() => window.__calls.some(c => c.action === 'update_accounting_settings' && c.body.drafts === false)))
-        await page.locator('[data-accounting-send-now]').click(); await page.waitForTimeout(300)
-        t(`${W} Send now: "1 document sent"`, await page.evaluate(() => window.__toasts.some(x => x[0] === '1 document sent')))
         t(`${W} connected: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
@@ -216,7 +215,7 @@ function geometry(sel) {
         const { ctx, page, errors } = await open('state=paused', '[data-accounting-paused]')
         const txt = await check(page, 'paused', SEL)
         t(`${W} paused: "Pick the account for Paid at the truck — cash again" and the note`, txt.includes('Pick the account for Paid at the truck — cash again') && txt.includes('Sending is paused until then. Nothing goes to a different account instead.'))
-        t(`${W} paused: the cash row is marked, "Send now" is off`, (await page.locator('[data-accounting-row="cash"][data-marked="1"]').count()) === 1 && await page.locator('[data-accounting-send-now]').isDisabled())
+        t(`${W} paused: the cash row is marked (no "Send now" in Settings since loyalty-3 9b)`, (await page.locator('[data-accounting-row="cash"][data-marked="1"]').count()) === 1 && (await page.locator('[data-accounting-send-now]').count()) === 0)
         await shot(page, '3-paused', SEL)
         t(`${W} paused: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
