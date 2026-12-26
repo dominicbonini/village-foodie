@@ -9,6 +9,9 @@
 -- answer names Sage only where it is offered, through the new token {accounting.software} ("Xero, QuickBooks or Sage" in GB and IE, "Xero or
 -- QuickBooks" elsewhere — lib/accounting/offer.ts SAGE_COUNTRIES). The question itself is Dominic's wording in every country (a question
 -- cannot carry a live value: lib/faq/check.ts).
+-- website-features-2 (26 December 2026, docs/website-features-2-report.md): the accounting answer reworded (Dominic) so no possessive follows
+-- the program names — "…from Manage › Reports, ready to import into {accounting.software}, or as a summary for your accountant." — the same
+-- token, so GB/IE read "Xero, QuickBooks or Sage" and everywhere else "Xero or QuickBooks". Still NOT run.
 --
 -- 🔴 NOT RUN BY website-features-1. RUN ORDER — ALL THREE ARE REQUIRED, IN THIS ORDER:
 --   1. the deploy of the website-features-1 code (the deployed code before it does not know {accounting.software}, and the public FAQ
@@ -64,7 +67,7 @@ insert into public.faq_items (id, section_id, position, question_en, answer_en, 
    'all', 'published', now(), 'website-features-1'),
   ('fa000002-0000-4000-8000-00000000f104', 'fa000001-0000-4000-8000-000000000005', 9,
    'Does HatchGrab work with Xero, QuickBooks or Sage?',
-   'Yes. On every plan you can download your daily sales in {accounting.software}’s own import format from Manage › Reports, or a summary for your accountant.',
+   'Yes. On every plan you can download your daily sales from Manage › Reports, ready to import into {accounting.software}, or as a summary for your accountant.',
    'all', 'published', now(), 'website-features-1')
 on conflict (id) do nothing;
 
