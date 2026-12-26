@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.25
+HatchGrab Engineering Reference Manual · V17.26
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.16**
+**Version 17.26**
 
 December 2026
 
@@ -142,10 +142,28 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.25, 25 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.26, 26 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
+
+**🔴 POST-DEPLOY SEQUENCE FOR THE NEXT DEPLOY OF `batch-2` (V17.26, 26 December 2026) — IN THIS ORDER, NOTHING SKIPPED:**
+1. **Deploy at a quiet hour** (Dominic deploys; Claude never pushes — a push to `main` deploys).
+2. **Run `node scripts/warm-cache.cjs`** as soon as the deployment is Ready (the release rule in # 49; db-load-fixes items 149/150 go
+   out in this deploy).
+3. **Run the three plan migrations, after the warm-up** (`npx -y -p pg@8.13.1 node scripts/db-migrate.cjs <file>`):
+   `20261184_forecast_ui_1_plans.sql` (forecasting: Pay as you go off) → `20261187_loyalty_2_plans.sql` (loyalty: Pay as you go off) →
+   `20261190_accounting_1_plans.sql` (the Xero / QuickBooks connection: Pay as you go off). Until they run, no `plan_features` row means
+   "on", so Pay as you go sees all three unlocked (checked read-only 26 Dec: 0 of the three rows exist).
+4. **Then `20261192_faq_new_features.sql`** (the four new FAQs, published on run; # Website features 1 and 2). It refuses to run before
+   20261184 and 20261187 (its prerequisite block raises), and needs the deployed code for `{accounting.software}`.
+5. **About 15 minutes later, re-enable the FAQ translate workflow** (GitHub → Actions → FAQ translate → Enable workflow; item 151).
+6. **Watch Supabase's per-minute API requests for 10 minutes** (the 23 Dec outage).
+7. **The checks in item 152.**
+
+**Switches — only when Dominic says he is ready (both are columns of the one row of `platform_switches`; each a migration Claude runs when asked):**
+the global review switch `review_requests_enabled` (item 165) and `loyalty_enabled` (# Loyalty cards). Both were `false` on 26 Dec.
+The Xero / QuickBooks connection and Apple / Google Wallet are switched on by their **environment variables** instead (items 173–176).
 
 **🔴 BEFORE THE NEXT DEPLOY (V17.18) — items 149 and 150 MUST be built, tested and deployed first** (the 23 Dec outage, **# Database
 outage, 23 December 2026**). Until both are live: keep the **FAQ translate** workflow disabled (item 151 — **disabled manually**, as checked at 01:54 GMT on
@@ -407,6 +425,8 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     **Left:** the screens (mockup first; the tier for `forecasting`); storing `item_id` / `option_id` / `bundle_id` on new order lines (an
     order-path change, with the order-path proof rule); re-running the back-test as history grows; weather in the arithmetic once enough
     markets exist; the few-market range factor is 1.80 (Dominic, 30 Nov, from Gusto's history); revisit as history grows.
+    **V17.26:** the screens are built — forecast-ui-1 (V17.23) and reports-layout-1 (Manage › Reports › Forecasts, # Reports layout 1);
+    the tier is decided (Pro and Unlimited, 20261184 after the deploy). Still left: the order-line ids and weather in the arithmetic.
 45. **Decision: a pre-order deadline typed in as a date and time per market** (today a rule: hours before the start, or a time on the
     market day, per item). Asked for by a French prospect.
 46. 🔴 **France e-reporting records — promised before 1 September 2027.** france-records-1 built the daily-totals file; ~~left: confirm
@@ -1154,25 +1174,31 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 157. **(V17.23) Run migration `20261184_forecast_ui_1_plans.sql` straight AFTER the deploy of forecast-ui-1** (not before: the live
     code would otherwise switch forecasting off for pay-as-you-go while the old screens are up). It inserts `('payg', 'forecasting',
     false)`; Pro, Unlimited and the trial keep it. `20261183` (snapshots table + view) is already run.
-158. **(V17.23) The pricing / features / FAQ / comparison pages say nothing about forecasting** (checked 24 Dec: no feature row, no
+    **V17.26:** step 3 of the 🔴 POST-DEPLOY SEQUENCE at the top of this list (with 20261187 and 20261190).
+158. ~~**(V17.23) The pricing / features / FAQ / comparison pages say nothing about forecasting** (checked 24 Dec: no feature row, no
     card bullet, 0 FAQ and 0 comparison mentions). Forecasting is hidden from the pricing cards (`ADDED_FEATURE_BULLETS`). Any wording
-    there, and any upsell, waits on Dominic.
+    there, and any upsell, waits on Dominic.~~ **DONE V17.26 (website-features-1):** the features row "Sales forecasts & prep lists",
+    the Pro pricing bullet (from the plan switch), the landing card "Profit, forecasts & accounting", product information, llms.txt and
+    the FAQ "How does forecasting work?" (20261192, step 4 of the sequence). The comparison pages still don't mention it (not asked).
 159. **(V17.23) A future "festival" market tag** (multi-day / one-off big events) — not built; today festivals are one-off markets and
     the outlier rule may leave a huge one out of history.
 160. **(V17.23) A native speaker's look at the Next market words** (`dashboard.nextMarket`, 42 keys, 54 bases + es-MX/AR/UY/PY): the
     number-sensitive rows (`dishOrdered`, `soldOutRow`) were written to read right for any n; fr-FR still uses "(s)".
+    **V17.26:** the dashboard panel is gone (reports-layout-1); these words now serve Manage › Reports › Forecasts. Part of item 180.
 161. **(V17.23) GB holidays are the national (UK-wide) list only**: England-only days (Easter Monday, Summer bank holiday) are not marked.
     Recorded only, not used in the arithmetic. Regional subdivisions are a later choice.
 162. **(V17.23) Recalibrate the ranges once `forecast_snapshots` has real markets** (`forecast_accuracy`): today's factors (orders
     ×2.45/×1.1, dishes ×0.9/×1.3) were chosen on Pizzeria Gusto's history alone (in-sample).
 163. **(V17.23) The agreed Next market mockups were not found on disk**: the panel follows the brief's written spec. Compare the
     screenshots in docs/forecast-ui-1/ with the mockups.
-164. **(V17.24) DONE — Q1 = B (Dominic, 25 Dec 2026):** the Next market panel no longer shows the market's venue, date and time (the event
+    **V17.26:** moot for the dashboard — the panel was removed (reports-layout-1); its content is the Next market card in Reports › Forecasts.
+164. **(V17.24) DONE — Q1 = B (Dominic, 25 Dec 2026); V17.26: the panel itself was then removed from the dashboard (reports-layout-1):** the Next market panel no longer shows the market's venue, date and time (the event
     bar shows them; the event-once rule). It keeps "Next market", the weather (and a holiday) and everything else; the based-on line still
     names the place ("…at Market Square…"). Pinned by `scripts/forecast-ui-1.cjs` and `scripts/forecast-ui-1-screens.cjs`.
 165. **(V17.25) Switch on Google review requests (the global switch)** — `platform_switches.review_requests_enabled` is `false` and reviews-1
     left it so (Dominic). Only after the deploy, and once Dominic agrees: until then the hourly job reads that one row and stops. Trucks can
     already set the card up. (A migration, run by Claude when asked; it is the one row of `platform_switches`.)
+    **V17.26:** listed under "Switches" in the 🔴 POST-DEPLOY SEQUENCE.
 166. **(V17.25) Later: a review QR code and a link on the order's confirmation screen** — not built (Dominic: later).
 167. **(V17.25) Later: review requests by WhatsApp** — not built (Dominic: later); email only today.
 168. **(V17.25) "Delivered" = out for delivery + its promised arrival** — the app has no "delivered" tap (delivery's "Out for delivery" is the
@@ -1188,6 +1214,50 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     check that the live key allows Text Search before relying on it.
 172. **(V17.25) The job is hourly**, so "1 hour" means 1–2 hours after collection (the brief: hourly). A 15-minute schedule would tighten
     it at four times the runs.
+
+173. **(V17.26) Dominic — Xero:** create the Xero developer app (Starter), register the callback
+    `https://www.hatchgrab.com/api/accounting/callback/xero`, set `ACCOUNTING_TOKEN_KEY` + `XERO_CLIENT_ID` / `XERO_CLIENT_SECRET`, connect
+    the **Demo Company** from the test truck and press Send now (the first real call — every posting check so far ran against mocks).
+    Also import **one Xero file, one QuickBooks UK file and one Sage file** by hand **before telling trucks** about the files (the Xero
+    template was not checked against Xero's own help page). docs/accounting-1-report.md §8.2, flags F1–F3.
+174. **(V17.26) Dominic — Intuit (QuickBooks):** create the Intuit app and a sandbox company (development keys, `QUICKBOOKS_ENVIRONMENT=sandbox`),
+    test from the test truck, then the **app assessment questionnaire** for production keys. Intuit's developer pages did not render for
+    Claude, so check the steps on developer.intuit.com (accounting-1 §8.3, F15).
+175. **(V17.26) Dominic — Apple Wallet:** Apple Developer Program, a **Pass Type ID and its certificate** (+ WWDR G4), and **replace the
+    placeholder badge** `public/wallet/add-to-apple-wallet.svg` with Apple's official artwork **before** setting the `APPLE_WALLET_*`
+    variables (loyalty-2 §8.1–§8.2). No separate APNs key is needed.
+176. **(V17.26) Dominic — Google Wallet:** the issuer account in the Google Pay & Wallet Console, a service account, and the
+    **publishing-access** request; then the `GOOGLE_WALLET_*` variables (loyalty-2 §8.3). The countries list
+    (`lib/loyalty/wallet/google-countries.ts`, 230 entries copied 25 Dec 2026) wants an occasional re-check.
+177. **(V17.26) Dominic — an accountant checks one week's Xero file** (and the "For your accountant" file) before the files are announced.
+178. **(V17.26) Approve the privacy wording for loyalty cards** — the draft in docs/loyalty-3-report.md §4 (loyalty-2 §7 as amended:
+    email and/or phone number, both kept only hashed; the truck can see name, email or phone, stamps and rewards; the Wallet paragraph).
+    Then: the 54 translations, "Last updated", `PRIVACY_UPDATED` and `TERMS_VERSION` (as reviews-1 did). The live policy is unchanged.
+    **Optional:** an operator-terms line that sales totals are sent to Xero / Intuit at the truck's request (accounting-1 §10.6: no
+    customer data is sent, so the privacy policy needs nothing).
+179. **(V17.26) When the accounting connections are switched on,** add to the accounting FAQ answer (row `…f104`, after 20261192 has run):
+    "On Pro and Unlimited you can also connect Xero or QuickBooks, and your daily sales are sent automatically each morning." (A
+    `faq_items` change: a committed migration run by Claude when asked, never an ad-hoc write.)
+180. **(V17.26) Native-speaker checks** of the loyalty (loyalty-2 §9, loyalty-3 §13), accounting (accounting-1 §9), reports
+    (reports-layout-1 §6) and website (website-features-1 §4) translations — **si-LK, hu-HU and ka-GE first**; also ja-JP / kk-KZ's long
+    Busier / Quieter tags, uz-UZ's apostrophe in "Google’da", and items 160 and 170.
+181. **(V17.26) The harness clean-up pass:** the ~76–103 harnesses that were already failing before loyalty-2 … website-features-2 (each
+    round compared its failures line by line with its base: no new failure), and the **broken till-pack-2 undo patch** (2 of 17 hunks no
+    longer apply to `app/api/dashboard/action/route.ts`; breaks loyalty-1 §13's and costs-accounts-1's byte-compare checks). A round of its own.
+182. **(V17.26) Later — not now (Dominic):** money-off rewards at the hatch (+ Add order has no "Use it" for them; staff use the Loyalty
+    panel); merging two loyalty cards; Sage and FreeAgent direct connections; MYOB, Pennylane; US local sales tax; the glossary's old
+    "Loyalty stamp card" concept entries (`lib/i18n/glossary/*.json`).
+183. **(V17.26) The native app's Connect Xero / QuickBooks button is unchecked** (accounting-1 F10): the OAuth start reads the cookie
+    session, so connecting works from the website; if the iPad / Android app fails, connect once from the website — posting then runs alone.
+184. **(V17.26) Small website points left as built (website-features-1 §10):** the FAQ question "Does HatchGrab work with Xero, QuickBooks
+    or Sage?" names Sage in every country (a question can't carry a live value; the answer is per country); the visitor-country menu maps
+    the loyalty page for every country (it would 404 where no plan has loyalty — none today); the loyalty page has no upload line; if a
+    country ever offered only Pay as you go, `{plansWith.loyalty}` would be empty and that FAQ answer would be left out there.
+185. **(V17.26) Manage's late sections and a `#hash` link** (reports-layout-1 §8.6): Delivery and Loyalty could miss the one-time jump the
+    Accounting section needed a fix for. Nothing links to them by hash today.
+186. **(V17.26) Event left open = its accounting day waits:** a day whose event was opened by hand (auto-close off) or has no end time is
+    not closed, filed or posted until the truck closes the event. Now shown: "Waiting — close {event} to finish this day" (Reports ›
+    Accounting) and "{day} is waiting for {event} to be closed." (Settings › Accounting). No further action unless trucks are confused.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1754,6 +1824,10 @@ only. The public pages are unchanged (`shownRow`, `lib/faq/public.ts` untouched)
 
 # Forecast UI 1 — forecast model 2, accuracy snapshots and the Next market panel (V17.23)
 
+⛔ **V17.26 — the Next market panel below is no longer on the dashboard** (reports-layout-1, 26 Dec 2026): `components/dashboard/NextMarketPanel.tsx`
+is deleted and the dashboard page is byte for byte the page before forecast-ui-1. Its content is the Next market card in Manage › Reports ›
+Forecasts (# Reports layout 1). Model 2, the snapshots and 20261184 below are unchanged.
+
 **What (24 Dec 2026, docs/forecast-ui-1-report.md):** automatic improvements to the forecast and its first screen. Nothing changes in how
 trucks operate: no question, no setting, no form. The forecast counts only orders recorded in HatchGrab; the screen always says "orders".
 - **Model 2** (`lib/forecast/forecast2.ts`; `outlook.ts` `MODEL = 'v2'`; model 1 kept beside it, untouched apart from `orderKey`): the rules
@@ -1857,7 +1931,278 @@ hourly job reads that one row and stops; the Settings card works (a truck can se
   wording, the cron registered, 13 strings, en-US), delivery-2 (privacy date / TERMS_VERSION from the chain).
 
 
+# Loyalty cards — loyalty-2 and loyalty-3 (V17.26)
+
+**Sources:** docs/loyalty-2-report.md (25 Dec 2026; commits `834934a3` migrations, `7a1d4e30` Wallet migration, `82dded04` code) and
+docs/loyalty-3-report.md (26 Dec 2026; migration commit `838e5968` … `ca196fe6`), plus item 8c of website-features-1. Built on `batch-2`,
+**NOT deployed**. The loyalty-1 back end (5 Nov 2026, docs/loyalty-1-report.md) is the base; its three functions are unchanged, so the live
+code keeps working. **🔴 Switched off:** `platform_switches.loyalty_enabled` is `false` (read 26 Dec). Nothing changes for any truck until
+Dominic switches it on (🔴 POST-DEPLOY SEQUENCE, "Switches").
+
+**Dominic's decisions (25–26 Dec 2026, final):**
+- **The name is "Loyalty card(s)" everywhere** — screens, emails, Wallet labels, tickets, every language; **"stamps"** is the word for what
+  customers collect. (Internal keys such as the plan row `loyalty_stamp_cards` keep their names: renaming them would break stored rows.)
+  ja-JP says ポイントカード and zh-HK 獎賞卡 (website-features-1 item 8c); nl-NL, th-TH and zh-TW keep their everyday terms.
+- **Pro and Unlimited only** (`truckCan(…, 'loyalty')`; 20261187 after the deploy). A downgrade stops new stamps; earned rewards still work.
+- **Identity: email OR phone number.** Both are kept only as keyed hashes (`emailHash(truckId, value)`; a phone is normalised to E.164 with
+  libphonenumber, the truck's country as default) in **`loyalty_card_keys`**. **No codes, no links, no automatic merging** of two cards:
+  if the email and phone are on two cards, the email's card is used and its history notes "Phone number also used on another card" once.
+- **One stamp per customer per scheduled event** (`visit_key` + unique index), else per truck-local day for an order with no event. A stamp
+  is added when an order with an email or phone is **collected or delivered** (the reviews rule), total above zero, not refunded. A full
+  refund or cancellation takes the stamp back (and restores a reward the order used); partial refunds change nothing.
+- **Reward expiry 3 / 6 / 12 months or none (default 12);** the use-by is stored on each reward. Each reward keeps the terms it was earned
+  under. Target lowered → the reward comes with the next stamp; target raised → the current card keeps its old target.
+- **Retention:** a card is deleted after **24 months with no stamp or redemption** (with unused rewards; `lib/loyalty/retention.ts`,
+  `last_redeemed_at`); stamp history after **12 months**.
+- **Card colour:** from the logo, **darkened until white text has 4.5:1 contrast**, else **navy #0F2440** (loyalty-3 7b; replaces
+  loyalty-2's `#C2410C`). **Stamps are the truck's logo in black and white** (converted on the server with `sharp`, cached), or an icon
+  (cuisine icon, else a star; ten original icons) when the logo doesn't work small. Stamp rows: up to 4 per row, 5 for targets 10/15/20,
+  balanced (`lib/loyalty/rows.ts`, shared by the Settings preview, the confirmation and the Wallet strip).
+- **The Loyalty panel** opens from the **link row** (laptop / iPad landscape, from 1024 px), the **? menu** (phone and iPad portrait — the
+  link row would overflow by 51 px) or the **loyalty line in + Add order** (straight to that customer). **No new dashboard tab.**
+- **Money-off rewards have no "Use it" in + Add order yet** (nor a hidden / sold-out reward dish): staff use the panel (Open items 182).
+- **One offer per order:** a reward and a promo code never combine (refused on the server too).
+- **Wallet:** Apple Wallet and Google Wallet passes are built **behind environment variables**; a pass is **created only when tapped**;
+  **HatchGrab is the only source of truth** (a pass is rebuilt from the card every time).
+
+**What was built and where:**
+- **Rules and stamping:** `lib/loyalty/run.ts`, `lib/loyalty/contact.ts` (phone normalising), `loyalty_apply_stamp_3` (find by email, else
+  phone, else create; attach the missing key unless another card has it). The 10-minute loyalty job also pushes Wallet updates (a pass can
+  lag up to 10 minutes).
+- **Manage › Settings › Loyalty** (laptop and phone, live preview; locked "Available on Pro and Unlimited" on Pay as you go).
+- **Customer checkout:** the email hint "for your confirmation and loyalty card"; only when a ready reward exists (found by email or phone)
+  one row "🎁 {reward} is ready" + "Use it", then "✓ {reward} added" / Undo and "{dish} (loyalty reward)" at "Free". The lookup is a POST
+  tied to a checkout (`/api/orders/loyalty-reward`), ~10 per IP per 10 minutes, returns a READY reward only; no public lookup.
+- **Confirmation card:** the stamp card; with a ready reward "Your reward is ready: {reward}" then "Next reward: {n} stamps to go".
+- **Kitchen and tickets:** the "LOYALTY" badge on a free dish; "(LOYALTY)" on printed tickets; the free dish is added plain (no extras).
+- **Editing an order with a reward line:** its price can't change; removing it asks "Remove the free {dish}? The customer gets their reward
+  back." and restores the reward.
+- **The Loyalty panel** (dashboard): a 460 px panel from the right (phone: bottom sheet); search name / email / phone, chips Today (default) /
+  Reward ready / All; customers from the last 12 months' orders (≤ 200 rows, 60 s cache); a customer's card with "Use reward now", "+ Add
+  stamp", "− Remove stamp" (manual stamps ignore one-per-visit, never go below 0, never remove an earned reward, send no email) and HISTORY
+  (`loyalty_card_events`). Actions `loyalty_lookup`, `loyalty_panel_list`, `loyalty_panel_customer`, `loyalty_panel_op` in
+  `app/api/dashboard/action/route.ts`; shown only with Pro/Unlimited + both switches on + not a demo (`truck.loyalty_panel`).
+- **+ Add order:** the "Email / phone / notes" section stays collapsed; once a valid email or phone is typed, one line: "✓ New loyalty card ·
+  first stamp when collected" / "✓ Loyalty card found · {n} of {target} · stamp added when collected" / "… 🎁 {reward} ready" + "Use it" /
+  "✓ {reward} added" + Undo / "… already got a stamp for this visit". Tapping the line opens the panel. Pickup name and time share one row
+  from **390 px** (container query; website-features-1 item 8b); the closed time picker shows only the slot time plus a warning icon when
+  tight or over capacity, the full label in the open list (item 8a; ~170 px).
+- **Reward-ready email** (`lib/loyalty/email.ts`): only to an email address, once, in the order's language, held 21:00–08:00, no links except
+  the privacy footer. A phone-only order never triggers it; no texts are ever sent.
+- **Wallet** (`lib/loyalty/wallet/*`, `app/api/wallet/*`): buttons under the card on the confirmation (iPhone → Apple, Android → Google, a
+  laptop both; Google hidden where Google Wallet isn't offered). Apple: store-card .pkpass, PKCS#7-signed, strip image, the full web service
+  (`https://www.hatchgrab.com/api/wallet/apple`), APNs pushes with the Pass Type ID certificate (no separate APNs key). Google: one
+  LoyaltyClass per truck, one LoyaltyObject per card, signed JWT save link, PATCH updates. QR = a random revocable token, never the email or
+  key. Download name `loyalty-card.pkpass`. Wallet stays email-only.
+- **Words:** every string in en-GB, the 54 used bases and the regional overrides (es-MX, es-AR/UY/PY voseo, de-CH, en-US); no English
+  customer- or truck-facing string says "stamp card" (checked by `scripts/loyalty-3.cjs` §8).
+
+**Environment variables (Vercel, Production; then deploy) — any one missing keeps that platform off and its button hidden:**
+`APPLE_WALLET_PASS_TYPE_ID`, `APPLE_WALLET_TEAM_ID`, `APPLE_WALLET_CERT_PEM`, `APPLE_WALLET_KEY_PEM`, `APPLE_WALLET_WWDR_PEM`
+(+ optional `APPLE_WALLET_KEY_PASSPHRASE`); `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_WALLET_SA_EMAIL`, `GOOGLE_WALLET_SA_KEY_PEM`. Today none is
+set: the buttons are hidden, the routes answer 404 and nothing is pushed. Steps: Open items 175–176.
+
+**Database:**
+- **20261186_loyalty_2.sql — RUN** (25 Dec): new columns on `truck_loyalty_settings`, `loyalty_cards`, `loyalty_stamps`, `loyalty_rewards`;
+  functions `loyalty_apply_stamp_2`, `loyalty_claim_reward`, `loyalty_release_claim`, `loyalty_redeem_reward_2`, `loyalty_restore_reward`.
+- **20261188_loyalty_2_wallet.sql — RUN** (25 Dec): `loyalty_passes`, `loyalty_pass_devices`, `loyalty_card_for_pass` (RLS on, service role
+  only).
+- **20261191_loyalty_3.sql — RUN** (26 Dec): `loyalty_card_keys`, `loyalty_card_events`, `loyalty_apply_stamp_3`, `loyalty_manual_stamp`,
+  `loyalty_use_reward_now`, `loyalty_card_for_pass_2` (security invoker, `search_path` pinned, service role only).
+- **20261187_loyalty_2_plans.sql — PENDING, straight after the deploy** (`('payg', 'loyalty', false)`; step 3 of the sequence).
+- All loyalty tables were empty on 26 Dec (no check wrote to the shared database).
+
+**🔴 Do not undo:** no email or phone number is ever stored for loyalty (hashed keys only); never merge cards automatically; never call
+loyalty-1's backfill (stamps count from the day a truck switches it on); keep loyalty-1's functions until the deployed code no longer calls
+them; keep the internal key names (`loyalty_stamp_cards`); a pass is never the source of truth. New dependency `sharp` 0.35.6 stays outside
+the server bundle (harnesses keep it outside theirs too).
+
+**Privacy:** the policy wording is a **draft only** (loyalty-3 §4) — the live policy and `TERMS_VERSION` are unchanged (Open items 178).
+
+**Checks:** `scripts/loyalty-2.cjs` 121/0, `loyalty-2-screens.cjs` 130/0, `loyalty-3.cjs` 86/0, `loyalty-3-screens.cjs` 161/0,
+`loyalty-3-layout.cjs` (Step 0 and the + Add order fit; 55/0 with slots, 48/0 without, after website-features-1); named undo chains
+`_named-loyalty-2.cjs` / `_named-loyalty-3.cjs`.
+
+# Accounting 1 — daily summaries, import files and Xero / QuickBooks connections (V17.26)
+
+**Source:** docs/accounting-1-report.md (25 Dec 2026, including §11, the review; commits `f89b55bd` migrations, `6d55ed8d` code,
+`46682d64` report, `14deea32` review fixes). Built on `batch-2`, **NOT deployed**. **No real Xero or QuickBooks company has been connected:
+every posting check ran against mocks** (Open items 173–174).
+
+**Dominic's decisions (25 Dec 2026, final):**
+- **One sales invoice per trading day** (the **04:00 cut-off**, on the truck's clock) to a **"HatchGrab daily sales"** contact, plus **one
+  payment per payment type** (online card / cash / card at the truck / not marked) into **clearing accounts**.
+- **Refunds and later changes** go in a **credit note on the day they happen** (`HG-YYYYMMDD-ADJ`; QuickBooks: a **RefundReceipt**; an extra
+  invoice when a change adds money). **A sent day is never changed** or re-sent.
+- **Stripe fees are never sent.** **Tax comes from each order's stored tax** — never recalculated (a truck not registered for tax sends
+  none; an estimated amount marks the day "includes estimated tax").
+- **Import files on every plan:** **Xero**, **QuickBooks** (hidden for US trucks with sales tax — Q2 = B), **Sage** (GB and IE only, Q3 = A),
+  and **"For your accountant"**; **FreeAgent users use the accountant file**.
+- **Xero / QuickBooks connections on Pro and Unlimited, behind environment variables.** **Xero drafts on by default** (payments follow once
+  the draft is approved in Xero); QuickBooks has no drafts (the switch is hidden).
+
+**What was built and where:**
+- **The model** (`lib/accounting/model.ts`): one summary per truck, book and trading day; a day is complete once it is past 04:00 next
+  morning **and** every event that day has ended — **an event opened by hand with auto-close off, or with no end time, holds its day until
+  the truck closes it** (review 6a). Sales lines by tax rate and treatment, delivery (its own line, its own tax, split in proportion when
+  several rates), tips, service charge, free loyalty dishes at 0, money-off and promos reducing their line. No customer data, no cost.
+- **Closing** (`close.ts`, `store.ts`): `accounting_close_day` freezes the summary in `accounting_days` (all or nothing; a second close
+  returns `already`); changes are found from `accounting_order_snapshots`. **Downloading a file closes the completed days it covers**, so a
+  file never disagrees with a later posting; today is never closed.
+- **Files** (`files.ts`, `export.ts`, `coding.ts`): Xero sales-invoice CSV (credit notes as negative rows; ⚠️ template not checked against
+  Xero's own page); QuickBooks invoice import (daily invoices only, ≤ 100 days per file, UK tax codes); Sage quick entries per part
+  (`HG-YYYYMMDD-SALES-1…`, "Cr Note", customer ref HATCHGRAB, refuses a rate Sage can't map); the accountant CSV in the truck's language.
+  "No sales in these dates." when the block's own dates have none (`hasSalesIn`, which closes nothing).
+- **Where on screen:** the download block is in **Manage › Reports › Accounting** (moved there by reports-layout-1); the connection is
+  **Manage › Settings › Accounting** (after Loyalty): Connect Xero / Connect QuickBooks (OAuth 2.0, one connection per truck), "Where each
+  part goes" (eight dropdowns from the truck's chart of accounts and tax rates; defaults picked; "Create these for me"), the drafts switch
+  (Xero only), "See what's been sent ›" (to Reports › Accounting), the Stripe side note; locked on Pay as you go. **"Send now" is on Reports ›
+  Accounting only** (removed from Settings in loyalty-3 item 9b).
+- **Posting** (`post.ts`, `service.ts`, `providers/{xero,quickbooks}.ts`): the hourly cron **`/api/cron/accounting-post` at :20**
+  (vercel.json; answers `{enabled:false}` without the variables); each completed day is sent from **05:00** on the truck's clock. Retries
+  with backoff (5 min doubling, ≤ 6 h, Retry-After honoured); after a day of failures one email to the truck; a revoked connection, a
+  deleted or archived account or a changed tax rate **pauses** posting ("Pick the account for {part} again") — **another account is never
+  substituted**; a 429 stops that truck until the next hour; refresh tokens one run at a time (`accounting_claim_refresh` /
+  `accounting_save_tokens`); keep-alive refresh under 14 days left. Connecting starts from yesterday; older days go by file.
+- **Tokens:** AES-256-GCM with `ACCOUNTING_TOKEN_KEY`, never readable by a browser. **Disconnect, an Admin hard delete and an account
+  deletion all revoke the token at the provider first, then remove the row** (`lib/accounting/revoke.ts`; never throws, logs failures;
+  `lib/delete-truck.ts`, `lib/account-deletion.ts` step 3d). Day summaries and documents stay as accounting records (no customer data).
+- **Routes:** `app/api/accounting/connect/[provider]`, `app/api/accounting/callback/[provider]`, `app/api/cron/accounting-post`, six actions
+  in `app/api/manage/route.ts`. Screens `components/manage/AccountingSettings.tsx`, `AccountingDownloads.tsx`.
+
+**Environment variables (Vercel, Production; then deploy):** `ACCOUNTING_TOKEN_KEY` (32 random bytes, hex or base64 — **nothing shows without
+it; never change it once trucks have connected**, or they must reconnect), `XERO_CLIENT_ID` / `XERO_CLIENT_SECRET`, `QUICKBOOKS_CLIENT_ID` /
+`QUICKBOOKS_CLIENT_SECRET`, `QUICKBOOKS_ENVIRONMENT` (`sandbox` default, or `production`). Each program appears only when its own pair **and**
+the token key are set. Callbacks: `https://www.hatchgrab.com/api/accounting/callback/xero` and `…/quickbooks` (+ localhost for testing).
+The website's "is the connection on?" check is `accountingConnectionShown()` (`lib/accounting/connection-shown.ts`: production = a
+provider configured; dev also honours the cookie `hg-accounting-connection=on|off`).
+
+**Database:**
+- **20261189_accounting_1.sql — RUN** (25 Dec): `accounting_days`, `accounting_documents`, `accounting_order_snapshots`,
+  `accounting_connections`; functions `accounting_close_day`, `accounting_claim_refresh`, `accounting_save_tokens` (RLS on, service role
+  only). Empty on 26 Dec.
+- **20261190_accounting_1_plans.sql — PENDING, straight after the deploy** (`('payg', 'accounting_connection', false)`; step 3 of the
+  sequence). Until then Pay as you go would see the connection unlocked — only if the variables are set.
+
+**🔴 Do not undo:** a sent day is never changed; tax is never recalculated; Stripe fees are never sent; never substitute an account; never
+change `ACCOUNTING_TOKEN_KEY` after trucks connect; a download only ever closes completed days; deletion revokes before removing.
+
+**Checks:** `scripts/accounting-1.cjs` 153/0, `accounting-1-screens.cjs` 108/0; named undo chain `_named-accounting-1.cjs`
+(+ `fixtures/accounting-1-edits.json`).
+
+# Reports layout 1 — three Reports sub-tabs, Forecasts and the accounting history (V17.26)
+
+**Source:** docs/reports-layout-1-report.md (26 Dec 2026; commits `2c96cb43` code, `2b7fdeab` report), and loyalty-3 item 9. Built on
+`batch-2`, **NOT deployed**. **No database change.**
+
+**Dominic's decisions (25–26 Dec 2026):** the **dashboard is for live service only**; **Manage › Reports has three sub-tabs — Sales & profit /
+Forecasts / Accounting**; **Settings is for setting up, Reports is for everything you look at**. Pay as you go keeps the **prep-only Next
+market card** in Forecasts (loyalty-3 9a); "Send now" lives on Reports › Accounting only (9b); a complete, unsent day shows **"Sending
+soon"** when connected, blank with no connection (9c).
+
+**What was built and where:**
+- **The dashboard:** the Next market panel is removed at every width — `app/(app)/dashboard/[token]/page.tsx` is byte for byte the page
+  before forecast-ui-1, `components/dashboard/NextMarketPanel.tsx` deleted. The forecast back end (`lib/forecast/*`) and the snapshots stay.
+- **The pills** (`SubTabBar`, as Settings / Menu / Schedule / Social): `?section=forecasts` / `?section=accounting`; Sales & profit is
+  everything Reports had, minus the accounting download block (moved to Accounting).
+- **Forecasts (Pro and Unlimited):** **Next market** (the panel's content and states — forecast, new pitch, prep only — with "Full list ›"
+  and Print, notes, Show details, the MET credit); **Next 7 days — for buying stock** (one row per market, "This week: about {low}–{high}
+  orders", "⬇ Prep list for the week" CSV, Dish / Low / High); **How close were we? — last markets** (expected vs actual, In range / Busier /
+  Quieter; markets that closed early or stopped orders left out; "Based only on orders taken in HatchGrab."; source `get_forecast_review`,
+  `lib/forecast/review.ts`). `get_market_outlook { days: 7 }` forecasts each market at its own lead time; no model change was needed.
+  Pay as you go: "Available on Pro and Unlimited" in place of the forecast parts.
+- **Accounting:** the status card (connected / not connected / locked; none when the connections are switched off); **Daily summaries**
+  (last 14 days by default, up to 93; statuses Sent, Sent as draft, Couldn't send — retrying, Paused — pick an account again, Nothing to
+  send, Not trading, Waiting — close {event} to finish this day, Sending soon); Details = that day's accountant row on screen, ⬇ Download
+  (which closes that day, like every download); the download block. **Looking at the list writes nothing** (`lib/accounting/history.ts`
+  runs the real `closeDays` over a store that writes nothing).
+- **Settings › Accounting:** "See what's been sent ›" and "{day} is waiting for {event} to be closed."
+- **Words:** all new strings in en-GB, the 54 bases and the regional overrides.
+
+**🔴 Do not undo:** don't put forecasting back on the dashboard; the history view must stay read-only.
+
+**Checks:** `scripts/reports-layout-1.cjs` 74/0 (after loyalty-3), `forecast-ui-1-screens.cjs` re-pinned (no panel in any state).
+
+# Website features 1 and 2 — loyalty, forecasts, reviews and accounting on the website (V17.26)
+
+**Sources:** docs/website-features-1-report.md (commits `38f81902` … `d0a15938`) and docs/website-features-2-report.md (`4d1dc22c`,
+`c6fad24b`, `c5ae5682`, `4a7cc95d`), 26 Dec 2026. Built on `batch-2`, **NOT deployed**. Dominic's answers: Q1 A (forecast wording follows
+the model: past orders at the same pitch, same day of the week — no weather, no time of day), Q2 B (card 7 has four texts by Sage and the
+connection), Q3 A (FAQ tokens, published rows, run order), Q4 A ("every customer who gives their email").
+
+**Decided (Dominic, 26 Dec 2026):**
+- **Landing "More than just online ordering": 8 cards** — Stock control, Meal deals & add-ons, Festival prices & private events, Ticket
+  printing / Loyalty cards, Google reviews, Profit, forecasts & accounting, Certificates & reminders. **Automatic schedule import and Staff
+  logins stay in the features table only.** The line: "Loyalty, forecasts, accounting, stock and paperwork, all in one place."
+- **Show everything as live** (no "Coming soon") **except the Xero / QuickBooks connection, shown only when its environment variables are
+  set** (`accountingConnectionShown()`); **Sage is named only in GB / IE** (`SAGE_COUNTRIES`) — on card 7, the features row, product
+  information, llms.txt and the FAQ.
+- **New resource page `/food-truck-loyalty-program`** ("Loyalty cards for food trucks") — a fourth page in `lib/solution-pages.ts`, same
+  template and gates, plus one: it exists only where an offered plan has loyalty (`solutionPageOffered`; else 404, not in the sitemap,
+  footer or llms.txt). **Its pricing line names the cheapest offered plan WITH loyalty** (`lib/solution-pricing.ts` `pricedPlans`; GB after
+  20261187: "From £29 a month on Pro.") and **the card-fees sentence stays**. The other three pages price every plan, as before.
+- **Wording:** the products' English is Dominic's exact words (features rows, details, FAQ); no Apple / Google Wallet named anywhere on
+  the website.
+
+**What was built and where:**
+- **Landing:** `components/public/landing/more-built-in-copy.ts` (`moreBuiltInCopyFor(locale, {sage, connection})`), `MoreBuiltIn.tsx`
+  (gift and star icons), `landing-sections.ts`. The keys `staffText`, `importsTitle`, `importsText` were removed from every locale file.
+- **Features table** (`lib/feature-table.ts`, 40 rows): "Loyalty cards" (live, follows `loyalty`); new "Sales forecasts & prep lists"
+  (`forecasting`), "Google review requests" (marketing, every plan), "Accounting files for Xero, QuickBooks and Sage" (GB/IE) / "…for Xero
+  and QuickBooks" (elsewhere), "Xero & QuickBooks connection" (`accounting_connection`, only when switched on). `lib/plan-offer.ts`
+  (`AccountingShown`) filters them; the `byAvailability` order applies. Manage › Billing keeps the connection row hidden.
+- **Pricing cards:** Pro gains "Loyalty cards" and "Sales forecasts & prep lists" after "Custom event types & pricing", plus "Xero &
+  QuickBooks connection" when on — **from the plan switches** (`ADDED_FEATURE_BULLETS`), never typed. Unlimited and Pay as you go unchanged.
+  The cards stay level at 1440 / 1024 / 390.
+- **The loyalty page:** `app/(public)/(site)/food-truck-loyalty-program/` and `app/(public)/[country]/food-truck-loyalty-program/`; template
+  `_solution/solution-page.tsx`; sitemap with hreflang, the same JSON-LD, the footer's Resources ("Loyalty cards"), links both ways with the
+  other three pages; the route in `proxy.ts`, `lib/top-level-routes.ts`, `lib/marketing-country.ts`.
+- **Product information and llms.txt:** the new features with the features-table words ("{name}: {detail}"), plans from data, Sage per
+  country, the connection only when on, and the new page (`lib/llms-text.ts`, `app/llms.txt/route.ts`).
+- **FAQ token** `{accounting.software}` (`lib/faq/live-values.ts`): a disjunction list in the page's language — "Xero, QuickBooks or Sage"
+  in GB / IE, "Xero or QuickBooks" elsewhere.
+- **Words:** 49 keys in en-GB, the 54 bases, English regional overrides (US / Caribbean / Africa / AU / NZ conventions) and es-MX +
+  es-AR/UY/PY (voseo). es-AR/UY/PY inherit from es-MX, so an es-MX override masks es-ES for every Latin American locale.
+
+**Database — `20261192_faq_new_features.sql`, PENDING (step 4 of the sequence; NOT run):** four published `faq_items` rows (ids
+`fa000002-0000-4000-8000-00000000f101`…`f104`): "Can I offer my customers a loyalty card?" (Reaching customers, 6), "Can HatchGrab help me
+get more Google reviews?" (7), "How does forecasting work?" (About HatchGrab, 8), "Does HatchGrab work with Xero, QuickBooks or Sage?" (9 —
+answer "…from Manage › Reports, ready to import into {accounting.software}, or as a summary for your accountant.", website-features-2).
+Plan names via `{plansWith.loyalty}` / `{plansWith.forecasting}`. Additive, one transaction, a prerequisite block (refuses before 20261184
+and 20261187) and a self-check. Undo SQL in the report. **Never write to the live FAQ table directly.**
+
+**🔴 Do not undo:** pricing bullets come from the plan switches, never typed; the connection row / bullet / card text only when the
+variables are set; Sage only in GB / IE; the loyalty page's pricing line never names a plan without loyalty.
+
+**Checks:** `scripts/website-features-1.cjs` 98/0, `website-features-1-screens.cjs` 100/0, `scripts/website-features-2.cjs` 27/0; re-pins
+listed in website-features-1 §9.
+
 # Changelog
+
+## V17.26 — 26 December 2026 — **LOYALTY CARDS (LOYALTY-2, LOYALTY-3), ACCOUNTING 1 (DAILY SUMMARIES, IMPORT FILES, XERO / QUICKBOOKS), REPORTS LAYOUT 1 (THREE SUB-TABS; THE DASHBOARD FOR LIVE SERVICE ONLY), WEBSITE FEATURES 1 AND 2 (8 LANDING CARDS, FEATURES ROWS, PRO BULLETS, /food-truck-loyalty-program, FAQ 20261192); THE POST-DEPLOY SEQUENCE; DECISIONS OF 25–26 DECEMBER (ALL ON `batch-2`, NOT DEPLOYED; MANUAL ONLY)**
+
+- **Sources:** docs/loyalty-2-report.md, docs/loyalty-3-report.md, docs/accounting-1-report.md (incl. §11), docs/reports-layout-1-report.md,
+  docs/website-features-1-report.md, docs/website-features-2-report.md. Already in the manual and not repeated: db-load-fixes (V17.19–V17.20),
+  page-tweaks-1 (V17.21), faq-failed-check and faq-fixes-1 (V17.22), forecast-ui-1 (V17.23–V17.24), reviews-1 (V17.25).
+- **New sections:** **# Loyalty cards — loyalty-2 and loyalty-3**, **# Accounting 1 — daily summaries, import files and Xero / QuickBooks
+  connections**, **# Reports layout 1 — three Reports sub-tabs, Forecasts and the accounting history**, **# Website features 1 and 2**.
+- **Decisions recorded (Dominic, 25–26 Dec 2026):** the dashboard is for live service only and forecasting lives in Manage › Reports ›
+  Forecasts (§ 92, # 19, the Forecast UI 1 section marked); model 2 doesn't use weather, holidays or time of day in the sums; Reports has
+  three sub-tabs, Settings for setting up and Reports for looking; "Loyalty card(s)" everywhere, Pro / Unlimited, email or phone (hashed, no
+  codes, links or merging), one stamp per event, expiry and retention, colour and stamps, where the panel opens, no "Use it" for money-off
+  yet; Wallet behind variables, created on tap, HatchGrab the source of truth; Google review requests (already in # Reviews 1); the
+  accounting rules (one invoice per trading day, credit notes on the day, a sent day never changed, no Stripe fees, stored tax, files on
+  every plan, connections on Pro / Unlimited behind variables, Xero drafts on, untested against real accounts); the 8 landing cards and the
+  loyalty page (# 48); **a standing rule in # 49: deploy / release prompts only when Dominic asks for one**.
+- **# 4:** this round's plan features (Pro / Unlimited after 20261184 / 87 / 90; reviews and import files on every plan).
+- **Open items:** the 🔴 **POST-DEPLOY SEQUENCE** at the top (deploy → warm-cache → 20261184, 20261187, 20261190 → 20261192 → FAQ translate
+  → 10 minutes watching Supabase → item 152; switches: reviews (165) and `loyalty_enabled`). Updated 44, 157, 158 (**done**), 160, 163, 164,
+  165. New **173–186** (Dominic's Xero / Intuit / Apple / Google / accountant tasks, the loyalty privacy wording, the FAQ line for when the
+  connections go on, native-speaker checks, the harness clean-up and the till-pack-2 undo patch, the "later" list, and smaller points).
+- **Migrations, checked read-only on 26 Dec:** RUN — 20261183, 20261185, 20261186, 20261188, 20261189, 20261191. PENDING after the deploy —
+  20261184, 20261187, 20261190, then 20261192. `platform_switches`: `review_requests_enabled` and `loyalty_enabled` both `false`.
+- **Front matter:** `**Version 17.16**` was stale since V17.17 (the header said V17.25); both now read 17.26.
+- **No code, no migration, no deploy, no push:** the manual is committed on `batch-2`; local `main` fast-forwarded to it.
 
 ## V17.25 — 25 December 2026 — **REVIEWS 1: ASK FOR GOOGLE REVIEWS — COLLECTED OR DELIVERED ONLY, 1H/2H/4H/NEXT MORNING, QUIET HOURS, THE SETTINGS CARD, THE APPROVED EMAIL, THE PRIVACY PARAGRAPH (ON `batch-2`, NOT DEPLOYED; GLOBAL SWITCH STILL OFF)**
 
@@ -13060,6 +13405,12 @@ timezone change cannot land in one and miss the other.
 
 # 4. Plan tiers and feature gating
 
+**V17.26 (25–26 December 2026) — plan features of this round:** `forecasting`, `loyalty` and `accounting_connection` are **Pro and Unlimited
+only** (the trial keeps them) — once 20261184 / 20261187 / 20261190 run after the deploy (🔴 POST-DEPLOY SEQUENCE, top of Open items);
+until then no `plan_features` row means "on". Gate: `truckCan(truck, catalog, feature)` / `gateFeature`; Pay as you go sees "Available on
+Pro and Unlimited". **Every plan:** Google review requests and the accounting import files. The pricing bullets for the three come from
+the plan switches (`ADDED_FEATURE_BULLETS`), never typed (# Website features 1 and 2).
+
 ⛔ **SUPERSEDED V16.2 (20 October 2026).** Plans are data (§81). There are no feature tiers in code; Starter and Max are retired; the plans are Pay as you go / Pro / Unlimited, plus internal trial / demo / tester. The subsections below describe the pre-V16.2 tier model and are kept as history where marked; every statement in them that a reader could act on today is corrected in place.
 
 ## Six plans (was "Five" — CORRECTED V11)
@@ -18498,6 +18849,9 @@ The orders PK was GLOBAL on `id` alone. nextOrderId checked only `eq('truck_id')
 messages is a log; messages.order_id stores the display id as plain text with NO foreign key (the Studio-added FK was dropped in 20260607). Non-authoritative, never a lookup key, currently written null by every live path.
 
 # 19. Reports tab (V4)
+
+**V17.26 (reports-layout-1, decided 26 December 2026):** Manage › Reports has **three sub-tabs — Sales & profit / Forecasts / Accounting**
+(`?section=forecasts|accounting`). **Settings is for setting up; Reports is for everything you look at.** Details: # Reports layout 1.
 
 The operator's reconciliation and analytics surface in the Manage page. Tier-gated.
 
@@ -33700,6 +34054,11 @@ it is a conversation with the operator, not a silent change.**
 
 # 48. The landing page and marketing surfaces (V11.56)
 
+**V17.26 (website-features-1/-2, 26 December 2026) — current landing "More than just online ordering":** 8 cards — Stock control, Meal deals &
+add-ons, Festival prices & private events, Ticket printing / Loyalty cards, Google reviews, Profit, forecasts & accounting, Certificates &
+reminders. **Automatic schedule import and Staff logins stay in the features table only.** New resource page
+`/food-truck-loyalty-program` ("Loyalty cards for food trucks"). Details: # Website features 1 and 2.
+
 - **WhatsApp auto-replies and the Android app both now read "coming soon"** across the shared feature
   source, which spreads to the operator billing view and admin. **That spread is intended: the operator's
   own connect control already said coming soon while the matrix advertised the feature as included.**
@@ -35189,6 +35548,11 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
   can change after a router restart; the entry then needs the new address (saving `next.config.ts` restarts the dev server).
 
 # 49. Deploy posture (current at V16.11; earlier postures below, each dated)
+
+### 🔴 STANDING RULE — RELEASE PROMPTS ONLY WHEN ASKED (V17.26, Dominic, 26 December 2026)
+
+Deploy / release prompts (and release checklists written as a brief) are given **only when Dominic asks for one**. Claude never deploys
+and never pushes (a push to `main` deploys). The next deploy's order is the 🔴 POST-DEPLOY SEQUENCE at the top of Open items.
 
 ### 📱 STANDING NOTE — TROUBLESHOOTING FROM THE PHONE (V17.18, Dominic, 23 December 2026)
 
@@ -44477,6 +44841,11 @@ Reports: `docs/enquiries-backend-1-report.md`, `docs/inbox-1-report.md`, `docs/i
 *End of manual. The version is stated once, in the header — deliberately not repeated here.*
 
 # 92. Forecasting and the prep summary (V16.44 — forecast-0 to forecast-4, 29–30 November 2026)
+
+**V17.26 — decided (Dominic, 25–26 December 2026):** the dashboard is for **live service only**. Forecasting lives in **Manage › Reports ›
+Forecasts** (Next market, next 7 days, how close were we); the dashboard's Next market panel was removed (# Reports layout 1). Forecasts
+are based **only on orders taken in HatchGrab** and are **fully automatic — no questions for trucks**. **Model 2 does not use the weather,
+holidays or the time of day in the sums**: they are shown, not used (`lib/forecast/forecast2.ts`).
 
 - **Words:** in forecasting, an order is **`ahead`** if placed (`placed_at`, else `created_at`) before the market's start, and
   **`atMarket`** at or after. "Pre-order" stays the per-dish deadline feature (`lib/preorder.ts`). Before 18 Aug 2026, "taken by the
