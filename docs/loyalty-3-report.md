@@ -405,7 +405,7 @@ Where a locale's other strings still named the old product, the translators fixe
 - `4760c159`: item 9 (Settings › Accounting, "Sending soon") with its harness re-pins
 - `cc64f7c1`: loyalty-3 harnesses and re-pins
 - `4e9aa1ae`: loyalty-2-screens results
-- the report commit that follows them
+- `32719728`: this report
 
 All are on `batch-2` and none are pushed.
 
