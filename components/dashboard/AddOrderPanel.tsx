@@ -2267,12 +2267,33 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     backgroundSize: '1.1rem',
   }
 
-  // loyalty-3: from a 400px-wide panel the name and the time share ONE row (name flexible, time 170px) — the wrappers below turn into
-  // `display: contents` there, so the select, the buzzer and the ready line become cells of submitFields' name/time grid; under 400px
+  // loyalty-3: from a 390px-wide panel (400px until website-features-1) the name and the time share ONE row (name flexible, time 170px) — the wrappers below turn into
+  // `display: contents` there, so the select, the buzzer and the ready line become cells of submitFields' name/time grid; under 390px
   // everything stacks exactly as before. The buzzer (when the van has them) takes its own row under the pair, so nothing gets taller.
-  const NT_SELECT = ` @min-[400px]:col-start-2 @min-[400px]:row-start-1`
+  // website-features-1 item 8b (Dominic, the loyalty-3 review): the one-row threshold is 390px (was 400px), so the 1024 and 1512 laptop
+  // widths get the one-row layout too.
+  const NT_SELECT = ` @min-[390px]:col-start-2 @min-[390px]:row-start-1`
+  // ── website-features-1 item 8a: THE CLOSED PICKER SHOWS ONLY THE TIME ──────────────────────────────────────────────────────────
+  // A native <select> draws its closed box from the chosen <option>'s text, and that text is the full row ("12:15 🟠 3 Pizza · Not enough
+  // time") — too long for the 170px box. So the select's own text is transparent and a span drawn OVER it shows only the time ("12:15";
+  // ASAP: "⚡" and its time, or "⚡ ASAP" with none), plus a small warning triangle when the time is tight (amber), full or over capacity
+  // (red), can't be ready for this basket, or is after closing. The open list is untouched (each <option> sets its own colour back), and
+  // assistive tech still reads the chosen option's full text from the select itself — the span is aria-hidden.
+  const closedSlot = (() => {
+    if (!manualSlot) {
+      const time = hasItems && adjustedAsapSlot && !asapNoFit ? formatSlot(adjustedAsapSlot.collection_time, panelTime) : null
+      return { text: `⚡ ${time ?? t('asap')}`, warn: asapNoFit ? 'red' as const : null }
+    }
+    const slot = manualSlots.find(x => x.collection_time === manualSlot)
+    const text = String(formatSlot(manualSlot, panelTime))
+    if (!slot) return { text, warn: null }
+    if (slot.is_grace) return { text, warn: 'amber' as const }
+    const ind = slotIndicatorFor(slot)
+    const wontFit = hasItems && manualFitWhy.has(slot.collection_time)
+    return { text, warn: ind.tone === 'red' || ind.overTotal > 0 || wontFit ? 'red' as const : ind.tone === 'amber' ? 'amber' as const : null }
+  })()
   const pickupSlotSelector = (
-    <div className="@min-[400px]:contents">
+    <div className="@min-[390px]:contents">
       {/* ── TIME + BUZZER SHARE ONE ROW ───────────────────────────────────────────────────────────
           items-stretch, so both controls are exactly the height of the taller one — the buzzer button
           can never end up a shorter target than the select it sits beside.
@@ -2282,8 +2303,9 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           WIDTHS: the select is flex-1 min-w-0 (takes everything left over and is allowed to shrink);
           the button is shrink-0 (keeps its natural ~110px and never compresses). The select therefore
           gives up width, never the touch target. */}
-      <div className="flex items-stretch gap-2 @min-[400px]:contents">
+      <div className="flex items-stretch gap-2 @min-[390px]:contents">
       {manualSlots.length > 0 ? (
+        <div className={'relative flex flex-1 min-w-0' + NT_SELECT} data-slot-picker="">
         <select
           value={manualSlot}
           onChange={e => handleSlotChange(e.target.value)}
@@ -2291,7 +2313,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           // through the throttled refresher. Synchronous and fire-and-forget: it never delays the open.
           onPointerDown={() => { capacityRefresher.request('dropdown-open') }}
           onFocus={() => { capacityRefresher.request('dropdown-focus') }}
-          className={SLOT_SELECT_CLASS + NT_SELECT}
+          className={SLOT_SELECT_CLASS + ' w-full text-transparent [&>option]:text-slate-900'}
           style={SLOT_SELECT_STYLE}
         >
           {/* Show the concrete earliest-fitting time ONLY once the basket has items — empty-basket
@@ -2333,6 +2355,17 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             return <option key={s.collection_time} value={s.collection_time} style={wontFit ? { color: '#94a3b8' } : undefined}>{mark}{formatSlot(s.collection_time, panelTime)} {ind.emoji}{ind.overTotal > 0 ? '❗' : ''}{label ? ` ${label}` : ''}{formatFitSuffix(ind.tone, wontFit, !!label, fitSuffixWords)}</option>
           })}
         </select>
+        {/* item 8a: the closed box's words — the time only, and the warning triangle (see closedSlot) */}
+        <span aria-hidden="true" data-slot-closed={closedSlot.warn ?? 'ok'}
+          className="pointer-events-none absolute inset-y-0 left-0 right-9 flex items-center gap-1.5 pl-3 text-sm font-medium text-slate-900 min-w-0">
+          <span className="truncate">{closedSlot.text}</span>
+          {closedSlot.warn && (
+            <svg viewBox="0 0 20 20" className={`h-4 w-4 shrink-0 ${closedSlot.warn === 'red' ? 'text-red-600' : 'text-amber-500'}`} fill="currentColor" data-slot-warn={closedSlot.warn}>
+              <path fillRule="evenodd" d="M8.48 2.64a1.75 1.75 0 0 1 3.04 0l6.25 11.1A1.75 1.75 0 0 1 16.25 16.35H3.75a1.75 1.75 0 0 1-1.52-2.61l6.25-11.1ZM10 6.5a.85.85 0 0 0-.85.85v3.6a.85.85 0 1 0 1.7 0v-3.6A.85.85 0 0 0 10 6.5Zm0 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" clipRule="evenodd" />
+            </svg>
+          )}
+        </span>
+        </div>
       ) : (
         <select
           value={manualSlot}
@@ -2371,7 +2404,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         <button
           type="button"
           onClick={() => setShowBuzzerPicker(true)}
-          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors @min-[400px]:col-span-2 @min-[400px]:row-start-2 @min-[400px]:justify-self-start ${
+          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors @min-[390px]:col-span-2 @min-[390px]:row-start-2 @min-[390px]:justify-self-start ${
             manualBuzzer != null
               ? 'bg-white text-slate-900 border-slate-300'
               : 'bg-white text-slate-400 border-slate-200 hover:text-slate-600 hover:border-slate-300'
@@ -2387,7 +2420,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
       {!manualSlot && asapNoFit ? (
         // Engine found NO genuinely-fitting slot all day (truly over capacity). Tell the truth — do
         // NOT show a basket-blind "around 16:40". The operator can still pick a specific slot + override.
-        <p className="text-xs text-red-600 font-semibold mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5">⚠ {t('noSlotFits')}</p>
+        <p className="text-xs text-red-600 font-semibold mt-1.5 @min-[390px]:col-span-2 @min-[390px]:-mt-1.5">⚠ {t('noSlotFits')}</p>
       ) : !manualSlot && readyTime && (() => {
         const isFutureDay = manualEvent && manualEvent.event_date > getLocalDateInTz(eventTz)
         const dateLabel = isFutureDay
@@ -2403,7 +2436,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           ? t('waitMins', { n: m, count: String(m) })
           : t('waitHours', { n: hrs, count: String(hrs) })
         return isFutureDay ? (
-          <div className="mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2 @min-[400px]:col-span-2 @min-[400px]:-mt-1">
+          <div className="mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2 @min-[390px]:col-span-2 @min-[390px]:-mt-1">
             <span className="text-teal-600 text-base">⚡</span>
             <div>
               <p className="text-sm font-black text-teal-800">{t('readyAround', { time: formatSlot(readyTime, panelTime) })}</p>
@@ -2411,7 +2444,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             </div>
           </div>
         ) : (
-          <p className="text-xs text-green-600 font-medium mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>
+          <p className="text-xs text-green-600 font-medium mt-1.5 @min-[390px]:col-span-2 @min-[390px]:-mt-1.5">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>
         )
       })()}
     </div>
@@ -2686,18 +2719,18 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           <span>{amount(payTotal)}</span>
         </div>
       )}
-      {/* Pickup's name box. A delivery takes the name in the details panel. loyalty-3: from a 400px-wide panel the name and the time
+      {/* Pickup's name box. A delivery takes the name in the details panel. loyalty-3: from a 390px-wide panel (400px until website-features-1) the name and the time
           share one row (pickupSlotSelector above); narrower, they stack as before. */}
       {isDeliveryMode ? slotSelector : (
         <div className="@container" data-name-time="">
-          <div className="grid gap-3 @min-[400px]:grid-cols-[minmax(0,1fr)_170px] @min-[400px]:gap-x-2">
+          <div className="grid gap-3 @min-[390px]:grid-cols-[minmax(0,1fr)_170px] @min-[390px]:gap-x-2">
             <input
               type="text"
               placeholder={t('namePlaceholder')}
               value={manualName}
               onChange={e => setManualName(e.target.value)}
               {...noFill('name')}
-              className="w-full min-w-0 border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 @min-[400px]:col-start-1 @min-[400px]:row-start-1"
+              className="w-full min-w-0 border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 @min-[390px]:col-start-1 @min-[390px]:row-start-1"
             />
             {pickupSlotSelector}
           </div>
