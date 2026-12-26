@@ -15,11 +15,11 @@
    "ok": true
   },
   {
-   "name": "390 logo: the title text is exactly \"Stamp card\"",
+   "name": "390 logo: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "390 logo: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "390 logo: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -115,11 +115,11 @@
    "ok": true
   },
   {
-   "name": "390 fallback: the title text is exactly \"Stamp card\"",
+   "name": "390 fallback: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "390 fallback: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "390 fallback: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -171,11 +171,11 @@
    "ok": true
   },
   {
-   "name": "390 payg: the title text is exactly \"Stamp card\"",
+   "name": "390 payg: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "390 payg: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "390 payg: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -203,11 +203,11 @@
    "ok": true
   },
   {
-   "name": "390 box: \"You have a reward: Free Margherita\" / \"From your Pizza Kitchen stamp card\" / \"Use it\"",
+   "name": "390 box: \"🎁 Free Margherita is ready\" / \"From your Pizza Kitchen loyalty card\" / \"Use it\"",
    "ok": true
   },
   {
-   "name": "390 Use it: \"Margherita (stamp card reward)\" at £0.00 in the order, the total still £3.50",
+   "name": "390 Use it: \"Margherita (loyalty reward)\" priced \"Free\" in the order, \"✓ Free Margherita added\", the total still £3.50",
    "ok": true
   },
   {
@@ -215,7 +215,7 @@
    "ok": true
   },
   {
-   "name": "390 Remove: the free line is gone, the box offers \"Use it\" again",
+   "name": "390 Undo: the free line is gone, the box offers \"Use it\" again",
    "ok": true
   },
   {
@@ -231,15 +231,15 @@
    "ok": true
   },
   {
-   "name": "390 confirmation: \"Pizza Kitchen stamp card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
+   "name": "390 confirmation: \"Pizza Kitchen loyalty card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
    "ok": true
   },
   {
-   "name": "390 confirmation: below the card, \"Your stamp card is linked to your email. No account needed.\"",
+   "name": "390 confirmation: below the card, \"Your loyalty card is linked to your email or phone number. No account needed.\"",
    "ok": true
   },
   {
-   "name": "390 confirmation: the free dish reads \"Margherita (stamp card reward)\"",
+   "name": "390 confirmation: the free dish reads \"Margherita (loyalty reward)\"",
    "ok": true
   },
   {
@@ -255,7 +255,7 @@
    "ok": true
   },
   {
-   "name": "390 ready: \"You’ve already got a stamp for this visit.\" and \"Your reward is ready: Free Margherita\"",
+   "name": "390 ready: \"Your reward is ready: Free Margherita\", then \"Next reward: 8 stamps to go\", \"You’ve already got a stamp for this visit.\", no \"0 stamps\"",
    "ok": true
   },
   {
@@ -275,11 +275,11 @@
    "ok": true
   },
   {
-   "name": "1280 logo: the title text is exactly \"Stamp card\"",
+   "name": "1280 logo: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "1280 logo: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "1280 logo: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -375,11 +375,11 @@
    "ok": true
   },
   {
-   "name": "1280 fallback: the title text is exactly \"Stamp card\"",
+   "name": "1280 fallback: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "1280 fallback: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "1280 fallback: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -431,11 +431,11 @@
    "ok": true
   },
   {
-   "name": "1280 payg: the title text is exactly \"Stamp card\"",
+   "name": "1280 payg: the title text is exactly \"Loyalty card\"",
    "ok": true
   },
   {
-   "name": "1280 payg: \"Stamp card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
+   "name": "1280 payg: \"Loyalty card\", the \"Pro and Unlimited\" badge, the subtitle, a switch",
    "ok": true
   },
   {
@@ -463,11 +463,11 @@
    "ok": true
   },
   {
-   "name": "1280 box: \"You have a reward: Free Margherita\" / \"From your Pizza Kitchen stamp card\" / \"Use it\"",
+   "name": "1280 box: \"🎁 Free Margherita is ready\" / \"From your Pizza Kitchen loyalty card\" / \"Use it\"",
    "ok": true
   },
   {
-   "name": "1280 Use it: \"Margherita (stamp card reward)\" at £0.00 in the order, the total still £3.50",
+   "name": "1280 Use it: \"Margherita (loyalty reward)\" priced \"Free\" in the order, \"✓ Free Margherita added\", the total still £3.50",
    "ok": true
   },
   {
@@ -475,7 +475,7 @@
    "ok": true
   },
   {
-   "name": "1280 Remove: the free line is gone, the box offers \"Use it\" again",
+   "name": "1280 Undo: the free line is gone, the box offers \"Use it\" again",
    "ok": true
   },
   {
@@ -491,15 +491,15 @@
    "ok": true
   },
   {
-   "name": "1280 confirmation: \"Pizza Kitchen stamp card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
+   "name": "1280 confirmation: \"Pizza Kitchen loyalty card\", \"You’ll earn 1 stamp when you collect this order.\", 8 circles (5 earned), \"5 stamps · 3 more for a free Margherita\", \"1 stamp per visit\"",
    "ok": true
   },
   {
-   "name": "1280 confirmation: below the card, \"Your stamp card is linked to your email. No account needed.\"",
+   "name": "1280 confirmation: below the card, \"Your loyalty card is linked to your email or phone number. No account needed.\"",
    "ok": true
   },
   {
-   "name": "1280 confirmation: the free dish reads \"Margherita (stamp card reward)\"",
+   "name": "1280 confirmation: the free dish reads \"Margherita (loyalty reward)\"",
    "ok": true
   },
   {
@@ -515,7 +515,7 @@
    "ok": true
   },
   {
-   "name": "1280 ready: \"You’ve already got a stamp for this visit.\" and \"Your reward is ready: Free Margherita\"",
+   "name": "1280 ready: \"Your reward is ready: Free Margherita\", then \"Next reward: 8 stamps to go\", \"You’ve already got a stamp for this visit.\", no \"0 stamps\"",
    "ok": true
   },
   {
