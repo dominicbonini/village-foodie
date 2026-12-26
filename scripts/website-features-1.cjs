@@ -183,8 +183,9 @@ const PROD = { define: { 'process.env.NODE_ENV': '"production"' } }
     if (r.id.endsWith('f101')) t('loyalty (GB, post-deploy): "Yes, on Pro and Unlimited."', gb.text.startsWith('Yes, on Pro and Unlimited.'), gb.text)
     if (r.id.endsWith('f103')) t('forecasting (GB, post-deploy): "On Pro and Unlimited, HatchGrab shows…"', gb.text.startsWith('On Pro and Unlimited, HatchGrab shows'), gb.text)
     if (r.id.endsWith('f104')) {
-      t('accounting, GB: "Xero, QuickBooks or Sage’s own import format"', gb.text.includes('in Xero, QuickBooks or Sage’s own import format'), gb.text)
-      t('accounting, a non-Sage country: "Xero or QuickBooks’s own import format" (no Sage)', nzR.text.includes('in Xero or QuickBooks’s own import format') && !/Sage/.test(nzR.text), nzR.text)
+      // ⚠️ RE-PINNED (website-features-2, 26 December 2026): Dominic reworded the answer so no possessive follows the program names
+      t('accounting, GB: "…ready to import into Xero, QuickBooks or Sage, or as a summary…"', gb.text.includes('ready to import into Xero, QuickBooks or Sage, or as a summary for your accountant.'), gb.text)
+      t('accounting, a non-Sage country: "…ready to import into Xero or QuickBooks, or as a summary…" (no Sage)', nzR.text.includes('ready to import into Xero or QuickBooks, or as a summary for your accountant.') && !/Sage/.test(nzR.text), nzR.text)
     }
   }
   const pre = { ...world, catalog: { ...CAT, features: CAT.features.filter(f => !(f.planKey === 'payg' && ['loyalty', 'forecasting'].includes(f.feature))) } }
