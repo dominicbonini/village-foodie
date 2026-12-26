@@ -328,7 +328,8 @@
       "paused": "Í bið — veldu bókhaldslykil aftur",
       "nothing": "Ekkert að senda",
       "notTrading": "Ekki söludagur",
-      "waiting": "Í bið — lokaðu {event} til að ljúka deginum"
+      "waiting": "Í bið — lokaðu {event} til að ljúka deginum",
+      "sending": "Sent bráðlega"
     }
   }
 }

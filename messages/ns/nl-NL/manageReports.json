@@ -328,7 +328,8 @@
       "paused": "Gepauzeerd — kies opnieuw een rekening",
       "nothing": "Niets te versturen",
       "notTrading": "Geen verkoopdag",
-      "waiting": "Wacht — sluit {event} om deze dag af te ronden"
+      "waiting": "Wacht — sluit {event} om deze dag af te ronden",
+      "sending": "Wordt binnenkort verstuurd"
     }
   }
 }

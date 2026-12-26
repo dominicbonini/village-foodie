@@ -136,5 +136,5 @@
     "subjectSlotMoved": "주문 #{id} 건이 변경되었어요"
   },
   "offlineRejectReason": "푸드트럭의 인터넷 연결이 끊겨 이 주문을 확정할 수 없었어요.",
-  "loyaltyLine": "{reward} (스탬프 카드 리워드)"
+  "loyaltyLine": "{dish} (단골 리워드)"
 }

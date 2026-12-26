@@ -328,7 +328,8 @@
       "paused": "Imesitishwa — chagua akaunti tena",
       "nothing": "Hakuna cha kutuma",
       "notTrading": "Hakukuwa na biashara",
-      "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii"
+      "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii",
+      "sending": "Itatumwa hivi karibuni"
     }
   }
 }

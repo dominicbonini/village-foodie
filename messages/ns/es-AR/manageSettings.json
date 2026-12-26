@@ -82,8 +82,8 @@
     "pickDish": "Elegí un plato",
     "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Podés cambiarlo.",
     "previewNote": "Los sellos cuentan desde el día en que la activás. Los pedidos cancelados o reembolsados no cuentan. Si la desactivás, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
-    "needReward": "Elegí un premio antes de activar la tarjeta de sellos.",
-    "saveFailed": "No se pudo guardar la tarjeta de sellos. Intentá de nuevo.",
+    "needReward": "Elegí un premio antes de activar la tarjeta de fidelidad.",
+    "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Intentá de nuevo.",
     "icon": {
       "cake": "Torta"
     }

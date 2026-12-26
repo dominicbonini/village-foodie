@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}} · ešte {left} · Odmena: {reward}",
     "perVisit": "1 pečiatka za návštevu",
     "ready": "Vaša odmena je pripravená: {reward}",
-    "linked": "Vaša vernostná karta je prepojená s vaším e-mailom. Účet netreba.",
+    "linked": "Vaša vernostná karta je prepojená s vaším e-mailom alebo telefónnym číslom. Účet netreba.",
     "boxTitle": "Máte odmenu: {reward}",
     "boxFrom": "Z vašej vernostnej karty food trucku {truck}",
     "useIt": "Použiť",
     "soldOut": "Položka {dish} je vypredaná. Vaša odmena zostáva uložená na nabudúce.",
     "promoClash": "Odmeny nemožno kombinovať so zľavovým kódom.",
-    "rewardLine": "{reward} (odmena z vernostnej karty)",
+    "rewardLine": "{dish} (odmena z vernostnej karty)",
     "chooseDish": "Vyberte si ľubovoľné jedlo do {price}",
     "stampAlt": "Pečiatka",
     "stampEmptyAlt": "Chýbajúca pečiatka",
     "remove": "Odstrániť",
     "addApple": "Pridať do Apple Wallet",
-    "addGoogle": "Pridať do Google Wallet"
-  }
+    "addGoogle": "Pridať do Google Wallet",
+    "readyRow": "🎁 Pripravená odmena: {reward}",
+    "added": "✓ Pridané: {reward}",
+    "undo": "Späť",
+    "free": "Zadarmo",
+    "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}"
+  },
+  "emailNoteLoyalty": "na potvrdenie a vernostnú kartu"
 }

@@ -51,6 +51,8 @@ interface UserMenuProps {
   onCopyOrderLink?: () => void
   onShowQR?: () => void
   onOpenKDS?: () => void
+  /** loyalty-3: opens the Loyalty panel — shown below 1024px (phones, iPad portrait); wider screens have the link row's "Loyalty". */
+  onOpenLoyalty?: () => void
 }
 
 export default function UserMenu({
@@ -75,6 +77,7 @@ export default function UserMenu({
   onCopyOrderLink,
   onShowQR,
   onOpenKDS,
+  onOpenLoyalty,
 }: UserMenuProps) {
   const t = useT('userMenu')
   // legal-languages-1: the documents in the truck's language (English with no provider — the admin page — as before).
@@ -193,6 +196,22 @@ export default function UserMenu({
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                   </svg>
                   {t('kitchenScreen')}
+                </button>
+              </div>
+            )}
+
+            {/* loyalty-3: Loyalty — below 1024px only (the link row has it from there up). Pro / Unlimited with loyalty on only. */}
+            {showOrderUtilities && onOpenLoyalty && (
+              <div className="lg:hidden border-b border-slate-100">
+                <button
+                  onClick={() => { onOpenLoyalty(); setOpen(false) }}
+                  className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 w-full hover:bg-slate-50 text-left"
+                  data-menu-loyalty=""
+                >
+                  <svg className="w-4 h-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                  </svg>
+                  {t('loyalty')}
                 </button>
               </div>
             )}

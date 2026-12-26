@@ -38,19 +38,25 @@ export function OrderStampCard({ loyalty, money }: { loyalty: OrderLoyaltyView; 
   // the device decides which badges show — read after mount (the server render has no user agent), so nothing flickers in or out twice
   const ua = useSyncExternalStore(noSubscribe, () => (typeof navigator !== 'undefined' ? navigator.userAgent : ''), () => null)
   const buttons = ua === null ? { apple: null, google: null } : walletButtonsFor(ua, loyalty.wallet)
-  const amountText = reward.amountMinor ? formatMinorOrBare(reward.amountMinor, money, 'stamp card') : null
+  const amountText = reward.amountMinor ? formatMinorOrBare(reward.amountMinor, money, 'loyalty card') : null
   const kind = progressKind({ type: reward.type, label: reward.label, dish: reward.dish, amountText })
   const progress = kind === 'free' ? t('loyalty.progressFree', { n: card.stamps, left: card.left, dish: reward.dish ?? '' })
     : kind === 'money' ? t('loyalty.progressMoney', { n: card.stamps, left: card.left, amount: amountText ?? '' })
     : t('loyalty.progressOther', { n: card.stamps, left: card.left, reward: reward.label })
   return (
     <div className="mb-4 text-left space-y-2" data-order-loyalty="">
+      {/* loyalty-3 (the loyalty-2 review): with a reward ready, "Your reward is ready: {reward}" comes FIRST, then "Next reward: {n} stamps
+          to go" — never "0 stamps · …". */}
       <StampCard colour={loyalty.colour} title={t('loyalty.cardTitle', { truck: loyalty.truckName })} look={loyalty.stamp}
         target={card.target} filled={card.stamps} earnedLabel={t('loyalty.stampAlt')} emptyLabel={t('loyalty.stampEmptyAlt')}
-        top={<p className="text-sm" data-loyalty-earn="">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}>
-        <p className="text-sm font-semibold" data-loyalty-progress="">{progress}</p>
+        top={card.ready
+          ? <p className="text-sm font-bold bg-white/15 rounded-lg px-3 py-2" data-loyalty-ready="">{t('loyalty.ready', { reward: card.ready.label })}</p>
+          : <p className="text-sm" data-loyalty-earn="">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}>
+        {card.ready
+          ? <p className="text-sm font-semibold" data-loyalty-progress="">{t('loyalty.nextReward', { n: card.left })}</p>
+          : <p className="text-sm font-semibold" data-loyalty-progress="">{progress}</p>}
+        {card.ready && <p className="text-sm" data-loyalty-earn="">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}
         <p className="text-xs opacity-80">{t('loyalty.perVisit')}</p>
-        {card.ready && <p className="text-sm font-bold bg-white/15 rounded-lg px-3 py-2" data-loyalty-ready="">{t('loyalty.ready', { reward: card.ready.label })}</p>}
       </StampCard>
       <p className="text-xs text-slate-500" data-loyalty-linked="">{t('loyalty.linked')}</p>
       {(buttons.apple || buttons.google) && (

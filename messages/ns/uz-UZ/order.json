@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# ta muhr} other {# ta muhr}} · yana {left} ta · Mukofot: {reward}",
     "perVisit": "Har bir tashrif uchun 1 ta muhr",
     "ready": "Mukofotingiz tayyor: {reward}",
-    "linked": "Sodiqlik kartangiz e-pochtangizga bogʻlangan. Hisob ochish shart emas.",
+    "linked": "Sodiqlik kartangiz e-pochtangiz yoki telefon raqamingizga bogʻlangan. Hisob ochish shart emas.",
     "boxTitle": "Sizda mukofot bor: {reward}",
     "boxFrom": "{truck} sodiqlik kartangizdan",
     "useIt": "Foydalanish",
     "soldOut": "Tugadi: {dish}. Mukofotingiz keyingi safar uchun saqlab qoʻyildi.",
     "promoClash": "Mukofotlarni promokod bilan birga ishlatib boʻlmaydi.",
-    "rewardLine": "{reward} (sodiqlik kartasi mukofoti)",
+    "rewardLine": "{dish} (sodiqlik mukofoti)",
     "chooseDish": "Narxi {price} gacha boʻlgan istalgan taomni tanlang",
     "stampAlt": "Muhr",
     "stampEmptyAlt": "Qolgan muhr",
     "remove": "Olib tashlash",
     "addApple": "Apple Wallet ilovasiga qoʻshish",
-    "addGoogle": "Google Wallet ilovasiga qoʻshish"
-  }
+    "addGoogle": "Google Wallet ilovasiga qoʻshish",
+    "readyRow": "🎁 Mukofot tayyor: {reward}",
+    "added": "✓ Qoʻshildi: {reward}",
+    "undo": "Qaytarish",
+    "free": "Bepul",
+    "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}"
+  },
+  "emailNoteLoyalty": "tasdiq va sodiqlik kartangiz uchun"
 }

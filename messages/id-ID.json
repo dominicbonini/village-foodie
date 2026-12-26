@@ -172,7 +172,7 @@
     "kitchenHeading": "Alergen yang dipakai di dapur ini",
     "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen.",
     "loyalty": {
-      "cardTitle": "Kartu stempel {truck}",
+      "cardTitle": "Kartu loyalitas {truck}",
       "willEarn": "Anda akan mendapat 1 stempel saat mengambil pesanan ini.",
       "alreadyEarned": "Anda sudah mendapat stempel untuk kunjungan ini.",
       "progressFree": "{n, plural, other {# stempel}} · {left} lagi untuk {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, other {# stempel}} · {left} lagi · Hadiah: {reward}",
       "perVisit": "1 stempel per kunjungan",
       "ready": "Hadiah Anda sudah siap: {reward}",
-      "linked": "Kartu stempel Anda terhubung ke email Anda. Tidak perlu akun.",
+      "linked": "Kartu loyalitas Anda terhubung ke email atau nomor telepon Anda. Tidak perlu akun.",
       "boxTitle": "Anda punya hadiah: {reward}",
-      "boxFrom": "Dari kartu stempel {truck} Anda",
+      "boxFrom": "Dari kartu loyalitas {truck} Anda",
       "useIt": "Gunakan",
       "soldOut": "{dish} sudah habis. Hadiah Anda disimpan untuk lain kali.",
       "promoClash": "Hadiah tidak bisa digunakan bersama kode promo.",
-      "rewardLine": "{reward} (hadiah kartu stempel)",
+      "rewardLine": "{dish} (hadiah loyalitas)",
       "chooseDish": "Pilih hidangan apa saja hingga {price}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Stempel kosong",
       "remove": "Hapus",
       "addApple": "Tambahkan ke Apple Wallet",
-      "addGoogle": "Tambahkan ke Google Wallet"
-    }
+      "addGoogle": "Tambahkan ke Google Wallet",
+      "readyRow": "🎁 {reward} sudah siap",
+      "added": "✓ {reward} ditambahkan",
+      "undo": "Urungkan",
+      "free": "Gratis",
+      "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi"
+    },
+    "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
   },
   "plansPdf": {
     "title": "Paket dan fitur",
@@ -346,7 +352,8 @@
       "qrCode": "Kode QR",
       "copied": "Disalin",
       "orderLink": "Link pemesanan",
-      "kitchenScreen": "Layar dapur (KDS)"
+      "kitchenScreen": "Layar dapur (KDS)",
+      "loyalty": "Loyalitas"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Pesanan} other {Pesanan ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Simpan perubahan",
       "specialInstructions": "Catatan khusus",
       "instructionsPlaceholder": "mis. tanpa bawang",
-      "addToOrder": "Tambah ke pesanan"
+      "addToOrder": "Tambah ke pesanan",
+      "removeReward": "Hapus {dish} gratis? Hadiah pelanggan akan dikembalikan.",
+      "removeRewardYes": "Hapus",
+      "keep": "Pertahankan"
     },
     "typePicker": {
       "standard": "Standar",
@@ -616,6 +626,60 @@
       "reasonOutlier": "sangat berbeda dari pasar Anda yang lain",
       "weatherTitle": "Cuaca",
       "loadError": "Tidak bisa dimuat. Coba lagi nanti."
+    },
+    "loyalty": {
+      "title": "Loyalitas",
+      "close": "Tutup",
+      "search": "Cari nama, email, atau telepon",
+      "today": "Hari ini",
+      "ready": "Hadiah siap",
+      "all": "Semua",
+      "footer": "Tidak menemukan seseorang? Ketik email atau nomor teleponnya secara lengkap.",
+      "progress": "{n} dari {target}",
+      "readyBadge": "Hadiah siap",
+      "noneToday": "Belum ada pelanggan loyalitas hari ini.",
+      "noneReady": "Tidak ada hadiah yang siap.",
+      "noneAll": "Belum ada pelanggan loyalitas.",
+      "noMatch": "Tidak ada yang ditemukan.",
+      "more": "Menampilkan 200 terbaru. Cari untuk menemukan yang lain.",
+      "loading": "Memuat…",
+      "failed": "Gagal memuat. Coba lagi.",
+      "retry": "Coba lagi",
+      "back": "‹ Semua pelanggan",
+      "meta": "{contact} · {n, plural, other {# pesanan}}",
+      "onCard": "{n} dari {target} di kartu ini",
+      "rewardReady": "{reward} · siap · gunakan sebelum {date}",
+      "rewardReadyNoDate": "{reward} · siap",
+      "useNow": "Gunakan hadiah sekarang",
+      "addStamp": "+ Tambah stempel",
+      "removeStamp": "− Hapus stempel",
+      "confirmUse": "Gunakan {reward} sekarang?",
+      "confirmAdd": "Tambah satu stempel ke kartu ini?",
+      "confirmRemove": "Hapus satu stempel dari kartu ini?",
+      "yes": "Ya",
+      "cancel": "Batal",
+      "actionFailed": "Gagal. Silakan coba lagi.",
+      "history": "Riwayat",
+      "noHistory": "Belum ada riwayat.",
+      "hStamp": "Stempel · pesanan #{order} · {market}",
+      "hStampNoMarket": "Stempel · pesanan #{order}",
+      "hStampCancelled": "Stempel ditarik · pesanan #{order} dibatalkan",
+      "hStampRefunded": "Stempel ditarik · dana pesanan #{order} dikembalikan",
+      "hEarned": "Hadiah didapat · {reward}",
+      "hUsedOrder": "Hadiah dipakai · {reward} · pesanan #{order}",
+      "hUsedBy": "Hadiah dipakai · {reward} · oleh {name}",
+      "hAdded": "Stempel ditambahkan · oleh {name}",
+      "hRemoved": "Stempel dihapus · oleh {name}",
+      "hPhoneOther": "Nomor telepon juga dipakai di kartu lain",
+      "dashboardActor": "Dasbor",
+      "lineNew": "✓ Kartu loyalitas baru · stempel pertama saat diambil",
+      "lineFound": "✓ Kartu loyalitas ditemukan · {n} dari {target} · stempel ditambahkan saat diambil",
+      "lineReady": "✓ Kartu loyalitas ditemukan · 🎁 {reward} siap",
+      "lineAdded": "✓ {reward} ditambahkan",
+      "lineAlready": "✓ Kartu loyalitas ditemukan · sudah dapat stempel untuk kunjungan ini",
+      "useIt": "Gunakan",
+      "undo": "Urungkan",
+      "openCustomer": "Buka kartu loyalitas pelanggan ini"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Pesanan #{id} telah diperbarui"
     },
     "offlineRejectReason": "Kendaraan kehilangan koneksi internet, jadi pesanan ini tidak bisa dikonfirmasi.",
-    "loyaltyLine": "{reward} (hadiah kartu stempel)"
+    "loyaltyLine": "{dish} (hadiah loyalitas)"
   },
   "eventCard": {
     "live": "Berlangsung",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Tambahkan nama, nomor telepon, dan alamat, lalu cek kode posnya.",
     "delivery_no_time": "Tidak ada lagi waktu pengantaran di acara ini. Pilih waktu.",
     "delivery_outside_address": "Alamat ini di luar area pengantaran Anda. Centang “Tetap antar” untuk menerima pesanan.",
-    "delivery_address_not_found": "Alamat tidak ditemukan. Cek lagi, atau centang “Tetap antar” untuk menerima pesanan."
+    "delivery_address_not_found": "Alamat tidak ditemukan. Cek lagi, atau centang “Tetap antar” untuk menerima pesanan.",
+    "loyalty_reward_unavailable": "Hadiah loyalitas ini tidak bisa dipakai untuk pesanan ini. Hapus hidangan gratisnya lalu coba lagi."
   },
   "kitchenModals": {
     "close": "Tutup",
@@ -1691,7 +1756,8 @@
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan",
     "signOut": "Keluar",
-    "close": "Tutup"
+    "close": "Tutup",
+    "loyalty": "Loyalitas"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item tidak tersedia} not_collected {Pesanan tidak diambil} wrong_or_missing_item {Item salah atau kurang} quality_issue {Masalah kualitas} duplicate_payment {Pembayaran ganda} customer_cancelled {Dibatalkan pelanggan} other {Lainnya}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Gagal menyimpan. Silakan coba lagi."
     },
     "loyalty": {
-      "title": "Kartu stempel",
+      "title": "Kartu loyalitas",
       "badge": "Pro dan Tanpa batas",
-      "subtitle": "Satu stempel per kunjungan. Pelanggan mengumpulkannya dengan email mereka.",
-      "switchLabel": "Kartu stempel aktif atau nonaktif",
+      "subtitle": "Satu stempel per kunjungan. Pelanggan mengumpulkannya dengan email atau nomor telepon mereka.",
+      "switchLabel": "Kartu loyalitas aktif atau nonaktif",
       "locked": "Tersedia di paket Pro dan Tanpa batas",
       "stampsLabel": "Stempel untuk satu hadiah",
       "stampsHelp": "Jika Anda mengubah ini, pelanggan yang sedang mengumpulkan tetap memakai target lama mereka.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Logo Anda kurang jelas di ukuran sekecil ini, jadi kami memakai ikon. Anda bisa menggantinya.",
       "previewTitle": "Yang dilihat pelanggan",
       "previewNote": "Stempel dihitung sejak hari Anda mengaktifkannya. Pesanan yang dibatalkan atau dananya dikembalikan tidak dihitung. Menonaktifkannya menghentikan stempel baru; hadiah yang sudah didapat tetap bisa digunakan.",
-      "needReward": "Pilih hadiah sebelum mengaktifkan kartu stempel.",
-      "saved": "Kartu stempel disimpan",
-      "previewCardTitle": "Kartu stempel {truck}",
+      "needReward": "Pilih hadiah sebelum mengaktifkan kartu loyalitas.",
+      "saved": "Kartu loyalitas disimpan",
+      "previewCardTitle": "Kartu loyalitas {truck}",
       "previewFree": "{left} lagi untuk {dish} gratis",
       "previewMoney": "{left} lagi untuk potongan {amount}",
       "previewOther": "{left} lagi · Hadiah: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Stempel kosong",
-      "saveFailed": "Kartu stempel tidak bisa disimpan. Silakan coba lagi."
+      "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi."
     },
     "accounting": {
       "title": "Akuntansi",
@@ -4825,7 +4891,8 @@
         "paused": "Dijeda — pilih akun lagi",
         "nothing": "Tidak ada yang perlu dikirim",
         "notTrading": "Tidak berjualan",
-        "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut"
+        "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut",
+        "sending": "Segera dikirim"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Layar untuk pelanggan"
       },
       "loyalty_stamp_cards": {
-        "name": "Kartu stempel loyalitas digital"
+        "name": "Kartu loyalitas digital"
       },
       "delivery": {
         "name": "Pesanan antar"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Kartu stempel",
+        "name": "Kartu loyalitas",
         "many": "no"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Balasan otomatis WhatsApp untuk pertanyaan tentang menu dan jadwal Anda.",
       "messenger_instagram_replies": "Sama seperti balasan otomatis WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
       "sms_order_alerts": "Kirim SMS otomatis ke pelanggan saat pesanan mereka siap.",
-      "loyalty_stamp_cards": "Beri hadiah pelanggan setia dengan kartu stempel digital — stempel dikumpulkan dan ditukar secara otomatis.",
+      "loyalty_stamp_cards": "Beri hadiah pelanggan setia dengan kartu loyalitas digital — stempel loyalitas dikumpulkan dan hadiah ditukar secara otomatis.",
       "delivery": "Antar pesanan ke pelanggan di sekitar. Anda yang menentukan jarak, biaya pengantaran, dan minimal pesanan."
     },
     "metaTitle": "Perbandingan paket & fitur — HatchGrab {country}"

@@ -172,7 +172,7 @@
     "kitchenHeading": "Tässä keittiössä käsiteltävät allergeenit",
     "kitchenNote": "Jokaisen annoksen kohdalla näkyvät sen reseptin allergeenit. Emme voi taata, ettei mikään annos sisällä jäämiä.",
     "loyalty": {
-      "cardTitle": "Leimakortti — {truck}",
+      "cardTitle": "Kanta-asiakaskortti — {truck}",
       "willEarn": "Saat 1 leiman, kun noudat tämän tilauksen.",
       "alreadyEarned": "Olet jo saanut leiman tästä käynnistä.",
       "progressFree": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: ilmainen {dish}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: {reward}",
       "perVisit": "1 leima per käynti",
       "ready": "Palkintosi on valmis: {reward}",
-      "linked": "Leimakorttisi on yhdistetty sähköpostiisi. Tiliä ei tarvita.",
+      "linked": "Kanta-asiakaskorttisi on yhdistetty sähköpostiisi tai puhelinnumeroosi. Tiliä ei tarvita.",
       "boxTitle": "Sinulla on palkinto: {reward}",
-      "boxFrom": "Leimakortiltasi — {truck}",
+      "boxFrom": "Kanta-asiakaskortiltasi — {truck}",
       "useIt": "Käytä",
       "soldOut": "{dish} on loppunut. Palkintosi säästetään seuraavaan kertaan.",
       "promoClash": "Palkintoja ei voi käyttää yhdessä alennuskoodin kanssa.",
-      "rewardLine": "{reward} (leimakortin palkinto)",
+      "rewardLine": "{dish} (kanta-asiakaspalkinto)",
       "chooseDish": "Valitse mikä tahansa annos, jonka hinta on enintään {price}",
       "stampAlt": "Leima",
       "stampEmptyAlt": "Puuttuva leima",
       "remove": "Poista",
       "addApple": "Lisää Apple Walletiin",
-      "addGoogle": "Lisää Google Walletiin"
-    }
+      "addGoogle": "Lisää Google Walletiin",
+      "readyRow": "🎁 {reward} on valmis",
+      "added": "✓ {reward} lisätty",
+      "undo": "Kumoa",
+      "free": "Ilmainen",
+      "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}"
+    },
+    "emailNoteLoyalty": "vahvistusta ja kanta-asiakaskorttia varten"
   },
   "plansPdf": {
     "title": "Paketit ja ominaisuudet",
@@ -346,7 +352,8 @@
       "qrCode": "QR-koodi",
       "copied": "Kopioitu",
       "orderLink": "Tilauslinkki",
-      "kitchenScreen": "Keittiönäyttö"
+      "kitchenScreen": "Keittiönäyttö",
+      "loyalty": "Kanta-asiakkaat"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Tilaukset} one {Tilaukset ({count})} other {Tilaukset ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Tallenna muutokset",
       "specialInstructions": "Erityistoiveet",
       "instructionsPlaceholder": "esim. ei sipulia",
-      "addToOrder": "Lisää tilaukseen"
+      "addToOrder": "Lisää tilaukseen",
+      "removeReward": "Poistetaanko ilmainen {dish}? Asiakas saa palkintonsa takaisin.",
+      "removeRewardYes": "Poista",
+      "keep": "Säilytä"
     },
     "typePicker": {
       "standard": "Vakio",
@@ -616,6 +626,60 @@
       "reasonOutlier": "hyvin erilainen kuin muut torisi",
       "weatherTitle": "Sää",
       "loadError": "Lataus ei onnistunut. Yritä myöhemmin uudelleen."
+    },
+    "loyalty": {
+      "title": "Kanta-asiakkaat",
+      "close": "Sulje",
+      "search": "Hae nimellä, sähköpostilla tai puhelinnumerolla",
+      "today": "Tänään",
+      "ready": "Palkinto valmis",
+      "all": "Kaikki",
+      "footer": "Etkö löydä asiakasta? Kirjoita koko sähköpostiosoite tai puhelinnumero.",
+      "progress": "{n}/{target}",
+      "readyBadge": "Palkinto valmis",
+      "noneToday": "Ei vielä kanta-asiakkaita tänään.",
+      "noneReady": "Ei valmiita palkintoja.",
+      "noneAll": "Ei vielä kanta-asiakkaita.",
+      "noMatch": "Ketään ei löytynyt.",
+      "more": "Näytetään 200 uusinta. Hae löytääksesi muut.",
+      "loading": "Ladataan…",
+      "failed": "Lataus epäonnistui. Yritä uudelleen.",
+      "retry": "Yritä uudelleen",
+      "back": "‹ Kaikki asiakkaat",
+      "meta": "{contact} · {n, plural, one {# tilaus} other {# tilausta}}",
+      "onCard": "Tällä kortilla {n}/{target}",
+      "rewardReady": "{reward} · valmis · käytä viimeistään {date}",
+      "rewardReadyNoDate": "{reward} · valmis",
+      "useNow": "Käytä palkinto nyt",
+      "addStamp": "+ Lisää leima",
+      "removeStamp": "− Poista leima",
+      "confirmUse": "Käytetäänkö nyt: {reward}?",
+      "confirmAdd": "Lisätäänkö tälle kortille leima?",
+      "confirmRemove": "Poistetaanko tältä kortilta leima?",
+      "yes": "Kyllä",
+      "cancel": "Peruuta",
+      "actionFailed": "Se ei onnistunut. Yritä uudelleen.",
+      "history": "Historia",
+      "noHistory": "Ei vielä historiaa.",
+      "hStamp": "Leima · tilaus #{order} · {market}",
+      "hStampNoMarket": "Leima · tilaus #{order}",
+      "hStampCancelled": "Leima peruttu · tilaus #{order} peruttiin",
+      "hStampRefunded": "Leima peruttu · tilaus #{order} hyvitettiin",
+      "hEarned": "Palkinto ansaittu · {reward}",
+      "hUsedOrder": "Palkinto käytetty · {reward} · tilaus #{order}",
+      "hUsedBy": "Palkinto käytetty · {reward} · tekijä: {name}",
+      "hAdded": "Leima lisätty · tekijä: {name}",
+      "hRemoved": "Leima poistettu · tekijä: {name}",
+      "hPhoneOther": "Puhelinnumero on käytössä myös toisella kortilla",
+      "dashboardActor": "Ohjauspaneeli",
+      "lineNew": "✓ Uusi kanta-asiakaskortti · ensimmäinen leima noudettaessa",
+      "lineFound": "✓ Kanta-asiakaskortti löytyi · {n}/{target} · leima noudettaessa",
+      "lineReady": "✓ Kanta-asiakaskortti löytyi · 🎁 {reward} valmis",
+      "lineAdded": "✓ {reward} lisätty",
+      "lineAlready": "✓ Kanta-asiakaskortti löytyi · leima tästä käynnistä on jo saatu",
+      "useIt": "Käytä",
+      "undo": "Kumoa",
+      "openCustomer": "Avaa asiakkaan kanta-asiakaskortti"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Tilaustasi #{id} on päivitetty"
     },
     "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa.",
-    "loyaltyLine": "{reward} (leimakortin palkinto)"
+    "loyaltyLine": "{dish} (kanta-asiakaspalkinto)"
   },
   "eventCard": {
     "live": "Käynnissä",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Lisää nimi, puhelinnumero ja osoite ja tarkista postinumero.",
     "delivery_no_time": "Tässä tapahtumassa ei ole enää toimitusaikoja jäljellä. Valitse aika.",
     "delivery_outside_address": "Osoite on toimitusalueesi ulkopuolella. Valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
-    "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan."
+    "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
+    "loyalty_reward_unavailable": "Tätä kanta-asiakaspalkintoa ei voi käyttää tässä tilauksessa. Poista ilmainen annos ja yritä uudelleen."
   },
   "kitchenModals": {
     "close": "Sulje",
@@ -1691,7 +1756,8 @@
     "privacy": "Tietosuojaseloste",
     "terms": "Käyttöehdot",
     "signOut": "Kirjaudu ulos",
-    "close": "Sulje"
+    "close": "Sulje",
+    "loyalty": "Kanta-asiakkaat"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Tuote ei saatavilla} not_collected {Tilausta ei noudettu} wrong_or_missing_item {Väärä tai puuttuva tuote} quality_issue {Laatuongelma} duplicate_payment {Kaksinkertainen maksu} customer_cancelled {Asiakas perui} other {Muu}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Tallennus ei onnistunut. Yritä uudelleen."
     },
     "loyalty": {
-      "title": "Leimakortti",
+      "title": "Kanta-asiakaskortti",
       "badge": "Pro ja Rajaton",
-      "subtitle": "Yksi leima per käynti. Asiakkaat keräävät leimoja sähköpostiosoitteellaan.",
-      "switchLabel": "Leimakortti päälle tai pois",
+      "subtitle": "Yksi leima per käynti. Asiakkaat keräävät leimoja sähköpostiosoitteellaan tai puhelinnumerollaan.",
+      "switchLabel": "Kanta-asiakaskortti päälle tai pois",
       "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
       "stampsLabel": "Leimoja palkintoon",
       "stampsHelp": "Jos muutat tätä, keräämisen jo aloittaneet asiakkaat säilyttävät nykyisen tavoitteensa.",
@@ -4429,16 +4495,16 @@
       },
       "logoFallback": "Logosi ei näy hyvin näin pienenä, joten käytimme kuvaketta. Voit vaihtaa sen.",
       "previewTitle": "Mitä asiakkaat näkevät",
-      "previewNote": "Leimat lasketaan siitä päivästä, jona otat leimakortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
-      "needReward": "Valitse palkinto ennen kuin otat leimakortin käyttöön.",
-      "saved": "Leimakortti tallennettu",
-      "previewCardTitle": "Leimakortti — {truck}",
+      "previewNote": "Leimat lasketaan siitä päivästä, jona otat kanta-asiakaskortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
+      "needReward": "Valitse palkinto ennen kuin otat kanta-asiakaskortin käyttöön.",
+      "saved": "Kanta-asiakaskortti tallennettu",
+      "previewCardTitle": "Kanta-asiakaskortti — {truck}",
       "previewFree": "Vielä {left} · Palkinto: ilmainen {dish}",
       "previewMoney": "Vielä {left}, niin saat {amount} alennusta",
       "previewOther": "Vielä {left} · Palkinto: {reward}",
       "stampAlt": "Leima",
       "stampEmptyAlt": "Puuttuva leima",
-      "saveFailed": "Leimakortin tallennus epäonnistui. Yritä uudelleen."
+      "saveFailed": "Kanta-asiakaskortin tallennus epäonnistui. Yritä uudelleen."
     },
     "accounting": {
       "title": "Kirjanpito",
@@ -4825,7 +4891,8 @@
         "paused": "Keskeytetty — valitse tili uudelleen",
         "nothing": "Ei lähetettävää",
         "notTrading": "Ei myyntipäivä",
-        "waiting": "Odottaa — päätä {event}, niin päivä valmistuu"
+        "waiting": "Odottaa — päätä {event}, niin päivä valmistuu",
+        "sending": "Lähetetään pian"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Asiakasnäyttö"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitaaliset kanta-asiakasleimakortit"
+        "name": "Digitaaliset kanta-asiakaskortit"
       },
       "delivery": {
         "name": "Kotiinkuljetustilaukset"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Leimakortit",
+        "name": "Kanta-asiakaskortit",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automaattiset vastaukset WhatsApp-kyselyihin ruokalistastasi ja aikataulustasi.",
       "messenger_instagram_replies": "Kuten WhatsAppin automaattiset vastaukset, mutta Messengerin ja Instagramin kyselyihin.",
       "sms_order_alerts": "Lähetä asiakkaille automaattisesti tekstiviesti, kun tilaus on valmis.",
-      "loyalty_stamp_cards": "Palkitse kanta-asiakkaat digitaalisilla leimakorteilla — leimat kerätään ja lunastetaan automaattisesti.",
+      "loyalty_stamp_cards": "Palkitse palaavat asiakkaat digitaalisilla kanta-asiakaskorteilla — kanta-asiakasleimat kerätään ja palkinnot lunastetaan automaattisesti.",
       "delivery": "Toimita lähellä oleville asiakkaille. Sinä valitset etäisyyden, toimitusmaksun ja vähimmäistilauksen."
     },
     "metaTitle": "Paketit ja ominaisuudet vertailussa — HatchGrab {country}"

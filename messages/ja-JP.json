@@ -172,7 +172,7 @@
     "kitchenHeading": "このキッチンで扱うアレルゲン",
     "kitchenNote": "各商品には、そのレシピに含まれるアレルゲンを表示しています。微量の混入がないことは保証できません。",
     "loyalty": {
-      "cardTitle": "{truck}のスタンプカード",
+      "cardTitle": "{truck}のロイヤルティカード",
       "willEarn": "この注文の受け取り時にスタンプが1個たまります。",
       "alreadyEarned": "今回のご来店分のスタンプはすでに押されています。",
       "progressFree": "{n, plural, other {スタンプ#個}} · あと{left}個で{dish}が無料",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, other {スタンプ#個}} · あと{left}個 · 特典：{reward}",
       "perVisit": "ご来店1回につきスタンプ1個",
       "ready": "特典をご利用いただけます：{reward}",
-      "linked": "スタンプカードはメールアドレスにひも付いています。アカウントは不要です。",
+      "linked": "ロイヤルティカードはメールアドレスまたは電話番号にひも付いています。アカウントは不要です。",
       "boxTitle": "特典があります：{reward}",
-      "boxFrom": "{truck}のスタンプカードの特典です",
+      "boxFrom": "{truck}のロイヤルティカードの特典です",
       "useIt": "使う",
       "soldOut": "{dish}は売り切れです。特典は次回まで保存されます。",
       "promoClash": "特典はプロモコードと併用できません。",
-      "rewardLine": "{reward}（スタンプカード特典）",
+      "rewardLine": "{dish}（ロイヤルティ特典）",
       "chooseDish": "{price}までの商品からお好きなものを1つお選びください",
       "stampAlt": "スタンプ",
       "stampEmptyAlt": "未獲得のスタンプ",
       "remove": "削除",
       "addApple": "Apple Walletに追加",
-      "addGoogle": "Google Walletに追加"
-    }
+      "addGoogle": "Google Walletに追加",
+      "readyRow": "🎁 {reward}をご利用いただけます",
+      "added": "✓ {reward}を追加しました",
+      "undo": "元に戻す",
+      "free": "無料",
+      "nextReward": "次の特典まであと{n, plural, other {スタンプ#個}}"
+    },
+    "emailNoteLoyalty": "確認メールとロイヤルティカードに使用します"
   },
   "plansPdf": {
     "title": "プランと機能",
@@ -346,7 +352,8 @@
       "qrCode": "QRコード",
       "copied": "コピーしました",
       "orderLink": "注文リンク",
-      "kitchenScreen": "キッチンディスプレイ"
+      "kitchenScreen": "キッチンディスプレイ",
+      "loyalty": "ロイヤルティ"
     },
     "tabs": {
       "orders": "{n, plural, =0 {注文} other {注文（{count}）}}",
@@ -558,7 +565,10 @@
       "save": "変更を保存",
       "specialInstructions": "ご要望",
       "instructionsPlaceholder": "例：玉ねぎ抜き",
-      "addToOrder": "注文に追加"
+      "addToOrder": "注文に追加",
+      "removeReward": "無料の{dish}を削除しますか？特典はお客様に戻ります。",
+      "removeRewardYes": "削除",
+      "keep": "残す"
     },
     "typePicker": {
       "standard": "標準",
@@ -616,6 +626,60 @@
       "reasonOutlier": "他の出店と大きく異なる",
       "weatherTitle": "天気",
       "loadError": "読み込めませんでした。しばらくしてからもう一度お試しください。"
+    },
+    "loyalty": {
+      "title": "ロイヤルティ",
+      "close": "閉じる",
+      "search": "名前・メール・電話番号で検索",
+      "today": "今日",
+      "ready": "特典あり",
+      "all": "すべて",
+      "footer": "見つからない場合は、メールアドレスか電話番号を最後まで入力してください。",
+      "progress": "{target}個中{n}個",
+      "readyBadge": "特典あり",
+      "noneToday": "今日はまだロイヤルティカードのお客様がいません。",
+      "noneReady": "利用できる特典はありません。",
+      "noneAll": "ロイヤルティカードのお客様はまだいません。",
+      "noMatch": "見つかりませんでした。",
+      "more": "新しい順に200件を表示しています。ほかのお客様は検索してください。",
+      "loading": "読み込み中…",
+      "failed": "読み込めませんでした。もう一度お試しください。",
+      "retry": "再試行",
+      "back": "‹ すべてのお客様",
+      "meta": "{contact} · {n, plural, other {注文#件}}",
+      "onCard": "このカード：{target}個中{n}個",
+      "rewardReady": "{reward} · 利用可能 · {date}まで",
+      "rewardReadyNoDate": "{reward} · 利用可能",
+      "useNow": "今すぐ特典を使う",
+      "addStamp": "+ スタンプを追加",
+      "removeStamp": "− スタンプを削除",
+      "confirmUse": "{reward}を今すぐ使いますか？",
+      "confirmAdd": "このカードにスタンプを追加しますか？",
+      "confirmRemove": "このカードからスタンプを削除しますか？",
+      "yes": "はい",
+      "cancel": "キャンセル",
+      "actionFailed": "うまくいきませんでした。もう一度お試しください。",
+      "history": "履歴",
+      "noHistory": "履歴はまだありません。",
+      "hStamp": "スタンプ · 注文 #{order} · {market}",
+      "hStampNoMarket": "スタンプ · 注文 #{order}",
+      "hStampCancelled": "スタンプ取り消し · 注文 #{order}がキャンセルされました",
+      "hStampRefunded": "スタンプ取り消し · 注文 #{order}が返金されました",
+      "hEarned": "特典獲得 · {reward}",
+      "hUsedOrder": "特典利用 · {reward} · 注文 #{order}",
+      "hUsedBy": "特典利用 · {reward} · 担当：{name}",
+      "hAdded": "スタンプ追加 · 担当：{name}",
+      "hRemoved": "スタンプ削除 · 担当：{name}",
+      "hPhoneOther": "この電話番号は別のカードでも使われています",
+      "dashboardActor": "ダッシュボード",
+      "lineNew": "✓ 新しいロイヤルティカード · 受け取り時に最初のスタンプ",
+      "lineFound": "✓ ロイヤルティカードあり · {target}個中{n}個 · 受け取り時にスタンプ追加",
+      "lineReady": "✓ ロイヤルティカードあり · 🎁 {reward}を利用可能",
+      "lineAdded": "✓ {reward}を追加しました",
+      "lineAlready": "✓ ロイヤルティカードあり · 今回のご来店分のスタンプは付与済み",
+      "useIt": "使う",
+      "undo": "元に戻す",
+      "openCustomer": "このお客様のロイヤルティカードを開く"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "ご注文 #{id} が変更されました"
     },
     "offlineRejectReason": "キッチンカーのインターネット接続が切れたため、この注文を承認できませんでした。",
-    "loyaltyLine": "{reward}（スタンプカード特典）"
+    "loyaltyLine": "{dish}（ロイヤルティ特典）"
   },
   "eventCard": {
     "live": "営業中",
@@ -1111,7 +1175,8 @@
     "delivery_details": "名前、電話番号、住所を入力し、郵便番号を確認してください。",
     "delivery_no_time": "この出店で選べる配達時間が残っていません。時間を選んでください。",
     "delivery_outside_address": "この住所は配達エリア外です。注文を受けるには「それでも配達する」にチェックを入れてください。",
-    "delivery_address_not_found": "住所が見つかりません。確認するか、「それでも配達する」にチェックを入れて注文を受けてください。"
+    "delivery_address_not_found": "住所が見つかりません。確認するか、「それでも配達する」にチェックを入れて注文を受けてください。",
+    "loyalty_reward_unavailable": "このロイヤルティ特典はこの注文には使えません。無料の商品を削除して、もう一度お試しください。"
   },
   "kitchenModals": {
     "close": "閉じる",
@@ -1691,7 +1756,8 @@
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
     "signOut": "ログアウト",
-    "close": "閉じる"
+    "close": "閉じる",
+    "loyalty": "ロイヤルティ"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {商品の提供不可} not_collected {注文の未受け取り} wrong_or_missing_item {商品の誤り・不足} quality_issue {品質の問題} duplicate_payment {二重支払い} customer_cancelled {お客様によるキャンセル} other {その他}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "保存できませんでした。もう一度お試しください。"
     },
     "loyalty": {
-      "title": "スタンプカード",
+      "title": "ロイヤルティカード",
       "badge": "Proと無制限",
-      "subtitle": "ご来店1回につきスタンプ1個。お客様はメールアドレスでスタンプをためます。",
-      "switchLabel": "スタンプカードのオン・オフ",
+      "subtitle": "ご来店1回につきスタンプ1個。お客様はメールアドレスまたは電話番号でスタンプをためます。",
+      "switchLabel": "ロイヤルティカードのオン・オフ",
       "locked": "Proと無制限プランでご利用いただけます",
       "stampsLabel": "特典までのスタンプ数",
       "stampsHelp": "変更しても、すでにためている途中のお客様は現在の目標数のままです。",
@@ -4430,15 +4496,15 @@
       "logoFallback": "ロゴはこのサイズでは見えにくいため、アイコンを使用しています。変更することもできます。",
       "previewTitle": "お客様に表示される内容",
       "previewNote": "スタンプはオンにした日から数えます。キャンセルや返金をした注文は数えません。オフにすると新しいスタンプはたまりませんが、獲得済みの特典は引き続き使えます。",
-      "needReward": "スタンプカードをオンにする前に特典を選んでください。",
-      "saved": "スタンプカードを保存しました",
-      "previewCardTitle": "{truck}のスタンプカード",
+      "needReward": "ロイヤルティカードをオンにする前に特典を選んでください。",
+      "saved": "ロイヤルティカードを保存しました",
+      "previewCardTitle": "{truck}のロイヤルティカード",
       "previewFree": "あと{left}個で{dish}が無料",
       "previewMoney": "あと{left}個で{amount}引き",
       "previewOther": "あと{left}個 · 特典：{reward}",
       "stampAlt": "スタンプ",
       "stampEmptyAlt": "未獲得のスタンプ",
-      "saveFailed": "スタンプカードを保存できませんでした。もう一度お試しください。"
+      "saveFailed": "ロイヤルティカードを保存できませんでした。もう一度お試しください。"
     },
     "accounting": {
       "title": "会計",
@@ -4825,7 +4891,8 @@
         "paused": "一時停止中 — 勘定科目を選び直してください",
         "nothing": "送信するものはありません",
         "notTrading": "営業なし",
-        "waiting": "待機中 — この日を確定するには{event}を終了してください"
+        "waiting": "待機中 — この日を確定するには{event}を終了してください",
+        "sending": "まもなく送信"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "お客様向けディスプレイ"
       },
       "loyalty_stamp_cards": {
-        "name": "デジタルスタンプカード"
+        "name": "デジタルロイヤルティカード"
       },
       "delivery": {
         "name": "デリバリー注文"
@@ -6804,7 +6871,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "スタンプカード",
+        "name": "ロイヤルティカード",
         "many": "no"
       }
     }
@@ -6946,7 +7013,7 @@
       "whatsapp_auto_replies": "メニューや出店スケジュールに関するWhatsAppの問い合わせに自動で返信します。",
       "messenger_instagram_replies": "WhatsApp自動返信と同じ機能を、MessengerとInstagramの問い合わせにも。",
       "sms_order_alerts": "注文の準備ができたら、お客様にSMSで自動通知します。",
-      "loyalty_stamp_cards": "デジタルスタンプカードでリピーターに特典を。スタンプの付与も特典の利用も自動です。",
+      "loyalty_stamp_cards": "デジタルロイヤルティカードでリピーターに特典を。ロイヤルティスタンプの付与も特典の利用も自動です。",
       "delivery": "近くのお客さまに配達できます。配達距離、配達料、最低注文金額はご自身で決められます。"
     },
     "metaTitle": "プランと機能の比較 — HatchGrab {country}"

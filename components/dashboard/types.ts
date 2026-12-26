@@ -167,6 +167,8 @@ export interface TruckData {
   }
   /** delivery-2: the unit and address format delivery orders read in — sent whenever delivery is switched on. */
   delivery_display?: { unit: 'miles' | 'km'; format: string }
+  /** loyalty-3: present only when the truck is on Pro / Unlimited AND loyalty is on — the Loyalty panel, link and + Add order line. */
+  loyalty_panel?: { on: true; target: number; rewardType: 'free_item' | 'amount_off' | null; rewardLabel: string | null }
   /** ISO 4217, upper case — trucks.currency, carried by /api/dashboard's spread-and-redact projection. */
   currency?: string
   /** Phase 3 screens: the truck's tax, tip and fee rules (lib/order-charges.ts `CheckoutRules`), sent by
@@ -332,6 +334,8 @@ export interface BasketItem {
   name: string
   quantity: number
   unit_price: number
+  /** loyalty-2/3: a free dish from a loyalty reward (server-written; shown with the LOYALTY badge, its price can't be changed). */
+  loyalty?: boolean
   modifiers?: { name: string; price: number; allergens?: string[]; dietary?: string[] }[]
   specialInstructions?: string
   cartKey?: string

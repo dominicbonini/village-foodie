@@ -172,7 +172,7 @@
     "kitchenHeading": "Allergener, der håndteres i dette køkken",
     "kitchenNote": "Hver ret viser allergenerne i sin opskrift. Vi kan ikke garantere, at nogen ret er fri for spor.",
     "loyalty": {
-      "cardTitle": "Stempelkort hos {truck}",
+      "cardTitle": "Loyalitetskort hos {truck}",
       "willEarn": "Du får 1 stempel, når du henter denne bestilling.",
       "alreadyEarned": "Du har allerede fået et stempel for dette besøg.",
       "progressFree": "{n, plural, one {# stempel} other {# stempler}} · {left} mere til gratis {dish}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# stempel} other {# stempler}} · {left} mere · Belønning: {reward}",
       "perVisit": "1 stempel pr. besøg",
       "ready": "Din belønning er klar: {reward}",
-      "linked": "Dit stempelkort er knyttet til din e-mail. Du behøver ingen konto.",
+      "linked": "Dit loyalitetskort er knyttet til din e-mail eller dit telefonnummer. Du behøver ingen konto.",
       "boxTitle": "Du har en belønning: {reward}",
-      "boxFrom": "Fra dit stempelkort hos {truck}",
+      "boxFrom": "Fra dit loyalitetskort hos {truck}",
       "useIt": "Brug den",
       "soldOut": "{dish} er udsolgt. Din belønning gemmes til næste gang.",
       "promoClash": "Belønninger kan ikke bruges sammen med en rabatkode.",
-      "rewardLine": "{reward} (belønning fra stempelkort)",
+      "rewardLine": "{dish} (loyalitetsbelønning)",
       "chooseDish": "Vælg en valgfri ret til op til {price}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Manglende stempel",
       "remove": "Fjern",
       "addApple": "Føj til Apple Wallet",
-      "addGoogle": "Tilføj til Google Wallet"
-    }
+      "addGoogle": "Tilføj til Google Wallet",
+      "readyRow": "🎁 {reward} er klar",
+      "added": "✓ {reward} tilføjet",
+      "undo": "Fortryd",
+      "free": "Gratis",
+      "nextReward": "Næste belønning: {n, plural, one {# stempel} other {# stempler}} mere"
+    },
+    "emailNoteLoyalty": "til din bekræftelse og dit loyalitetskort"
   },
   "plansPdf": {
     "title": "Abonnementer og funktioner",
@@ -346,7 +352,8 @@
       "qrCode": "QR-kode",
       "copied": "Kopieret",
       "orderLink": "Bestillingslink",
-      "kitchenScreen": "Køkkenskærm"
+      "kitchenScreen": "Køkkenskærm",
+      "loyalty": "Loyalitet"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Bestillinger} one {Bestillinger ({count})} other {Bestillinger ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Gem ændringer",
       "specialInstructions": "Særlige ønsker",
       "instructionsPlaceholder": "f.eks. uden løg",
-      "addToOrder": "Føj til bestilling"
+      "addToOrder": "Føj til bestilling",
+      "removeReward": "Fjern den gratis {dish}? Kunden får sin belønning tilbage.",
+      "removeRewardYes": "Fjern",
+      "keep": "Behold"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "meget anderledes end dine andre markeder",
       "weatherTitle": "Vejr",
       "loadError": "Kunne ikke indlæses. Prøv igen senere."
+    },
+    "loyalty": {
+      "title": "Loyalitet",
+      "close": "Luk",
+      "search": "Søg på navn, e-mail eller telefon",
+      "today": "I dag",
+      "ready": "Belønning klar",
+      "all": "Alle",
+      "footer": "Kan du ikke finde en kunde? Skriv hele e-mailen eller telefonnummeret.",
+      "progress": "{n} af {target}",
+      "readyBadge": "Belønning klar",
+      "noneToday": "Ingen loyalitetskunder i dag endnu.",
+      "noneReady": "Ingen belønninger klar.",
+      "noneAll": "Ingen loyalitetskunder endnu.",
+      "noMatch": "Ingen fundet.",
+      "more": "Viser de 200 nyeste. Søg for at finde andre.",
+      "loading": "Indlæser…",
+      "failed": "Kunne ikke indlæse. Prøv igen.",
+      "retry": "Prøv igen",
+      "back": "‹ Alle kunder",
+      "meta": "{contact} · {n, plural, one {# bestilling} other {# bestillinger}}",
+      "onCard": "{n} af {target} på dette kort",
+      "rewardReady": "{reward} · klar · brug senest {date}",
+      "rewardReadyNoDate": "{reward} · klar",
+      "useNow": "Brug belønning nu",
+      "addStamp": "+ Tilføj stempel",
+      "removeStamp": "− Fjern stempel",
+      "confirmUse": "Brug {reward} nu?",
+      "confirmAdd": "Tilføj et stempel til dette kort?",
+      "confirmRemove": "Fjern et stempel fra dette kort?",
+      "yes": "Ja",
+      "cancel": "Annuller",
+      "actionFailed": "Det virkede ikke. Prøv igen.",
+      "history": "Historik",
+      "noHistory": "Ingen historik endnu.",
+      "hStamp": "Stempel · bestilling #{order} · {market}",
+      "hStampNoMarket": "Stempel · bestilling #{order}",
+      "hStampCancelled": "Stempel trukket tilbage · bestilling #{order} blev annulleret",
+      "hStampRefunded": "Stempel trukket tilbage · bestilling #{order} blev refunderet",
+      "hEarned": "Belønning optjent · {reward}",
+      "hUsedOrder": "Belønning brugt · {reward} · bestilling #{order}",
+      "hUsedBy": "Belønning brugt · {reward} · af {name}",
+      "hAdded": "Stempel tilføjet · af {name}",
+      "hRemoved": "Stempel fjernet · af {name}",
+      "hPhoneOther": "Telefonnummeret bruges også på et andet kort",
+      "dashboardActor": "Oversigt",
+      "lineNew": "✓ Nyt loyalitetskort · første stempel ved afhentning",
+      "lineFound": "✓ Loyalitetskort fundet · {n} af {target} · stempel ved afhentning",
+      "lineReady": "✓ Loyalitetskort fundet · 🎁 {reward} er klar",
+      "lineAdded": "✓ {reward} tilføjet",
+      "lineAlready": "✓ Loyalitetskort fundet · har allerede fået stempel for dette besøg",
+      "useIt": "Brug den",
+      "undo": "Fortryd",
+      "openCustomer": "Åbn kundens loyalitetskort"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Din bestilling #{id} er blevet opdateret"
     },
     "offlineRejectReason": "Foodtrucken mistede forbindelsen til internettet, så bestillingen kunne ikke bekræftes.",
-    "loyaltyLine": "{reward} (belønning fra stempelkort)"
+    "loyaltyLine": "{dish} (loyalitetsbelønning)"
   },
   "eventCard": {
     "live": "Live",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Udfyld navn, telefonnummer og adresse, og tjek postnummeret.",
     "delivery_no_time": "Der er ingen leveringstidspunkter tilbage ved dette arrangement. Vælg et tidspunkt.",
     "delivery_outside_address": "Adressen ligger uden for dit leveringsområde. Sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
-    "delivery_address_not_found": "Adresse ikke fundet. Tjek den, eller sæt flueben ved »Lever alligevel« for at tage imod bestillingen."
+    "delivery_address_not_found": "Adresse ikke fundet. Tjek den, eller sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
+    "loyalty_reward_unavailable": "Denne loyalitetsbelønning kan ikke bruges på denne bestilling. Fjern den gratis ret, og prøv igen."
   },
   "kitchenModals": {
     "close": "Luk",
@@ -1691,7 +1756,8 @@
     "privacy": "Privatlivspolitik",
     "terms": "Vilkår",
     "signOut": "Log ud",
-    "close": "Luk"
+    "close": "Luk",
+    "loyalty": "Loyalitet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vare ikke tilgængelig} not_collected {Bestilling ikke afhentet} wrong_or_missing_item {Forkert eller manglende vare} quality_issue {Kvalitetsproblem} duplicate_payment {Dobbeltbetaling} customer_cancelled {Kunden annullerede} other {Andet}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Kunne ikke gemme. Prøv igen."
     },
     "loyalty": {
-      "title": "Stempelkort",
+      "title": "Loyalitetskort",
       "badge": "Pro og Ubegrænset",
-      "subtitle": "Ét stempel pr. besøg. Kunderne samler dem med deres e-mail.",
-      "switchLabel": "Stempelkort til eller fra",
+      "subtitle": "Ét stempel pr. besøg. Kunderne samler dem med deres e-mail eller telefonnummer.",
+      "switchLabel": "Loyalitetskort til eller fra",
       "locked": "Tilgængeligt i abonnementerne Pro og Ubegrænset",
       "stampsLabel": "Stempler til en belønning",
       "stampsHelp": "Hvis du ændrer det, beholder kunder, der allerede er i gang, deres nuværende mål.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Dit logo fungerer ikke godt i så lille en størrelse, så vi har brugt et ikon. Du kan ændre det.",
       "previewTitle": "Det, kunderne ser",
       "previewNote": "Stempler tæller fra den dag, du slår det til. Annullerede eller refunderede bestillinger tæller ikke. Hvis du slår det fra, gives der ikke flere nye stempler; belønninger, der allerede er optjent, kan stadig bruges.",
-      "needReward": "Vælg en belønning, før du slår stempelkortet til.",
-      "saved": "Stempelkortet er gemt",
-      "previewCardTitle": "Stempelkort hos {truck}",
+      "needReward": "Vælg en belønning, før du slår loyalitetskortet til.",
+      "saved": "Loyalitetskortet er gemt",
+      "previewCardTitle": "Loyalitetskort hos {truck}",
       "previewFree": "{left} mere til gratis {dish}",
       "previewMoney": "{left} mere til {amount} i rabat",
       "previewOther": "{left} mere · Belønning: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Manglende stempel",
-      "saveFailed": "Kunne ikke gemme stempelkortet. Prøv igen."
+      "saveFailed": "Kunne ikke gemme loyalitetskortet. Prøv igen."
     },
     "accounting": {
       "title": "Regnskab",
@@ -4825,7 +4891,8 @@
         "paused": "På pause — vælg en konto igen",
         "nothing": "Intet at sende",
         "notTrading": "Ingen salgsdag",
-        "waiting": "Venter — luk {event} for at afslutte dagen"
+        "waiting": "Venter — luk {event} for at afslutte dagen",
+        "sending": "Sendes snart"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Kundeskærm"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitale stempelkort"
+        "name": "Digitale loyalitetskort"
       },
       "delivery": {
         "name": "Leveringsbestillinger"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Stempelkort",
+        "name": "Loyalitetskort",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatiske svar på WhatsApp-henvendelser om dit menukort og din kalender.",
       "messenger_instagram_replies": "Ligesom de automatiske svar på WhatsApp, men til henvendelser på Messenger og Instagram.",
       "sms_order_alerts": "Send automatisk en sms til kunderne, når deres bestilling er klar.",
-      "loyalty_stamp_cards": "Beløn faste kunder med digitale stempelkort — stemplet og indløst automatisk.",
+      "loyalty_stamp_cards": "Beløn faste kunder med digitale loyalitetskort — loyalitetsstempler samles og belønninger indløses automatisk.",
       "delivery": "Lever til kunder i nærheden. Du vælger afstanden, leveringsgebyret og mindstekøbet."
     },
     "metaTitle": "Abonnementer og funktioner sammenlignet — HatchGrab {country}"

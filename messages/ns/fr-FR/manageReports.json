@@ -328,7 +328,8 @@
       "paused": "En pause — choisissez à nouveau un compte",
       "nothing": "Rien à envoyer",
       "notTrading": "Pas d’activité",
-      "waiting": "En attente — terminez {event} pour finaliser cette journée"
+      "waiting": "En attente — terminez {event} pour finaliser cette journée",
+      "sending": "Envoi imminent"
     }
   }
 }

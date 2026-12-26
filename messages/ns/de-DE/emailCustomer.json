@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Ihre Bestellung #{id} wurde geändert"
   },
   "offlineRejectReason": "Der Foodtruck hatte keine Internetverbindung, daher konnte diese Bestellung nicht bestätigt werden.",
-  "loyaltyLine": "{reward} (Prämie der Stempelkarte)"
+  "loyaltyLine": "{dish} (Treueprämie)"
 }

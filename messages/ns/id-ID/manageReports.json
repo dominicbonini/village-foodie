@@ -328,7 +328,8 @@
       "paused": "Dijeda — pilih akun lagi",
       "nothing": "Tidak ada yang perlu dikirim",
       "notTrading": "Tidak berjualan",
-      "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut"
+      "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut",
+      "sending": "Segera dikirim"
     }
   }
 }

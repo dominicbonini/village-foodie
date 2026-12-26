@@ -123,7 +123,7 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "Zīmogu kartes",
+      "name": "Lojalitātes kartes",
       "many": "yes"
     }
   }

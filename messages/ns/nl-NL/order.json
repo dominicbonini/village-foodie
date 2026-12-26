@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# stempel} other {# stempels}} · nog {left} · Beloning: {reward}",
     "perVisit": "1 stempel per bezoek",
     "ready": "Je beloning staat klaar: {reward}",
-    "linked": "Je spaarkaart is gekoppeld aan je e-mailadres. Geen account nodig.",
+    "linked": "Je spaarkaart is gekoppeld aan je e-mailadres of telefoonnummer. Geen account nodig.",
     "boxTitle": "Je hebt een beloning: {reward}",
     "boxFrom": "Van je spaarkaart bij {truck}",
     "useIt": "Gebruiken",
     "soldOut": "{dish} is uitverkocht. Je beloning blijft bewaard voor de volgende keer.",
     "promoClash": "Beloningen kun je niet combineren met een kortingscode.",
-    "rewardLine": "{reward} (beloning van spaarkaart)",
+    "rewardLine": "{dish} (spaarbeloning)",
     "chooseDish": "Kies een gerecht naar keuze tot {price}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Nog te verdienen stempel",
     "remove": "Verwijderen",
     "addApple": "Voeg toe aan Apple Wallet",
-    "addGoogle": "Toevoegen aan Google Wallet"
-  }
+    "addGoogle": "Toevoegen aan Google Wallet",
+    "readyRow": "🎁 {reward} staat klaar",
+    "added": "✓ {reward} toegevoegd",
+    "undo": "Ongedaan maken",
+    "free": "Gratis",
+    "nextReward": "Volgende beloning: nog {n, plural, one {# stempel} other {# stempels}}"
+  },
+  "emailNoteLoyalty": "voor je bevestiging en spaarkaart"
 }

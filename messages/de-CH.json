@@ -17,6 +17,9 @@
     },
     "edit": {
       "afterClosing": "Nach Schliessung"
+    },
+    "loyalty": {
+      "close": "Schliessen"
     }
   },
   "errorsKitchen": {

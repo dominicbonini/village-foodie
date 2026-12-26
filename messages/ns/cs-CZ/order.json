@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}} · ještě {left} · Odměna: {reward}",
     "perVisit": "1 razítko za návštěvu",
     "ready": "Vaše odměna je připravená: {reward}",
-    "linked": "Vaše věrnostní karta je propojená s vaším e-mailem. Účet není potřeba.",
+    "linked": "Vaše věrnostní karta je propojená s vaším e-mailem nebo telefonním číslem. Účet není potřeba.",
     "boxTitle": "Máte odměnu: {reward}",
     "boxFrom": "Z vaší věrnostní karty food trucku {truck}",
     "useIt": "Použít",
     "soldOut": "Položka {dish} je vyprodaná. Vaše odměna zůstává uložená na příště.",
     "promoClash": "Odměny nelze kombinovat se slevovým kódem.",
-    "rewardLine": "{reward} (odměna z věrnostní karty)",
+    "rewardLine": "{dish} (věrnostní odměna)",
     "chooseDish": "Vyberte si libovolné jídlo do {price}",
     "stampAlt": "Razítko",
     "stampEmptyAlt": "Zbývající razítko",
     "remove": "Odebrat",
     "addApple": "Přidat do Apple Wallet",
-    "addGoogle": "Přidat do Google Wallet"
-  }
+    "addGoogle": "Přidat do Google Wallet",
+    "readyRow": "🎁 {reward} je připraveno",
+    "added": "✓ {reward} přidáno",
+    "undo": "Zpět",
+    "free": "Zdarma",
+    "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}"
+  },
+  "emailNoteLoyalty": "pro potvrzení a věrnostní kartu"
 }

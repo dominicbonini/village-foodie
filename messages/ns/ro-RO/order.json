@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}} · încă {left} · Recompensă: {reward}",
     "perVisit": "O ștampilă pe vizită",
     "ready": "Recompensa dumneavoastră este gata: {reward}",
-    "linked": "Cardul de fidelitate este legat de adresa dumneavoastră de e-mail. Nu aveți nevoie de cont.",
+    "linked": "Cardul de fidelitate este legat de adresa dumneavoastră de e-mail sau de numărul de telefon. Nu aveți nevoie de cont.",
     "boxTitle": "Aveți o recompensă: {reward}",
     "boxFrom": "De pe cardul de fidelitate al food truckului {truck}",
     "useIt": "Folosiți-o",
     "soldOut": "{dish} s-a epuizat. Recompensa rămâne păstrată pentru data viitoare.",
     "promoClash": "Recompensele nu pot fi folosite împreună cu un cod promoțional.",
-    "rewardLine": "{reward} (recompensă de pe cardul de fidelitate)",
+    "rewardLine": "{dish} (recompensă de pe cardul de fidelitate)",
     "chooseDish": "Alegeți orice preparat de până la {price}",
     "stampAlt": "Ștampilă",
     "stampEmptyAlt": "Ștampilă lipsă",
     "remove": "Eliminați",
     "addApple": "Adăugați în Apple Wallet",
-    "addGoogle": "Adăugați în Google Wallet"
-  }
+    "addGoogle": "Adăugați în Google Wallet",
+    "readyRow": "🎁 Recompensă gata: {reward}",
+    "added": "✓ Adăugat: {reward}",
+    "undo": "Anulați",
+    "free": "Gratuit",
+    "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}"
+  },
+  "emailNoteLoyalty": "pentru confirmare și cardul de fidelitate"
 }

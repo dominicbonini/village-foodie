@@ -82,5 +82,6 @@
   "delivery_details": "Ongeza jina, namba ya simu na anwani, kisha kagua postikodi.",
   "delivery_no_time": "Hakuna muda wa usafirishaji uliobaki kwenye tukio hili. Chagua muda.",
   "delivery_outside_address": "Anwani hii iko nje ya eneo lako la usafirishaji. Weka alama kwenye “Safirisha hata hivyo” ili kupokea oda.",
-  "delivery_address_not_found": "Anwani haijapatikana. Ikague, au weka alama kwenye “Safirisha hata hivyo” ili kupokea oda."
+  "delivery_address_not_found": "Anwani haijapatikana. Ikague, au weka alama kwenye “Safirisha hata hivyo” ili kupokea oda.",
+  "loyalty_reward_unavailable": "Zawadi hii ya uaminifu haiwezi kutumika kwenye oda hii. Ondoa chakula cha bure kisha ujaribu tena."
 }

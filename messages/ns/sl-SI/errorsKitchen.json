@@ -82,5 +82,6 @@
   "delivery_details": "Dodajte ime, telefonsko številko in naslov ter preverite poštno številko.",
   "delivery_no_time": "Na tem dogodku ni več prostega časa za dostavo. Izberite čas.",
   "delivery_outside_address": "Ta naslov je zunaj vašega območja dostave. Označite „Vseeno dostavi“, da sprejmete naročilo.",
-  "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo."
+  "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo.",
+  "loyalty_reward_unavailable": "Te nagrade zvestobe ni mogoče uporabiti pri tem naročilu. Odstranite brezplačno jed in poskusite znova."
 }

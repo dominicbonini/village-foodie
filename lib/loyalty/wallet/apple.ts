@@ -23,7 +23,7 @@ import { stripPng, type StripMark } from './strip'
 import type { AppleWalletConfig } from './config'
 import type { PassRow, PassState } from './data'
 
-const rgb = (hex: string) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim()); return m ? `rgb(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)})` : 'rgb(194, 65, 12)' }
+const rgb = (hex: string) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim()); return m ? `rgb(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)})` : 'rgb(15, 36, 64)' }   // loyalty-3: navy, the card's default
 
 /** The pass's words, in the pass's language. */
 export function passWords(s: PassState) {

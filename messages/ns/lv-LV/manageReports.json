@@ -328,7 +328,8 @@
       "paused": "Apturēts — vēlreiz izvēlieties kontu",
       "nothing": "Nav ko sūtīt",
       "notTrading": "Netirgoja",
-      "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu"
+      "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu",
+      "sending": "Drīz tiks nosūtīts"
     }
   }
 }

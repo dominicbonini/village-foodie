@@ -328,7 +328,8 @@
       "paused": "Pozastaveno — znovu vyberte účet",
       "nothing": "Nic k odeslání",
       "notTrading": "Neprodávalo se",
-      "waiting": "Čeká — uzavřete {event}, aby se den dokončil"
+      "waiting": "Čeká — uzavřete {event}, aby se den dokončil",
+      "sending": "Brzy se odešle"
     }
   }
 }

@@ -291,10 +291,10 @@
     "saveFailed": "Tallennus ei onnistunut. Yritä uudelleen."
   },
   "loyalty": {
-    "title": "Leimakortti",
+    "title": "Kanta-asiakaskortti",
     "badge": "Pro ja Rajaton",
-    "subtitle": "Yksi leima per käynti. Asiakkaat keräävät leimoja sähköpostiosoitteellaan.",
-    "switchLabel": "Leimakortti päälle tai pois",
+    "subtitle": "Yksi leima per käynti. Asiakkaat keräävät leimoja sähköpostiosoitteellaan tai puhelinnumerollaan.",
+    "switchLabel": "Kanta-asiakaskortti päälle tai pois",
     "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
     "stampsLabel": "Leimoja palkintoon",
     "stampsHelp": "Jos muutat tätä, keräämisen jo aloittaneet asiakkaat säilyttävät nykyisen tavoitteensa.",
@@ -330,16 +330,16 @@
     },
     "logoFallback": "Logosi ei näy hyvin näin pienenä, joten käytimme kuvaketta. Voit vaihtaa sen.",
     "previewTitle": "Mitä asiakkaat näkevät",
-    "previewNote": "Leimat lasketaan siitä päivästä, jona otat leimakortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
-    "needReward": "Valitse palkinto ennen kuin otat leimakortin käyttöön.",
-    "saved": "Leimakortti tallennettu",
-    "previewCardTitle": "Leimakortti — {truck}",
+    "previewNote": "Leimat lasketaan siitä päivästä, jona otat kanta-asiakaskortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
+    "needReward": "Valitse palkinto ennen kuin otat kanta-asiakaskortin käyttöön.",
+    "saved": "Kanta-asiakaskortti tallennettu",
+    "previewCardTitle": "Kanta-asiakaskortti — {truck}",
     "previewFree": "Vielä {left} · Palkinto: ilmainen {dish}",
     "previewMoney": "Vielä {left}, niin saat {amount} alennusta",
     "previewOther": "Vielä {left} · Palkinto: {reward}",
     "stampAlt": "Leima",
     "stampEmptyAlt": "Puuttuva leima",
-    "saveFailed": "Leimakortin tallennus epäonnistui. Yritä uudelleen."
+    "saveFailed": "Kanta-asiakaskortin tallennus epäonnistui. Yritä uudelleen."
   },
   "accounting": {
     "title": "Kirjanpito",

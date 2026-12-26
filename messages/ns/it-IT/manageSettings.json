@@ -291,10 +291,10 @@
     "saveFailed": "Impossibile salvare. Riprova."
   },
   "loyalty": {
-    "title": "Carta timbri",
+    "title": "Carta fedeltà",
     "badge": "Pro e Illimitato",
-    "subtitle": "Un timbro per visita. I clienti li raccolgono con la loro email.",
-    "switchLabel": "Carta timbri attiva o disattivata",
+    "subtitle": "Un timbro per visita. I clienti li raccolgono con la loro email o il loro numero di telefono.",
+    "switchLabel": "Carta fedeltà attiva o disattivata",
     "locked": "Disponibile con Pro e Illimitato",
     "stampsLabel": "Timbri per un premio",
     "stampsHelp": "Se lo cambi, i clienti che hanno già iniziato a raccogliere mantengono il loro obiettivo attuale.",
@@ -331,15 +331,15 @@
     "logoFallback": "Il tuo logo non si vede bene così piccolo, quindi abbiamo usato un’icona. Puoi cambiarla.",
     "previewTitle": "Cosa vedono i clienti",
     "previewNote": "I timbri si contano dal giorno in cui la attivi. Gli ordini annullati o rimborsati non contano. Disattivandola non si ricevono più nuovi timbri; i premi già ottenuti si possono ancora usare.",
-    "needReward": "Scegli un premio prima di attivare la carta timbri.",
-    "saved": "Carta timbri salvata",
-    "previewCardTitle": "Carta timbri di {truck}",
+    "needReward": "Scegli un premio prima di attivare la carta fedeltà.",
+    "saved": "Carta fedeltà salvata",
+    "previewCardTitle": "Carta fedeltà di {truck}",
     "previewFree": "Ancora {left} per {dish} gratis",
     "previewMoney": "Ancora {left} per uno sconto di {amount}",
     "previewOther": "Ancora {left} · Premio: {reward}",
     "stampAlt": "Timbro",
     "stampEmptyAlt": "Timbro mancante",
-    "saveFailed": "Impossibile salvare la carta timbri. Riprova."
+    "saveFailed": "Impossibile salvare la carta fedeltà. Riprova."
   },
   "accounting": {
     "title": "Contabilità",

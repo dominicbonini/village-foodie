@@ -171,7 +171,7 @@
   "kitchenHeading": "Ofnæmisvaldar sem eru notaðir í þessu eldhúsi",
   "kitchenNote": "Hver réttur sýnir ofnæmisvaldana í uppskrift sinni. Við getum ekki ábyrgst að neinn réttur sé laus við snefil af þeim.",
   "loyalty": {
-    "cardTitle": "Stimpilkort — {truck}",
+    "cardTitle": "Vildarkort — {truck}",
     "willEarn": "Þú færð 1 stimpil þegar þú sækir þessa pöntun.",
     "alreadyEarned": "Þú hefur þegar fengið stimpil fyrir þessa heimsókn.",
     "progressFree": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót og þú færð {dish} ókeypis",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót · Verðlaun: {reward}",
     "perVisit": "1 stimpill í hverri heimsókn",
     "ready": "Verðlaunin þín eru tilbúin: {reward}",
-    "linked": "Stimpilkortið þitt er tengt netfanginu þínu. Enginn aðgangur nauðsynlegur.",
+    "linked": "Vildarkortið þitt er tengt netfanginu þínu eða símanúmeri. Enginn aðgangur nauðsynlegur.",
     "boxTitle": "Þú átt verðlaun: {reward}",
-    "boxFrom": "Af stimpilkortinu þínu — {truck}",
+    "boxFrom": "Af vildarkortinu þínu — {truck}",
     "useIt": "Nota",
     "soldOut": "Uppselt: {dish}. Verðlaunin þín geymast til næsta skiptis.",
     "promoClash": "Ekki er hægt að nota verðlaun með afsláttarkóða.",
-    "rewardLine": "{reward} (verðlaun af stimpilkorti)",
+    "rewardLine": "{dish} (vildarverðlaun)",
     "chooseDish": "Veldu hvaða rétt sem er upp að {price}",
     "stampAlt": "Stimpill",
     "stampEmptyAlt": "Stimpill eftir",
     "remove": "Fjarlægja",
     "addApple": "Bæta við Apple Wallet",
-    "addGoogle": "Bæta við Google Wallet"
-  }
+    "addGoogle": "Bæta við Google Wallet",
+    "readyRow": "🎁 Tilbúið: {reward}",
+    "added": "✓ Bætt við: {reward}",
+    "undo": "Afturkalla",
+    "free": "Ókeypis",
+    "nextReward": "Næstu verðlaun: {n, plural, one {# stimpill} other {# stimplar}} eftir"
+  },
+  "emailNoteLoyalty": "fyrir staðfestingu og vildarkortið þitt"
 }

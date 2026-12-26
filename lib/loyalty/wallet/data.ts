@@ -86,7 +86,8 @@ export async function walletContext(db: SupabaseClient, req: Req, orderKey: stri
   const email = normaliseEmail((order as Row).customer_email)
   if (!email) return null
   const key = emailHash(String((truck as Row).id), email)   // the card key: the keyed hash of (truck + normalised email), as everywhere
-  const { data: cardId, error } = await db.rpc('loyalty_card_for_pass', { p_truck_id: (truck as Row).id, p_customer_key: key })
+  // loyalty-3: through loyalty_card_keys, so a card first made by a phone number and later linked to this email is the one found
+  const { data: cardId, error } = await db.rpc('loyalty_card_for_pass_2', { p_truck_id: (truck as Row).id, p_email_key: key })
   if (error || !cardId) return null
   let locale = 'en-GB'
   try { locale = (await getCountrySettings(String((truck as Row).country ?? 'GB'))).locale } catch { /* the default */ }

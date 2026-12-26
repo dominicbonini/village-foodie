@@ -172,7 +172,7 @@
     "kitchenHeading": "Allergener som hanteras i det här köket",
     "kitchenNote": "Varje rätt visar allergenerna i sitt recept. Vi kan inte garantera att någon rätt är fri från spår.",
     "loyalty": {
-      "cardTitle": "Stämpelkort hos {truck}",
+      "cardTitle": "Lojalitetskort hos {truck}",
       "willEarn": "Du får 1 stämpel när du hämtar den här beställningen.",
       "alreadyEarned": "Du har redan fått en stämpel för det här besöket.",
       "progressFree": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till för gratis {dish}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till · Belöning: {reward}",
       "perVisit": "1 stämpel per besök",
       "ready": "Din belöning är klar: {reward}",
-      "linked": "Ditt stämpelkort är kopplat till din e-postadress. Inget konto behövs.",
+      "linked": "Ditt lojalitetskort är kopplat till din e-postadress eller ditt telefonnummer. Inget konto behövs.",
       "boxTitle": "Du har en belöning: {reward}",
-      "boxFrom": "Från ditt stämpelkort hos {truck}",
+      "boxFrom": "Från ditt lojalitetskort hos {truck}",
       "useIt": "Använd den",
       "soldOut": "{dish} är slutsåld. Din belöning sparas till nästa gång.",
       "promoClash": "Belöningar kan inte användas tillsammans med en rabattkod.",
-      "rewardLine": "{reward} (belöning från stämpelkort)",
+      "rewardLine": "{dish} (lojalitetsbelöning)",
       "chooseDish": "Välj valfri rätt för upp till {price}",
       "stampAlt": "Stämpel",
       "stampEmptyAlt": "Stämpel kvar att få",
       "remove": "Ta bort",
       "addApple": "Lägg till i Apple Wallet",
-      "addGoogle": "Lägg till i Google Wallet"
-    }
+      "addGoogle": "Lägg till i Google Wallet",
+      "readyRow": "🎁 Belöningen är klar: {reward}",
+      "added": "✓ {reward} har lagts till",
+      "undo": "Ångra",
+      "free": "Gratis",
+      "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar"
+    },
+    "emailNoteLoyalty": "för din bekräftelse och ditt lojalitetskort"
   },
   "plansPdf": {
     "title": "Abonnemang och funktioner",
@@ -346,7 +352,8 @@
       "qrCode": "QR-kod",
       "copied": "Kopierad",
       "orderLink": "Beställningslänk",
-      "kitchenScreen": "Köksskärm"
+      "kitchenScreen": "Köksskärm",
+      "loyalty": "Lojalitet"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Beställningar} one {Beställningar ({count})} other {Beställningar ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Spara ändringar",
       "specialInstructions": "Särskilda önskemål",
       "instructionsPlaceholder": "t.ex. ingen lök",
-      "addToOrder": "Lägg till i beställningen"
+      "addToOrder": "Lägg till i beställningen",
+      "removeReward": "Ta bort gratis {dish}? Kunden får tillbaka sin belöning.",
+      "removeRewardYes": "Ta bort",
+      "keep": "Behåll"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "mycket annorlunda än dina andra marknader",
       "weatherTitle": "Väder",
       "loadError": "Det gick inte att ladda. Försök igen senare."
+    },
+    "loyalty": {
+      "title": "Lojalitet",
+      "close": "Stäng",
+      "search": "Sök namn, e-post eller telefon",
+      "today": "I dag",
+      "ready": "Belöning klar",
+      "all": "Alla",
+      "footer": "Hittar du inte någon? Skriv hela e-postadressen eller telefonnumret.",
+      "progress": "{n} av {target}",
+      "readyBadge": "Belöning klar",
+      "noneToday": "Inga lojalitetskunder i dag än.",
+      "noneReady": "Inga belöningar klara.",
+      "noneAll": "Inga lojalitetskunder än.",
+      "noMatch": "Ingen hittades.",
+      "more": "Visar de 200 senaste. Sök för att hitta fler.",
+      "loading": "Laddar…",
+      "failed": "Det gick inte att ladda. Försök igen.",
+      "retry": "Försök igen",
+      "back": "‹ Alla kunder",
+      "meta": "{contact} · {n, plural, one {# beställning} other {# beställningar}}",
+      "onCard": "{n} av {target} på det här kortet",
+      "rewardReady": "{reward} · klar · använd senast {date}",
+      "rewardReadyNoDate": "{reward} · klar",
+      "useNow": "Använd belöningen nu",
+      "addStamp": "+ Lägg till stämpel",
+      "removeStamp": "− Ta bort stämpel",
+      "confirmUse": "Använda {reward} nu?",
+      "confirmAdd": "Lägga till en stämpel på det här kortet?",
+      "confirmRemove": "Ta bort en stämpel från det här kortet?",
+      "yes": "Ja",
+      "cancel": "Avbryt",
+      "actionFailed": "Det fungerade inte. Försök igen.",
+      "history": "Historik",
+      "noHistory": "Ingen historik än.",
+      "hStamp": "Stämpel · beställning #{order} · {market}",
+      "hStampNoMarket": "Stämpel · beställning #{order}",
+      "hStampCancelled": "Stämpel återtagen · beställning #{order} avbokades",
+      "hStampRefunded": "Stämpel återtagen · beställning #{order} återbetalades",
+      "hEarned": "Belöning intjänad · {reward}",
+      "hUsedOrder": "Belöning använd · {reward} · beställning #{order}",
+      "hUsedBy": "Belöning använd · {reward} · av {name}",
+      "hAdded": "Stämpel tillagd · av {name}",
+      "hRemoved": "Stämpel borttagen · av {name}",
+      "hPhoneOther": "Telefonnumret används också på ett annat kort",
+      "dashboardActor": "Översikt",
+      "lineNew": "✓ Nytt lojalitetskort · första stämpeln vid upphämtning",
+      "lineFound": "✓ Lojalitetskort hittat · {n} av {target} · stämpel läggs till vid upphämtning",
+      "lineReady": "✓ Lojalitetskort hittat · 🎁 belöning klar: {reward}",
+      "lineAdded": "✓ {reward} har lagts till",
+      "lineAlready": "✓ Lojalitetskort hittat · har redan fått en stämpel för det här besöket",
+      "useIt": "Använd",
+      "undo": "Ångra",
+      "openCustomer": "Öppna kundens lojalitetskort"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Din beställning #{id} har ändrats"
     },
     "offlineRejectReason": "Foodtrucken tappade internetanslutningen, så beställningen kunde inte bekräftas.",
-    "loyaltyLine": "{reward} (belöning från stämpelkort)"
+    "loyaltyLine": "{dish} (lojalitetsbelöning)"
   },
   "eventCard": {
     "live": "Öppet nu",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Fyll i namn, telefonnummer och adress och kontrollera postnumret.",
     "delivery_no_time": "Det finns ingen leveranstid kvar på det här evenemanget. Välj en tid.",
     "delivery_outside_address": "Adressen ligger utanför ditt leveransområde. Kryssa i ”Leverera ändå” för att ta emot beställningen.",
-    "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen."
+    "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen.",
+    "loyalty_reward_unavailable": "Den här lojalitetsbelöningen kan inte användas på den här beställningen. Ta bort gratisrätten och försök igen."
   },
   "kitchenModals": {
     "close": "Stäng",
@@ -1691,7 +1756,8 @@
     "privacy": "Integritetspolicy",
     "terms": "Villkor",
     "signOut": "Logga ut",
-    "close": "Stäng"
+    "close": "Stäng",
+    "loyalty": "Lojalitet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Varan finns inte} not_collected {Beställningen hämtades inte} wrong_or_missing_item {Fel eller saknad vara} quality_issue {Kvalitetsproblem} duplicate_payment {Dubbel betalning} customer_cancelled {Kunden avbokade} other {Annat}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Det gick inte att spara. Försök igen."
     },
     "loyalty": {
-      "title": "Stämpelkort",
+      "title": "Lojalitetskort",
       "badge": "Pro och Obegränsad",
-      "subtitle": "En stämpel per besök. Kunderna samlar dem med sin e-postadress.",
-      "switchLabel": "Stämpelkort på eller av",
+      "subtitle": "En stämpel per besök. Kunderna samlar dem med sin e-postadress eller sitt telefonnummer.",
+      "switchLabel": "Lojalitetskort på eller av",
       "locked": "Ingår i abonnemangen Pro och Obegränsad",
       "stampsLabel": "Stämplar för en belöning",
       "stampsHelp": "Om du ändrar det här behåller kunder som redan har börjat samla sitt nuvarande mål.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Din logga fungerar dåligt i så liten storlek, så vi har använt en ikon. Du kan ändra den.",
       "previewTitle": "Det kunderna ser",
       "previewNote": "Stämplar räknas från dagen du slår på det. Avbokade eller återbetalda beställningar räknas inte. Slår du av det delas inga nya stämplar ut; belöningar som redan är intjänade kan fortfarande användas.",
-      "needReward": "Välj en belöning innan du slår på stämpelkortet.",
-      "saved": "Stämpelkortet har sparats",
-      "previewCardTitle": "Stämpelkort hos {truck}",
+      "needReward": "Välj en belöning innan du slår på lojalitetskortet.",
+      "saved": "Lojalitetskortet har sparats",
+      "previewCardTitle": "Lojalitetskort hos {truck}",
       "previewFree": "{left} till för gratis {dish}",
       "previewMoney": "{left} till för {amount} i rabatt",
       "previewOther": "{left} till · Belöning: {reward}",
       "stampAlt": "Stämpel",
       "stampEmptyAlt": "Stämpel kvar att få",
-      "saveFailed": "Det gick inte att spara stämpelkortet. Försök igen."
+      "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen."
     },
     "accounting": {
       "title": "Bokföring",
@@ -4825,7 +4891,8 @@
         "paused": "Pausat — välj ett konto igen",
         "nothing": "Inget att skicka",
         "notTrading": "Stängt",
-        "waiting": "Väntar — stäng {event} för att slutföra dagen"
+        "waiting": "Väntar — stäng {event} för att slutföra dagen",
+        "sending": "Skickas snart"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Kundskärm"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitala stämpelkort"
+        "name": "Digitala lojalitetskort"
       },
       "delivery": {
         "name": "Leveransbeställningar"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Stämpelkort",
+        "name": "Lojalitetskort",
         "many": "no"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatiska svar på frågor om din meny och ditt schema på WhatsApp.",
       "messenger_instagram_replies": "Samma som de automatiska svaren på WhatsApp, för frågor på Messenger och Instagram.",
       "sms_order_alerts": "Skicka automatiskt ett sms till kunderna när beställningen är klar.",
-      "loyalty_stamp_cards": "Belöna återkommande kunder med digitala stämpelkort – stämplar samlas och löses in automatiskt.",
+      "loyalty_stamp_cards": "Belöna återkommande kunder med digitala lojalitetskort – lojalitetsstämplar samlas och belöningar löses in automatiskt.",
       "delivery": "Leverera till kunder i närheten. Du väljer avståndet, leveransavgiften och minsta beställning."
     },
     "metaTitle": "Abonnemang och funktioner jämförda – HatchGrab {country}"

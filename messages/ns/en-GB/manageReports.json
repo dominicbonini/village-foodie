@@ -328,7 +328,8 @@
       "paused": "Paused — pick an account again",
       "nothing": "Nothing to send",
       "notTrading": "Not trading",
-      "waiting": "Waiting — close {event} to finish this day"
+      "waiting": "Waiting — close {event} to finish this day",
+      "sending": "Sending soon"
     }
   }
 }

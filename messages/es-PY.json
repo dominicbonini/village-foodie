@@ -48,12 +48,13 @@
     "cardFallback": "No hemos podido iniciar el pago con tarjeta, así que tu pedido se pagará al retirar. Tu pedido está hecho y no se te ha cobrado nada.",
     "loyalty": {
       "alreadyEarned": "Ya tenés un sello por esta visita.",
-      "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitás cuenta.",
+      "linked": "Tu tarjeta de fidelidad está vinculada a tu email o número de teléfono. No necesitás cuenta.",
       "boxTitle": "Tenés un premio: {reward}",
       "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
       "chooseDish": "Elegí cualquier plato de hasta {price}",
       "addApple": "Agregar a Apple Wallet",
-      "addGoogle": "Agregar a Google Wallet"
+      "addGoogle": "Agregar a Google Wallet",
+      "added": "✓ Agregado: {reward}"
     }
   },
   "dashboard": {
@@ -161,6 +162,17 @@
     "nextMarket": {
       "notePlaceholder": "Agregá una nota para este mercado",
       "loadError": "No se pudo cargar. Intentalo más tarde."
+    },
+    "loyalty": {
+      "footer": "¿No encontrás a alguien? Escribí su email o número de teléfono completo.",
+      "more": "Se muestran los 200 más recientes. Buscá para encontrar a otros.",
+      "failed": "No se pudo cargar. Intentá de nuevo.",
+      "rewardReady": "{reward} · listo · usalo antes del {date}",
+      "actionFailed": "No funcionó. Intentá de nuevo.",
+      "lineAdded": "✓ Agregado: {reward}",
+      "addStamp": "+ Agregar sello",
+      "confirmAdd": "¿Agregar un sello a esta tarjeta?",
+      "hAdded": "Sello agregado · por {name}"
     }
   },
   "phone": {
@@ -346,7 +358,8 @@
     "delivery_details": "Agregá el nombre, el teléfono y la dirección, y comprobá el código postal.",
     "delivery_no_time": "No queda ningún horario de entrega en este evento. Elegí un horario.",
     "delivery_outside_address": "Esta dirección está fuera de tu zona de entrega. Marcá “Entregar igualmente” para aceptar el pedido.",
-    "delivery_address_not_found": "Dirección no encontrada. Comprobala o marcá “Entregar igualmente” para aceptar el pedido."
+    "delivery_address_not_found": "Dirección no encontrada. Comprobala o marcá “Entregar igualmente” para aceptar el pedido.",
+    "loyalty_reward_unavailable": "Este premio de fidelidad no se puede usar en este pedido. Quitá el plato gratis y volvé a intentarlo."
   },
   "kitchenModals": {
     "selectReason": "Elegí un motivo",
@@ -1368,8 +1381,8 @@
       "pickDish": "Elegí un plato",
       "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Podés cambiarlo.",
       "previewNote": "Los sellos cuentan desde el día en que la activás. Los pedidos cancelados o reembolsados no cuentan. Si la desactivás, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
-      "needReward": "Elegí un premio antes de activar la tarjeta de sellos.",
-      "saveFailed": "No se pudo guardar la tarjeta de sellos. Intentá de nuevo.",
+      "needReward": "Elegí un premio antes de activar la tarjeta de fidelidad.",
+      "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Intentá de nuevo.",
       "icon": {
         "cake": "Torta"
       }
@@ -2039,7 +2052,7 @@
       "event_types": "Creá tus propios tipos de evento, con precios y ajustes personalizados para eventos y festivales.",
       "social_media_posts": "Subí tus diseños — añadimos automáticamente tus fechas, lugares y horarios para cada semana y cada evento.",
       "sms_order_alerts": "Avisá a los clientes por SMS automáticamente cuando su pedido está listo.",
-      "loyalty_stamp_cards": "Premiá a los clientes que repiten con tarjetas de sellos digitales — los sellos se suman y se canjean automáticamente."
+      "loyalty_stamp_cards": "Premiá a los clientes que repiten con tarjetas de fidelidad digitales — los sellos de fidelidad se suman y los premios se canjean automáticamente."
     },
     "metaTitle": "Planes, precios y funciones — HatchGrab {country}"
   },

@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Sodiqlik kartasi",
     "badge": "Pro va Cheksiz",
-    "subtitle": "Har bir tashrif uchun bitta muhr. Mijozlar ularni oʻz e-pochtasi orqali yigʻadi.",
+    "subtitle": "Har bir tashrif uchun bitta muhr. Mijozlar ularni oʻz e-pochtasi yoki telefon raqami orqali yigʻadi.",
     "switchLabel": "Sodiqlik kartasini yoqish yoki oʻchirish",
     "locked": "Pro va Cheksiz tariflarida mavjud",
     "stampsLabel": "Mukofot uchun kerakli muhrlar",

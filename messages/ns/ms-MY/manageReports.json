@@ -328,7 +328,8 @@
       "paused": "Dijeda — pilih akaun semula",
       "nothing": "Tiada apa-apa untuk dihantar",
       "notTrading": "Tidak berniaga",
-      "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut"
+      "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut",
+      "sending": "Akan dihantar tidak lama lagi"
     }
   }
 }

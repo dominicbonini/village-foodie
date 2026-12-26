@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} · Nagrada: {reward}",
       "perVisit": "1 žig na obisk",
       "ready": "Vaša nagrada je pripravljena: {reward}",
-      "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom. Račun ni potreben.",
+      "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom ali telefonsko številko. Račun ni potreben.",
       "boxTitle": "Imate nagrado: {reward}",
       "boxFrom": "Z vaše kartice zvestobe food trucka {truck}",
       "useIt": "Uporabi",
       "soldOut": "{dish}: razprodano. Vaša nagrada ostane shranjena za naslednjič.",
       "promoClash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo.",
-      "rewardLine": "{reward} (nagrada s kartice zvestobe)",
+      "rewardLine": "{dish} (nagrada s kartice zvestobe)",
       "chooseDish": "Izberite katero koli jed do {price}",
       "stampAlt": "Žig",
       "stampEmptyAlt": "Manjkajoči žig",
       "remove": "Odstrani",
       "addApple": "Dodaj v Apple Wallet",
-      "addGoogle": "Dodaj v Google Wallet"
-    }
+      "addGoogle": "Dodaj v Google Wallet",
+      "readyRow": "🎁 Nagrada je pripravljena: {reward}",
+      "added": "✓ Dodano: {reward}",
+      "undo": "Razveljavi",
+      "free": "Brezplačno",
+      "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}"
+    },
+    "emailNoteLoyalty": "za potrditev in kartico zvestobe"
   },
   "plansPdf": {
     "title": "Paketi in funkcije",
@@ -346,7 +352,8 @@
       "qrCode": "Koda QR",
       "copied": "Kopirano",
       "orderLink": "Povezava za naročanje",
-      "kitchenScreen": "Kuhinjski zaslon"
+      "kitchenScreen": "Kuhinjski zaslon",
+      "loyalty": "Program zvestobe"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Naročila} one {Naročila ({count})} two {Naročila ({count})} few {Naročila ({count})} other {Naročila ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Shrani spremembe",
       "specialInstructions": "Posebna navodila",
       "instructionsPlaceholder": "npr. brez čebule",
-      "addToOrder": "Dodaj v naročilo"
+      "addToOrder": "Dodaj v naročilo",
+      "removeReward": "Želite odstraniti brezplačno jed {dish}? Stranka dobi nagrado nazaj.",
+      "removeRewardYes": "Odstrani",
+      "keep": "Obdrži"
     },
     "typePicker": {
       "standard": "Standardni",
@@ -616,6 +626,60 @@
       "reasonOutlier": "zelo drugačna od drugih tržnic",
       "weatherTitle": "Vreme",
       "loadError": "Nalaganje ni uspelo. Poskusite znova pozneje."
+    },
+    "loyalty": {
+      "title": "Program zvestobe",
+      "close": "Zapri",
+      "search": "Iščite po imenu, e-pošti ali telefonu",
+      "today": "Danes",
+      "ready": "Nagrada pripravljena",
+      "all": "Vsi",
+      "footer": "Ne najdete osebe? Vnesite celoten e-poštni naslov ali telefonsko številko.",
+      "progress": "{n} od {target}",
+      "readyBadge": "Nagrada pripravljena",
+      "noneToday": "Danes še ni strank s kartico zvestobe.",
+      "noneReady": "Ni pripravljenih nagrad.",
+      "noneAll": "Še ni strank s kartico zvestobe.",
+      "noMatch": "Ni zadetkov.",
+      "more": "Prikazanih je 200 najnovejših. Druge poiščite z iskanjem.",
+      "loading": "Nalaganje…",
+      "failed": "Nalaganje ni uspelo. Poskusite znova.",
+      "retry": "Poskusi znova",
+      "back": "‹ Vse stranke",
+      "meta": "{contact} · {n, plural, one {# naročilo} two {# naročili} few {# naročila} other {# naročil}}",
+      "onCard": "{n} od {target} na tej kartici",
+      "rewardReady": "{reward} · pripravljena · velja do {date}",
+      "rewardReadyNoDate": "{reward} · pripravljena",
+      "useNow": "Unovči nagrado zdaj",
+      "addStamp": "+ Dodaj žig",
+      "removeStamp": "− Odstrani žig",
+      "confirmUse": "Želite zdaj unovčiti: {reward}?",
+      "confirmAdd": "Želite dodati žig na to kartico?",
+      "confirmRemove": "Želite odstraniti žig s te kartice?",
+      "yes": "Da",
+      "cancel": "Prekliči",
+      "actionFailed": "Ni uspelo. Poskusite znova.",
+      "history": "Zgodovina",
+      "noHistory": "Zgodovine še ni.",
+      "hStamp": "Žig · naročilo #{order} · {market}",
+      "hStampNoMarket": "Žig · naročilo #{order}",
+      "hStampCancelled": "Žig odvzet · naročilo #{order} je bilo preklicano",
+      "hStampRefunded": "Žig odvzet · za naročilo #{order} je bil vrnjen denar",
+      "hEarned": "Nagrada prislužena · {reward}",
+      "hUsedOrder": "Nagrada unovčena · {reward} · naročilo #{order}",
+      "hUsedBy": "Nagrada unovčena · {reward} · {name}",
+      "hAdded": "Žig dodan · {name}",
+      "hRemoved": "Žig odstranjen · {name}",
+      "hPhoneOther": "Telefonska številka je tudi na drugi kartici",
+      "dashboardActor": "Nadzorna plošča",
+      "lineNew": "✓ Nova kartica zvestobe · prvi žig ob prevzemu",
+      "lineFound": "✓ Kartica zvestobe najdena · {n} od {target} · žig ob prevzemu",
+      "lineReady": "✓ Kartica zvestobe najdena · 🎁 nagrada pripravljena: {reward}",
+      "lineAdded": "✓ Dodano: {reward}",
+      "lineAlready": "✓ Kartica zvestobe najdena · žig za ta obisk je že dodeljen",
+      "useIt": "Uporabi",
+      "undo": "Razveljavi",
+      "openCustomer": "Odpri kartico zvestobe te stranke"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Vaše naročilo #{id} je bilo posodobljeno"
     },
     "offlineRejectReason": "Food truck je izgubil internetno povezavo, zato tega naročila ni bilo mogoče potrditi.",
-    "loyaltyLine": "{reward} (nagrada s kartice zvestobe)"
+    "loyaltyLine": "{dish} (nagrada s kartice zvestobe)"
   },
   "eventCard": {
     "live": "V teku",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Dodajte ime, telefonsko številko in naslov ter preverite poštno številko.",
     "delivery_no_time": "Na tem dogodku ni več prostega časa za dostavo. Izberite čas.",
     "delivery_outside_address": "Ta naslov je zunaj vašega območja dostave. Označite „Vseeno dostavi“, da sprejmete naročilo.",
-    "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo."
+    "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo.",
+    "loyalty_reward_unavailable": "Te nagrade zvestobe ni mogoče uporabiti pri tem naročilu. Odstranite brezplačno jed in poskusite znova."
   },
   "kitchenModals": {
     "close": "Zapri",
@@ -1691,7 +1756,8 @@
     "privacy": "Pravilnik o zasebnosti",
     "terms": "Pogoji",
     "signOut": "Odjava",
-    "close": "Zapri"
+    "close": "Zapri",
+    "loyalty": "Program zvestobe"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikel ni na voljo} not_collected {Naročilo ni prevzeto} wrong_or_missing_item {Napačen ali manjkajoč artikel} quality_issue {Težava s kakovostjo} duplicate_payment {Podvojeno plačilo} customer_cancelled {Stranka je preklicala} other {Drugo}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Kartica zvestobe",
       "badge": "Pro in Neomejeno",
-      "subtitle": "En žig na obisk. Stranke jih zbirajo s svojim e-poštnim naslovom.",
+      "subtitle": "En žig na obisk. Stranke jih zbirajo s svojim e-poštnim naslovom ali telefonsko številko.",
       "switchLabel": "Vklop ali izklop kartice zvestobe",
       "locked": "Na voljo v paketih Pro in Neomejeno",
       "stampsLabel": "Število žigov za nagrado",
@@ -4825,7 +4891,8 @@
         "paused": "Ustavljeno — znova izberite konto",
         "nothing": "Ni česa poslati",
         "notTrading": "Zaprto",
-        "waiting": "Čaka — zaprite {event}, da zaključite ta dan"
+        "waiting": "Čaka — zaprite {event}, da zaključite ta dan",
+        "sending": "Kmalu bo poslano"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Zaslon za kupce"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitalne kartice zvestobe z žigi"
+        "name": "Digitalne kartice zvestobe"
       },
       "delivery": {
         "name": "Naročila z dostavo"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Samodejni odgovori na vprašanja o jedilniku in urniku v WhatsAppu.",
       "messenger_instagram_replies": "Enako kot samodejni odgovori v WhatsAppu, za vprašanja v Messengerju in Instagramu.",
       "sms_order_alerts": "Kupcem samodejno pošljite SMS, ko je njihovo naročilo pripravljeno.",
-      "loyalty_stamp_cards": "Nagradite stalne kupce z digitalnimi karticami z žigi — žigi se zbirajo in unovčijo samodejno.",
+      "loyalty_stamp_cards": "Nagradite stalne kupce z digitalnimi karticami zvestobe — žigi se zbirajo in nagrade unovčijo samodejno.",
       "delivery": "Dostavljajte strankam v bližini. Razdaljo, strošek dostave in najmanjše naročilo izberete sami."
     },
     "metaTitle": "Primerjava paketov in funkcij — HatchGrab {country}"

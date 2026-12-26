@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Jūsų užsakymas #{id} atnaujintas"
   },
   "offlineRejectReason": "Furgonas prarado interneto ryšį, todėl šio užsakymo nepavyko patvirtinti.",
-  "loyaltyLine": "{reward} (antspaudų kortelės dovana)"
+  "loyaltyLine": "{dish} (lojalumo dovana)"
 }

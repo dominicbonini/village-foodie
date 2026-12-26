@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}} · încă {left} · Recompensă: {reward}",
       "perVisit": "O ștampilă pe vizită",
       "ready": "Recompensa dumneavoastră este gata: {reward}",
-      "linked": "Cardul de fidelitate este legat de adresa dumneavoastră de e-mail. Nu aveți nevoie de cont.",
+      "linked": "Cardul de fidelitate este legat de adresa dumneavoastră de e-mail sau de numărul de telefon. Nu aveți nevoie de cont.",
       "boxTitle": "Aveți o recompensă: {reward}",
       "boxFrom": "De pe cardul de fidelitate al food truckului {truck}",
       "useIt": "Folosiți-o",
       "soldOut": "{dish} s-a epuizat. Recompensa rămâne păstrată pentru data viitoare.",
       "promoClash": "Recompensele nu pot fi folosite împreună cu un cod promoțional.",
-      "rewardLine": "{reward} (recompensă de pe cardul de fidelitate)",
+      "rewardLine": "{dish} (recompensă de pe cardul de fidelitate)",
       "chooseDish": "Alegeți orice preparat de până la {price}",
       "stampAlt": "Ștampilă",
       "stampEmptyAlt": "Ștampilă lipsă",
       "remove": "Eliminați",
       "addApple": "Adăugați în Apple Wallet",
-      "addGoogle": "Adăugați în Google Wallet"
-    }
+      "addGoogle": "Adăugați în Google Wallet",
+      "readyRow": "🎁 Recompensă gata: {reward}",
+      "added": "✓ Adăugat: {reward}",
+      "undo": "Anulați",
+      "free": "Gratuit",
+      "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}"
+    },
+    "emailNoteLoyalty": "pentru confirmare și cardul de fidelitate"
   },
   "plansPdf": {
     "title": "Planuri și funcții",
@@ -346,7 +352,8 @@
       "qrCode": "Cod QR",
       "copied": "Copiat",
       "orderLink": "Link de comandă",
-      "kitchenScreen": "Ecran de bucătărie"
+      "kitchenScreen": "Ecran de bucătărie",
+      "loyalty": "Fidelitate"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Comenzi} one {Comenzi ({count})} few {Comenzi ({count})} other {Comenzi ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Salvați modificările",
       "specialInstructions": "Instrucțiuni speciale",
       "instructionsPlaceholder": "ex.: fără ceapă",
-      "addToOrder": "Adăugați la comandă"
+      "addToOrder": "Adăugați la comandă",
+      "removeReward": "Eliminați {dish} gratuit? Clientul își primește recompensa înapoi.",
+      "removeRewardYes": "Eliminați",
+      "keep": "Păstrați"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "foarte diferită de celelalte piețe",
       "weatherTitle": "Vreme",
       "loadError": "Nu s-a putut încărca. Încercați din nou mai târziu."
+    },
+    "loyalty": {
+      "title": "Fidelitate",
+      "close": "Închideți",
+      "search": "Căutați nume, e-mail sau telefon",
+      "today": "Azi",
+      "ready": "Recompensă gata",
+      "all": "Toți",
+      "footer": "Nu găsiți pe cineva? Introduceți adresa de e-mail sau numărul de telefon complet.",
+      "progress": "{n} din {target}",
+      "readyBadge": "Recompensă gata",
+      "noneToday": "Încă niciun client cu card de fidelitate azi.",
+      "noneReady": "Nicio recompensă gata.",
+      "noneAll": "Încă niciun client cu card de fidelitate.",
+      "noMatch": "Nu a fost găsit nimeni.",
+      "more": "Se afișează cei mai noi 200. Căutați pentru a-i găsi pe ceilalți.",
+      "loading": "Se încarcă…",
+      "failed": "Nu s-a putut încărca. Încercați din nou.",
+      "retry": "Încercați din nou",
+      "back": "‹ Toți clienții",
+      "meta": "{contact} · {n, plural, one {# comandă} few {# comenzi} other {# de comenzi}}",
+      "onCard": "{n} din {target} pe acest card",
+      "rewardReady": "{reward} · gata · valabilă până la {date}",
+      "rewardReadyNoDate": "{reward} · gata",
+      "useNow": "Folosiți recompensa acum",
+      "addStamp": "+ Adăugați o ștampilă",
+      "removeStamp": "− Eliminați o ștampilă",
+      "confirmUse": "Folosiți {reward} acum?",
+      "confirmAdd": "Adăugați o ștampilă pe acest card?",
+      "confirmRemove": "Eliminați o ștampilă de pe acest card?",
+      "yes": "Da",
+      "cancel": "Anulați",
+      "actionFailed": "Nu a funcționat. Încercați din nou.",
+      "history": "Istoric",
+      "noHistory": "Încă nu există istoric.",
+      "hStamp": "Ștampilă · comanda #{order} · {market}",
+      "hStampNoMarket": "Ștampilă · comanda #{order}",
+      "hStampCancelled": "Ștampilă retrasă · comanda #{order} a fost anulată",
+      "hStampRefunded": "Ștampilă retrasă · comanda #{order} a fost rambursată",
+      "hEarned": "Recompensă câștigată · {reward}",
+      "hUsedOrder": "Recompensă folosită · {reward} · comanda #{order}",
+      "hUsedBy": "Recompensă folosită · {reward} · de {name}",
+      "hAdded": "Ștampilă adăugată · de {name}",
+      "hRemoved": "Ștampilă eliminată · de {name}",
+      "hPhoneOther": "Numărul de telefon este folosit și pe alt card",
+      "dashboardActor": "Panou de control",
+      "lineNew": "✓ Card de fidelitate nou · prima ștampilă la ridicare",
+      "lineFound": "✓ Card de fidelitate găsit · {n} din {target} · ștampila se adaugă la ridicare",
+      "lineReady": "✓ Card de fidelitate găsit · 🎁 recompensă gata: {reward}",
+      "lineAdded": "✓ Adăugat: {reward}",
+      "lineAlready": "✓ Card de fidelitate găsit · a primit deja o ștampilă pentru această vizită",
+      "useIt": "Folosiți-o",
+      "undo": "Anulați",
+      "openCustomer": "Deschideți cardul de fidelitate al acestui client"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Comanda dumneavoastră #{id} a fost actualizată"
     },
     "offlineRejectReason": "Food truck-ul a pierdut conexiunea la internet, așa că această comandă nu a putut fi confirmată.",
-    "loyaltyLine": "{reward} (recompensă de pe cardul de fidelitate)"
+    "loyaltyLine": "{dish} (recompensă de pe cardul de fidelitate)"
   },
   "eventCard": {
     "live": "În desfășurare",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Adăugați numele, numărul de telefon și adresa și verificați codul poștal.",
     "delivery_no_time": "Nu mai este nicio oră de livrare liberă la acest eveniment. Alegeți o oră.",
     "delivery_outside_address": "Această adresă este în afara zonei dumneavoastră de livrare. Bifați „Livrați oricum” pentru a prelua comanda.",
-    "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda."
+    "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda.",
+    "loyalty_reward_unavailable": "Această recompensă de fidelitate nu poate fi folosită pentru această comandă. Eliminați preparatul gratuit și încercați din nou."
   },
   "kitchenModals": {
     "close": "Închideți",
@@ -1691,7 +1756,8 @@
     "privacy": "Politica de confidențialitate",
     "terms": "Termeni",
     "signOut": "Deconectare",
-    "close": "Închideți"
+    "close": "Închideți",
+    "loyalty": "Fidelitate"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Produs indisponibil} not_collected {Comandă neridicată} wrong_or_missing_item {Produs greșit sau lipsă} quality_issue {Problemă de calitate} duplicate_payment {Plată duplicată} customer_cancelled {Anulată de client} other {Altul}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Card de fidelitate",
       "badge": "Pro și Nelimitat",
-      "subtitle": "O ștampilă pe vizită. Clienții le adună pe adresa lor de e-mail.",
+      "subtitle": "O ștampilă pe vizită. Clienții le adună cu adresa de e-mail sau cu numărul de telefon.",
       "switchLabel": "Activați sau dezactivați cardul de fidelitate",
       "locked": "Disponibil în planurile Pro și Nelimitat",
       "stampsLabel": "Ștampile pentru o recompensă",
@@ -4825,7 +4891,8 @@
         "paused": "Suspendat — alegeți din nou un cont",
         "nothing": "Nimic de trimis",
         "notTrading": "Fără activitate",
-        "waiting": "În așteptare — închideți {event} pentru a încheia această zi"
+        "waiting": "În așteptare — închideți {event} pentru a încheia această zi",
+        "sending": "Se trimite în curând"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Ecran pentru clienți"
       },
       "loyalty_stamp_cards": {
-        "name": "Carduri digitale de fidelitate cu ștampile"
+        "name": "Carduri digitale de fidelitate"
       },
       "delivery": {
         "name": "Comenzi cu livrare"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Răspunsuri automate la întrebările de pe WhatsApp despre meniu și program.",
       "messenger_instagram_replies": "La fel ca răspunsurile automate pe WhatsApp, pentru întrebările de pe Messenger și Instagram.",
       "sms_order_alerts": "Trimiteți automat un SMS clienților când comanda lor este gata.",
-      "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate cu ștampile — colectate și folosite automat.",
+      "loyalty_stamp_cards": "Recompensați clienții fideli cu carduri digitale de fidelitate — ștampilele se adună și recompensele se folosesc automat.",
       "delivery": "Livrează clienților din apropiere. Tu alegi distanța, taxa de livrare și comanda minimă."
     },
     "metaTitle": "Planuri și funcții comparate — HatchGrab {country}"

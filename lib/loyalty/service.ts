@@ -9,7 +9,10 @@
 //   openRewardsForItem               → how many unexpired earned rewards name a dish (the menu's delete block).
 //   readSettings / writeSettings     → a truck's settings, validated (lib/loyalty/model.ts nextSettings).
 // The email is never stored: it is normalised and hashed with the truck id (the same key reviews use), then thrown away.
-import { emailHash, heldElsewhere, isAvailable, nextSettings, normaliseEmail, progressOf, type LoyaltySettings, type Reward, type RewardTerms, type SettingsInput, type SettingsProblem } from './model'
+import { heldElsewhere, isAvailable, nextSettings, progressOf, type LoyaltySettings, type Reward, type RewardTerms, type SettingsInput, type SettingsProblem } from './model'
+import { hasKey, type CardKeys } from './keys'
+// loyalty-3 (26 December 2026, docs/loyalty-3-report.md): every lookup takes the card's KEYS (the email's and/or the phone's keyed
+// hashes, lib/loyalty/keys.ts) instead of an email: the card is the email's, else the phone's.
 
 export type RedeemResult = 'redeemed' | 'already_redeemed_here' | 'not_found' | 'already_redeemed' | 'voided' | 'expired' | 'wrong_order' | 'order_used' | 'claimed_elsewhere'
 export type ClaimResult = 'claimed' | 'not_found' | 'already_redeemed' | 'voided' | 'expired' | 'claimed_elsewhere'
@@ -17,7 +20,7 @@ export interface LoyaltyServiceStore {
   settings(truckId: string): Promise<LoyaltySettings | null>
   saveSettings(s: LoyaltySettings, updatedBy: string | null): Promise<void>
   menuItemBelongs(truckId: string, itemId: string): Promise<boolean>
-  card(truckId: string, customerKey: string): Promise<{ id: string; stamps: number; lifetimeStamps: number; target?: number | null } | null>
+  card(truckId: string, keys: CardKeys): Promise<{ id: string; stamps: number; lifetimeStamps: number; target?: number | null } | null>
   rewards(cardId: string): Promise<Reward[]>
   redeem(a: { rewardId: string; orderKey: string; nowIso: string; ref?: string | null }): Promise<RedeemResult>
   claim(a: { rewardId: string; ref: string; nowIso: string }): Promise<ClaimResult>
@@ -43,10 +46,9 @@ export function termsFor(r: Pick<Reward, 'terms'>, s: LoyaltySettings | null): R
 }
 
 /** The customer's card at this truck, or null: no usable email, loyalty not set up, or no card yet. */
-export async function getLoyaltyCard(store: LoyaltyServiceStore, truckId: string, email: string, now: Date = new Date()): Promise<LoyaltyCardView | null> {
-  const e = normaliseEmail(email)
-  if (!e) return null
-  const [settings, card] = await Promise.all([store.settings(truckId), store.card(truckId, emailHash(truckId, e))])
+export async function getLoyaltyCard(store: LoyaltyServiceStore, truckId: string, keys: CardKeys, now: Date = new Date()): Promise<LoyaltyCardView | null> {
+  if (!hasKey(keys)) return null
+  const [settings, card] = await Promise.all([store.settings(truckId), store.card(truckId, keys)])
   if (!settings || !card) return null
   const nowIso = now.toISOString()
   const rewards = (await store.rewards(card.id)).filter(r => isAvailable(r, nowIso)).sort((a, b) => a.earnedAt.localeCompare(b.earnedAt))
@@ -60,10 +62,9 @@ export interface ReadyReward { rewardId: string; terms: RewardTerms; expiresAt: 
  * null. Works whether the truck's switch is on or off, and on any plan: earned rewards can always be used (Dominic: switching off
  * or downgrading pauses earning only). `ref` is this checkout's claim reference (its own hold does not hide the reward).
  */
-export async function readyReward(store: LoyaltyServiceStore, truckId: string, email: string, now: Date = new Date(), ref: string | null = null): Promise<ReadyReward | null> {
-  const e = normaliseEmail(email)
-  if (!e) return null
-  const card = await store.card(truckId, emailHash(truckId, e))
+export async function readyReward(store: LoyaltyServiceStore, truckId: string, keys: CardKeys, now: Date = new Date(), ref: string | null = null): Promise<ReadyReward | null> {
+  if (!hasKey(keys)) return null
+  const card = await store.card(truckId, keys)
   if (!card) return null
   const nowIso = now.toISOString()
   const usable = (await store.rewards(card.id)).filter(r => isAvailable(r, nowIso) && !heldElsewhere(r, ref, nowIso))
@@ -91,11 +92,10 @@ export interface OrderCardView {
 
 /** The order confirmation's stamp card for the order's own address. Null when there is no address. A customer with no card yet sees
  *  an empty card (0 stamps). */
-export async function cardForOrder(store: LoyaltyServiceStore, args: { truckId: string; email: string | null; orderKey: string; visitKey: string | null; settings: LoyaltySettings; now?: Date }): Promise<OrderCardView | null> {
-  const e = normaliseEmail(args.email)
-  if (!e) return null
+export async function cardForOrder(store: LoyaltyServiceStore, args: { truckId: string; keys: CardKeys; orderKey: string; visitKey: string | null; settings: LoyaltySettings; now?: Date }): Promise<OrderCardView | null> {
+  if (!hasKey(args.keys)) return null
   const nowIso = (args.now ?? new Date()).toISOString()
-  const card = await store.card(args.truckId, emailHash(args.truckId, e))
+  const card = await store.card(args.truckId, args.keys)
   if (!card) {
     const p = progressOf(0, null, args.settings.stampsRequired)
     return { stamps: 0, target: p.target, left: p.target, alreadyThisVisit: false, stampedThisOrder: false, ready: null }

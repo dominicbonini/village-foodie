@@ -328,7 +328,8 @@
       "paused": "Pausiert — Konto erneut wählen",
       "nothing": "Nichts zu senden",
       "notTrading": "Kein Verkaufstag",
-      "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen"
+      "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen",
+      "sending": "Wird bald gesendet"
     }
   }
 }

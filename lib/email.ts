@@ -173,7 +173,7 @@ export interface EmailOrderItem {
   unit_price: number
   modifiers?: { name: string; price: number; allergens?: string[]; dietary?: string[] }[]
   specialInstructions?: string
-  /** loyalty-2: a stamp card reward line (at 0) — the customer's email names it "{dish} (stamp card reward)". */
+  /** loyalty-2: a loyalty reward line (at 0) — the customer’s email names it "{dish} (loyalty reward)" (loyalty-3 wording). */
   loyalty?: boolean
 }
 
@@ -402,7 +402,7 @@ export function formatConfirmationEmail(params: {
       : t('confirmation.subjectReceived', ids)
 
   // loyalty-2: a stamp card reward reads "{dish} (stamp card reward)" (at 0) — in both parts of this email.
-  params = { ...params, items: params.items.map(i => i.loyalty === true ? { ...i, name: t('loyaltyLine', { reward: i.name }) } : i) }
+  params = { ...params, items: params.items.map(i => i.loyalty === true ? { ...i, name: t('loyaltyLine', { dish: i.name }) } : i) }
   // Single-sourced line rendering (item + deal rows) — see renderOrderLinesHtml.
   const orderLinesHtml = renderOrderLinesHtml(params.items, params.deals, params.money)
 

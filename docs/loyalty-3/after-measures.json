@@ -1,0 +1,389 @@
+{
+ "390": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 43,
+   "tabOverflow": 58,
+   "firstCardTop": 368,
+   "loyaltyLink": "hidden"
+  },
+  "add-pickup-empty": null,
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358,
+    "room": 310,
+    "cut": []
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 441,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358,
+    "room": 310,
+    "cut": []
+   }
+  },
+  "add-delivery-empty": {
+   "phone": "sheet opens only with items"
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 397,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1024": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383,
+   "loyaltyLink": "shown"
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1280": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383,
+   "loyaltyLink": "shown"
+  },
+  "add-pickup-empty": {
+   "column": 141,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 328,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6": {
+   "column": 199,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 328,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 357,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 328,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1512": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383,
+   "loyaltyLink": "shown"
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398,
+    "room": 350,
+    "cut": []
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "ipad-l": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383,
+   "loyaltyLink": "shown"
+  },
+  "add-pickup-empty": {
+   "column": 141,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 286,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6": {
+   "column": 199,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 286,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 357,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 286,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "ipad-p": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383,
+   "loyaltyLink": "hidden"
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312,
+    "room": 264,
+    "cut": [
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312,
+    "room": 264,
+    "cut": [
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312,
+    "room": 264,
+    "cut": [
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ]
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ }
+}

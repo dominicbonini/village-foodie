@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# stempel} other {# stempels}} · nog {left} · Beloning: {reward}",
       "perVisit": "1 stempel per bezoek",
       "ready": "Je beloning staat klaar: {reward}",
-      "linked": "Je spaarkaart is gekoppeld aan je e-mailadres. Geen account nodig.",
+      "linked": "Je spaarkaart is gekoppeld aan je e-mailadres of telefoonnummer. Geen account nodig.",
       "boxTitle": "Je hebt een beloning: {reward}",
       "boxFrom": "Van je spaarkaart bij {truck}",
       "useIt": "Gebruiken",
       "soldOut": "{dish} is uitverkocht. Je beloning blijft bewaard voor de volgende keer.",
       "promoClash": "Beloningen kun je niet combineren met een kortingscode.",
-      "rewardLine": "{reward} (beloning van spaarkaart)",
+      "rewardLine": "{dish} (spaarbeloning)",
       "chooseDish": "Kies een gerecht naar keuze tot {price}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Nog te verdienen stempel",
       "remove": "Verwijderen",
       "addApple": "Voeg toe aan Apple Wallet",
-      "addGoogle": "Toevoegen aan Google Wallet"
-    }
+      "addGoogle": "Toevoegen aan Google Wallet",
+      "readyRow": "🎁 {reward} staat klaar",
+      "added": "✓ {reward} toegevoegd",
+      "undo": "Ongedaan maken",
+      "free": "Gratis",
+      "nextReward": "Volgende beloning: nog {n, plural, one {# stempel} other {# stempels}}"
+    },
+    "emailNoteLoyalty": "voor je bevestiging en spaarkaart"
   },
   "plansPdf": {
     "title": "Abonnementen en functies",
@@ -346,7 +352,8 @@
       "qrCode": "QR-code",
       "copied": "Gekopieerd",
       "orderLink": "Bestellink",
-      "kitchenScreen": "Keukenscherm"
+      "kitchenScreen": "Keukenscherm",
+      "loyalty": "Klantbinding"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Bestellingen} one {Bestellingen ({count})} other {Bestellingen ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Wijzigingen opslaan",
       "specialInstructions": "Speciale wensen",
       "instructionsPlaceholder": "bijv. geen ui",
-      "addToOrder": "Toevoegen aan bestelling"
+      "addToOrder": "Toevoegen aan bestelling",
+      "removeReward": "Gratis {dish} verwijderen? De klant krijgt de beloning terug.",
+      "removeRewardYes": "Verwijderen",
+      "keep": "Behouden"
     },
     "typePicker": {
       "standard": "Standaard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "heel anders dan je andere markten",
       "weatherTitle": "Weer",
       "loadError": "Kon dit niet laden. Probeer het later opnieuw."
+    },
+    "loyalty": {
+      "title": "Klantbinding",
+      "close": "Sluiten",
+      "search": "Zoek op naam, e-mail of telefoon",
+      "today": "Vandaag",
+      "ready": "Beloning klaar",
+      "all": "Alle",
+      "footer": "Kun je iemand niet vinden? Typ het volledige e-mailadres of telefoonnummer.",
+      "progress": "{n} van {target}",
+      "readyBadge": "Beloning klaar",
+      "noneToday": "Vandaag nog geen klanten met een spaarkaart.",
+      "noneReady": "Geen beloningen klaar.",
+      "noneAll": "Nog geen klanten met een spaarkaart.",
+      "noMatch": "Niemand gevonden.",
+      "more": "De nieuwste 200 worden getoond. Zoek om anderen te vinden.",
+      "loading": "Laden…",
+      "failed": "Laden mislukt. Probeer het opnieuw.",
+      "retry": "Opnieuw proberen",
+      "back": "‹ Alle klanten",
+      "meta": "{contact} · {n, plural, one {# bestelling} other {# bestellingen}}",
+      "onCard": "{n} van {target} op deze kaart",
+      "rewardReady": "{reward} · klaar · te gebruiken t/m {date}",
+      "rewardReadyNoDate": "{reward} · klaar",
+      "useNow": "Beloning nu gebruiken",
+      "addStamp": "+ Stempel toevoegen",
+      "removeStamp": "− Stempel verwijderen",
+      "confirmUse": "{reward} nu gebruiken?",
+      "confirmAdd": "Een stempel aan deze kaart toevoegen?",
+      "confirmRemove": "Een stempel van deze kaart verwijderen?",
+      "yes": "Ja",
+      "cancel": "Annuleren",
+      "actionFailed": "Dat lukte niet. Probeer het opnieuw.",
+      "history": "Geschiedenis",
+      "noHistory": "Nog geen geschiedenis.",
+      "hStamp": "Stempel · bestelling #{order} · {market}",
+      "hStampNoMarket": "Stempel · bestelling #{order}",
+      "hStampCancelled": "Stempel teruggenomen · bestelling #{order} is geannuleerd",
+      "hStampRefunded": "Stempel teruggenomen · bestelling #{order} is terugbetaald",
+      "hEarned": "Beloning verdiend · {reward}",
+      "hUsedOrder": "Beloning gebruikt · {reward} · bestelling #{order}",
+      "hUsedBy": "Beloning gebruikt · {reward} · door {name}",
+      "hAdded": "Stempel toegevoegd · door {name}",
+      "hRemoved": "Stempel verwijderd · door {name}",
+      "hPhoneOther": "Telefoonnummer wordt ook op een andere kaart gebruikt",
+      "dashboardActor": "Dashboard",
+      "lineNew": "✓ Nieuwe spaarkaart · eerste stempel bij afhalen",
+      "lineFound": "✓ Spaarkaart gevonden · {n} van {target} · stempel bij afhalen",
+      "lineReady": "✓ Spaarkaart gevonden · 🎁 {reward} klaar",
+      "lineAdded": "✓ {reward} toegevoegd",
+      "lineAlready": "✓ Spaarkaart gevonden · al een stempel voor dit bezoek",
+      "useIt": "Gebruiken",
+      "undo": "Ongedaan maken",
+      "openCustomer": "Spaarkaart van deze klant openen"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Je bestelling #{id} is gewijzigd"
     },
     "offlineRejectReason": "De foodtruck had geen internetverbinding, dus deze bestelling kon niet worden bevestigd.",
-    "loyaltyLine": "{reward} (beloning van spaarkaart)"
+    "loyaltyLine": "{dish} (spaarbeloning)"
   },
   "eventCard": {
     "live": "Live",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Vul naam, telefoonnummer en adres in en controleer de postcode.",
     "delivery_no_time": "Er is geen bezorgtijd meer vrij bij dit evenement. Kies een tijd.",
     "delivery_outside_address": "Dit adres ligt buiten je bezorggebied. Vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
-    "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen."
+    "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
+    "loyalty_reward_unavailable": "Deze spaarbeloning kan niet bij deze bestelling worden gebruikt. Verwijder het gratis gerecht en probeer het opnieuw."
   },
   "kitchenModals": {
     "close": "Sluiten",
@@ -1691,7 +1756,8 @@
     "privacy": "Privacybeleid",
     "terms": "Voorwaarden",
     "signOut": "Uitloggen",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "loyalty": "Klantbinding"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item niet beschikbaar} not_collected {Bestelling niet afgehaald} wrong_or_missing_item {Verkeerd of ontbrekend item} quality_issue {Kwaliteitsprobleem} duplicate_payment {Dubbele betaling} customer_cancelled {Geannuleerd door klant} other {Anders}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Spaarkaart",
       "badge": "Pro en Onbeperkt",
-      "subtitle": "Eén stempel per bezoek. Klanten sparen ze met hun e-mailadres.",
+      "subtitle": "Eén stempel per bezoek. Klanten sparen ze met hun e-mailadres of telefoonnummer.",
       "switchLabel": "Spaarkaart aan of uit",
       "locked": "Beschikbaar bij Pro en Onbeperkt",
       "stampsLabel": "Stempels voor een beloning",
@@ -4825,7 +4891,8 @@
         "paused": "Gepauzeerd — kies opnieuw een rekening",
         "nothing": "Niets te versturen",
         "notTrading": "Geen verkoopdag",
-        "waiting": "Wacht — sluit {event} om deze dag af te ronden"
+        "waiting": "Wacht — sluit {event} om deze dag af te ronden",
+        "sending": "Wordt binnenkort verstuurd"
       }
     }
   },
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatische antwoorden op WhatsApp-vragen over je menukaart en planning.",
       "messenger_instagram_replies": "Net als de automatische antwoorden via WhatsApp, maar voor vragen via Messenger en Instagram.",
       "sms_order_alerts": "Stuur klanten automatisch een sms als hun bestelling klaar is.",
-      "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — stempels sparen en inwisselen gaat automatisch.",
+      "loyalty_stamp_cards": "Beloon vaste klanten met digitale spaarkaarten — spaarstempels verzamelen en beloningen inwisselen gaat automatisch.",
       "delivery": "Bezorg bij klanten in de buurt. Jij kiest de afstand, de bezorgkosten en de minimale bestelling."
     },
     "metaTitle": "Abonnementen & functies vergeleken — HatchGrab {country}"

@@ -82,5 +82,6 @@
   "delivery_details": "Shtoni emrin, numrin e telefonit dhe adresën, dhe kontrolloni kodin postar.",
   "delivery_no_time": "Në këtë event nuk ka mbetur më orë dorëzimi. Zgjidhni një orë.",
   "delivery_outside_address": "Kjo adresë është jashtë zonës suaj të dorëzimit. Shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
-  "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë."
+  "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
+  "loyalty_reward_unavailable": "Ky shpërblim besnikërie nuk mund të përdoret në këtë porosi. Hiqni pjatën falas dhe provoni sërish."
 }

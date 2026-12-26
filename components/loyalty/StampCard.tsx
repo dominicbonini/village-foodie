@@ -6,6 +6,7 @@
 // so one image serves both colours.
 import type { ReactNode } from 'react'
 import { iconDataUrl, type StampIcon } from '@/lib/loyalty/icons'
+import { stampRowSizes } from '@/lib/loyalty/rows'
 
 export type StampLook = { kind: 'logo'; url: string } | { kind: 'icon'; icon: StampIcon }
 
@@ -24,20 +25,31 @@ export function StampMark({ look, colour, size, opacity = 1 }: { look: StampLook
 }
 
 export function StampCircles({ look, target, filled, earnedLabel, emptyLabel }: { look: StampLook; target: number; filled: number; earnedLabel: string; emptyLabel: string }) {
-  const n = Math.max(1, Math.min(20, target))
+  // loyalty-3: rows of up to 4 (5 for 10, 15 or 20), spread evenly — lib/loyalty/rows.ts, the same as the Wallet strip
+  const sizes = stampRowSizes(target)
+  const n = sizes.reduce((a, b) => a + b, 0)
+  const starts = sizes.map((_, r) => sizes.slice(0, r).reduce((a, b) => a + b, 0))
   return (
-    <ul className="flex flex-wrap gap-2" data-stamp-circles="" data-filled={Math.min(filled, n)} data-target={n}>
-      {Array.from({ length: n }, (_, i) => {
-        const on = i < filled
+    <div className="space-y-2" data-stamp-circles="" data-filled={Math.min(filled, n)} data-target={n} data-rows={sizes.join('+')}>
+      {sizes.map((size, r) => {
+        const start = starts[r]
         return (
-          <li key={i} aria-label={on ? earnedLabel : emptyLabel} data-stamp={on ? 'earned' : 'empty'}
-            className="flex items-center justify-center rounded-full"
-            style={{ width: 34, height: 34, background: on ? '#fff' : 'transparent', border: on ? '2px solid #fff' : '2px dashed rgba(255,255,255,0.55)' }}>
-            <StampMark look={look} colour={on ? '#000' : '#fff'} opacity={on ? 1 : 0.28} size={20} />
-          </li>
+          <ul key={r} className="flex gap-2" data-stamp-row={r}>
+            {Array.from({ length: size }, (_, j) => {
+              const i = start + j
+              const on = i < filled
+              return (
+                <li key={i} aria-label={on ? earnedLabel : emptyLabel} data-stamp={on ? 'earned' : 'empty'}
+                  className="flex items-center justify-center rounded-full"
+                  style={{ width: 34, height: 34, background: on ? '#fff' : 'transparent', border: on ? '2px solid #fff' : '2px dashed rgba(255,255,255,0.55)' }}>
+                  <StampMark look={look} colour={on ? '#000' : '#fff'} opacity={on ? 1 : 0.28} size={20} />
+                </li>
+              )
+            })}
+          </ul>
         )
       })}
-    </ul>
+    </div>
   )
 }
 

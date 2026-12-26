@@ -328,7 +328,8 @@
       "paused": "Toʻxtatildi — hisobni qayta tanlang",
       "nothing": "Yuboriladigan narsa yoʻq",
       "notTrading": "Savdo boʻlmagan",
-      "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping"
+      "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping",
+      "sending": "Tez orada yuboriladi"
     }
   }
 }

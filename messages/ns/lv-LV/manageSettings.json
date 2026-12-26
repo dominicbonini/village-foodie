@@ -291,10 +291,10 @@
     "saveFailed": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
   },
   "loyalty": {
-    "title": "Zīmogu karte",
+    "title": "Lojalitātes karte",
     "badge": "Pro un Neierobežots",
-    "subtitle": "Viens zīmogs par apmeklējumu. Klienti tos krāj ar savu e-pastu.",
-    "switchLabel": "Zīmogu karte ieslēgta vai izslēgta",
+    "subtitle": "Viens zīmogs par apmeklējumu. Klienti tos krāj ar savu e-pastu vai tālruņa numuru.",
+    "switchLabel": "Lojalitātes karte ieslēgta vai izslēgta",
     "locked": "Pieejams plānos “Pro” un “Neierobežots”",
     "stampsLabel": "Zīmogi līdz balvai",
     "stampsHelp": "Ja to mainīsiet, klientiem, kas jau sākuši krāt, saglabāsies viņu pašreizējais mērķis.",
@@ -331,15 +331,15 @@
     "logoFallback": "Jūsu logotips tik mazā izmērā neizskatās labi, tāpēc izmantojām ikonu. Varat to nomainīt.",
     "previewTitle": "Ko redz klienti",
     "previewNote": "Zīmogi tiek skaitīti no dienas, kad to ieslēdzat. Atcelti vai atmaksāti pasūtījumi netiek skaitīti. Izslēdzot jauni zīmogi vairs netiek piešķirti; jau iegūtās balvas joprojām var izmantot.",
-    "needReward": "Pirms zīmogu kartes ieslēgšanas izvēlieties balvu.",
-    "saved": "Zīmogu karte saglabāta",
-    "previewCardTitle": "Zīmogu karte — {truck}",
+    "needReward": "Pirms lojalitātes kartes ieslēgšanas izvēlieties balvu.",
+    "saved": "Lojalitātes karte saglabāta",
+    "previewCardTitle": "Lojalitātes karte — {truck}",
     "previewFree": "Vēl {left}, un {dish} bez maksas",
     "previewMoney": "Vēl {left} līdz {amount} atlaidei",
     "previewOther": "Vēl {left} · Balva: {reward}",
     "stampAlt": "Zīmogs",
     "stampEmptyAlt": "Vēl nesaņemts zīmogs",
-    "saveFailed": "Zīmogu karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+    "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
   },
   "accounting": {
     "title": "Grāmatvedība",

@@ -176,8 +176,11 @@ import '@/lib/i18n/catalog/offlineProtection'
 import '@/lib/i18n/catalog/serviceSettings'
 // delivery-1: the Settings tab's per-event Delivery card
 import '@/lib/i18n/catalog/delivery'
+// loyalty-3: the LOYALTY badge on a reward line in Edit
+import '@/lib/i18n/catalog/orderCard'
 import { forgetRetiredDemoFlags } from '@/lib/demo-board-build'   // demo-2: clears the retired welcome / baseline names
 import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time
+import { LoyaltyPanel, type LoyaltyTarget } from '@/components/dashboard/LoyaltyPanel'   // loyalty-3
 import { loginHrefBackHere } from '@/lib/auth/login-href'   // dashboard-auth-2: "Access denied" → sign in, then back here
 
 /** The ONLY list of valid ?tab= values, shared by the tab bar and the URL validator — so a tab cannot be
@@ -348,6 +351,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   // Language Phase 1b: every word on this screen is a message in `dashboard` (messages/en-GB.json).
   const tDash=useT('dashboard')
   const tDeals=useT('deals')   // deals-1
+  const tCard=useT('orderCard')   // loyalty-3: the LOYALTY badge on a reward line in Edit
   const tKm=useT('kitchenModals')   // events-create-2: the create sheet's words live with the other event questions
   const tForgotGate=useT('auth.forgot')   // app-fixes-2: the Access denied screen's "Back to log in"
   // languages-1: the private-event words in the truck's language (they were lib/private-events/copy.ts's en-GB exports).
@@ -976,6 +980,12 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
   const[editServerCatConfigs,setEditServerCatConfigs]=useState<Record<string,{secs:number;batch:number}>>({})
   const[editSlotsLoading,setEditSlotsLoading]=useState(false)
   const[editItems,setEditItems]=useState<BasketItem[]>([])
+  const[editRewardConfirm,setEditRewardConfirm]=useState(false)   // loyalty-3: "Remove the free {dish}?" asked once
+  // loyalty-3: the Loyalty panel (components/dashboard/LoyaltyPanel.tsx) — open, and for whom (null = the list)
+  const[loyaltyOpen,setLoyaltyOpen]=useState(false)
+  const[loyaltyTarget,setLoyaltyTarget]=useState<LoyaltyTarget>(null)
+  const openLoyalty=useCallback((tg:LoyaltyTarget)=>{setLoyaltyTarget(tg);setLoyaltyOpen(true)},[])
+  const loyaltyPanelOn=!!truck?.loyalty_panel?.on
   const[editSlot,setEditSlot]=useState('')
   const[editNotes,setEditNotes]=useState('')
   // Customer contact — all OPTIONAL; never gate Save (Save gates only on isOrderNonEmpty).
@@ -2814,7 +2824,8 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
     setEditingOrder(order)
     setEditReprice(null)
     setEditSlots([]); setEditCapacityInputs(null); setEditServerCatConfigs({}); fetchEditSlots(order)
-    setEditItems(order.items.map(i=>({...i,cartKey:makeCartKey(i.name,i.modifiers||[],i.specialInstructions)})))
+    setEditItems(order.items.map(i=>({...i,cartKey:(i as {loyalty?:boolean}).loyalty===true?`loyalty:${i.name}`:makeCartKey(i.name,i.modifiers||[],i.specialInstructions)})))   // loyalty-3: the reward line keeps its own key
+    setEditRewardConfirm(false)
     setEditDeals((order.deals||[]).map(d=>({name:d.name,slots:d.slots,slotModifiers:d.slotModifiers||{},slotNotes:d.slotNotes||{},isNew:false})))
     setEditSlot(order.slot||'')
     setEditNotes(order.notes||'')
@@ -4385,10 +4396,13 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
           onCopyOrderLink={handleCopyOrderLink}
           onShowQR={handleShowQR}
           onOpenKDS={handleOpenKDS}
+          onOpenLoyalty={loyaltyPanelOn?()=>openLoyalty(null):undefined}
         />
         </span>}
       </AppHeader>
       )}
+      {loyaltyPanelOn&&!isDemo&&<LoyaltyPanel token={token} pin={pin} open={loyaltyOpen} target={loyaltyTarget} onClose={()=>setLoyaltyOpen(false)}
+        locale={truck?.time?.locale??'en-GB'} timeZone={truck?.time?.timeZone??'Europe/London'} />}
 
       {/* Tabs — bg-slate-900 must match HEADER_BG in lib/brand.ts.
           Non-scrolling `shrink-0` flex child of the h-dvh app-shell → stays locked on every tab/browser
@@ -4434,6 +4448,11 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 {isDemo&&<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>}
                 {tDash('header.qrCode')}
               </button>
+              {/* loyalty-3: the Loyalty panel — from 1024px up (laptop, iPad landscape); below that it's in the ? menu, because at iPad
+                  portrait the row has no room for a fourth link (Step 0, docs/loyalty-3-report.md). Pro / Unlimited with loyalty on only. */}
+              {loyaltyPanelOn&&!isDemo&&<button onClick={()=>openLoyalty(null)} className="hidden lg:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap" data-loyalty-link="">
+                {tDash('header.loyalty')}
+              </button>}
               {!inWalk&&<button onClick={handleOpenKDS} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap">
                 {tDash('header.kitchenScreen')}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -5251,6 +5270,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
             createEvent={createEventAction}
             isOffline={isOffline}
             buzzerCount={vanBuzzerCount}
+            onOpenLoyalty={loyaltyPanelOn&&!isDemo?openLoyalty:undefined}
             onSaveBuzzer={async(orderKey,buzzerNumber)=>{await saveBuzzer(orderKey,buzzerNumber)}}
             buzzerPromptEnabled={effectiveBuzzerPrompt}
             vanTakesCash={vanTakesCash}
@@ -6834,7 +6854,28 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
             {(editItems.length>0||(editingOrder.deals&&editingOrder.deals.length>0))&&(
               <div className="bg-slate-50 rounded-xl p-3 mb-4 space-y-2">
                 <p className="text-xs font-black text-slate-500 uppercase tracking-wide">{tDash('edit.order')}</p>
-                {editItems.map(item=>(
+                {editItems.map(item=>item.loyalty===true?(
+                  /* loyalty-3 (the loyalty-2 review): the reward line — LOYALTY badge, no price change, no +; − asks first and gives the
+                     customer their reward back when the edit is saved. */
+                  <div key={item.cartKey||item.name} data-edit-reward-line="">
+                    <div className="flex items-center gap-2">
+                      <span className="flex-1 min-w-0 text-sm font-bold text-slate-900 truncate">{item.name} <span className="ml-1 align-middle text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span></span>
+                      <div className="flex items-center gap-1">
+                        <button onClick={()=>setEditRewardConfirm(true)} className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm" data-edit-reward-remove="">−</button>
+                        <span className="w-4 text-center font-black text-sm">{item.quantity}</span>
+                        <span className="w-6 h-6" aria-hidden />
+                      </div>
+                      <span className="text-slate-500 text-xs w-12 text-right">{amountFor(editingOrder)(0)}</span>
+                    </div>
+                    {editRewardConfirm&&(
+                      <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-2 py-1.5" data-edit-reward-confirm="">
+                        <p className="flex-1 text-xs text-slate-700">{tDash('edit.removeReward',{dish:item.name})}</p>
+                        <button onClick={()=>{setEditItems(prev=>prev.filter(i=>i.cartKey!==item.cartKey));setEditRewardConfirm(false)}} className="text-xs font-bold text-red-600 px-2 py-1">{tDash('edit.removeRewardYes')}</button>
+                        <button onClick={()=>setEditRewardConfirm(false)} className="text-xs font-semibold text-slate-600 px-2 py-1">{tDash('edit.keep')}</button>
+                      </div>
+                    )}
+                  </div>
+                ):(
                   <div key={item.cartKey||item.name}>
                     <div className="flex items-center gap-2">
                       <span className="flex-1 text-sm font-bold text-slate-900 truncate">{item.name}</span>

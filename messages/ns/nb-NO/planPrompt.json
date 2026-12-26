@@ -123,7 +123,7 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "Stempelkort",
+      "name": "Lojalitetskort",
       "many": "yes"
     }
   }

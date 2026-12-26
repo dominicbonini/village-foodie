@@ -171,7 +171,7 @@
   "kitchenHeading": "مسببات الحساسية المستخدمة في هذا المطبخ",
   "kitchenNote": "يعرض كل صنف مسببات الحساسية الموجودة في وصفته. لا يمكننا ضمان خلو أي صنف من آثارها.",
   "loyalty": {
-    "cardTitle": "بطاقة الأختام من {truck}",
+    "cardTitle": "بطاقة الولاء من {truck}",
     "willEarn": "ستحصل على ختم واحد عند استلام هذا الطلب.",
     "alreadyEarned": "حصلت بالفعل على ختم عن هذه الزيارة.",
     "progressFree": "{n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}} · بقي {left} للحصول على صنف مجاني: {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}} · بقي {left} · المكافأة: {reward}",
     "perVisit": "ختم واحد لكل زيارة",
     "ready": "مكافأتك جاهزة: {reward}",
-    "linked": "بطاقة الأختام مرتبطة ببريدك الإلكتروني. لا حاجة إلى حساب.",
+    "linked": "بطاقة الولاء مرتبطة ببريدك الإلكتروني أو رقم هاتفك. لا حاجة إلى حساب.",
     "boxTitle": "لديك مكافأة: {reward}",
-    "boxFrom": "من بطاقة الأختام لدى {truck}",
+    "boxFrom": "من بطاقة الولاء لدى {truck}",
     "useIt": "استخدمها",
     "soldOut": "نفدت كمية {dish}. مكافأتك محفوظة للمرة القادمة.",
     "promoClash": "لا يمكن استخدام المكافآت مع رمز ترويجي.",
-    "rewardLine": "{reward} (مكافأة بطاقة الأختام)",
+    "rewardLine": "{dish} (مكافأة ولاء)",
     "chooseDish": "اختر أي صنف حتى {price}",
     "stampAlt": "ختم",
     "stampEmptyAlt": "ختم متبقٍّ",
     "remove": "إزالة",
     "addApple": "إضافة إلى Apple Wallet",
-    "addGoogle": "إضافة إلى Google Wallet"
-  }
+    "addGoogle": "إضافة إلى Google Wallet",
+    "readyRow": "🎁 {reward} جاهزة",
+    "added": "✓ تمت إضافة {reward}",
+    "undo": "تراجع",
+    "free": "مجانًا",
+    "nextReward": "المكافأة التالية: بقي {n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}}"
+  },
+  "emailNoteLoyalty": "لتأكيد طلبك وبطاقة الولاء"
 }

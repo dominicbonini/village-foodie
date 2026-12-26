@@ -291,10 +291,10 @@
     "saveFailed": "Gagal menyimpan. Silakan coba lagi."
   },
   "loyalty": {
-    "title": "Kartu stempel",
+    "title": "Kartu loyalitas",
     "badge": "Pro dan Tanpa batas",
-    "subtitle": "Satu stempel per kunjungan. Pelanggan mengumpulkannya dengan email mereka.",
-    "switchLabel": "Kartu stempel aktif atau nonaktif",
+    "subtitle": "Satu stempel per kunjungan. Pelanggan mengumpulkannya dengan email atau nomor telepon mereka.",
+    "switchLabel": "Kartu loyalitas aktif atau nonaktif",
     "locked": "Tersedia di paket Pro dan Tanpa batas",
     "stampsLabel": "Stempel untuk satu hadiah",
     "stampsHelp": "Jika Anda mengubah ini, pelanggan yang sedang mengumpulkan tetap memakai target lama mereka.",
@@ -331,15 +331,15 @@
     "logoFallback": "Logo Anda kurang jelas di ukuran sekecil ini, jadi kami memakai ikon. Anda bisa menggantinya.",
     "previewTitle": "Yang dilihat pelanggan",
     "previewNote": "Stempel dihitung sejak hari Anda mengaktifkannya. Pesanan yang dibatalkan atau dananya dikembalikan tidak dihitung. Menonaktifkannya menghentikan stempel baru; hadiah yang sudah didapat tetap bisa digunakan.",
-    "needReward": "Pilih hadiah sebelum mengaktifkan kartu stempel.",
-    "saved": "Kartu stempel disimpan",
-    "previewCardTitle": "Kartu stempel {truck}",
+    "needReward": "Pilih hadiah sebelum mengaktifkan kartu loyalitas.",
+    "saved": "Kartu loyalitas disimpan",
+    "previewCardTitle": "Kartu loyalitas {truck}",
     "previewFree": "{left} lagi untuk {dish} gratis",
     "previewMoney": "{left} lagi untuk potongan {amount}",
     "previewOther": "{left} lagi · Hadiah: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Stempel kosong",
-    "saveFailed": "Kartu stempel tidak bisa disimpan. Silakan coba lagi."
+    "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi."
   },
   "accounting": {
     "title": "Akuntansi",

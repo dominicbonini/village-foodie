@@ -171,7 +171,7 @@
   "kitchenHeading": "Šioje virtuvėje naudojami alergenai",
   "kitchenNote": "Prie kiekvieno patiekalo nurodyti jo recepto alergenai. Negalime garantuoti, kad patiekaluose nėra alergenų pėdsakų.",
   "loyalty": {
-    "cardTitle": "Antspaudų kortelė — {truck}",
+    "cardTitle": "Lojalumo kortelė — {truck}",
     "willEarn": "Atsiėmę šį užsakymą gausite 1 antspaudą.",
     "alreadyEarned": "Už šį apsilankymą antspaudą jau gavote.",
     "progressFree": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} ir {dish} nemokamai",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} · Dovana: {reward}",
     "perVisit": "1 antspaudas už apsilankymą",
     "ready": "Jūsų dovana paruošta: {reward}",
-    "linked": "Jūsų antspaudų kortelė susieta su jūsų el. paštu. Paskyros nereikia.",
+    "linked": "Jūsų lojalumo kortelė susieta su jūsų el. paštu arba telefono numeriu. Paskyros nereikia.",
     "boxTitle": "Turite dovaną: {reward}",
-    "boxFrom": "Iš jūsų antspaudų kortelės — {truck}",
+    "boxFrom": "Iš jūsų lojalumo kortelės — {truck}",
     "useIt": "Panaudoti",
     "soldOut": "{dish} išparduota. Jūsų dovana išsaugota kitam kartui.",
     "promoClash": "Dovanų negalima naudoti kartu su nuolaidos kodu.",
-    "rewardLine": "{reward} (antspaudų kortelės dovana)",
+    "rewardLine": "{dish} (lojalumo dovana)",
     "chooseDish": "Pasirinkite bet kurį patiekalą iki {price}",
     "stampAlt": "Antspaudas",
     "stampEmptyAlt": "Dar negautas antspaudas",
     "remove": "Pašalinti",
     "addApple": "Pridėti prie Apple Wallet",
-    "addGoogle": "Pridėti prie Google Wallet"
-  }
+    "addGoogle": "Pridėti prie Google Wallet",
+    "readyRow": "🎁 Paruošta: {reward}",
+    "added": "✓ Pridėta: {reward}",
+    "undo": "Anuliuoti",
+    "free": "Nemokamai",
+    "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}"
+  },
+  "emailNoteLoyalty": "patvirtinimui ir lojalumo kortelei"
 }

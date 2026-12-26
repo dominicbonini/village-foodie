@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, other {已集 # 點}} · 再集 {left} 點 · 獎勵：{reward}",
       "perVisit": "每次消費集 1 點",
       "ready": "你的獎勵已可兌換：{reward}",
-      "linked": "你的集點卡已綁定你的電子郵件，不需註冊帳號。",
+      "linked": "你的集點卡已綁定你的電子郵件或手機號碼，不需註冊帳號。",
       "boxTitle": "你有一項獎勵：{reward}",
       "boxFrom": "來自你的 {truck} 集點卡",
       "useIt": "使用",
       "soldOut": "{dish} 已售完，你的獎勵會保留到下次使用。",
       "promoClash": "獎勵無法與優惠碼同時使用。",
-      "rewardLine": "{reward}（集點卡獎勵）",
+      "rewardLine": "{dish}（集點獎勵）",
       "chooseDish": "可選擇 {price} 以內的任一餐點",
       "stampAlt": "已集點",
       "stampEmptyAlt": "未集點",
       "remove": "移除",
       "addApple": "加入 Apple Wallet",
-      "addGoogle": "新增至 Google Wallet"
-    }
+      "addGoogle": "新增至 Google Wallet",
+      "readyRow": "🎁 {reward} 已可兌換",
+      "added": "✓ 已加入 {reward}",
+      "undo": "復原",
+      "free": "免費",
+      "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵"
+    },
+    "emailNoteLoyalty": "用於確認信與集點卡"
   },
   "plansPdf": {
     "title": "方案與功能",
@@ -346,7 +352,8 @@
       "qrCode": "QR code",
       "copied": "已複製",
       "orderLink": "點餐連結",
-      "kitchenScreen": "廚房顯示系統"
+      "kitchenScreen": "廚房顯示系統",
+      "loyalty": "集點"
     },
     "tabs": {
       "orders": "{n, plural, =0 {訂單} other {訂單（{count}）}}",
@@ -558,7 +565,10 @@
       "save": "儲存變更",
       "specialInstructions": "備註",
       "instructionsPlaceholder": "例如：不要洋蔥",
-      "addToOrder": "加入訂單"
+      "addToOrder": "加入訂單",
+      "removeReward": "要移除免費的 {dish} 嗎？顧客的獎勵會退回。",
+      "removeRewardYes": "移除",
+      "keep": "保留"
     },
     "typePicker": {
       "standard": "標準",
@@ -616,6 +626,60 @@
       "reasonOutlier": "與你的其他市集差異很大",
       "weatherTitle": "天氣",
       "loadError": "無法載入，請稍後再試。"
+    },
+    "loyalty": {
+      "title": "集點",
+      "close": "關閉",
+      "search": "搜尋姓名、電子郵件或電話",
+      "today": "今天",
+      "ready": "可兌換",
+      "all": "全部",
+      "footer": "找不到人？請輸入完整的電子郵件或電話號碼。",
+      "progress": "{n}/{target}",
+      "readyBadge": "可兌換",
+      "noneToday": "今天還沒有集點顧客。",
+      "noneReady": "目前沒有可兌換的獎勵。",
+      "noneAll": "還沒有集點顧客。",
+      "noMatch": "找不到符合的顧客。",
+      "more": "僅顯示最新的 200 位。請用搜尋尋找其他顧客。",
+      "loading": "載入中…",
+      "failed": "無法載入，請再試一次。",
+      "retry": "再試一次",
+      "back": "‹ 所有顧客",
+      "meta": "{contact} · {n, plural, other {# 筆訂單}}",
+      "onCard": "這張卡已集 {n}/{target} 點",
+      "rewardReady": "{reward} · 可兌換 · 請於 {date} 前使用",
+      "rewardReadyNoDate": "{reward} · 可兌換",
+      "useNow": "立即使用獎勵",
+      "addStamp": "+ 加一點",
+      "removeStamp": "− 扣一點",
+      "confirmUse": "要現在使用 {reward} 嗎？",
+      "confirmAdd": "要在這張卡加一點嗎？",
+      "confirmRemove": "要從這張卡扣一點嗎？",
+      "yes": "是",
+      "cancel": "取消",
+      "actionFailed": "操作失敗，請再試一次。",
+      "history": "紀錄",
+      "noHistory": "還沒有紀錄。",
+      "hStamp": "集點 · 訂單 #{order} · {market}",
+      "hStampNoMarket": "集點 · 訂單 #{order}",
+      "hStampCancelled": "點數已收回 · 訂單 #{order} 已取消",
+      "hStampRefunded": "點數已收回 · 訂單 #{order} 已退款",
+      "hEarned": "獲得獎勵 · {reward}",
+      "hUsedOrder": "已使用獎勵 · {reward} · 訂單 #{order}",
+      "hUsedBy": "已使用獎勵 · {reward} · 由 {name} 操作",
+      "hAdded": "已加一點 · 由 {name} 操作",
+      "hRemoved": "已扣一點 · 由 {name} 操作",
+      "hPhoneOther": "這個電話號碼也用於另一張卡",
+      "dashboardActor": "控制台",
+      "lineNew": "✓ 新集點卡 · 取餐時集第一點",
+      "lineFound": "✓ 找到集點卡 · {n}/{target} · 取餐時集點",
+      "lineReady": "✓ 找到集點卡 · 🎁 {reward} 已可兌換",
+      "lineAdded": "✓ 已加入 {reward}",
+      "lineAlready": "✓ 找到集點卡 · 這次消費已集過點",
+      "useIt": "使用",
+      "undo": "復原",
+      "openCustomer": "開啟這位顧客的集點卡"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
     "offlineRejectReason": "車輛的網路連線中斷，因此無法確認這筆訂單。",
-    "loyaltyLine": "{reward}（集點卡獎勵）"
+    "loyaltyLine": "{dish}（集點獎勵）"
   },
   "eventCard": {
     "live": "營業中",
@@ -1111,7 +1175,8 @@
     "delivery_details": "請填寫姓名、電話號碼和地址，並檢查郵遞區號。",
     "delivery_no_time": "這場活動已沒有可選的外送時間，請選擇時間。",
     "delivery_outside_address": "這個地址超出你的外送範圍。如要接單，請勾選「仍要外送」。",
-    "delivery_address_not_found": "找不到地址。請檢查，或勾選「仍要外送」來接單。"
+    "delivery_address_not_found": "找不到地址。請檢查，或勾選「仍要外送」來接單。",
+    "loyalty_reward_unavailable": "這個集點獎勵無法用於這筆訂單。請移除免費品項後再試一次。"
   },
   "kitchenModals": {
     "close": "關閉",
@@ -1691,7 +1756,8 @@
     "privacy": "隱私權政策",
     "terms": "服務條款",
     "signOut": "登出",
-    "close": "關閉"
+    "close": "關閉",
+    "loyalty": "集點"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {品項無法供應} not_collected {訂單未取餐} wrong_or_missing_item {品項錯誤或遺漏} quality_issue {品質問題} duplicate_payment {重複付款} customer_cancelled {顧客取消} other {其他}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "集點卡",
       "badge": "Pro 與無限制",
-      "subtitle": "每次消費集一點。顧客用自己的電子郵件累積點數。",
+      "subtitle": "每次消費集一點。顧客用自己的電子郵件或手機號碼累積點數。",
       "switchLabel": "開啟或關閉集點卡",
       "locked": "Pro 與無限制方案提供",
       "stampsLabel": "兌換獎勵所需點數",
@@ -4825,7 +4891,8 @@
         "paused": "已暫停 — 請重新選擇帳戶",
         "nothing": "沒有需要傳送的資料",
         "notTrading": "未營業",
-        "waiting": "等待中 — 請關閉 {event} 以完成這一天"
+        "waiting": "等待中 — 請關閉 {event} 以完成這一天",
+        "sending": "即將傳送"
       }
     }
   },
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "以 WhatsApp 自動回覆關於菜單和行程的詢問。",
       "messenger_instagram_replies": "和 WhatsApp 自動回覆一樣，但用於 Messenger 與 Instagram 的詢問。",
       "sms_order_alerts": "訂單完成時，自動傳簡訊通知顧客。",
-      "loyalty_stamp_cards": "用數位集點卡回饋回頭客——集點與兌換都自動完成。",
+      "loyalty_stamp_cards": "用數位集點卡回饋回頭客——集點與兌換獎勵都自動完成。",
       "delivery": "為附近的顧客外送。外送距離、外送費和最低消費都由你決定。"
     },
     "metaTitle": "方案與功能比較 — HatchGrab {country}"

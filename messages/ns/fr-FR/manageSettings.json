@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Carte de fidélité",
     "badge": "Pro et Illimité",
-    "subtitle": "Un tampon par visite. Les clients les cumulent avec leur e-mail.",
+    "subtitle": "Un tampon par visite. Les clients les cumulent avec leur e-mail ou leur numéro de téléphone.",
     "switchLabel": "Activer ou désactiver la carte de fidélité",
     "locked": "Disponible avec Pro et Illimité",
     "stampsLabel": "Tampons pour une récompense",

@@ -328,7 +328,8 @@
       "paused": "Duraklatıldı — hesabı yeniden seçin",
       "nothing": "Gönderilecek bir şey yok",
       "notTrading": "Satış yapılmadı",
-      "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın"
+      "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın",
+      "sending": "Yakında gönderilecek"
     }
   }
 }

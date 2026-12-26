@@ -291,10 +291,10 @@
     "saveFailed": "Kunne ikke gemme. Prøv igen."
   },
   "loyalty": {
-    "title": "Stempelkort",
+    "title": "Loyalitetskort",
     "badge": "Pro og Ubegrænset",
-    "subtitle": "Ét stempel pr. besøg. Kunderne samler dem med deres e-mail.",
-    "switchLabel": "Stempelkort til eller fra",
+    "subtitle": "Ét stempel pr. besøg. Kunderne samler dem med deres e-mail eller telefonnummer.",
+    "switchLabel": "Loyalitetskort til eller fra",
     "locked": "Tilgængeligt i abonnementerne Pro og Ubegrænset",
     "stampsLabel": "Stempler til en belønning",
     "stampsHelp": "Hvis du ændrer det, beholder kunder, der allerede er i gang, deres nuværende mål.",
@@ -331,15 +331,15 @@
     "logoFallback": "Dit logo fungerer ikke godt i så lille en størrelse, så vi har brugt et ikon. Du kan ændre det.",
     "previewTitle": "Det, kunderne ser",
     "previewNote": "Stempler tæller fra den dag, du slår det til. Annullerede eller refunderede bestillinger tæller ikke. Hvis du slår det fra, gives der ikke flere nye stempler; belønninger, der allerede er optjent, kan stadig bruges.",
-    "needReward": "Vælg en belønning, før du slår stempelkortet til.",
-    "saved": "Stempelkortet er gemt",
-    "previewCardTitle": "Stempelkort hos {truck}",
+    "needReward": "Vælg en belønning, før du slår loyalitetskortet til.",
+    "saved": "Loyalitetskortet er gemt",
+    "previewCardTitle": "Loyalitetskort hos {truck}",
     "previewFree": "{left} mere til gratis {dish}",
     "previewMoney": "{left} mere til {amount} i rabat",
     "previewOther": "{left} mere · Belønning: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Manglende stempel",
-    "saveFailed": "Kunne ikke gemme stempelkortet. Prøv igen."
+    "saveFailed": "Kunne ikke gemme loyalitetskortet. Prøv igen."
   },
   "accounting": {
     "title": "Regnskab",

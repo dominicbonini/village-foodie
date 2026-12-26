@@ -31,7 +31,7 @@
     "pickDish": "Elige un platillo",
     "stampsHelp": "Si lo cambias, los clientes que ya empezaron mantienen su objetivo actual.",
     "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Puedes cambiarlo.",
-    "saveFailed": "No se pudo guardar la tarjeta de sellos. Inténtalo de nuevo.",
+    "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
     "icon": {
       "cake": "Pastel"
     }

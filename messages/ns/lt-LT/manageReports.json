@@ -328,7 +328,8 @@
       "paused": "Sustabdyta — iš naujo pasirinkite sąskaitą",
       "nothing": "Nėra ką siųsti",
       "notTrading": "Neprekiauta",
-      "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta"
+      "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta",
+      "sending": "Netrukus bus išsiųsta"
     }
   }
 }

@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# vulë} other {# vula}} · edhe {left} · Shpërblimi: {reward}",
     "perVisit": "1 vulë për çdo vizitë",
     "ready": "Shpërblimi juaj është gati: {reward}",
-    "linked": "Karta juaj e besnikërisë është e lidhur me email-in tuaj. Nuk nevojitet llogari.",
+    "linked": "Karta juaj e besnikërisë është e lidhur me email-in ose numrin tuaj të telefonit. Nuk nevojitet llogari.",
     "boxTitle": "Keni një shpërblim: {reward}",
     "boxFrom": "Nga karta juaj e besnikërisë te food truck-u {truck}",
     "useIt": "Përdoreni",
     "soldOut": "{dish}: mbaroi. Shpërblimi juaj ruhet për herën tjetër.",
     "promoClash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional.",
-    "rewardLine": "{reward} (shpërblim nga karta e besnikërisë)",
+    "rewardLine": "{dish} (shpërblim nga karta e besnikërisë)",
     "chooseDish": "Zgjidhni çdo pjatë deri në {price}",
     "stampAlt": "Vulë",
     "stampEmptyAlt": "Vulë që mungon",
     "remove": "Hiq",
     "addApple": "Shto në Apple Wallet",
-    "addGoogle": "Shto në Google Wallet"
-  }
+    "addGoogle": "Shto në Google Wallet",
+    "readyRow": "🎁 Shpërblimi gati: {reward}",
+    "added": "✓ U shtua: {reward}",
+    "undo": "Zhbëj",
+    "free": "Falas",
+    "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}"
+  },
+  "emailNoteLoyalty": "për konfirmimin dhe kartën e besnikërisë"
 }

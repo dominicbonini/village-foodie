@@ -123,7 +123,7 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "스탬프 카드",
+      "name": "단골 카드",
       "many": "no"
     }
   }

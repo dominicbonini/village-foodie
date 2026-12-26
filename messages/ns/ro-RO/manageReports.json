@@ -328,7 +328,8 @@
       "paused": "Suspendat — alegeți din nou un cont",
       "nothing": "Nimic de trimis",
       "notTrading": "Fără activitate",
-      "waiting": "În așteptare — închideți {event} pentru a încheia această zi"
+      "waiting": "În așteptare — închideți {event} pentru a încheia această zi",
+      "sending": "Se trimite în curând"
     }
   }
 }

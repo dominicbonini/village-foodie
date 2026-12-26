@@ -82,5 +82,6 @@
   "delivery_details": "Tambah nama, nombor telefon dan alamat, dan semak poskod.",
   "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
   "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
-  "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan."
+  "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan.",
+  "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi."
 }

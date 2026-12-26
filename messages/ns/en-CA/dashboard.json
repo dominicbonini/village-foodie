@@ -15,5 +15,8 @@
   },
   "stock": {
     "howAvailable": "<b>Available</b>: green = on sale, grey = sold out (hidden from customers)."
+  },
+  "loyalty": {
+    "hStampCancelled": "Stamp taken back · order #{order} was cancelled"
   }
 }

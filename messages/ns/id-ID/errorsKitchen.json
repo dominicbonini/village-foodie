@@ -82,5 +82,6 @@
   "delivery_details": "Tambahkan nama, nomor telepon, dan alamat, lalu cek kode posnya.",
   "delivery_no_time": "Tidak ada lagi waktu pengantaran di acara ini. Pilih waktu.",
   "delivery_outside_address": "Alamat ini di luar area pengantaran Anda. Centang “Tetap antar” untuk menerima pesanan.",
-  "delivery_address_not_found": "Alamat tidak ditemukan. Cek lagi, atau centang “Tetap antar” untuk menerima pesanan."
+  "delivery_address_not_found": "Alamat tidak ditemukan. Cek lagi, atau centang “Tetap antar” untuk menerima pesanan.",
+  "loyalty_reward_unavailable": "Hadiah loyalitas ini tidak bisa dipakai untuk pesanan ini. Hapus hidangan gratisnya lalu coba lagi."
 }

@@ -171,7 +171,7 @@
   "kitchenHeading": "Alergen yang digunakan di dapur ini",
   "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen.",
   "loyalty": {
-    "cardTitle": "Kad cop {truck}",
+    "cardTitle": "Kad kesetiaan {truck}",
     "willEarn": "Anda akan mendapat 1 cop apabila anda mengambil pesanan ini.",
     "alreadyEarned": "Anda sudah mendapat cop untuk lawatan ini.",
     "progressFree": "{n, plural, other {# cop}} · {left} lagi untuk {dish} percuma",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, other {# cop}} · {left} lagi · Ganjaran: {reward}",
     "perVisit": "1 cop setiap lawatan",
     "ready": "Ganjaran anda sudah sedia: {reward}",
-    "linked": "Kad cop anda dipautkan kepada e-mel anda. Tidak perlu akaun.",
+    "linked": "Kad kesetiaan anda dipautkan kepada e-mel atau nombor telefon anda. Tidak perlu akaun.",
     "boxTitle": "Anda ada ganjaran: {reward}",
-    "boxFrom": "Daripada kad cop {truck} anda",
+    "boxFrom": "Daripada kad kesetiaan {truck} anda",
     "useIt": "Guna",
     "soldOut": "{dish} sudah habis dijual. Ganjaran anda disimpan untuk lain kali.",
     "promoClash": "Ganjaran tidak boleh digunakan bersama kod promosi.",
-    "rewardLine": "{reward} (ganjaran kad cop)",
+    "rewardLine": "{dish} (ganjaran kesetiaan)",
     "chooseDish": "Pilih mana-mana hidangan sehingga {price}",
     "stampAlt": "Cop",
     "stampEmptyAlt": "Cop belum dikumpul",
     "remove": "Buang",
     "addApple": "Tambah ke Apple Wallet",
-    "addGoogle": "Tambah ke Google Wallet"
-  }
+    "addGoogle": "Tambah ke Google Wallet",
+    "readyRow": "🎁 {reward} sudah sedia",
+    "added": "✓ {reward} ditambah",
+    "undo": "Buat asal",
+    "free": "Percuma",
+    "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi"
+  },
+  "emailNoteLoyalty": "untuk pengesahan dan kad kesetiaan anda"
 }

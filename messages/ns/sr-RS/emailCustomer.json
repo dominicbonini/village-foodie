@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Vaša porudžbina #{id} je ažurirana"
   },
   "offlineRejectReason": "Vozilo je izgubilo internet vezu, pa ova porudžbina nije mogla da bude potvrđena.",
-  "loyaltyLine": "{reward} (nagrada sa kartice sa pečatima)"
+  "loyaltyLine": "{dish} (nagrada za lojalnost)"
 }

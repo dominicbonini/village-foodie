@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Vernostná karta",
     "badge": "Pro a Neobmedzený",
-    "subtitle": "Jedna pečiatka za návštevu. Zákazníci ich zbierajú na svoj e-mail.",
+    "subtitle": "Jedna pečiatka za návštevu. Zákazníci ich zbierajú na svoj e-mail alebo telefónne číslo.",
     "switchLabel": "Zapnúť alebo vypnúť vernostnú kartu",
     "locked": "K dispozícii v plánoch Pro a Neobmedzený",
     "stampsLabel": "Počet pečiatok na odmenu",

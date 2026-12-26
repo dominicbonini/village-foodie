@@ -291,10 +291,10 @@
     "saveFailed": "Tidak dapat menyimpan. Sila cuba lagi."
   },
   "loyalty": {
-    "title": "Kad cop",
+    "title": "Kad kesetiaan",
     "badge": "Pro dan Tanpa had",
-    "subtitle": "Satu cop setiap lawatan. Pelanggan mengumpulnya dengan e-mel mereka.",
-    "switchLabel": "Kad cop hidup atau mati",
+    "subtitle": "Satu cop setiap lawatan. Pelanggan mengumpulnya dengan e-mel atau nombor telefon mereka.",
+    "switchLabel": "Kad kesetiaan hidup atau mati",
     "locked": "Tersedia dalam pelan Pro dan Tanpa had",
     "stampsLabel": "Bilangan cop untuk ganjaran",
     "stampsHelp": "Jika anda menukar ini, pelanggan yang sedang mengumpul akan mengekalkan sasaran semasa mereka.",
@@ -331,15 +331,15 @@
     "logoFallback": "Logo anda kurang jelas pada saiz sekecil ini, jadi kami menggunakan ikon. Anda boleh menukarnya.",
     "previewTitle": "Apa yang pelanggan lihat",
     "previewNote": "Cop dikira mulai hari anda menghidupkannya. Pesanan yang dibatalkan atau dibayar balik tidak dikira. Mematikannya menghentikan cop baharu; ganjaran yang sudah diperoleh masih boleh digunakan.",
-    "needReward": "Pilih ganjaran sebelum menghidupkan kad cop.",
-    "saved": "Kad cop disimpan",
-    "previewCardTitle": "Kad cop {truck}",
+    "needReward": "Pilih ganjaran sebelum menghidupkan kad kesetiaan.",
+    "saved": "Kad kesetiaan disimpan",
+    "previewCardTitle": "Kad kesetiaan {truck}",
     "previewFree": "{left} lagi untuk {dish} percuma",
     "previewMoney": "{left} lagi untuk potongan {amount}",
     "previewOther": "{left} lagi · Ganjaran: {reward}",
     "stampAlt": "Cop",
     "stampEmptyAlt": "Cop belum dikumpul",
-    "saveFailed": "Tidak dapat menyimpan kad cop. Sila cuba lagi."
+    "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi."
   },
   "accounting": {
     "title": "Perakaunan",

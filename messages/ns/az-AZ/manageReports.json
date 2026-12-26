@@ -328,7 +328,8 @@
       "paused": "Dayandırılıb — hesabı yenidən seçin",
       "nothing": "Göndəriləcək heç nə yoxdur",
       "notTrading": "İş günü deyil",
-      "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın"
+      "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın",
+      "sending": "Tezliklə göndəriləcək"
     }
   }
 }

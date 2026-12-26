@@ -291,10 +291,10 @@
     "saveFailed": "Nem sikerült menteni. Kérjük, próbálja újra."
   },
   "loyalty": {
-    "title": "Pecsétgyűjtő kártya",
+    "title": "Hűségkártya",
     "badge": "Pro és Korlátlan",
-    "subtitle": "Látogatásonként egy pecsét. A vásárlók az e-mail-címükkel gyűjtik.",
-    "switchLabel": "Pecsétgyűjtő kártya be- vagy kikapcsolása",
+    "subtitle": "Látogatásonként egy pecsét. A vásárlók az e-mail-címükkel vagy telefonszámukkal gyűjtik.",
+    "switchLabel": "Hűségkártya be- vagy kikapcsolása",
     "locked": "A Pro és a Korlátlan csomagban érhető el",
     "stampsLabel": "Pecsétek egy jutalomhoz",
     "stampsHelp": "Ha ezt módosítja, a gyűjtést már elkezdett vásárlók megtartják a jelenlegi céljukat.",
@@ -331,15 +331,15 @@
     "logoFallback": "A logója ilyen kis méretben nem mutat jól, ezért egy ikont használtunk. Ezt módosíthatja.",
     "previewTitle": "Amit a vásárlók látnak",
     "previewNote": "A pecsétek a bekapcsolás napjától számítanak. A lemondott vagy visszatérített rendelések nem számítanak. Kikapcsolás után nem jár új pecsét; a már megszerzett jutalmak továbbra is beválthatók.",
-    "needReward": "Válasszon jutalmat, mielőtt bekapcsolja a pecsétgyűjtő kártyát.",
-    "saved": "Pecsétgyűjtő kártya mentve",
-    "previewCardTitle": "{truck} pecsétgyűjtő kártyája",
+    "needReward": "Válasszon jutalmat, mielőtt bekapcsolja a hűségkártyát.",
+    "saved": "Hűségkártya mentve",
+    "previewCardTitle": "{truck} hűségkártyája",
     "previewFree": "Még {left} · Jutalom: ingyenes {dish}",
     "previewMoney": "Még {left}, és {amount} kedvezményt kap",
     "previewOther": "Még {left} · Jutalom: {reward}",
     "stampAlt": "Pecsét",
     "stampEmptyAlt": "Hiányzó pecsét",
-    "saveFailed": "Nem sikerült menteni a pecsétgyűjtő kártyát. Kérjük, próbálja újra."
+    "saveFailed": "Nem sikerült menteni a hűségkártyát. Kérjük, próbálja újra."
   },
   "accounting": {
     "title": "Könyvelés",

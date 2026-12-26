@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}} · ešte {left} · Odmena: {reward}",
       "perVisit": "1 pečiatka za návštevu",
       "ready": "Vaša odmena je pripravená: {reward}",
-      "linked": "Vaša vernostná karta je prepojená s vaším e-mailom. Účet netreba.",
+      "linked": "Vaša vernostná karta je prepojená s vaším e-mailom alebo telefónnym číslom. Účet netreba.",
       "boxTitle": "Máte odmenu: {reward}",
       "boxFrom": "Z vašej vernostnej karty food trucku {truck}",
       "useIt": "Použiť",
       "soldOut": "Položka {dish} je vypredaná. Vaša odmena zostáva uložená na nabudúce.",
       "promoClash": "Odmeny nemožno kombinovať so zľavovým kódom.",
-      "rewardLine": "{reward} (odmena z vernostnej karty)",
+      "rewardLine": "{dish} (odmena z vernostnej karty)",
       "chooseDish": "Vyberte si ľubovoľné jedlo do {price}",
       "stampAlt": "Pečiatka",
       "stampEmptyAlt": "Chýbajúca pečiatka",
       "remove": "Odstrániť",
       "addApple": "Pridať do Apple Wallet",
-      "addGoogle": "Pridať do Google Wallet"
-    }
+      "addGoogle": "Pridať do Google Wallet",
+      "readyRow": "🎁 Pripravená odmena: {reward}",
+      "added": "✓ Pridané: {reward}",
+      "undo": "Späť",
+      "free": "Zadarmo",
+      "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}"
+    },
+    "emailNoteLoyalty": "na potvrdenie a vernostnú kartu"
   },
   "plansPdf": {
     "title": "Plány a funkcie",
@@ -346,7 +352,8 @@
       "qrCode": "QR kód",
       "copied": "Skopírované",
       "orderLink": "Odkaz na objednávanie",
-      "kitchenScreen": "Kuchynská obrazovka"
+      "kitchenScreen": "Kuchynská obrazovka",
+      "loyalty": "Vernostný program"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Objednávky} one {Objednávky ({count})} few {Objednávky ({count})} other {Objednávky ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Uložiť zmeny",
       "specialInstructions": "Osobitné pokyny",
       "instructionsPlaceholder": "napr. bez cibule",
-      "addToOrder": "Pridať do objednávky"
+      "addToOrder": "Pridať do objednávky",
+      "removeReward": "Odstrániť {dish} zadarmo? Zákazník dostane odmenu späť.",
+      "removeRewardYes": "Odstrániť",
+      "keep": "Ponechať"
     },
     "typePicker": {
       "standard": "Štandard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "veľmi odlišný od ostatných trhov",
       "weatherTitle": "Počasie",
       "loadError": "Nepodarilo sa načítať. Skúste to neskôr znova."
+    },
+    "loyalty": {
+      "title": "Vernostný program",
+      "close": "Zavrieť",
+      "search": "Hľadať meno, e-mail alebo telefón",
+      "today": "Dnes",
+      "ready": "Odmena pripravená",
+      "all": "Všetci",
+      "footer": "Neviete niekoho nájsť? Zadajte celý e-mail alebo telefónne číslo.",
+      "progress": "{n} z {target}",
+      "readyBadge": "Odmena pripravená",
+      "noneToday": "Dnes zatiaľ žiadni zákazníci s vernostnou kartou.",
+      "noneReady": "Žiadne pripravené odmeny.",
+      "noneAll": "Zatiaľ žiadni zákazníci s vernostnou kartou.",
+      "noMatch": "Nikto sa nenašiel.",
+      "more": "Zobrazuje sa 200 najnovších. Ostatných nájdete vyhľadávaním.",
+      "loading": "Načítava sa…",
+      "failed": "Nepodarilo sa načítať. Skúste to znova.",
+      "retry": "Skúsiť znova",
+      "back": "‹ Všetci zákazníci",
+      "meta": "{contact} · {n, plural, one {# objednávka} few {# objednávky} many {# objednávky} other {# objednávok}}",
+      "onCard": "{n} z {target} na tejto karte",
+      "rewardReady": "{reward} · pripravená · platí do {date}",
+      "rewardReadyNoDate": "{reward} · pripravená",
+      "useNow": "Uplatniť odmenu teraz",
+      "addStamp": "+ Pridať pečiatku",
+      "removeStamp": "− Odobrať pečiatku",
+      "confirmUse": "Uplatniť teraz: {reward}?",
+      "confirmAdd": "Pridať pečiatku na túto kartu?",
+      "confirmRemove": "Odobrať pečiatku z tejto karty?",
+      "yes": "Áno",
+      "cancel": "Zrušiť",
+      "actionFailed": "Nepodarilo sa. Skúste to znova.",
+      "history": "História",
+      "noHistory": "Zatiaľ žiadna história.",
+      "hStamp": "Pečiatka · objednávka #{order} · {market}",
+      "hStampNoMarket": "Pečiatka · objednávka #{order}",
+      "hStampCancelled": "Pečiatka odobratá · objednávka #{order} bola zrušená",
+      "hStampRefunded": "Pečiatka odobratá · objednávka #{order} bola vrátená",
+      "hEarned": "Odmena získaná · {reward}",
+      "hUsedOrder": "Odmena uplatnená · {reward} · objednávka #{order}",
+      "hUsedBy": "Odmena uplatnená · {reward} · {name}",
+      "hAdded": "Pečiatka pridaná · {name}",
+      "hRemoved": "Pečiatka odobratá · {name}",
+      "hPhoneOther": "Telefónne číslo je aj na inej karte",
+      "dashboardActor": "Prehľad",
+      "lineNew": "✓ Nová vernostná karta · prvá pečiatka pri vyzdvihnutí",
+      "lineFound": "✓ Vernostná karta nájdená · {n} z {target} · pečiatka pri vyzdvihnutí",
+      "lineReady": "✓ Vernostná karta nájdená · 🎁 pripravená odmena: {reward}",
+      "lineAdded": "✓ Pridané: {reward}",
+      "lineAlready": "✓ Vernostná karta nájdená · pečiatku za túto návštevu už dostal(a)",
+      "useIt": "Použiť",
+      "undo": "Späť",
+      "openCustomer": "Otvoriť vernostnú kartu tohto zákazníka"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Vaša objednávka #{id} bola upravená"
     },
     "offlineRejectReason": "Food truck stratil pripojenie na internet, preto túto objednávku nebolo možné potvrdiť.",
-    "loyaltyLine": "{reward} (odmena z vernostnej karty)"
+    "loyaltyLine": "{dish} (odmena z vernostnej karty)"
   },
   "eventCard": {
     "live": "Prebieha",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Doplňte meno, telefónne číslo a adresu a skontrolujte PSČ.",
     "delivery_no_time": "Na tejto akcii už nezostáva žiadny čas doručenia. Vyberte čas.",
     "delivery_outside_address": "Táto adresa je mimo vašej oblasti doručenia. Zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
-    "delivery_address_not_found": "Adresa sa nenašla. Skontrolujte ju alebo zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite."
+    "delivery_address_not_found": "Adresa sa nenašla. Skontrolujte ju alebo zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
+    "loyalty_reward_unavailable": "Túto vernostnú odmenu nemožno použiť v tejto objednávke. Odstráňte jedlo zadarmo a skúste to znova."
   },
   "kitchenModals": {
     "close": "Zavrieť",
@@ -1691,7 +1756,8 @@
     "privacy": "Ochrana súkromia",
     "terms": "Podmienky",
     "signOut": "Odhlásiť sa",
-    "close": "Zavrieť"
+    "close": "Zavrieť",
+    "loyalty": "Vernostný program"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Položka nedostupná} not_collected {Objednávka nevyzdvihnutá} wrong_or_missing_item {Nesprávna alebo chýbajúca položka} quality_issue {Problém s kvalitou} duplicate_payment {Duplicitná platba} customer_cancelled {Zrušené zákazníkom} other {Iné}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Vernostná karta",
       "badge": "Pro a Neobmedzený",
-      "subtitle": "Jedna pečiatka za návštevu. Zákazníci ich zbierajú na svoj e-mail.",
+      "subtitle": "Jedna pečiatka za návštevu. Zákazníci ich zbierajú na svoj e-mail alebo telefónne číslo.",
       "switchLabel": "Zapnúť alebo vypnúť vernostnú kartu",
       "locked": "K dispozícii v plánoch Pro a Neobmedzený",
       "stampsLabel": "Počet pečiatok na odmenu",
@@ -4825,7 +4891,8 @@
         "paused": "Pozastavené — znova vyberte účet",
         "nothing": "Nič na odoslanie",
         "notTrading": "Zatvorené",
-        "waiting": "Čaká sa — zatvorte {event} a deň sa dokončí"
+        "waiting": "Čaká sa — zatvorte {event} a deň sa dokončí",
+        "sending": "Čoskoro sa odošle"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Displej pre zákazníkov"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitálne vernostné kartičky s pečiatkami"
+        "name": "Digitálne vernostné karty"
       },
       "delivery": {
         "name": "Objednávky s doručením"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatické odpovede na otázky cez WhatsApp o vašom jedálnom lístku a harmonograme.",
       "messenger_instagram_replies": "To isté ako automatické odpovede pre WhatsApp, len pre otázky cez Messenger a Instagram.",
       "sms_order_alerts": "Automaticky pošlite zákazníkom SMS, keď je ich objednávka pripravená.",
-      "loyalty_stamp_cards": "Odmeňte stálych zákazníkov digitálnymi kartičkami s pečiatkami — pečiatky sa zbierajú aj uplatňujú automaticky.",
+      "loyalty_stamp_cards": "Odmeňte stálych zákazníkov digitálnymi vernostnými kartami — pečiatky sa zbierajú a odmeny uplatňujú automaticky.",
       "delivery": "Doručujte zákazníkom v okolí. Vzdialenosť, poplatok za doručenie aj minimálnu objednávku si určíte sami."
     },
     "metaTitle": "Porovnanie plánov a funkcií — HatchGrab {country}"

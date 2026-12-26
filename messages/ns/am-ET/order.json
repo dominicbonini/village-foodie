@@ -171,7 +171,7 @@
   "kitchenHeading": "በዚህ ኩሽና ውስጥ የሚገኙ አለርጂ የሚያስከትሉ ንጥረ ነገሮች",
   "kitchenNote": "እያንዳንዱ ምግብ በአዘገጃጀቱ ውስጥ ያሉትን አለርጂ የሚያስከትሉ ንጥረ ነገሮች ያሳያል። ማንኛውም ምግብ ከቅሪታቸው ፍጹም ነፃ መሆኑን ዋስትና መስጠት አንችልም።",
   "loyalty": {
-    "cardTitle": "የማህተም ካርድ — {truck}",
+    "cardTitle": "የታማኝነት ካርድ — {truck}",
     "willEarn": "ይህን ትዕዛዝ ሲወስዱ 1 ማህተም ያገኛሉ።",
     "alreadyEarned": "ለዚህ ጉብኝት ማህተም አስቀድመው አግኝተዋል።",
     "progressFree": "{n, plural, one {# ማህተም} other {# ማህተሞች}} · ነፃ {dish} ለማግኘት {left} ቀርቷል",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# ማህተም} other {# ማህተሞች}} · {left} ቀርቷል · ሽልማት፦ {reward}",
     "perVisit": "በአንድ ጉብኝት 1 ማህተም",
     "ready": "ሽልማትዎ ዝግጁ ነው፦ {reward}",
-    "linked": "የማህተም ካርድዎ ከኢሜይልዎ ጋር የተገናኘ ነው። አካውንት አያስፈልግም።",
+    "linked": "የታማኝነት ካርድዎ ከኢሜይልዎ ወይም ከስልክ ቁጥርዎ ጋር የተገናኘ ነው። አካውንት አያስፈልግም።",
     "boxTitle": "ሽልማት አለዎት፦ {reward}",
-    "boxFrom": "ከማህተም ካርድዎ — {truck}",
+    "boxFrom": "ከታማኝነት ካርድዎ — {truck}",
     "useIt": "ይጠቀሙበት",
     "soldOut": "{dish} አልቋል። ሽልማትዎ ለሚቀጥለው ጊዜ ተቀምጧል።",
     "promoClash": "ሽልማቶችን ከቅናሽ ኮድ ጋር መጠቀም አይቻልም።",
-    "rewardLine": "{reward} (የማህተም ካርድ ሽልማት)",
+    "rewardLine": "{dish} (የታማኝነት ሽልማት)",
     "chooseDish": "እስከ {price} ድረስ ማንኛውንም ምግብ ይምረጡ",
     "stampAlt": "ማህተም",
     "stampEmptyAlt": "የሚቀር ማህተም",
     "remove": "ያስወግዱ",
     "addApple": "ወደ Apple Wallet ያክሉ",
-    "addGoogle": "ወደ Google Wallet ያክሉ"
-  }
+    "addGoogle": "ወደ Google Wallet ያክሉ",
+    "readyRow": "🎁 {reward} ዝግጁ ነው",
+    "added": "✓ {reward} ታክሏል",
+    "undo": "ይቀልብሱ",
+    "free": "ነፃ",
+    "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል"
+  },
+  "emailNoteLoyalty": "ለማረጋገጫዎ እና ለታማኝነት ካርድዎ"
 }

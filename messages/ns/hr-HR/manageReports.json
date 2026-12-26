@@ -328,7 +328,8 @@
       "paused": "Pauzirano — ponovno odaberite konto",
       "nothing": "Nema ničega za slanje",
       "notTrading": "Neradni dan",
-      "waiting": "Na čekanju — završite {event} kako bi se dan zaključio"
+      "waiting": "Na čekanju — završite {event} kako bi se dan zaključio",
+      "sending": "Uskoro se šalje"
     }
   }
 }

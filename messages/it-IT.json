@@ -172,7 +172,7 @@
     "kitchenHeading": "Allergeni usati in questa cucina",
     "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce.",
     "loyalty": {
-      "cardTitle": "Carta timbri di {truck}",
+      "cardTitle": "Carta fedeltà di {truck}",
       "willEarn": "Riceverai 1 timbro quando ritiri questo ordine.",
       "alreadyEarned": "Hai già ricevuto un timbro per questa visita.",
       "progressFree": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} · Premio: {reward}",
       "perVisit": "1 timbro per visita",
       "ready": "Il tuo premio è pronto: {reward}",
-      "linked": "La tua carta timbri è collegata alla tua email. Non serve un account.",
+      "linked": "La tua carta fedeltà è collegata alla tua email o al tuo numero di telefono. Non serve un account.",
       "boxTitle": "Hai un premio: {reward}",
-      "boxFrom": "Dalla tua carta timbri di {truck}",
+      "boxFrom": "Dalla tua carta fedeltà di {truck}",
       "useIt": "Usalo",
       "soldOut": "{dish} non è più disponibile. Il tuo premio resta salvato per la prossima volta.",
       "promoClash": "I premi non si possono usare con un codice promozionale.",
-      "rewardLine": "{reward} (premio carta timbri)",
+      "rewardLine": "{dish} (premio fedeltà)",
       "chooseDish": "Scegli un piatto qualsiasi fino a {price}",
       "stampAlt": "Timbro",
       "stampEmptyAlt": "Timbro mancante",
       "remove": "Rimuovi",
       "addApple": "Aggiungi a Apple Wallet",
-      "addGoogle": "Aggiungi a Google Wallet"
-    }
+      "addGoogle": "Aggiungi a Google Wallet",
+      "readyRow": "🎁 Premio pronto: {reward}",
+      "added": "✓ Aggiunto: {reward}",
+      "undo": "Annulla",
+      "free": "Gratis",
+      "nextReward": "Prossimo premio: ancora {n, plural, one {# timbro} many {# timbri} other {# timbri}}"
+    },
+    "emailNoteLoyalty": "per la conferma e la carta fedeltà"
   },
   "plansPdf": {
     "title": "Piani e funzionalità",
@@ -346,7 +352,8 @@
       "qrCode": "Codice QR",
       "copied": "Copiato",
       "orderLink": "Link per ordinare",
-      "kitchenScreen": "Monitor cucina"
+      "kitchenScreen": "Monitor cucina",
+      "loyalty": "Fedeltà"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Ordini} one {Ordini ({count})} other {Ordini ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Salva le modifiche",
       "specialInstructions": "Istruzioni particolari",
       "instructionsPlaceholder": "es. senza cipolla",
-      "addToOrder": "Aggiungi all’ordine"
+      "addToOrder": "Aggiungi all’ordine",
+      "removeReward": "Rimuovere {dish} gratis? Il cliente riavrà il suo premio.",
+      "removeRewardYes": "Rimuovi",
+      "keep": "Mantieni"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "molto diverso dagli altri tuoi mercati",
       "weatherTitle": "Meteo",
       "loadError": "Impossibile caricare. Riprova più tardi."
+    },
+    "loyalty": {
+      "title": "Fedeltà",
+      "close": "Chiudi",
+      "search": "Cerca nome, email o telefono",
+      "today": "Oggi",
+      "ready": "Premio pronto",
+      "all": "Tutti",
+      "footer": "Non trovi qualcuno? Digita l’email o il numero di telefono completo.",
+      "progress": "{n} di {target}",
+      "readyBadge": "Premio pronto",
+      "noneToday": "Ancora nessun cliente fedeltà oggi.",
+      "noneReady": "Nessun premio pronto.",
+      "noneAll": "Ancora nessun cliente fedeltà.",
+      "noMatch": "Nessun risultato.",
+      "more": "Vengono mostrati i 200 più recenti. Cerca per trovare gli altri.",
+      "loading": "Caricamento…",
+      "failed": "Impossibile caricare. Riprova.",
+      "retry": "Riprova",
+      "back": "‹ Tutti i clienti",
+      "meta": "{contact} · {n, plural, one {# ordine} many {# ordini} other {# ordini}}",
+      "onCard": "{n} di {target} su questa carta",
+      "rewardReady": "{reward} · pronto · da usare entro il {date}",
+      "rewardReadyNoDate": "{reward} · pronto",
+      "useNow": "Usa il premio ora",
+      "addStamp": "+ Aggiungi timbro",
+      "removeStamp": "− Rimuovi timbro",
+      "confirmUse": "Usare ora {reward}?",
+      "confirmAdd": "Aggiungere un timbro a questa carta?",
+      "confirmRemove": "Rimuovere un timbro da questa carta?",
+      "yes": "Sì",
+      "cancel": "Annulla",
+      "actionFailed": "Non ha funzionato. Riprova.",
+      "history": "Cronologia",
+      "noHistory": "Ancora nessuna cronologia.",
+      "hStamp": "Timbro · ordine #{order} · {market}",
+      "hStampNoMarket": "Timbro · ordine #{order}",
+      "hStampCancelled": "Timbro tolto · ordine #{order} annullato",
+      "hStampRefunded": "Timbro tolto · ordine #{order} rimborsato",
+      "hEarned": "Premio ottenuto · {reward}",
+      "hUsedOrder": "Premio usato · {reward} · ordine #{order}",
+      "hUsedBy": "Premio usato · {reward} · da {name}",
+      "hAdded": "Timbro aggiunto · da {name}",
+      "hRemoved": "Timbro rimosso · da {name}",
+      "hPhoneOther": "Numero di telefono usato anche su un’altra carta",
+      "dashboardActor": "Dashboard",
+      "lineNew": "✓ Nuova carta fedeltà · primo timbro al ritiro",
+      "lineFound": "✓ Carta fedeltà trovata · {n} di {target} · timbro aggiunto al ritiro",
+      "lineReady": "✓ Carta fedeltà trovata · 🎁 Premio pronto: {reward}",
+      "lineAdded": "✓ Aggiunto: {reward}",
+      "lineAlready": "✓ Carta fedeltà trovata · timbro già ricevuto per questa visita",
+      "useIt": "Usalo",
+      "undo": "Annulla",
+      "openCustomer": "Apri la carta fedeltà di questo cliente"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Il tuo ordine #{id} è stato aggiornato"
     },
     "offlineRejectReason": "Il food truck ha perso la connessione a internet, quindi non è stato possibile confermare questo ordine.",
-    "loyaltyLine": "{reward} (premio carta timbri)"
+    "loyaltyLine": "{dish} (premio fedeltà)"
   },
   "eventCard": {
     "live": "In corso",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Aggiungi nome, numero di telefono e indirizzo, e controlla il CAP.",
     "delivery_no_time": "Non ci sono più orari di consegna per questo evento. Scegli un orario.",
     "delivery_outside_address": "Questo indirizzo è fuori dalla tua zona di consegna. Spunta «Consegna comunque» per accettare l’ordine.",
-    "delivery_address_not_found": "Indirizzo non trovato. Controllalo, oppure spunta «Consegna comunque» per accettare l’ordine."
+    "delivery_address_not_found": "Indirizzo non trovato. Controllalo, oppure spunta «Consegna comunque» per accettare l’ordine.",
+    "loyalty_reward_unavailable": "Questo premio fedeltà non si può usare su questo ordine. Rimuovi il piatto gratis e riprova."
   },
   "kitchenModals": {
     "close": "Chiudi",
@@ -1691,7 +1756,8 @@
     "privacy": "Informativa sulla privacy",
     "terms": "Termini",
     "signOut": "Esci",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "loyalty": "Fedeltà"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Articolo non disponibile} not_collected {Ordine non ritirato} wrong_or_missing_item {Articolo sbagliato o mancante} quality_issue {Problema di qualità} duplicate_payment {Pagamento doppio} customer_cancelled {Annullato dal cliente} other {Altro}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Impossibile salvare. Riprova."
     },
     "loyalty": {
-      "title": "Carta timbri",
+      "title": "Carta fedeltà",
       "badge": "Pro e Illimitato",
-      "subtitle": "Un timbro per visita. I clienti li raccolgono con la loro email.",
-      "switchLabel": "Carta timbri attiva o disattivata",
+      "subtitle": "Un timbro per visita. I clienti li raccolgono con la loro email o il loro numero di telefono.",
+      "switchLabel": "Carta fedeltà attiva o disattivata",
       "locked": "Disponibile con Pro e Illimitato",
       "stampsLabel": "Timbri per un premio",
       "stampsHelp": "Se lo cambi, i clienti che hanno già iniziato a raccogliere mantengono il loro obiettivo attuale.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Il tuo logo non si vede bene così piccolo, quindi abbiamo usato un’icona. Puoi cambiarla.",
       "previewTitle": "Cosa vedono i clienti",
       "previewNote": "I timbri si contano dal giorno in cui la attivi. Gli ordini annullati o rimborsati non contano. Disattivandola non si ricevono più nuovi timbri; i premi già ottenuti si possono ancora usare.",
-      "needReward": "Scegli un premio prima di attivare la carta timbri.",
-      "saved": "Carta timbri salvata",
-      "previewCardTitle": "Carta timbri di {truck}",
+      "needReward": "Scegli un premio prima di attivare la carta fedeltà.",
+      "saved": "Carta fedeltà salvata",
+      "previewCardTitle": "Carta fedeltà di {truck}",
       "previewFree": "Ancora {left} per {dish} gratis",
       "previewMoney": "Ancora {left} per uno sconto di {amount}",
       "previewOther": "Ancora {left} · Premio: {reward}",
       "stampAlt": "Timbro",
       "stampEmptyAlt": "Timbro mancante",
-      "saveFailed": "Impossibile salvare la carta timbri. Riprova."
+      "saveFailed": "Impossibile salvare la carta fedeltà. Riprova."
     },
     "accounting": {
       "title": "Contabilità",
@@ -4825,7 +4891,8 @@
         "paused": "In pausa — scegli di nuovo il conto",
         "nothing": "Niente da inviare",
         "notTrading": "Nessuna attività",
-        "waiting": "In attesa — chiudi {event} per completare la giornata"
+        "waiting": "In attesa — chiudi {event} per completare la giornata",
+        "sending": "Invio a breve"
       }
     }
   },
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Le carte timbri",
+        "name": "Le carte fedeltà",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Risposte automatiche WhatsApp alle domande sul tuo menu e sul tuo calendario.",
       "messenger_instagram_replies": "Come le risposte automatiche WhatsApp, per le domande da Messenger e Instagram.",
       "sms_order_alerts": "Avvisa automaticamente i clienti via SMS quando il loro ordine è pronto.",
-      "loyalty_stamp_cards": "Premia i clienti abituali con carte fedeltà digitali — timbri raccolti e premi riscattati in automatico.",
+      "loyalty_stamp_cards": "Premia i clienti abituali con carte fedeltà digitali — timbri fedeltà raccolti e premi riscattati in automatico.",
       "delivery": "Consegna ai clienti nelle vicinanze. Scegli tu la distanza, il costo di consegna e l’ordine minimo."
     },
     "metaTitle": "Piani e funzioni a confronto — HatchGrab {country}"

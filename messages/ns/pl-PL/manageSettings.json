@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Karta lojalnościowa",
     "badge": "Pro i Bez limitu",
-    "subtitle": "Jedna pieczątka za wizytę. Klienci zbierają je na swój e-mail.",
+    "subtitle": "Jedna pieczątka za wizytę. Klienci zbierają je na swój e-mail lub numer telefonu.",
     "switchLabel": "Włącz lub wyłącz kartę lojalnościową",
     "locked": "Dostępne w planach Pro i Bez limitu",
     "stampsLabel": "Liczba pieczątek do nagrody",

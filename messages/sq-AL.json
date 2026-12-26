@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# vulë} other {# vula}} · edhe {left} · Shpërblimi: {reward}",
       "perVisit": "1 vulë për çdo vizitë",
       "ready": "Shpërblimi juaj është gati: {reward}",
-      "linked": "Karta juaj e besnikërisë është e lidhur me email-in tuaj. Nuk nevojitet llogari.",
+      "linked": "Karta juaj e besnikërisë është e lidhur me email-in ose numrin tuaj të telefonit. Nuk nevojitet llogari.",
       "boxTitle": "Keni një shpërblim: {reward}",
       "boxFrom": "Nga karta juaj e besnikërisë te food truck-u {truck}",
       "useIt": "Përdoreni",
       "soldOut": "{dish}: mbaroi. Shpërblimi juaj ruhet për herën tjetër.",
       "promoClash": "Shpërblimet nuk mund të përdoren bashkë me një kod promocional.",
-      "rewardLine": "{reward} (shpërblim nga karta e besnikërisë)",
+      "rewardLine": "{dish} (shpërblim nga karta e besnikërisë)",
       "chooseDish": "Zgjidhni çdo pjatë deri në {price}",
       "stampAlt": "Vulë",
       "stampEmptyAlt": "Vulë që mungon",
       "remove": "Hiq",
       "addApple": "Shto në Apple Wallet",
-      "addGoogle": "Shto në Google Wallet"
-    }
+      "addGoogle": "Shto në Google Wallet",
+      "readyRow": "🎁 Shpërblimi gati: {reward}",
+      "added": "✓ U shtua: {reward}",
+      "undo": "Zhbëj",
+      "free": "Falas",
+      "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}"
+    },
+    "emailNoteLoyalty": "për konfirmimin dhe kartën e besnikërisë"
   },
   "plansPdf": {
     "title": "Paketat dhe funksionet",
@@ -346,7 +352,8 @@
       "qrCode": "Kodi QR",
       "copied": "U kopjua",
       "orderLink": "Lidhja e porosive",
-      "kitchenScreen": "Ekran kuzhine (KDS)"
+      "kitchenScreen": "Ekran kuzhine (KDS)",
+      "loyalty": "Besnikëria"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Porositë} one {Porositë ({count})} other {Porositë ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Ruaj ndryshimet",
       "specialInstructions": "Kërkesa të veçanta",
       "instructionsPlaceholder": "p.sh. pa qepë",
-      "addToOrder": "Shto në porosi"
+      "addToOrder": "Shto në porosi",
+      "removeReward": "Të hiqet {dish} falas? Klienti e merr mbrapsht shpërblimin.",
+      "removeRewardYes": "Hiq",
+      "keep": "Mbaje"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "shumë ndryshe nga tregjet tuaja të tjera",
       "weatherTitle": "Moti",
       "loadError": "Nuk u ngarkua. Provoni sërish më vonë."
+    },
+    "loyalty": {
+      "title": "Besnikëria",
+      "close": "Mbyll",
+      "search": "Kërkoni emër, email ose telefon",
+      "today": "Sot",
+      "ready": "Shpërblim gati",
+      "all": "Të gjithë",
+      "footer": "Nuk e gjeni dikë? Shkruani email-in ose numrin e plotë të telefonit.",
+      "progress": "{n} nga {target}",
+      "readyBadge": "Shpërblim gati",
+      "noneToday": "Ende asnjë klient me kartë besnikërie sot.",
+      "noneReady": "Asnjë shpërblim gati.",
+      "noneAll": "Ende asnjë klient me kartë besnikërie.",
+      "noMatch": "Nuk u gjet askush.",
+      "more": "Po shfaqen 200 më të rinjtë. Kërkoni për të gjetur të tjerët.",
+      "loading": "Po ngarkohet…",
+      "failed": "Nuk u ngarkua. Provoni sërish.",
+      "retry": "Provo sërish",
+      "back": "‹ Të gjithë klientët",
+      "meta": "{contact} · {n, plural, one {# porosi} other {# porosi}}",
+      "onCard": "{n} nga {target} në këtë kartë",
+      "rewardReady": "{reward} · gati · përdoreni deri më {date}",
+      "rewardReadyNoDate": "{reward} · gati",
+      "useNow": "Përdor shpërblimin tani",
+      "addStamp": "+ Shto vulë",
+      "removeStamp": "− Hiq vulë",
+      "confirmUse": "Të përdoret {reward} tani?",
+      "confirmAdd": "Të shtohet një vulë në këtë kartë?",
+      "confirmRemove": "Të hiqet një vulë nga kjo kartë?",
+      "yes": "Po",
+      "cancel": "Anulo",
+      "actionFailed": "Nuk funksionoi. Ju lutemi provoni sërish.",
+      "history": "Historiku",
+      "noHistory": "Ende pa historik.",
+      "hStamp": "Vulë · porosia #{order} · {market}",
+      "hStampNoMarket": "Vulë · porosia #{order}",
+      "hStampCancelled": "Vula u hoq · porosia #{order} u anulua",
+      "hStampRefunded": "Vula u hoq · porosia #{order} u rimbursua",
+      "hEarned": "Shpërblim i fituar · {reward}",
+      "hUsedOrder": "Shpërblim i përdorur · {reward} · porosia #{order}",
+      "hUsedBy": "Shpërblim i përdorur · {reward} · nga {name}",
+      "hAdded": "Vulë e shtuar · nga {name}",
+      "hRemoved": "Vulë e hequr · nga {name}",
+      "hPhoneOther": "Numri i telefonit përdoret edhe në një kartë tjetër",
+      "dashboardActor": "Paneli",
+      "lineNew": "✓ Kartë e re besnikërie · vula e parë kur të merret porosia",
+      "lineFound": "✓ U gjet karta e besnikërisë · {n} nga {target} · vula shtohet kur të merret porosia",
+      "lineReady": "✓ U gjet karta e besnikërisë · 🎁 shpërblimi gati: {reward}",
+      "lineAdded": "✓ U shtua: {reward}",
+      "lineAlready": "✓ U gjet karta e besnikërisë · ka marrë tashmë vulë për këtë vizitë",
+      "useIt": "Përdore",
+      "undo": "Zhbëj",
+      "openCustomer": "Hap kartën e besnikërisë së këtij klienti"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Porosia juaj #{id} është përditësuar"
     },
     "offlineRejectReason": "Furgoni humbi lidhjen me internetin, ndaj kjo porosi nuk mund të konfirmohej.",
-    "loyaltyLine": "{reward} (shpërblim nga karta e besnikërisë)"
+    "loyaltyLine": "{dish} (shpërblim nga karta e besnikërisë)"
   },
   "eventCard": {
     "live": "Aktiv",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Shtoni emrin, numrin e telefonit dhe adresën, dhe kontrolloni kodin postar.",
     "delivery_no_time": "Në këtë event nuk ka mbetur më orë dorëzimi. Zgjidhni një orë.",
     "delivery_outside_address": "Kjo adresë është jashtë zonës suaj të dorëzimit. Shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
-    "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë."
+    "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
+    "loyalty_reward_unavailable": "Ky shpërblim besnikërie nuk mund të përdoret në këtë porosi. Hiqni pjatën falas dhe provoni sërish."
   },
   "kitchenModals": {
     "close": "Mbyll",
@@ -1691,7 +1756,8 @@
     "privacy": "Politika e privatësisë",
     "terms": "Kushtet",
     "signOut": "Dil",
-    "close": "Mbyll"
+    "close": "Mbyll",
+    "loyalty": "Besnikëria"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikulli nuk disponohet} not_collected {Porosia nuk u mor} wrong_or_missing_item {Artikull i gabuar ose që mungon} quality_issue {Problem me cilësinë} duplicate_payment {Pagesë e dyfishtë} customer_cancelled {Klienti e anuloi} other {Tjetër}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Karta e besnikërisë",
       "badge": "Pro dhe Pa limit",
-      "subtitle": "Një vulë për çdo vizitë. Klientët i mbledhin me email-in e tyre.",
+      "subtitle": "Një vulë për çdo vizitë. Klientët i mbledhin me email-in ose numrin e tyre të telefonit.",
       "switchLabel": "Aktivizo ose çaktivizo kartën e besnikërisë",
       "locked": "E disponueshme në paketat Pro dhe Pa limit",
       "stampsLabel": "Vula për një shpërblim",
@@ -4825,7 +4891,8 @@
         "paused": "Në pauzë — zgjidhni sërish një llogari",
         "nothing": "Asgjë për të dërguar",
         "notTrading": "Pa aktivitet",
-        "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë"
+        "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë",
+        "sending": "Dërgohet së shpejti"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Ekran për klientët"
       },
       "loyalty_stamp_cards": {
-        "name": "Karta digjitale besnikërie me vula"
+        "name": "Karta digjitale besnikërie"
       },
       "delivery": {
         "name": "Porositë me dorëzim"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Përgjigjuni automatikisht pyetjeve në WhatsApp për menunë dhe orarin tuaj.",
       "messenger_instagram_replies": "Njësoj si përgjigjet automatike në WhatsApp, për pyetjet në Messenger dhe Instagram.",
       "sms_order_alerts": "Njoftoni klientët automatikisht me SMS kur porosia e tyre është gati.",
-      "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale me vula — që mblidhen dhe përdoren automatikisht.",
+      "loyalty_stamp_cards": "Shpërbleni klientët e rregullt me karta digjitale besnikërie — vulat mblidhen dhe shpërblimet përdoren automatikisht.",
       "delivery": "Dërgoni te klientët aty pranë. Ju zgjidhni distancën, tarifën e dorëzimit dhe porosinë minimale."
     },
     "metaTitle": "Krahasimi i paketave dhe funksioneve — HatchGrab {country}"

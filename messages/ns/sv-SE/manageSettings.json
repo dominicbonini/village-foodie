@@ -291,10 +291,10 @@
     "saveFailed": "Det gick inte att spara. Försök igen."
   },
   "loyalty": {
-    "title": "Stämpelkort",
+    "title": "Lojalitetskort",
     "badge": "Pro och Obegränsad",
-    "subtitle": "En stämpel per besök. Kunderna samlar dem med sin e-postadress.",
-    "switchLabel": "Stämpelkort på eller av",
+    "subtitle": "En stämpel per besök. Kunderna samlar dem med sin e-postadress eller sitt telefonnummer.",
+    "switchLabel": "Lojalitetskort på eller av",
     "locked": "Ingår i abonnemangen Pro och Obegränsad",
     "stampsLabel": "Stämplar för en belöning",
     "stampsHelp": "Om du ändrar det här behåller kunder som redan har börjat samla sitt nuvarande mål.",
@@ -331,15 +331,15 @@
     "logoFallback": "Din logga fungerar dåligt i så liten storlek, så vi har använt en ikon. Du kan ändra den.",
     "previewTitle": "Det kunderna ser",
     "previewNote": "Stämplar räknas från dagen du slår på det. Avbokade eller återbetalda beställningar räknas inte. Slår du av det delas inga nya stämplar ut; belöningar som redan är intjänade kan fortfarande användas.",
-    "needReward": "Välj en belöning innan du slår på stämpelkortet.",
-    "saved": "Stämpelkortet har sparats",
-    "previewCardTitle": "Stämpelkort hos {truck}",
+    "needReward": "Välj en belöning innan du slår på lojalitetskortet.",
+    "saved": "Lojalitetskortet har sparats",
+    "previewCardTitle": "Lojalitetskort hos {truck}",
     "previewFree": "{left} till för gratis {dish}",
     "previewMoney": "{left} till för {amount} i rabatt",
     "previewOther": "{left} till · Belöning: {reward}",
     "stampAlt": "Stämpel",
     "stampEmptyAlt": "Stämpel kvar att få",
-    "saveFailed": "Det gick inte att spara stämpelkortet. Försök igen."
+    "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen."
   },
   "accounting": {
     "title": "Bokföring",

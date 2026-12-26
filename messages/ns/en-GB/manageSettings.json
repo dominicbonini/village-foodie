@@ -291,10 +291,10 @@
     "saveFailed": "Couldn’t save. Please try again."
   },
   "loyalty": {
-    "title": "Stamp card",
+    "title": "Loyalty card",
     "badge": "Pro and Unlimited",
-    "subtitle": "One stamp per visit. Customers collect them with their email.",
-    "switchLabel": "Stamp card on or off",
+    "subtitle": "One stamp per visit. Customers collect them with their email or phone number.",
+    "switchLabel": "Loyalty card on or off",
     "locked": "Available on Pro and Unlimited",
     "stampsLabel": "Stamps for a reward",
     "stampsHelp": "If you change this, customers part-way through keep their current target.",
@@ -331,15 +331,15 @@
     "logoFallback": "Your logo doesn’t work well this small, so we’ve used an icon. You can change it.",
     "previewTitle": "What customers see",
     "previewNote": "Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.",
-    "needReward": "Choose a reward before switching the stamp card on.",
-    "saved": "Stamp card saved",
-    "previewCardTitle": "{truck} stamp card",
+    "needReward": "Choose a reward before switching the loyalty card on.",
+    "saved": "Loyalty card saved",
+    "previewCardTitle": "{truck} loyalty card",
     "previewFree": "{left} more for a free {dish}",
     "previewMoney": "{left} more for {amount} off",
     "previewOther": "{left} more · Reward: {reward}",
     "stampAlt": "Stamp",
     "stampEmptyAlt": "Stamp to go",
-    "saveFailed": "Couldn’t save the stamp card. Please try again."
+    "saveFailed": "Couldn’t save the loyalty card. Please try again."
   },
   "accounting": {
     "title": "Accounting",

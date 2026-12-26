@@ -172,7 +172,7 @@
     "kitchenHeading": "Bu mətbəxdə istifadə olunan allergenlər",
     "kitchenNote": "Hər yeməkdə onun reseptindəki allergenlər göstərilir. Heç bir yeməyin allergen izlərindən tamamilə azad olduğuna zəmanət verə bilmərik.",
     "loyalty": {
-      "cardTitle": "{truck} — möhür kartı",
+      "cardTitle": "{truck} — loyallıq kartı",
       "willEarn": "Bu sifarişi götürəndə 1 möhür qazanacaqsınız.",
       "alreadyEarned": "Bu ziyarət üçün artıq möhür almısınız.",
       "progressFree": "{n, plural, one {# möhür} other {# möhür}} · pulsuz {dish} üçün daha {left}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# möhür} other {# möhür}} · daha {left} · Mükafat: {reward}",
       "perVisit": "Hər ziyarətə 1 möhür",
       "ready": "Mükafatınız hazırdır: {reward}",
-      "linked": "Möhür kartınız e-poçtunuza bağlıdır. Hesab lazım deyil.",
+      "linked": "Loyallıq kartınız e-poçtunuza və ya telefon nömrənizə bağlıdır. Hesab lazım deyil.",
       "boxTitle": "Mükafatınız var: {reward}",
-      "boxFrom": "Möhür kartınızdan — {truck}",
+      "boxFrom": "Loyallıq kartınızdan — {truck}",
       "useIt": "İstifadə et",
       "soldOut": "Bu məhsul bitib: {dish}. Mükafatınız növbəti dəfəyə saxlanılır.",
       "promoClash": "Mükafatları promo kodu ilə birlikdə istifadə etmək olmaz.",
-      "rewardLine": "{reward} (möhür kartı mükafatı)",
+      "rewardLine": "{dish} (loyallıq mükafatı)",
       "chooseDish": "{price} məbləğinədək istənilən yeməyi seçin",
       "stampAlt": "Möhür",
       "stampEmptyAlt": "Qalan möhür",
       "remove": "Sil",
       "addApple": "Apple Wallet-ə əlavə edin",
-      "addGoogle": "Google Wallet-ə əlavə edin"
-    }
+      "addGoogle": "Google Wallet-ə əlavə edin",
+      "readyRow": "🎁 {reward} hazırdır",
+      "added": "✓ {reward} əlavə edildi",
+      "undo": "Geri al",
+      "free": "Pulsuz",
+      "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}"
+    },
+    "emailNoteLoyalty": "təsdiq və loyallıq kartınız üçün"
   },
   "plansPdf": {
     "title": "Planlar və funksiyalar",
@@ -346,7 +352,8 @@
       "qrCode": "QR kod",
       "copied": "Kopyalandı",
       "orderLink": "Sifariş linki",
-      "kitchenScreen": "Mətbəx ekranı (KDS)"
+      "kitchenScreen": "Mətbəx ekranı (KDS)",
+      "loyalty": "Loyallıq"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Sifarişlər} one {Sifarişlər ({count})} other {Sifarişlər ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Dəyişiklikləri yadda saxla",
       "specialInstructions": "Xüsusi istəklər",
       "instructionsPlaceholder": "məs. soğansız",
-      "addToOrder": "Sifarişə əlavə et"
+      "addToOrder": "Sifarişə əlavə et",
+      "removeReward": "Pulsuz {dish} silinsin? Müştəri mükafatını geri alacaq.",
+      "removeRewardYes": "Sil",
+      "keep": "Saxla"
     },
     "typePicker": {
       "standard": "Standart",
@@ -616,6 +626,60 @@
       "reasonOutlier": "digər bazarlarınızdan çox fərqlənir",
       "weatherTitle": "Hava",
       "loadError": "Yükləmək alınmadı. Bir az sonra yenidən cəhd edin."
+    },
+    "loyalty": {
+      "title": "Loyallıq",
+      "close": "Bağla",
+      "search": "Ad, e-poçt və ya telefonla axtar",
+      "today": "Bu gün",
+      "ready": "Mükafat hazır",
+      "all": "Hamısı",
+      "footer": "Kimisə tapa bilmirsiniz? Tam e-poçtunu və ya telefon nömrəsini yazın.",
+      "progress": "{n} / {target}",
+      "readyBadge": "Mükafat hazır",
+      "noneToday": "Bu gün hələ loyallıq müştərisi yoxdur.",
+      "noneReady": "Hazır mükafat yoxdur.",
+      "noneAll": "Hələ loyallıq müştərisi yoxdur.",
+      "noMatch": "Heç kim tapılmadı.",
+      "more": "Ən yeni 200 nəfər göstərilir. Digərlərini tapmaq üçün axtarın.",
+      "loading": "Yüklənir…",
+      "failed": "Yükləmək alınmadı. Yenidən cəhd edin.",
+      "retry": "Yenidən cəhd et",
+      "back": "‹ Bütün müştərilər",
+      "meta": "{contact} · {n, plural, one {# sifariş} other {# sifariş}}",
+      "onCard": "Bu kartda {n} / {target}",
+      "rewardReady": "{reward} · hazırdır · son tarix {date}",
+      "rewardReadyNoDate": "{reward} · hazırdır",
+      "useNow": "Mükafatı indi istifadə et",
+      "addStamp": "+ Möhür əlavə et",
+      "removeStamp": "− Möhürü sil",
+      "confirmUse": "{reward} indi istifadə edilsin?",
+      "confirmAdd": "Bu karta möhür əlavə edilsin?",
+      "confirmRemove": "Bu kartdan möhür silinsin?",
+      "yes": "Bəli",
+      "cancel": "Ləğv et",
+      "actionFailed": "Alınmadı. Zəhmət olmasa, yenidən cəhd edin.",
+      "history": "Tarixçə",
+      "noHistory": "Hələ tarixçə yoxdur.",
+      "hStamp": "Möhür · sifariş #{order} · {market}",
+      "hStampNoMarket": "Möhür · sifariş #{order}",
+      "hStampCancelled": "Möhür geri alındı · sifariş #{order} ləğv edildi",
+      "hStampRefunded": "Möhür geri alındı · sifariş #{order} üçün pul qaytarıldı",
+      "hEarned": "Mükafat qazanıldı · {reward}",
+      "hUsedOrder": "Mükafat istifadə edildi · {reward} · sifariş #{order}",
+      "hUsedBy": "Mükafat istifadə edildi · {reward} · {name} tərəfindən",
+      "hAdded": "Möhür əlavə edildi · {name} tərəfindən",
+      "hRemoved": "Möhür silindi · {name} tərəfindən",
+      "hPhoneOther": "Telefon nömrəsi başqa kartda da istifadə olunub",
+      "dashboardActor": "Sifarişlər paneli",
+      "lineNew": "✓ Yeni loyallıq kartı · ilk möhür götürüləndə",
+      "lineFound": "✓ Loyallıq kartı tapıldı · {n} / {target} · möhür götürüləndə əlavə olunur",
+      "lineReady": "✓ Loyallıq kartı tapıldı · 🎁 {reward} hazırdır",
+      "lineAdded": "✓ {reward} əlavə edildi",
+      "lineAlready": "✓ Loyallıq kartı tapıldı · bu ziyarət üçün artıq möhür alıb",
+      "useIt": "İstifadə et",
+      "undo": "Geri al",
+      "openCustomer": "Bu müştərinin loyallıq kartını aç"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Sifarişiniz #{id} yeniləndi"
     },
     "offlineRejectReason": "Maşın internet bağlantısını itirdi, ona görə də bu sifarişi təsdiqləmək mümkün olmadı.",
-    "loyaltyLine": "{reward} (möhür kartı mükafatı)"
+    "loyaltyLine": "{dish} (loyallıq mükafatı)"
   },
   "eventCard": {
     "live": "Aktiv",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Adı, telefon nömrəsini və ünvanı daxil edin, poçt indeksini yoxlayın.",
     "delivery_no_time": "Bu tədbirdə çatdırılma üçün vaxt qalmayıb. Vaxt seçin.",
     "delivery_outside_address": "Bu ünvan çatdırılma zonanızdan kənardadır. Sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
-    "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin."
+    "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
+    "loyalty_reward_unavailable": "Bu loyallıq mükafatı bu sifarişdə istifadə edilə bilməz. Pulsuz yeməyi silin və yenidən cəhd edin."
   },
   "kitchenModals": {
     "close": "Bağla",
@@ -1691,7 +1756,8 @@
     "privacy": "Məxfilik siyasəti",
     "terms": "Şərtlər",
     "signOut": "Çıxış",
-    "close": "Bağla"
+    "close": "Bağla",
+    "loyalty": "Loyallıq"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Məhsul mövcud deyil} not_collected {Sifariş götürülməyib} wrong_or_missing_item {Səhv və ya çatışmayan məhsul} quality_issue {Keyfiyyət problemi} duplicate_payment {Təkrar ödəniş} customer_cancelled {Müştəri ləğv edib} other {Digər}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Yadda saxlamaq mümkün olmadı. Zəhmət olmasa, yenidən cəhd edin."
     },
     "loyalty": {
-      "title": "Möhür kartı",
+      "title": "Loyallıq kartı",
       "badge": "Pro və Limitsiz",
-      "subtitle": "Hər ziyarətə bir möhür. Müştərilər onları e-poçtları ilə toplayır.",
-      "switchLabel": "Möhür kartını aç və ya bağla",
+      "subtitle": "Hər ziyarətə bir möhür. Müştərilər onları e-poçtları və ya telefon nömrələri ilə toplayır.",
+      "switchLabel": "Loyallıq kartını aç və ya bağla",
       "locked": "Pro və Limitsiz planlarında mövcuddur",
       "stampsLabel": "Mükafat üçün möhür sayı",
       "stampsHelp": "Bunu dəyişsəniz, artıq möhür toplamağa başlamış müştərilər öz cari hədəflərini saxlayır.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Loqonuz bu qədər kiçik ölçüdə yaxşı görünmür, ona görə ikon istifadə etdik. Onu dəyişə bilərsiniz.",
       "previewTitle": "Müştərilərin gördüyü",
       "previewNote": "Möhürlər onu açdığınız gündən sayılır. Ləğv edilmiş və ya geri qaytarılmış sifarişlər sayılmır. Söndürsəniz, yeni möhürlər verilməyəcək; artıq qazanılmış mükafatlardan isə yenə istifadə etmək olar.",
-      "needReward": "Möhür kartını açmazdan əvvəl mükafat seçin.",
-      "saved": "Möhür kartı yadda saxlanıldı",
-      "previewCardTitle": "{truck} — möhür kartı",
+      "needReward": "Loyallıq kartını açmazdan əvvəl mükafat seçin.",
+      "saved": "Loyallıq kartı yadda saxlanıldı",
+      "previewCardTitle": "{truck} — loyallıq kartı",
       "previewFree": "Pulsuz {dish} üçün daha {left}",
       "previewMoney": "{amount} endirim üçün daha {left}",
       "previewOther": "Daha {left} · Mükafat: {reward}",
       "stampAlt": "Möhür",
       "stampEmptyAlt": "Qalan möhür",
-      "saveFailed": "Möhür kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin."
+      "saveFailed": "Loyallıq kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin."
     },
     "accounting": {
       "title": "Mühasibat",
@@ -4825,7 +4891,8 @@
         "paused": "Dayandırılıb — hesabı yenidən seçin",
         "nothing": "Göndəriləcək heç nə yoxdur",
         "notTrading": "İş günü deyil",
-        "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın"
+        "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın",
+        "sending": "Tezliklə göndəriləcək"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Müştəri ekranı"
       },
       "loyalty_stamp_cards": {
-        "name": "Rəqəmsal sadiqlik möhür kartları"
+        "name": "Rəqəmsal loyallıq kartları"
       },
       "delivery": {
         "name": "Çatdırılma sifarişləri"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Möhür kartları",
+        "name": "Loyallıq kartları",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Menyunuz və cədvəlinizlə bağlı WhatsApp sorğularına avtomatik cavab verin.",
       "messenger_instagram_replies": "WhatsApp-da avtomatik cavablar kimi, Messenger və Instagram sorğuları üçün.",
       "sms_order_alerts": "Sifariş hazır olanda müştərilərə avtomatik SMS göndərin.",
-      "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal möhür kartları ilə mükafatlandırın — möhürlər avtomatik toplanır və istifadə olunur.",
+      "loyalty_stamp_cards": "Daimi müştəriləri rəqəmsal loyallıq kartları ilə mükafatlandırın — loyallıq möhürləri avtomatik toplanır, mükafatlar avtomatik istifadə olunur.",
       "delivery": "Yaxınlıqdakı müştərilərə çatdırın. Çatdırılma məsafəsini, çatdırılma haqqını və minimum sifarişi siz seçirsiniz."
     },
     "metaTitle": "Planlar və funksiyaların müqayisəsi — HatchGrab {country}"

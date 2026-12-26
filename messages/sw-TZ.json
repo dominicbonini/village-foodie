@@ -172,7 +172,7 @@
     "kitchenHeading": "Viambato vinavyosababisha mzio vinavyotumika jikoni hapa",
     "kitchenNote": "Kila chakula kinaonyesha viambato vinavyosababisha mzio vilivyo kwenye mapishi yake. Hatuwezi kuhakikisha kwamba chakula chochote hakina chembechembe zake.",
     "loyalty": {
-      "cardTitle": "Kadi ya mihuri ya {truck}",
+      "cardTitle": "Kadi ya uaminifu ya {truck}",
       "willEarn": "Utapata muhuri mmoja utakapochukua oda hii.",
       "alreadyEarned": "Tayari umepata muhuri kwa ziara hii.",
       "progressFree": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi ili upate {dish} bila malipo",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {muhuri #} other {mihuri #}} · {left} zaidi · Zawadi: {reward}",
       "perVisit": "Muhuri mmoja kwa kila ziara",
       "ready": "Zawadi yako iko tayari: {reward}",
-      "linked": "Kadi yako ya mihuri imeunganishwa na barua pepe yako. Huhitaji akaunti.",
+      "linked": "Kadi yako ya uaminifu imeunganishwa na barua pepe au namba yako ya simu. Huhitaji akaunti.",
       "boxTitle": "Una zawadi: {reward}",
-      "boxFrom": "Kutoka kwenye kadi yako ya mihuri ya {truck}",
+      "boxFrom": "Kutoka kwenye kadi yako ya uaminifu ya {truck}",
       "useIt": "Itumie",
       "soldOut": "Imeisha: {dish}. Zawadi yako imehifadhiwa kwa wakati ujao.",
       "promoClash": "Zawadi haziwezi kutumika pamoja na msimbo wa punguzo.",
-      "rewardLine": "{reward} (zawadi ya kadi ya mihuri)",
+      "rewardLine": "{dish} (zawadi ya uaminifu)",
       "chooseDish": "Chagua chakula chochote hadi {price}",
       "stampAlt": "Muhuri",
       "stampEmptyAlt": "Muhuri uliobaki",
       "remove": "Ondoa",
       "addApple": "Ongeza kwenye Apple Wallet",
-      "addGoogle": "Ongeza kwenye Google Wallet"
-    }
+      "addGoogle": "Ongeza kwenye Google Wallet",
+      "readyRow": "🎁 Zawadi iko tayari: {reward}",
+      "added": "✓ Imeongezwa: {reward}",
+      "undo": "Tendua",
+      "free": "Bila malipo",
+      "nextReward": "Zawadi inayofuata: {n, plural, one {muhuri # zaidi} other {mihuri # zaidi}}"
+    },
+    "emailNoteLoyalty": "kwa uthibitisho na kadi yako ya uaminifu"
   },
   "plansPdf": {
     "title": "Vifurushi na huduma",
@@ -346,7 +352,8 @@
       "qrCode": "Msimbo wa QR",
       "copied": "Imenakiliwa",
       "orderLink": "Kiungo cha oda",
-      "kitchenScreen": "Skrini ya jikoni (KDS)"
+      "kitchenScreen": "Skrini ya jikoni (KDS)",
+      "loyalty": "Mpango wa uaminifu"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Oda} one {Oda ({count})} other {Oda ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Hifadhi mabadiliko",
       "specialInstructions": "Maelekezo maalum",
       "instructionsPlaceholder": "mf. bila kitunguu",
-      "addToOrder": "Ongeza kwenye oda"
+      "addToOrder": "Ongeza kwenye oda",
+      "removeReward": "Ondoa {dish} ya bure? Mteja atarudishiwa zawadi yake.",
+      "removeRewardYes": "Ondoa",
+      "keep": "Usiifute"
     },
     "typePicker": {
       "standard": "Kawaida",
@@ -616,6 +626,60 @@
       "reasonOutlier": "tofauti sana na masoko yako mengine",
       "weatherTitle": "Hali ya hewa",
       "loadError": "Imeshindwa kupakia. Jaribu tena baadaye."
+    },
+    "loyalty": {
+      "title": "Mpango wa uaminifu",
+      "close": "Funga",
+      "search": "Tafuta jina, barua pepe au simu",
+      "today": "Leo",
+      "ready": "Zawadi tayari",
+      "all": "Wote",
+      "footer": "Humpati mtu? Andika barua pepe au namba ya simu kamili.",
+      "progress": "{n} kati ya {target}",
+      "readyBadge": "Zawadi tayari",
+      "noneToday": "Bado hakuna wateja wa uaminifu leo.",
+      "noneReady": "Hakuna zawadi zilizo tayari.",
+      "noneAll": "Bado hakuna wateja wa uaminifu.",
+      "noMatch": "Hakuna aliyepatikana.",
+      "more": "Inaonyesha 200 wa karibuni zaidi. Tafuta ili kupata wengine.",
+      "loading": "Inapakia…",
+      "failed": "Imeshindwa kupakia. Jaribu tena.",
+      "retry": "Jaribu tena",
+      "back": "‹ Wateja wote",
+      "meta": "{contact} · {n, plural, one {oda #} other {oda #}}",
+      "onCard": "{n} kati ya {target} kwenye kadi hii",
+      "rewardReady": "{reward} · tayari · itumie hadi {date}",
+      "rewardReadyNoDate": "{reward} · tayari",
+      "useNow": "Tumia zawadi sasa",
+      "addStamp": "+ Ongeza muhuri",
+      "removeStamp": "− Ondoa muhuri",
+      "confirmUse": "Tumia {reward} sasa?",
+      "confirmAdd": "Ongeza muhuri kwenye kadi hii?",
+      "confirmRemove": "Ondoa muhuri kwenye kadi hii?",
+      "yes": "Ndiyo",
+      "cancel": "Ghairi",
+      "actionFailed": "Haikufanikiwa. Tafadhali jaribu tena.",
+      "history": "Historia",
+      "noHistory": "Bado hakuna historia.",
+      "hStamp": "Muhuri · oda #{order} · {market}",
+      "hStampNoMarket": "Muhuri · oda #{order}",
+      "hStampCancelled": "Muhuri umeondolewa · oda #{order} ilighairiwa",
+      "hStampRefunded": "Muhuri umeondolewa · oda #{order} ilirejeshewa pesa",
+      "hEarned": "Zawadi imepatikana · {reward}",
+      "hUsedOrder": "Zawadi imetumika · {reward} · oda #{order}",
+      "hUsedBy": "Zawadi imetumika · {reward} · na {name}",
+      "hAdded": "Muhuri umeongezwa · na {name}",
+      "hRemoved": "Muhuri umeondolewa · na {name}",
+      "hPhoneOther": "Namba hii ya simu inatumika pia kwenye kadi nyingine",
+      "dashboardActor": "Dashibodi",
+      "lineNew": "✓ Kadi mpya ya uaminifu · muhuri wa kwanza oda ikichukuliwa",
+      "lineFound": "✓ Kadi ya uaminifu imepatikana · {n} kati ya {target} · muhuri utaongezwa oda ikichukuliwa",
+      "lineReady": "✓ Kadi ya uaminifu imepatikana · 🎁 zawadi tayari: {reward}",
+      "lineAdded": "✓ Imeongezwa: {reward}",
+      "lineAlready": "✓ Kadi ya uaminifu imepatikana · tayari amepata muhuri kwa ziara hii",
+      "useIt": "Itumie",
+      "undo": "Tendua",
+      "openCustomer": "Fungua kadi ya uaminifu ya mteja huyu"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Oda yako #{id} imesasishwa"
     },
     "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa.",
-    "loyaltyLine": "{reward} (zawadi ya kadi ya mihuri)"
+    "loyaltyLine": "{dish} (zawadi ya uaminifu)"
   },
   "eventCard": {
     "live": "Linaendelea",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Ongeza jina, namba ya simu na anwani, kisha kagua postikodi.",
     "delivery_no_time": "Hakuna muda wa usafirishaji uliobaki kwenye tukio hili. Chagua muda.",
     "delivery_outside_address": "Anwani hii iko nje ya eneo lako la usafirishaji. Weka alama kwenye “Safirisha hata hivyo” ili kupokea oda.",
-    "delivery_address_not_found": "Anwani haijapatikana. Ikague, au weka alama kwenye “Safirisha hata hivyo” ili kupokea oda."
+    "delivery_address_not_found": "Anwani haijapatikana. Ikague, au weka alama kwenye “Safirisha hata hivyo” ili kupokea oda.",
+    "loyalty_reward_unavailable": "Zawadi hii ya uaminifu haiwezi kutumika kwenye oda hii. Ondoa chakula cha bure kisha ujaribu tena."
   },
   "kitchenModals": {
     "close": "Funga",
@@ -1691,7 +1756,8 @@
     "privacy": "Sera ya Faragha",
     "terms": "Masharti",
     "signOut": "Toka",
-    "close": "Funga"
+    "close": "Funga",
+    "loyalty": "Mpango wa uaminifu"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Bidhaa haipatikani} not_collected {Oda haikuchukuliwa} wrong_or_missing_item {Bidhaa si sahihi au imekosekana} quality_issue {Tatizo la ubora} duplicate_payment {Malipo yamejirudia} customer_cancelled {Mteja ameghairi} other {Nyingine}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Imeshindikana kuhifadhi. Tafadhali jaribu tena."
     },
     "loyalty": {
-      "title": "Kadi ya mihuri",
+      "title": "Kadi ya uaminifu",
       "badge": "Pro na Bila kikomo",
-      "subtitle": "Muhuri mmoja kwa kila ziara. Wateja huikusanya kwa barua pepe yao.",
-      "switchLabel": "Washa au zima kadi ya mihuri",
+      "subtitle": "Muhuri mmoja kwa kila ziara. Wateja huikusanya kwa barua pepe au namba yao ya simu.",
+      "switchLabel": "Washa au zima kadi ya uaminifu",
       "locked": "Inapatikana kwenye vifurushi vya Pro na Bila kikomo",
       "stampsLabel": "Mihuri inayohitajika kwa zawadi",
       "stampsHelp": "Ukibadilisha hili, wateja ambao tayari wameanza kukusanya wataendelea na lengo lao la sasa.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Nembo yako haionekani vizuri ikiwa ndogo hivi, kwa hiyo tumetumia aikoni. Unaweza kuibadilisha.",
       "previewTitle": "Kile wateja wanachoona",
       "previewNote": "Mihuri inahesabiwa kuanzia siku utakapoiwasha. Oda zilizoghairiwa au zilizorejeshewa pesa hazihesabiwi. Ukiizima, mihuri mipya haitolewi tena; zawadi ambazo tayari zimepatikana bado zinaweza kutumika.",
-      "needReward": "Chagua zawadi kabla ya kuwasha kadi ya mihuri.",
-      "saved": "Kadi ya mihuri imehifadhiwa",
-      "previewCardTitle": "Kadi ya mihuri ya {truck}",
+      "needReward": "Chagua zawadi kabla ya kuwasha kadi ya uaminifu.",
+      "saved": "Kadi ya uaminifu imehifadhiwa",
+      "previewCardTitle": "Kadi ya uaminifu ya {truck}",
       "previewFree": "{left} zaidi ili upate {dish} bila malipo",
       "previewMoney": "{left} zaidi ili upate punguzo la {amount}",
       "previewOther": "{left} zaidi · Zawadi: {reward}",
       "stampAlt": "Muhuri",
       "stampEmptyAlt": "Muhuri uliobaki",
-      "saveFailed": "Hatukuweza kuhifadhi kadi ya mihuri. Tafadhali jaribu tena."
+      "saveFailed": "Hatukuweza kuhifadhi kadi ya uaminifu. Tafadhali jaribu tena."
     },
     "accounting": {
       "title": "Uhasibu",
@@ -4825,7 +4891,8 @@
         "paused": "Imesitishwa — chagua akaunti tena",
         "nothing": "Hakuna cha kutuma",
         "notTrading": "Hakukuwa na biashara",
-        "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii"
+        "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii",
+        "sending": "Itatumwa hivi karibuni"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Skrini ya kuwaonyesha wateja"
       },
       "loyalty_stamp_cards": {
-        "name": "Kadi za stempu za kidijitali kwa wateja wa kudumu"
+        "name": "Kadi za uaminifu za kidijitali"
       },
       "delivery": {
         "name": "Oda za kusafirishwa"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Kadi za mihuri",
+        "name": "Kadi za uaminifu",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Majibu ya kiotomatiki ya WhatsApp kwa maswali kuhusu menyu na ratiba yako.",
       "messenger_instagram_replies": "Sawa na majibu ya kiotomatiki ya WhatsApp, kwa maswali ya Messenger na Instagram.",
       "sms_order_alerts": "Tuma SMS kwa wateja kiotomatiki oda yao ikiwa tayari.",
-      "loyalty_stamp_cards": "Wazawadie wateja wa kudumu kwa kadi za stempu za kidijitali — zinakusanywa na kutumiwa kiotomatiki.",
+      "loyalty_stamp_cards": "Wazawadie wateja wa kudumu kwa kadi za uaminifu za kidijitali — mihuri ya uaminifu hukusanywa na zawadi hutumiwa kiotomatiki.",
       "delivery": "Safirisha oda kwa wateja walio karibu. Wewe unachagua umbali, ada ya usafirishaji na oda ya chini kabisa."
     },
     "metaTitle": "Linganisha vifurushi na huduma — HatchGrab {country}"

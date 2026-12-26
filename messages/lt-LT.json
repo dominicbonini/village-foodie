@@ -172,7 +172,7 @@
     "kitchenHeading": "Šioje virtuvėje naudojami alergenai",
     "kitchenNote": "Prie kiekvieno patiekalo nurodyti jo recepto alergenai. Negalime garantuoti, kad patiekaluose nėra alergenų pėdsakų.",
     "loyalty": {
-      "cardTitle": "Antspaudų kortelė — {truck}",
+      "cardTitle": "Lojalumo kortelė — {truck}",
       "willEarn": "Atsiėmę šį užsakymą gausite 1 antspaudą.",
       "alreadyEarned": "Už šį apsilankymą antspaudą jau gavote.",
       "progressFree": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} ir {dish} nemokamai",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}} · dar {left} · Dovana: {reward}",
       "perVisit": "1 antspaudas už apsilankymą",
       "ready": "Jūsų dovana paruošta: {reward}",
-      "linked": "Jūsų antspaudų kortelė susieta su jūsų el. paštu. Paskyros nereikia.",
+      "linked": "Jūsų lojalumo kortelė susieta su jūsų el. paštu arba telefono numeriu. Paskyros nereikia.",
       "boxTitle": "Turite dovaną: {reward}",
-      "boxFrom": "Iš jūsų antspaudų kortelės — {truck}",
+      "boxFrom": "Iš jūsų lojalumo kortelės — {truck}",
       "useIt": "Panaudoti",
       "soldOut": "{dish} išparduota. Jūsų dovana išsaugota kitam kartui.",
       "promoClash": "Dovanų negalima naudoti kartu su nuolaidos kodu.",
-      "rewardLine": "{reward} (antspaudų kortelės dovana)",
+      "rewardLine": "{dish} (lojalumo dovana)",
       "chooseDish": "Pasirinkite bet kurį patiekalą iki {price}",
       "stampAlt": "Antspaudas",
       "stampEmptyAlt": "Dar negautas antspaudas",
       "remove": "Pašalinti",
       "addApple": "Pridėti prie Apple Wallet",
-      "addGoogle": "Pridėti prie Google Wallet"
-    }
+      "addGoogle": "Pridėti prie Google Wallet",
+      "readyRow": "🎁 Paruošta: {reward}",
+      "added": "✓ Pridėta: {reward}",
+      "undo": "Anuliuoti",
+      "free": "Nemokamai",
+      "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}"
+    },
+    "emailNoteLoyalty": "patvirtinimui ir lojalumo kortelei"
   },
   "plansPdf": {
     "title": "Planai ir funkcijos",
@@ -346,7 +352,8 @@
       "qrCode": "QR kodas",
       "copied": "Nukopijuota",
       "orderLink": "Užsakymo nuoroda",
-      "kitchenScreen": "Virtuvės ekranas"
+      "kitchenScreen": "Virtuvės ekranas",
+      "loyalty": "Lojalumas"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Užsakymai} one {Užsakymai ({count})} few {Užsakymai ({count})} many {Užsakymai ({count})} other {Užsakymai ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Išsaugoti pakeitimus",
       "specialInstructions": "Specialūs nurodymai",
       "instructionsPlaceholder": "pvz., be svogūnų",
-      "addToOrder": "Pridėti prie užsakymo"
+      "addToOrder": "Pridėti prie užsakymo",
+      "removeReward": "Pašalinti nemokamą patiekalą {dish}? Klientas atgaus savo dovaną.",
+      "removeRewardYes": "Pašalinti",
+      "keep": "Palikti"
     },
     "typePicker": {
       "standard": "Standartinis",
@@ -616,6 +626,60 @@
       "reasonOutlier": "labai skiriasi nuo kitų jūsų turgų",
       "weatherTitle": "Orai",
       "loadError": "Nepavyko įkelti. Bandykite vėliau."
+    },
+    "loyalty": {
+      "title": "Lojalumas",
+      "close": "Uždaryti",
+      "search": "Ieškoti pagal vardą, el. paštą ar telefoną",
+      "today": "Šiandien",
+      "ready": "Dovana paruošta",
+      "all": "Visi",
+      "footer": "Nerandate kliento? Įveskite visą jo el. pašto adresą arba telefono numerį.",
+      "progress": "{n} iš {target}",
+      "readyBadge": "Dovana paruošta",
+      "noneToday": "Šiandien lojalumo klientų dar nėra.",
+      "noneReady": "Paruoštų dovanų nėra.",
+      "noneAll": "Lojalumo klientų dar nėra.",
+      "noMatch": "Nieko nerasta.",
+      "more": "Rodomi 200 naujausių. Kitų ieškokite paieškoje.",
+      "loading": "Įkeliama…",
+      "failed": "Nepavyko įkelti. Bandykite dar kartą.",
+      "retry": "Bandyti dar kartą",
+      "back": "‹ Visi klientai",
+      "meta": "{contact} · {n, plural, one {# užsakymas} few {# užsakymai} many {# užsakymo} other {# užsakymų}}",
+      "onCard": "Šioje kortelėje: {n} iš {target}",
+      "rewardReady": "{reward} · paruošta · panaudoti iki {date}",
+      "rewardReadyNoDate": "{reward} · paruošta",
+      "useNow": "Panaudoti dovaną dabar",
+      "addStamp": "+ Pridėti antspaudą",
+      "removeStamp": "− Pašalinti antspaudą",
+      "confirmUse": "Panaudoti dabar: {reward}?",
+      "confirmAdd": "Pridėti antspaudą į šią kortelę?",
+      "confirmRemove": "Pašalinti antspaudą iš šios kortelės?",
+      "yes": "Taip",
+      "cancel": "Atšaukti",
+      "actionFailed": "Nepavyko. Bandykite dar kartą.",
+      "history": "Istorija",
+      "noHistory": "Istorijos dar nėra.",
+      "hStamp": "Antspaudas · užsakymas #{order} · {market}",
+      "hStampNoMarket": "Antspaudas · užsakymas #{order}",
+      "hStampCancelled": "Antspaudas atimtas · užsakymas #{order} atšauktas",
+      "hStampRefunded": "Antspaudas atimtas · už užsakymą #{order} grąžinti pinigai",
+      "hEarned": "Gauta dovana · {reward}",
+      "hUsedOrder": "Dovana panaudota · {reward} · užsakymas #{order}",
+      "hUsedBy": "Dovana panaudota · {reward} · atliko: {name}",
+      "hAdded": "Antspaudas pridėtas · atliko: {name}",
+      "hRemoved": "Antspaudas pašalintas · atliko: {name}",
+      "hPhoneOther": "Telefono numeris naudojamas ir kitoje kortelėje",
+      "dashboardActor": "Valdymo skydelis",
+      "lineNew": "✓ Nauja lojalumo kortelė · pirmas antspaudas atsiėmus",
+      "lineFound": "✓ Rasta lojalumo kortelė · {n} iš {target} · antspaudas bus pridėtas atsiėmus",
+      "lineReady": "✓ Rasta lojalumo kortelė · 🎁 paruošta: {reward}",
+      "lineAdded": "✓ Pridėta: {reward}",
+      "lineAlready": "✓ Rasta lojalumo kortelė · už šį apsilankymą antspaudas jau gautas",
+      "useIt": "Panaudoti",
+      "undo": "Anuliuoti",
+      "openCustomer": "Atidaryti šio kliento lojalumo kortelę"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Jūsų užsakymas #{id} atnaujintas"
     },
     "offlineRejectReason": "Furgonas prarado interneto ryšį, todėl šio užsakymo nepavyko patvirtinti.",
-    "loyaltyLine": "{reward} (antspaudų kortelės dovana)"
+    "loyaltyLine": "{dish} (lojalumo dovana)"
   },
   "eventCard": {
     "live": "Vyksta",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Pridėkite vardą, telefono numerį ir adresą bei patikrinkite pašto kodą.",
     "delivery_no_time": "Šiame renginyje nebeliko laisvo pristatymo laiko. Pasirinkite laiką.",
     "delivery_outside_address": "Šis adresas yra už jūsų pristatymo zonos. Pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
-    "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą."
+    "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
+    "loyalty_reward_unavailable": "Šios lojalumo dovanos negalima panaudoti šiam užsakymui. Pašalinkite nemokamą patiekalą ir bandykite dar kartą."
   },
   "kitchenModals": {
     "close": "Uždaryti",
@@ -1691,7 +1756,8 @@
     "privacy": "Privatumo politika",
     "terms": "Sąlygos",
     "signOut": "Atsijungti",
-    "close": "Uždaryti"
+    "close": "Uždaryti",
+    "loyalty": "Lojalumas"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Patiekalo nėra} not_collected {Užsakymas neatsiimtas} wrong_or_missing_item {Ne tas arba trūkstamas patiekalas} quality_issue {Kokybės problema} duplicate_payment {Dvigubas mokėjimas} customer_cancelled {Klientas atšaukė} other {Kita}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Nepavyko išsaugoti. Bandykite dar kartą."
     },
     "loyalty": {
-      "title": "Antspaudų kortelė",
+      "title": "Lojalumo kortelė",
       "badge": "Pro ir Neribotas",
-      "subtitle": "Vienas antspaudas už apsilankymą. Klientai juos renka nurodydami savo el. paštą.",
-      "switchLabel": "Antspaudų kortelė įjungta arba išjungta",
+      "subtitle": "Vienas antspaudas už apsilankymą. Klientai juos renka nurodydami savo el. paštą arba telefono numerį.",
+      "switchLabel": "Lojalumo kortelė įjungta arba išjungta",
       "locked": "Prieinama planuose Pro ir Neribotas",
       "stampsLabel": "Antspaudų skaičius dovanai gauti",
       "stampsHelp": "Jei tai pakeisite, jau pradėję rinkti klientai išlaikys savo dabartinį tikslą.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Toks mažas jūsų logotipas atrodo prastai, todėl panaudojome piktogramą. Galite ją pakeisti.",
       "previewTitle": "Ką mato klientai",
       "previewNote": "Antspaudai skaičiuojami nuo tos dienos, kai įjungiate kortelę. Atšaukti ar grąžinti užsakymai neskaičiuojami. Išjungus naujų antspaudų nebeduodama; jau gautas dovanas vis tiek galima panaudoti.",
-      "needReward": "Prieš įjungdami antspaudų kortelę pasirinkite dovaną.",
-      "saved": "Antspaudų kortelė išsaugota",
-      "previewCardTitle": "Antspaudų kortelė — {truck}",
+      "needReward": "Prieš įjungdami lojalumo kortelę pasirinkite dovaną.",
+      "saved": "Lojalumo kortelė išsaugota",
+      "previewCardTitle": "Lojalumo kortelė — {truck}",
       "previewFree": "Dar {left} ir {dish} nemokamai",
       "previewMoney": "Dar {left} iki {amount} nuolaidos",
       "previewOther": "Dar {left} · Dovana: {reward}",
       "stampAlt": "Antspaudas",
       "stampEmptyAlt": "Dar negautas antspaudas",
-      "saveFailed": "Nepavyko išsaugoti antspaudų kortelės. Bandykite dar kartą."
+      "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą."
     },
     "accounting": {
       "title": "Apskaita",
@@ -4825,7 +4891,8 @@
         "paused": "Sustabdyta — iš naujo pasirinkite sąskaitą",
         "nothing": "Nėra ką siųsti",
         "notTrading": "Neprekiauta",
-        "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta"
+        "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta",
+        "sending": "Netrukus bus išsiųsta"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Ekranas klientams"
       },
       "loyalty_stamp_cards": {
-        "name": "Skaitmeninės lojalumo kortelės su spaudais"
+        "name": "Skaitmeninės lojalumo kortelės"
       },
       "delivery": {
         "name": "Pristatymo užsakymai"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Antspaudų kortelė",
+        "name": "Lojalumo kortelė",
         "many": "no"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatiniai atsakymai į WhatsApp užklausas apie jūsų meniu ir tvarkaraštį.",
       "messenger_instagram_replies": "Tas pats, kas WhatsApp automatiniai atsakymai, tik Messenger ir Instagram užklausoms.",
       "sms_order_alerts": "Automatiškai praneškite klientams SMS žinute, kai jų užsakymas paruoštas.",
-      "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – spaudai renkami ir panaudojami automatiškai.",
+      "loyalty_stamp_cards": "Apdovanokite nuolatinius klientus skaitmeninėmis lojalumo kortelėmis – lojalumo antspaudai renkami ir dovanos panaudojamos automatiškai.",
       "delivery": "Pristatykite netoliese esantiems klientams. Atstumą, pristatymo mokestį ir minimalų užsakymą pasirenkate jūs."
     },
     "metaTitle": "Planų ir funkcijų palyginimas – HatchGrab {country}"

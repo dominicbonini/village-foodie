@@ -171,7 +171,7 @@
   "kitchenHeading": "Šajā virtuvē izmantotie alergēni",
   "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu.",
   "loyalty": {
-    "cardTitle": "Zīmogu karte — {truck}",
+    "cardTitle": "Lojalitātes karte — {truck}",
     "willEarn": "Saņemot šo pasūtījumu, jūs iegūsiet 1 zīmogu.",
     "alreadyEarned": "Par šo apmeklējumu zīmogs jums jau ir piešķirts.",
     "progressFree": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left}, un {dish} bez maksas",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} · Balva: {reward}",
     "perVisit": "1 zīmogs par apmeklējumu",
     "ready": "Jūsu balva ir gatava: {reward}",
-    "linked": "Jūsu zīmogu karte ir piesaistīta jūsu e-pastam. Konts nav vajadzīgs.",
+    "linked": "Jūsu lojalitātes karte ir piesaistīta jūsu e-pastam vai tālruņa numuram. Konts nav vajadzīgs.",
     "boxTitle": "Jums ir balva: {reward}",
-    "boxFrom": "No jūsu zīmogu kartes — {truck}",
+    "boxFrom": "No jūsu lojalitātes kartes — {truck}",
     "useIt": "Izmantot",
     "soldOut": "{dish} ir izpārdots. Jūsu balva ir saglabāta nākamajai reizei.",
     "promoClash": "Balvas nevar izmantot kopā ar promokodu.",
-    "rewardLine": "{reward} (zīmogu kartes balva)",
+    "rewardLine": "{dish} (lojalitātes balva)",
     "chooseDish": "Izvēlieties jebkuru ēdienu līdz {price}",
     "stampAlt": "Zīmogs",
     "stampEmptyAlt": "Vēl nesaņemts zīmogs",
     "remove": "Noņemt",
     "addApple": "Pievienot Apple Wallet",
-    "addGoogle": "Pievienot Google Wallet"
-  }
+    "addGoogle": "Pievienot Google Wallet",
+    "readyRow": "🎁 Balva gatava: {reward}",
+    "added": "✓ Pievienots: {reward}",
+    "undo": "Atsaukt",
+    "free": "Bez maksas",
+    "nextReward": "Līdz nākamajai balvai vēl {n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}}"
+  },
+  "emailNoteLoyalty": "apstiprinājumam un lojalitātes kartei"
 }

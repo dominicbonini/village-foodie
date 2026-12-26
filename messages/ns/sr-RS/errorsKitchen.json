@@ -82,5 +82,6 @@
   "delivery_details": "Dodajte ime, broj telefona i adresu i proverite poštanski broj.",
   "delivery_no_time": "Na ovom događaju više nema slobodnog vremena dostave. Izaberite vreme.",
   "delivery_outside_address": "Ova adresa je van vaše zone dostave. Označite „Ipak dostavi“ da biste primili porudžbinu.",
-  "delivery_address_not_found": "Adresa nije pronađena. Proverite je ili označite „Ipak dostavi“ da biste primili porudžbinu."
+  "delivery_address_not_found": "Adresa nije pronađena. Proverite je ili označite „Ipak dostavi“ da biste primili porudžbinu.",
+  "loyalty_reward_unavailable": "Ova nagrada za lojalnost ne može da se iskoristi na ovoj porudžbini. Uklonite besplatno jelo i pokušajte ponovo."
 }

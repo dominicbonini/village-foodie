@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# carimbo} many {# de carimbos} other {# carimbos}} · mais {left} · Recompensa: {reward}",
       "perVisit": "1 carimbo por visita",
       "ready": "A sua recompensa está pronta: {reward}",
-      "linked": "O seu cartão de fidelização fica associado ao seu e-mail. Não precisa de conta.",
+      "linked": "O seu cartão de fidelização fica associado ao seu e-mail ou telemóvel. Não precisa de conta.",
       "boxTitle": "Tem uma recompensa: {reward}",
       "boxFrom": "Do seu cartão de fidelização do food truck {truck}",
       "useIt": "Usar",
       "soldOut": "{dish} esgotou. A sua recompensa fica guardada para a próxima vez.",
       "promoClash": "As recompensas não podem ser usadas com um código promocional.",
-      "rewardLine": "{reward} (recompensa do cartão de fidelização)",
+      "rewardLine": "{dish} (recompensa do cartão de fidelização)",
       "chooseDish": "Escolha qualquer prato até {price}",
       "stampAlt": "Carimbo",
       "stampEmptyAlt": "Carimbo que falta",
       "remove": "Remover",
       "addApple": "Adicionar à Apple Wallet",
-      "addGoogle": "Adicionar à Google Wallet"
-    }
+      "addGoogle": "Adicionar à Google Wallet",
+      "readyRow": "🎁 Recompensa pronta: {reward}",
+      "added": "✓ Adicionado: {reward}",
+      "undo": "Anular",
+      "free": "Grátis",
+      "nextReward": "Próxima recompensa: {n, plural, one {falta # carimbo} many {faltam # de carimbos} other {faltam # carimbos}}"
+    },
+    "emailNoteLoyalty": "para a confirmação e o cartão de fidelização"
   },
   "plansPdf": {
     "title": "Planos e funcionalidades",
@@ -346,7 +352,8 @@
       "qrCode": "Código QR",
       "copied": "Copiado",
       "orderLink": "Link de encomenda",
-      "kitchenScreen": "Ecrã da cozinha"
+      "kitchenScreen": "Ecrã da cozinha",
+      "loyalty": "Fidelização"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Encomendas} one {Encomendas ({count})} other {Encomendas ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Guardar alterações",
       "specialInstructions": "Instruções especiais",
       "instructionsPlaceholder": "ex.: sem cebola",
-      "addToOrder": "Adicionar à encomenda"
+      "addToOrder": "Adicionar à encomenda",
+      "removeReward": "Remover {dish} grátis? O cliente recupera a recompensa.",
+      "removeRewardYes": "Remover",
+      "keep": "Manter"
     },
     "typePicker": {
       "standard": "Padrão",
@@ -616,6 +626,60 @@
       "reasonOutlier": "muito diferente dos seus outros mercados",
       "weatherTitle": "Tempo",
       "loadError": "Não foi possível carregar. Tente mais tarde."
+    },
+    "loyalty": {
+      "title": "Fidelização",
+      "close": "Fechar",
+      "search": "Pesquisar nome, e-mail ou telemóvel",
+      "today": "Hoje",
+      "ready": "Recompensa pronta",
+      "all": "Todos",
+      "footer": "Não encontra alguém? Escreva o e-mail ou o número de telemóvel completo.",
+      "progress": "{n} de {target}",
+      "readyBadge": "Recompensa pronta",
+      "noneToday": "Ainda não há clientes com cartão de fidelização hoje.",
+      "noneReady": "Nenhuma recompensa pronta.",
+      "noneAll": "Ainda não há clientes com cartão de fidelização.",
+      "noMatch": "Ninguém encontrado.",
+      "more": "A mostrar os 200 mais recentes. Pesquise para encontrar outros.",
+      "loading": "A carregar…",
+      "failed": "Não foi possível carregar. Tente novamente.",
+      "retry": "Tentar novamente",
+      "back": "‹ Todos os clientes",
+      "meta": "{contact} · {n, plural, one {# encomenda} many {# de encomendas} other {# encomendas}}",
+      "onCard": "{n} de {target} neste cartão",
+      "rewardReady": "{reward} · pronta · use até {date}",
+      "rewardReadyNoDate": "{reward} · pronta",
+      "useNow": "Usar recompensa agora",
+      "addStamp": "+ Adicionar carimbo",
+      "removeStamp": "− Remover carimbo",
+      "confirmUse": "Usar {reward} agora?",
+      "confirmAdd": "Adicionar um carimbo a este cartão?",
+      "confirmRemove": "Remover um carimbo deste cartão?",
+      "yes": "Sim",
+      "cancel": "Cancelar",
+      "actionFailed": "Não resultou. Tente novamente.",
+      "history": "Histórico",
+      "noHistory": "Ainda sem histórico.",
+      "hStamp": "Carimbo · encomenda #{order} · {market}",
+      "hStampNoMarket": "Carimbo · encomenda #{order}",
+      "hStampCancelled": "Carimbo retirado · a encomenda #{order} foi cancelada",
+      "hStampRefunded": "Carimbo retirado · a encomenda #{order} foi reembolsada",
+      "hEarned": "Recompensa ganha · {reward}",
+      "hUsedOrder": "Recompensa usada · {reward} · encomenda #{order}",
+      "hUsedBy": "Recompensa usada · {reward} · por {name}",
+      "hAdded": "Carimbo adicionado · por {name}",
+      "hRemoved": "Carimbo removido · por {name}",
+      "hPhoneOther": "Número de telemóvel também usado noutro cartão",
+      "dashboardActor": "Painel",
+      "lineNew": "✓ Novo cartão de fidelização · primeiro carimbo no levantamento",
+      "lineFound": "✓ Cartão de fidelização encontrado · {n} de {target} · carimbo no levantamento",
+      "lineReady": "✓ Cartão de fidelização encontrado · 🎁 recompensa pronta: {reward}",
+      "lineAdded": "✓ Adicionado: {reward}",
+      "lineAlready": "✓ Cartão de fidelização encontrado · já recebeu um carimbo nesta visita",
+      "useIt": "Usar",
+      "undo": "Anular",
+      "openCustomer": "Abrir o cartão de fidelização deste cliente"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "A sua encomenda #{id} foi atualizada"
     },
     "offlineRejectReason": "O food truck perdeu a ligação à internet, por isso não foi possível confirmar esta encomenda.",
-    "loyaltyLine": "{reward} (recompensa do cartão de fidelização)"
+    "loyaltyLine": "{dish} (recompensa do cartão de fidelização)"
   },
   "eventCard": {
     "live": "A decorrer",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Adicione o nome, o número de telefone e a morada, e verifique o código postal.",
     "delivery_no_time": "Já não há horas de entrega neste evento. Escolha uma hora.",
     "delivery_outside_address": "Esta morada está fora da sua zona de entrega. Marque «Entregar mesmo assim» para aceitar a encomenda.",
-    "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda."
+    "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda.",
+    "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente."
   },
   "kitchenModals": {
     "close": "Fechar",
@@ -1691,7 +1756,8 @@
     "privacy": "Política de privacidade",
     "terms": "Termos",
     "signOut": "Terminar sessão",
-    "close": "Fechar"
+    "close": "Fechar",
+    "loyalty": "Fidelização"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artigo indisponível} not_collected {Encomenda não levantada} wrong_or_missing_item {Artigo errado ou em falta} quality_issue {Problema de qualidade} duplicate_payment {Pagamento duplicado} customer_cancelled {Cancelada pelo cliente} other {Outro}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Cartão de fidelização",
       "badge": "Pro e Ilimitado",
-      "subtitle": "Um carimbo por visita. Os clientes juntam-nos com o e-mail deles.",
+      "subtitle": "Um carimbo por visita. Os clientes juntam-nos com o e-mail ou telemóvel deles.",
       "switchLabel": "Ativar ou desativar o cartão de fidelização",
       "locked": "Disponível nos planos Pro e Ilimitado",
       "stampsLabel": "Carimbos para a recompensa",
@@ -4825,7 +4891,8 @@
         "paused": "Em pausa — escolha novamente uma conta",
         "nothing": "Nada a enviar",
         "notTrading": "Não abriu",
-        "waiting": "A aguardar — feche {event} para concluir este dia"
+        "waiting": "A aguardar — feche {event} para concluir este dia",
+        "sending": "Envio em breve"
       }
     }
   },
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Respostas automáticas a perguntas no WhatsApp sobre a sua ementa e a sua agenda.",
       "messenger_instagram_replies": "Igual às respostas automáticas do WhatsApp, para perguntas no Messenger e no Instagram.",
       "sms_order_alerts": "Envie automaticamente uma SMS aos clientes quando a encomenda estiver pronta.",
-      "loyalty_stamp_cards": "Recompense os clientes habituais com cartões de fidelização digitais — os carimbos são atribuídos e trocados automaticamente.",
+      "loyalty_stamp_cards": "Recompense os clientes habituais com cartões de fidelização digitais — os carimbos são atribuídos e as recompensas trocadas automaticamente.",
       "delivery": "Entregue a clientes nas proximidades. Escolhe a distância, a taxa de entrega e a encomenda mínima."
     },
     "metaTitle": "Planos e funcionalidades comparados — HatchGrab {country}"

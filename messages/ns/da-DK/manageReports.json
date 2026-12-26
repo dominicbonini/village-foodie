@@ -328,7 +328,8 @@
       "paused": "På pause — vælg en konto igen",
       "nothing": "Intet at sende",
       "notTrading": "Ingen salgsdag",
-      "waiting": "Venter — luk {event} for at afslutte dagen"
+      "waiting": "Venter — luk {event} for at afslutte dagen",
+      "sending": "Sendes snart"
     }
   }
 }

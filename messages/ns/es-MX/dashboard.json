@@ -48,5 +48,11 @@
     "noWeather": "El clima se agrega la tarde anterior.",
     "weatherTitle": "Clima",
     "loadError": "No se pudo cargar. Inténtalo más tarde."
+  },
+  "loyalty": {
+    "lineAdded": "✓ Agregado: {reward}",
+    "addStamp": "+ Agregar sello",
+    "confirmAdd": "¿Agregar un sello a esta tarjeta?",
+    "hAdded": "Sello agregado · por {name}"
   }
 }

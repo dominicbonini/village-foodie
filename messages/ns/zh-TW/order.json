@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, other {已集 # 點}} · 再集 {left} 點 · 獎勵：{reward}",
     "perVisit": "每次消費集 1 點",
     "ready": "你的獎勵已可兌換：{reward}",
-    "linked": "你的集點卡已綁定你的電子郵件，不需註冊帳號。",
+    "linked": "你的集點卡已綁定你的電子郵件或手機號碼，不需註冊帳號。",
     "boxTitle": "你有一項獎勵：{reward}",
     "boxFrom": "來自你的 {truck} 集點卡",
     "useIt": "使用",
     "soldOut": "{dish} 已售完，你的獎勵會保留到下次使用。",
     "promoClash": "獎勵無法與優惠碼同時使用。",
-    "rewardLine": "{reward}（集點卡獎勵）",
+    "rewardLine": "{dish}（集點獎勵）",
     "chooseDish": "可選擇 {price} 以內的任一餐點",
     "stampAlt": "已集點",
     "stampEmptyAlt": "未集點",
     "remove": "移除",
     "addApple": "加入 Apple Wallet",
-    "addGoogle": "新增至 Google Wallet"
-  }
+    "addGoogle": "新增至 Google Wallet",
+    "readyRow": "🎁 {reward} 已可兌換",
+    "added": "✓ 已加入 {reward}",
+    "undo": "復原",
+    "free": "免費",
+    "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵"
+  },
+  "emailNoteLoyalty": "用於確認信與集點卡"
 }

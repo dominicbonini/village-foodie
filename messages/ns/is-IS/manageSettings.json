@@ -291,10 +291,10 @@
     "saveFailed": "Ekki tókst að vista. Reyndu aftur."
   },
   "loyalty": {
-    "title": "Stimpilkort",
+    "title": "Vildarkort",
     "badge": "Pro og Ótakmarkað",
-    "subtitle": "Einn stimpill fyrir hverja heimsókn. Viðskiptavinir safna þeim með netfanginu sínu.",
-    "switchLabel": "Kveikt eða slökkt á stimpilkorti",
+    "subtitle": "Einn stimpill fyrir hverja heimsókn. Viðskiptavinir safna þeim með netfanginu sínu eða símanúmeri.",
+    "switchLabel": "Kveikt eða slökkt á vildarkorti",
     "locked": "Í boði í Pro og Ótakmarkað",
     "stampsLabel": "Stimplar fyrir verðlaun",
     "stampsHelp": "Ef þú breytir þessu halda viðskiptavinir sem eru byrjaðir að safna sínu núverandi markmiði.",
@@ -331,15 +331,15 @@
     "logoFallback": "Merkið þitt nýtur sín ekki í svona lítilli stærð, svo við notuðum tákn í staðinn. Þú getur breytt því.",
     "previewTitle": "Það sem viðskiptavinir sjá",
     "previewNote": "Stimplar teljast frá deginum sem þú kveikir á kortinu. Afpantaðar eða endurgreiddar pantanir teljast ekki með. Ef þú slekkur á því koma engir nýir stimplar; verðlaun sem þegar hafa unnist er enn hægt að nota.",
-    "needReward": "Veldu verðlaun áður en þú kveikir á stimpilkortinu.",
-    "saved": "Stimpilkort vistað",
-    "previewCardTitle": "Stimpilkort — {truck}",
+    "needReward": "Veldu verðlaun áður en þú kveikir á vildarkortinu.",
+    "saved": "Vildarkort vistað",
+    "previewCardTitle": "Vildarkort — {truck}",
     "previewFree": "{left} í viðbót og þú færð {dish} ókeypis",
     "previewMoney": "{left} í viðbót og þú færð {amount} afslátt",
     "previewOther": "{left} í viðbót · Verðlaun: {reward}",
     "stampAlt": "Stimpill",
     "stampEmptyAlt": "Stimpill eftir",
-    "saveFailed": "Ekki tókst að vista stimpilkortið. Reyndu aftur."
+    "saveFailed": "Ekki tókst að vista vildarkortið. Reyndu aftur."
   },
   "accounting": {
     "title": "Bókhald",

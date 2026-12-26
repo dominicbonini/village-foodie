@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Porosia juaj #{id} është përditësuar"
   },
   "offlineRejectReason": "Furgoni humbi lidhjen me internetin, ndaj kjo porosi nuk mund të konfirmohej.",
-  "loyaltyLine": "{reward} (shpërblim nga karta e besnikërisë)"
+  "loyaltyLine": "{dish} (shpërblim nga karta e besnikërisë)"
 }

@@ -123,7 +123,7 @@
       "many": "no"
     },
     "loyalty": {
-      "name": "Damga kartları",
+      "name": "Sadakat kartları",
       "many": "yes"
     }
   }

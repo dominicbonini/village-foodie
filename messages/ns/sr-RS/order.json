@@ -171,7 +171,7 @@
   "kitchenHeading": "Alergeni koji se koriste u ovoj kuhinji",
   "kitchenNote": "Uz svako jelo navedeni su alergeni iz njegovog recepta. Ne možemo da garantujemo da nijedno jelo ne sadrži tragove.",
   "loyalty": {
-    "cardTitle": "Kartica sa pečatima — {truck}",
+    "cardTitle": "Kartica lojalnosti — {truck}",
     "willEarn": "Dobićete 1 pečat kada preuzmete ovu porudžbinu.",
     "alreadyEarned": "Već ste dobili pečat za ovu posetu.",
     "progressFree": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} do besplatnog jela: {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} · Nagrada: {reward}",
     "perVisit": "1 pečat po poseti",
     "ready": "Vaša nagrada je spremna: {reward}",
-    "linked": "Vaša kartica sa pečatima povezana je sa vašom adresom e-pošte. Nalog nije potreban.",
+    "linked": "Vaša kartica lojalnosti povezana je sa vašom adresom e-pošte ili brojem telefona. Nalog nije potreban.",
     "boxTitle": "Imate nagradu: {reward}",
-    "boxFrom": "Sa vaše kartice sa pečatima — {truck}",
+    "boxFrom": "Sa vaše kartice lojalnosti — {truck}",
     "useIt": "Iskoristi",
     "soldOut": "Rasprodato: {dish}. Vaša nagrada je sačuvana za sledeći put.",
     "promoClash": "Nagrade se ne mogu koristiti uz promo kod.",
-    "rewardLine": "{reward} (nagrada sa kartice sa pečatima)",
+    "rewardLine": "{dish} (nagrada za lojalnost)",
     "chooseDish": "Izaberite bilo koje jelo do {price}",
     "stampAlt": "Pečat",
     "stampEmptyAlt": "Preostali pečat",
     "remove": "Ukloni",
     "addApple": "Dodaj u Apple Wallet",
-    "addGoogle": "Dodaj u Google Wallet"
-  }
+    "addGoogle": "Dodaj u Google Wallet",
+    "readyRow": "🎁 Nagrada je spremna: {reward}",
+    "added": "✓ Dodato: {reward}",
+    "undo": "Poništi",
+    "free": "Besplatno",
+    "nextReward": "Do sledeće nagrade: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}"
+  },
+  "emailNoteLoyalty": "za potvrdu i karticu lojalnosti"
 }

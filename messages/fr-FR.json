@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# tampon} other {# tampons}} · encore {left} · Récompense : {reward}",
       "perVisit": "1 tampon par visite",
       "ready": "Votre récompense est prête : {reward}",
-      "linked": "Votre carte de fidélité est liée à votre e-mail. Aucun compte nécessaire.",
+      "linked": "Votre carte de fidélité est liée à votre e-mail ou à votre numéro de téléphone. Aucun compte nécessaire.",
       "boxTitle": "Vous avez une récompense : {reward}",
       "boxFrom": "De votre carte de fidélité {truck}",
       "useIt": "L’utiliser",
       "soldOut": "{dish} n’est plus disponible. Votre récompense est conservée pour la prochaine fois.",
       "promoClash": "Les récompenses ne sont pas cumulables avec un code promotionnel.",
-      "rewardLine": "{reward} (récompense carte de fidélité)",
+      "rewardLine": "{dish} (récompense fidélité)",
       "chooseDish": "Choisissez un plat jusqu’à {price}",
       "stampAlt": "Tampon",
       "stampEmptyAlt": "Tampon à obtenir",
       "remove": "Retirer",
       "addApple": "Ajouter à Apple Wallet",
-      "addGoogle": "Ajouter à Google Wallet"
-    }
+      "addGoogle": "Ajouter à Google Wallet",
+      "readyRow": "🎁 Récompense prête : {reward}",
+      "added": "✓ Récompense ajoutée : {reward}",
+      "undo": "Annuler",
+      "free": "Offert",
+      "nextReward": "Prochaine récompense : encore {n, plural, one {# tampon} other {# tampons}}"
+    },
+    "emailNoteLoyalty": "pour votre confirmation et votre carte de fidélité"
   },
   "plansPdf": {
     "title": "Offres et fonctionnalités",
@@ -346,7 +352,8 @@
       "qrCode": "Code QR",
       "copied": "Copié",
       "orderLink": "Lien de commande",
-      "kitchenScreen": "Écran cuisine"
+      "kitchenScreen": "Écran cuisine",
+      "loyalty": "Fidélité"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Commandes} one {Commandes ({count})} other {Commandes ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Enregistrer",
       "specialInstructions": "Consignes particulières",
       "instructionsPlaceholder": "par ex. sans oignons",
-      "addToOrder": "Ajouter à la commande"
+      "addToOrder": "Ajouter à la commande",
+      "removeReward": "Retirer le plat offert {dish} ? Le client récupère sa récompense.",
+      "removeRewardYes": "Retirer",
+      "keep": "Conserver"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "très différent de vos autres marchés",
       "weatherTitle": "Météo",
       "loadError": "Impossible de charger ceci. Réessayez plus tard."
+    },
+    "loyalty": {
+      "title": "Fidélité",
+      "close": "Fermer",
+      "search": "Rechercher un nom, un e-mail ou un téléphone",
+      "today": "Aujourd’hui",
+      "ready": "Récompense prête",
+      "all": "Tous",
+      "footer": "Client introuvable ? Saisissez son e-mail ou son numéro de téléphone complet.",
+      "progress": "{n} sur {target}",
+      "readyBadge": "Récompense prête",
+      "noneToday": "Aucun client avec carte de fidélité aujourd’hui pour l’instant.",
+      "noneReady": "Aucune récompense prête.",
+      "noneAll": "Aucun client avec carte de fidélité pour l’instant.",
+      "noMatch": "Aucun résultat.",
+      "more": "Affichage des 200 plus récents. Lancez une recherche pour trouver les autres.",
+      "loading": "Chargement…",
+      "failed": "Chargement impossible. Réessayez.",
+      "retry": "Réessayer",
+      "back": "‹ Tous les clients",
+      "meta": "{contact} · {n, plural, one {# commande} other {# commandes}}",
+      "onCard": "{n} sur {target} sur cette carte",
+      "rewardReady": "{reward} · prête · à utiliser avant le {date}",
+      "rewardReadyNoDate": "{reward} · prête",
+      "useNow": "Utiliser la récompense",
+      "addStamp": "+ Ajouter un tampon",
+      "removeStamp": "− Retirer un tampon",
+      "confirmUse": "Utiliser {reward} maintenant ?",
+      "confirmAdd": "Ajouter un tampon sur cette carte ?",
+      "confirmRemove": "Retirer un tampon de cette carte ?",
+      "yes": "Oui",
+      "cancel": "Annuler",
+      "actionFailed": "Ça n’a pas marché. Veuillez réessayer.",
+      "history": "Historique",
+      "noHistory": "Aucun historique pour l’instant.",
+      "hStamp": "Tampon · commande #{order} · {market}",
+      "hStampNoMarket": "Tampon · commande #{order}",
+      "hStampCancelled": "Tampon retiré · commande #{order} annulée",
+      "hStampRefunded": "Tampon retiré · commande #{order} remboursée",
+      "hEarned": "Récompense gagnée · {reward}",
+      "hUsedOrder": "Récompense utilisée · {reward} · commande #{order}",
+      "hUsedBy": "Récompense utilisée · {reward} · par {name}",
+      "hAdded": "Tampon ajouté · par {name}",
+      "hRemoved": "Tampon retiré · par {name}",
+      "hPhoneOther": "Numéro de téléphone aussi utilisé sur une autre carte",
+      "dashboardActor": "Tableau de bord",
+      "lineNew": "✓ Nouvelle carte de fidélité · premier tampon au retrait",
+      "lineFound": "✓ Carte de fidélité trouvée · {n} sur {target} · tampon ajouté au retrait",
+      "lineReady": "✓ Carte de fidélité trouvée · 🎁 récompense prête : {reward}",
+      "lineAdded": "✓ Récompense ajoutée : {reward}",
+      "lineAlready": "✓ Carte de fidélité trouvée · tampon déjà obtenu pour cette visite",
+      "useIt": "L’utiliser",
+      "undo": "Annuler",
+      "openCustomer": "Ouvrir la carte de fidélité de ce client"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Votre commande #{id} a été modifiée"
     },
     "offlineRejectReason": "Le camion a perdu sa connexion Internet, cette commande n’a donc pas pu être confirmée.",
-    "loyaltyLine": "{reward} (récompense carte de fidélité)"
+    "loyaltyLine": "{dish} (récompense fidélité)"
   },
   "eventCard": {
     "live": "En cours",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Ajoutez le nom, le numéro de téléphone et l’adresse, et vérifiez le code postal.",
     "delivery_no_time": "Il ne reste plus d’heure de livraison pour cet événement. Choisissez une heure.",
     "delivery_outside_address": "Cette adresse est hors de votre zone de livraison. Cochez « Livrer quand même » pour prendre la commande.",
-    "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande."
+    "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande.",
+    "loyalty_reward_unavailable": "Cette récompense fidélité ne peut pas être utilisée sur cette commande. Retirez le plat offert et réessayez."
   },
   "kitchenModals": {
     "close": "Fermer",
@@ -1691,7 +1756,8 @@
     "privacy": "Confidentialité",
     "terms": "Conditions",
     "signOut": "Se déconnecter",
-    "close": "Fermer"
+    "close": "Fermer",
+    "loyalty": "Fidélité"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Article indisponible} not_collected {Commande non retirée} wrong_or_missing_item {Article erroné ou manquant} quality_issue {Problème de qualité} duplicate_payment {Paiement en double} customer_cancelled {Annulée par le client} other {Autre}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Carte de fidélité",
       "badge": "Pro et Illimité",
-      "subtitle": "Un tampon par visite. Les clients les cumulent avec leur e-mail.",
+      "subtitle": "Un tampon par visite. Les clients les cumulent avec leur e-mail ou leur numéro de téléphone.",
       "switchLabel": "Activer ou désactiver la carte de fidélité",
       "locked": "Disponible avec Pro et Illimité",
       "stampsLabel": "Tampons pour une récompense",
@@ -4825,7 +4891,8 @@
         "paused": "En pause — choisissez à nouveau un compte",
         "nothing": "Rien à envoyer",
         "notTrading": "Pas d’activité",
-        "waiting": "En attente — terminez {event} pour finaliser cette journée"
+        "waiting": "En attente — terminez {event} pour finaliser cette journée",
+        "sending": "Envoi imminent"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Écran côté client"
       },
       "loyalty_stamp_cards": {
-        "name": "Cartes de fidélité à tampons numériques"
+        "name": "Cartes de fidélité numériques"
       },
       "delivery": {
         "name": "Commandes en livraison"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Réponses automatiques WhatsApp aux demandes sur votre carte et votre planning.",
       "messenger_instagram_replies": "Comme les réponses automatiques WhatsApp, pour les demandes Messenger et Instagram.",
       "sms_order_alerts": "Prévenez automatiquement les clients par SMS quand leur commande est prête.",
-      "loyalty_stamp_cards": "Récompensez vos clients fidèles avec des cartes de fidélité numériques à tampons — collectés et utilisés automatiquement.",
+      "loyalty_stamp_cards": "Récompensez vos clients fidèles avec des cartes de fidélité numériques — tampons de fidélité cumulés et récompenses utilisées automatiquement.",
       "delivery": "Livrez les clients à proximité. Vous choisissez la distance, les frais de livraison et la commande minimum."
     },
     "metaTitle": "Offres et fonctionnalités comparées — HatchGrab {country}"

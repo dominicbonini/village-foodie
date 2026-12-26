@@ -291,10 +291,10 @@
     "saveFailed": "No s’ha pogut desar. Torna-ho a provar."
   },
   "loyalty": {
-    "title": "Targeta de segells",
+    "title": "Targeta de fidelitat",
     "badge": "Pro i Il·limitat",
-    "subtitle": "Un segell per visita. Els clients els acumulen amb el seu correu electrònic.",
-    "switchLabel": "Activa o desactiva la targeta de segells",
+    "subtitle": "Un segell per visita. Els clients els acumulen amb el seu correu electrònic o número de telèfon.",
+    "switchLabel": "Activa o desactiva la targeta de fidelitat",
     "locked": "Disponible als plans Pro i Il·limitat",
     "stampsLabel": "Segells per a un premi",
     "stampsHelp": "Si ho canvies, els clients que ja han començat mantenen el seu objectiu actual.",
@@ -331,15 +331,15 @@
     "logoFallback": "El teu logotip no es veu bé tan petit, així que hem fet servir una icona. La pots canviar.",
     "previewTitle": "El que veuen els clients",
     "previewNote": "Els segells compten des del dia que l’activis. Les comandes cancel·lades o retornades no compten. Si la desactives, no es donen segells nous; els premis ja guanyats es poden continuar fent servir.",
-    "needReward": "Tria un premi abans d’activar la targeta de segells.",
-    "saved": "S’ha desat la targeta de segells",
-    "previewCardTitle": "Targeta de segells — {truck}",
+    "needReward": "Tria un premi abans d’activar la targeta de fidelitat.",
+    "saved": "S’ha desat la targeta de fidelitat",
+    "previewCardTitle": "Targeta de fidelitat — {truck}",
     "previewFree": "{left} més per a {dish} gratis",
     "previewMoney": "{left} més per a {amount} de descompte",
     "previewOther": "{left} més · Premi: {reward}",
     "stampAlt": "Segell",
     "stampEmptyAlt": "Segell pendent",
-    "saveFailed": "No s’ha pogut desar la targeta de segells. Torna-ho a provar."
+    "saveFailed": "No s’ha pogut desar la targeta de fidelitat. Torna-ho a provar."
   },
   "accounting": {
     "title": "Comptabilitat",

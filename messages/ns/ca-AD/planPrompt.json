@@ -123,7 +123,7 @@
       "many": "yes"
     },
     "loyalty": {
-      "name": "Les targetes de segells",
+      "name": "Les targetes de fidelitat",
       "many": "yes"
     }
   }

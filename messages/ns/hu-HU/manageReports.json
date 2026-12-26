@@ -328,7 +328,8 @@
       "paused": "Szünetel — válasszon újra számlát",
       "nothing": "Nincs mit küldeni",
       "notTrading": "Nem volt árusítás",
-      "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson"
+      "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson",
+      "sending": "Hamarosan küldjük"
     }
   }
 }

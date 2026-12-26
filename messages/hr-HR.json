@@ -172,7 +172,7 @@
     "kitchenHeading": "Alergeni koji se koriste u ovoj kuhinji",
     "kitchenNote": "Uz svako jelo navedeni su alergeni iz njegova recepta. Ne možemo jamčiti da nijedno jelo ne sadrži tragove.",
     "loyalty": {
-      "cardTitle": "Kartica s pečatima — {truck}",
+      "cardTitle": "Kartica vjernosti — {truck}",
       "willEarn": "Dobit ćete 1 pečat kad preuzmete ovu narudžbu.",
       "alreadyEarned": "Za ovaj posjet već imate pečat.",
       "progressFree": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} · Nagrada: {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# pečat} few {# pečata} other {# pečata}} · još {left} · Nagrada: {reward}",
       "perVisit": "1 pečat po posjetu",
       "ready": "Vaša nagrada je spremna: {reward}",
-      "linked": "Vaša kartica s pečatima povezana je s vašom e-poštom. Račun nije potreban.",
+      "linked": "Vaša kartica vjernosti povezana je s vašom e-poštom ili brojem telefona. Račun nije potreban.",
       "boxTitle": "Imate nagradu: {reward}",
-      "boxFrom": "S vaše kartice s pečatima — {truck}",
+      "boxFrom": "S vaše kartice vjernosti — {truck}",
       "useIt": "Iskoristi",
       "soldOut": "Artikl {dish} je rasprodan. Vaša nagrada čuva se za sljedeći put.",
       "promoClash": "Nagrade se ne mogu koristiti uz promotivni kod.",
-      "rewardLine": "{reward} (nagrada s kartice s pečatima)",
+      "rewardLine": "{dish} (nagrada za vjernost)",
       "chooseDish": "Odaberite bilo koje jelo do {price}",
       "stampAlt": "Pečat",
       "stampEmptyAlt": "Nedostajući pečat",
       "remove": "Ukloni",
       "addApple": "Dodaj u Apple Wallet",
-      "addGoogle": "Dodaj u Google Wallet"
-    }
+      "addGoogle": "Dodaj u Google Wallet",
+      "readyRow": "🎁 Nagrada je spremna: {reward}",
+      "added": "✓ Dodano: {reward}",
+      "undo": "Poništi",
+      "free": "Besplatno",
+      "nextReward": "Sljedeća nagrada: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}"
+    },
+    "emailNoteLoyalty": "za potvrdu i karticu vjernosti"
   },
   "plansPdf": {
     "title": "Paketi i značajke",
@@ -346,7 +352,8 @@
       "qrCode": "QR kôd",
       "copied": "Kopirano",
       "orderLink": "Poveznica za narudžbe",
-      "kitchenScreen": "Kuhinjski zaslon"
+      "kitchenScreen": "Kuhinjski zaslon",
+      "loyalty": "Vjernost kupaca"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Narudžbe} one {Narudžbe ({count})} few {Narudžbe ({count})} other {Narudžbe ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Spremi promjene",
       "specialInstructions": "Posebne upute",
       "instructionsPlaceholder": "npr. bez luka",
-      "addToOrder": "Dodaj u narudžbu"
+      "addToOrder": "Dodaj u narudžbu",
+      "removeReward": "Ukloniti besplatno jelo {dish}? Kupac dobiva nagradu natrag.",
+      "removeRewardYes": "Ukloni",
+      "keep": "Zadrži"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "jako se razlikuje od ostalih tržnica",
       "weatherTitle": "Vrijeme",
       "loadError": "Učitavanje nije uspjelo. Pokušajte ponovno kasnije."
+    },
+    "loyalty": {
+      "title": "Vjernost kupaca",
+      "close": "Zatvori",
+      "search": "Pretraži ime, e-poštu ili telefon",
+      "today": "Danas",
+      "ready": "Nagrada spremna",
+      "all": "Svi",
+      "footer": "Ne možete nekoga pronaći? Upišite cijelu adresu e-pošte ili broj telefona.",
+      "progress": "{n} od {target}",
+      "readyBadge": "Nagrada spremna",
+      "noneToday": "Danas još nema kupaca s karticom vjernosti.",
+      "noneReady": "Nema spremnih nagrada.",
+      "noneAll": "Još nema kupaca s karticom vjernosti.",
+      "noMatch": "Nitko nije pronađen.",
+      "more": "Prikazuje se 200 najnovijih. Pretražite da biste pronašli ostale.",
+      "loading": "Učitavanje…",
+      "failed": "Učitavanje nije uspjelo. Pokušajte ponovno.",
+      "retry": "Pokušaj ponovno",
+      "back": "‹ Svi kupci",
+      "meta": "{contact} · {n, plural, one {# narudžba} few {# narudžbe} other {# narudžbi}}",
+      "onCard": "{n} od {target} na ovoj kartici",
+      "rewardReady": "{reward} · spremna · iskoristite do {date}",
+      "rewardReadyNoDate": "{reward} · spremna",
+      "useNow": "Iskoristi nagradu sada",
+      "addStamp": "+ Dodaj pečat",
+      "removeStamp": "− Ukloni pečat",
+      "confirmUse": "Iskoristiti sada: {reward}?",
+      "confirmAdd": "Dodati pečat na ovu karticu?",
+      "confirmRemove": "Ukloniti pečat s ove kartice?",
+      "yes": "Da",
+      "cancel": "Odustani",
+      "actionFailed": "Nije uspjelo. Pokušajte ponovno.",
+      "history": "Povijest",
+      "noHistory": "Još nema povijesti.",
+      "hStamp": "Pečat · narudžba #{order} · {market}",
+      "hStampNoMarket": "Pečat · narudžba #{order}",
+      "hStampCancelled": "Pečat oduzet · narudžba #{order} je otkazana",
+      "hStampRefunded": "Pečat oduzet · narudžba #{order} je refundirana",
+      "hEarned": "Nagrada zarađena · {reward}",
+      "hUsedOrder": "Nagrada iskorištena · {reward} · narudžba #{order}",
+      "hUsedBy": "Nagrada iskorištena · {reward} · {name}",
+      "hAdded": "Pečat dodan · {name}",
+      "hRemoved": "Pečat uklonjen · {name}",
+      "hPhoneOther": "Broj telefona koristi se i na drugoj kartici",
+      "dashboardActor": "Nadzorna ploča",
+      "lineNew": "✓ Nova kartica vjernosti · prvi pečat pri preuzimanju",
+      "lineFound": "✓ Kartica vjernosti pronađena · {n} od {target} · pečat pri preuzimanju",
+      "lineReady": "✓ Kartica vjernosti pronađena · 🎁 nagrada spremna: {reward}",
+      "lineAdded": "✓ Dodano: {reward}",
+      "lineAlready": "✓ Kartica vjernosti pronađena · pečat za ovaj posjet već je dobiven",
+      "useIt": "Iskoristi",
+      "undo": "Poništi",
+      "openCustomer": "Otvori karticu vjernosti ovog kupca"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Vaša je narudžba #{id} izmijenjena"
     },
     "offlineRejectReason": "Food truck je izgubio internetsku vezu, pa ova narudžba nije mogla biti potvrđena.",
-    "loyaltyLine": "{reward} (nagrada s kartice s pečatima)"
+    "loyaltyLine": "{dish} (nagrada za vjernost)"
   },
   "eventCard": {
     "live": "Uživo",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Dodajte ime, broj telefona i adresu te provjerite poštanski broj.",
     "delivery_no_time": "Na ovom događaju više nema slobodnog vremena dostave. Odaberite vrijeme.",
     "delivery_outside_address": "Ova je adresa izvan vašeg područja dostave. Označite „Ipak dostavi“ da biste primili narudžbu.",
-    "delivery_address_not_found": "Adresa nije pronađena. Provjerite je ili označite „Ipak dostavi“ da biste primili narudžbu."
+    "delivery_address_not_found": "Adresa nije pronađena. Provjerite je ili označite „Ipak dostavi“ da biste primili narudžbu.",
+    "loyalty_reward_unavailable": "Ova nagrada za vjernost ne može se iskoristiti na ovoj narudžbi. Uklonite besplatno jelo i pokušajte ponovno."
   },
   "kitchenModals": {
     "close": "Zatvori",
@@ -1691,7 +1756,8 @@
     "privacy": "Pravila privatnosti",
     "terms": "Uvjeti",
     "signOut": "Odjava",
-    "close": "Zatvori"
+    "close": "Zatvori",
+    "loyalty": "Vjernost kupaca"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikl nije dostupan} not_collected {Narudžba nije preuzeta} wrong_or_missing_item {Pogrešan artikl ili artikl nedostaje} quality_issue {Problem s kvalitetom} duplicate_payment {Dvostruko plaćanje} customer_cancelled {Kupac je otkazao} other {Ostalo}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Spremanje nije uspjelo. Pokušajte ponovno."
     },
     "loyalty": {
-      "title": "Kartica s pečatima",
+      "title": "Kartica vjernosti",
       "badge": "Pro i Neograničeno",
-      "subtitle": "Jedan pečat po posjetu. Kupci ih skupljaju svojom e-poštom.",
-      "switchLabel": "Kartica s pečatima uključena ili isključena",
+      "subtitle": "Jedan pečat po posjetu. Kupci ih skupljaju svojom e-poštom ili brojem telefona.",
+      "switchLabel": "Kartica vjernosti uključena ili isključena",
       "locked": "Dostupno u paketima Pro i Neograničeno",
       "stampsLabel": "Pečati za nagradu",
       "stampsHelp": "Ako ovo promijenite, kupci koji su već počeli skupljati zadržavaju svoj trenutačni cilj.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Vaš logotip ne izgleda dobro u tako maloj veličini pa smo upotrijebili ikonu. Možete je promijeniti.",
       "previewTitle": "Što kupci vide",
       "previewNote": "Pečati se broje od dana kad je uključite. Otkazane ili refundirane narudžbe ne broje se. Ako je isključite, novi se pečati više ne dodjeljuju; već zarađene nagrade i dalje se mogu iskoristiti.",
-      "needReward": "Odaberite nagradu prije uključivanja kartice s pečatima.",
-      "saved": "Kartica s pečatima spremljena",
-      "previewCardTitle": "Kartica s pečatima — {truck}",
+      "needReward": "Odaberite nagradu prije uključivanja kartice vjernosti.",
+      "saved": "Kartica vjernosti spremljena",
+      "previewCardTitle": "Kartica vjernosti — {truck}",
       "previewFree": "Još {left} · Nagrada: {dish} gratis",
       "previewMoney": "Još {left} do popusta od {amount}",
       "previewOther": "Još {left} · Nagrada: {reward}",
       "stampAlt": "Pečat",
       "stampEmptyAlt": "Nedostajući pečat",
-      "saveFailed": "Spremanje kartice s pečatima nije uspjelo. Pokušajte ponovno."
+      "saveFailed": "Spremanje kartice vjernosti nije uspjelo. Pokušajte ponovno."
     },
     "accounting": {
       "title": "Računovodstvo",
@@ -4825,7 +4891,8 @@
         "paused": "Pauzirano — ponovno odaberite konto",
         "nothing": "Nema ničega za slanje",
         "notTrading": "Neradni dan",
-        "waiting": "Na čekanju — završite {event} kako bi se dan zaključio"
+        "waiting": "Na čekanju — završite {event} kako bi se dan zaključio",
+        "sending": "Uskoro se šalje"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Zaslon za kupce"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitalne kartice vjernosti s pečatima"
+        "name": "Digitalne kartice vjernosti"
       },
       "delivery": {
         "name": "Narudžbe s dostavom"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Kartice s pečatima",
+        "name": "Kartice vjernosti",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatski odgovori na upite na WhatsAppu o vašem jelovniku i rasporedu.",
       "messenger_instagram_replies": "Isto kao automatski odgovori na WhatsAppu, za upite na Messengeru i Instagramu.",
       "sms_order_alerts": "Automatski pošaljite kupcima SMS kad im je narudžba spremna.",
-      "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama vjernosti s pečatima — pečati se skupljaju i iskorištavaju automatski.",
+      "loyalty_stamp_cards": "Nagradite stalne kupce digitalnim karticama vjernosti — pečati vjernosti skupljaju se, a nagrade iskorištavaju automatski.",
       "delivery": "Dostavljajte kupcima u blizini. Vi birate udaljenost, naknadu za dostavu i minimalnu narudžbu."
     },
     "metaTitle": "Usporedba paketa i značajki — HatchGrab {country}"

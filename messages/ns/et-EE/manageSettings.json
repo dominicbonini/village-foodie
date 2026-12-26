@@ -291,10 +291,10 @@
     "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
   },
   "loyalty": {
-    "title": "Templikaart",
+    "title": "Püsikliendikaart",
     "badge": "Pro ja Piiramatu",
-    "subtitle": "Üks tempel külastuse kohta. Kliendid koguvad neid oma e-posti aadressiga.",
-    "switchLabel": "Templikaart sees või väljas",
+    "subtitle": "Üks tempel külastuse kohta. Kliendid koguvad neid oma e-posti aadressi või telefoninumbriga.",
+    "switchLabel": "Püsikliendikaart sees või väljas",
     "locked": "Saadaval paketis Pro ja Piiramatu",
     "stampsLabel": "Templeid preemia jaoks",
     "stampsHelp": "Kui seda muudad, jääb juba kogumist alustanud klientidele nende praegune eesmärk.",
@@ -331,15 +331,15 @@
     "logoFallback": "Sinu logo ei näe nii väiksena hea välja, seega kasutasime ikooni. Saad seda muuta.",
     "previewTitle": "Mida kliendid näevad",
     "previewNote": "Templid hakkavad kogunema päevast, mil selle sisse lülitad. Tühistatud või tagasimakstud tellimusi ei arvestata. Väljalülitamisel uusi templeid enam ei anta; juba teenitud preemiaid saab endiselt kasutada.",
-    "needReward": "Vali preemia, enne kui templikaardi sisse lülitad.",
-    "saved": "Templikaart salvestatud",
-    "previewCardTitle": "Templikaart — {truck}",
+    "needReward": "Vali preemia, enne kui püsikliendikaardi sisse lülitad.",
+    "saved": "Püsikliendikaart salvestatud",
+    "previewCardTitle": "Püsikliendikaart — {truck}",
     "previewFree": "Veel {left} · Preemia: tasuta {dish}",
     "previewMoney": "Veel {left} ja saad {amount} soodustust",
     "previewOther": "Veel {left} · Preemia: {reward}",
     "stampAlt": "Tempel",
     "stampEmptyAlt": "Puuduv tempel",
-    "saveFailed": "Templikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+    "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti."
   },
   "accounting": {
     "title": "Raamatupidamine",

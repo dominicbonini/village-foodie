@@ -291,10 +291,10 @@
     "saveFailed": "Yadda saxlamaq mümkün olmadı. Zəhmət olmasa, yenidən cəhd edin."
   },
   "loyalty": {
-    "title": "Möhür kartı",
+    "title": "Loyallıq kartı",
     "badge": "Pro və Limitsiz",
-    "subtitle": "Hər ziyarətə bir möhür. Müştərilər onları e-poçtları ilə toplayır.",
-    "switchLabel": "Möhür kartını aç və ya bağla",
+    "subtitle": "Hər ziyarətə bir möhür. Müştərilər onları e-poçtları və ya telefon nömrələri ilə toplayır.",
+    "switchLabel": "Loyallıq kartını aç və ya bağla",
     "locked": "Pro və Limitsiz planlarında mövcuddur",
     "stampsLabel": "Mükafat üçün möhür sayı",
     "stampsHelp": "Bunu dəyişsəniz, artıq möhür toplamağa başlamış müştərilər öz cari hədəflərini saxlayır.",
@@ -331,15 +331,15 @@
     "logoFallback": "Loqonuz bu qədər kiçik ölçüdə yaxşı görünmür, ona görə ikon istifadə etdik. Onu dəyişə bilərsiniz.",
     "previewTitle": "Müştərilərin gördüyü",
     "previewNote": "Möhürlər onu açdığınız gündən sayılır. Ləğv edilmiş və ya geri qaytarılmış sifarişlər sayılmır. Söndürsəniz, yeni möhürlər verilməyəcək; artıq qazanılmış mükafatlardan isə yenə istifadə etmək olar.",
-    "needReward": "Möhür kartını açmazdan əvvəl mükafat seçin.",
-    "saved": "Möhür kartı yadda saxlanıldı",
-    "previewCardTitle": "{truck} — möhür kartı",
+    "needReward": "Loyallıq kartını açmazdan əvvəl mükafat seçin.",
+    "saved": "Loyallıq kartı yadda saxlanıldı",
+    "previewCardTitle": "{truck} — loyallıq kartı",
     "previewFree": "Pulsuz {dish} üçün daha {left}",
     "previewMoney": "{amount} endirim üçün daha {left}",
     "previewOther": "Daha {left} · Mükafat: {reward}",
     "stampAlt": "Möhür",
     "stampEmptyAlt": "Qalan möhür",
-    "saveFailed": "Möhür kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin."
+    "saveFailed": "Loyallıq kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin."
   },
   "accounting": {
     "title": "Mühasibat",

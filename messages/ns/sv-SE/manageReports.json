@@ -328,7 +328,8 @@
       "paused": "Pausat — välj ett konto igen",
       "nothing": "Inget att skicka",
       "notTrading": "Stängt",
-      "waiting": "Väntar — stäng {event} för att slutföra dagen"
+      "waiting": "Väntar — stäng {event} för att slutföra dagen",
+      "sending": "Skickas snart"
     }
   }
 }

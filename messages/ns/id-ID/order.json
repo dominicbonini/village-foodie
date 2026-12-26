@@ -171,7 +171,7 @@
   "kitchenHeading": "Alergen yang dipakai di dapur ini",
   "kitchenNote": "Setiap hidangan menampilkan alergen dalam resepnya. Kami tidak dapat menjamin hidangan mana pun bebas dari jejak alergen.",
   "loyalty": {
-    "cardTitle": "Kartu stempel {truck}",
+    "cardTitle": "Kartu loyalitas {truck}",
     "willEarn": "Anda akan mendapat 1 stempel saat mengambil pesanan ini.",
     "alreadyEarned": "Anda sudah mendapat stempel untuk kunjungan ini.",
     "progressFree": "{n, plural, other {# stempel}} · {left} lagi untuk {dish} gratis",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, other {# stempel}} · {left} lagi · Hadiah: {reward}",
     "perVisit": "1 stempel per kunjungan",
     "ready": "Hadiah Anda sudah siap: {reward}",
-    "linked": "Kartu stempel Anda terhubung ke email Anda. Tidak perlu akun.",
+    "linked": "Kartu loyalitas Anda terhubung ke email atau nomor telepon Anda. Tidak perlu akun.",
     "boxTitle": "Anda punya hadiah: {reward}",
-    "boxFrom": "Dari kartu stempel {truck} Anda",
+    "boxFrom": "Dari kartu loyalitas {truck} Anda",
     "useIt": "Gunakan",
     "soldOut": "{dish} sudah habis. Hadiah Anda disimpan untuk lain kali.",
     "promoClash": "Hadiah tidak bisa digunakan bersama kode promo.",
-    "rewardLine": "{reward} (hadiah kartu stempel)",
+    "rewardLine": "{dish} (hadiah loyalitas)",
     "chooseDish": "Pilih hidangan apa saja hingga {price}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Stempel kosong",
     "remove": "Hapus",
     "addApple": "Tambahkan ke Apple Wallet",
-    "addGoogle": "Tambahkan ke Google Wallet"
-  }
+    "addGoogle": "Tambahkan ke Google Wallet",
+    "readyRow": "🎁 {reward} sudah siap",
+    "added": "✓ {reward} ditambahkan",
+    "undo": "Urungkan",
+    "free": "Gratis",
+    "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi"
+  },
+  "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
 }

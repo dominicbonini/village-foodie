@@ -171,7 +171,7 @@
   "kitchenHeading": "このキッチンで扱うアレルゲン",
   "kitchenNote": "各商品には、そのレシピに含まれるアレルゲンを表示しています。微量の混入がないことは保証できません。",
   "loyalty": {
-    "cardTitle": "{truck}のスタンプカード",
+    "cardTitle": "{truck}のロイヤルティカード",
     "willEarn": "この注文の受け取り時にスタンプが1個たまります。",
     "alreadyEarned": "今回のご来店分のスタンプはすでに押されています。",
     "progressFree": "{n, plural, other {スタンプ#個}} · あと{left}個で{dish}が無料",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, other {スタンプ#個}} · あと{left}個 · 特典：{reward}",
     "perVisit": "ご来店1回につきスタンプ1個",
     "ready": "特典をご利用いただけます：{reward}",
-    "linked": "スタンプカードはメールアドレスにひも付いています。アカウントは不要です。",
+    "linked": "ロイヤルティカードはメールアドレスまたは電話番号にひも付いています。アカウントは不要です。",
     "boxTitle": "特典があります：{reward}",
-    "boxFrom": "{truck}のスタンプカードの特典です",
+    "boxFrom": "{truck}のロイヤルティカードの特典です",
     "useIt": "使う",
     "soldOut": "{dish}は売り切れです。特典は次回まで保存されます。",
     "promoClash": "特典はプロモコードと併用できません。",
-    "rewardLine": "{reward}（スタンプカード特典）",
+    "rewardLine": "{dish}（ロイヤルティ特典）",
     "chooseDish": "{price}までの商品からお好きなものを1つお選びください",
     "stampAlt": "スタンプ",
     "stampEmptyAlt": "未獲得のスタンプ",
     "remove": "削除",
     "addApple": "Apple Walletに追加",
-    "addGoogle": "Google Walletに追加"
-  }
+    "addGoogle": "Google Walletに追加",
+    "readyRow": "🎁 {reward}をご利用いただけます",
+    "added": "✓ {reward}を追加しました",
+    "undo": "元に戻す",
+    "free": "無料",
+    "nextReward": "次の特典まであと{n, plural, other {スタンプ#個}}"
+  },
+  "emailNoteLoyalty": "確認メールとロイヤルティカードに使用します"
 }

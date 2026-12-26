@@ -82,5 +82,6 @@
   "delivery_details": "Udfyld navn, telefonnummer og adresse, og tjek postnummeret.",
   "delivery_no_time": "Der er ingen leveringstidspunkter tilbage ved dette arrangement. Vælg et tidspunkt.",
   "delivery_outside_address": "Adressen ligger uden for dit leveringsområde. Sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
-  "delivery_address_not_found": "Adresse ikke fundet. Tjek den, eller sæt flueben ved »Lever alligevel« for at tage imod bestillingen."
+  "delivery_address_not_found": "Adresse ikke fundet. Tjek den, eller sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
+  "loyalty_reward_unavailable": "Denne loyalitetsbelønning kan ikke bruges på denne bestilling. Fjern den gratis ret, og prøv igen."
 }

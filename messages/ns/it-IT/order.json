@@ -171,7 +171,7 @@
   "kitchenHeading": "Allergeni usati in questa cucina",
   "kitchenNote": "Ogni piatto indica gli allergeni della sua ricetta. Non possiamo garantire che un piatto sia privo di tracce.",
   "loyalty": {
-    "cardTitle": "Carta timbri di {truck}",
+    "cardTitle": "Carta fedeltà di {truck}",
     "willEarn": "Riceverai 1 timbro quando ritiri questo ordine.",
     "alreadyEarned": "Hai già ricevuto un timbro per questa visita.",
     "progressFree": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} per {dish} gratis",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# timbro} many {# timbri} other {# timbri}} · ancora {left} · Premio: {reward}",
     "perVisit": "1 timbro per visita",
     "ready": "Il tuo premio è pronto: {reward}",
-    "linked": "La tua carta timbri è collegata alla tua email. Non serve un account.",
+    "linked": "La tua carta fedeltà è collegata alla tua email o al tuo numero di telefono. Non serve un account.",
     "boxTitle": "Hai un premio: {reward}",
-    "boxFrom": "Dalla tua carta timbri di {truck}",
+    "boxFrom": "Dalla tua carta fedeltà di {truck}",
     "useIt": "Usalo",
     "soldOut": "{dish} non è più disponibile. Il tuo premio resta salvato per la prossima volta.",
     "promoClash": "I premi non si possono usare con un codice promozionale.",
-    "rewardLine": "{reward} (premio carta timbri)",
+    "rewardLine": "{dish} (premio fedeltà)",
     "chooseDish": "Scegli un piatto qualsiasi fino a {price}",
     "stampAlt": "Timbro",
     "stampEmptyAlt": "Timbro mancante",
     "remove": "Rimuovi",
     "addApple": "Aggiungi a Apple Wallet",
-    "addGoogle": "Aggiungi a Google Wallet"
-  }
+    "addGoogle": "Aggiungi a Google Wallet",
+    "readyRow": "🎁 Premio pronto: {reward}",
+    "added": "✓ Aggiunto: {reward}",
+    "undo": "Annulla",
+    "free": "Gratis",
+    "nextReward": "Prossimo premio: ancora {n, plural, one {# timbro} many {# timbri} other {# timbri}}"
+  },
+  "emailNoteLoyalty": "per la conferma e la carta fedeltà"
 }

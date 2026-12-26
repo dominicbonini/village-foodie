@@ -82,5 +82,6 @@
   "delivery_details": "Adicione o nome, o número de telefone e a morada, e verifique o código postal.",
   "delivery_no_time": "Já não há horas de entrega neste evento. Escolha uma hora.",
   "delivery_outside_address": "Esta morada está fora da sua zona de entrega. Marque «Entregar mesmo assim» para aceitar a encomenda.",
-  "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda."
+  "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda.",
+  "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente."
 }

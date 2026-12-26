@@ -328,7 +328,8 @@
       "paused": "Wstrzymane — wybierz konto ponownie",
       "nothing": "Nic do wysłania",
       "notTrading": "Nieczynne",
-      "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień"
+      "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień",
+      "sending": "Wyślemy wkrótce"
     }
   }
 }

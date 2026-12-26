@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Spaarkaart",
     "badge": "Pro en Onbeperkt",
-    "subtitle": "Eén stempel per bezoek. Klanten sparen ze met hun e-mailadres.",
+    "subtitle": "Eén stempel per bezoek. Klanten sparen ze met hun e-mailadres of telefoonnummer.",
     "switchLabel": "Spaarkaart aan of uit",
     "locked": "Beschikbaar bij Pro en Onbeperkt",
     "stampsLabel": "Stempels voor een beloning",

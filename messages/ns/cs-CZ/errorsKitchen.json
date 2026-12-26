@@ -82,5 +82,6 @@
   "delivery_details": "Doplňte jméno, telefonní číslo a adresu a zkontrolujte PSČ.",
   "delivery_no_time": "Na této akci už nezbývá žádný čas doručení. Vyberte čas.",
   "delivery_outside_address": "Tato adresa je mimo vaši oblast doručení. Zaškrtněte „Přesto doručit“ a objednávku přijměte.",
-  "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte."
+  "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte.",
+  "loyalty_reward_unavailable": "Tuto věrnostní odměnu nelze u této objednávky uplatnit. Odeberte položku zdarma a zkuste to znovu."
 }

@@ -136,5 +136,5 @@
     "subjectSlotMoved": "ההזמנה שלכם #{id} עודכנה"
   },
   "offlineRejectReason": "הרכב איבד את החיבור לאינטרנט, ולכן לא ניתן היה לאשר את ההזמנה הזו.",
-  "loyaltyLine": "{reward} (הטבה מכרטיסיית החותמות)"
+  "loyaltyLine": "{dish} (הטבת מועדון)"
 }

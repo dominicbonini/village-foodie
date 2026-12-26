@@ -56,6 +56,7 @@ import { useT, useTruckLocale, useAppLocale } from '@/lib/i18n/use-t'
 import { demoBannerLabel } from '@/lib/demo-banner'
 import { errorText, type CustomerErrorParams } from '@/lib/i18n/customer-errors'
 import { OrderStampCard, type OrderLoyaltyView } from '@/components/loyalty/OrderStampCard'   // loyalty-2
+import { loyaltyPhone } from '@/lib/loyalty/contact'   // loyalty-3
 import '@/lib/i18n/catalog/order'
 import '@/lib/i18n/catalog/errorsCustomer'
 import '@/lib/i18n/catalog/deals'
@@ -105,6 +106,8 @@ interface TruckData { id: string; name: string; logo: string | null; mode: 'vill
   /** 🔴 Whether to OFFER a card option, from /api/menu. Absent/false ⇒ Pay-at-Hatch, silently, exactly
    *  as before. A RENDERING HINT ONLY — lib/payments/authorize re-reads readiness server-side. */
   card_payments_ready?: boolean
+  /** loyalty-3: loyalty is on for this truck (plan + switches) — the email hint mentions the loyalty card. */
+  loyalty_on?: boolean
   /** 🔴 Whether to OFFER Pay at Hatch, from /api/menu (Stage A2: the truck's plan and its override). Absent ⇒ offered, as
    *  before. False ⇒ no pay-at-the-truck choice; with no card option either, the menu says ordering is unavailable. */
   pay_at_hatch_on?: boolean
@@ -1713,10 +1716,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     [loyaltyUsed, loyaltyOffer, truck?.money?.currency])
 
   // loyalty-2: ask for a ready reward once the email is valid (and again if it changes) — a changed email drops a reward in use.
+  // loyalty-3: or the phone number — the card is found by whichever is typed (both are sent; the server tries the email first). The
+  // same rate-limited call either way.
   useEffect(() => {
     if (isDemo || !truck?.id || submitted) return
-    const address = email.trim()
-    if (!isValidEmail(address)) { const clear = setTimeout(() => setLoyaltyOffer(null), 0); return () => clearTimeout(clear) }
+    const address = isValidEmail(email.trim()) ? email.trim() : ''
+    const tel = loyaltyPhone(phone, pagePhone?.phoneCountry ?? 'GB') ? phone.trim() : ''
+    if (!address && !tel) { const clear = setTimeout(() => setLoyaltyOffer(null), 0); return () => clearTimeout(clear) }
     if (!loyaltyRef.current) {
       const rnd = typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function'
         ? Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')
@@ -1726,16 +1732,17 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     let live = true
     const timer = setTimeout(() => {
       fetch('/api/orders/loyalty-reward', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ truckId: truck.id, email: address, ref: loyaltyRef.current }) })
+        body: JSON.stringify({ truckId: truck.id, email: address || null, phone: tel || null, ref: loyaltyRef.current }) })
         .then(r => r.ok ? r.json() : null)
         .then((d: { reward?: LoyaltyOffer | null } | null) => { if (live) setLoyaltyOffer(d?.reward ?? null) })
         .catch(() => { if (live) setLoyaltyOffer(null) })
     }, 600)
     return () => { live = false; clearTimeout(timer) }
-  }, [email, truck?.id, isDemo, submitted])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pagePhone is the page's fixed copy
+  }, [email, phone, truck?.id, isDemo, submitted])
   // loyalty-2: the in-memory confirmation asks the order's own link for its stamp card (nothing when loyalty is off or there's no email).
   useEffect(() => {
-    if (!submittedOrderKey || isDemo || !email.trim()) return
+    if (!submittedOrderKey || isDemo || (!email.trim() && !phone.trim())) return   // loyalty-3: a phone number alone has a card too
     let live = true
     fetch(`/api/orders/${encodeURIComponent(submittedOrderKey)}?truck=${encodeURIComponent(slug)}`)
       .then(r => r.ok ? r.json() : null)
@@ -1782,24 +1789,30 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     })
     setLoyaltyPicking(false)
   }
+  // loyalty-3: ONE row under the email field — "🎁 {reward} is ready" with an orange "Use it"; once used, a green "✓ {reward} added"
+  // with "Undo". (The hidden-dish chooser and the refusal line from loyalty-2 stay, under the row, only when they apply.)
   const loyaltyBox = () => {
     const capMajor = loyaltyOffer?.capMinor != null ? loyaltyOffer.capMinor / Math.pow(10, minorDigits(truck?.money?.currency ?? 'GBP')) : 0
     const choices = loyaltyPicking ? (menu?.items ?? []).filter(i => i.available !== false && i.stock_remaining !== 0 && i.price <= capMajor + 1e-9) : []
     return (
-      <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 space-y-2" data-loyalty-box="">
-        {loyaltyOffer && (
-          <div className="flex items-start justify-between gap-3">
+      <div className="space-y-2" data-loyalty-box="">
+        {loyaltyOffer && (loyaltyUsed ? (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2" data-loyalty-added="">
             <div className="min-w-0">
-              <p className="text-sm font-bold text-slate-900">{tOrder('loyalty.boxTitle', { reward: loyaltyOffer.label })}</p>
+              <p className="text-sm font-semibold text-green-800">{tOrder('loyalty.added', { reward: loyaltyOffer.label })}</p>
+              <p className="text-xs text-green-700/80">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>
+            </div>
+            <button type="button" onClick={removeLoyalty} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-green-200 text-green-800" data-loyalty-remove="">{tOrder('loyalty.undo')}</button>
+          </div>
+        ) : (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2" data-loyalty-ready="">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-900">{tOrder('loyalty.readyRow', { reward: loyaltyOffer.label })}</p>
               <p className="text-xs text-slate-600">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>
             </div>
-            {loyaltyUsed ? (
-              <button type="button" onClick={removeLoyalty} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700" data-loyalty-remove="">{tOrder('loyalty.remove')}</button>
-            ) : (
-              <button type="button" onClick={() => applyLoyalty()} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white" data-loyalty-use="">{tOrder('loyalty.useIt')}</button>
-            )}
+            <button type="button" onClick={() => applyLoyalty()} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-orange-600 text-white" data-loyalty-use="">{tOrder('loyalty.useIt')}</button>
           </div>
-        )}
+        ))}
         {loyaltyPicking && !loyaltyUsed && (
           <div className="space-y-1.5" data-loyalty-pick="">
             <p className="text-xs font-semibold text-slate-700">{tOrder('loyalty.chooseDish', { price: amount(capMajor) })}</p>
@@ -1972,13 +1985,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       {/* loyalty-2: the free dish — its own line at 0, never folded into a discount. */}
       {loyaltyUsed?.dish && (
         <div className="flex justify-between text-xs" data-loyalty-line="">
-          <span className="text-slate-700">{tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish })}</span>
-          <span className="text-slate-700 font-medium">{amount(0)}</span>
+          <span className="text-slate-700">{tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish })}</span>
+          <span className="text-green-700 font-medium">{tOrder('loyalty.free')}</span>
         </div>
       )}
       {discountAmt > 0 && (
         <div className="flex justify-between text-xs">
-          <span className="text-green-600">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { reward: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>
+          <span className="text-green-600">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { dish: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>
           <span className="text-green-600 font-medium">-{amount(discountAmt)}</span>
         </div>
       )}
@@ -2896,8 +2909,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         preferredSlot={confirmOrder.slot ?? null}
         lines={(confirmOrder.items ?? []).map((it: any, i: number) => ({
           key: `${it?.name ?? 'item'}-${i}`,
-          // loyalty-2: the free dish reads "{dish} (stamp card reward)" at 0.
-          name: it?.loyalty === true ? tOrder('loyalty.rewardLine', { reward: String(it?.name ?? '') }) : String(it?.name ?? ''),
+          // loyalty-2/3: the free dish reads "{dish} (loyalty reward)" at 0.
+          name: it?.loyalty === true ? tOrder('loyalty.rewardLine', { dish: String(it?.name ?? '') }) : String(it?.name ?? ''),
           quantity: Number(it?.quantity ?? 0),
           // Stored `unit_price` already INCLUDES modifiers (the repo-wide convention), so basePrice is
           // reconstructed by subtracting them — the same relationship the in-memory path builds forwards.
@@ -3005,8 +3018,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         modifiers: b.modifiers,
         specialInstructions: b.specialInstructions,
       })),
-        // loyalty-2: the free dish, "{dish} (stamp card reward)" at 0.
-        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}
+        // loyalty-2/3: the free dish, "{dish} (loyalty reward)" at 0.
+        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}
       deals={appliedDeals.map(deal => {
         const origPrice = calcDealOriginalPrice(deal, menu?.items || [])
         return {
@@ -4416,8 +4429,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             {/* demo-kitchen-4 (7 December 2026): the demo's note about email ("This is a demo: nobody is charged…") is removed. */}
             <Fld label={tOrder('nameLabel')} required={!isDemo}><input type="text" value={name} onChange={e => setName(e.target.value)} autoComplete={isDemo ? 'off' : 'name'} placeholder={isDemo ? tWalk('namePlaceholder') : tOrder('namePlaceholder')} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" /></Fld>
             {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}
-            {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
-            {/* loyalty-2: the stamp card reward — shown ONLY when this email has a ready reward. */}
+            {!isDemo && <Fld label={tOrder('emailLabel')} required note={truck?.loyalty_on ? tOrder('emailNoteLoyalty') : tOrder('emailNote')}><input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className="text-red-500 text-xs mt-1">{tOrder('emailInvalid')}</p>}</Fld>}
+            {/* loyalty-2/3: the loyalty reward — shown ONLY when a ready reward exists (found by the email or the phone number). */}
             {!isDemo && (loyaltyOffer || loyaltyMsg) && loyaltyBox()}
             <Fld label={tOrder('phoneLabel')} required={delivOn} note={delivOn ? undefined : tOrder('optional')}><input type="tel" value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" placeholder={phonePlaceholder(pagePhone) && tOrder('phonePlaceholder', { example: phonePlaceholder(pagePhone) })} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${phoneError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{phoneError && <p className="text-red-500 text-xs mt-1">{phoneErrorMessage('mobile', pagePhone, pageLocale)}</p>}</Fld>
             <Fld label={tOrder('notesLabel')} note={tOrder('optional')}><textarea

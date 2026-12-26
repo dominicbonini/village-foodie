@@ -291,10 +291,10 @@
     "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "loyalty": {
-    "title": "Stempelkarte",
+    "title": "Treuekarte",
     "badge": "Pro und Unlimited",
-    "subtitle": "Ein Stempel pro Besuch. Kunden sammeln sie mit ihrer E-Mail-Adresse.",
-    "switchLabel": "Stempelkarte ein oder aus",
+    "subtitle": "Ein Stempel pro Besuch. Kunden sammeln sie mit ihrer E-Mail-Adresse oder Telefonnummer.",
+    "switchLabel": "Treuekarte ein oder aus",
     "locked": "Verfügbar in Pro und Unlimited",
     "stampsLabel": "Stempel für eine Prämie",
     "stampsHelp": "Wenn Sie das ändern, behalten Kunden, die schon sammeln, ihr bisheriges Ziel.",
@@ -330,16 +330,16 @@
     },
     "logoFallback": "Ihr Logo wirkt in dieser Größe nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern.",
     "previewTitle": "Das sehen Kunden",
-    "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Stempelkarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
-    "needReward": "Wählen Sie eine Prämie, bevor Sie die Stempelkarte einschalten.",
-    "saved": "Stempelkarte gespeichert",
-    "previewCardTitle": "Stempelkarte von {truck}",
+    "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Treuekarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
+    "needReward": "Wählen Sie eine Prämie, bevor Sie die Treuekarte einschalten.",
+    "saved": "Treuekarte gespeichert",
+    "previewCardTitle": "Treuekarte von {truck}",
     "previewFree": "Noch {left} bis zur Prämie: {dish} gratis",
     "previewMoney": "Noch {left} bis zu {amount} Rabatt",
     "previewOther": "Noch {left} · Prämie: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Noch offener Stempel",
-    "saveFailed": "Die Stempelkarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
   },
   "accounting": {
     "title": "Buchhaltung",

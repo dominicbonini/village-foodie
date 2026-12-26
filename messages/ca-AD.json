@@ -172,7 +172,7 @@
     "kitchenHeading": "Al·lèrgens que es manipulen en aquesta cuina",
     "kitchenNote": "Cada plat mostra els al·lèrgens de la seva recepta. No podem garantir que cap plat estigui lliure de traces.",
     "loyalty": {
-      "cardTitle": "Targeta de segells — {truck}",
+      "cardTitle": "Targeta de fidelitat — {truck}",
       "willEarn": "Guanyaràs 1 segell quan recullis aquesta comanda.",
       "alreadyEarned": "Ja tens un segell per aquesta visita.",
       "progressFree": "{n, plural, one {# segell} other {# segells}} · {left} més per a {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# segell} other {# segells}} · {left} més · Premi: {reward}",
       "perVisit": "1 segell per visita",
       "ready": "El teu premi ja és a punt: {reward}",
-      "linked": "La teva targeta de segells està vinculada al teu correu electrònic. No cal cap compte.",
+      "linked": "La teva targeta de fidelitat està vinculada al teu correu electrònic o número de telèfon. No cal cap compte.",
       "boxTitle": "Tens un premi: {reward}",
-      "boxFrom": "De la teva targeta de segells — {truck}",
+      "boxFrom": "De la teva targeta de fidelitat — {truck}",
       "useIt": "Fes-lo servir",
       "soldOut": "S’ha esgotat: {dish}. El teu premi es guarda per a la propera vegada.",
       "promoClash": "Els premis no es poden fer servir amb un codi promocional.",
-      "rewardLine": "{reward} (premi de la targeta de segells)",
+      "rewardLine": "{dish} (premi de fidelitat)",
       "chooseDish": "Tria qualsevol plat de fins a {price}",
       "stampAlt": "Segell",
       "stampEmptyAlt": "Segell pendent",
       "remove": "Elimina",
       "addApple": "Afegeix a Apple Wallet",
-      "addGoogle": "Afegeix a Google Wallet"
-    }
+      "addGoogle": "Afegeix a Google Wallet",
+      "readyRow": "🎁 {reward} ja és a punt",
+      "added": "✓ {reward} afegit",
+      "undo": "Desfés",
+      "free": "Gratis",
+      "nextReward": "Proper premi: {n, plural, one {falta # segell} many {falten # segells} other {falten # segells}}"
+    },
+    "emailNoteLoyalty": "per a la confirmació i la targeta de fidelitat"
   },
   "plansPdf": {
     "title": "Plans i funcions",
@@ -346,7 +352,8 @@
       "qrCode": "Codi QR",
       "copied": "Copiat",
       "orderLink": "Enllaç de comandes",
-      "kitchenScreen": "Pantalla de cuina (KDS)"
+      "kitchenScreen": "Pantalla de cuina (KDS)",
+      "loyalty": "Fidelitat"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Comandes} one {Comandes ({count})} other {Comandes ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Desa els canvis",
       "specialInstructions": "Instruccions especials",
       "instructionsPlaceholder": "p. ex. sense ceba",
-      "addToOrder": "Afegeix a la comanda"
+      "addToOrder": "Afegeix a la comanda",
+      "removeReward": "Vols treure el {dish} gratuït? El client recupera el premi.",
+      "removeRewardYes": "Treu",
+      "keep": "Mantén"
     },
     "typePicker": {
       "standard": "Estàndard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "molt diferent dels teus altres mercats",
       "weatherTitle": "Temps",
       "loadError": "No s’ha pogut carregar. Torna-ho a provar més tard."
+    },
+    "loyalty": {
+      "title": "Fidelitat",
+      "close": "Tanca",
+      "search": "Cerca per nom, correu o telèfon",
+      "today": "Avui",
+      "ready": "Premi a punt",
+      "all": "Tots",
+      "footer": "No trobes algú? Escriu el seu correu o número de telèfon complet.",
+      "progress": "{n} de {target}",
+      "readyBadge": "Premi a punt",
+      "noneToday": "Avui encara no hi ha cap client de fidelitat.",
+      "noneReady": "No hi ha cap premi a punt.",
+      "noneAll": "Encara no hi ha cap client de fidelitat.",
+      "noMatch": "No s’ha trobat ningú.",
+      "more": "Es mostren els 200 més recents. Cerca per trobar-ne d’altres.",
+      "loading": "S’està carregant…",
+      "failed": "No s’ha pogut carregar. Torna-ho a provar.",
+      "retry": "Torna-ho a provar",
+      "back": "‹ Tots els clients",
+      "meta": "{contact} · {n, plural, one {# comanda} many {# comandes} other {# comandes}}",
+      "onCard": "{n} de {target} en aquesta targeta",
+      "rewardReady": "{reward} · a punt · fes-lo servir abans del {date}",
+      "rewardReadyNoDate": "{reward} · a punt",
+      "useNow": "Fes servir el premi ara",
+      "addStamp": "+ Afegeix un segell",
+      "removeStamp": "− Treu un segell",
+      "confirmUse": "Vols fer servir {reward} ara?",
+      "confirmAdd": "Vols afegir un segell a aquesta targeta?",
+      "confirmRemove": "Vols treure un segell d’aquesta targeta?",
+      "yes": "Sí",
+      "cancel": "Cancel·la",
+      "actionFailed": "No ha funcionat. Torna-ho a provar.",
+      "history": "Historial",
+      "noHistory": "Encara no hi ha historial.",
+      "hStamp": "Segell · comanda #{order} · {market}",
+      "hStampNoMarket": "Segell · comanda #{order}",
+      "hStampCancelled": "Segell retirat · la comanda #{order} es va cancel·lar",
+      "hStampRefunded": "Segell retirat · la comanda #{order} es va reemborsar",
+      "hEarned": "Premi aconseguit · {reward}",
+      "hUsedOrder": "Premi utilitzat · {reward} · comanda #{order}",
+      "hUsedBy": "Premi utilitzat · {reward} · per {name}",
+      "hAdded": "Segell afegit · per {name}",
+      "hRemoved": "Segell tret · per {name}",
+      "hPhoneOther": "El número de telèfon també s’utilitza en una altra targeta",
+      "dashboardActor": "Tauler",
+      "lineNew": "✓ Targeta de fidelitat nova · primer segell en recollir",
+      "lineFound": "✓ Targeta de fidelitat trobada · {n} de {target} · segell en recollir",
+      "lineReady": "✓ Targeta de fidelitat trobada · 🎁 {reward} a punt",
+      "lineAdded": "✓ {reward} afegit",
+      "lineAlready": "✓ Targeta de fidelitat trobada · ja té el segell d’aquesta visita",
+      "useIt": "Fes-lo servir",
+      "undo": "Desfés",
+      "openCustomer": "Obre la targeta de fidelitat d’aquest client"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "S’ha actualitzat la teva comanda #{id}"
     },
     "offlineRejectReason": "El vehicle ha perdut la connexió a internet, així que aquesta comanda no s’ha pogut confirmar.",
-    "loyaltyLine": "{reward} (premi de la targeta de segells)"
+    "loyaltyLine": "{dish} (premi de fidelitat)"
   },
   "eventCard": {
     "live": "En curs",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Afegeix el nom, el número de telèfon i l’adreça, i comprova el codi postal.",
     "delivery_no_time": "No queda cap hora de lliurament en aquest esdeveniment. Tria una hora.",
     "delivery_outside_address": "Aquesta adreça és fora de la teva zona de lliurament. Marca «Lliura igualment» per acceptar la comanda.",
-    "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda."
+    "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda.",
+    "loyalty_reward_unavailable": "Aquest premi de fidelitat no es pot fer servir en aquesta comanda. Treu el plat gratuït i torna-ho a provar."
   },
   "kitchenModals": {
     "close": "Tanca",
@@ -1691,7 +1756,8 @@
     "privacy": "Política de privadesa",
     "terms": "Condicions",
     "signOut": "Tanca la sessió",
-    "close": "Tanca"
+    "close": "Tanca",
+    "loyalty": "Fidelitat"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Producte no disponible} not_collected {Comanda no recollida} wrong_or_missing_item {Producte equivocat o que falta} quality_issue {Problema de qualitat} duplicate_payment {Pagament duplicat} customer_cancelled {Cancel·lada pel client} other {Altres}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "No s’ha pogut desar. Torna-ho a provar."
     },
     "loyalty": {
-      "title": "Targeta de segells",
+      "title": "Targeta de fidelitat",
       "badge": "Pro i Il·limitat",
-      "subtitle": "Un segell per visita. Els clients els acumulen amb el seu correu electrònic.",
-      "switchLabel": "Activa o desactiva la targeta de segells",
+      "subtitle": "Un segell per visita. Els clients els acumulen amb el seu correu electrònic o número de telèfon.",
+      "switchLabel": "Activa o desactiva la targeta de fidelitat",
       "locked": "Disponible als plans Pro i Il·limitat",
       "stampsLabel": "Segells per a un premi",
       "stampsHelp": "Si ho canvies, els clients que ja han començat mantenen el seu objectiu actual.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "El teu logotip no es veu bé tan petit, així que hem fet servir una icona. La pots canviar.",
       "previewTitle": "El que veuen els clients",
       "previewNote": "Els segells compten des del dia que l’activis. Les comandes cancel·lades o retornades no compten. Si la desactives, no es donen segells nous; els premis ja guanyats es poden continuar fent servir.",
-      "needReward": "Tria un premi abans d’activar la targeta de segells.",
-      "saved": "S’ha desat la targeta de segells",
-      "previewCardTitle": "Targeta de segells — {truck}",
+      "needReward": "Tria un premi abans d’activar la targeta de fidelitat.",
+      "saved": "S’ha desat la targeta de fidelitat",
+      "previewCardTitle": "Targeta de fidelitat — {truck}",
       "previewFree": "{left} més per a {dish} gratis",
       "previewMoney": "{left} més per a {amount} de descompte",
       "previewOther": "{left} més · Premi: {reward}",
       "stampAlt": "Segell",
       "stampEmptyAlt": "Segell pendent",
-      "saveFailed": "No s’ha pogut desar la targeta de segells. Torna-ho a provar."
+      "saveFailed": "No s’ha pogut desar la targeta de fidelitat. Torna-ho a provar."
     },
     "accounting": {
       "title": "Comptabilitat",
@@ -4825,7 +4891,8 @@
         "paused": "En pausa — torna a triar un compte",
         "nothing": "Res per enviar",
         "notTrading": "Sense activitat",
-        "waiting": "En espera — tanca {event} per acabar aquest dia"
+        "waiting": "En espera — tanca {event} per acabar aquest dia",
+        "sending": "S’enviarà aviat"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Pantalla per als clients"
       },
       "loyalty_stamp_cards": {
-        "name": "Targetes de fidelització digitals amb segells"
+        "name": "Targetes de fidelitat digitals"
       },
       "delivery": {
         "name": "Comandes a domicili"
@@ -6832,7 +6899,7 @@
         "many": "yes"
       },
       "loyalty": {
-        "name": "Les targetes de segells",
+        "name": "Les targetes de fidelitat",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Respon automàticament les consultes de WhatsApp sobre la teva carta i el teu calendari.",
       "messenger_instagram_replies": "Com les respostes automàtiques de WhatsApp, per a les consultes de Messenger i Instagram.",
       "sms_order_alerts": "Envia automàticament un SMS als clients quan la comanda és a punt.",
-      "loyalty_stamp_cards": "Premia els clients habituals amb targetes de segells digitals, que s’acumulen i es bescanvien automàticament.",
+      "loyalty_stamp_cards": "Premia els clients habituals amb targetes de fidelitat digitals: els segells s’acumulen i els premis es bescanvien automàticament.",
       "delivery": "Porta les comandes als clients de la zona. Tu tries la distància, el cost d’enviament i la comanda mínima."
     },
     "metaTitle": "Plans i funcions comparats — HatchGrab {country}"

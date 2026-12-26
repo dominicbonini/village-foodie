@@ -16,6 +16,7 @@
 //       address on the order that earned it — read at send time, never stored by loyalty. No address any more → skipped.
 import { REVERSAL_LOOKBACK_DAYS, STAMP_LOOKBACK_DAYS, completedAtOf, reversalOf, stampDecision, visitKeyOf, type LoyaltySettings, type RewardTerms, type StampOrder } from './model'
 import { inQuietHours, outOfQuietHours } from '@/lib/reviews/model'
+import type { CardKeys } from './keys'
 
 export interface LoyaltyTruck {
   settings: LoyaltySettings
@@ -23,10 +24,14 @@ export interface LoyaltyTruck {
   /** The truck's plan has 'loyalty' (lib/features.ts, via truckCan). */
   planAllows: boolean
   timeZone: string
+  /** loyalty-3: the truck's country — a phone number written nationally is read in it. */
+  country?: string | null
   /** Today's reward terms (the dish's name and price filled in), or null when the reward is not set up. */
   terms: RewardTerms | null
 }
-export type ApplyResult = { result: 'stamped' | 'duplicate' | 'wrong_truck' | 'same_visit'; cardId: string | null; stamps: number | null; rewardId: string | null }
+export type ApplyResult = { result: 'stamped' | 'duplicate' | 'wrong_truck' | 'same_visit'; cardId: string | null; stamps: number | null; rewardId: string | null
+  /** loyalty-3: the order's email and phone were on two different cards (the email's card was used, nothing merged). */
+  split?: boolean }
 export type ReverseResult = { result: 'reversed' | 'already_reversed' | 'no_stamp'; cardId: string | null; stamps: number | null; voidedRewardId: string | null }
 type Facts = Pick<StampOrder, 'status' | 'paymentStatus' | 'chargedMinor' | 'refundedMinor'>
 
@@ -59,7 +64,7 @@ export interface LoyaltyJobStore {
   standingStamps(truckId: string, sinceIso: string): Promise<{ orderKey: string; order: Facts | null }[]>
   /** The truck's rewards redeemed at or after `sinceIso`, with the redeeming order's current facts. */
   redeemedRewards(truckId: string, sinceIso: string): Promise<{ orderKey: string; order: Facts | null }[]>
-  applyStamp(a: { truckId: string; customerKey: string; orderKey: string; visitKey: string; stampedAt: string; stampsRequired: number;
+  applyStamp(a: { truckId: string; customerKey: string; keys: CardKeys; orderKey: string; visitKey: string; stampedAt: string; stampsRequired: number;
     settings: LoyaltySettings; terms: RewardTerms; notifyDueAt: string; nowIso: string }): Promise<ApplyResult>
   reverseStamp(a: { orderKey: string; reason: 'cancelled' | 'refunded'; nowIso: string }): Promise<ReverseResult>
   restoreReward(a: { orderKey: string; nowIso: string }): Promise<'restored' | 'none'>
@@ -116,9 +121,9 @@ async function stampOrders(store: LoyaltyJobStore, t: LoyaltyTruck, orders: Stam
   const s = t.settings
   const sorted = [...orders].sort((a, b) => String(completedAtOf(a) ?? '').localeCompare(String(completedAtOf(b) ?? '')))
   for (const o of sorted) {
-    const d = stampDecision(o, s, deps.isDemo, nowIso)
+    const d = stampDecision({ ...o, country: o.country ?? t.country ?? 'GB' }, s, deps.isDemo, nowIso)   // loyalty-3: the truck's country reads a phone
     if (!d.stamp) { r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1; continue }
-    const x = await store.applyStamp({ truckId: s.truckId, customerKey: d.customerKey, orderKey: o.orderKey, visitKey: visitKeyOf(o.eventId, d.stampedAt, t.timeZone),
+    const x = await store.applyStamp({ truckId: s.truckId, customerKey: d.customerKey, keys: d.keys, orderKey: o.orderKey, visitKey: visitKeyOf(o.eventId, d.stampedAt, t.timeZone),
       stampedAt: d.stampedAt, stampsRequired: s.stampsRequired, settings: s, terms: t.terms!, notifyDueAt: outOfQuietHours(nowIso, t.timeZone), nowIso })
     if (x.result === 'stamped') { r.stamped++; if (x.rewardId) r.rewards++ }
     else if (x.result === 'duplicate') r.duplicates++
@@ -159,7 +164,7 @@ export async function backfillTruckLoyalty(store: LoyaltyJobStore & { loyaltyTru
   const asIfAlwaysOn: LoyaltyTruck = { ...t, settings: { ...s, enabledAt: '1970-01-01T00:00:00.000Z' } }
   const r = { wouldStamp: 0, stamped: 0, duplicates: 0, sameVisit: 0, rewards: 0, reversed: 0, voided: 0, restored: 0, notified: 0, held: 0, noticeSkipped: 0, noticeFailed: 0, enabled: true, trucks: 1, skipped: {} as Record<string, number> }
   const eligible = orders.filter(o => {
-    const d = stampDecision(o, asIfAlwaysOn.settings, deps.isDemo, nowIso)
+    const d = stampDecision({ ...o, country: o.country ?? t.country ?? 'GB' }, asIfAlwaysOn.settings, deps.isDemo, nowIso)
     if (!d.stamp) r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1
     return d.stamp
   })

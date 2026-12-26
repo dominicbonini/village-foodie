@@ -136,5 +136,5 @@
     "subjectSlotMoved": "S’ha actualitzat la teva comanda #{id}"
   },
   "offlineRejectReason": "El vehicle ha perdut la connexió a internet, així que aquesta comanda no s’ha pogut confirmar.",
-  "loyaltyLine": "{reward} (premi de la targeta de segells)"
+  "loyaltyLine": "{dish} (premi de fidelitat)"
 }

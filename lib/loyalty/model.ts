@@ -22,6 +22,11 @@
 //     or for ever (reward_expiry).
 import { emailHash, normaliseEmail } from '@/lib/reviews/model'
 import { STAMP_ICONS, type StampIcon } from './icons'
+import { contactOf } from './contact'
+import { keysOfContact, type CardKeys } from './keys'
+// loyalty-3 (26 December 2026, docs/loyalty-3-report.md): a card is found by the order's email AND/OR its phone number (each a keyed
+// hash, lib/loyalty/keys.ts): an order with either earns its stamp. The decision carries both keys; the database function
+// (loyalty_apply_stamp_3) finds the card by the email, else the phone, else makes one.
 
 export { emailHash, normaliseEmail }
 
@@ -100,6 +105,9 @@ export interface StampOrder {
   status: string | null
   collectedAt: string | null
   customerEmail: string | null
+  /** loyalty-3: the order's phone number as typed, and the truck's country (to read a national number). */
+  customerPhone?: string | null
+  country?: string | null
   total: number | null
   paymentStatus: string | null
   /** Any Stripe test-mode payment row (order_payments.livemode = false). */
@@ -114,7 +122,7 @@ export interface StampOrder {
 }
 
 export type StampDecision =
-  | { stamp: true; customerKey: string; stampedAt: string }
+  | { stamp: true; customerKey: string; keys: CardKeys; stampedAt: string }
   | { stamp: false; reason: 'loyalty_off' | 'demo_truck' | 'not_collected' | 'no_time' | 'before_enabled' | 'no_email' | 'zero_total' | 'test_mode' | 'cancelled' | 'refunded' | 'not_delivered_yet' }
 
 /** When the order counts as complete: collected_at; for a delivery the later of collected_at and its promised time (reviews' rule). */
@@ -142,12 +150,13 @@ export function stampDecision(o: StampOrder, s: Pick<LoyaltySettings, 'enabled' 
   if (Date.parse(o.collectedAt) < Date.parse(s.enabledAt)) return { stamp: false, reason: 'before_enabled' }
   const completedAt = completedAtOf(o) ?? o.collectedAt
   if (nowIso && Date.parse(completedAt) > Date.parse(nowIso)) return { stamp: false, reason: 'not_delivered_yet' }   // loyalty-2: out for delivery, not yet due
-  const email = normaliseEmail(o.customerEmail)
-  if (!email) return { stamp: false, reason: 'no_email' }
+  const contact = contactOf(o.customerEmail, o.customerPhone, o.country)
+  if (!contact.email && !contact.phone) return { stamp: false, reason: 'no_email' }   // loyalty-3: no email AND no usable phone
   if (!(Number(o.total) > 0)) return { stamp: false, reason: 'zero_total' }
   if (o.testMode) return { stamp: false, reason: 'test_mode' }
   if (fullyRefunded(o)) return { stamp: false, reason: 'refunded' }
-  return { stamp: true, customerKey: emailHash(o.truckId, email), stampedAt: completedAt }
+  const keys = keysOfContact(o.truckId, contact)
+  return { stamp: true, customerKey: (keys.emailKey ?? keys.phoneKey)!, keys, stampedAt: completedAt }
 }
 
 /** Should a stamped order lose its stamp? 'cancelled' (cancelled or rejected), 'refunded' (fully), or null (it stands). */

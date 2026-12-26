@@ -172,7 +172,7 @@
     "kitchenHeading": "此廚房處理的致敏原",
     "kitchenNote": "每款菜式均列出其食譜中的致敏原。我們無法保證任何菜式完全不含微量致敏原。",
     "loyalty": {
-      "cardTitle": "{truck} 印花卡",
+      "cardTitle": "{truck} 會員獎賞卡",
       "willEarn": "領取此訂單後，你會獲得 1 個印花。",
       "alreadyEarned": "你今次光顧已獲得印花。",
       "progressFree": "{n, plural, other {# 個印花}} · 再集 {left} 個即可免費享用 {dish}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, other {# 個印花}} · 再集 {left} 個 · 獎賞：{reward}",
       "perVisit": "每次光顧可得 1 個印花",
       "ready": "你的獎賞已準備好：{reward}",
-      "linked": "你的印花卡已與你的電郵地址連結，毋須開立帳戶。",
+      "linked": "你的會員獎賞卡已與你的電郵地址或電話號碼連結，毋須開立帳戶。",
       "boxTitle": "你有一份獎賞：{reward}",
-      "boxFrom": "來自你的 {truck} 印花卡",
+      "boxFrom": "來自你的 {truck} 會員獎賞卡",
       "useIt": "使用",
       "soldOut": "{dish} 已售罄，你的獎賞會保留至下次使用。",
       "promoClash": "獎賞不能與優惠碼同時使用。",
-      "rewardLine": "{reward}（印花卡獎賞）",
+      "rewardLine": "{dish}（會員獎賞）",
       "chooseDish": "可選擇任何 {price} 或以下的菜式",
       "stampAlt": "印花",
       "stampEmptyAlt": "未集印花",
       "remove": "移除",
       "addApple": "加入 Apple Wallet",
-      "addGoogle": "加入 Google Wallet"
-    }
+      "addGoogle": "加入 Google Wallet",
+      "readyRow": "🎁 {reward} 已準備好",
+      "added": "✓ 已加入 {reward}",
+      "undo": "復原",
+      "free": "免費",
+      "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞"
+    },
+    "emailNoteLoyalty": "用於確認通知及會員獎賞卡"
   },
   "plansPdf": {
     "title": "計劃及功能",
@@ -346,7 +352,8 @@
       "qrCode": "QR 碼",
       "copied": "已複製",
       "orderLink": "落單連結",
-      "kitchenScreen": "廚房顯示屏"
+      "kitchenScreen": "廚房顯示屏",
+      "loyalty": "會員獎賞"
     },
     "tabs": {
       "orders": "{n, plural, =0 {訂單} other {訂單（{count}）}}",
@@ -558,7 +565,10 @@
       "save": "儲存更改",
       "specialInstructions": "特別要求",
       "instructionsPlaceholder": "例如：走洋蔥",
-      "addToOrder": "加入訂單"
+      "addToOrder": "加入訂單",
+      "removeReward": "移除免費的 {dish}？顧客會取回獎賞。",
+      "removeRewardYes": "移除",
+      "keep": "保留"
     },
     "typePicker": {
       "standard": "標準",
@@ -616,6 +626,60 @@
       "reasonOutlier": "與你其他市集差異很大",
       "weatherTitle": "天氣",
       "loadError": "未能載入，請稍後再試。"
+    },
+    "loyalty": {
+      "title": "會員獎賞",
+      "close": "關閉",
+      "search": "搜尋姓名、電郵或電話",
+      "today": "今日",
+      "ready": "可換領獎賞",
+      "all": "全部",
+      "footer": "找不到顧客？請輸入完整電郵地址或電話號碼。",
+      "progress": "{n}/{target}",
+      "readyBadge": "可換領獎賞",
+      "noneToday": "今日暫時未有會員顧客。",
+      "noneReady": "暫時沒有可換領的獎賞。",
+      "noneAll": "暫時未有會員顧客。",
+      "noMatch": "找不到相關顧客。",
+      "more": "只顯示最新 200 位。如要找其他顧客，請使用搜尋。",
+      "loading": "載入中…",
+      "failed": "未能載入，請再試一次。",
+      "retry": "再試一次",
+      "back": "‹ 所有顧客",
+      "meta": "{contact} · {n, plural, other {# 張訂單}}",
+      "onCard": "此卡已集 {n}/{target}",
+      "rewardReady": "{reward} · 可使用 · 請於 {date} 或之前使用",
+      "rewardReadyNoDate": "{reward} · 可使用",
+      "useNow": "立即使用獎賞",
+      "addStamp": "+ 加印花",
+      "removeStamp": "− 扣印花",
+      "confirmUse": "現在使用 {reward}？",
+      "confirmAdd": "為此卡加一個印花？",
+      "confirmRemove": "從此卡扣除一個印花？",
+      "yes": "是",
+      "cancel": "取消",
+      "actionFailed": "操作未能完成，請再試一次。",
+      "history": "記錄",
+      "noHistory": "暫時未有記錄。",
+      "hStamp": "印花 · 訂單 #{order} · {market}",
+      "hStampNoMarket": "印花 · 訂單 #{order}",
+      "hStampCancelled": "已收回印花 · 訂單 #{order} 已取消",
+      "hStampRefunded": "已收回印花 · 訂單 #{order} 已退款",
+      "hEarned": "獲得獎賞 · {reward}",
+      "hUsedOrder": "已使用獎賞 · {reward} · 訂單 #{order}",
+      "hUsedBy": "已使用獎賞 · {reward} · 由 {name} 操作",
+      "hAdded": "已加印花 · 由 {name} 操作",
+      "hRemoved": "已扣印花 · 由 {name} 操作",
+      "hPhoneOther": "此電話號碼亦用於另一張卡",
+      "dashboardActor": "訂單控制台",
+      "lineNew": "✓ 新會員獎賞卡 · 取餐時獲得第一個印花",
+      "lineFound": "✓ 已找到會員獎賞卡 · {n}/{target} · 取餐時加印花",
+      "lineReady": "✓ 已找到會員獎賞卡 · 🎁 {reward} 已準備好",
+      "lineAdded": "✓ 已加入 {reward}",
+      "lineAlready": "✓ 已找到會員獎賞卡 · 今次光顧已獲得印花",
+      "useIt": "使用",
+      "undo": "復原",
+      "openCustomer": "開啟此顧客的會員獎賞卡"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
     "offlineRejectReason": "美食車的網絡連線中斷，因此未能確認此訂單。",
-    "loyaltyLine": "{reward}（印花卡獎賞）"
+    "loyaltyLine": "{dish}（會員獎賞）"
   },
   "eventCard": {
     "live": "營業中",
@@ -1111,7 +1175,8 @@
     "delivery_details": "請加入姓名、電話號碼和地址，並檢查郵政編碼。",
     "delivery_no_time": "此活動已沒有可選的送遞時間，請選擇時間。",
     "delivery_outside_address": "此地址超出你的送遞範圍。如要接單，請剔選「仍然送遞」。",
-    "delivery_address_not_found": "找不到地址。請檢查，或剔選「仍然送遞」以接單。"
+    "delivery_address_not_found": "找不到地址。請檢查，或剔選「仍然送遞」以接單。",
+    "loyalty_reward_unavailable": "此會員獎賞未能用於此訂單。請移除免費餐點後再試一次。"
   },
   "kitchenModals": {
     "close": "關閉",
@@ -1691,7 +1756,8 @@
     "privacy": "私隱政策",
     "terms": "條款",
     "signOut": "登出",
-    "close": "關閉"
+    "close": "關閉",
+    "loyalty": "會員獎賞"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {食品缺貨} not_collected {訂單未取餐} wrong_or_missing_item {食品錯漏} quality_issue {質素問題} duplicate_payment {重複付款} customer_cancelled {顧客取消} other {其他}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "未能儲存。請再試一次。"
     },
     "loyalty": {
-      "title": "印花卡",
+      "title": "會員獎賞卡",
       "badge": "Pro 及無上限",
-      "subtitle": "每次光顧一個印花。顧客以電郵地址累積印花。",
-      "switchLabel": "開啟或關閉印花卡",
+      "subtitle": "每次光顧一個印花。顧客以電郵地址或電話號碼累積印花。",
+      "switchLabel": "開啟或關閉會員獎賞卡",
       "locked": "適用於 Pro 及無上限計劃",
       "stampsLabel": "換領獎賞所需印花",
       "stampsHelp": "如更改此設定，已開始累積印花的顧客會保留其目前目標。",
@@ -4429,16 +4495,16 @@
       },
       "logoFallback": "你的標誌在這麼小的尺寸下效果欠佳，所以我們改用了圖示。你可以更改。",
       "previewTitle": "顧客看到的內容",
-      "previewNote": "印花由你開啟印花卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
-      "needReward": "開啟印花卡前，請先選擇獎賞。",
-      "saved": "已儲存印花卡",
-      "previewCardTitle": "{truck} 印花卡",
+      "previewNote": "印花由你開啟會員獎賞卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
+      "needReward": "開啟會員獎賞卡前，請先選擇獎賞。",
+      "saved": "已儲存會員獎賞卡",
+      "previewCardTitle": "{truck} 會員獎賞卡",
       "previewFree": "再集 {left} 個即可免費享用 {dish}",
       "previewMoney": "再集 {left} 個即可減 {amount}",
       "previewOther": "再集 {left} 個 · 獎賞：{reward}",
       "stampAlt": "印花",
       "stampEmptyAlt": "未集印花",
-      "saveFailed": "未能儲存印花卡，請再試一次。"
+      "saveFailed": "未能儲存會員獎賞卡，請再試一次。"
     },
     "accounting": {
       "title": "會計",
@@ -4825,7 +4891,8 @@
         "paused": "已暫停 — 請重新選擇賬戶",
         "nothing": "沒有需要傳送的資料",
         "notTrading": "沒有營業",
-        "waiting": "等待中 — 請關閉 {event} 以完成這一日"
+        "waiting": "等待中 — 請關閉 {event} 以完成這一日",
+        "sending": "即將傳送"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "客人顯示屏"
       },
       "loyalty_stamp_cards": {
-        "name": "電子印花卡"
+        "name": "電子會員獎賞卡"
       },
       "delivery": {
         "name": "送遞訂單"
@@ -6804,7 +6871,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "印花卡",
+        "name": "會員獎賞卡",
         "many": "no"
       }
     }
@@ -6946,7 +7013,7 @@
       "whatsapp_auto_replies": "自動回覆關於你餐牌及出車時間表的 WhatsApp 查詢。",
       "messenger_instagram_replies": "與 WhatsApp 自動回覆相同，適用於 Messenger 及 Instagram 查詢。",
       "sms_order_alerts": "客人的訂單可取餐時，自動發短訊通知他們。",
-      "loyalty_stamp_cards": "用電子印花卡獎勵回頭客——自動儲印花及換領。",
+      "loyalty_stamp_cards": "用電子會員獎賞卡獎勵回頭客——自動儲會員印花及換領獎賞。",
       "delivery": "為附近的顧客送遞。送遞距離、送遞費和最低消費都由你決定。"
     },
     "metaTitle": "計劃及功能比較 — HatchGrab {country}"

@@ -136,5 +136,5 @@
     "subjectSlotMoved": "ご注文 #{id} が変更されました"
   },
   "offlineRejectReason": "キッチンカーのインターネット接続が切れたため、この注文を承認できませんでした。",
-  "loyaltyLine": "{reward}（スタンプカード特典）"
+  "loyaltyLine": "{dish}（ロイヤルティ特典）"
 }

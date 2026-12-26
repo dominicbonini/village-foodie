@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}} · ještě {left} · Odměna: {reward}",
       "perVisit": "1 razítko za návštěvu",
       "ready": "Vaše odměna je připravená: {reward}",
-      "linked": "Vaše věrnostní karta je propojená s vaším e-mailem. Účet není potřeba.",
+      "linked": "Vaše věrnostní karta je propojená s vaším e-mailem nebo telefonním číslem. Účet není potřeba.",
       "boxTitle": "Máte odměnu: {reward}",
       "boxFrom": "Z vaší věrnostní karty food trucku {truck}",
       "useIt": "Použít",
       "soldOut": "Položka {dish} je vyprodaná. Vaše odměna zůstává uložená na příště.",
       "promoClash": "Odměny nelze kombinovat se slevovým kódem.",
-      "rewardLine": "{reward} (odměna z věrnostní karty)",
+      "rewardLine": "{dish} (věrnostní odměna)",
       "chooseDish": "Vyberte si libovolné jídlo do {price}",
       "stampAlt": "Razítko",
       "stampEmptyAlt": "Zbývající razítko",
       "remove": "Odebrat",
       "addApple": "Přidat do Apple Wallet",
-      "addGoogle": "Přidat do Google Wallet"
-    }
+      "addGoogle": "Přidat do Google Wallet",
+      "readyRow": "🎁 {reward} je připraveno",
+      "added": "✓ {reward} přidáno",
+      "undo": "Zpět",
+      "free": "Zdarma",
+      "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}"
+    },
+    "emailNoteLoyalty": "pro potvrzení a věrnostní kartu"
   },
   "plansPdf": {
     "title": "Tarify a funkce",
@@ -346,7 +352,8 @@
       "qrCode": "QR kód",
       "copied": "Zkopírováno",
       "orderLink": "Odkaz na objednávky",
-      "kitchenScreen": "Kuchyňská obrazovka"
+      "kitchenScreen": "Kuchyňská obrazovka",
+      "loyalty": "Věrnostní program"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Objednávky} one {Objednávky ({count})} few {Objednávky ({count})} other {Objednávky ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Uložit změny",
       "specialInstructions": "Zvláštní pokyny",
       "instructionsPlaceholder": "např. bez cibule",
-      "addToOrder": "Přidat do objednávky"
+      "addToOrder": "Přidat do objednávky",
+      "removeReward": "Odebrat {dish} zdarma? Zákazník dostane odměnu zpět.",
+      "removeRewardYes": "Odebrat",
+      "keep": "Ponechat"
     },
     "typePicker": {
       "standard": "Standardní",
@@ -616,6 +626,60 @@
       "reasonOutlier": "velmi odlišný od ostatních trhů",
       "weatherTitle": "Počasí",
       "loadError": "Nepodařilo se načíst. Zkuste to později znovu."
+    },
+    "loyalty": {
+      "title": "Věrnostní program",
+      "close": "Zavřít",
+      "search": "Hledat jméno, e-mail nebo telefon",
+      "today": "Dnes",
+      "ready": "Odměna připravena",
+      "all": "Vše",
+      "footer": "Nemůžete někoho najít? Zadejte celý e-mail nebo telefonní číslo.",
+      "progress": "{n} z {target}",
+      "readyBadge": "Odměna připravena",
+      "noneToday": "Dnes zatím žádní zákazníci s věrnostní kartou.",
+      "noneReady": "Žádné připravené odměny.",
+      "noneAll": "Zatím žádní zákazníci s věrnostní kartou.",
+      "noMatch": "Nikdo nenalezen.",
+      "more": "Zobrazuje se 200 nejnovějších. Ostatní najdete vyhledáním.",
+      "loading": "Načítání…",
+      "failed": "Nepodařilo se načíst. Zkuste to znovu.",
+      "retry": "Zkusit znovu",
+      "back": "‹ Všichni zákazníci",
+      "meta": "{contact} · {n, plural, one {# objednávka} few {# objednávky} many {# objednávky} other {# objednávek}}",
+      "onCard": "{n} z {target} na této kartě",
+      "rewardReady": "{reward} · připraveno · platí do {date}",
+      "rewardReadyNoDate": "{reward} · připraveno",
+      "useNow": "Uplatnit odměnu teď",
+      "addStamp": "+ Přidat razítko",
+      "removeStamp": "− Odebrat razítko",
+      "confirmUse": "Uplatnit teď {reward}?",
+      "confirmAdd": "Přidat na tuto kartu razítko?",
+      "confirmRemove": "Odebrat z této karty razítko?",
+      "yes": "Ano",
+      "cancel": "Zrušit",
+      "actionFailed": "Nepovedlo se. Zkuste to prosím znovu.",
+      "history": "Historie",
+      "noHistory": "Zatím žádná historie.",
+      "hStamp": "Razítko · objednávka #{order} · {market}",
+      "hStampNoMarket": "Razítko · objednávka #{order}",
+      "hStampCancelled": "Razítko odebráno · objednávka #{order} byla zrušena",
+      "hStampRefunded": "Razítko odebráno · objednávka #{order} byla vrácena",
+      "hEarned": "Odměna získána · {reward}",
+      "hUsedOrder": "Odměna uplatněna · {reward} · objednávka #{order}",
+      "hUsedBy": "Odměna uplatněna · {reward} · provedl(a) {name}",
+      "hAdded": "Razítko přidáno · provedl(a) {name}",
+      "hRemoved": "Razítko odebráno · provedl(a) {name}",
+      "hPhoneOther": "Telefonní číslo je použité i na jiné kartě",
+      "dashboardActor": "Přehled",
+      "lineNew": "✓ Nová věrnostní karta · první razítko při vyzvednutí",
+      "lineFound": "✓ Věrnostní karta nalezena · {n} z {target} · razítko při vyzvednutí",
+      "lineReady": "✓ Věrnostní karta nalezena · 🎁 {reward} připraveno",
+      "lineAdded": "✓ {reward} přidáno",
+      "lineAlready": "✓ Věrnostní karta nalezena · razítko za tuto návštěvu už má",
+      "useIt": "Uplatnit",
+      "undo": "Zpět",
+      "openCustomer": "Otevřít věrnostní kartu tohoto zákazníka"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Vaše objednávka #{id} byla upravena"
     },
     "offlineRejectReason": "Food truck ztratil připojení k internetu, takže tuto objednávku nebylo možné potvrdit.",
-    "loyaltyLine": "{reward} (odměna z věrnostní karty)"
+    "loyaltyLine": "{dish} (věrnostní odměna)"
   },
   "eventCard": {
     "live": "Probíhá",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Doplňte jméno, telefonní číslo a adresu a zkontrolujte PSČ.",
     "delivery_no_time": "Na této akci už nezbývá žádný čas doručení. Vyberte čas.",
     "delivery_outside_address": "Tato adresa je mimo vaši oblast doručení. Zaškrtněte „Přesto doručit“ a objednávku přijměte.",
-    "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte."
+    "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte.",
+    "loyalty_reward_unavailable": "Tuto věrnostní odměnu nelze u této objednávky uplatnit. Odeberte položku zdarma a zkuste to znovu."
   },
   "kitchenModals": {
     "close": "Zavřít",
@@ -1691,7 +1756,8 @@
     "privacy": "Zásady ochrany osobních údajů",
     "terms": "Podmínky",
     "signOut": "Odhlásit se",
-    "close": "Zavřít"
+    "close": "Zavřít",
+    "loyalty": "Věrnostní program"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Položka není k dispozici} not_collected {Objednávka nevyzvednuta} wrong_or_missing_item {Chybná nebo chybějící položka} quality_issue {Problém s kvalitou} duplicate_payment {Duplicitní platba} customer_cancelled {Zrušeno zákazníkem} other {Jiné}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Věrnostní karta",
       "badge": "Pro a Neomezený",
-      "subtitle": "Jedno razítko za návštěvu. Zákazníci je sbírají na svůj e-mail.",
+      "subtitle": "Jedno razítko za návštěvu. Zákazníci je sbírají na svůj e-mail nebo telefonní číslo.",
       "switchLabel": "Zapnout nebo vypnout věrnostní kartu",
       "locked": "K dispozici v tarifech Pro a Neomezený",
       "stampsLabel": "Počet razítek na odměnu",
@@ -4825,7 +4891,8 @@
         "paused": "Pozastaveno — znovu vyberte účet",
         "nothing": "Nic k odeslání",
         "notTrading": "Neprodávalo se",
-        "waiting": "Čeká — uzavřete {event}, aby se den dokončil"
+        "waiting": "Čeká — uzavřete {event}, aby se den dokončil",
+        "sending": "Brzy se odešle"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Displej pro zákazníky"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitální věrnostní karty s razítky"
+        "name": "Digitální věrnostní karty"
       },
       "delivery": {
         "name": "Objednávky s doručením"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatické odpovědi na dotazy přes WhatsApp k vašemu jídelnímu lístku a rozpisu.",
       "messenger_instagram_replies": "Totéž co automatické odpovědi na WhatsAppu, pro dotazy přes Messenger a Instagram.",
       "sms_order_alerts": "Automaticky pošlete zákazníkům SMS, když je jejich objednávka hotová.",
-      "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami s razítky — sbírají se i uplatňují automaticky.",
+      "loyalty_stamp_cards": "Odměňte stálé zákazníky digitálními věrnostními kartami — věrnostní razítka se sbírají a odměny uplatňují automaticky.",
       "delivery": "Doručujte zákazníkům v okolí. Vzdálenost, poplatek za doručení i minimální objednávku si určíte sami."
     },
     "metaTitle": "Srovnání tarifů a funkcí — HatchGrab {country}"

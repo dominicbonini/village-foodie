@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Kartica zvestobe",
     "badge": "Pro in Neomejeno",
-    "subtitle": "En žig na obisk. Stranke jih zbirajo s svojim e-poštnim naslovom.",
+    "subtitle": "En žig na obisk. Stranke jih zbirajo s svojim e-poštnim naslovom ali telefonsko številko.",
     "switchLabel": "Vklop ali izklop kartice zvestobe",
     "locked": "Na voljo v paketih Pro in Neomejeno",
     "stampsLabel": "Število žigov za nagrado",

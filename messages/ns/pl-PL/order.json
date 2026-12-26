@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} · Nagroda: {reward}",
     "perVisit": "1 pieczątka za wizytę",
     "ready": "Twoja nagroda czeka: {reward}",
-    "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem. Nie potrzebujesz konta.",
+    "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem lub numerem telefonu. Nie potrzebujesz konta.",
     "boxTitle": "Masz nagrodę: {reward}",
     "boxFrom": "Z twojej karty lojalnościowej food trucka {truck}",
     "useIt": "Wykorzystaj",
     "soldOut": "Pozycja {dish} jest wyprzedana. Twoja nagroda czeka na następny raz.",
     "promoClash": "Nagród nie można łączyć z kodem promocyjnym.",
-    "rewardLine": "{reward} (nagroda z karty lojalnościowej)",
+    "rewardLine": "{dish} (nagroda z karty lojalnościowej)",
     "chooseDish": "Wybierz dowolne danie do {price}",
     "stampAlt": "Pieczątka",
     "stampEmptyAlt": "Brakująca pieczątka",
     "remove": "Usuń",
     "addApple": "Dodaj do Apple Wallet",
-    "addGoogle": "Dodaj do Google Wallet"
-  }
+    "addGoogle": "Dodaj do Google Wallet",
+    "readyRow": "🎁 Nagroda gotowa: {reward}",
+    "added": "✓ Dodano: {reward}",
+    "undo": "Cofnij",
+    "free": "Gratis",
+    "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}"
+  },
+  "emailNoteLoyalty": "do potwierdzenia i karty lojalnościowej"
 }

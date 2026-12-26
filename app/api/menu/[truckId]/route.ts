@@ -6,6 +6,7 @@ import { sortMenuItemsLikeManage } from '@/lib/menu-order'   // menu-order-1
 import { deliveryPayAtTruckForTesting } from '@/lib/delivery/test-pay-at-truck'   // delivery-4: testing only
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
+import { loyaltyDashboardState } from '@/lib/loyalty/panel'   // loyalty-3
 import { calcStockRemaining, calcEffectiveRemaining } from '@/lib/stock-utils'
 import { getLiveItemCounts } from '@/lib/stock-availability'
 import { resolveTruckLogo } from '@/lib/truck-logo'
@@ -884,6 +885,8 @@ export async function GET(
   // billing-2: a post-pay truck's customers pay at the truck — no card option (switch off: always allowed, so unchanged).
   if (!billingGate.cardPaymentsAllowed) cardPaymentsReady = false
   const payAtHatchOffered = payAtHatchOn(truck, planCatalog) && billingGate.payAtHatchAllowed
+  let loyaltyOn = false
+  if (!isDashboard) { try { loyaltyOn = !!(await loyaltyDashboardState(supabase, req, truck as never)) } catch { loyaltyOn = false } }   // loyalty-3
   if (!payAtHatchOffered && !cardPaymentsReady) orderingAvailable = false
   if (billingGate.onlineOrderingPaused) orderingAvailable = false
 
@@ -958,6 +961,9 @@ export async function GET(
        *  Stripe onboarding — which is all of them until one does — and the customer simply sees
        *  Pay-at-Hatch, exactly as before. Never a card option that then fails. */
       card_payments_ready: cardPaymentsReady,
+      // loyalty-3: present (true) only when the truck is on a plan with loyalty AND loyalty is on — checkout's email hint then reads
+      // "for your confirmation and loyalty card". Absent otherwise, so every other answer is unchanged.
+      ...(loyaltyOn ? { loyalty_on: true } : {}),
       // Truck-level allergen-verification flag: false when ANY live menu item is unverified
       // (allergens_verified === false). Drives the customer "allergen info not verified — ask staff"
       // safety notice. true when every item is verified/legacy (no false) → no notice (e.g. Gusto).

@@ -82,5 +82,6 @@
   "delivery_details": "Adăugați numele, numărul de telefon și adresa și verificați codul poștal.",
   "delivery_no_time": "Nu mai este nicio oră de livrare liberă la acest eveniment. Alegeți o oră.",
   "delivery_outside_address": "Această adresă este în afara zonei dumneavoastră de livrare. Bifați „Livrați oricum” pentru a prelua comanda.",
-  "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda."
+  "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda.",
+  "loyalty_reward_unavailable": "Această recompensă de fidelitate nu poate fi folosită pentru această comandă. Eliminați preparatul gratuit și încercați din nou."
 }

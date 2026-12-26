@@ -291,10 +291,10 @@
     "saveFailed": "No se ha podido guardar. Inténtalo de nuevo."
   },
   "loyalty": {
-    "title": "Tarjeta de sellos",
+    "title": "Tarjeta de fidelidad",
     "badge": "Pro e Ilimitado",
-    "subtitle": "Un sello por visita. Los clientes los acumulan con su email.",
-    "switchLabel": "Activar o desactivar la tarjeta de sellos",
+    "subtitle": "Un sello por visita. Los clientes los acumulan con su email o número de teléfono.",
+    "switchLabel": "Activar o desactivar la tarjeta de fidelidad",
     "locked": "Disponible en Pro e Ilimitado",
     "stampsLabel": "Sellos para un premio",
     "stampsHelp": "Si lo cambias, los clientes que ya han empezado mantienen su objetivo actual.",
@@ -331,15 +331,15 @@
     "logoFallback": "Tu logo no se ve bien a un tamaño tan pequeño, así que hemos usado un icono. Puedes cambiarlo.",
     "previewTitle": "Lo que ven los clientes",
     "previewNote": "Los sellos cuentan desde el día en que la activas. Los pedidos cancelados o reembolsados no cuentan. Si la desactivas, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
-    "needReward": "Elige un premio antes de activar la tarjeta de sellos.",
-    "saved": "Tarjeta de sellos guardada",
-    "previewCardTitle": "Tarjeta de sellos de {truck}",
+    "needReward": "Elige un premio antes de activar la tarjeta de fidelidad.",
+    "saved": "Tarjeta de fidelidad guardada",
+    "previewCardTitle": "Tarjeta de fidelidad de {truck}",
     "previewFree": "Te faltan {left} para {dish} gratis",
     "previewMoney": "Te faltan {left} para {amount} de descuento",
     "previewOther": "Te faltan {left} · Premio: {reward}",
     "stampAlt": "Sello",
     "stampEmptyAlt": "Sello pendiente",
-    "saveFailed": "No se ha podido guardar la tarjeta de sellos. Inténtalo de nuevo."
+    "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo."
   },
   "accounting": {
     "title": "Contabilidad",

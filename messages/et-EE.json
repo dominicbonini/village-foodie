@@ -172,7 +172,7 @@
     "kitchenHeading": "Selles köögis kasutatavad allergeenid",
     "kitchenNote": "Iga roa juures on näidatud selle retsepti allergeenid. Me ei saa tagada, et ükski roog ei sisalda jälgi.",
     "loyalty": {
-      "cardTitle": "Templikaart — {truck}",
+      "cardTitle": "Püsikliendikaart — {truck}",
       "willEarn": "Saad 1 templi, kui selle tellimuse kätte saad.",
       "alreadyEarned": "Selle külastuse eest oled templi juba saanud.",
       "progressFree": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: tasuta {dish}",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: {reward}",
       "perVisit": "1 tempel külastuse kohta",
       "ready": "Sinu preemia on valmis: {reward}",
-      "linked": "Sinu templikaart on seotud sinu e-posti aadressiga. Kontot pole vaja.",
+      "linked": "Sinu püsikliendikaart on seotud sinu e-posti aadressi või telefoninumbriga. Kontot pole vaja.",
       "boxTitle": "Sul on preemia: {reward}",
-      "boxFrom": "Sinu templikaardilt — {truck}",
+      "boxFrom": "Sinu püsikliendikaardilt — {truck}",
       "useIt": "Kasuta",
       "soldOut": "{dish} on otsas. Sinu preemia jääb järgmiseks korraks alles.",
       "promoClash": "Preemiaid ei saa kasutada koos sooduskoodiga.",
-      "rewardLine": "{reward} (templikaardi preemia)",
+      "rewardLine": "{dish} (püsikliendipreemia)",
       "chooseDish": "Vali mis tahes roog hinnaga kuni {price}",
       "stampAlt": "Tempel",
       "stampEmptyAlt": "Puuduv tempel",
       "remove": "Eemalda",
       "addApple": "Lisa Apple Walletisse",
-      "addGoogle": "Lisa Google Walletisse"
-    }
+      "addGoogle": "Lisa Google Walletisse",
+      "readyRow": "🎁 {reward} on valmis",
+      "added": "✓ {reward} lisatud",
+      "undo": "Võta tagasi",
+      "free": "Tasuta",
+      "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}"
+    },
+    "emailNoteLoyalty": "kinnituse ja püsikliendikaardi jaoks"
   },
   "plansPdf": {
     "title": "Paketid ja funktsioonid",
@@ -346,7 +352,8 @@
       "qrCode": "QR-kood",
       "copied": "Kopeeritud",
       "orderLink": "Tellimislink",
-      "kitchenScreen": "Köögiekraan"
+      "kitchenScreen": "Köögiekraan",
+      "loyalty": "Püsikliendid"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Tellimused} one {Tellimused ({count})} other {Tellimused ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Salvesta muudatused",
       "specialInstructions": "Erisoovid",
       "instructionsPlaceholder": "nt ilma sibulata",
-      "addToOrder": "Lisa tellimusele"
+      "addToOrder": "Lisa tellimusele",
+      "removeReward": "Eemaldada tasuta {dish}? Klient saab oma preemia tagasi.",
+      "removeRewardYes": "Eemalda",
+      "keep": "Jäta alles"
     },
     "typePicker": {
       "standard": "Tavaline",
@@ -616,6 +626,60 @@
       "reasonOutlier": "väga erinev sinu teistest turgudest",
       "weatherTitle": "Ilm",
       "loadError": "Laadimine ebaõnnestus. Proovi hiljem uuesti."
+    },
+    "loyalty": {
+      "title": "Püsikliendid",
+      "close": "Sulge",
+      "search": "Otsi nime, e-posti või telefoni järgi",
+      "today": "Täna",
+      "ready": "Preemia valmis",
+      "all": "Kõik",
+      "footer": "Ei leia kedagi? Sisesta tema täielik e-posti aadress või telefoninumber.",
+      "progress": "{n}/{target}",
+      "readyBadge": "Preemia valmis",
+      "noneToday": "Täna pole veel ühtegi püsiklienti.",
+      "noneReady": "Valmis preemiaid pole.",
+      "noneAll": "Püsikliente veel pole.",
+      "noMatch": "Kedagi ei leitud.",
+      "more": "Näitame 200 uusimat. Teiste leidmiseks otsi.",
+      "loading": "Laadimine…",
+      "failed": "Laadimine ebaõnnestus. Proovi uuesti.",
+      "retry": "Proovi uuesti",
+      "back": "‹ Kõik kliendid",
+      "meta": "{contact} · {n, plural, one {# tellimus} other {# tellimust}}",
+      "onCard": "Sellel kaardil {n}/{target}",
+      "rewardReady": "{reward} · valmis · kasuta kuni {date}",
+      "rewardReadyNoDate": "{reward} · valmis",
+      "useNow": "Kasuta preemia kohe",
+      "addStamp": "+ Lisa tempel",
+      "removeStamp": "− Eemalda tempel",
+      "confirmUse": "Kasutada kohe: {reward}?",
+      "confirmAdd": "Lisada sellele kaardile tempel?",
+      "confirmRemove": "Eemaldada sellelt kaardilt tempel?",
+      "yes": "Jah",
+      "cancel": "Tühista",
+      "actionFailed": "See ei õnnestunud. Palun proovi uuesti.",
+      "history": "Ajalugu",
+      "noHistory": "Ajalugu veel pole.",
+      "hStamp": "Tempel · tellimus #{order} · {market}",
+      "hStampNoMarket": "Tempel · tellimus #{order}",
+      "hStampCancelled": "Tempel võeti tagasi · tellimus #{order} tühistati",
+      "hStampRefunded": "Tempel võeti tagasi · tellimuse #{order} raha tagastati",
+      "hEarned": "Preemia teenitud · {reward}",
+      "hUsedOrder": "Preemia kasutatud · {reward} · tellimus #{order}",
+      "hUsedBy": "Preemia kasutatud · {reward} · tegija: {name}",
+      "hAdded": "Tempel lisatud · tegija: {name}",
+      "hRemoved": "Tempel eemaldatud · tegija: {name}",
+      "hPhoneOther": "Telefoninumbrit kasutatakse ka teisel kaardil",
+      "dashboardActor": "Töölaud",
+      "lineNew": "✓ Uus püsikliendikaart · esimene tempel kättesaamisel",
+      "lineFound": "✓ Püsikliendikaart leitud · {n}/{target} · tempel kättesaamisel",
+      "lineReady": "✓ Püsikliendikaart leitud · 🎁 {reward} on valmis",
+      "lineAdded": "✓ {reward} lisatud",
+      "lineAlready": "✓ Püsikliendikaart leitud · selle külastuse tempel on juba saadud",
+      "useIt": "Kasuta",
+      "undo": "Võta tagasi",
+      "openCustomer": "Ava selle kliendi püsikliendikaart"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Sinu tellimust #{id} on muudetud"
     },
     "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada.",
-    "loyaltyLine": "{reward} (templikaardi preemia)"
+    "loyaltyLine": "{dish} (püsikliendipreemia)"
   },
   "eventCard": {
     "live": "Käimas",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Lisa nimi, telefoninumber ja aadress ning kontrolli postiindeksit.",
     "delivery_no_time": "Sellel üritusel pole enam kojuveo aegu alles. Vali aeg.",
     "delivery_outside_address": "See aadress on väljaspool sinu kojuveo piirkonda. Tellimuse vastuvõtmiseks märgi „Too ikkagi kohale“.",
-    "delivery_address_not_found": "Aadressi ei leitud. Kontrolli seda või märgi tellimuse vastuvõtmiseks „Too ikkagi kohale“."
+    "delivery_address_not_found": "Aadressi ei leitud. Kontrolli seda või märgi tellimuse vastuvõtmiseks „Too ikkagi kohale“.",
+    "loyalty_reward_unavailable": "Seda püsikliendipreemiat ei saa selle tellimuse puhul kasutada. Eemalda tasuta roog ja proovi uuesti."
   },
   "kitchenModals": {
     "close": "Sulge",
@@ -1691,7 +1756,8 @@
     "privacy": "Privaatsuspoliitika",
     "terms": "Tingimused",
     "signOut": "Logi välja",
-    "close": "Sulge"
+    "close": "Sulge",
+    "loyalty": "Püsikliendid"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Toode pole saadaval} not_collected {Tellimus jäi välja võtmata} wrong_or_missing_item {Vale või puuduv toode} quality_issue {Kvaliteediprobleem} duplicate_payment {Topeltmakse} customer_cancelled {Klient tühistas} other {Muu}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Salvestamine ebaõnnestus. Proovi uuesti."
     },
     "loyalty": {
-      "title": "Templikaart",
+      "title": "Püsikliendikaart",
       "badge": "Pro ja Piiramatu",
-      "subtitle": "Üks tempel külastuse kohta. Kliendid koguvad neid oma e-posti aadressiga.",
-      "switchLabel": "Templikaart sees või väljas",
+      "subtitle": "Üks tempel külastuse kohta. Kliendid koguvad neid oma e-posti aadressi või telefoninumbriga.",
+      "switchLabel": "Püsikliendikaart sees või väljas",
       "locked": "Saadaval paketis Pro ja Piiramatu",
       "stampsLabel": "Templeid preemia jaoks",
       "stampsHelp": "Kui seda muudad, jääb juba kogumist alustanud klientidele nende praegune eesmärk.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Sinu logo ei näe nii väiksena hea välja, seega kasutasime ikooni. Saad seda muuta.",
       "previewTitle": "Mida kliendid näevad",
       "previewNote": "Templid hakkavad kogunema päevast, mil selle sisse lülitad. Tühistatud või tagasimakstud tellimusi ei arvestata. Väljalülitamisel uusi templeid enam ei anta; juba teenitud preemiaid saab endiselt kasutada.",
-      "needReward": "Vali preemia, enne kui templikaardi sisse lülitad.",
-      "saved": "Templikaart salvestatud",
-      "previewCardTitle": "Templikaart — {truck}",
+      "needReward": "Vali preemia, enne kui püsikliendikaardi sisse lülitad.",
+      "saved": "Püsikliendikaart salvestatud",
+      "previewCardTitle": "Püsikliendikaart — {truck}",
       "previewFree": "Veel {left} · Preemia: tasuta {dish}",
       "previewMoney": "Veel {left} ja saad {amount} soodustust",
       "previewOther": "Veel {left} · Preemia: {reward}",
       "stampAlt": "Tempel",
       "stampEmptyAlt": "Puuduv tempel",
-      "saveFailed": "Templikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+      "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti."
     },
     "accounting": {
       "title": "Raamatupidamine",
@@ -4825,7 +4891,8 @@
         "paused": "Peatatud — vali konto uuesti",
         "nothing": "Pole midagi saata",
         "notTrading": "Ei kauplenud",
-        "waiting": "Ootel — lõpeta {event}, et päev valmis saaks"
+        "waiting": "Ootel — lõpeta {event}, et päev valmis saaks",
+        "sending": "Saadetakse peagi"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Kliendiekraan"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitaalsed püsikliendi templikaardid"
+        "name": "Digitaalsed püsikliendikaardid"
       },
       "delivery": {
         "name": "Kojuveo tellimused"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Templikaardid",
+        "name": "Püsikliendikaardid",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automaatvastused WhatsAppi päringutele sinu menüü ja ajakava kohta.",
       "messenger_instagram_replies": "Sama mis WhatsAppi automaatvastused, aga Messengeri ja Instagrami päringutele.",
       "sms_order_alerts": "Saada klientidele automaatselt SMS, kui nende tellimus on valmis.",
-      "loyalty_stamp_cards": "Premeeri püsikliente digitaalsete templikaartidega — templid kogutakse ja lunastatakse automaatselt.",
+      "loyalty_stamp_cards": "Premeeri korduvkliente digitaalsete püsikliendikaartidega — templid kogutakse ja preemiad lunastatakse automaatselt.",
       "delivery": "Vii tellimused lähedal asuvatele klientidele. Kauguse, kojuveo tasu ja minimaalse tellimuse valid ise."
     },
     "metaTitle": "Paketid ja funktsioonid võrdluses — HatchGrab {country}"

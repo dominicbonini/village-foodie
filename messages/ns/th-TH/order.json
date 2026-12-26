@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, other {แสตมป์ # ดวง}} · อีก {left} ดวง · รางวัล: {reward}",
     "perVisit": "มาหนึ่งครั้งรับแสตมป์ 1 ดวง",
     "ready": "รางวัลของคุณพร้อมแล้ว: {reward}",
-    "linked": "บัตรสะสมแต้มของคุณผูกกับอีเมลของคุณ ไม่ต้องสร้างบัญชี",
+    "linked": "บัตรสะสมแต้มของคุณผูกกับอีเมลหรือเบอร์โทรศัพท์ของคุณ ไม่ต้องสร้างบัญชี",
     "boxTitle": "คุณมีรางวัล: {reward}",
     "boxFrom": "จากบัตรสะสมแต้ม {truck} ของคุณ",
     "useIt": "ใช้รางวัล",
     "soldOut": "{dish} ขายหมดแล้ว เราเก็บรางวัลของคุณไว้ให้ใช้ครั้งหน้า",
     "promoClash": "ใช้รางวัลร่วมกับโค้ดโปรโมชันไม่ได้",
-    "rewardLine": "{reward} (รางวัลจากบัตรสะสมแต้ม)",
+    "rewardLine": "{dish} (รางวัลสะสมแต้ม)",
     "chooseDish": "เลือกอาหารรายการใดก็ได้ในราคาไม่เกิน {price}",
     "stampAlt": "แสตมป์",
     "stampEmptyAlt": "แสตมป์ที่ยังไม่ได้รับ",
     "remove": "นำออก",
     "addApple": "เพิ่มไปยัง Apple Wallet",
-    "addGoogle": "เพิ่มลงใน Google Wallet"
-  }
+    "addGoogle": "เพิ่มลงใน Google Wallet",
+    "readyRow": "🎁 {reward} พร้อมแล้ว",
+    "added": "✓ เพิ่ม {reward} แล้ว",
+    "undo": "เลิกทำ",
+    "free": "ฟรี",
+    "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}"
+  },
+  "emailNoteLoyalty": "สำหรับอีเมลยืนยันและบัตรสะสมแต้ม"
 }

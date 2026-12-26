@@ -136,5 +136,5 @@
     "subjectSlotMoved": "تم تحديث طلبك #{id}"
   },
   "offlineRejectReason": "انقطع اتصال العربة بالإنترنت، لذا تعذّر تأكيد هذا الطلب.",
-  "loyaltyLine": "{reward} (مكافأة بطاقة الأختام)"
+  "loyaltyLine": "{dish} (مكافأة ولاء)"
 }

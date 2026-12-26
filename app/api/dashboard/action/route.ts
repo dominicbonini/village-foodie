@@ -1,7 +1,8 @@
 // app/api/dashboard/action/route.ts
 
 // delivery-1
-import { isLoyaltyCode } from '@/lib/loyalty/checkout'   // loyalty-2
+import { isLoyaltyCode, resolveCheckoutReward, finaliseRedemption, LOYALTY_LINE_FIELDS } from '@/lib/loyalty/checkout'   // loyalty-2 (+ loyalty-3: + Add order's reward)
+import { loyaltyDashboardState, panelList, panelCustomer, panelOp, addOrderLookup } from '@/lib/loyalty/panel'   // loyalty-3
 import { deliverySettingsOf, addressOf, addressOneLine, formatPostcode, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, editedDeliveryFeeOf, windowHasRoom, lastReadyMins, deliveryTimeFor, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'
 import { eventKitchenCapacity, placeOrderInSlotLocked } from '@/lib/orders/place-in-slot'   // delivery-1c
 import { buildCatConfigs } from '@/lib/prep-utils'   // delivery-1c
@@ -91,7 +92,8 @@ import { resolveActor, resolveActorSafe, resolveActorSource } from '@/lib/audit/
 import { requireMember, type AuthGroup } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 /** dashboard-auth-2: which enforcement group each action belongs to (docs/dashboard-auth-1-report.md §5). Reads are
  *  throttled in the shadow log; an action not listed is group 2 (orders, payments, stock, service controls, settings). */
-const DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places', 'delivery_check'])
+const DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places', 'delivery_check',
+  'loyalty_lookup', 'loyalty_panel_list', 'loyalty_panel_customer'])   // loyalty-3: the panel's and + Add order's reads
 const DASHBOARD_GROUP1_ACTIONS = new Set(['refund', 'update_event', 'create_event_now'])
 function dashboardActionGroup(action: unknown): AuthGroup {
   const a = typeof action === 'string' ? action : ''
@@ -385,6 +387,25 @@ export async function POST(req: NextRequest) {
       const { data: cur } = await supabase.from('orders').select('status').eq('order_key', orderKey).eq('truck_id', truck.id).single()
       if (cur && !body.expected_from.includes(cur.status)) {
         return NextResponse.json(await kErr('conflict', {}, { current_status: cur.status }), { status: 409 })
+      }
+    }
+
+    // ── loyalty-3: THE LOYALTY PANEL AND + ADD ORDER'S LOYALTY LINE (lib/loyalty/panel.ts) ─────────────────────────────────────
+    // Named actions behind the same token / PIN / member gate as every other. Each answers { ok: true, enabled: false } when the truck
+    // isn't on a plan with loyalty or loyalty is off — the screens then show nothing.
+    if (action === 'loyalty_lookup' || action === 'loyalty_panel_list' || action === 'loyalty_panel_customer' || action === 'loyalty_panel_op') {
+      try {
+        const state = await loyaltyDashboardState(supabase, req, truck)
+        if (!state) return NextResponse.json({ ok: true, enabled: false })
+        if (action === 'loyalty_lookup') return NextResponse.json({ ok: true, enabled: true, answer: await addOrderLookup(supabase, truck, state, { email: body.email, phone: body.phone, eventId: body.eventId }) })
+        if (action === 'loyalty_panel_list') return NextResponse.json({ ok: true, enabled: true, ...(await panelList(supabase, truck, state, { filter: body.filter, q: body.q })) })
+        if (action === 'loyalty_panel_customer') return NextResponse.json({ ok: true, enabled: true, customer: await panelCustomer(supabase, truck, state, { cardId: body.cardId, email: body.email, phone: body.phone }) })
+        const result = await panelOp(supabase, truck, { cardId: body.cardId, op: body.op, rewardId: body.rewardId, actor: actor?.actorLabel ?? null })
+        const customer = await panelCustomer(supabase, truck, state, { cardId: body.cardId })
+        return NextResponse.json({ ok: true, enabled: true, result, customer })
+      } catch (e) {
+        console.error('[dashboard/action] loyalty failed:', e instanceof Error ? e.message : e)
+        return NextResponse.json(await kErr('service_unavailable', {}, { retryable: true }), { status: 503 })
       }
     }
 
@@ -935,7 +956,16 @@ export async function POST(req: NextRequest) {
       // lived here, so subtotal now INCLUDES deals (order-calculations.ts:108) instead of being
       // items-only, and discount_amt is RECOMPUTED (a percentage code rescales with the edited
       // basket) instead of being read, subtracted and never written back.
-      const effItems = items || order.items || []
+      // ── loyalty-3 (the loyalty-2 review, item 7d): A REWARD LINE IN AN EDIT. Its price can't be changed (it stays exactly as stored, at
+      // 0), an edit can't add one, and removing it gives the customer the reward back (as a full refund does) — loyalty_restore_reward
+      // after the save. It is taken out before pricing and put back after, so the price book never sees it.
+      const storedRewardLine = ((order.items || []) as Record<string, unknown>[]).find(l => l?.loyalty === true) ?? null
+      const sentItems = Array.isArray(items) ? (items as Record<string, unknown>[]) : null
+      const keepRewardLine = !!storedRewardLine && (sentItems === null || sentItems.some(l => l?.loyalty === true))
+      const rewardRemoved = !!storedRewardLine && !keepRewardLine
+      const noReward = (ls: Record<string, unknown>[]) => ls.filter(l => l?.loyalty !== true).map(l => { const c = { ...l }; for (const f of LOYALTY_LINE_FIELDS) delete c[f]; return c })
+      const effItems = sentItems ? noReward(sentItems) : noReward((order.items || []) as Record<string, unknown>[])
+      const storedItemsNoReward = noReward((order.items || []) as Record<string, unknown>[])
       const effDeals = editedDeals !== undefined ? editedDeals : (order.deals || [])
       // deals-1: a deal this edit ADDS (or whose picks it changes) is checked like a new order's — exactly its picks, each from its
       // slot's choices. A deal already on the order with the same picks is left alone (its deal may have been edited since).
@@ -1001,8 +1031,8 @@ export async function POST(req: NextRequest) {
       // The stored row IS the price source. `order` was selected with `*` at the top of this handler,
       // so items/deals here are exactly what is persisted — never anything from the request body.
       const repriced = repriceOrder(
-        effItems, effDeals, priceBook,
-        { items: order.items, deals: order.deals },
+        effItems as never, effDeals, priceBook,
+        { items: storedItemsNoReward as never, deals: order.deals },   // loyalty-3: the reward line priced by nobody
         discountCodeRow,
       )
       const newSubtotal = repriced.calculation.subtotal     // items + deals (order-calculations.ts:108)
@@ -1187,7 +1217,8 @@ export async function POST(req: NextRequest) {
        * event pricing it returns `repriced.items` itself, so an ordinary edit writes the same bytes
        * as before this build. */
       // france-vat-1: + each line's dish id and rate (stampEditedLines keeps repriced.items' order, so the stamps line up).
-      const itemsToStore = stampItems(stampEditedLines(repriced.items, order.items, eventBook.menuPrice, eventBook.basisByName), editTax.itemStamps)
+      const itemsToStoreNoReward = stampItems(stampEditedLines(repriced.items, storedItemsNoReward as never, eventBook.menuPrice, eventBook.basisByName), editTax.itemStamps)
+      const itemsToStore = keepRewardLine ? [...itemsToStoreNoReward, storedRewardLine] : itemsToStoreNoReward   // loyalty-3: kept exactly as stored
 
       // france-records-1: the patch is kept so the edit's audit row can say what changed (before → after).
       const editPatch = {
@@ -1222,6 +1253,13 @@ export async function POST(req: NextRequest) {
       if (updateErr) {
         console.error('[edit] order update failed:', updateErr.message, updateErr.details, updateErr.hint)
         return NextResponse.json(await kErr('edit_save_failed'), { status: 500 })
+      }
+      // loyalty-3: the free dish was taken off — the customer gets their reward back (idempotent; never fails the edit)
+      if (rewardRemoved) {
+        try {
+          const { error: rErr } = await supabase.rpc('loyalty_restore_reward', { p_order_key: orderKey, p_now: new Date().toISOString() })
+          if (rErr) console.error('[edit] the reward could not be restored (order saved):', rErr.message)
+        } catch (e) { console.error('[edit] the reward could not be restored (order saved):', e instanceof Error ? e.message : e) }
       }
       // france-records-1: the edit, in action_audit_log — items, deals and totals before and after (no customer details, no notes).
       await logOrderEvent(supabase, { action: 'order_edited', truckId: truck.id, orderKey, before: order, after: { ...order, ...editPatch }, actor, source: actorSource })
@@ -1336,7 +1374,9 @@ export async function POST(req: NextRequest) {
           unit_price: i.unit_price,
           modifiers: i.modifiers,
           specialInstructions: typeof i.specialInstructions === 'string' ? i.specialInstructions : undefined,
-        }))
+        }) as Record<string, unknown>)
+        // loyalty-3: the free dish the order kept, "{dish} (loyalty reward)" at 0 in the email (lib/email.ts reads `loyalty`)
+        if (keepRewardLine && storedRewardLine) finalItems.push({ name: storedRewardLine.name, quantity: 1, unit_price: 0, modifiers: [], loyalty: true })
         const emailDeals = dealsCanonical
         const slotToShow = slot !== undefined ? slot : order.slot
 
@@ -1366,7 +1406,7 @@ export async function POST(req: NextRequest) {
           orderKey,
           customerName: order.customer_name,
           truckName: truck.name,
-          items: finalItems,
+          items: finalItems as never,
           deals: emailDeals,
           slot: slotToShow,
           discountAmt: newDiscountAmt,
@@ -1708,11 +1748,18 @@ export async function POST(req: NextRequest) {
       // scope for a future edit to reach for by accident, which is the whole failure mode this change
       // exists to close. (§4b's rule still holds and is now enforced by the engine: dealSavings is
       // notional and lands in orders.deal_savings; discount_amt means money actually deducted.)
-      const { customerName, customerPhone, customerEmail, slot: slotIn, items, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder
+      const { customerName, customerPhone, customerEmail, slot: slotIn, items: itemsSent, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder
+      // loyalty-3: a loyalty reward line is the SERVER's to write (below, from the customer's own card) — any the panel sent is dropped,
+      // and the loyalty fields are stripped from every other line, exactly as on the customer path.
+      const wantsReward = manualOrder?.loyaltyReward?.use === true
+      const sentRewardLine = Array.isArray(itemsSent) ? (itemsSent as Record<string, unknown>[]).find(it => it?.loyalty === true) ?? null : null
+      const items = Array.isArray(itemsSent)
+        ? (itemsSent as Record<string, unknown>[]).filter(it => it?.loyalty !== true).map(it => { const c = { ...it }; for (const f of LOYALTY_LINE_FIELDS) delete c[f]; return c })
+        : itemsSent
       // delivery-1c: `let`, because a phone DELIVERY sent with no time is given one under the event lock below (never stored without).
       let slot = slotIn
       const deals = manualOrder.deals ?? null
-      if (!items?.length && !deals?.length) {
+      if (!items?.length && !deals?.length && !wantsReward) {
         return NextResponse.json(await kErr('items_required'), { status: 400 })
       }
       // deals-1 / deals-1b: every pick of every deal, checked as on the customer path.
@@ -2178,7 +2225,26 @@ export async function POST(req: NextRequest) {
           }))
         : null
       // france-vat-1: the stamps — each line's dish id and rate, each deal's split.
-      const pricedItems = stampItems(pricedItemsBeforeTax, walkupTax.itemStamps)
+      const pricedItemsNoReward = stampItems(pricedItemsBeforeTax, walkupTax.itemStamps)
+      // ── loyalty-3: + ADD ORDER'S "USE IT" — the reward decided from the customer's own card (by the email, else the phone typed here)
+      // and CLAIMED for this order (lib/loyalty/checkout.ts, the customer path's own function); the free dish appended AFTER pricing (0 by
+      // the reward), then redeemed against the order once it exists. Money-off rewards aren't offered here (the line shows them only).
+      let walkupReward: Awaited<ReturnType<typeof resolveCheckoutReward>> extends infer R ? (R extends { ok: true; reward: infer W } ? W : null) : null = null
+      if (wantsReward) {
+        const ref = `dash-${typeof manualOrder?.order_key === 'string' && /^[0-9a-f-]{36}$/i.test(manualOrder.order_key) ? manualOrder.order_key : crypto.randomUUID()}`
+        const d = await resolveCheckoutReward({ db: supabase, req, truck: { id: truck.id, currency: truck.currency ?? null, country: truck.country ?? null },
+          email: customerEmail, phone: customerPhone, discountCode: null, request: { use: true, dish: manualOrder.loyaltyReward?.dish, ref } })
+        if (d.ok && d.reward?.freeLine) walkupReward = d.reward
+        else {
+          if (d.ok && d.reward) { try { await supabase.rpc('loyalty_release_claim', { p_reward_id: d.reward.rewardId, p_ref: ref }) } catch { /* it lapses in 30 minutes */ } }
+          if (!isReplay) return NextResponse.json(await kErr('loyalty_reward_unavailable'), { status: 409 })
+          // an OFFLINE walk-up: the dish was already handed over — it is kept at 0 (no reward used) and logged, never dropped
+          console.warn(`[manual] offline walk-up ${String(manualOrder?.order_key)} asked for a loyalty reward that could not be used — the dish kept at 0`)
+        }
+      }
+      const offlineFreeLine = wantsReward && !walkupReward && isReplay && sentRewardLine && typeof sentRewardLine.name === 'string'
+        ? [{ name: sentRewardLine.name, quantity: 1, unit_price: 0, loyalty: true }] : []
+      const pricedItems = walkupReward?.freeLine ? [...pricedItemsNoReward, walkupReward.freeLine] : [...pricedItemsNoReward, ...offlineFreeLine]
       const pricedDeals = pricedDealsBeforeTax ? stampDeals(pricedDealsBeforeTax, walkupTax.dealStamps) : null
 
       // Informed-override flag: the operator only sees this AFTER an atomic check reported the
@@ -2437,6 +2503,8 @@ export async function POST(req: NextRequest) {
           return NextResponse.json(await kErr('save_failed'), { status: 500 })
         }
         manualOrderKey = manualOrderRow.order_key
+        // loyalty-3: the reward this walk-up used is redeemed against it now (idempotent; never throws)
+        if (walkupReward) await finaliseRedemption(supabase, manualOrderKey, pricedItems, null)
         // france-records-1: the walk-up placement, in action_audit_log (best-effort). An offline replay of an order already synced
         // (the upsert above did nothing) is not a new placement and is not logged again.
         if (!clientOrderKey || ((await supabase.from('action_audit_log').select('id', { count: 'exact', head: true }).eq('order_key', manualOrderKey).eq('action', 'order_placed')).count ?? 0) === 0) {

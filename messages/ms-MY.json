@@ -172,7 +172,7 @@
     "kitchenHeading": "Alergen yang digunakan di dapur ini",
     "kitchenNote": "Setiap hidangan menunjukkan alergen dalam resipinya. Kami tidak dapat menjamin mana-mana hidangan bebas daripada kesan surih alergen.",
     "loyalty": {
-      "cardTitle": "Kad cop {truck}",
+      "cardTitle": "Kad kesetiaan {truck}",
       "willEarn": "Anda akan mendapat 1 cop apabila anda mengambil pesanan ini.",
       "alreadyEarned": "Anda sudah mendapat cop untuk lawatan ini.",
       "progressFree": "{n, plural, other {# cop}} · {left} lagi untuk {dish} percuma",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, other {# cop}} · {left} lagi · Ganjaran: {reward}",
       "perVisit": "1 cop setiap lawatan",
       "ready": "Ganjaran anda sudah sedia: {reward}",
-      "linked": "Kad cop anda dipautkan kepada e-mel anda. Tidak perlu akaun.",
+      "linked": "Kad kesetiaan anda dipautkan kepada e-mel atau nombor telefon anda. Tidak perlu akaun.",
       "boxTitle": "Anda ada ganjaran: {reward}",
-      "boxFrom": "Daripada kad cop {truck} anda",
+      "boxFrom": "Daripada kad kesetiaan {truck} anda",
       "useIt": "Guna",
       "soldOut": "{dish} sudah habis dijual. Ganjaran anda disimpan untuk lain kali.",
       "promoClash": "Ganjaran tidak boleh digunakan bersama kod promosi.",
-      "rewardLine": "{reward} (ganjaran kad cop)",
+      "rewardLine": "{dish} (ganjaran kesetiaan)",
       "chooseDish": "Pilih mana-mana hidangan sehingga {price}",
       "stampAlt": "Cop",
       "stampEmptyAlt": "Cop belum dikumpul",
       "remove": "Buang",
       "addApple": "Tambah ke Apple Wallet",
-      "addGoogle": "Tambah ke Google Wallet"
-    }
+      "addGoogle": "Tambah ke Google Wallet",
+      "readyRow": "🎁 {reward} sudah sedia",
+      "added": "✓ {reward} ditambah",
+      "undo": "Buat asal",
+      "free": "Percuma",
+      "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi"
+    },
+    "emailNoteLoyalty": "untuk pengesahan dan kad kesetiaan anda"
   },
   "plansPdf": {
     "title": "Pelan dan ciri",
@@ -346,7 +352,8 @@
       "qrCode": "Kod QR",
       "copied": "Disalin",
       "orderLink": "Pautan pesanan",
-      "kitchenScreen": "Skrin dapur"
+      "kitchenScreen": "Skrin dapur",
+      "loyalty": "Kesetiaan"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Pesanan} other {Pesanan ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Simpan perubahan",
       "specialInstructions": "Arahan khas",
       "instructionsPlaceholder": "cth. tanpa bawang",
-      "addToOrder": "Tambah ke pesanan"
+      "addToOrder": "Tambah ke pesanan",
+      "removeReward": "Buang {dish} percuma? Pelanggan akan mendapat semula ganjaran mereka.",
+      "removeRewardYes": "Buang",
+      "keep": "Kekalkan"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "sangat berbeza daripada pasar anda yang lain",
       "weatherTitle": "Cuaca",
       "loadError": "Tidak dapat memuatkan ini. Cuba lagi nanti."
+    },
+    "loyalty": {
+      "title": "Kesetiaan",
+      "close": "Tutup",
+      "search": "Cari nama, e-mel atau telefon",
+      "today": "Hari ini",
+      "ready": "Ganjaran sedia",
+      "all": "Semua",
+      "footer": "Tidak jumpa seseorang? Taip e-mel atau nombor telefon penuh mereka.",
+      "progress": "{n} daripada {target}",
+      "readyBadge": "Ganjaran sedia",
+      "noneToday": "Belum ada pelanggan kesetiaan hari ini.",
+      "noneReady": "Tiada ganjaran yang sedia.",
+      "noneAll": "Belum ada pelanggan kesetiaan.",
+      "noMatch": "Tiada sesiapa ditemui.",
+      "more": "Menunjukkan 200 yang terbaharu. Gunakan carian untuk mencari yang lain.",
+      "loading": "Memuatkan…",
+      "failed": "Tidak dapat dimuatkan. Cuba lagi.",
+      "retry": "Cuba lagi",
+      "back": "‹ Semua pelanggan",
+      "meta": "{contact} · {n, plural, other {# pesanan}}",
+      "onCard": "{n} daripada {target} pada kad ini",
+      "rewardReady": "{reward} · sedia · guna sehingga {date}",
+      "rewardReadyNoDate": "{reward} · sedia",
+      "useNow": "Guna ganjaran sekarang",
+      "addStamp": "+ Tambah cop",
+      "removeStamp": "− Buang cop",
+      "confirmUse": "Guna {reward} sekarang?",
+      "confirmAdd": "Tambah satu cop pada kad ini?",
+      "confirmRemove": "Buang satu cop daripada kad ini?",
+      "yes": "Ya",
+      "cancel": "Batal",
+      "actionFailed": "Tidak berjaya. Sila cuba lagi.",
+      "history": "Sejarah",
+      "noHistory": "Belum ada sejarah.",
+      "hStamp": "Cop · pesanan #{order} · {market}",
+      "hStampNoMarket": "Cop · pesanan #{order}",
+      "hStampCancelled": "Cop ditarik balik · pesanan #{order} dibatalkan",
+      "hStampRefunded": "Cop ditarik balik · pesanan #{order} dibayar balik",
+      "hEarned": "Ganjaran diperoleh · {reward}",
+      "hUsedOrder": "Ganjaran digunakan · {reward} · pesanan #{order}",
+      "hUsedBy": "Ganjaran digunakan · {reward} · oleh {name}",
+      "hAdded": "Cop ditambah · oleh {name}",
+      "hRemoved": "Cop dibuang · oleh {name}",
+      "hPhoneOther": "Nombor telefon juga digunakan pada kad lain",
+      "dashboardActor": "Papan pemuka",
+      "lineNew": "✓ Kad kesetiaan baharu · cop pertama semasa diambil",
+      "lineFound": "✓ Kad kesetiaan ditemui · {n} daripada {target} · cop ditambah semasa diambil",
+      "lineReady": "✓ Kad kesetiaan ditemui · 🎁 {reward} sedia",
+      "lineAdded": "✓ {reward} ditambah",
+      "lineAlready": "✓ Kad kesetiaan ditemui · sudah dapat cop untuk lawatan ini",
+      "useIt": "Guna",
+      "undo": "Buat asal",
+      "openCustomer": "Buka kad kesetiaan pelanggan ini"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Pesanan anda #{id} telah dikemas kini"
     },
     "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan.",
-    "loyaltyLine": "{reward} (ganjaran kad cop)"
+    "loyaltyLine": "{dish} (ganjaran kesetiaan)"
   },
   "eventCard": {
     "live": "Sedang berlangsung",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Tambah nama, nombor telefon dan alamat, dan semak poskod.",
     "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
     "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
-    "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan."
+    "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan.",
+    "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi."
   },
   "kitchenModals": {
     "close": "Tutup",
@@ -1691,7 +1756,8 @@
     "privacy": "Dasar privasi",
     "terms": "Terma",
     "signOut": "Log keluar",
-    "close": "Tutup"
+    "close": "Tutup",
+    "loyalty": "Kesetiaan"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item tidak tersedia} not_collected {Pesanan tidak diambil} wrong_or_missing_item {Item salah atau tiada} quality_issue {Masalah kualiti} duplicate_payment {Bayaran berganda} customer_cancelled {Pelanggan membatalkan} other {Lain-lain}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Tidak dapat menyimpan. Sila cuba lagi."
     },
     "loyalty": {
-      "title": "Kad cop",
+      "title": "Kad kesetiaan",
       "badge": "Pro dan Tanpa had",
-      "subtitle": "Satu cop setiap lawatan. Pelanggan mengumpulnya dengan e-mel mereka.",
-      "switchLabel": "Kad cop hidup atau mati",
+      "subtitle": "Satu cop setiap lawatan. Pelanggan mengumpulnya dengan e-mel atau nombor telefon mereka.",
+      "switchLabel": "Kad kesetiaan hidup atau mati",
       "locked": "Tersedia dalam pelan Pro dan Tanpa had",
       "stampsLabel": "Bilangan cop untuk ganjaran",
       "stampsHelp": "Jika anda menukar ini, pelanggan yang sedang mengumpul akan mengekalkan sasaran semasa mereka.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Logo anda kurang jelas pada saiz sekecil ini, jadi kami menggunakan ikon. Anda boleh menukarnya.",
       "previewTitle": "Apa yang pelanggan lihat",
       "previewNote": "Cop dikira mulai hari anda menghidupkannya. Pesanan yang dibatalkan atau dibayar balik tidak dikira. Mematikannya menghentikan cop baharu; ganjaran yang sudah diperoleh masih boleh digunakan.",
-      "needReward": "Pilih ganjaran sebelum menghidupkan kad cop.",
-      "saved": "Kad cop disimpan",
-      "previewCardTitle": "Kad cop {truck}",
+      "needReward": "Pilih ganjaran sebelum menghidupkan kad kesetiaan.",
+      "saved": "Kad kesetiaan disimpan",
+      "previewCardTitle": "Kad kesetiaan {truck}",
       "previewFree": "{left} lagi untuk {dish} percuma",
       "previewMoney": "{left} lagi untuk potongan {amount}",
       "previewOther": "{left} lagi · Ganjaran: {reward}",
       "stampAlt": "Cop",
       "stampEmptyAlt": "Cop belum dikumpul",
-      "saveFailed": "Tidak dapat menyimpan kad cop. Sila cuba lagi."
+      "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi."
     },
     "accounting": {
       "title": "Perakaunan",
@@ -4825,7 +4891,8 @@
         "paused": "Dijeda — pilih akaun semula",
         "nothing": "Tiada apa-apa untuk dihantar",
         "notTrading": "Tidak berniaga",
-        "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut"
+        "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut",
+        "sending": "Akan dihantar tidak lama lagi"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Paparan untuk pelanggan"
       },
       "loyalty_stamp_cards": {
-        "name": "Kad cop kesetiaan digital"
+        "name": "Kad kesetiaan digital"
       },
       "delivery": {
         "name": "Pesanan penghantaran"
@@ -6804,7 +6871,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Kad cop",
+        "name": "Kad kesetiaan",
         "many": "no"
       }
     }
@@ -6946,7 +7013,7 @@
       "whatsapp_auto_replies": "Balas pertanyaan WhatsApp tentang menu dan jadual anda secara automatik.",
       "messenger_instagram_replies": "Sama seperti balasan automatik WhatsApp, untuk pertanyaan di Messenger dan Instagram.",
       "sms_order_alerts": "Hantar SMS kepada pelanggan secara automatik apabila pesanan mereka siap.",
-      "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad cop digital — dikumpul dan ditebus secara automatik.",
+      "loyalty_stamp_cards": "Ganjari pelanggan tetap dengan kad kesetiaan digital — cop kesetiaan dikumpul dan ganjaran ditebus secara automatik.",
       "delivery": "Hantar kepada pelanggan berdekatan. Anda pilih jarak, caj penghantaran dan pesanan minimum."
     },
     "metaTitle": "Perbandingan pelan & ciri — HatchGrab {country}"

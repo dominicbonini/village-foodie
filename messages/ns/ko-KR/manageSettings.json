@@ -291,10 +291,10 @@
     "saveFailed": "저장하지 못했습니다. 다시 시도하세요."
   },
   "loyalty": {
-    "title": "스탬프 카드",
+    "title": "단골 카드",
     "badge": "Pro 및 무제한",
-    "subtitle": "방문 1회당 스탬프 1개. 손님은 이메일로 스탬프를 모읍니다.",
-    "switchLabel": "스탬프 카드 켜기/끄기",
+    "subtitle": "방문 1회당 스탬프 1개. 손님은 이메일이나 전화번호로 스탬프를 모읍니다.",
+    "switchLabel": "단골 카드 켜기/끄기",
     "locked": "Pro 및 무제한 요금제에서 이용 가능",
     "stampsLabel": "리워드까지 필요한 스탬프",
     "stampsHelp": "변경해도 이미 모으고 있는 손님은 기존 목표가 유지됩니다.",
@@ -331,15 +331,15 @@
     "logoFallback": "로고가 이렇게 작은 크기에서는 잘 보이지 않아 아이콘을 사용했습니다. 변경할 수 있습니다.",
     "previewTitle": "손님에게 보이는 화면",
     "previewNote": "스탬프는 켠 날부터 적립됩니다. 취소되거나 환불된 주문은 적립되지 않습니다. 끄면 새 스탬프는 적립되지 않지만, 이미 받은 리워드는 계속 사용할 수 있습니다.",
-    "needReward": "스탬프 카드를 켜기 전에 리워드를 선택하세요.",
-    "saved": "스탬프 카드를 저장했습니다",
-    "previewCardTitle": "{truck} 스탬프 카드",
+    "needReward": "단골 카드를 켜기 전에 리워드를 선택하세요.",
+    "saved": "단골 카드를 저장했습니다",
+    "previewCardTitle": "{truck} 단골 카드",
     "previewFree": "{left}개 더 모으면 {dish} 무료",
     "previewMoney": "{left}개 더 모으면 {amount} 할인",
     "previewOther": "{left}개 더 · 리워드: {reward}",
     "stampAlt": "스탬프",
     "stampEmptyAlt": "남은 스탬프",
-    "saveFailed": "스탬프 카드를 저장하지 못했습니다. 다시 시도해 주세요."
+    "saveFailed": "단골 카드를 저장하지 못했습니다. 다시 시도해 주세요."
   },
   "accounting": {
     "title": "회계",

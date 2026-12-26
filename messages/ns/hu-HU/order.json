@@ -171,7 +171,7 @@
   "kitchenHeading": "Ebben a konyhában előforduló allergének",
   "kitchenNote": "Minden ételnél a receptjében lévő allergének szerepelnek. Nem garantálhatjuk, hogy egyik étel sem tartalmaz nyomokban allergéneket.",
   "loyalty": {
-    "cardTitle": "{truck} pecsétgyűjtő kártyája",
+    "cardTitle": "{truck} hűségkártyája",
     "willEarn": "1 pecsétet kap, amikor átveszi ezt a rendelést.",
     "alreadyEarned": "Ezért a látogatásért már kapott pecsétet.",
     "progressFree": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: ingyenes {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# pecsét} other {# pecsét}} · még {left} · Jutalom: {reward}",
     "perVisit": "Látogatásonként 1 pecsét",
     "ready": "Elkészült a jutalma: {reward}",
-    "linked": "Pecsétgyűjtő kártyája az e-mail-címéhez kapcsolódik. Nincs szükség fiókra.",
+    "linked": "Hűségkártyája az e-mail-címéhez vagy telefonszámához kapcsolódik. Nincs szükség fiókra.",
     "boxTitle": "Jutalma van: {reward}",
-    "boxFrom": "Pecsétgyűjtő kártyájáról — {truck}",
+    "boxFrom": "Hűségkártyájáról — {truck}",
     "useIt": "Beváltás",
     "soldOut": "Elfogyott: {dish}. A jutalmát megőrizzük a következő alkalomra.",
     "promoClash": "A jutalmak nem használhatók kuponkóddal együtt.",
-    "rewardLine": "{reward} (pecsétgyűjtő kártya jutalma)",
+    "rewardLine": "{dish} (hűségjutalom)",
     "chooseDish": "Válasszon bármelyik ételt legfeljebb {price} értékben",
     "stampAlt": "Pecsét",
     "stampEmptyAlt": "Hiányzó pecsét",
     "remove": "Eltávolítás",
     "addApple": "Hozzáadás az Apple Wallethez",
-    "addGoogle": "Hozzáadás a Google Wallethez"
-  }
+    "addGoogle": "Hozzáadás a Google Wallethez",
+    "readyRow": "🎁 Elkészült: {reward}",
+    "added": "✓ Hozzáadva: {reward}",
+    "undo": "Visszavonás",
+    "free": "Ingyenes",
+    "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}"
+  },
+  "emailNoteLoyalty": "a visszaigazoláshoz és a hűségkártyához"
 }

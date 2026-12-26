@@ -1,32 +1,31 @@
 // lib/loyalty/wallet/strip.ts — loyalty-2 stage 2 (25 December 2026, docs/loyalty-2-report.md): the Apple Wallet STRIP IMAGE — the
 // card's stamps drawn server-side exactly as the order confirmation draws them: earned = the black mark on a white circle; to go = a faint
-// (28%) white mark in a dashed white circle; on the card's colour. One row up to 10 stamps, two rows above that (the target is 2–20).
+// (28%) white mark in a dashed white circle; on the card's colour. loyalty-3: rows of up to 4 (5 for targets of 10, 15 or 20) — lib/loyalty/rows.ts.
 // The mark is the truck's logo mark (lib/loyalty/mark.ts: black ink on transparent) or one of the stamp icons (lib/loyalty/icons.ts).
 import 'server-only'
 import sharp from 'sharp'
 import { iconSvg, type StampIcon } from '../icons'
+import { stampRowSizes } from '../rows'
 
 /** Apple's store-card strip: 375 × 123 points (750 × 246 at @2x, 1125 × 369 at @3x). */
 export const STRIP_W = 375, STRIP_H = 123
 
 export type StripMark = { kind: 'logo'; png: Buffer } | { kind: 'icon'; icon: StampIcon }
 
-/** The circles' geometry at `scale` (1, 2 or 3): one row up to 10, else two rows. */
+/** The circles' geometry at `scale` (1, 2 or 3): loyalty-3 — rows of up to 4 (5 for 10, 15 or 20), as on every card (lib/loyalty/rows.ts). */
 export function stripLayout(target: number, scale: number): { d: number; cells: { x: number; y: number }[] } {
   const W = STRIP_W * scale, H = STRIP_H * scale
-  const n = Math.max(1, Math.min(20, Math.round(target)))
-  const rows = n > 10 ? 2 : 1
-  const perRow = Math.ceil(n / rows)
-  const gap = 8 * scale, margin = 16 * scale
+  const sizes = stampRowSizes(target)
+  const rows = sizes.length
+  const perRow = Math.max(...sizes)
+  const gap = 8 * scale, margin = 12 * scale
   const d = Math.floor(Math.min((W - 2 * margin - (perRow - 1) * gap) / perRow, (H - 2 * margin - (rows - 1) * gap) / rows, 48 * scale))
   const cells: { x: number; y: number }[] = []
   const blockH = rows * d + (rows - 1) * gap
-  for (let i = 0; i < n; i++) {
-    const r = Math.floor(i / perRow), c = i % perRow
-    const inRow = r === rows - 1 ? n - perRow * (rows - 1) : perRow
+  sizes.forEach((inRow, r) => {
     const rowW = inRow * d + (inRow - 1) * gap
-    cells.push({ x: Math.round((W - rowW) / 2 + c * (d + gap)), y: Math.round((H - blockH) / 2 + r * (d + gap)) })
-  }
+    for (let c = 0; c < inRow; c++) cells.push({ x: Math.round((W - rowW) / 2 + c * (d + gap)), y: Math.round((H - blockH) / 2 + r * (d + gap)) })
+  })
   return { d, cells }
 }
 

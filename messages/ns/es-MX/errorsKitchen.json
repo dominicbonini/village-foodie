@@ -1,4 +1,5 @@
 {
   "refund_amount_invalid": "Ingresa un monto mayor que cero.",
-  "net_address_invalid": "Ingresa la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100."
+  "net_address_invalid": "Ingresa la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100.",
+  "loyalty_reward_unavailable": "Este premio de fidelidad no se puede usar en este pedido. Quita el platillo gratis y vuelve a intentarlo."
 }

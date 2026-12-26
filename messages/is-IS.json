@@ -172,7 +172,7 @@
     "kitchenHeading": "Ofnæmisvaldar sem eru notaðir í þessu eldhúsi",
     "kitchenNote": "Hver réttur sýnir ofnæmisvaldana í uppskrift sinni. Við getum ekki ábyrgst að neinn réttur sé laus við snefil af þeim.",
     "loyalty": {
-      "cardTitle": "Stimpilkort — {truck}",
+      "cardTitle": "Vildarkort — {truck}",
       "willEarn": "Þú færð 1 stimpil þegar þú sækir þessa pöntun.",
       "alreadyEarned": "Þú hefur þegar fengið stimpil fyrir þessa heimsókn.",
       "progressFree": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót og þú færð {dish} ókeypis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# stimpill} other {# stimplar}} · {left} í viðbót · Verðlaun: {reward}",
       "perVisit": "1 stimpill í hverri heimsókn",
       "ready": "Verðlaunin þín eru tilbúin: {reward}",
-      "linked": "Stimpilkortið þitt er tengt netfanginu þínu. Enginn aðgangur nauðsynlegur.",
+      "linked": "Vildarkortið þitt er tengt netfanginu þínu eða símanúmeri. Enginn aðgangur nauðsynlegur.",
       "boxTitle": "Þú átt verðlaun: {reward}",
-      "boxFrom": "Af stimpilkortinu þínu — {truck}",
+      "boxFrom": "Af vildarkortinu þínu — {truck}",
       "useIt": "Nota",
       "soldOut": "Uppselt: {dish}. Verðlaunin þín geymast til næsta skiptis.",
       "promoClash": "Ekki er hægt að nota verðlaun með afsláttarkóða.",
-      "rewardLine": "{reward} (verðlaun af stimpilkorti)",
+      "rewardLine": "{dish} (vildarverðlaun)",
       "chooseDish": "Veldu hvaða rétt sem er upp að {price}",
       "stampAlt": "Stimpill",
       "stampEmptyAlt": "Stimpill eftir",
       "remove": "Fjarlægja",
       "addApple": "Bæta við Apple Wallet",
-      "addGoogle": "Bæta við Google Wallet"
-    }
+      "addGoogle": "Bæta við Google Wallet",
+      "readyRow": "🎁 Tilbúið: {reward}",
+      "added": "✓ Bætt við: {reward}",
+      "undo": "Afturkalla",
+      "free": "Ókeypis",
+      "nextReward": "Næstu verðlaun: {n, plural, one {# stimpill} other {# stimplar}} eftir"
+    },
+    "emailNoteLoyalty": "fyrir staðfestingu og vildarkortið þitt"
   },
   "plansPdf": {
     "title": "Verðleiðir og eiginleikar",
@@ -346,7 +352,8 @@
       "qrCode": "QR-kóði",
       "copied": "Afritað",
       "orderLink": "Pöntunartengill",
-      "kitchenScreen": "Eldhússkjár"
+      "kitchenScreen": "Eldhússkjár",
+      "loyalty": "Vildarkerfi"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Pantanir} one {Pantanir ({count})} other {Pantanir ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Vista breytingar",
       "specialInstructions": "Sérstakar óskir",
       "instructionsPlaceholder": "t.d. enginn laukur",
-      "addToOrder": "Bæta í pöntun"
+      "addToOrder": "Bæta í pöntun",
+      "removeReward": "Fjarlægja ókeypis {dish}? Viðskiptavinurinn fær verðlaunin sín aftur.",
+      "removeRewardYes": "Fjarlægja",
+      "keep": "Halda"
     },
     "typePicker": {
       "standard": "Staðlað",
@@ -616,6 +626,60 @@
       "reasonOutlier": "mjög ólíkur öðrum mörkuðum þínum",
       "weatherTitle": "Veður",
       "loadError": "Ekki tókst að hlaða þessu. Reyndu aftur síðar."
+    },
+    "loyalty": {
+      "title": "Vildarkerfi",
+      "close": "Loka",
+      "search": "Leita að nafni, netfangi eða síma",
+      "today": "Í dag",
+      "ready": "Verðlaun tilbúin",
+      "all": "Allir",
+      "footer": "Finnurðu ekki einhvern? Sláðu inn fullt netfang eða símanúmer.",
+      "progress": "{n} af {target}",
+      "readyBadge": "Verðlaun tilbúin",
+      "noneToday": "Engir vildarviðskiptavinir enn í dag.",
+      "noneReady": "Engin verðlaun tilbúin.",
+      "noneAll": "Engir vildarviðskiptavinir enn.",
+      "noMatch": "Enginn fannst.",
+      "more": "Sýnir 200 nýjustu. Leitaðu til að finna aðra.",
+      "loading": "Hleður…",
+      "failed": "Ekki tókst að hlaða. Reyndu aftur.",
+      "retry": "Reyna aftur",
+      "back": "‹ Allir viðskiptavinir",
+      "meta": "{contact} · {n, plural, one {# pöntun} other {# pantanir}}",
+      "onCard": "{n} af {target} á þessu korti",
+      "rewardReady": "{reward} · tilbúið · nota fyrir {date}",
+      "rewardReadyNoDate": "{reward} · tilbúið",
+      "useNow": "Nota verðlaun núna",
+      "addStamp": "+ Bæta við stimpli",
+      "removeStamp": "− Fjarlægja stimpil",
+      "confirmUse": "Nota {reward} núna?",
+      "confirmAdd": "Bæta stimpli á þetta kort?",
+      "confirmRemove": "Fjarlægja stimpil af þessu korti?",
+      "yes": "Já",
+      "cancel": "Hætta við",
+      "actionFailed": "Það tókst ekki. Reyndu aftur.",
+      "history": "Saga",
+      "noHistory": "Engin saga enn.",
+      "hStamp": "Stimpill · pöntun #{order} · {market}",
+      "hStampNoMarket": "Stimpill · pöntun #{order}",
+      "hStampCancelled": "Stimpill tekinn til baka · pöntun #{order} var afpöntuð",
+      "hStampRefunded": "Stimpill tekinn til baka · pöntun #{order} var endurgreidd",
+      "hEarned": "Verðlaun unnin · {reward}",
+      "hUsedOrder": "Verðlaun notuð · {reward} · pöntun #{order}",
+      "hUsedBy": "Verðlaun notuð · {reward} · af {name}",
+      "hAdded": "Stimpli bætt við · af {name}",
+      "hRemoved": "Stimpill fjarlægður · af {name}",
+      "hPhoneOther": "Símanúmerið er líka notað á öðru korti",
+      "dashboardActor": "Pantanayfirlit",
+      "lineNew": "✓ Nýtt vildarkort · fyrsti stimpill þegar pöntunin er sótt",
+      "lineFound": "✓ Vildarkort fannst · {n} af {target} · stimpill bætist við þegar pöntunin er sótt",
+      "lineReady": "✓ Vildarkort fannst · 🎁 Tilbúið: {reward}",
+      "lineAdded": "✓ Bætt við: {reward}",
+      "lineAlready": "✓ Vildarkort fannst · hefur þegar fengið stimpil fyrir þessa heimsókn",
+      "useIt": "Nota",
+      "undo": "Afturkalla",
+      "openCustomer": "Opna vildarkort þessa viðskiptavinar"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Pöntunin þín nr. {id} hefur verið uppfærð"
     },
     "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun.",
-    "loyaltyLine": "{reward} (verðlaun af stimpilkorti)"
+    "loyaltyLine": "{dish} (vildarverðlaun)"
   },
   "eventCard": {
     "live": "Í loftinu",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Fylltu út nafn, símanúmer og heimilisfang og athugaðu póstnúmerið.",
     "delivery_no_time": "Enginn heimsendingartími er eftir á þessum viðburði. Veldu tíma.",
     "delivery_outside_address": "Þetta heimilisfang er utan heimsendingarsvæðisins þíns. Hakaðu við „Senda samt“ til að taka við pöntuninni.",
-    "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni."
+    "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni.",
+    "loyalty_reward_unavailable": "Ekki er hægt að nota þessi vildarverðlaun á þessa pöntun. Fjarlægðu ókeypis réttinn og reyndu aftur."
   },
   "kitchenModals": {
     "close": "Loka",
@@ -1691,7 +1756,8 @@
     "privacy": "Persónuverndarstefna",
     "terms": "Skilmálar",
     "signOut": "Skrá út",
-    "close": "Loka"
+    "close": "Loka",
+    "loyalty": "Vildarkerfi"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vara ekki fáanleg} not_collected {Pöntun ekki sótt} wrong_or_missing_item {Röng vara eða vöru vantaði} quality_issue {Gæðavandamál} duplicate_payment {Tvígreitt} customer_cancelled {Viðskiptavinur hætti við} other {Annað}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Ekki tókst að vista. Reyndu aftur."
     },
     "loyalty": {
-      "title": "Stimpilkort",
+      "title": "Vildarkort",
       "badge": "Pro og Ótakmarkað",
-      "subtitle": "Einn stimpill fyrir hverja heimsókn. Viðskiptavinir safna þeim með netfanginu sínu.",
-      "switchLabel": "Kveikt eða slökkt á stimpilkorti",
+      "subtitle": "Einn stimpill fyrir hverja heimsókn. Viðskiptavinir safna þeim með netfanginu sínu eða símanúmeri.",
+      "switchLabel": "Kveikt eða slökkt á vildarkorti",
       "locked": "Í boði í Pro og Ótakmarkað",
       "stampsLabel": "Stimplar fyrir verðlaun",
       "stampsHelp": "Ef þú breytir þessu halda viðskiptavinir sem eru byrjaðir að safna sínu núverandi markmiði.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Merkið þitt nýtur sín ekki í svona lítilli stærð, svo við notuðum tákn í staðinn. Þú getur breytt því.",
       "previewTitle": "Það sem viðskiptavinir sjá",
       "previewNote": "Stimplar teljast frá deginum sem þú kveikir á kortinu. Afpantaðar eða endurgreiddar pantanir teljast ekki með. Ef þú slekkur á því koma engir nýir stimplar; verðlaun sem þegar hafa unnist er enn hægt að nota.",
-      "needReward": "Veldu verðlaun áður en þú kveikir á stimpilkortinu.",
-      "saved": "Stimpilkort vistað",
-      "previewCardTitle": "Stimpilkort — {truck}",
+      "needReward": "Veldu verðlaun áður en þú kveikir á vildarkortinu.",
+      "saved": "Vildarkort vistað",
+      "previewCardTitle": "Vildarkort — {truck}",
       "previewFree": "{left} í viðbót og þú færð {dish} ókeypis",
       "previewMoney": "{left} í viðbót og þú færð {amount} afslátt",
       "previewOther": "{left} í viðbót · Verðlaun: {reward}",
       "stampAlt": "Stimpill",
       "stampEmptyAlt": "Stimpill eftir",
-      "saveFailed": "Ekki tókst að vista stimpilkortið. Reyndu aftur."
+      "saveFailed": "Ekki tókst að vista vildarkortið. Reyndu aftur."
     },
     "accounting": {
       "title": "Bókhald",
@@ -4825,7 +4891,8 @@
         "paused": "Í bið — veldu bókhaldslykil aftur",
         "nothing": "Ekkert að senda",
         "notTrading": "Ekki söludagur",
-        "waiting": "Í bið — lokaðu {event} til að ljúka deginum"
+        "waiting": "Í bið — lokaðu {event} til að ljúka deginum",
+        "sending": "Sent bráðlega"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Skjár fyrir viðskiptavini"
       },
       "loyalty_stamp_cards": {
-        "name": "Stafræn stimpilkort"
+        "name": "Stafræn vildarkort"
       },
       "delivery": {
         "name": "Heimsendingarpantanir"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Stimpilkort",
+        "name": "Vildarkort",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Sjálfvirk svör við fyrirspurnum á WhatsApp um matseðilinn og dagskrána.",
       "messenger_instagram_replies": "Eins og sjálfvirk svör á WhatsApp, fyrir fyrirspurnir á Messenger og Instagram.",
       "sms_order_alerts": "Sendu viðskiptavinum SMS sjálfkrafa þegar pöntunin er tilbúin.",
-      "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum stimpilkortum — stimplum er safnað og þeir innleystir sjálfkrafa.",
+      "loyalty_stamp_cards": "Verðlaunaðu fastakúnna með stafrænum vildarkortum — vildarstimplum er safnað og verðlaun innleyst sjálfkrafa.",
       "delivery": "Sendu heim til viðskiptavina í nágrenninu. Þú velur fjarlægðina, heimsendingargjaldið og lágmarkspöntunina."
     },
     "metaTitle": "Verðleiðir og eiginleikar — HatchGrab {country}"

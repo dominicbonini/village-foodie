@@ -291,10 +291,10 @@
     "saveFailed": "Nepavyko išsaugoti. Bandykite dar kartą."
   },
   "loyalty": {
-    "title": "Antspaudų kortelė",
+    "title": "Lojalumo kortelė",
     "badge": "Pro ir Neribotas",
-    "subtitle": "Vienas antspaudas už apsilankymą. Klientai juos renka nurodydami savo el. paštą.",
-    "switchLabel": "Antspaudų kortelė įjungta arba išjungta",
+    "subtitle": "Vienas antspaudas už apsilankymą. Klientai juos renka nurodydami savo el. paštą arba telefono numerį.",
+    "switchLabel": "Lojalumo kortelė įjungta arba išjungta",
     "locked": "Prieinama planuose Pro ir Neribotas",
     "stampsLabel": "Antspaudų skaičius dovanai gauti",
     "stampsHelp": "Jei tai pakeisite, jau pradėję rinkti klientai išlaikys savo dabartinį tikslą.",
@@ -331,15 +331,15 @@
     "logoFallback": "Toks mažas jūsų logotipas atrodo prastai, todėl panaudojome piktogramą. Galite ją pakeisti.",
     "previewTitle": "Ką mato klientai",
     "previewNote": "Antspaudai skaičiuojami nuo tos dienos, kai įjungiate kortelę. Atšaukti ar grąžinti užsakymai neskaičiuojami. Išjungus naujų antspaudų nebeduodama; jau gautas dovanas vis tiek galima panaudoti.",
-    "needReward": "Prieš įjungdami antspaudų kortelę pasirinkite dovaną.",
-    "saved": "Antspaudų kortelė išsaugota",
-    "previewCardTitle": "Antspaudų kortelė — {truck}",
+    "needReward": "Prieš įjungdami lojalumo kortelę pasirinkite dovaną.",
+    "saved": "Lojalumo kortelė išsaugota",
+    "previewCardTitle": "Lojalumo kortelė — {truck}",
     "previewFree": "Dar {left} ir {dish} nemokamai",
     "previewMoney": "Dar {left} iki {amount} nuolaidos",
     "previewOther": "Dar {left} · Dovana: {reward}",
     "stampAlt": "Antspaudas",
     "stampEmptyAlt": "Dar negautas antspaudas",
-    "saveFailed": "Nepavyko išsaugoti antspaudų kortelės. Bandykite dar kartą."
+    "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą."
   },
   "accounting": {
     "title": "Apskaita",

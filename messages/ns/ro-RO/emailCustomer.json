@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Comanda dumneavoastră #{id} a fost actualizată"
   },
   "offlineRejectReason": "Food truck-ul a pierdut conexiunea la internet, așa că această comandă nu a putut fi confirmată.",
-  "loyaltyLine": "{reward} (recompensă de pe cardul de fidelitate)"
+  "loyaltyLine": "{dish} (recompensă de pe cardul de fidelitate)"
 }

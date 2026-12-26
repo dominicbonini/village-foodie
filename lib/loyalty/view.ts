@@ -7,7 +7,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseLoyaltyStore } from './store'
 import { cardForOrder, type OrderCardView } from './service'
 import { visitKeyOf, type LoyaltySettings } from './model'
-import { DEFAULT_CARD_COLOUR, markForLogo, resolveStampStyle } from './mark'
+import { markForLogo, readableCardColour, resolveStampStyle } from './mark'
 import type { StampIcon } from './icons'
 import { loyaltySwitchOn } from './gate'
 import { walletOffer } from './wallet/config'
@@ -16,6 +16,7 @@ import { getPlanCatalog } from '@/lib/plans-server'
 import { truckTimeZone } from '@/lib/truck-time'
 import { resolveTruckLogo } from '@/lib/truck-logo'
 import { isDemoIdentifier } from '@/lib/demo'
+import { hasKey, keysOf } from './keys'
 
 export type StampLook = { kind: 'logo'; url: string } | { kind: 'icon'; icon: StampIcon }
 export interface CardLook { truckName: string; colour: string; stamp: StampLook; logoFallback: boolean }
@@ -37,7 +38,7 @@ export async function cardLook(db: SupabaseClient, truck: Truck, settings: Pick<
   const style = resolveStampStyle(settings.stampStyle, mark, truck.cuisine_type)
   return {
     truckName: String(truck.name ?? ''),
-    colour: mark?.colour ?? DEFAULT_CARD_COLOUR,
+    colour: readableCardColour(mark?.colour),   // loyalty-3: always ≥ 4.5:1 with white; no logo → navy #0F2440
     stamp: style.kind === 'logo' && truck.logo_storage_path ? { kind: 'logo', url: markUrl(truck.id, truck.logo_storage_path) } : { kind: 'icon', icon: style.kind === 'icon' ? style.icon : 'star' },
     logoFallback: style.kind === 'icon' && style.fallback,
   }
@@ -56,12 +57,19 @@ export async function rewardWords(db: SupabaseClient, s: LoyaltySettings): Promi
 
 /**
  * The order confirmation's stamp card, or null. Shown ONLY when loyalty is on (the global switch — or the local override — the truck's
- * switch and its plan) and the order has an email; never on a demo truck. Reached through the order's own link, for its own address.
+ * switch and its plan) and the order has an email or (loyalty-3) a phone number; never on a demo truck. Reached through the order's own link, for its own address.
  */
 export async function loyaltyForOrder(db: SupabaseClient, req: { headers: { get(name: string): string | null } } | null,
-  o: { orderKey: string; truckId: string; email: string | null; eventId: string | null; at: string | null }): Promise<OrderLoyalty | null> {
-  if (!o.email || isDemoIdentifier(o.truckId)) return null
+  o: { orderKey: string; truckId: string; email: string | null; phone?: string | null; eventId: string | null; at: string | null }): Promise<OrderLoyalty | null> {
+  if (isDemoIdentifier(o.truckId)) return null
   if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off
+  // loyalty-3: the order's phone number counts too — read here (never added to the order page's own answer)
+  let phone = o.phone ?? null
+  if (phone === null || phone === undefined) {
+    const { data: ph } = await db.from('orders').select('customer_phone').eq('order_key', o.orderKey).maybeSingle()
+    phone = (ph as { customer_phone?: string | null } | null)?.customer_phone ?? null
+  }
+  if (!o.email && !phone) return null
   const store = supabaseLoyaltyStore(db)
   const settings = await store.settings(o.truckId)
   if (!settings?.enabled) return null
@@ -70,12 +78,15 @@ export async function loyaltyForOrder(db: SupabaseClient, req: { headers: { get(
   const reward = await rewardWords(db, settings)
   if (!reward) return null
   const tz = await truckTimeZone({ timezone: (truck as Truck).timezone ?? null, country: (truck as Truck).country ?? 'GB' })
-  const card = await cardForOrder(store, { truckId: o.truckId, email: o.email, orderKey: o.orderKey, settings,
+  const keys = keysOf(o.truckId, o.email, phone, (truck as Truck).country ?? 'GB')
+  if (!hasKey(keys)) return null
+  const card = await cardForOrder(store, { truckId: o.truckId, keys, orderKey: o.orderKey, settings,
     visitKey: visitKeyOf(o.eventId, o.at ?? new Date().toISOString(), tz) })
   if (!card) return null
   // loyalty-2 stage 2: a pass is made only when one of these is tapped (app/api/wallet/apple, app/api/wallet/google)
   const offer = walletOffer((truck as Truck).country ?? null)
   const q = `o=${encodeURIComponent(o.orderKey)}&t=${encodeURIComponent(String((truck as Truck & { slug?: string }).slug ?? o.truckId))}`
-  const wallet: WalletLinks = { apple: offer.apple ? `/api/wallet/apple?${q}` : null, google: offer.google ? `/api/wallet/google?${q}` : null }
+  // loyalty-3: a pass is made from the order's email (Wallet passes stay email-only): no email, no Wallet buttons
+  const wallet: WalletLinks = { apple: offer.apple && o.email ? `/api/wallet/apple?${q}` : null, google: offer.google && o.email ? `/api/wallet/google?${q}` : null }
   return { ...(await cardLook(db, truck as Truck, settings)), card, reward, perVisit: true, wallet }
 }

@@ -291,10 +291,10 @@
     "saveFailed": "未能儲存。請再試一次。"
   },
   "loyalty": {
-    "title": "印花卡",
+    "title": "會員獎賞卡",
     "badge": "Pro 及無上限",
-    "subtitle": "每次光顧一個印花。顧客以電郵地址累積印花。",
-    "switchLabel": "開啟或關閉印花卡",
+    "subtitle": "每次光顧一個印花。顧客以電郵地址或電話號碼累積印花。",
+    "switchLabel": "開啟或關閉會員獎賞卡",
     "locked": "適用於 Pro 及無上限計劃",
     "stampsLabel": "換領獎賞所需印花",
     "stampsHelp": "如更改此設定，已開始累積印花的顧客會保留其目前目標。",
@@ -330,16 +330,16 @@
     },
     "logoFallback": "你的標誌在這麼小的尺寸下效果欠佳，所以我們改用了圖示。你可以更改。",
     "previewTitle": "顧客看到的內容",
-    "previewNote": "印花由你開啟印花卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
-    "needReward": "開啟印花卡前，請先選擇獎賞。",
-    "saved": "已儲存印花卡",
-    "previewCardTitle": "{truck} 印花卡",
+    "previewNote": "印花由你開啟會員獎賞卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
+    "needReward": "開啟會員獎賞卡前，請先選擇獎賞。",
+    "saved": "已儲存會員獎賞卡",
+    "previewCardTitle": "{truck} 會員獎賞卡",
     "previewFree": "再集 {left} 個即可免費享用 {dish}",
     "previewMoney": "再集 {left} 個即可減 {amount}",
     "previewOther": "再集 {left} 個 · 獎賞：{reward}",
     "stampAlt": "印花",
     "stampEmptyAlt": "未集印花",
-    "saveFailed": "未能儲存印花卡，請再試一次。"
+    "saveFailed": "未能儲存會員獎賞卡，請再試一次。"
   },
   "accounting": {
     "title": "會計",

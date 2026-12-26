@@ -21,7 +21,7 @@ type Row = Record<string, unknown>
 const s = (v: unknown) => (typeof v === 'string' ? v : null)
 const n = (v: unknown) => (typeof v === 'number' ? v : v === null || v === undefined || v === '' ? null : Number(v))
 const PAGE = 1000, CHUNK = 200
-const ORDER_COLS = 'order_key, truck_id, status, collected_at, customer_email, total, payment_status, event_id, order_type, delivery_due_at'
+const ORDER_COLS = 'order_key, truck_id, status, collected_at, customer_email, customer_phone, total, payment_status, event_id, order_type, delivery_due_at'   // loyalty-3: + customer_phone
 const REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label'
 
 export const settingsOf = (r: Row): LoyaltySettings => ({
@@ -109,7 +109,7 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
         : settings.rewardType === 'free_item'
           ? (item ? { type: 'free_item', menuItemId: settings.rewardMenuItemId, itemName: s(item.name), amountMinor: null, valueMinor: toMinor(Number(item.price) || 0, s(t?.currency) ?? 'GBP'), label: settings.rewardLabel } : null)
           : { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }
-      out.push({ settings, active: !!t && t.active !== false, planAllows: !!t && truckCan(t as never, catalog, 'loyalty'),
+      out.push({ settings, active: !!t && t.active !== false, planAllows: !!t && truckCan(t as never, catalog, 'loyalty'), country: s(t?.country) ?? 'GB',
         timeZone: await truckTimeZone({ timezone: s(t?.timezone), country: s(t?.country) ?? 'GB' }), terms })
     }
     return out
@@ -145,7 +145,7 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       const rows: Row[] = []
       for (let from = 0; ; from += PAGE) {
         let q = db.from('orders').select(ORDER_COLS).eq('truck_id', truckId).eq('status', 'collected').gte('collected_at', sinceIso)
-          .not('customer_email', 'is', null).gt('total', 0)
+          .or('customer_email.not.is.null,customer_phone.not.is.null').gt('total', 0)   // loyalty-3: an email or a phone number
         if (untilIso) q = q.lt('collected_at', untilIso)
         const { data, error } = await q.order('collected_at', { ascending: true }).order('order_key', { ascending: true }).range(from, from + PAGE - 1)
         fail('orders', error)
@@ -158,7 +158,7 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       const pay = await paymentFacts(open.map(r => String(r.order_key)))
       return open.map((o): StampOrder => ({
         orderKey: String(o.order_key), truckId: String(o.truck_id), status: s(o.status), collectedAt: s(o.collected_at), customerEmail: s(o.customer_email),
-        total: n(o.total), paymentStatus: s(o.payment_status), eventId: s(o.event_id), orderType: s(o.order_type), deliveryDueAt: s(o.delivery_due_at),
+        customerPhone: s(o.customer_phone), total: n(o.total), paymentStatus: s(o.payment_status), eventId: s(o.event_id), orderType: s(o.order_type), deliveryDueAt: s(o.delivery_due_at),
         ...pay.get(String(o.order_key))!,
       }))
     },
@@ -193,11 +193,12 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       return keys.map(k => ({ orderKey: k, order: facts.get(k) ?? null }))
     },
     async applyStamp(a): Promise<ApplyResult> {
-      const r = await rpcRow('loyalty_apply_stamp_2', { p_truck_id: a.truckId, p_customer_key: a.customerKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
+      // loyalty-3: the card by the email key, else the phone key, else a new one (migration 20261191)
+      const r = await rpcRow('loyalty_apply_stamp_3', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
         p_stamped_at: a.stampedAt, p_stamps_required: a.stampsRequired, p_expiry: a.settings.rewardExpiry,
         p_reward_type: a.terms.type, p_reward_item: a.terms.menuItemId, p_reward_item_name: a.terms.itemName, p_reward_amount: a.terms.amountMinor,
         p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label, p_notify_due: a.notifyDueAt, p_now: a.nowIso })
-      return { result: r.out_result as ApplyResult['result'], cardId: s(r.out_card_id), stamps: n(r.out_stamps), rewardId: s(r.out_reward_id) }
+      return { result: r.out_result as ApplyResult['result'], cardId: s(r.out_card_id), stamps: n(r.out_stamps), rewardId: s(r.out_reward_id), split: r.out_split === true }
     },
     async restoreReward(a) {
       const r = await rpcRow('loyalty_restore_reward', { p_order_key: a.orderKey, p_now: a.nowIso })
@@ -267,8 +268,17 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       fail('menu item', error)
       return !!data
     },
-    async card(truckId, customerKey) {
-      const { data, error } = await db.from('loyalty_cards').select('id, stamps, lifetime_stamps, target').eq('truck_id', truckId).eq('customer_key', customerKey).maybeSingle()
+    /** loyalty-3: the card for these keys — the email's card first, else the phone's (loyalty_card_keys). */
+    async card(truckId, keys) {
+      let cardId: string | null = null
+      for (const [kind, hash] of [['email', keys.emailKey], ['phone', keys.phoneKey]] as const) {
+        if (!hash || cardId) continue
+        const { data, error } = await db.from('loyalty_card_keys').select('card_id').eq('truck_id', truckId).eq('kind', kind).eq('key_hash', hash).maybeSingle()
+        fail('card key', error)
+        cardId = (data as Row | null)?.card_id ? String((data as Row).card_id) : null
+      }
+      if (!cardId) return null
+      const { data, error } = await db.from('loyalty_cards').select('id, stamps, lifetime_stamps, target').eq('id', cardId).eq('truck_id', truckId).maybeSingle()
       fail('card', error)
       const c = data as Row | null
       return c ? { id: String(c.id), stamps: Number(c.stamps), lifetimeStamps: Number(c.lifetime_stamps), target: n(c.target) } : null

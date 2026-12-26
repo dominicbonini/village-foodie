@@ -82,5 +82,6 @@
   "delivery_details": "이름, 전화번호, 주소를 입력하고 우편번호를 확인하세요.",
   "delivery_no_time": "이 영업 일정에 남은 배달 시간이 없어요. 시간을 선택하세요.",
   "delivery_outside_address": "이 주소는 배달 지역 밖이에요. 주문을 받으려면 “그래도 배달”을 체크하세요.",
-  "delivery_address_not_found": "주소를 찾을 수 없어요. 확인하거나, “그래도 배달”을 체크해서 주문을 받으세요."
+  "delivery_address_not_found": "주소를 찾을 수 없어요. 확인하거나, “그래도 배달”을 체크해서 주문을 받으세요.",
+  "loyalty_reward_unavailable": "이 단골 리워드는 이 주문에 사용할 수 없습니다. 무료 메뉴를 삭제하고 다시 시도하세요."
 }

@@ -473,8 +473,8 @@ export async function POST(req: NextRequest) {
     // ── loyalty-2: A STAMP CARD REWARD (lib/loyalty/checkout.ts). Decided from the customer's own card and CLAIMED for this checkout
     // before anything is booked; refused with its own sentence (a promo code, or no reward ready). A free dish is one more ORDINARY
     // line (at 0), so the stock and closed-category guards below count it like any other.
-    const rewardDecision = await resolveCheckoutReward({ db: supabase, req, truck: { id: resolvedTruckId, currency: truck.currency ?? null },
-      email: customerEmail, discountCode, request: loyaltyReward })
+    const rewardDecision = await resolveCheckoutReward({ db: supabase, req, truck: { id: resolvedTruckId, currency: truck.currency ?? null, country: truck.country ?? null },
+      email: customerEmail, phone: customerPhone, discountCode, request: loyaltyReward })   // loyalty-3: + the phone
     if (!rewardDecision.ok) {
       return NextResponse.json(customerErrorBody(locale, rewardDecision.code, {}, { loyalty: true }), { status: 409 })
     }

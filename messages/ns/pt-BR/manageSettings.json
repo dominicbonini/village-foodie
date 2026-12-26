@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Cartão fidelidade",
     "badge": "Pro e Ilimitado",
-    "subtitle": "Um carimbo por visita. Os clientes juntam os carimbos com o e-mail deles.",
+    "subtitle": "Um carimbo por visita. Os clientes juntam os carimbos com o e-mail ou telefone deles.",
     "switchLabel": "Ativar ou desativar o cartão fidelidade",
     "locked": "Disponível nos planos Pro e Ilimitado",
     "stampsLabel": "Carimbos para ganhar a recompensa",

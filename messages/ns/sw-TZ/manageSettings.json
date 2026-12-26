@@ -291,10 +291,10 @@
     "saveFailed": "Imeshindikana kuhifadhi. Tafadhali jaribu tena."
   },
   "loyalty": {
-    "title": "Kadi ya mihuri",
+    "title": "Kadi ya uaminifu",
     "badge": "Pro na Bila kikomo",
-    "subtitle": "Muhuri mmoja kwa kila ziara. Wateja huikusanya kwa barua pepe yao.",
-    "switchLabel": "Washa au zima kadi ya mihuri",
+    "subtitle": "Muhuri mmoja kwa kila ziara. Wateja huikusanya kwa barua pepe au namba yao ya simu.",
+    "switchLabel": "Washa au zima kadi ya uaminifu",
     "locked": "Inapatikana kwenye vifurushi vya Pro na Bila kikomo",
     "stampsLabel": "Mihuri inayohitajika kwa zawadi",
     "stampsHelp": "Ukibadilisha hili, wateja ambao tayari wameanza kukusanya wataendelea na lengo lao la sasa.",
@@ -331,15 +331,15 @@
     "logoFallback": "Nembo yako haionekani vizuri ikiwa ndogo hivi, kwa hiyo tumetumia aikoni. Unaweza kuibadilisha.",
     "previewTitle": "Kile wateja wanachoona",
     "previewNote": "Mihuri inahesabiwa kuanzia siku utakapoiwasha. Oda zilizoghairiwa au zilizorejeshewa pesa hazihesabiwi. Ukiizima, mihuri mipya haitolewi tena; zawadi ambazo tayari zimepatikana bado zinaweza kutumika.",
-    "needReward": "Chagua zawadi kabla ya kuwasha kadi ya mihuri.",
-    "saved": "Kadi ya mihuri imehifadhiwa",
-    "previewCardTitle": "Kadi ya mihuri ya {truck}",
+    "needReward": "Chagua zawadi kabla ya kuwasha kadi ya uaminifu.",
+    "saved": "Kadi ya uaminifu imehifadhiwa",
+    "previewCardTitle": "Kadi ya uaminifu ya {truck}",
     "previewFree": "{left} zaidi ili upate {dish} bila malipo",
     "previewMoney": "{left} zaidi ili upate punguzo la {amount}",
     "previewOther": "{left} zaidi · Zawadi: {reward}",
     "stampAlt": "Muhuri",
     "stampEmptyAlt": "Muhuri uliobaki",
-    "saveFailed": "Hatukuweza kuhifadhi kadi ya mihuri. Tafadhali jaribu tena."
+    "saveFailed": "Hatukuweza kuhifadhi kadi ya uaminifu. Tafadhali jaribu tena."
   },
   "accounting": {
     "title": "Uhasibu",

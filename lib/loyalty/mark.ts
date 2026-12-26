@@ -7,8 +7,8 @@
 // says "Your logo doesn't work well this small, so we've used an icon. You can change it."
 //
 // THE COLOUR: there is no truck colour in HatchGrab (no column, no setting), so the card takes the logo's dominant colour, darkened
-// until white text on it reads (contrast ≥ 4.5:1); no logo, or a black/white/grey one → HatchGrab's own dark orange. A decision to
-// confirm (report §2).
+// until white text on it reads (contrast ≥ 4.5:1); no logo, or a black/white/grey one → navy #0F2440 (loyalty-3; was HatchGrab's dark
+// orange).
 import 'server-only'
 import sharp from 'sharp'
 import { iconForCuisine, type StampIcon } from './icons'
@@ -23,7 +23,8 @@ export const EDGE_MAX = 0.6
 /** A photo: over 45% mid-tones and a weak split into ink and paper (Otsu separability under 0.85). */
 export const PHOTO_MID = 0.45
 export const PHOTO_SPLIT = 0.85
-export const DEFAULT_CARD_COLOUR = '#C2410C'   // HatchGrab orange, darkened for white text (contrast 5.2:1)
+// loyalty-3 (26 December 2026, the loyalty-2 review): no logo (or a grey one) → navy #0F2440 (contrast with white 15.9:1), not orange.
+export const DEFAULT_CARD_COLOUR = '#0F2440'
 
 export interface MarkResult { ok: boolean; reason: 'ok' | 'ink_low' | 'ink_high' | 'too_wide' | 'photo' | 'unreadable'; ink: number; aspect: number; png: Buffer | null; colour: string | null }
 
@@ -38,9 +39,21 @@ export function cardColourFrom(r: number, g: number, b: number): string | null {
   const max = Math.max(r, g, b), min = Math.min(r, g, b)
   const sat = max === 0 ? 0 : (max - min) / max
   if (sat < 0.25 || max < 40) return null
-  let k = 1
-  while (contrastWithWhite(r * k, g * k, b * k) < 4.5 && k > 0.2) k -= 0.04
-  return hex(r * k, g * k, b * k)
+  return darkenForWhite(r, g, b)
+}
+/** loyalty-3: darkened (hue kept) until white text has AT LEAST 4.5:1 — checked on the rounded colour that is actually used. */
+export function darkenForWhite(r: number, g: number, b: number): string {
+  for (let k = 1; k > 0; k -= 0.02) {
+    const rr = Math.round(r * k), gg = Math.round(g * k), bb = Math.round(b * k)
+    if (contrastWithWhite(rr, gg, bb) >= 4.5) return hex(rr, gg, bb)
+  }
+  return '#000000'
+}
+/** Any card colour made safe for white text (a stored or computed one): darkened until 4.5:1; unreadable input → navy. */
+export function readableCardColour(c: string | null | undefined): string {
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(c ?? '').trim())
+  if (!m) return DEFAULT_CARD_COLOUR
+  return darkenForWhite(parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16))
 }
 
 // ── the mark ────────────────────────────────────────────────────────────────────────────────────────────────────────────────

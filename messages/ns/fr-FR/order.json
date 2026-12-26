@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# tampon} other {# tampons}} · encore {left} · Récompense : {reward}",
     "perVisit": "1 tampon par visite",
     "ready": "Votre récompense est prête : {reward}",
-    "linked": "Votre carte de fidélité est liée à votre e-mail. Aucun compte nécessaire.",
+    "linked": "Votre carte de fidélité est liée à votre e-mail ou à votre numéro de téléphone. Aucun compte nécessaire.",
     "boxTitle": "Vous avez une récompense : {reward}",
     "boxFrom": "De votre carte de fidélité {truck}",
     "useIt": "L’utiliser",
     "soldOut": "{dish} n’est plus disponible. Votre récompense est conservée pour la prochaine fois.",
     "promoClash": "Les récompenses ne sont pas cumulables avec un code promotionnel.",
-    "rewardLine": "{reward} (récompense carte de fidélité)",
+    "rewardLine": "{dish} (récompense fidélité)",
     "chooseDish": "Choisissez un plat jusqu’à {price}",
     "stampAlt": "Tampon",
     "stampEmptyAlt": "Tampon à obtenir",
     "remove": "Retirer",
     "addApple": "Ajouter à Apple Wallet",
-    "addGoogle": "Ajouter à Google Wallet"
-  }
+    "addGoogle": "Ajouter à Google Wallet",
+    "readyRow": "🎁 Récompense prête : {reward}",
+    "added": "✓ Récompense ajoutée : {reward}",
+    "undo": "Annuler",
+    "free": "Offert",
+    "nextReward": "Prochaine récompense : encore {n, plural, one {# tampon} other {# tampons}}"
+  },
+  "emailNoteLoyalty": "pour votre confirmation et votre carte de fidélité"
 }

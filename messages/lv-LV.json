@@ -172,7 +172,7 @@
     "kitchenHeading": "Šajā virtuvē izmantotie alergēni",
     "kitchenNote": "Pie katra ēdiena ir norādīti tā receptes alergēni. Mēs nevaram garantēt, ka kādā ēdienā nav alergēnu pēdu.",
     "loyalty": {
-      "cardTitle": "Zīmogu karte — {truck}",
+      "cardTitle": "Lojalitātes karte — {truck}",
       "willEarn": "Saņemot šo pasūtījumu, jūs iegūsiet 1 zīmogu.",
       "alreadyEarned": "Par šo apmeklējumu zīmogs jums jau ir piešķirts.",
       "progressFree": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left}, un {dish} bez maksas",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}} · vēl {left} · Balva: {reward}",
       "perVisit": "1 zīmogs par apmeklējumu",
       "ready": "Jūsu balva ir gatava: {reward}",
-      "linked": "Jūsu zīmogu karte ir piesaistīta jūsu e-pastam. Konts nav vajadzīgs.",
+      "linked": "Jūsu lojalitātes karte ir piesaistīta jūsu e-pastam vai tālruņa numuram. Konts nav vajadzīgs.",
       "boxTitle": "Jums ir balva: {reward}",
-      "boxFrom": "No jūsu zīmogu kartes — {truck}",
+      "boxFrom": "No jūsu lojalitātes kartes — {truck}",
       "useIt": "Izmantot",
       "soldOut": "{dish} ir izpārdots. Jūsu balva ir saglabāta nākamajai reizei.",
       "promoClash": "Balvas nevar izmantot kopā ar promokodu.",
-      "rewardLine": "{reward} (zīmogu kartes balva)",
+      "rewardLine": "{dish} (lojalitātes balva)",
       "chooseDish": "Izvēlieties jebkuru ēdienu līdz {price}",
       "stampAlt": "Zīmogs",
       "stampEmptyAlt": "Vēl nesaņemts zīmogs",
       "remove": "Noņemt",
       "addApple": "Pievienot Apple Wallet",
-      "addGoogle": "Pievienot Google Wallet"
-    }
+      "addGoogle": "Pievienot Google Wallet",
+      "readyRow": "🎁 Balva gatava: {reward}",
+      "added": "✓ Pievienots: {reward}",
+      "undo": "Atsaukt",
+      "free": "Bez maksas",
+      "nextReward": "Līdz nākamajai balvai vēl {n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}}"
+    },
+    "emailNoteLoyalty": "apstiprinājumam un lojalitātes kartei"
   },
   "plansPdf": {
     "title": "Plāni un funkcijas",
@@ -346,7 +352,8 @@
       "qrCode": "QR kods",
       "copied": "Nokopēts",
       "orderLink": "Pasūtīšanas saite",
-      "kitchenScreen": "Virtuves ekrāns"
+      "kitchenScreen": "Virtuves ekrāns",
+      "loyalty": "Lojalitāte"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Pasūtījumi} zero {Pasūtījumi ({count})} one {Pasūtījumi ({count})} other {Pasūtījumi ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Saglabāt izmaiņas",
       "specialInstructions": "Īpaši norādījumi",
       "instructionsPlaceholder": "piem., bez sīpoliem",
-      "addToOrder": "Pievienot pasūtījumam"
+      "addToOrder": "Pievienot pasūtījumam",
+      "removeReward": "Noņemt bezmaksas {dish}? Klients atgūs savu balvu.",
+      "removeRewardYes": "Noņemt",
+      "keep": "Paturēt"
     },
     "typePicker": {
       "standard": "Standarta",
@@ -616,6 +626,60 @@
       "reasonOutlier": "ļoti atšķiras no jūsu citiem tirgiem",
       "weatherTitle": "Laikapstākļi",
       "loadError": "Neizdevās ielādēt. Mēģiniet vēlreiz vēlāk."
+    },
+    "loyalty": {
+      "title": "Lojalitāte",
+      "close": "Aizvērt",
+      "search": "Meklēt pēc vārda, e-pasta vai tālruņa",
+      "today": "Šodien",
+      "ready": "Balva gatava",
+      "all": "Visi",
+      "footer": "Nevarat kādu atrast? Ierakstiet pilnu e-pasta adresi vai tālruņa numuru.",
+      "progress": "{n} no {target}",
+      "readyBadge": "Balva gatava",
+      "noneToday": "Šodien vēl nav lojalitātes klientu.",
+      "noneReady": "Nav gatavu balvu.",
+      "noneAll": "Vēl nav lojalitātes klientu.",
+      "noMatch": "Neviens nav atrasts.",
+      "more": "Rādīti 200 jaunākie. Meklējiet, lai atrastu citus.",
+      "loading": "Ielādē…",
+      "failed": "Neizdevās ielādēt. Mēģiniet vēlreiz.",
+      "retry": "Mēģināt vēlreiz",
+      "back": "‹ Visi klienti",
+      "meta": "{contact} · {n, plural, zero {# pasūtījumu} one {# pasūtījums} other {# pasūtījumi}}",
+      "onCard": "Šajā kartē: {n} no {target}",
+      "rewardReady": "{reward} · gatava · izmantot līdz {date}",
+      "rewardReadyNoDate": "{reward} · gatava",
+      "useNow": "Izmantot balvu tagad",
+      "addStamp": "+ Pievienot zīmogu",
+      "removeStamp": "− Noņemt zīmogu",
+      "confirmUse": "Izmantot tagad: {reward}?",
+      "confirmAdd": "Pievienot šai kartei zīmogu?",
+      "confirmRemove": "Noņemt zīmogu no šīs kartes?",
+      "yes": "Jā",
+      "cancel": "Atcelt",
+      "actionFailed": "Neizdevās. Lūdzu, mēģiniet vēlreiz.",
+      "history": "Vēsture",
+      "noHistory": "Vēstures vēl nav.",
+      "hStamp": "Zīmogs · pasūtījums #{order} · {market}",
+      "hStampNoMarket": "Zīmogs · pasūtījums #{order}",
+      "hStampCancelled": "Zīmogs atņemts · pasūtījums #{order} tika atcelts",
+      "hStampRefunded": "Zīmogs atņemts · pasūtījums #{order} tika atmaksāts",
+      "hEarned": "Iegūta balva · {reward}",
+      "hUsedOrder": "Balva izmantota · {reward} · pasūtījums #{order}",
+      "hUsedBy": "Balva izmantota · {reward} · veica: {name}",
+      "hAdded": "Zīmogs pievienots · veica: {name}",
+      "hRemoved": "Zīmogs noņemts · veica: {name}",
+      "hPhoneOther": "Tālruņa numurs izmantots arī citā kartē",
+      "dashboardActor": "Vadības panelis",
+      "lineNew": "✓ Jauna lojalitātes karte · pirmais zīmogs pēc saņemšanas",
+      "lineFound": "✓ Lojalitātes karte atrasta · {n} no {target} · zīmogs tiks pievienots pēc saņemšanas",
+      "lineReady": "✓ Lojalitātes karte atrasta · 🎁 balva gatava: {reward}",
+      "lineAdded": "✓ Pievienots: {reward}",
+      "lineAlready": "✓ Lojalitātes karte atrasta · par šo apmeklējumu zīmogs jau piešķirts",
+      "useIt": "Izmantot",
+      "undo": "Atsaukt",
+      "openCustomer": "Atvērt šī klienta lojalitātes karti"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Jūsu pasūtījums #{id} ir mainīts"
     },
     "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt.",
-    "loyaltyLine": "{reward} (zīmogu kartes balva)"
+    "loyaltyLine": "{dish} (lojalitātes balva)"
   },
   "eventCard": {
     "live": "Norisinās",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Pievienojiet vārdu, tālruņa numuru un adresi un pārbaudiet pasta indeksu.",
     "delivery_no_time": "Šajā pasākumā vairs nav brīvu piegādes laiku. Izvēlieties laiku.",
     "delivery_outside_address": "Šī adrese ir ārpus jūsu piegādes zonas. Atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu.",
-    "delivery_address_not_found": "Adrese nav atrasta. Pārbaudiet to vai atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu."
+    "delivery_address_not_found": "Adrese nav atrasta. Pārbaudiet to vai atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu.",
+    "loyalty_reward_unavailable": "Šo lojalitātes balvu nevar izmantot šim pasūtījumam. Noņemiet bezmaksas ēdienu un mēģiniet vēlreiz."
   },
   "kitchenModals": {
     "close": "Aizvērt",
@@ -1691,7 +1756,8 @@
     "privacy": "Privātuma politika",
     "terms": "Noteikumi",
     "signOut": "Izrakstīties",
-    "close": "Aizvērt"
+    "close": "Aizvērt",
+    "loyalty": "Lojalitāte"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Pozīcija nav pieejama} not_collected {Pasūtījums nav saņemts} wrong_or_missing_item {Nepareiza vai trūkstoša pozīcija} quality_issue {Kvalitātes problēma} duplicate_payment {Dubults maksājums} customer_cancelled {Klients atcēla} other {Cits}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
     },
     "loyalty": {
-      "title": "Zīmogu karte",
+      "title": "Lojalitātes karte",
       "badge": "Pro un Neierobežots",
-      "subtitle": "Viens zīmogs par apmeklējumu. Klienti tos krāj ar savu e-pastu.",
-      "switchLabel": "Zīmogu karte ieslēgta vai izslēgta",
+      "subtitle": "Viens zīmogs par apmeklējumu. Klienti tos krāj ar savu e-pastu vai tālruņa numuru.",
+      "switchLabel": "Lojalitātes karte ieslēgta vai izslēgta",
       "locked": "Pieejams plānos “Pro” un “Neierobežots”",
       "stampsLabel": "Zīmogi līdz balvai",
       "stampsHelp": "Ja to mainīsiet, klientiem, kas jau sākuši krāt, saglabāsies viņu pašreizējais mērķis.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Jūsu logotips tik mazā izmērā neizskatās labi, tāpēc izmantojām ikonu. Varat to nomainīt.",
       "previewTitle": "Ko redz klienti",
       "previewNote": "Zīmogi tiek skaitīti no dienas, kad to ieslēdzat. Atcelti vai atmaksāti pasūtījumi netiek skaitīti. Izslēdzot jauni zīmogi vairs netiek piešķirti; jau iegūtās balvas joprojām var izmantot.",
-      "needReward": "Pirms zīmogu kartes ieslēgšanas izvēlieties balvu.",
-      "saved": "Zīmogu karte saglabāta",
-      "previewCardTitle": "Zīmogu karte — {truck}",
+      "needReward": "Pirms lojalitātes kartes ieslēgšanas izvēlieties balvu.",
+      "saved": "Lojalitātes karte saglabāta",
+      "previewCardTitle": "Lojalitātes karte — {truck}",
       "previewFree": "Vēl {left}, un {dish} bez maksas",
       "previewMoney": "Vēl {left} līdz {amount} atlaidei",
       "previewOther": "Vēl {left} · Balva: {reward}",
       "stampAlt": "Zīmogs",
       "stampEmptyAlt": "Vēl nesaņemts zīmogs",
-      "saveFailed": "Zīmogu karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+      "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
     },
     "accounting": {
       "title": "Grāmatvedība",
@@ -4825,7 +4891,8 @@
         "paused": "Apturēts — vēlreiz izvēlieties kontu",
         "nothing": "Nav ko sūtīt",
         "notTrading": "Netirgoja",
-        "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu"
+        "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu",
+        "sending": "Drīz tiks nosūtīts"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Ekrāns klientiem"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitālās lojalitātes zīmogu kartes"
+        "name": "Digitālās lojalitātes kartes"
       },
       "delivery": {
         "name": "Piegādes pasūtījumi"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Zīmogu kartes",
+        "name": "Lojalitātes kartes",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automātiskās atbildes uz WhatsApp jautājumiem par jūsu ēdienkarti un grafiku.",
       "messenger_instagram_replies": "Tāpat kā WhatsApp automātiskās atbildes, tikai jautājumiem Messenger un Instagram.",
       "sms_order_alerts": "Automātiski nosūtiet klientiem īsziņu, kad viņu pasūtījums ir gatavs.",
-      "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām zīmogu kartēm — zīmogi tiek krāti un izmantoti automātiski.",
+      "loyalty_stamp_cards": "Atalgojiet pastāvīgos klientus ar digitālām lojalitātes kartēm — lojalitātes zīmogi tiek krāti un balvas izmantotas automātiski.",
       "delivery": "Piegādājiet tuvumā esošiem klientiem. Attālumu, piegādes maksu un minimālo pasūtījumu izvēlaties jūs."
     },
     "metaTitle": "Plānu un funkciju salīdzinājums — HatchGrab {country}"

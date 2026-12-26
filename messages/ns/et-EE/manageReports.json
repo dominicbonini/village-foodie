@@ -328,7 +328,8 @@
       "paused": "Peatatud — vali konto uuesti",
       "nothing": "Pole midagi saata",
       "notTrading": "Ei kauplenud",
-      "waiting": "Ootel — lõpeta {event}, et päev valmis saaks"
+      "waiting": "Ootel — lõpeta {event}, et päev valmis saaks",
+      "sending": "Saadetakse peagi"
     }
   }
 }

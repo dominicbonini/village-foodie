@@ -25,7 +25,7 @@ export async function applePassBytes(db: SupabaseClient, p: PassRow, cfg: AppleW
   const bytes = await buildPkpass(s, p, cfg, walletOrigin(), { logo: await logoBytes(s.logoUrl), mark: await stripMark(s), now })
   return { bytes, state: s }
 }
-export const pkpassHeaders = (p: PassRow, updatedAt: string) => ({ 'content-type': PKPASS_TYPE, 'content-disposition': `attachment; filename="stamp-card.pkpass"`,
+export const pkpassHeaders = (p: PassRow, updatedAt: string) => ({ 'content-type': PKPASS_TYPE, 'content-disposition': `attachment; filename="loyalty-card.pkpass"`,
   'last-modified': new Date(updatedAt).toUTCString(), 'cache-control': 'no-store' })
 
 /** On a tap: the class and the object made (or brought up to date) at Google, then the signed save link. */

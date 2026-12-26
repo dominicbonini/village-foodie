@@ -103,5 +103,16 @@
   "nextMarket": {
     "notePlaceholder": "Agregá una nota para este mercado",
     "loadError": "No se pudo cargar. Intentalo más tarde."
+  },
+  "loyalty": {
+    "footer": "¿No encontrás a alguien? Escribí su email o número de teléfono completo.",
+    "more": "Se muestran los 200 más recientes. Buscá para encontrar a otros.",
+    "failed": "No se pudo cargar. Intentá de nuevo.",
+    "rewardReady": "{reward} · listo · usalo antes del {date}",
+    "actionFailed": "No funcionó. Intentá de nuevo.",
+    "lineAdded": "✓ Agregado: {reward}",
+    "addStamp": "+ Agregar sello",
+    "confirmAdd": "¿Agregar un sello a esta tarjeta?",
+    "hAdded": "Sello agregado · por {name}"
   }
 }

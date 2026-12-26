@@ -82,5 +82,6 @@
   "delivery_details": "Adja meg a nevet, a telefonszámot és a címet, és ellenőrizze az irányítószámot.",
   "delivery_no_time": "Ennél az eseménynél már nincs szabad kiszállítási időpont. Válasszon időpontot.",
   "delivery_outside_address": "Ez a cím kívül esik a kiszállítási körzetén. Jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
-  "delivery_address_not_found": "A cím nem található. Ellenőrizze, vagy jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez."
+  "delivery_address_not_found": "A cím nem található. Ellenőrizze, vagy jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
+  "loyalty_reward_unavailable": "Ez a hűségjutalom nem használható ehhez a rendeléshez. Távolítsa el az ingyenes ételt, és próbálja újra."
 }

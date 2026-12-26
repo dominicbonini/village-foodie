@@ -171,7 +171,7 @@
   "kitchenHeading": "Tässä keittiössä käsiteltävät allergeenit",
   "kitchenNote": "Jokaisen annoksen kohdalla näkyvät sen reseptin allergeenit. Emme voi taata, ettei mikään annos sisällä jäämiä.",
   "loyalty": {
-    "cardTitle": "Leimakortti — {truck}",
+    "cardTitle": "Kanta-asiakaskortti — {truck}",
     "willEarn": "Saat 1 leiman, kun noudat tämän tilauksen.",
     "alreadyEarned": "Olet jo saanut leiman tästä käynnistä.",
     "progressFree": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: ilmainen {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# leima} other {# leimaa}} · vielä {left} · Palkinto: {reward}",
     "perVisit": "1 leima per käynti",
     "ready": "Palkintosi on valmis: {reward}",
-    "linked": "Leimakorttisi on yhdistetty sähköpostiisi. Tiliä ei tarvita.",
+    "linked": "Kanta-asiakaskorttisi on yhdistetty sähköpostiisi tai puhelinnumeroosi. Tiliä ei tarvita.",
     "boxTitle": "Sinulla on palkinto: {reward}",
-    "boxFrom": "Leimakortiltasi — {truck}",
+    "boxFrom": "Kanta-asiakaskortiltasi — {truck}",
     "useIt": "Käytä",
     "soldOut": "{dish} on loppunut. Palkintosi säästetään seuraavaan kertaan.",
     "promoClash": "Palkintoja ei voi käyttää yhdessä alennuskoodin kanssa.",
-    "rewardLine": "{reward} (leimakortin palkinto)",
+    "rewardLine": "{dish} (kanta-asiakaspalkinto)",
     "chooseDish": "Valitse mikä tahansa annos, jonka hinta on enintään {price}",
     "stampAlt": "Leima",
     "stampEmptyAlt": "Puuttuva leima",
     "remove": "Poista",
     "addApple": "Lisää Apple Walletiin",
-    "addGoogle": "Lisää Google Walletiin"
-  }
+    "addGoogle": "Lisää Google Walletiin",
+    "readyRow": "🎁 {reward} on valmis",
+    "added": "✓ {reward} lisätty",
+    "undo": "Kumoa",
+    "free": "Ilmainen",
+    "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}"
+  },
+  "emailNoteLoyalty": "vahvistusta ja kanta-asiakaskorttia varten"
 }

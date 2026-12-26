@@ -82,5 +82,6 @@
   "delivery_details": "請加入姓名、電話號碼和地址，並檢查郵政編碼。",
   "delivery_no_time": "此活動已沒有可選的送遞時間，請選擇時間。",
   "delivery_outside_address": "此地址超出你的送遞範圍。如要接單，請剔選「仍然送遞」。",
-  "delivery_address_not_found": "找不到地址。請檢查，或剔選「仍然送遞」以接單。"
+  "delivery_address_not_found": "找不到地址。請檢查，或剔選「仍然送遞」以接單。",
+  "loyalty_reward_unavailable": "此會員獎賞未能用於此訂單。請移除免費餐點後再試一次。"
 }

@@ -328,7 +328,8 @@
       "paused": "Në pauzë — zgjidhni sërish një llogari",
       "nothing": "Asgjë për të dërguar",
       "notTrading": "Pa aktivitet",
-      "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë"
+      "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë",
+      "sending": "Dërgohet së shpejti"
     }
   }
 }

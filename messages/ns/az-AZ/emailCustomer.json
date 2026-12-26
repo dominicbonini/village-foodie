@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Sifarişiniz #{id} yeniləndi"
   },
   "offlineRejectReason": "Maşın internet bağlantısını itirdi, ona görə də bu sifarişi təsdiqləmək mümkün olmadı.",
-  "loyaltyLine": "{reward} (möhür kartı mükafatı)"
+  "loyaltyLine": "{dish} (loyallıq mükafatı)"
 }

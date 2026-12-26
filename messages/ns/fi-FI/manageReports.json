@@ -328,7 +328,8 @@
       "paused": "Keskeytetty — valitse tili uudelleen",
       "nothing": "Ei lähetettävää",
       "notTrading": "Ei myyntipäivä",
-      "waiting": "Odottaa — päätä {event}, niin päivä valmistuu"
+      "waiting": "Odottaa — päätä {event}, niin päivä valmistuu",
+      "sending": "Lähetetään pian"
     }
   }
 }

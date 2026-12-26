@@ -171,7 +171,7 @@
   "kitchenHeading": "Allergener som hanteras i det här köket",
   "kitchenNote": "Varje rätt visar allergenerna i sitt recept. Vi kan inte garantera att någon rätt är fri från spår.",
   "loyalty": {
-    "cardTitle": "Stämpelkort hos {truck}",
+    "cardTitle": "Lojalitetskort hos {truck}",
     "willEarn": "Du får 1 stämpel när du hämtar den här beställningen.",
     "alreadyEarned": "Du har redan fått en stämpel för det här besöket.",
     "progressFree": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till för gratis {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# stämpel} other {# stämplar}} · {left} till · Belöning: {reward}",
     "perVisit": "1 stämpel per besök",
     "ready": "Din belöning är klar: {reward}",
-    "linked": "Ditt stämpelkort är kopplat till din e-postadress. Inget konto behövs.",
+    "linked": "Ditt lojalitetskort är kopplat till din e-postadress eller ditt telefonnummer. Inget konto behövs.",
     "boxTitle": "Du har en belöning: {reward}",
-    "boxFrom": "Från ditt stämpelkort hos {truck}",
+    "boxFrom": "Från ditt lojalitetskort hos {truck}",
     "useIt": "Använd den",
     "soldOut": "{dish} är slutsåld. Din belöning sparas till nästa gång.",
     "promoClash": "Belöningar kan inte användas tillsammans med en rabattkod.",
-    "rewardLine": "{reward} (belöning från stämpelkort)",
+    "rewardLine": "{dish} (lojalitetsbelöning)",
     "chooseDish": "Välj valfri rätt för upp till {price}",
     "stampAlt": "Stämpel",
     "stampEmptyAlt": "Stämpel kvar att få",
     "remove": "Ta bort",
     "addApple": "Lägg till i Apple Wallet",
-    "addGoogle": "Lägg till i Google Wallet"
-  }
+    "addGoogle": "Lägg till i Google Wallet",
+    "readyRow": "🎁 Belöningen är klar: {reward}",
+    "added": "✓ {reward} har lagts till",
+    "undo": "Ångra",
+    "free": "Gratis",
+    "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar"
+  },
+  "emailNoteLoyalty": "för din bekräftelse och ditt lojalitetskort"
 }

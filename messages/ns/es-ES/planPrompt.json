@@ -123,7 +123,7 @@
       "many": "yes"
     },
     "loyalty": {
-      "name": "Las tarjetas de sellos",
+      "name": "Las tarjetas de fidelidad",
       "many": "yes"
     }
   }

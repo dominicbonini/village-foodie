@@ -82,5 +82,6 @@
   "delivery_no_time": "No delivery time is left at this event. Choose a time.",
   "deal_pick_invalid": "Some {deal} choices aren’t available. Choose again.",
   "delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to take the order.",
-  "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order."
+  "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order.",
+  "loyalty_reward_unavailable": "This loyalty reward can’t be used on this order. Remove the free dish and try again."
 }

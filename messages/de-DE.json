@@ -172,7 +172,7 @@
     "kitchenHeading": "In dieser Küche verwendete Allergene",
     "kitchenNote": "Bei jedem Gericht stehen die Allergene aus seinem Rezept. Wir können nicht garantieren, dass ein Gericht frei von Spuren ist.",
     "loyalty": {
-      "cardTitle": "Stempelkarte von {truck}",
+      "cardTitle": "Treuekarte von {truck}",
       "willEarn": "Sie erhalten 1 Stempel, wenn Sie diese Bestellung abholen.",
       "alreadyEarned": "Für diesen Besuch haben Sie bereits einen Stempel.",
       "progressFree": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} bis zur Prämie: {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# Stempel} other {# Stempel}} · noch {left} · Prämie: {reward}",
       "perVisit": "1 Stempel pro Besuch",
       "ready": "Ihre Prämie ist bereit: {reward}",
-      "linked": "Ihre Stempelkarte ist mit Ihrer E-Mail-Adresse verknüpft. Kein Konto nötig.",
+      "linked": "Ihre Treuekarte ist mit Ihrer E-Mail-Adresse oder Telefonnummer verknüpft. Kein Konto nötig.",
       "boxTitle": "Sie haben eine Prämie: {reward}",
-      "boxFrom": "Von Ihrer Stempelkarte bei {truck}",
+      "boxFrom": "Von Ihrer Treuekarte bei {truck}",
       "useIt": "Einlösen",
       "soldOut": "{dish} ist ausverkauft. Ihre Prämie bleibt für das nächste Mal gespeichert.",
       "promoClash": "Prämien können nicht zusammen mit einem Aktionscode eingelöst werden.",
-      "rewardLine": "{reward} (Prämie der Stempelkarte)",
+      "rewardLine": "{dish} (Treueprämie)",
       "chooseDish": "Wählen Sie ein beliebiges Gericht bis {price}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Noch offener Stempel",
       "remove": "Entfernen",
       "addApple": "Zu Apple Wallet hinzufügen",
-      "addGoogle": "Zu Google Wallet hinzufügen"
-    }
+      "addGoogle": "Zu Google Wallet hinzufügen",
+      "readyRow": "🎁 {reward} ist bereit",
+      "added": "✓ {reward} hinzugefügt",
+      "undo": "Rückgängig",
+      "free": "Gratis",
+      "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}"
+    },
+    "emailNoteLoyalty": "für Ihre Bestätigung und Ihre Treuekarte"
   },
   "plansPdf": {
     "title": "Tarife und Funktionen",
@@ -346,7 +352,8 @@
       "qrCode": "QR-Code",
       "copied": "Kopiert",
       "orderLink": "Bestelllink",
-      "kitchenScreen": "Küchenmonitor"
+      "kitchenScreen": "Küchenmonitor",
+      "loyalty": "Kundenbindung"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Bestellungen} one {Bestellungen ({count})} other {Bestellungen ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Änderungen speichern",
       "specialInstructions": "Besondere Wünsche",
       "instructionsPlaceholder": "z. B. ohne Zwiebeln",
-      "addToOrder": "Zur Bestellung hinzufügen"
+      "addToOrder": "Zur Bestellung hinzufügen",
+      "removeReward": "Das Gratis-Gericht {dish} entfernen? Der Kunde bekommt seine Prämie zurück.",
+      "removeRewardYes": "Entfernen",
+      "keep": "Behalten"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "sehr anders als Ihre übrigen Märkte",
       "weatherTitle": "Wetter",
       "loadError": "Konnte nicht geladen werden. Bitte versuchen Sie es später erneut."
+    },
+    "loyalty": {
+      "title": "Kundenbindung",
+      "close": "Schließen",
+      "search": "Name, E-Mail oder Telefon suchen",
+      "today": "Heute",
+      "ready": "Prämie bereit",
+      "all": "Alle",
+      "footer": "Jemanden nicht gefunden? Geben Sie die vollständige E-Mail-Adresse oder Telefonnummer ein.",
+      "progress": "{n} von {target}",
+      "readyBadge": "Prämie bereit",
+      "noneToday": "Heute noch keine Treuekunden.",
+      "noneReady": "Keine Prämien bereit.",
+      "noneAll": "Noch keine Treuekunden.",
+      "noMatch": "Niemand gefunden.",
+      "more": "Die neuesten 200 werden angezeigt. Suchen Sie, um weitere zu finden.",
+      "loading": "Wird geladen…",
+      "failed": "Laden fehlgeschlagen. Versuchen Sie es erneut.",
+      "retry": "Erneut versuchen",
+      "back": "‹ Alle Kunden",
+      "meta": "{contact} · {n, plural, one {# Bestellung} other {# Bestellungen}}",
+      "onCard": "{n} von {target} auf dieser Karte",
+      "rewardReady": "{reward} · bereit · einlösbar bis {date}",
+      "rewardReadyNoDate": "{reward} · bereit",
+      "useNow": "Prämie jetzt einlösen",
+      "addStamp": "+ Stempel hinzufügen",
+      "removeStamp": "− Stempel entfernen",
+      "confirmUse": "{reward} jetzt einlösen?",
+      "confirmAdd": "Dieser Karte einen Stempel hinzufügen?",
+      "confirmRemove": "Einen Stempel von dieser Karte entfernen?",
+      "yes": "Ja",
+      "cancel": "Abbrechen",
+      "actionFailed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+      "history": "Verlauf",
+      "noHistory": "Noch kein Verlauf.",
+      "hStamp": "Stempel · Bestellung #{order} · {market}",
+      "hStampNoMarket": "Stempel · Bestellung #{order}",
+      "hStampCancelled": "Stempel zurückgenommen · Bestellung #{order} wurde storniert",
+      "hStampRefunded": "Stempel zurückgenommen · Bestellung #{order} wurde erstattet",
+      "hEarned": "Prämie verdient · {reward}",
+      "hUsedOrder": "Prämie eingelöst · {reward} · Bestellung #{order}",
+      "hUsedBy": "Prämie eingelöst · {reward} · von {name}",
+      "hAdded": "Stempel hinzugefügt · von {name}",
+      "hRemoved": "Stempel entfernt · von {name}",
+      "hPhoneOther": "Telefonnummer wird auch auf einer anderen Karte verwendet",
+      "dashboardActor": "Dashboard",
+      "lineNew": "✓ Neue Treuekarte · erster Stempel bei Abholung",
+      "lineFound": "✓ Treuekarte gefunden · {n} von {target} · Stempel bei Abholung",
+      "lineReady": "✓ Treuekarte gefunden · 🎁 {reward} bereit",
+      "lineAdded": "✓ {reward} hinzugefügt",
+      "lineAlready": "✓ Treuekarte gefunden · Stempel für diesen Besuch schon erhalten",
+      "useIt": "Einlösen",
+      "undo": "Rückgängig",
+      "openCustomer": "Treuekarte dieses Kunden öffnen"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Ihre Bestellung #{id} wurde geändert"
     },
     "offlineRejectReason": "Der Foodtruck hatte keine Internetverbindung, daher konnte diese Bestellung nicht bestätigt werden.",
-    "loyaltyLine": "{reward} (Prämie der Stempelkarte)"
+    "loyaltyLine": "{dish} (Treueprämie)"
   },
   "eventCard": {
     "live": "Live",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Geben Sie Name, Telefonnummer und Adresse ein und prüfen Sie die Postleitzahl.",
     "delivery_no_time": "Bei diesem Event ist keine Lieferzeit mehr frei. Wählen Sie eine Zeit.",
     "delivery_outside_address": "Diese Adresse liegt außerhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
-    "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen."
+    "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
+    "loyalty_reward_unavailable": "Diese Treueprämie kann für diese Bestellung nicht eingelöst werden. Entfernen Sie das Gratis-Gericht und versuchen Sie es erneut."
   },
   "kitchenModals": {
     "close": "Schließen",
@@ -1691,7 +1756,8 @@
     "privacy": "Datenschutzerklärung",
     "terms": "AGB",
     "signOut": "Abmelden",
-    "close": "Schließen"
+    "close": "Schließen",
+    "loyalty": "Kundenbindung"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikel nicht verfügbar} not_collected {Bestellung nicht abgeholt} wrong_or_missing_item {Falscher oder fehlender Artikel} quality_issue {Qualitätsproblem} duplicate_payment {Doppelte Zahlung} customer_cancelled {Vom Kunden storniert} other {Sonstiges}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Speichern fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "loyalty": {
-      "title": "Stempelkarte",
+      "title": "Treuekarte",
       "badge": "Pro und Unlimited",
-      "subtitle": "Ein Stempel pro Besuch. Kunden sammeln sie mit ihrer E-Mail-Adresse.",
-      "switchLabel": "Stempelkarte ein oder aus",
+      "subtitle": "Ein Stempel pro Besuch. Kunden sammeln sie mit ihrer E-Mail-Adresse oder Telefonnummer.",
+      "switchLabel": "Treuekarte ein oder aus",
       "locked": "Verfügbar in Pro und Unlimited",
       "stampsLabel": "Stempel für eine Prämie",
       "stampsHelp": "Wenn Sie das ändern, behalten Kunden, die schon sammeln, ihr bisheriges Ziel.",
@@ -4429,16 +4495,16 @@
       },
       "logoFallback": "Ihr Logo wirkt in dieser Größe nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern.",
       "previewTitle": "Das sehen Kunden",
-      "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Stempelkarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
-      "needReward": "Wählen Sie eine Prämie, bevor Sie die Stempelkarte einschalten.",
-      "saved": "Stempelkarte gespeichert",
-      "previewCardTitle": "Stempelkarte von {truck}",
+      "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Treuekarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
+      "needReward": "Wählen Sie eine Prämie, bevor Sie die Treuekarte einschalten.",
+      "saved": "Treuekarte gespeichert",
+      "previewCardTitle": "Treuekarte von {truck}",
       "previewFree": "Noch {left} bis zur Prämie: {dish} gratis",
       "previewMoney": "Noch {left} bis zu {amount} Rabatt",
       "previewOther": "Noch {left} · Prämie: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Noch offener Stempel",
-      "saveFailed": "Die Stempelkarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
     },
     "accounting": {
       "title": "Buchhaltung",
@@ -4825,7 +4891,8 @@
         "paused": "Pausiert — Konto erneut wählen",
         "nothing": "Nichts zu senden",
         "notTrading": "Kein Verkaufstag",
-        "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen"
+        "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen",
+        "sending": "Wird bald gesendet"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Kundendisplay"
       },
       "loyalty_stamp_cards": {
-        "name": "Digitale Stempelkarten"
+        "name": "Digitale Treuekarten"
       },
       "delivery": {
         "name": "Lieferbestellungen"
@@ -6832,7 +6899,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Stempelkarten",
+        "name": "Treuekarten",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatische Antworten auf WhatsApp-Anfragen zu Ihrer Speisekarte und Ihren Terminen.",
       "messenger_instagram_replies": "Wie die automatischen WhatsApp-Antworten, nur für Anfragen über Messenger und Instagram.",
       "sms_order_alerts": "Kunden automatisch per SMS benachrichtigen, wenn ihre Bestellung fertig ist.",
-      "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Stempelkarten – Stempel werden automatisch gesammelt und eingelöst.",
+      "loyalty_stamp_cards": "Belohnen Sie Stammkunden mit digitalen Treuekarten – Treuestempel werden automatisch gesammelt und Prämien automatisch eingelöst.",
       "delivery": "Liefere an Kunden in der Nähe. Du legst Lieferradius, Liefergebühr und Mindestbestellwert selbst fest."
     },
     "metaTitle": "Tarife & Funktionen im Vergleich – HatchGrab {country}"

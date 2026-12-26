@@ -136,5 +136,5 @@
     "subjectSlotMoved": "Je bestelling #{id} is gewijzigd"
   },
   "offlineRejectReason": "De foodtruck had geen internetverbinding, dus deze bestelling kon niet worden bevestigd.",
-  "loyaltyLine": "{reward} (beloning van spaarkaart)"
+  "loyaltyLine": "{dish} (spaarbeloning)"
 }

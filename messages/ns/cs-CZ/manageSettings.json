@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Věrnostní karta",
     "badge": "Pro a Neomezený",
-    "subtitle": "Jedno razítko za návštěvu. Zákazníci je sbírají na svůj e-mail.",
+    "subtitle": "Jedno razítko za návštěvu. Zákazníci je sbírají na svůj e-mail nebo telefonní číslo.",
     "switchLabel": "Zapnout nebo vypnout věrnostní kartu",
     "locked": "K dispozici v tarifech Pro a Neomezený",
     "stampsLabel": "Počet razítek na odměnu",

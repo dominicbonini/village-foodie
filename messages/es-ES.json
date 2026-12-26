@@ -172,7 +172,7 @@
     "kitchenHeading": "Alérgenos que se usan en esta cocina",
     "kitchenNote": "Cada plato muestra los alérgenos de su receta. No podemos garantizar que ningún plato esté libre de trazas.",
     "loyalty": {
-      "cardTitle": "Tarjeta de sellos de {truck}",
+      "cardTitle": "Tarjeta de fidelidad de {truck}",
       "willEarn": "Conseguirás 1 sello cuando recojas este pedido.",
       "alreadyEarned": "Ya tienes un sello por esta visita.",
       "progressFree": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} para {dish} gratis",
@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# sello} other {# sellos}} · te faltan {left} · Premio: {reward}",
       "perVisit": "1 sello por visita",
       "ready": "Tu premio está listo: {reward}",
-      "linked": "Tu tarjeta de sellos está vinculada a tu email. No necesitas cuenta.",
+      "linked": "Tu tarjeta de fidelidad está vinculada a tu email o número de teléfono. No necesitas cuenta.",
       "boxTitle": "Tienes un premio: {reward}",
-      "boxFrom": "De tu tarjeta de sellos de {truck}",
+      "boxFrom": "De tu tarjeta de fidelidad de {truck}",
       "useIt": "Usarlo",
       "soldOut": "{dish} se ha agotado. Guardamos tu premio para la próxima vez.",
       "promoClash": "Los premios no se pueden usar con un código promocional.",
-      "rewardLine": "{reward} (premio de la tarjeta de sellos)",
+      "rewardLine": "{dish} (premio de fidelidad)",
       "chooseDish": "Elige cualquier plato de hasta {price}",
       "stampAlt": "Sello",
       "stampEmptyAlt": "Sello pendiente",
       "remove": "Quitar",
       "addApple": "Añadir a Apple Wallet",
-      "addGoogle": "Añadir a Google Wallet"
-    }
+      "addGoogle": "Añadir a Google Wallet",
+      "readyRow": "🎁 Premio listo: {reward}",
+      "added": "✓ Añadido: {reward}",
+      "undo": "Deshacer",
+      "free": "Gratis",
+      "nextReward": "Próximo premio: te faltan {n, plural, one {# sello} other {# sellos}}"
+    },
+    "emailNoteLoyalty": "para tu confirmación y tu tarjeta de fidelidad"
   },
   "plansPdf": {
     "title": "Planes y funciones",
@@ -346,7 +352,8 @@
       "qrCode": "Código QR",
       "copied": "Copiado",
       "orderLink": "Enlace de pedido",
-      "kitchenScreen": "Pantalla de cocina"
+      "kitchenScreen": "Pantalla de cocina",
+      "loyalty": "Fidelización"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Pedidos} one {Pedidos ({count})} other {Pedidos ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Guardar cambios",
       "specialInstructions": "Instrucciones especiales",
       "instructionsPlaceholder": "p. ej. sin cebolla",
-      "addToOrder": "Añadir al pedido"
+      "addToOrder": "Añadir al pedido",
+      "removeReward": "¿Quitar {dish} gratis? El cliente recupera su premio.",
+      "removeRewardYes": "Quitar",
+      "keep": "Conservar"
     },
     "typePicker": {
       "standard": "Estándar",
@@ -616,6 +626,60 @@
       "reasonOutlier": "muy distinto de tus otros mercados",
       "weatherTitle": "Tiempo",
       "loadError": "No se ha podido cargar. Inténtalo más tarde."
+    },
+    "loyalty": {
+      "title": "Fidelización",
+      "close": "Cerrar",
+      "search": "Buscar nombre, email o teléfono",
+      "today": "Hoy",
+      "ready": "Premio listo",
+      "all": "Todos",
+      "footer": "¿No encuentras a alguien? Escribe su email o número de teléfono completo.",
+      "progress": "{n} de {target}",
+      "readyBadge": "Premio listo",
+      "noneToday": "Hoy todavía no hay clientes con tarjeta de fidelidad.",
+      "noneReady": "No hay premios listos.",
+      "noneAll": "Todavía no hay clientes con tarjeta de fidelidad.",
+      "noMatch": "No se ha encontrado a nadie.",
+      "more": "Se muestran los 200 más recientes. Busca para encontrar a otros.",
+      "loading": "Cargando…",
+      "failed": "No se ha podido cargar. Inténtalo de nuevo.",
+      "retry": "Reintentar",
+      "back": "‹ Todos los clientes",
+      "meta": "{contact} · {n, plural, one {# pedido} other {# pedidos}}",
+      "onCard": "{n} de {target} en esta tarjeta",
+      "rewardReady": "{reward} · listo · úsalo antes del {date}",
+      "rewardReadyNoDate": "{reward} · listo",
+      "useNow": "Usar premio ahora",
+      "addStamp": "+ Añadir sello",
+      "removeStamp": "− Quitar sello",
+      "confirmUse": "¿Usar {reward} ahora?",
+      "confirmAdd": "¿Añadir un sello a esta tarjeta?",
+      "confirmRemove": "¿Quitar un sello de esta tarjeta?",
+      "yes": "Sí",
+      "cancel": "Cancelar",
+      "actionFailed": "No ha funcionado. Inténtalo de nuevo.",
+      "history": "Historial",
+      "noHistory": "Todavía no hay historial.",
+      "hStamp": "Sello · pedido #{order} · {market}",
+      "hStampNoMarket": "Sello · pedido #{order}",
+      "hStampCancelled": "Sello retirado · el pedido #{order} se canceló",
+      "hStampRefunded": "Sello retirado · el pedido #{order} se reembolsó",
+      "hEarned": "Premio conseguido · {reward}",
+      "hUsedOrder": "Premio usado · {reward} · pedido #{order}",
+      "hUsedBy": "Premio usado · {reward} · por {name}",
+      "hAdded": "Sello añadido · por {name}",
+      "hRemoved": "Sello quitado · por {name}",
+      "hPhoneOther": "El número de teléfono también se usa en otra tarjeta",
+      "dashboardActor": "Panel",
+      "lineNew": "✓ Tarjeta de fidelidad nueva · primer sello al recoger",
+      "lineFound": "✓ Tarjeta de fidelidad encontrada · {n} de {target} · sello al recoger",
+      "lineReady": "✓ Tarjeta de fidelidad encontrada · 🎁 premio listo: {reward}",
+      "lineAdded": "✓ Añadido: {reward}",
+      "lineAlready": "✓ Tarjeta de fidelidad encontrada · ya tiene un sello por esta visita",
+      "useIt": "Usarlo",
+      "undo": "Deshacer",
+      "openCustomer": "Abrir la tarjeta de fidelidad de este cliente"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Tu pedido #{id} se ha actualizado"
     },
     "offlineRejectReason": "El food truck perdió la conexión a internet, así que este pedido no se ha podido confirmar.",
-    "loyaltyLine": "{reward} (premio de la tarjeta de sellos)"
+    "loyaltyLine": "{dish} (premio de fidelidad)"
   },
   "eventCard": {
     "live": "En curso",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Añade el nombre, el teléfono y la dirección, y comprueba el código postal.",
     "delivery_no_time": "No queda ninguna hora de entrega en este evento. Elige una hora.",
     "delivery_outside_address": "Esta dirección está fuera de tu zona de entrega. Marca “Entregar igualmente” para aceptar el pedido.",
-    "delivery_address_not_found": "Dirección no encontrada. Compruébala o marca “Entregar igualmente” para aceptar el pedido."
+    "delivery_address_not_found": "Dirección no encontrada. Compruébala o marca “Entregar igualmente” para aceptar el pedido.",
+    "loyalty_reward_unavailable": "Este premio de fidelidad no se puede usar en este pedido. Quita el plato gratis y vuelve a intentarlo."
   },
   "kitchenModals": {
     "close": "Cerrar",
@@ -1691,7 +1756,8 @@
     "privacy": "Política de privacidad",
     "terms": "Condiciones",
     "signOut": "Cerrar sesión",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "loyalty": "Fidelización"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Producto no disponible} not_collected {Pedido no recogido} wrong_or_missing_item {Producto equivocado o que falta} quality_issue {Problema de calidad} duplicate_payment {Pago duplicado} customer_cancelled {Cancelado por el cliente} other {Otro}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "No se ha podido guardar. Inténtalo de nuevo."
     },
     "loyalty": {
-      "title": "Tarjeta de sellos",
+      "title": "Tarjeta de fidelidad",
       "badge": "Pro e Ilimitado",
-      "subtitle": "Un sello por visita. Los clientes los acumulan con su email.",
-      "switchLabel": "Activar o desactivar la tarjeta de sellos",
+      "subtitle": "Un sello por visita. Los clientes los acumulan con su email o número de teléfono.",
+      "switchLabel": "Activar o desactivar la tarjeta de fidelidad",
       "locked": "Disponible en Pro e Ilimitado",
       "stampsLabel": "Sellos para un premio",
       "stampsHelp": "Si lo cambias, los clientes que ya han empezado mantienen su objetivo actual.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Tu logo no se ve bien a un tamaño tan pequeño, así que hemos usado un icono. Puedes cambiarlo.",
       "previewTitle": "Lo que ven los clientes",
       "previewNote": "Los sellos cuentan desde el día en que la activas. Los pedidos cancelados o reembolsados no cuentan. Si la desactivas, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
-      "needReward": "Elige un premio antes de activar la tarjeta de sellos.",
-      "saved": "Tarjeta de sellos guardada",
-      "previewCardTitle": "Tarjeta de sellos de {truck}",
+      "needReward": "Elige un premio antes de activar la tarjeta de fidelidad.",
+      "saved": "Tarjeta de fidelidad guardada",
+      "previewCardTitle": "Tarjeta de fidelidad de {truck}",
       "previewFree": "Te faltan {left} para {dish} gratis",
       "previewMoney": "Te faltan {left} para {amount} de descuento",
       "previewOther": "Te faltan {left} · Premio: {reward}",
       "stampAlt": "Sello",
       "stampEmptyAlt": "Sello pendiente",
-      "saveFailed": "No se ha podido guardar la tarjeta de sellos. Inténtalo de nuevo."
+      "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo."
     },
     "accounting": {
       "title": "Contabilidad",
@@ -4825,7 +4891,8 @@
         "paused": "En pausa — vuelve a elegir una cuenta",
         "nothing": "Nada que enviar",
         "notTrading": "Sin actividad",
-        "waiting": "En espera — termina {event} para cerrar este día"
+        "waiting": "En espera — termina {event} para cerrar este día",
+        "sending": "Se enviará pronto"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Pantalla para clientes"
       },
       "loyalty_stamp_cards": {
-        "name": "Tarjetas de sellos digitales"
+        "name": "Tarjetas de fidelidad digitales"
       },
       "delivery": {
         "name": "Pedidos a domicilio"
@@ -6832,7 +6899,7 @@
         "many": "yes"
       },
       "loyalty": {
-        "name": "Las tarjetas de sellos",
+        "name": "Las tarjetas de fidelidad",
         "many": "yes"
       }
     }
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Respuestas automáticas de WhatsApp a las consultas sobre tu carta y tu agenda.",
       "messenger_instagram_replies": "Como las respuestas automáticas de WhatsApp, para las consultas de Messenger e Instagram.",
       "sms_order_alerts": "Avisa a los clientes por SMS automáticamente cuando su pedido está listo.",
-      "loyalty_stamp_cards": "Premia a los clientes que repiten con tarjetas de sellos digitales — los sellos se suman y se canjean automáticamente.",
+      "loyalty_stamp_cards": "Premia a los clientes que repiten con tarjetas de fidelidad digitales — los sellos de fidelidad se suman y los premios se canjean automáticamente.",
       "delivery": "Lleva pedidos a clientes cercanos. Tú eliges la distancia, los gastos de envío y el pedido mínimo."
     },
     "metaTitle": "Planes y funciones comparados — HatchGrab {country}"

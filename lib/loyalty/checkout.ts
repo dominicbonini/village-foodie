@@ -3,8 +3,8 @@
 // The browser only ever says "use my reward" (and, when the reward dish has been hidden, which dish it picked) plus a random checkout
 // reference. Everything else is decided here, from the customer's own card:
 //   • a free item → ONE ordinary line of that dish at 0 (no options), carrying `loyalty: true` and the reward's words, so the kitchen
-//     cooks it like any line (the KDS shows a "LOYALTY" badge, the ticket "(LOYALTY)") and the customer sees "{reward} (stamp card
-//     reward)" at 0. Never folded into a discount. If the dish has been hidden (or deleted), any visible dish up to the reward dish's
+//     cooks it like any line (the KDS shows a "LOYALTY" badge, the ticket "(LOYALTY)") and the customer sees "{dish} (loyalty reward)"
+//     at 0 (loyalty-3's wording). Never folded into a discount. If the dish has been hidden (or deleted), any visible dish up to the reward dish's
 //     price then counts.
 //   • money off → a fixed discount of the reward's amount (never more than the food), recorded on the order as
 //     discount_code = 'LOYALTY:<reward id>:<ref>' (the edit path keeps it; nothing customer-facing shows the code).
@@ -20,6 +20,7 @@ import type { RewardTerms } from './model'
 import { loyaltySwitchOn } from './gate'
 import { isDemoIdentifier } from '@/lib/demo'
 import { toMinor, fromMinor } from '@/lib/order-repricing'
+import { hasKey, keysOf } from './keys'
 
 export const LOYALTY_CODE_PREFIX = 'LOYALTY:'
 export const isLoyaltyCode = (code: unknown): boolean => typeof code === 'string' && code.startsWith(LOYALTY_CODE_PREFIX)
@@ -47,17 +48,18 @@ const visible = (m: MenuRow | undefined) => !!m && m.is_active !== false && m.is
 
 /** Decide the reward for this order, or why not. `null` reward = the customer did not ask for one. */
 export async function resolveCheckoutReward(a: {
-  db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null }
-  email: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date
+  db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null; country?: string | null }
+  email: string | null | undefined; phone?: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date
 }): Promise<{ ok: true; reward: AppliedReward | null } | { ok: false; code: RewardRefusal }> {
   const r = a.request
   if (!r || r.use !== true) return { ok: true, reward: null }
   if (a.discountCode) return { ok: false, code: 'loyalty_promo_clash' }
   const ref = typeof r.ref === 'string' && REF.test(r.ref) ? r.ref : null
-  if (!ref || !a.email || isDemoIdentifier(a.truck.id) || !(await loyaltySwitchOn(a.db, a.req))) return { ok: false, code: 'loyalty_reward_unavailable' }
+  const keys = keysOf(a.truck.id, a.email, a.phone, a.truck.country)   // loyalty-3: the card by the email, else the phone
+  if (!ref || !hasKey(keys) || isDemoIdentifier(a.truck.id) || !(await loyaltySwitchOn(a.db, a.req))) return { ok: false, code: 'loyalty_reward_unavailable' }
   const store = supabaseLoyaltyStore(a.db)
   const now = a.now ?? new Date()
-  const ready = await readyReward(store, a.truck.id, a.email, now, ref)
+  const ready = await readyReward(store, a.truck.id, keys, now, ref)
   if (!ready) return { ok: false, code: 'loyalty_reward_unavailable' }
   const currency = a.truck.currency ?? 'GBP'
   let freeLine: FreeLine | null = null

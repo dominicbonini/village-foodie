@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Card de fidelitate",
     "badge": "Pro și Nelimitat",
-    "subtitle": "O ștampilă pe vizită. Clienții le adună pe adresa lor de e-mail.",
+    "subtitle": "O ștampilă pe vizită. Clienții le adună cu adresa de e-mail sau cu numărul de telefon.",
     "switchLabel": "Activați sau dezactivați cardul de fidelitate",
     "locked": "Disponibil în planurile Pro și Nelimitat",
     "stampsLabel": "Ștampile pentru o recompensă",

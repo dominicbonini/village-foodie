@@ -82,5 +82,6 @@
   "delivery_details": "Ism, telefon raqami va manzilni kiriting hamda pochta indeksini tekshiring.",
   "delivery_no_time": "Bu tadbirda yetkazib berish uchun vaqt qolmadi. Vaqtni tanlang.",
   "delivery_outside_address": "Bu manzil yetkazib berish hududingizdan tashqarida. Buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang.",
-  "delivery_address_not_found": "Manzil topilmadi. Tekshiring yoki buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang."
+  "delivery_address_not_found": "Manzil topilmadi. Tekshiring yoki buyurtmani qabul qilish uchun “Baribir yetkazib berish” katakchasini belgilang.",
+  "loyalty_reward_unavailable": "Bu sodiqlik mukofotini ushbu buyurtmada ishlatib boʻlmaydi. Bepul taomni olib tashlab, qayta urinib koʻring."
 }

@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}} · še {left} · Nagrada: {reward}",
     "perVisit": "1 žig na obisk",
     "ready": "Vaša nagrada je pripravljena: {reward}",
-    "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom. Račun ni potreben.",
+    "linked": "Vaša kartica zvestobe je povezana z vašim e-poštnim naslovom ali telefonsko številko. Račun ni potreben.",
     "boxTitle": "Imate nagrado: {reward}",
     "boxFrom": "Z vaše kartice zvestobe food trucka {truck}",
     "useIt": "Uporabi",
     "soldOut": "{dish}: razprodano. Vaša nagrada ostane shranjena za naslednjič.",
     "promoClash": "Nagrad ni mogoče uporabiti skupaj s promocijsko kodo.",
-    "rewardLine": "{reward} (nagrada s kartice zvestobe)",
+    "rewardLine": "{dish} (nagrada s kartice zvestobe)",
     "chooseDish": "Izberite katero koli jed do {price}",
     "stampAlt": "Žig",
     "stampEmptyAlt": "Manjkajoči žig",
     "remove": "Odstrani",
     "addApple": "Dodaj v Apple Wallet",
-    "addGoogle": "Dodaj v Google Wallet"
-  }
+    "addGoogle": "Dodaj v Google Wallet",
+    "readyRow": "🎁 Nagrada je pripravljena: {reward}",
+    "added": "✓ Dodano: {reward}",
+    "undo": "Razveljavi",
+    "free": "Brezplačno",
+    "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}"
+  },
+  "emailNoteLoyalty": "za potrditev in kartico zvestobe"
 }

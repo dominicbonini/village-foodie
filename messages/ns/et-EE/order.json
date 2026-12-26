@@ -171,7 +171,7 @@
   "kitchenHeading": "Selles köögis kasutatavad allergeenid",
   "kitchenNote": "Iga roa juures on näidatud selle retsepti allergeenid. Me ei saa tagada, et ükski roog ei sisalda jälgi.",
   "loyalty": {
-    "cardTitle": "Templikaart — {truck}",
+    "cardTitle": "Püsikliendikaart — {truck}",
     "willEarn": "Saad 1 templi, kui selle tellimuse kätte saad.",
     "alreadyEarned": "Selle külastuse eest oled templi juba saanud.",
     "progressFree": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: tasuta {dish}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# tempel} other {# templit}} · veel {left} · Preemia: {reward}",
     "perVisit": "1 tempel külastuse kohta",
     "ready": "Sinu preemia on valmis: {reward}",
-    "linked": "Sinu templikaart on seotud sinu e-posti aadressiga. Kontot pole vaja.",
+    "linked": "Sinu püsikliendikaart on seotud sinu e-posti aadressi või telefoninumbriga. Kontot pole vaja.",
     "boxTitle": "Sul on preemia: {reward}",
-    "boxFrom": "Sinu templikaardilt — {truck}",
+    "boxFrom": "Sinu püsikliendikaardilt — {truck}",
     "useIt": "Kasuta",
     "soldOut": "{dish} on otsas. Sinu preemia jääb järgmiseks korraks alles.",
     "promoClash": "Preemiaid ei saa kasutada koos sooduskoodiga.",
-    "rewardLine": "{reward} (templikaardi preemia)",
+    "rewardLine": "{dish} (püsikliendipreemia)",
     "chooseDish": "Vali mis tahes roog hinnaga kuni {price}",
     "stampAlt": "Tempel",
     "stampEmptyAlt": "Puuduv tempel",
     "remove": "Eemalda",
     "addApple": "Lisa Apple Walletisse",
-    "addGoogle": "Lisa Google Walletisse"
-  }
+    "addGoogle": "Lisa Google Walletisse",
+    "readyRow": "🎁 {reward} on valmis",
+    "added": "✓ {reward} lisatud",
+    "undo": "Võta tagasi",
+    "free": "Tasuta",
+    "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}"
+  },
+  "emailNoteLoyalty": "kinnituse ja püsikliendikaardi jaoks"
 }

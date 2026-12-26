@@ -2,6 +2,7 @@
 // Returns live orders for a truck dashboard session
 // Verified by dashboard_token + PIN
 
+import { loyaltyDashboardState } from '@/lib/loyalty/panel'   // loyalty-3
 import { deliveryGate, openDeliveryCount, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'   // delivery-1
 import { NextRequest, NextResponse } from 'next/server'
 import { planBlocks, type PlanBlocks } from '@/lib/plans'
@@ -991,6 +992,13 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  // loyalty-3: the Loyalty panel's switch — only for a truck on a plan with loyalty AND loyalty on (lib/loyalty/panel.ts); absent
+  // otherwise, so every other response is unchanged. While the global switch is off this is one cached read and nothing else.
+  let loyaltyPanel: Awaited<ReturnType<typeof loyaltyDashboardState>> = null
+  try { loyaltyPanel = await loyaltyDashboardState(supabase, req, truck as never) } catch (e) {
+    console.error('[dashboard] loyalty state unavailable (the panel stays hidden):', e instanceof Error ? e.message : e)
+  }
+
   return NextResponse.json({
     currentUserName,
     userRole,
@@ -1043,6 +1051,7 @@ export async function GET(req: NextRequest) {
       ...(chargeRules ? { charge_rules: chargeRules } : {}),
       ...(deliveryCtx ? { delivery: deliveryCtx } : {}),   // delivery-1
       ...(deliveryDisplay ? { delivery_display: deliveryDisplay } : {}),   // delivery-2
+      ...(loyaltyPanel ? { loyalty_panel: loyaltyPanel } : {}),   // loyalty-3
       // france-receipts-1: the truck's address format, for the printed receipt's registered address (lib/receipt.ts) — only when the
       // truck has one, so every other dashboard response is unchanged.
       ...(truck.registered_address ? { address_format: await addressFormatForTruck(truck) } : {}),

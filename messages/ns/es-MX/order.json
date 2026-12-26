@@ -24,6 +24,7 @@
     "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
     "chooseDish": "Elige cualquier platillo de hasta {price}",
     "addApple": "Agregar a Apple Wallet",
-    "addGoogle": "Agregar a Google Wallet"
+    "addGoogle": "Agregar a Google Wallet",
+    "added": "✓ Agregado: {reward}"
   }
 }

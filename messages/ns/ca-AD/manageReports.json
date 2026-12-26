@@ -328,7 +328,8 @@
       "paused": "En pausa — torna a triar un compte",
       "nothing": "Res per enviar",
       "notTrading": "Sense activitat",
-      "waiting": "En espera — tanca {event} per acabar aquest dia"
+      "waiting": "En espera — tanca {event} per acabar aquest dia",
+      "sending": "S’enviarà aviat"
     }
   }
 }

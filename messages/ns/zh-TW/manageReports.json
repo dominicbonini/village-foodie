@@ -328,7 +328,8 @@
       "paused": "已暫停 — 請重新選擇帳戶",
       "nothing": "沒有需要傳送的資料",
       "notTrading": "未營業",
-      "waiting": "等待中 — 請關閉 {event} 以完成這一天"
+      "waiting": "等待中 — 請關閉 {event} 以完成這一天",
+      "sending": "即將傳送"
     }
   }
 }

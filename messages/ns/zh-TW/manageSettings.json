@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "集點卡",
     "badge": "Pro 與無限制",
-    "subtitle": "每次消費集一點。顧客用自己的電子郵件累積點數。",
+    "subtitle": "每次消費集一點。顧客用自己的電子郵件或手機號碼累積點數。",
     "switchLabel": "開啟或關閉集點卡",
     "locked": "Pro 與無限制方案提供",
     "stampsLabel": "兌換獎勵所需點數",

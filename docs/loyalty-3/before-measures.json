@@ -1,0 +1,364 @@
+{
+ "390": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 43,
+   "tabOverflow": 58,
+   "firstCardTop": 368
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 58
+   },
+   "after": {
+    "h": 47,
+    "overflow": 58
+   }
+  },
+  "add-pickup-empty": null,
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 441,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358
+   }
+  },
+  "add-delivery-empty": {
+   "phone": "sheet opens only with items"
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 397,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1024": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 0
+   },
+   "after": {
+    "h": 47,
+    "overflow": 0
+   }
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1280": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 0
+   },
+   "after": {
+    "h": 47,
+    "overflow": 0
+   }
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 506,
+    "timeW": 506
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 506,
+    "timeW": 506
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 506,
+    "timeW": 506
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "1512": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 0
+   },
+   "after": {
+    "h": 47,
+    "overflow": 0
+   }
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 398,
+    "timeW": 398
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "ipad-l": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 0
+   },
+   "after": {
+    "h": 47,
+    "overflow": 0
+   }
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 464,
+    "timeW": 464
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 464,
+    "timeW": 464
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 464,
+    "timeW": 464
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ },
+ "ipad-p": {
+  "orders": {
+   "header": 64,
+   "tabRow": 47,
+   "eventBar": 55,
+   "tabOverflow": 0,
+   "firstCardTop": 383
+  },
+  "probe": {
+   "present": true,
+   "before": {
+    "h": 47,
+    "overflow": 0
+   },
+   "after": {
+    "h": 47,
+    "overflow": 51
+   }
+  },
+  "add-pickup-empty": {
+   "column": 202,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312
+   }
+  },
+  "add-pickup-6": {
+   "column": 260,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312
+   }
+  },
+  "add-pickup-6-contact": {
+   "column": 418,
+   "contactOpen": true,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312
+   }
+  },
+  "add-delivery-empty": {
+   "column": 201,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6": {
+   "column": 269,
+   "contactOpen": false,
+   "nameAndTime": null
+  },
+  "add-delivery-6-contact": {
+   "column": 380,
+   "contactOpen": true,
+   "nameAndTime": null
+  }
+ }
+}

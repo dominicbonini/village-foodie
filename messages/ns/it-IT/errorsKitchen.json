@@ -82,5 +82,6 @@
   "delivery_details": "Aggiungi nome, numero di telefono e indirizzo, e controlla il CAP.",
   "delivery_no_time": "Non ci sono più orari di consegna per questo evento. Scegli un orario.",
   "delivery_outside_address": "Questo indirizzo è fuori dalla tua zona di consegna. Spunta «Consegna comunque» per accettare l’ordine.",
-  "delivery_address_not_found": "Indirizzo non trovato. Controllalo, oppure spunta «Consegna comunque» per accettare l’ordine."
+  "delivery_address_not_found": "Indirizzo non trovato. Controllalo, oppure spunta «Consegna comunque» per accettare l’ordine.",
+  "loyalty_reward_unavailable": "Questo premio fedeltà non si può usare su questo ordine. Rimuovi il piatto gratis e riprova."
 }

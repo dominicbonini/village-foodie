@@ -171,7 +171,7 @@
   "kitchenHeading": "Bu mətbəxdə istifadə olunan allergenlər",
   "kitchenNote": "Hər yeməkdə onun reseptindəki allergenlər göstərilir. Heç bir yeməyin allergen izlərindən tamamilə azad olduğuna zəmanət verə bilmərik.",
   "loyalty": {
-    "cardTitle": "{truck} — möhür kartı",
+    "cardTitle": "{truck} — loyallıq kartı",
     "willEarn": "Bu sifarişi götürəndə 1 möhür qazanacaqsınız.",
     "alreadyEarned": "Bu ziyarət üçün artıq möhür almısınız.",
     "progressFree": "{n, plural, one {# möhür} other {# möhür}} · pulsuz {dish} üçün daha {left}",
@@ -179,18 +179,24 @@
     "progressOther": "{n, plural, one {# möhür} other {# möhür}} · daha {left} · Mükafat: {reward}",
     "perVisit": "Hər ziyarətə 1 möhür",
     "ready": "Mükafatınız hazırdır: {reward}",
-    "linked": "Möhür kartınız e-poçtunuza bağlıdır. Hesab lazım deyil.",
+    "linked": "Loyallıq kartınız e-poçtunuza və ya telefon nömrənizə bağlıdır. Hesab lazım deyil.",
     "boxTitle": "Mükafatınız var: {reward}",
-    "boxFrom": "Möhür kartınızdan — {truck}",
+    "boxFrom": "Loyallıq kartınızdan — {truck}",
     "useIt": "İstifadə et",
     "soldOut": "Bu məhsul bitib: {dish}. Mükafatınız növbəti dəfəyə saxlanılır.",
     "promoClash": "Mükafatları promo kodu ilə birlikdə istifadə etmək olmaz.",
-    "rewardLine": "{reward} (möhür kartı mükafatı)",
+    "rewardLine": "{dish} (loyallıq mükafatı)",
     "chooseDish": "{price} məbləğinədək istənilən yeməyi seçin",
     "stampAlt": "Möhür",
     "stampEmptyAlt": "Qalan möhür",
     "remove": "Sil",
     "addApple": "Apple Wallet-ə əlavə edin",
-    "addGoogle": "Google Wallet-ə əlavə edin"
-  }
+    "addGoogle": "Google Wallet-ə əlavə edin",
+    "readyRow": "🎁 {reward} hazırdır",
+    "added": "✓ {reward} əlavə edildi",
+    "undo": "Geri al",
+    "free": "Pulsuz",
+    "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}"
+  },
+  "emailNoteLoyalty": "təsdiq və loyallıq kartınız üçün"
 }

@@ -82,5 +82,6 @@
   "delivery_details": "請填寫姓名、電話號碼和地址，並檢查郵遞區號。",
   "delivery_no_time": "這場活動已沒有可選的外送時間，請選擇時間。",
   "delivery_outside_address": "這個地址超出你的外送範圍。如要接單，請勾選「仍要外送」。",
-  "delivery_address_not_found": "找不到地址。請檢查，或勾選「仍要外送」來接單。"
+  "delivery_address_not_found": "找不到地址。請檢查，或勾選「仍要外送」來接單。",
+  "loyalty_reward_unavailable": "這個集點獎勵無法用於這筆訂單。請移除免費品項後再試一次。"
 }

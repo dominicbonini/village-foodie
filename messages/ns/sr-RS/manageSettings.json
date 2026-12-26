@@ -291,10 +291,10 @@
     "saveFailed": "Čuvanje nije uspelo. Pokušajte ponovo."
   },
   "loyalty": {
-    "title": "Kartica sa pečatima",
+    "title": "Kartica lojalnosti",
     "badge": "Pro i Neograničeno",
-    "subtitle": "Jedan pečat po poseti. Kupci ih skupljaju preko svoje adrese e-pošte.",
-    "switchLabel": "Uključi ili isključi karticu sa pečatima",
+    "subtitle": "Jedan pečat po poseti. Kupci ih skupljaju preko svoje adrese e-pošte ili broja telefona.",
+    "switchLabel": "Uključi ili isključi karticu lojalnosti",
     "locked": "Dostupno u paketima Pro i Neograničeno",
     "stampsLabel": "Broj pečata za nagradu",
     "stampsHelp": "Ako ovo promenite, kupci koji su već počeli da skupljaju zadržavaju svoj trenutni cilj.",
@@ -331,15 +331,15 @@
     "logoFallback": "Vaš logo ne izgleda dobro u ovako maloj veličini, pa smo upotrebili ikonu. Možete je promeniti.",
     "previewTitle": "Šta kupci vide",
     "previewNote": "Pečati se broje od dana kada uključite karticu. Otkazane ili refundirane porudžbine se ne broje. Kada je isključite, novi pečati se više ne dodeljuju; već osvojene nagrade i dalje se mogu iskoristiti.",
-    "needReward": "Izaberite nagradu pre nego što uključite karticu sa pečatima.",
-    "saved": "Kartica sa pečatima je sačuvana",
-    "previewCardTitle": "Kartica sa pečatima — {truck}",
+    "needReward": "Izaberite nagradu pre nego što uključite karticu lojalnosti.",
+    "saved": "Kartica lojalnosti je sačuvana",
+    "previewCardTitle": "Kartica lojalnosti — {truck}",
     "previewFree": "Još {left} do besplatnog jela: {dish}",
     "previewMoney": "Još {left} do popusta od {amount}",
     "previewOther": "Još {left} · Nagrada: {reward}",
     "stampAlt": "Pečat",
     "stampEmptyAlt": "Preostali pečat",
-    "saveFailed": "Karticu sa pečatima nije bilo moguće sačuvati. Pokušajte ponovo."
+    "saveFailed": "Karticu lojalnosti nije bilo moguće sačuvati. Pokušajte ponovo."
   },
   "accounting": {
     "title": "Knjigovodstvo",

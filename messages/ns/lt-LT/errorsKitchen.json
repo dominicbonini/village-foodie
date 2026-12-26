@@ -82,5 +82,6 @@
   "delivery_details": "Pridėkite vardą, telefono numerį ir adresą bei patikrinkite pašto kodą.",
   "delivery_no_time": "Šiame renginyje nebeliko laisvo pristatymo laiko. Pasirinkite laiką.",
   "delivery_outside_address": "Šis adresas yra už jūsų pristatymo zonos. Pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
-  "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą."
+  "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
+  "loyalty_reward_unavailable": "Šios lojalumo dovanos negalima panaudoti šiam užsakymui. Pašalinkite nemokamą patiekalą ir bandykite dar kartą."
 }

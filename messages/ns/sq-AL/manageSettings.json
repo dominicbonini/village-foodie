@@ -293,7 +293,7 @@
   "loyalty": {
     "title": "Karta e besnikërisë",
     "badge": "Pro dhe Pa limit",
-    "subtitle": "Një vulë për çdo vizitë. Klientët i mbledhin me email-in e tyre.",
+    "subtitle": "Një vulë për çdo vizitë. Klientët i mbledhin me email-in ose numrin e tyre të telefonit.",
     "switchLabel": "Aktivizo ose çaktivizo kartën e besnikërisë",
     "locked": "E disponueshme në paketat Pro dhe Pa limit",
     "stampsLabel": "Vula për një shpërblim",

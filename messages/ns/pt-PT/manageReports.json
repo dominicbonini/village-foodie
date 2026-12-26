@@ -328,7 +328,8 @@
       "paused": "Em pausa — escolha novamente uma conta",
       "nothing": "Nada a enviar",
       "notTrading": "Não abriu",
-      "waiting": "A aguardar — feche {event} para concluir este dia"
+      "waiting": "A aguardar — feche {event} para concluir este dia",
+      "sending": "Envio em breve"
     }
   }
 }

@@ -180,20 +180,26 @@
       "progressOther": "{n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}} · jeszcze {left} · Nagroda: {reward}",
       "perVisit": "1 pieczątka za wizytę",
       "ready": "Twoja nagroda czeka: {reward}",
-      "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem. Nie potrzebujesz konta.",
+      "linked": "Twoja karta lojalnościowa jest powiązana z twoim e-mailem lub numerem telefonu. Nie potrzebujesz konta.",
       "boxTitle": "Masz nagrodę: {reward}",
       "boxFrom": "Z twojej karty lojalnościowej food trucka {truck}",
       "useIt": "Wykorzystaj",
       "soldOut": "Pozycja {dish} jest wyprzedana. Twoja nagroda czeka na następny raz.",
       "promoClash": "Nagród nie można łączyć z kodem promocyjnym.",
-      "rewardLine": "{reward} (nagroda z karty lojalnościowej)",
+      "rewardLine": "{dish} (nagroda z karty lojalnościowej)",
       "chooseDish": "Wybierz dowolne danie do {price}",
       "stampAlt": "Pieczątka",
       "stampEmptyAlt": "Brakująca pieczątka",
       "remove": "Usuń",
       "addApple": "Dodaj do Apple Wallet",
-      "addGoogle": "Dodaj do Google Wallet"
-    }
+      "addGoogle": "Dodaj do Google Wallet",
+      "readyRow": "🎁 Nagroda gotowa: {reward}",
+      "added": "✓ Dodano: {reward}",
+      "undo": "Cofnij",
+      "free": "Gratis",
+      "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}"
+    },
+    "emailNoteLoyalty": "do potwierdzenia i karty lojalnościowej"
   },
   "plansPdf": {
     "title": "Plany i funkcje",
@@ -346,7 +352,8 @@
       "qrCode": "Kod QR",
       "copied": "Skopiowano",
       "orderLink": "Link do zamówień",
-      "kitchenScreen": "Ekran kuchenny"
+      "kitchenScreen": "Ekran kuchenny",
+      "loyalty": "Program lojalnościowy"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Zamówienia} one {Zamówienia ({count})} few {Zamówienia ({count})} many {Zamówienia ({count})} other {Zamówienia ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Zapisz zmiany",
       "specialInstructions": "Uwagi do zamówienia",
       "instructionsPlaceholder": "np. bez cebuli",
-      "addToOrder": "Dodaj do zamówienia"
+      "addToOrder": "Dodaj do zamówienia",
+      "removeReward": "Usunąć {dish} gratis? Klient odzyska swoją nagrodę.",
+      "removeRewardYes": "Usuń",
+      "keep": "Zachowaj"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "bardzo różny od pozostałych targów",
       "weatherTitle": "Pogoda",
       "loadError": "Nie udało się tego wczytać. Spróbuj ponownie później."
+    },
+    "loyalty": {
+      "title": "Program lojalnościowy",
+      "close": "Zamknij",
+      "search": "Szukaj po imieniu, e-mailu lub telefonie",
+      "today": "Dziś",
+      "ready": "Nagroda gotowa",
+      "all": "Wszyscy",
+      "footer": "Nie możesz kogoś znaleźć? Wpisz pełny e-mail lub numer telefonu.",
+      "progress": "{n} z {target}",
+      "readyBadge": "Nagroda gotowa",
+      "noneToday": "Dziś nie było jeszcze klientów z kartą lojalnościową.",
+      "noneReady": "Brak gotowych nagród.",
+      "noneAll": "Brak klientów z kartą lojalnościową.",
+      "noMatch": "Nikogo nie znaleziono.",
+      "more": "Pokazujemy 200 najnowszych. Wyszukaj, aby znaleźć innych.",
+      "loading": "Wczytujemy…",
+      "failed": "Nie udało się wczytać. Spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "back": "‹ Wszyscy klienci",
+      "meta": "{contact} · {n, plural, one {# zamówienie} few {# zamówienia} many {# zamówień} other {# zamówienia}}",
+      "onCard": "{n} z {target} na tej karcie",
+      "rewardReady": "{reward} · gotowa · ważna do {date}",
+      "rewardReadyNoDate": "{reward} · gotowa",
+      "useNow": "Wykorzystaj nagrodę teraz",
+      "addStamp": "+ Dodaj pieczątkę",
+      "removeStamp": "− Usuń pieczątkę",
+      "confirmUse": "Wykorzystać teraz: {reward}?",
+      "confirmAdd": "Dodać pieczątkę do tej karty?",
+      "confirmRemove": "Usunąć pieczątkę z tej karty?",
+      "yes": "Tak",
+      "cancel": "Anuluj",
+      "actionFailed": "Nie udało się. Spróbuj ponownie.",
+      "history": "Historia",
+      "noHistory": "Brak historii.",
+      "hStamp": "Pieczątka · zamówienie #{order} · {market}",
+      "hStampNoMarket": "Pieczątka · zamówienie #{order}",
+      "hStampCancelled": "Pieczątka cofnięta · zamówienie #{order} anulowano",
+      "hStampRefunded": "Pieczątka cofnięta · zwrot za zamówienie #{order}",
+      "hEarned": "Nagroda zdobyta · {reward}",
+      "hUsedOrder": "Nagroda wykorzystana · {reward} · zamówienie #{order}",
+      "hUsedBy": "Nagroda wykorzystana · {reward} · {name}",
+      "hAdded": "Pieczątka dodana · {name}",
+      "hRemoved": "Pieczątka usunięta · {name}",
+      "hPhoneOther": "Ten numer telefonu jest też na innej karcie",
+      "dashboardActor": "Panel",
+      "lineNew": "✓ Nowa karta lojalnościowa · pierwsza pieczątka przy odbiorze",
+      "lineFound": "✓ Znaleziono kartę lojalnościową · {n} z {target} · pieczątka przy odbiorze",
+      "lineReady": "✓ Znaleziono kartę lojalnościową · 🎁 nagroda gotowa: {reward}",
+      "lineAdded": "✓ Dodano: {reward}",
+      "lineAlready": "✓ Znaleziono kartę lojalnościową · pieczątka za tę wizytę już przyznana",
+      "useIt": "Wykorzystaj",
+      "undo": "Cofnij",
+      "openCustomer": "Otwórz kartę lojalnościową tego klienta"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Twoje zamówienie #{id} zostało zmienione"
     },
     "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia.",
-    "loyaltyLine": "{reward} (nagroda z karty lojalnościowej)"
+    "loyaltyLine": "{dish} (nagroda z karty lojalnościowej)"
   },
   "eventCard": {
     "live": "Na żywo",
@@ -1111,7 +1175,8 @@
     "delivery_details": "Dodaj imię, numer telefonu i adres oraz sprawdź kod pocztowy.",
     "delivery_no_time": "Na tym wydarzeniu nie ma już wolnych godzin dostawy. Wybierz godzinę.",
     "delivery_outside_address": "Ten adres jest poza twoim obszarem dostaw. Zaznacz „Dowieź mimo to”, aby przyjąć zamówienie.",
-    "delivery_address_not_found": "Nie znaleziono adresu. Sprawdź go lub zaznacz „Dowieź mimo to”, aby przyjąć zamówienie."
+    "delivery_address_not_found": "Nie znaleziono adresu. Sprawdź go lub zaznacz „Dowieź mimo to”, aby przyjąć zamówienie.",
+    "loyalty_reward_unavailable": "Tej nagrody lojalnościowej nie można wykorzystać w tym zamówieniu. Usuń darmowe danie i spróbuj ponownie."
   },
   "kitchenModals": {
     "close": "Zamknij",
@@ -1691,7 +1756,8 @@
     "privacy": "Polityka prywatności",
     "terms": "Regulamin",
     "signOut": "Wyloguj się",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "loyalty": "Program lojalnościowy"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Pozycja niedostępna} not_collected {Zamówienie nieodebrane} wrong_or_missing_item {Błędna lub brakująca pozycja} quality_issue {Problem z jakością} duplicate_payment {Podwójna płatność} customer_cancelled {Anulowane przez klienta} other {Inne}}",
@@ -4392,7 +4458,7 @@
     "loyalty": {
       "title": "Karta lojalnościowa",
       "badge": "Pro i Bez limitu",
-      "subtitle": "Jedna pieczątka za wizytę. Klienci zbierają je na swój e-mail.",
+      "subtitle": "Jedna pieczątka za wizytę. Klienci zbierają je na swój e-mail lub numer telefonu.",
       "switchLabel": "Włącz lub wyłącz kartę lojalnościową",
       "locked": "Dostępne w planach Pro i Bez limitu",
       "stampsLabel": "Liczba pieczątek do nagrody",
@@ -4825,7 +4891,8 @@
         "paused": "Wstrzymane — wybierz konto ponownie",
         "nothing": "Nic do wysłania",
         "notTrading": "Nieczynne",
-        "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień"
+        "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień",
+        "sending": "Wyślemy wkrótce"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Ekran dla klientów"
       },
       "loyalty_stamp_cards": {
-        "name": "Cyfrowe karty lojalnościowe z pieczątkami"
+        "name": "Cyfrowe karty lojalnościowe"
       },
       "delivery": {
         "name": "Zamówienia z dostawą"
@@ -6974,7 +7041,7 @@
       "whatsapp_auto_replies": "Automatyczne odpowiedzi na pytania o menu i harmonogram zadawane na WhatsAppie.",
       "messenger_instagram_replies": "To samo co automatyczne odpowiedzi WhatsApp, dla pytań z Messengera i Instagrama.",
       "sms_order_alerts": "Automatycznie wysyłaj klientom SMS, gdy ich zamówienie jest gotowe.",
-      "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami z pieczątkami — zbieranymi i realizowanymi automatycznie.",
+      "loyalty_stamp_cards": "Nagradzaj stałych klientów cyfrowymi kartami lojalnościowymi — pieczątki zbierane i nagrody realizowane automatycznie.",
       "delivery": "Dowoź zamówienia klientom w okolicy. Ty wybierasz zasięg, opłatę za dostawę i minimalne zamówienie."
     },
     "metaTitle": "Porównanie planów i funkcji — HatchGrab {country}"

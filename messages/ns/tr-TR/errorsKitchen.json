@@ -82,5 +82,6 @@
   "delivery_details": "Adı, telefon numarasını ve adresi ekleyin, posta kodunu kontrol edin.",
   "delivery_no_time": "Bu etkinlikte boş teslimat saati kalmadı. Bir saat seçin.",
   "delivery_outside_address": "Bu adres teslimat bölgenizin dışında. Siparişi almak için “Yine de teslim et” seçeneğini işaretleyin.",
-  "delivery_address_not_found": "Adres bulunamadı. Kontrol edin veya siparişi almak için “Yine de teslim et” seçeneğini işaretleyin."
+  "delivery_address_not_found": "Adres bulunamadı. Kontrol edin veya siparişi almak için “Yine de teslim et” seçeneğini işaretleyin.",
+  "loyalty_reward_unavailable": "Bu sadakat ödülü bu siparişte kullanılamaz. Ücretsiz ürünü kaldırıp tekrar deneyin."
 }

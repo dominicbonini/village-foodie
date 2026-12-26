@@ -45,6 +45,9 @@ import { computeOrderCharges, rulesFromCheckout } from '@/lib/order-charges'
 import { lineTax, taxBookFrom, bookHasOwnRates } from '@/lib/order-tax'   // france-vat-1
 import { WALK_UP_NAME } from '@/lib/walk-up'
 import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
+import { contactOf } from '@/lib/loyalty/contact'   // loyalty-3
+import '@/lib/i18n/catalog/dashboard'
+import '@/lib/i18n/catalog/orderCard'
 import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/addOrder'
 import '@/lib/i18n/catalog/deals'
@@ -125,6 +128,12 @@ type EventRecord = {
 /** "Village Hall - Wickhambrook", but skip town if already in venue name */
 
 // ─── props ────────────────────────────────────────────────────────────────────
+
+// loyalty-3: the loyalty line's answer (lib/loyalty/panel.ts addOrderLookup)
+type LoyaltyLookup =
+  | { state: 'new' }
+  | { state: 'found'; cardId: string; stamps: number; target: number; alreadyThisVisit: boolean
+      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; dish: string | null; dishVisible: boolean } | null }
 
 interface AddOrderPanelProps {
   truck: TruckData
@@ -213,6 +222,8 @@ interface AddOrderPanelProps {
   /** The VAN's buzzer rack size, resolved server-side (lib/buzzer.ts). Null ⇒ this van has no buzzers
    *  and every buzzer affordance in this panel is absent — the confirm bar is byte-identical to before. */
   buzzerCount?: number | null
+  /** loyalty-3: opens the dashboard's Loyalty panel (for one customer when given). Absent = loyalty not available → no loyalty line. */
+  onOpenLoyalty?: (target: { cardId?: string; email?: string; phone?: string } | null) => void
   /** RESOLVED per-event prompt (event override ?? van-has-buzzers). Gates ONLY the after-order prompt;
    *  the during-entry button is gated on buzzerCount alone, because assigning by hand is always valid. */
   buzzerPromptEnabled?: boolean
@@ -390,12 +401,15 @@ export function AddOrderPanel({
   isActive = true,
   isDemo = false, onLockedEventAction,
   buzzerCount = null, buzzerPromptEnabled = false, onSaveBuzzer, vanTakesCash = null,
+  onOpenLoyalty,
 }: AddOrderPanelProps) {
   // 🔴 THE TRUCK'S CURRENCY — this order does not exist yet (/api/dashboard's truck.money). The panel
   // provides it to its leaves (the basket lines, the price editor, the deals modal) as well.
   const amount = (major: number) => formatMajorOrBare(major, truck.money, 'add order')
   const t = useT('addOrder')
   const tDeals = useT('deals')   // deals-1: a deal pick's count
+  const tDash = useT('dashboard')   // loyalty-3: the loyalty line's words
+  const tCard = useT('orderCard')   // loyalty-3: the LOYALTY badge on the free dish
   const tRequired = useT('manageExtras')   // delivery-7: "Required" under a missing delivery box
   const appLocale = useAppLocale()   // languages-1: the modifier rule hints in the truck's language
   // languages-1: the fit suffix and the "Can't be ready" popup in the truck's language — the engine modules stay import-free and
@@ -412,6 +426,12 @@ export function AddOrderPanel({
   const [manualEmail, setManualEmail] = useState('')
   const [manualPhone, setManualPhone] = useState('')
   const [manualNotes, setManualNotes] = useState('')
+  // ── loyalty-3: THE LOYALTY LINE under the email and phone fields (only inside the open "Email / phone / notes" section) ──────────
+  // Looked up as soon as a valid email OR phone number is typed (debounced; dashboard action loyalty_lookup — never creates anything).
+  // "Use it" adds the reward dish at 0 with the LOYALTY badge (or makes one already in the basket free); the server re-decides the
+  // reward from the customer's own card when the order is placed (app/api/dashboard/action 'manual').
+  const [loyaltyAnswer, setLoyaltyAnswer] = useState<LoyaltyLookup | null>(null)
+  const [loyaltyUsed, setLoyaltyUsed] = useState<{ rewardId: string; dish: string; label: string; converted: BasketItem | null } | null>(null)
   const [manualSlot, setManualSlot] = useState('')
   // Operator Add Order: which top-level category tab is selected (null ⇒ default to the first).
   const [activeMenuCat, setActiveMenuCat] = useState<string | null>(null)
@@ -1489,6 +1509,81 @@ export function AddOrderPanel({
     })
   }
 
+  // ── loyalty-3: the loyalty line's lookup and its "Use it" / "Undo" ─────────────────────────────────────────────────────────
+  const loyaltyAvailable = !!onOpenLoyalty && !!truck.loyalty_panel?.on && !isDemo
+  const loyaltyContact = useMemo(() => contactOf(manualEmail, manualPhone, truck.phone?.phoneCountry ?? truck.country ?? 'GB'),
+    [manualEmail, manualPhone, truck.phone?.phoneCountry, truck.country])
+  const loyaltyKey = loyaltyAvailable && (loyaltyContact.email || loyaltyContact.phone) ? `${loyaltyContact.email ?? ''}|${loyaltyContact.phone ?? ''}|${manualEvent?.id ?? ''}` : ''
+  useEffect(() => {
+    if (!loyaltyKey) { const clear = setTimeout(() => setLoyaltyAnswer(null), 0); return () => clearTimeout(clear) }
+    let live = true
+    const timer = setTimeout(() => {
+      staffFetch('/api/dashboard/action', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, pin, action: 'loyalty_lookup', email: loyaltyContact.email, phone: loyaltyContact.phone ? manualPhone : null, eventId: manualEvent?.id ?? null }) })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => { if (live) setLoyaltyAnswer(d?.enabled ? (d.answer ?? null) : null) })
+        .catch(() => { if (live) setLoyaltyAnswer(null) })
+    }, 450)
+    return () => { live = false; clearTimeout(timer) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key carries the contact and the event
+  }, [loyaltyKey])
+  const undoLoyalty = () => {
+    const used = loyaltyUsed
+    if (!used) return
+    setManualItems(prev => {
+      const without = prev.filter(i => i.loyalty !== true)
+      if (!used.converted) return without
+      const back = used.converted
+      return without.some(i => i.cartKey === back.cartKey) ? without.map(i => i.cartKey === back.cartKey ? { ...i, quantity: i.quantity + 1 } : i) : [...without, back]
+    })
+    setLoyaltyUsed(null)
+  }
+  const useLoyalty = () => {
+    if (loyaltyAnswer?.state !== 'found' || !loyaltyAnswer.ready || loyaltyUsed) return
+    const r = loyaltyAnswer.ready
+    if (r.type !== 'free_item' || !r.dish || !r.dishVisible) return
+    const dish = r.dish
+    // already in the basket as a plain unit? that one becomes the free one
+    const plain = manualItems.find(i => i.loyalty !== true && i.name === dish && !(i.modifiers || []).length && !i.specialInstructions)
+    setManualItems(prev => {
+      const rest = plain ? prev.flatMap(i => i.cartKey !== plain.cartKey ? [i] : i.quantity > 1 ? [{ ...i, quantity: i.quantity - 1 }] : []) : prev
+      return [...rest.filter(i => i.loyalty !== true), { name: dish, quantity: 1, unit_price: 0, modifiers: [], cartKey: `loyalty:${dish}`, loyalty: true }]
+    })
+    setLoyaltyUsed({ rewardId: r.rewardId, dish, label: r.label, converted: plain ? { ...plain, quantity: 1 } : null })
+  }
+  // a different customer (or the card no longer has the reward) takes the free dish back off
+  useEffect(() => {
+    if (!loyaltyUsed) return
+    const stillReady = loyaltyAnswer?.state === 'found' && loyaltyAnswer.ready?.rewardId === loyaltyUsed.rewardId
+    if (!stillReady && loyaltyAnswer !== null) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
+    if (!loyaltyKey) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the answer or the contact changes
+  }, [loyaltyAnswer, loyaltyKey])
+  const loyaltyLine = (() => {
+    if (!loyaltyAvailable || !loyaltyAnswer) return null
+    const a = loyaltyAnswer
+    const canUse = a.state === 'found' && !!a.ready && a.ready.type === 'free_item' && !!a.ready.dish && a.ready.dishVisible
+    const text = a.state === 'new' ? tDash('loyalty.lineNew')
+      : loyaltyUsed ? tDash('loyalty.lineAdded', { reward: loyaltyUsed.label })
+      : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
+      : a.alreadyThisVisit ? tDash('loyalty.lineAlready')
+      : tDash('loyalty.lineFound', { n: a.stamps, target: a.target })
+    const open = a.state === 'found' ? () => onOpenLoyalty?.({ cardId: a.cardId }) : undefined
+    const state = a.state === 'new' ? 'new' : loyaltyUsed ? 'added' : a.ready ? 'ready' : a.alreadyThisVisit ? 'already' : 'found'
+    return (
+      <div className="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2" data-loyalty-line={state}>
+        <button type="button" onClick={open} disabled={!open} title={open ? tDash('loyalty.openCustomer') : undefined}
+          className="flex-1 min-w-0 text-left text-sm font-medium text-green-800 disabled:cursor-default" data-loyalty-line-open="">{text}</button>
+        {state === 'ready' && canUse && (
+          <button type="button" onClick={useLoyalty} className="shrink-0 rounded-lg bg-orange-600 px-3 py-1.5 text-sm font-semibold text-white" data-loyalty-line-use="">{tDash('loyalty.useIt')}</button>
+        )}
+        {state === 'added' && (
+          <button type="button" onClick={undoLoyalty} className="shrink-0 rounded-lg border border-green-300 bg-white px-3 py-1.5 text-sm font-semibold text-green-800" data-loyalty-line-undo="">{tDash('loyalty.undo')}</button>
+        )}
+      </div>
+    )
+  })()
+
   const adjustManualQty = (cartKey: string, delta: number) => {
     if (delta > 0) {
       const line = manualItems.find(i => (i.cartKey || i.name) === cartKey)
@@ -1562,6 +1657,7 @@ setItemModal({ item, modGroups, editCartKey })
     deliveryWindowAckRef.current = false   // delivery-1b
     setManualName(''); setManualEmail(''); setManualPhone(''); setManualNotes('')
     setManualSlot(''); setManualItems([]); setAppliedDeals([])
+    setLoyaltyUsed(null); setLoyaltyAnswer(null)   // loyalty-3
     setActiveDealBundle(null)
     // The buzzer choice is per-order, exactly like the payment choice below it. Nothing carries over —
     // the next order starts with no buzzer and either gets one during entry or via the prompt.
@@ -1808,6 +1904,8 @@ setItemModal({ item, modGroups, editCartKey })
         customerName: manualName,
         customerPhone: manualPhone || null,
         customerEmail: manualEmail || null,
+        // loyalty-3: "use this customer's reward" — an intent; the server decides the reward from the card for this email / phone
+        ...(loyaltyUsed && manualItems.some(i => i.loyalty === true) ? { loyaltyReward: { use: true, dish: loyaltyUsed.dish } } : {}),
         slot: effectiveSlot,
         items: manualItems,
         deals: appliedDeals.map(d => ({
@@ -2169,8 +2267,12 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     backgroundSize: '1.1rem',
   }
 
+  // loyalty-3: from a 400px-wide panel the name and the time share ONE row (name flexible, time 170px) — the wrappers below turn into
+  // `display: contents` there, so the select, the buzzer and the ready line become cells of submitFields' name/time grid; under 400px
+  // everything stacks exactly as before. The buzzer (when the van has them) takes its own row under the pair, so nothing gets taller.
+  const NT_SELECT = ` @min-[400px]:col-start-2 @min-[400px]:row-start-1`
   const pickupSlotSelector = (
-    <div>
+    <div className="@min-[400px]:contents">
       {/* ── TIME + BUZZER SHARE ONE ROW ───────────────────────────────────────────────────────────
           items-stretch, so both controls are exactly the height of the taller one — the buzzer button
           can never end up a shorter target than the select it sits beside.
@@ -2180,7 +2282,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           WIDTHS: the select is flex-1 min-w-0 (takes everything left over and is allowed to shrink);
           the button is shrink-0 (keeps its natural ~110px and never compresses). The select therefore
           gives up width, never the touch target. */}
-      <div className="flex items-stretch gap-2">
+      <div className="flex items-stretch gap-2 @min-[400px]:contents">
       {manualSlots.length > 0 ? (
         <select
           value={manualSlot}
@@ -2189,7 +2291,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           // through the throttled refresher. Synchronous and fire-and-forget: it never delays the open.
           onPointerDown={() => { capacityRefresher.request('dropdown-open') }}
           onFocus={() => { capacityRefresher.request('dropdown-focus') }}
-          className={SLOT_SELECT_CLASS}
+          className={SLOT_SELECT_CLASS + NT_SELECT}
           style={SLOT_SELECT_STYLE}
         >
           {/* Show the concrete earliest-fitting time ONLY once the basket has items — empty-basket
@@ -2235,7 +2337,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         <select
           value={manualSlot}
           onChange={e => setManualSlot(e.target.value)}
-          className={SLOT_SELECT_CLASS}
+          className={SLOT_SELECT_CLASS + NT_SELECT}
           style={SLOT_SELECT_STYLE}
         >
           <option value="">{`⚡ ${t('asap')}`}</option>
@@ -2269,7 +2371,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         <button
           type="button"
           onClick={() => setShowBuzzerPicker(true)}
-          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors ${
+          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors @min-[400px]:col-span-2 @min-[400px]:row-start-2 @min-[400px]:justify-self-start ${
             manualBuzzer != null
               ? 'bg-white text-slate-900 border-slate-300'
               : 'bg-white text-slate-400 border-slate-200 hover:text-slate-600 hover:border-slate-300'
@@ -2285,7 +2387,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
       {!manualSlot && asapNoFit ? (
         // Engine found NO genuinely-fitting slot all day (truly over capacity). Tell the truth — do
         // NOT show a basket-blind "around 16:40". The operator can still pick a specific slot + override.
-        <p className="text-xs text-red-600 font-semibold mt-1.5">⚠ {t('noSlotFits')}</p>
+        <p className="text-xs text-red-600 font-semibold mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5">⚠ {t('noSlotFits')}</p>
       ) : !manualSlot && readyTime && (() => {
         const isFutureDay = manualEvent && manualEvent.event_date > getLocalDateInTz(eventTz)
         const dateLabel = isFutureDay
@@ -2301,7 +2403,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           ? t('waitMins', { n: m, count: String(m) })
           : t('waitHours', { n: hrs, count: String(hrs) })
         return isFutureDay ? (
-          <div className="mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2">
+          <div className="mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2 @min-[400px]:col-span-2 @min-[400px]:-mt-1">
             <span className="text-teal-600 text-base">⚡</span>
             <div>
               <p className="text-sm font-black text-teal-800">{t('readyAround', { time: formatSlot(readyTime, panelTime) })}</p>
@@ -2309,7 +2411,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             </div>
           </div>
         ) : (
-          <p className="text-xs text-green-600 font-medium mt-1.5">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>
+          <p className="text-xs text-green-600 font-medium mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>
         )
       })()}
     </div>
@@ -2532,6 +2634,8 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
         {!isDeliveryMode && <input type="text" inputMode="tel" placeholder={t('phonePlaceholder')} value={manualPhone} {...noFill('phone')}
           onChange={e => setManualPhone(e.target.value)}
           className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />}
+        {/* loyalty-3: ONE full-width loyalty line directly under the email and phone fields (inside the open section only) */}
+        {loyaltyLine}
         <textarea placeholder={t('notesPlaceholder')} value={manualNotes} onChange={e => setManualNotes(e.target.value)} {...noFill('notes')}
           rows={2} className="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none" />
       </div>
@@ -2582,18 +2686,23 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
           <span>{amount(payTotal)}</span>
         </div>
       )}
-      {/* Pickup's name box, as before. A delivery takes the name in the details panel. */}
-      {!isDeliveryMode && (
-        <input
-          type="text"
-          placeholder={t('namePlaceholder')}
-          value={manualName}
-          onChange={e => setManualName(e.target.value)}
-          {...noFill('name')}
-          className="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
-        />
+      {/* Pickup's name box. A delivery takes the name in the details panel. loyalty-3: from a 400px-wide panel the name and the time
+          share one row (pickupSlotSelector above); narrower, they stack as before. */}
+      {isDeliveryMode ? slotSelector : (
+        <div className="@container" data-name-time="">
+          <div className="grid gap-3 @min-[400px]:grid-cols-[minmax(0,1fr)_170px] @min-[400px]:gap-x-2">
+            <input
+              type="text"
+              placeholder={t('namePlaceholder')}
+              value={manualName}
+              onChange={e => setManualName(e.target.value)}
+              {...noFill('name')}
+              className="w-full min-w-0 border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 @min-[400px]:col-start-1 @min-[400px]:row-start-1"
+            />
+            {pickupSlotSelector}
+          </div>
+        </div>
       )}
-      {slotSelector}
       {contactDetails}
     </>
   )
@@ -2806,6 +2915,20 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
               // Option shared-pool gate (D2): disable "+" if one more of this line's options would
               // exceed the basket-wide pool. Reuses the item "max" affordance.
               const optBlocked = optionAddBlocked((item.modifiers || []).map(m => m.name))
+              // loyalty-3: the free dish from a loyalty reward — LOYALTY badge, no +, no price change; − takes it off (= Undo)
+              if (item.loyalty === true) return (
+                <div key={rowKey} className="flex items-start gap-2 py-1" data-basket-loyalty="">
+                  <div className="flex items-center gap-1 shrink-0 mt-0.5">
+                    <button onClick={undoLoyalty} className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none">−</button>
+                    <span className="w-5 text-center font-black text-sm text-slate-900">1</span>
+                    <span className="w-6 h-6" aria-hidden />
+                  </div>
+                  <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-slate-900 min-w-0 break-words">{item.name} <span className="ml-1 align-middle text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span></span>
+                    <span className="shrink-0 text-sm font-bold text-slate-900">{amount(0)}</span>
+                  </div>
+                </div>
+              )
               return (
                 <div key={rowKey} className="flex items-start gap-2 py-1">
                   <div className="flex items-center gap-1 shrink-0 mt-0.5">
@@ -3071,6 +3194,18 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                     line (adjustManualQty); Edit opens the modal in EDIT mode with this line's cartKey. */}
                 {lines.map(line => {
                   const rowKey = line.cartKey || line.name
+                  // loyalty-3: the free dish — LOYALTY badge, no +, no price change; − takes it off (= Undo)
+                  if (line.loyalty === true) return (
+                    <div key={rowKey} className="flex items-center gap-2 py-1.5 pl-3 mt-1" data-basket-loyalty="">
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button onClick={undoLoyalty} className="w-7 h-7 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none active:scale-90">−</button>
+                        <span className="w-5 text-center font-black text-sm text-slate-900">1</span>
+                        <span className="w-7 h-7" aria-hidden />
+                      </div>
+                      <div className="flex-1 min-w-0"><span className="text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span></div>
+                      <span className="shrink-0 text-sm font-bold text-slate-900 tabular-nums">{amount(0)}</span>
+                    </div>
+                  )
                   const optBlocked = optionAddBlocked((line.modifiers || []).map(m => m.name))
                   const modLabel = (line.modifiers || []).map(m => `${m.name}${m.price > 0 ? ` +${amount(m.price)}` : ''}`).join(', ')
                   const note = line.specialInstructions

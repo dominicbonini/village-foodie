@@ -119,6 +119,7 @@
     "emailLabel": "Email",
     "emailNoteDemo": "not used in the demo",
     "emailNote": "confirmation sent here",
+    "emailNoteLoyalty": "for your confirmation and loyalty card",
     "emailPlaceholder": "e.g. sarah@email.com",
     "emailInvalid": "Please enter a valid email (e.g. sarah@email.com)",
     "phoneLabel": "Phone number",
@@ -172,7 +173,7 @@
     "kitchenHeading": "Allergens handled in this kitchen",
     "kitchenNote": "Each dish shows the allergens in its recipe. We can’t guarantee any dish is free from traces.",
     "loyalty": {
-      "cardTitle": "{truck} stamp card",
+      "cardTitle": "{truck} loyalty card",
       "willEarn": "You’ll earn 1 stamp when you collect this order.",
       "alreadyEarned": "You’ve already got a stamp for this visit.",
       "progressFree": "{n, plural, one {# stamp} other {# stamps}} · {left} more for a free {dish}",
@@ -180,19 +181,24 @@
       "progressOther": "{n, plural, one {# stamp} other {# stamps}} · {left} more · Reward: {reward}",
       "perVisit": "1 stamp per visit",
       "ready": "Your reward is ready: {reward}",
-      "linked": "Your stamp card is linked to your email. No account needed.",
+      "linked": "Your loyalty card is linked to your email or phone number. No account needed.",
       "boxTitle": "You have a reward: {reward}",
-      "boxFrom": "From your {truck} stamp card",
+      "boxFrom": "From your {truck} loyalty card",
       "useIt": "Use it",
       "soldOut": "{dish} is sold out. Your reward is saved for next time.",
       "promoClash": "Rewards can’t be used with a promo code.",
-      "rewardLine": "{reward} (stamp card reward)",
+      "rewardLine": "{dish} (loyalty reward)",
       "chooseDish": "Choose any dish up to {price}",
       "stampAlt": "Stamp",
       "stampEmptyAlt": "Stamp to go",
       "remove": "Remove",
       "addApple": "Add to Apple Wallet",
-      "addGoogle": "Add to Google Wallet"
+      "addGoogle": "Add to Google Wallet",
+      "readyRow": "🎁 {reward} is ready",
+      "added": "✓ {reward} added",
+      "undo": "Undo",
+      "free": "Free",
+      "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go"
     }
   },
   "plansPdf": {
@@ -346,7 +352,8 @@
       "qrCode": "QR code",
       "copied": "Copied",
       "orderLink": "Order link",
-      "kitchenScreen": "Kitchen screen"
+      "kitchenScreen": "Kitchen screen",
+      "loyalty": "Loyalty"
     },
     "tabs": {
       "orders": "{n, plural, =0 {Orders} other {Orders ({count})}}",
@@ -558,7 +565,10 @@
       "save": "Save changes",
       "specialInstructions": "Special instructions",
       "instructionsPlaceholder": "e.g. no onions",
-      "addToOrder": "Add to order"
+      "addToOrder": "Add to order",
+      "removeReward": "Remove the free {dish}? The customer gets their reward back.",
+      "removeRewardYes": "Remove",
+      "keep": "Keep"
     },
     "typePicker": {
       "standard": "Standard",
@@ -616,6 +626,60 @@
       "reasonOutlier": "very different from your other markets",
       "weatherTitle": "Weather",
       "loadError": "Couldn’t load this. Try again later."
+    },
+    "loyalty": {
+      "title": "Loyalty",
+      "close": "Close",
+      "search": "Search name, email or phone",
+      "today": "Today",
+      "ready": "Reward ready",
+      "all": "All",
+      "footer": "Can’t find someone? Type their full email or phone number.",
+      "progress": "{n} of {target}",
+      "readyBadge": "Reward ready",
+      "noneToday": "No loyalty customers today yet.",
+      "noneReady": "No rewards ready.",
+      "noneAll": "No loyalty customers yet.",
+      "noMatch": "No one found.",
+      "more": "Showing the newest 200. Search to find others.",
+      "loading": "Loading…",
+      "failed": "Couldn’t load. Try again.",
+      "retry": "Try again",
+      "back": "‹ All customers",
+      "meta": "{contact} · {n, plural, one {# order} other {# orders}}",
+      "onCard": "{n} of {target} on this card",
+      "rewardReady": "{reward} · ready · use by {date}",
+      "rewardReadyNoDate": "{reward} · ready",
+      "useNow": "Use reward now",
+      "addStamp": "+ Add stamp",
+      "removeStamp": "− Remove stamp",
+      "confirmUse": "Use {reward} now?",
+      "confirmAdd": "Add a stamp to this card?",
+      "confirmRemove": "Remove a stamp from this card?",
+      "yes": "Yes",
+      "cancel": "Cancel",
+      "actionFailed": "That didn’t work. Please try again.",
+      "history": "History",
+      "noHistory": "No history yet.",
+      "hStamp": "Stamp · order #{order} · {market}",
+      "hStampNoMarket": "Stamp · order #{order}",
+      "hStampCancelled": "Stamp taken back · order #{order} was cancelled",
+      "hStampRefunded": "Stamp taken back · order #{order} was refunded",
+      "hEarned": "Reward earned · {reward}",
+      "hUsedOrder": "Reward used · {reward} · order #{order}",
+      "hUsedBy": "Reward used · {reward} · by {name}",
+      "hAdded": "Stamp added · by {name}",
+      "hRemoved": "Stamp removed · by {name}",
+      "hPhoneOther": "Phone number also used on another card",
+      "dashboardActor": "Dashboard",
+      "lineNew": "✓ New loyalty card · first stamp when collected",
+      "lineFound": "✓ Loyalty card found · {n} of {target} · stamp added when collected",
+      "lineReady": "✓ Loyalty card found · 🎁 {reward} ready",
+      "lineAdded": "✓ {reward} added",
+      "lineAlready": "✓ Loyalty card found · already got a stamp for this visit",
+      "useIt": "Use it",
+      "undo": "Undo",
+      "openCustomer": "Open this customer’s loyalty card"
     }
   },
   "soldOut": {
@@ -1008,7 +1072,7 @@
       "subjectSlotMoved": "Your order #{id} has been updated"
     },
     "offlineRejectReason": "The van lost its internet connection, so this order could not be confirmed.",
-    "loyaltyLine": "{reward} (stamp card reward)"
+    "loyaltyLine": "{dish} (loyalty reward)"
   },
   "eventCard": {
     "live": "Live",
@@ -1111,7 +1175,8 @@
     "delivery_no_time": "No delivery time is left at this event. Choose a time.",
     "deal_pick_invalid": "Some {deal} choices aren’t available. Choose again.",
     "delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to take the order.",
-    "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order."
+    "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order.",
+    "loyalty_reward_unavailable": "This loyalty reward can’t be used on this order. Remove the free dish and try again."
   },
   "kitchenModals": {
     "close": "Close",
@@ -1691,7 +1756,8 @@
     "privacy": "Privacy policy",
     "terms": "Terms",
     "signOut": "Log out",
-    "close": "Close"
+    "close": "Close",
+    "loyalty": "Loyalty"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item unavailable} not_collected {Order not collected} wrong_or_missing_item {Wrong or missing item} quality_issue {Quality issue} duplicate_payment {Duplicate payment} customer_cancelled {Customer cancelled} other {Other}}",
@@ -4390,10 +4456,10 @@
       "saveFailed": "Couldn’t save. Please try again."
     },
     "loyalty": {
-      "title": "Stamp card",
+      "title": "Loyalty card",
       "badge": "Pro and Unlimited",
-      "subtitle": "One stamp per visit. Customers collect them with their email.",
-      "switchLabel": "Stamp card on or off",
+      "subtitle": "One stamp per visit. Customers collect them with their email or phone number.",
+      "switchLabel": "Loyalty card on or off",
       "locked": "Available on Pro and Unlimited",
       "stampsLabel": "Stamps for a reward",
       "stampsHelp": "If you change this, customers part-way through keep their current target.",
@@ -4430,15 +4496,15 @@
       "logoFallback": "Your logo doesn’t work well this small, so we’ve used an icon. You can change it.",
       "previewTitle": "What customers see",
       "previewNote": "Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.",
-      "needReward": "Choose a reward before switching the stamp card on.",
-      "saved": "Stamp card saved",
-      "previewCardTitle": "{truck} stamp card",
+      "needReward": "Choose a reward before switching the loyalty card on.",
+      "saved": "Loyalty card saved",
+      "previewCardTitle": "{truck} loyalty card",
       "previewFree": "{left} more for a free {dish}",
       "previewMoney": "{left} more for {amount} off",
       "previewOther": "{left} more · Reward: {reward}",
       "stampAlt": "Stamp",
       "stampEmptyAlt": "Stamp to go",
-      "saveFailed": "Couldn’t save the stamp card. Please try again."
+      "saveFailed": "Couldn’t save the loyalty card. Please try again."
     },
     "accounting": {
       "title": "Accounting",
@@ -4825,7 +4891,8 @@
         "paused": "Paused — pick an account again",
         "nothing": "Nothing to send",
         "notTrading": "Not trading",
-        "waiting": "Waiting — close {event} to finish this day"
+        "waiting": "Waiting — close {event} to finish this day",
+        "sending": "Sending soon"
       }
     }
   },
@@ -6637,7 +6704,7 @@
         "name": "Customer-facing display"
       },
       "loyalty_stamp_cards": {
-        "name": "Digital loyalty stamp cards"
+        "name": "Digital loyalty cards"
       },
       "delivery": {
         "name": "Delivery orders"
@@ -6805,7 +6872,7 @@
         "many": "no"
       },
       "loyalty": {
-        "name": "Stamp cards",
+        "name": "Loyalty cards",
         "many": "yes"
       }
     }
@@ -6947,7 +7014,7 @@
       "whatsapp_auto_replies": "Auto-reply to WhatsApp enquiries about your menu and schedule.",
       "messenger_instagram_replies": "Same as WhatsApp auto-replies, for Messenger and Instagram enquiries.",
       "sms_order_alerts": "Text customers automatically when their order’s ready.",
-      "loyalty_stamp_cards": "Reward repeat customers with digital stamp cards — collected and redeemed automatically.",
+      "loyalty_stamp_cards": "Reward repeat customers with digital loyalty cards — loyalty stamps collected and rewards redeemed automatically.",
       "delivery": "Deliver to customers nearby. You choose the distance, the delivery charge and the minimum order."
     },
     "metaTitle": "Plans & features compared — HatchGrab {country}"

@@ -25,7 +25,8 @@
       "soldOut": "{dish} se agotó. Guardamos tu premio para la próxima vez.",
       "chooseDish": "Elige cualquier platillo de hasta {price}",
       "addApple": "Agregar a Apple Wallet",
-      "addGoogle": "Agregar a Google Wallet"
+      "addGoogle": "Agregar a Google Wallet",
+      "added": "✓ Agregado: {reward}"
     }
   },
   "dashboard": {
@@ -78,6 +79,12 @@
       "noWeather": "El clima se agrega la tarde anterior.",
       "weatherTitle": "Clima",
       "loadError": "No se pudo cargar. Inténtalo más tarde."
+    },
+    "loyalty": {
+      "lineAdded": "✓ Agregado: {reward}",
+      "addStamp": "+ Agregar sello",
+      "confirmAdd": "¿Agregar un sello a esta tarjeta?",
+      "hAdded": "Sello agregado · por {name}"
     }
   },
   "phone": {
@@ -136,7 +143,8 @@
   },
   "errorsKitchen": {
     "refund_amount_invalid": "Ingresa un monto mayor que cero.",
-    "net_address_invalid": "Ingresa la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100."
+    "net_address_invalid": "Ingresa la dirección de la impresora como 192.168.1.50 o 192.168.1.50:9100.",
+    "loyalty_reward_unavailable": "Este premio de fidelidad no se puede usar en este pedido. Quita el platillo gratis y vuelve a intentarlo."
   },
   "kitchenModals": {
     "eventCancel": {
@@ -591,7 +599,7 @@
       "pickDish": "Elige un platillo",
       "stampsHelp": "Si lo cambias, los clientes que ya empezaron mantienen su objetivo actual.",
       "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Puedes cambiarlo.",
-      "saveFailed": "No se pudo guardar la tarjeta de sellos. Inténtalo de nuevo.",
+      "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
       "icon": {
         "cake": "Pastel"
       }
