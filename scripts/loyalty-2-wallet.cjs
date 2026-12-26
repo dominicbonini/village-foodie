@@ -62,6 +62,7 @@ function fakeDb(seed) {
     const out = list => { const c = list.map(r => ({ ...r })); return single === 'maybe' ? { data: c[0] ?? null, error: null } : single === 'one' ? (c.length === 1 ? { data: c[0], error: null } : { data: null, error: { message: 'not one' } }) : { data: c, error: null } }
     function run() {
       calls.push({ table, op })
+      if (table === 'loyalty_card_keys') require('./_loyalty-3-rpc.cjs').backfill(T)   // ⚠️ RE-PINNED (loyalty-3): cards are found by key
       const rows = (T[table] ??= [])
       if (op === 'insert') {
         const made = payload.map(r => ({ id: uuid(++n), created_at: iso(NOW), updated_at: iso(NOW), revoked_at: null, pushed_hash: null, pushed_at: null, ...r }))
@@ -73,7 +74,7 @@ function fakeDb(seed) {
       if (op === 'update') { hit.forEach(r => Object.assign(r, payload)); return out(hit) }
       if (op === 'delete') {
         T[table] = rows.filter(r => !hit.includes(r))
-        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_passes = T.loyalty_passes.filter(p => !gone.has(p.card_id)) }
+        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_passes = T.loyalty_passes.filter(p => !gone.has(p.card_id)); require('./_loyalty-3-rpc.cjs').cascade(T, [...gone]) }
         if (table === 'loyalty_passes' || table === 'loyalty_cards') { const live = new Set(T.loyalty_passes.map(p => p.id)); T.loyalty_pass_devices = T.loyalty_pass_devices.filter(d => live.has(d.pass_id)) }
         return out([])
       }
@@ -92,6 +93,9 @@ function fakeDb(seed) {
       return c.id
     },
   }
+  // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): passes are made through 20261191's loyalty_card_for_pass_2 (by the email key) — mirrored in
+  // scripts/_loyalty-3-rpc.cjs with the other three
+  require('./_loyalty-3-rpc.cjs').add(RPC, T, () => uuid(++n), () => null, () => false)
   async function rpc(fn, args) { calls.push({ table: `rpc:${fn}`, op: 'rpc' }); try { return { data: RPC[fn](args), error: null } } catch (e) { return { data: null, error: { message: e.message } } } }
   return { from, rpc, T, calls }
 }
@@ -298,7 +302,8 @@ globalThis.fetch = async (input, init = {}) => {
     t('earned stamp: a white circle with a black mark in it', edge0.every(v => v > 240) && centre0.every(v => v < 60), { edge0, centre0 })
     t('a stamp to go: the card colour inside a dashed ring (not white)', !inside7.every(v => v > 200), inside7)
     const s3 = await W.stripPng({ colour: '#334155', target: 20, filled: 5, mark: { kind: 'icon', icon: 'star' }, scale: 2 })
-    t('20 stamps: two rows of 10 that fit the strip', W.stripLayout(20, 2).cells.length === 20 && new Set(W.stripLayout(20, 2).cells.map(c => c.y)).size === 2 && W.stripLayout(20, 2).cells.every(c => c.x >= 0 && c.x + W.stripLayout(20, 2).d <= 750) && (await globalThis.__sharp(s3).metadata()).width === 750)
+    // ⚠️ RE-PINNED (loyalty-3 review fix 7a): rows of up to 5 for 10 / 15 / 20 — 20 is four rows of 5 (was two rows of 10)
+    t('20 stamps: four rows of 5 that fit the strip (loyalty-3 7a)', W.stripLayout(20, 2).cells.length === 20 && new Set(W.stripLayout(20, 2).cells.map(c => c.y)).size === 4 && W.stripLayout(20, 2).cells.every(c => c.y >= 0 && c.y + W.stripLayout(20, 2).d <= 246) && W.stripLayout(20, 2).cells.every(c => c.x >= 0 && c.x + W.stripLayout(20, 2).d <= 750) && (await globalThis.__sharp(s3).metadata()).width === 750)
     // a truck with a logo: logo.png, the logo mark on the stamps
     db.T.trucks[0].logo_storage_path = 'trucks/l2w/logo.png'
     const z3 = unzip(Buffer.from(await (await W.appleTap(req(`/api/wallet/apple?o=${ORDER}&t=${SLUG}`))).arrayBuffer()))

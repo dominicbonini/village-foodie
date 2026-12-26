@@ -125,7 +125,7 @@ head('2 · the same rows, the same words, the same gates')
     ]],
     ['marketing', [
       'Social media posts', 'WhatsApp auto-replies', 'Messenger & Instagram auto-replies', 'SMS order alerts',
-      'Digital loyalty stamp cards',
+      'Digital loyalty cards',   // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): the rename — was 'Digital loyalty stamp cards'
     ]],
   ]
   const actual = O.tableGroups({ catalog, plans: O.tableColumns(catalog, 'GB') }).map(g => [g.group, g.rows.map(r => nameOf(r.id))])

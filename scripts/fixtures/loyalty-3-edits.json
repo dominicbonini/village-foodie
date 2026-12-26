@@ -1,0 +1,672 @@
+{
+ "app/(app)/dashboard/[token]/page.tsx": [
+  [
+   "import '@/lib/i18n/catalog/delivery'\n// loyalty-3: the LOYALTY badge on a reward line in Edit\nimport '@/lib/i18n/catalog/orderCard'\nimport { forgetRetiredDemoFlags } from '@/lib/demo-board-build'   // demo-2: clears the retired welcome / baseline names\n",
+   "import '@/lib/i18n/catalog/delivery'\nimport { forgetRetiredDemoFlags } from '@/lib/demo-board-build'   // demo-2: clears the retired welcome / baseline names\n"
+  ],
+  [
+   "import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time\nimport { LoyaltyPanel, type LoyaltyTarget } from '@/components/dashboard/LoyaltyPanel'   // loyalty-3\nimport { loginHrefBackHere } from '@/lib/auth/login-href'   // dashboard-auth-2: \"Access denied\" → sign in, then back here\n",
+   "import { staffFetch } from '@/lib/native/staffFetch'   // dashboard-auth-2: staff calls carry the sign-in, read at send time\nimport { loginHrefBackHere } from '@/lib/auth/login-href'   // dashboard-auth-2: \"Access denied\" → sign in, then back here\n"
+  ],
+  [
+   "  const tDeals=useT('deals')   // deals-1\n  const tCard=useT('orderCard')   // loyalty-3: the LOYALTY badge on a reward line in Edit\n  const tKm=useT('kitchenModals')   // events-create-2: the create sheet's words live with the other event questions\n",
+   "  const tDeals=useT('deals')   // deals-1\n  const tKm=useT('kitchenModals')   // events-create-2: the create sheet's words live with the other event questions\n"
+  ],
+  [
+   "  const[editItems,setEditItems]=useState<BasketItem[]>([])\n  const[editRewardConfirm,setEditRewardConfirm]=useState(false)   // loyalty-3: \"Remove the free {dish}?\" asked once\n  // loyalty-3: the Loyalty panel (components/dashboard/LoyaltyPanel.tsx) — open, and for whom (null = the list)\n  const[loyaltyOpen,setLoyaltyOpen]=useState(false)\n  const[loyaltyTarget,setLoyaltyTarget]=useState<LoyaltyTarget>(null)\n  const openLoyalty=useCallback((tg:LoyaltyTarget)=>{setLoyaltyTarget(tg);setLoyaltyOpen(true)},[])\n  const loyaltyPanelOn=!!truck?.loyalty_panel?.on\n  const[editSlot,setEditSlot]=useState('')\n",
+   "  const[editItems,setEditItems]=useState<BasketItem[]>([])\n  const[editSlot,setEditSlot]=useState('')\n"
+  ],
+  [
+   "    setEditSlots([]); setEditCapacityInputs(null); setEditServerCatConfigs({}); fetchEditSlots(order)\n    setEditItems(order.items.map(i=>({...i,cartKey:(i as {loyalty?:boolean}).loyalty===true?`loyalty:${i.name}`:makeCartKey(i.name,i.modifiers||[],i.specialInstructions)})))   // loyalty-3: the reward line keeps its own key\n    setEditRewardConfirm(false)\n    setEditDeals((order.deals||[]).map(d=>({name:d.name,slots:d.slots,slotModifiers:d.slotModifiers||{},slotNotes:d.slotNotes||{},isNew:false})))\n",
+   "    setEditSlots([]); setEditCapacityInputs(null); setEditServerCatConfigs({}); fetchEditSlots(order)\n    setEditItems(order.items.map(i=>({...i,cartKey:makeCartKey(i.name,i.modifiers||[],i.specialInstructions)})))\n    setEditDeals((order.deals||[]).map(d=>({name:d.name,slots:d.slots,slotModifiers:d.slotModifiers||{},slotNotes:d.slotNotes||{},isNew:false})))\n"
+  ],
+  [
+   "          onOpenKDS={handleOpenKDS}\n          onOpenLoyalty={loyaltyPanelOn?()=>openLoyalty(null):undefined}\n        />\n",
+   "          onOpenKDS={handleOpenKDS}\n        />\n"
+  ],
+  [
+   "      </AppHeader>\n      )}\n      {loyaltyPanelOn&&!isDemo&&<LoyaltyPanel token={token} pin={pin} open={loyaltyOpen} target={loyaltyTarget} onClose={()=>setLoyaltyOpen(false)}\n        locale={truck?.time?.locale??'en-GB'} timeZone={truck?.time?.timeZone??'Europe/London'} />}\n\n      {/* Tabs — bg-slate-900 must match HEADER_BG in lib/brand.ts.\n",
+   "      </AppHeader>\n      )}\n\n      {/* Tabs — bg-slate-900 must match HEADER_BG in lib/brand.ts.\n"
+  ],
+  [
+   "              </button>\n              {/* loyalty-3: the Loyalty panel — from 1024px up (laptop, iPad landscape); below that it's in the ? menu, because at iPad\n                  portrait the row has no room for a fourth link (Step 0, docs/loyalty-3-report.md). Pro / Unlimited with loyalty on only. */}\n              {loyaltyPanelOn&&!isDemo&&<button onClick={()=>openLoyalty(null)} className=\"hidden lg:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\" data-loyalty-link=\"\">\n                {tDash('header.loyalty')}\n              </button>}\n              {!inWalk&&<button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n",
+   "              </button>\n              {!inWalk&&<button onClick={handleOpenKDS} className=\"flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap\">\n"
+  ],
+  [
+   "            buzzerCount={vanBuzzerCount}\n            onOpenLoyalty={loyaltyPanelOn&&!isDemo?openLoyalty:undefined}\n            onSaveBuzzer={async(orderKey,buzzerNumber)=>{await saveBuzzer(orderKey,buzzerNumber)}}\n",
+   "            buzzerCount={vanBuzzerCount}\n            onSaveBuzzer={async(orderKey,buzzerNumber)=>{await saveBuzzer(orderKey,buzzerNumber)}}\n"
+  ],
+  [
+   "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-wide\">{tDash('edit.order')}</p>\n                {editItems.map(item=>item.loyalty===true?(\n                  /* loyalty-3 (the loyalty-2 review): the reward line — LOYALTY badge, no price change, no +; − asks first and gives the\n                     customer their reward back when the edit is saved. */\n                  <div key={item.cartKey||item.name} data-edit-reward-line=\"\">\n                    <div className=\"flex items-center gap-2\">\n                      <span className=\"flex-1 min-w-0 text-sm font-bold text-slate-900 truncate\">{item.name} <span className=\"ml-1 align-middle text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5\">{tCard('loyaltyBadge')}</span></span>\n                      <div className=\"flex items-center gap-1\">\n                        <button onClick={()=>setEditRewardConfirm(true)} className=\"w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm\" data-edit-reward-remove=\"\">−</button>\n                        <span className=\"w-4 text-center font-black text-sm\">{item.quantity}</span>\n                        <span className=\"w-6 h-6\" aria-hidden />\n                      </div>\n                      <span className=\"text-slate-500 text-xs w-12 text-right\">{amountFor(editingOrder)(0)}</span>\n                    </div>\n                    {editRewardConfirm&&(\n                      <div className=\"mt-1.5 flex items-center gap-2 rounded-lg bg-white border border-slate-200 px-2 py-1.5\" data-edit-reward-confirm=\"\">\n                        <p className=\"flex-1 text-xs text-slate-700\">{tDash('edit.removeReward',{dish:item.name})}</p>\n                        <button onClick={()=>{setEditItems(prev=>prev.filter(i=>i.cartKey!==item.cartKey));setEditRewardConfirm(false)}} className=\"text-xs font-bold text-red-600 px-2 py-1\">{tDash('edit.removeRewardYes')}</button>\n                        <button onClick={()=>setEditRewardConfirm(false)} className=\"text-xs font-semibold text-slate-600 px-2 py-1\">{tDash('edit.keep')}</button>\n                      </div>\n                    )}\n                  </div>\n                ):(\n                  <div key={item.cartKey||item.name}>\n",
+   "                <p className=\"text-xs font-black text-slate-500 uppercase tracking-wide\">{tDash('edit.order')}</p>\n                {editItems.map(item=>(\n                  <div key={item.cartKey||item.name}>\n"
+  ]
+ ],
+ "app/(app)/trucks/[slug]/order/page.tsx": [
+  [
+   "import { OrderStampCard, type OrderLoyaltyView } from '@/components/loyalty/OrderStampCard'   // loyalty-2\nimport { loyaltyPhone } from '@/lib/loyalty/contact'   // loyalty-3\nimport '@/lib/i18n/catalog/order'\n",
+   "import { OrderStampCard, type OrderLoyaltyView } from '@/components/loyalty/OrderStampCard'   // loyalty-2\nimport '@/lib/i18n/catalog/order'\n"
+  ],
+  [
+   "  card_payments_ready?: boolean\n  /** loyalty-3: loyalty is on for this truck (plan + switches) — the email hint mentions the loyalty card. */\n  loyalty_on?: boolean\n  /** 🔴 Whether to OFFER Pay at Hatch, from /api/menu (Stage A2: the truck's plan and its override). Absent ⇒ offered, as\n",
+   "  card_payments_ready?: boolean\n  /** 🔴 Whether to OFFER Pay at Hatch, from /api/menu (Stage A2: the truck's plan and its override). Absent ⇒ offered, as\n"
+  ],
+  [
+   "  // loyalty-2: ask for a ready reward once the email is valid (and again if it changes) — a changed email drops a reward in use.\n  // loyalty-3: or the phone number — the card is found by whichever is typed (both are sent; the server tries the email first). The\n  // same rate-limited call either way.\n  useEffect(() => {\n",
+   "  // loyalty-2: ask for a ready reward once the email is valid (and again if it changes) — a changed email drops a reward in use.\n  useEffect(() => {\n"
+  ],
+  [
+   "    if (isDemo || !truck?.id || submitted) return\n    const address = isValidEmail(email.trim()) ? email.trim() : ''\n    const tel = loyaltyPhone(phone, pagePhone?.phoneCountry ?? 'GB') ? phone.trim() : ''\n    if (!address && !tel) { const clear = setTimeout(() => setLoyaltyOffer(null), 0); return () => clearTimeout(clear) }\n    if (!loyaltyRef.current) {\n",
+   "    if (isDemo || !truck?.id || submitted) return\n    const address = email.trim()\n    if (!isValidEmail(address)) { const clear = setTimeout(() => setLoyaltyOffer(null), 0); return () => clearTimeout(clear) }\n    if (!loyaltyRef.current) {\n"
+  ],
+  [
+   "      fetch('/api/orders/loyalty-reward', { method: 'POST', headers: { 'content-type': 'application/json' },\n        body: JSON.stringify({ truckId: truck.id, email: address || null, phone: tel || null, ref: loyaltyRef.current }) })\n        .then(r => r.ok ? r.json() : null)\n",
+   "      fetch('/api/orders/loyalty-reward', { method: 'POST', headers: { 'content-type': 'application/json' },\n        body: JSON.stringify({ truckId: truck.id, email: address, ref: loyaltyRef.current }) })\n        .then(r => r.ok ? r.json() : null)\n"
+  ],
+  [
+   "    return () => { live = false; clearTimeout(timer) }\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- pagePhone is the page's fixed copy\n  }, [email, phone, truck?.id, isDemo, submitted])\n  // loyalty-2: the in-memory confirmation asks the order's own link for its stamp card (nothing when loyalty is off or there's no email).\n",
+   "    return () => { live = false; clearTimeout(timer) }\n  }, [email, truck?.id, isDemo, submitted])\n  // loyalty-2: the in-memory confirmation asks the order's own link for its stamp card (nothing when loyalty is off or there's no email).\n"
+  ],
+  [
+   "  useEffect(() => {\n    if (!submittedOrderKey || isDemo || (!email.trim() && !phone.trim())) return   // loyalty-3: a phone number alone has a card too\n    let live = true\n",
+   "  useEffect(() => {\n    if (!submittedOrderKey || isDemo || !email.trim()) return\n    let live = true\n"
+  ],
+  [
+   "  }\n  // loyalty-3: ONE row under the email field — \"🎁 {reward} is ready\" with an orange \"Use it\"; once used, a green \"✓ {reward} added\"\n  // with \"Undo\". (The hidden-dish chooser and the refusal line from loyalty-2 stay, under the row, only when they apply.)\n  const loyaltyBox = () => {\n",
+   "  }\n  const loyaltyBox = () => {\n"
+  ],
+  [
+   "    return (\n      <div className=\"space-y-2\" data-loyalty-box=\"\">\n        {loyaltyOffer && (loyaltyUsed ? (\n          <div className=\"flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2\" data-loyalty-added=\"\">\n            <div className=\"min-w-0\">\n",
+   "    return (\n      <div className=\"mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 space-y-2\" data-loyalty-box=\"\">\n        {loyaltyOffer && (\n          <div className=\"flex items-start justify-between gap-3\">\n            <div className=\"min-w-0\">\n"
+  ],
+  [
+   "            <div className=\"min-w-0\">\n              <p className=\"text-sm font-semibold text-green-800\">{tOrder('loyalty.added', { reward: loyaltyOffer.label })}</p>\n              <p className=\"text-xs text-green-700/80\">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>\n            </div>\n            <button type=\"button\" onClick={removeLoyalty} className=\"shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-green-200 text-green-800\" data-loyalty-remove=\"\">{tOrder('loyalty.undo')}</button>\n          </div>\n        ) : (\n          <div className=\"flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2\" data-loyalty-ready=\"\">\n            <div className=\"min-w-0\">\n              <p className=\"text-sm font-semibold text-slate-900\">{tOrder('loyalty.readyRow', { reward: loyaltyOffer.label })}</p>\n              <p className=\"text-xs text-slate-600\">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>\n",
+   "            <div className=\"min-w-0\">\n              <p className=\"text-sm font-bold text-slate-900\">{tOrder('loyalty.boxTitle', { reward: loyaltyOffer.label })}</p>\n              <p className=\"text-xs text-slate-600\">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>\n"
+  ],
+  [
+   "            </div>\n            <button type=\"button\" onClick={() => applyLoyalty()} className=\"shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-orange-600 text-white\" data-loyalty-use=\"\">{tOrder('loyalty.useIt')}</button>\n          </div>\n",
+   "            </div>\n            {loyaltyUsed ? (\n              <button type=\"button\" onClick={removeLoyalty} className=\"shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700\" data-loyalty-remove=\"\">{tOrder('loyalty.remove')}</button>\n            ) : (\n              <button type=\"button\" onClick={() => applyLoyalty()} className=\"shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white\" data-loyalty-use=\"\">{tOrder('loyalty.useIt')}</button>\n            )}\n          </div>\n"
+  ],
+  [
+   "          </div>\n        ))}\n        {loyaltyPicking && !loyaltyUsed && (\n",
+   "          </div>\n        )}\n        {loyaltyPicking && !loyaltyUsed && (\n"
+  ],
+  [
+   "        <div className=\"flex justify-between text-xs\" data-loyalty-line=\"\">\n          <span className=\"text-slate-700\">{tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish })}</span>\n          <span className=\"text-green-700 font-medium\">{tOrder('loyalty.free')}</span>\n        </div>\n",
+   "        <div className=\"flex justify-between text-xs\" data-loyalty-line=\"\">\n          <span className=\"text-slate-700\">{tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish })}</span>\n          <span className=\"text-slate-700 font-medium\">{amount(0)}</span>\n        </div>\n"
+  ],
+  [
+   "        <div className=\"flex justify-between text-xs\">\n          <span className=\"text-green-600\">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { dish: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>\n          <span className=\"text-green-600 font-medium\">-{amount(discountAmt)}</span>\n",
+   "        <div className=\"flex justify-between text-xs\">\n          <span className=\"text-green-600\">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { reward: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>\n          <span className=\"text-green-600 font-medium\">-{amount(discountAmt)}</span>\n"
+  ],
+  [
+   "          key: `${it?.name ?? 'item'}-${i}`,\n          // loyalty-2/3: the free dish reads \"{dish} (loyalty reward)\" at 0.\n          name: it?.loyalty === true ? tOrder('loyalty.rewardLine', { dish: String(it?.name ?? '') }) : String(it?.name ?? ''),\n          quantity: Number(it?.quantity ?? 0),\n",
+   "          key: `${it?.name ?? 'item'}-${i}`,\n          // loyalty-2: the free dish reads \"{dish} (stamp card reward)\" at 0.\n          name: it?.loyalty === true ? tOrder('loyalty.rewardLine', { reward: String(it?.name ?? '') }) : String(it?.name ?? ''),\n          quantity: Number(it?.quantity ?? 0),\n"
+  ],
+  [
+   "      })),\n        // loyalty-2/3: the free dish, \"{dish} (loyalty reward)\" at 0.\n        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}\n      deals={appliedDeals.map(deal => {\n",
+   "      })),\n        // loyalty-2: the free dish, \"{dish} (stamp card reward)\" at 0.\n        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { reward: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}\n      deals={appliedDeals.map(deal => {\n"
+  ],
+  [
+   "            {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}\n            {!isDemo && <Fld label={tOrder('emailLabel')} required note={truck?.loyalty_on ? tOrder('emailNoteLoyalty') : tOrder('emailNote')}><input type=\"email\" value={email} onChange={e => setEmail(e.target.value)} autoComplete=\"email\" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className=\"text-red-500 text-xs mt-1\">{tOrder('emailInvalid')}</p>}</Fld>}\n            {/* loyalty-2/3: the loyalty reward — shown ONLY when a ready reward exists (found by the email or the phone number). */}\n            {!isDemo && (loyaltyOffer || loyaltyMsg) && loyaltyBox()}\n",
+   "            {/* demo-2: no email on a demo order — nothing is ever sent, so asking would be friction for nothing. */}\n            {!isDemo && <Fld label={tOrder('emailLabel')} required note={tOrder('emailNote')}><input type=\"email\" value={email} onChange={e => setEmail(e.target.value)} autoComplete=\"email\" placeholder={tOrder('emailPlaceholder')} className={`w-full border rounded-xl px-3 py-2.5 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 bg-white ${emailError ? 'border-red-300 focus:ring-red-400' : 'border-slate-200 focus:ring-orange-400'}`} />{emailError && <p className=\"text-red-500 text-xs mt-1\">{tOrder('emailInvalid')}</p>}</Fld>}\n            {/* loyalty-2: the stamp card reward — shown ONLY when this email has a ready reward. */}\n            {!isDemo && (loyaltyOffer || loyaltyMsg) && loyaltyBox()}\n"
+  ]
+ ],
+ "app/api/dashboard/action/route.ts": [
+  [
+   "// delivery-1\nimport { isLoyaltyCode, resolveCheckoutReward, finaliseRedemption, LOYALTY_LINE_FIELDS } from '@/lib/loyalty/checkout'   // loyalty-2 (+ loyalty-3: + Add order's reward)\nimport { loyaltyDashboardState, panelList, panelCustomer, panelOp, addOrderLookup } from '@/lib/loyalty/panel'   // loyalty-3\nimport { deliverySettingsOf, addressOf, addressOneLine, formatPostcode, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, editedDeliveryFeeOf, windowHasRoom, lastReadyMins, deliveryTimeFor, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'\n",
+   "// delivery-1\nimport { isLoyaltyCode } from '@/lib/loyalty/checkout'   // loyalty-2\nimport { deliverySettingsOf, addressOf, addressOneLine, formatPostcode, phoneDeliveryFeeFor, maxEditedDeliveryFeeMinor, editedDeliveryFeeOf, windowHasRoom, lastReadyMins, deliveryTimeFor, hhmmToMins, minsToHhmm, windowStartMins } from '@/lib/delivery/rules'\n"
+  ],
+  [
+   " *  throttled in the shadow log; an action not listed is group 2 (orders, payments, stock, service controls, settings). */\nconst DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places', 'delivery_check',\n  'loyalty_lookup', 'loyalty_panel_list', 'loyalty_panel_customer'])   // loyalty-3: the panel's and + Add order's reads\nconst DASHBOARD_GROUP1_ACTIONS = new Set(['refund', 'update_event', 'create_event_now'])\n",
+   " *  throttled in the shadow log; an action not listed is group 2 (orders, payments, stock, service controls, settings). */\nconst DASHBOARD_READ_ACTIONS = new Set(['get_item_overrides', 'get_stock', 'get_events', 'create_event_places', 'delivery_check'])\nconst DASHBOARD_GROUP1_ACTIONS = new Set(['refund', 'update_event', 'create_event_now'])\n"
+  ],
+  [
+   "        return NextResponse.json(await kErr('conflict', {}, { current_status: cur.status }), { status: 409 })\n      }\n    }\n\n    // ── loyalty-3: THE LOYALTY PANEL AND + ADD ORDER'S LOYALTY LINE (lib/loyalty/panel.ts) ─────────────────────────────────────\n    // Named actions behind the same token / PIN / member gate as every other. Each answers { ok: true, enabled: false } when the truck\n    // isn't on a plan with loyalty or loyalty is off — the screens then show nothing.\n    if (action === 'loyalty_lookup' || action === 'loyalty_panel_list' || action === 'loyalty_panel_customer' || action === 'loyalty_panel_op') {\n      try {\n        const state = await loyaltyDashboardState(supabase, req, truck)\n        if (!state) return NextResponse.json({ ok: true, enabled: false })\n        if (action === 'loyalty_lookup') return NextResponse.json({ ok: true, enabled: true, answer: await addOrderLookup(supabase, truck, state, { email: body.email, phone: body.phone, eventId: body.eventId }) })\n        if (action === 'loyalty_panel_list') return NextResponse.json({ ok: true, enabled: true, ...(await panelList(supabase, truck, state, { filter: body.filter, q: body.q })) })\n        if (action === 'loyalty_panel_customer') return NextResponse.json({ ok: true, enabled: true, customer: await panelCustomer(supabase, truck, state, { cardId: body.cardId, email: body.email, phone: body.phone }) })\n        const result = await panelOp(supabase, truck, { cardId: body.cardId, op: body.op, rewardId: body.rewardId, actor: actor?.actorLabel ?? null })\n        const customer = await panelCustomer(supabase, truck, state, { cardId: body.cardId })\n        return NextResponse.json({ ok: true, enabled: true, result, customer })\n      } catch (e) {\n        console.error('[dashboard/action] loyalty failed:', e instanceof Error ? e.message : e)\n        return NextResponse.json(await kErr('service_unavailable', {}, { retryable: true }), { status: 503 })\n      }\n",
+   "        return NextResponse.json(await kErr('conflict', {}, { current_status: cur.status }), { status: 409 })\n      }\n"
+  ],
+  [
+   "      // basket) instead of being read, subtracted and never written back.\n      // ── loyalty-3 (the loyalty-2 review, item 7d): A REWARD LINE IN AN EDIT. Its price can't be changed (it stays exactly as stored, at\n      // 0), an edit can't add one, and removing it gives the customer the reward back (as a full refund does) — loyalty_restore_reward\n      // after the save. It is taken out before pricing and put back after, so the price book never sees it.\n      const storedRewardLine = ((order.items || []) as Record<string, unknown>[]).find(l => l?.loyalty === true) ?? null\n      const sentItems = Array.isArray(items) ? (items as Record<string, unknown>[]) : null\n      const keepRewardLine = !!storedRewardLine && (sentItems === null || sentItems.some(l => l?.loyalty === true))\n      const rewardRemoved = !!storedRewardLine && !keepRewardLine\n      const noReward = (ls: Record<string, unknown>[]) => ls.filter(l => l?.loyalty !== true).map(l => { const c = { ...l }; for (const f of LOYALTY_LINE_FIELDS) delete c[f]; return c })\n      const effItems = sentItems ? noReward(sentItems) : noReward((order.items || []) as Record<string, unknown>[])\n      const storedItemsNoReward = noReward((order.items || []) as Record<string, unknown>[])\n      const effDeals = editedDeals !== undefined ? editedDeals : (order.deals || [])\n",
+   "      // basket) instead of being read, subtracted and never written back.\n      const effItems = items || order.items || []\n      const effDeals = editedDeals !== undefined ? editedDeals : (order.deals || [])\n"
+  ],
+  [
+   "      const repriced = repriceOrder(\n        effItems as never, effDeals, priceBook,\n        { items: storedItemsNoReward as never, deals: order.deals },   // loyalty-3: the reward line priced by nobody\n        discountCodeRow,\n",
+   "      const repriced = repriceOrder(\n        effItems, effDeals, priceBook,\n        { items: order.items, deals: order.deals },\n        discountCodeRow,\n"
+  ],
+  [
+   "      // france-vat-1: + each line's dish id and rate (stampEditedLines keeps repriced.items' order, so the stamps line up).\n      const itemsToStoreNoReward = stampItems(stampEditedLines(repriced.items, storedItemsNoReward as never, eventBook.menuPrice, eventBook.basisByName), editTax.itemStamps)\n      const itemsToStore = keepRewardLine ? [...itemsToStoreNoReward, storedRewardLine] : itemsToStoreNoReward   // loyalty-3: kept exactly as stored\n\n",
+   "      // france-vat-1: + each line's dish id and rate (stampEditedLines keeps repriced.items' order, so the stamps line up).\n      const itemsToStore = stampItems(stampEditedLines(repriced.items, order.items, eventBook.menuPrice, eventBook.basisByName), editTax.itemStamps)\n\n"
+  ],
+  [
+   "        return NextResponse.json(await kErr('edit_save_failed'), { status: 500 })\n      }\n      // loyalty-3: the free dish was taken off — the customer gets their reward back (idempotent; never fails the edit)\n      if (rewardRemoved) {\n        try {\n          const { error: rErr } = await supabase.rpc('loyalty_restore_reward', { p_order_key: orderKey, p_now: new Date().toISOString() })\n          if (rErr) console.error('[edit] the reward could not be restored (order saved):', rErr.message)\n        } catch (e) { console.error('[edit] the reward could not be restored (order saved):', e instanceof Error ? e.message : e) }\n      }\n",
+   "        return NextResponse.json(await kErr('edit_save_failed'), { status: 500 })\n      }\n"
+  ],
+  [
+   "          specialInstructions: typeof i.specialInstructions === 'string' ? i.specialInstructions : undefined,\n        }) as Record<string, unknown>)\n        // loyalty-3: the free dish the order kept, \"{dish} (loyalty reward)\" at 0 in the email (lib/email.ts reads `loyalty`)\n        if (keepRewardLine && storedRewardLine) finalItems.push({ name: storedRewardLine.name, quantity: 1, unit_price: 0, modifiers: [], loyalty: true })\n        const emailDeals = dealsCanonical\n",
+   "          specialInstructions: typeof i.specialInstructions === 'string' ? i.specialInstructions : undefined,\n        }))\n        const emailDeals = dealsCanonical\n"
+  ],
+  [
+   "          truckName: truck.name,\n          items: finalItems as never,\n          deals: emailDeals,\n",
+   "          truckName: truck.name,\n          items: finalItems,\n          deals: emailDeals,\n"
+  ],
+  [
+   "      // notional and lands in orders.deal_savings; discount_amt means money actually deducted.)\n      const { customerName, customerPhone, customerEmail, slot: slotIn, items: itemsSent, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder\n      // loyalty-3: a loyalty reward line is the SERVER's to write (below, from the customer's own card) — any the panel sent is dropped,\n      // and the loyalty fields are stripped from every other line, exactly as on the customer path.\n      const wantsReward = manualOrder?.loyaltyReward?.use === true\n      const sentRewardLine = Array.isArray(itemsSent) ? (itemsSent as Record<string, unknown>[]).find(it => it?.loyalty === true) ?? null : null\n      const items = Array.isArray(itemsSent)\n        ? (itemsSent as Record<string, unknown>[]).filter(it => it?.loyalty !== true).map(it => { const c = { ...it }; for (const f of LOYALTY_LINE_FIELDS) delete c[f]; return c })\n        : itemsSent\n      // delivery-1c: `let`, because a phone DELIVERY sent with no time is given one under the event lock below (never stored without).\n",
+   "      // notional and lands in orders.deal_savings; discount_amt means money actually deducted.)\n      const { customerName, customerPhone, customerEmail, slot: slotIn, items, notes, event_date: rawPassedEventDate, event_id: rawPassedEventId } = manualOrder\n      // delivery-1c: `let`, because a phone DELIVERY sent with no time is given one under the event lock below (never stored without).\n"
+  ],
+  [
+   "      const deals = manualOrder.deals ?? null\n      if (!items?.length && !deals?.length && !wantsReward) {\n        return NextResponse.json(await kErr('items_required'), { status: 400 })\n",
+   "      const deals = manualOrder.deals ?? null\n      if (!items?.length && !deals?.length) {\n        return NextResponse.json(await kErr('items_required'), { status: 400 })\n"
+  ],
+  [
+   "      // france-vat-1: the stamps — each line's dish id and rate, each deal's split.\n      const pricedItemsNoReward = stampItems(pricedItemsBeforeTax, walkupTax.itemStamps)\n      // ── loyalty-3: + ADD ORDER'S \"USE IT\" — the reward decided from the customer's own card (by the email, else the phone typed here)\n      // and CLAIMED for this order (lib/loyalty/checkout.ts, the customer path's own function); the free dish appended AFTER pricing (0 by\n      // the reward), then redeemed against the order once it exists. Money-off rewards aren't offered here (the line shows them only).\n      let walkupReward: Awaited<ReturnType<typeof resolveCheckoutReward>> extends infer R ? (R extends { ok: true; reward: infer W } ? W : null) : null = null\n      if (wantsReward) {\n        const ref = `dash-${typeof manualOrder?.order_key === 'string' && /^[0-9a-f-]{36}$/i.test(manualOrder.order_key) ? manualOrder.order_key : crypto.randomUUID()}`\n        const d = await resolveCheckoutReward({ db: supabase, req, truck: { id: truck.id, currency: truck.currency ?? null, country: truck.country ?? null },\n          email: customerEmail, phone: customerPhone, discountCode: null, request: { use: true, dish: manualOrder.loyaltyReward?.dish, ref } })\n        if (d.ok && d.reward?.freeLine) walkupReward = d.reward\n        else {\n          if (d.ok && d.reward) { try { await supabase.rpc('loyalty_release_claim', { p_reward_id: d.reward.rewardId, p_ref: ref }) } catch { /* it lapses in 30 minutes */ } }\n          if (!isReplay) return NextResponse.json(await kErr('loyalty_reward_unavailable'), { status: 409 })\n          // an OFFLINE walk-up: the dish was already handed over — it is kept at 0 (no reward used) and logged, never dropped\n          console.warn(`[manual] offline walk-up ${String(manualOrder?.order_key)} asked for a loyalty reward that could not be used — the dish kept at 0`)\n        }\n      }\n      const offlineFreeLine = wantsReward && !walkupReward && isReplay && sentRewardLine && typeof sentRewardLine.name === 'string'\n        ? [{ name: sentRewardLine.name, quantity: 1, unit_price: 0, loyalty: true }] : []\n      const pricedItems = walkupReward?.freeLine ? [...pricedItemsNoReward, walkupReward.freeLine] : [...pricedItemsNoReward, ...offlineFreeLine]\n      const pricedDeals = pricedDealsBeforeTax ? stampDeals(pricedDealsBeforeTax, walkupTax.dealStamps) : null\n",
+   "      // france-vat-1: the stamps — each line's dish id and rate, each deal's split.\n      const pricedItems = stampItems(pricedItemsBeforeTax, walkupTax.itemStamps)\n      const pricedDeals = pricedDealsBeforeTax ? stampDeals(pricedDealsBeforeTax, walkupTax.dealStamps) : null\n"
+  ],
+  [
+   "        manualOrderKey = manualOrderRow.order_key\n        // loyalty-3: the reward this walk-up used is redeemed against it now (idempotent; never throws)\n        if (walkupReward) await finaliseRedemption(supabase, manualOrderKey, pricedItems, null)\n        // france-records-1: the walk-up placement, in action_audit_log (best-effort). An offline replay of an order already synced\n",
+   "        manualOrderKey = manualOrderRow.order_key\n        // france-records-1: the walk-up placement, in action_audit_log (best-effort). An offline replay of an order already synced\n"
+  ]
+ ],
+ "app/api/dashboard/route.ts": [
+  [
+   "\nimport { loyaltyDashboardState } from '@/lib/loyalty/panel'   // loyalty-3\nimport { deliveryGate, openDeliveryCount, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'   // delivery-1\n",
+   "\nimport { deliveryGate, openDeliveryCount, DELIVERY_EVENT_COLUMNS } from '@/lib/delivery/server'   // delivery-1\n"
+  ],
+  [
+   "\n  // loyalty-3: the Loyalty panel's switch — only for a truck on a plan with loyalty AND loyalty on (lib/loyalty/panel.ts); absent\n  // otherwise, so every other response is unchanged. While the global switch is off this is one cached read and nothing else.\n  let loyaltyPanel: Awaited<ReturnType<typeof loyaltyDashboardState>> = null\n  try { loyaltyPanel = await loyaltyDashboardState(supabase, req, truck as never) } catch (e) {\n    console.error('[dashboard] loyalty state unavailable (the panel stays hidden):', e instanceof Error ? e.message : e)\n  }\n\n  return NextResponse.json({\n",
+   "\n  return NextResponse.json({\n"
+  ],
+  [
+   "      ...(deliveryDisplay ? { delivery_display: deliveryDisplay } : {}),   // delivery-2\n      ...(loyaltyPanel ? { loyalty_panel: loyaltyPanel } : {}),   // loyalty-3\n      // france-receipts-1: the truck's address format, for the printed receipt's registered address (lib/receipt.ts) — only when the\n",
+   "      ...(deliveryDisplay ? { delivery_display: deliveryDisplay } : {}),   // delivery-2\n      // france-receipts-1: the truck's address format, for the printed receipt's registered address (lib/receipt.ts) — only when the\n"
+  ]
+ ],
+ "app/api/menu/[truckId]/route.ts": [
+  [
+   "import { supabase } from '@/lib/supabase'\nimport { loyaltyDashboardState } from '@/lib/loyalty/panel'   // loyalty-3\nimport { calcStockRemaining, calcEffectiveRemaining } from '@/lib/stock-utils'\n",
+   "import { supabase } from '@/lib/supabase'\nimport { calcStockRemaining, calcEffectiveRemaining } from '@/lib/stock-utils'\n"
+  ],
+  [
+   "  const payAtHatchOffered = payAtHatchOn(truck, planCatalog) && billingGate.payAtHatchAllowed\n  let loyaltyOn = false\n  if (!isDashboard) { try { loyaltyOn = !!(await loyaltyDashboardState(supabase, req, truck as never)) } catch { loyaltyOn = false } }   // loyalty-3\n  if (!payAtHatchOffered && !cardPaymentsReady) orderingAvailable = false\n",
+   "  const payAtHatchOffered = payAtHatchOn(truck, planCatalog) && billingGate.payAtHatchAllowed\n  if (!payAtHatchOffered && !cardPaymentsReady) orderingAvailable = false\n"
+  ],
+  [
+   "      card_payments_ready: cardPaymentsReady,\n      // loyalty-3: present (true) only when the truck is on a plan with loyalty AND loyalty is on — checkout's email hint then reads\n      // \"for your confirmation and loyalty card\". Absent otherwise, so every other answer is unchanged.\n      ...(loyaltyOn ? { loyalty_on: true } : {}),\n      // Truck-level allergen-verification flag: false when ANY live menu item is unverified\n",
+   "      card_payments_ready: cardPaymentsReady,\n      // Truck-level allergen-verification flag: false when ANY live menu item is unverified\n"
+  ]
+ ],
+ "app/api/orders/loyalty-reward/route.ts": [
+  [
+   "// app/api/orders/loyalty-reward/route.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): THE CHECKOUT'S ONE QUESTION.\n// loyalty-3 (26 December 2026): `phone` as well as `email` — the card is the email's, else the phone's. A phone lookup is the same call\n// and counts toward the SAME per-IP limit (one request = one lookup, whichever it carries).\n// POST { truckId, email, phone, ref } → { reward: null } or { reward: { type, label, dish, amountMinor, capMinor } } — a reward READY to use\n// now at this truck for this address. 🔴 Nothing else, ever: not the stamps, not whether a card exists (no card, no reward, a bad email,\n",
+   "// app/api/orders/loyalty-reward/route.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): THE CHECKOUT'S ONE QUESTION.\n// POST { truckId, email, ref } → { reward: null } or { reward: { type, label, dish, amountMinor, capMinor } } — a reward READY to use\n// now at this truck for this address. 🔴 Nothing else, ever: not the stamps, not whether a card exists (no card, no reward, a bad email,\n"
+  ],
+  [
+   "import { readyReward } from '@/lib/loyalty/service'\nimport { loyaltyEmail } from '@/lib/loyalty/contact'\nimport { hasKey, keysOf } from '@/lib/loyalty/keys'\nimport { isDemoIdentifier } from '@/lib/demo'\n",
+   "import { readyReward } from '@/lib/loyalty/service'\nimport { normaliseEmail } from '@/lib/loyalty/model'\nimport { isDemoIdentifier } from '@/lib/demo'\n"
+  ],
+  [
+   "export async function POST(req: NextRequest) {\n  let body: { truckId?: unknown; email?: unknown; phone?: unknown; ref?: unknown }\n  try { body = await req.json() } catch { return none() }\n",
+   "export async function POST(req: NextRequest) {\n  let body: { truckId?: unknown; email?: unknown; ref?: unknown }\n  try { body = await req.json() } catch { return none() }\n"
+  ],
+  [
+   "  const truckId = typeof body.truckId === 'string' ? body.truckId.trim() : ''\n  const email = loyaltyEmail(body.email)\n  const phoneRaw = typeof body.phone === 'string' && body.phone.trim() ? body.phone : null\n  const ref = typeof body.ref === 'string' && REF.test(body.ref) ? body.ref : null\n",
+   "  const truckId = typeof body.truckId === 'string' ? body.truckId.trim() : ''\n  const email = normaliseEmail(body.email)\n  const ref = typeof body.ref === 'string' && REF.test(body.ref) ? body.ref : null\n"
+  ],
+  [
+   "  const ref = typeof body.ref === 'string' && REF.test(body.ref) ? body.ref : null\n  if (!truckId || truckId.length > 100 || (!email && !phoneRaw) || isDemoIdentifier(truckId)) return none()\n  const fwd = req.headers.get('x-forwarded-for')\n",
+   "  const ref = typeof body.ref === 'string' && REF.test(body.ref) ? body.ref : null\n  if (!truckId || truckId.length > 100 || !email || isDemoIdentifier(truckId)) return none()\n  const fwd = req.headers.get('x-forwarded-for')\n"
+  ],
+  [
+   "    if (!(await loyaltySwitchOn(db, req))) return none()\n    const { data: truck } = await db.from('trucks').select('id, currency, country').eq('id', truckId).maybeSingle()\n    if (!truck) return none()\n",
+   "    if (!(await loyaltySwitchOn(db, req))) return none()\n    const { data: truck } = await db.from('trucks').select('id, currency').eq('id', truckId).maybeSingle()\n    if (!truck) return none()\n"
+  ],
+  [
+   "    if (!truck) return none()\n    const keys = keysOf(truck.id, email, phoneRaw, truck.country ?? 'GB')\n    if (!hasKey(keys)) return none()\n    const ready = await readyReward(supabaseLoyaltyStore(db), truck.id, keys, new Date(), ref)\n    if (!ready) return none()\n",
+   "    if (!truck) return none()\n    const ready = await readyReward(supabaseLoyaltyStore(db), truck.id, email, new Date(), ref)\n    if (!ready) return none()\n"
+  ]
+ ],
+ "app/api/orders/submit/route.ts": [
+  [
+   "    // line (at 0), so the stock and closed-category guards below count it like any other.\n    const rewardDecision = await resolveCheckoutReward({ db: supabase, req, truck: { id: resolvedTruckId, currency: truck.currency ?? null, country: truck.country ?? null },\n      email: customerEmail, phone: customerPhone, discountCode, request: loyaltyReward })   // loyalty-3: + the phone\n    if (!rewardDecision.ok) {\n",
+   "    // line (at 0), so the stock and closed-category guards below count it like any other.\n    const rewardDecision = await resolveCheckoutReward({ db: supabase, req, truck: { id: resolvedTruckId, currency: truck.currency ?? null },\n      email: customerEmail, discountCode, request: loyaltyReward })\n    if (!rewardDecision.ok) {\n"
+  ]
+ ],
+ "components/dashboard/AddOrderPanel.tsx": [
+  [
+   "import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'\nimport { contactOf } from '@/lib/loyalty/contact'   // loyalty-3\nimport '@/lib/i18n/catalog/dashboard'\nimport '@/lib/i18n/catalog/orderCard'\nimport { useT, useAppLocale } from '@/lib/i18n/use-t'\n",
+   "import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'\nimport { useT, useAppLocale } from '@/lib/i18n/use-t'\n"
+  ],
+  [
+   "// ─── props ────────────────────────────────────────────────────────────────────\n\n// loyalty-3: the loyalty line's answer (lib/loyalty/panel.ts addOrderLookup)\ntype LoyaltyLookup =\n  | { state: 'new' }\n  | { state: 'found'; cardId: string; stamps: number; target: number; alreadyThisVisit: boolean\n      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; dish: string | null; dishVisible: boolean } | null }\n\n",
+   "// ─── props ────────────────────────────────────────────────────────────────────\n\n"
+  ],
+  [
+   "  buzzerCount?: number | null\n  /** loyalty-3: opens the dashboard's Loyalty panel (for one customer when given). Absent = loyalty not available → no loyalty line. */\n  onOpenLoyalty?: (target: { cardId?: string; email?: string; phone?: string } | null) => void\n  /** RESOLVED per-event prompt (event override ?? van-has-buzzers). Gates ONLY the after-order prompt;\n",
+   "  buzzerCount?: number | null\n  /** RESOLVED per-event prompt (event override ?? van-has-buzzers). Gates ONLY the after-order prompt;\n"
+  ],
+  [
+   "  buzzerCount = null, buzzerPromptEnabled = false, onSaveBuzzer, vanTakesCash = null,\n  onOpenLoyalty,\n}: AddOrderPanelProps) {\n",
+   "  buzzerCount = null, buzzerPromptEnabled = false, onSaveBuzzer, vanTakesCash = null,\n}: AddOrderPanelProps) {\n"
+  ],
+  [
+   "  const tDeals = useT('deals')   // deals-1: a deal pick's count\n  const tDash = useT('dashboard')   // loyalty-3: the loyalty line's words\n  const tCard = useT('orderCard')   // loyalty-3: the LOYALTY badge on the free dish\n  const tRequired = useT('manageExtras')   // delivery-7: \"Required\" under a missing delivery box\n",
+   "  const tDeals = useT('deals')   // deals-1: a deal pick's count\n  const tRequired = useT('manageExtras')   // delivery-7: \"Required\" under a missing delivery box\n"
+  ],
+  [
+   "  const [manualNotes, setManualNotes] = useState('')\n  // ── loyalty-3: THE LOYALTY LINE under the email and phone fields (only inside the open \"Email / phone / notes\" section) ──────────\n  // Looked up as soon as a valid email OR phone number is typed (debounced; dashboard action loyalty_lookup — never creates anything).\n  // \"Use it\" adds the reward dish at 0 with the LOYALTY badge (or makes one already in the basket free); the server re-decides the\n  // reward from the customer's own card when the order is placed (app/api/dashboard/action 'manual').\n  const [loyaltyAnswer, setLoyaltyAnswer] = useState<LoyaltyLookup | null>(null)\n  const [loyaltyUsed, setLoyaltyUsed] = useState<{ rewardId: string; dish: string; label: string; converted: BasketItem | null } | null>(null)\n  const [manualSlot, setManualSlot] = useState('')\n",
+   "  const [manualNotes, setManualNotes] = useState('')\n  const [manualSlot, setManualSlot] = useState('')\n"
+  ],
+  [
+   "\n  // ── loyalty-3: the loyalty line's lookup and its \"Use it\" / \"Undo\" ─────────────────────────────────────────────────────────\n  const loyaltyAvailable = !!onOpenLoyalty && !!truck.loyalty_panel?.on && !isDemo\n  const loyaltyContact = useMemo(() => contactOf(manualEmail, manualPhone, truck.phone?.phoneCountry ?? truck.country ?? 'GB'),\n    [manualEmail, manualPhone, truck.phone?.phoneCountry, truck.country])\n  const loyaltyKey = loyaltyAvailable && (loyaltyContact.email || loyaltyContact.phone) ? `${loyaltyContact.email ?? ''}|${loyaltyContact.phone ?? ''}|${manualEvent?.id ?? ''}` : ''\n  useEffect(() => {\n    if (!loyaltyKey) { const clear = setTimeout(() => setLoyaltyAnswer(null), 0); return () => clearTimeout(clear) }\n    let live = true\n    const timer = setTimeout(() => {\n      staffFetch('/api/dashboard/action', { method: 'POST', headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify({ token, pin, action: 'loyalty_lookup', email: loyaltyContact.email, phone: loyaltyContact.phone ? manualPhone : null, eventId: manualEvent?.id ?? null }) })\n        .then(r => r.ok ? r.json() : null)\n        .then(d => { if (live) setLoyaltyAnswer(d?.enabled ? (d.answer ?? null) : null) })\n        .catch(() => { if (live) setLoyaltyAnswer(null) })\n    }, 450)\n    return () => { live = false; clearTimeout(timer) }\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- the key carries the contact and the event\n  }, [loyaltyKey])\n  const undoLoyalty = () => {\n    const used = loyaltyUsed\n    if (!used) return\n    setManualItems(prev => {\n      const without = prev.filter(i => i.loyalty !== true)\n      if (!used.converted) return without\n      const back = used.converted\n      return without.some(i => i.cartKey === back.cartKey) ? without.map(i => i.cartKey === back.cartKey ? { ...i, quantity: i.quantity + 1 } : i) : [...without, back]\n    })\n    setLoyaltyUsed(null)\n  }\n  const useLoyalty = () => {\n    if (loyaltyAnswer?.state !== 'found' || !loyaltyAnswer.ready || loyaltyUsed) return\n    const r = loyaltyAnswer.ready\n    if (r.type !== 'free_item' || !r.dish || !r.dishVisible) return\n    const dish = r.dish\n    // already in the basket as a plain unit? that one becomes the free one\n    const plain = manualItems.find(i => i.loyalty !== true && i.name === dish && !(i.modifiers || []).length && !i.specialInstructions)\n    setManualItems(prev => {\n      const rest = plain ? prev.flatMap(i => i.cartKey !== plain.cartKey ? [i] : i.quantity > 1 ? [{ ...i, quantity: i.quantity - 1 }] : []) : prev\n      return [...rest.filter(i => i.loyalty !== true), { name: dish, quantity: 1, unit_price: 0, modifiers: [], cartKey: `loyalty:${dish}`, loyalty: true }]\n    })\n    setLoyaltyUsed({ rewardId: r.rewardId, dish, label: r.label, converted: plain ? { ...plain, quantity: 1 } : null })\n  }\n  // a different customer (or the card no longer has the reward) takes the free dish back off\n  useEffect(() => {\n    if (!loyaltyUsed) return\n    const stillReady = loyaltyAnswer?.state === 'found' && loyaltyAnswer.ready?.rewardId === loyaltyUsed.rewardId\n    if (!stillReady && loyaltyAnswer !== null) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }\n    if (!loyaltyKey) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }\n    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the answer or the contact changes\n  }, [loyaltyAnswer, loyaltyKey])\n  const loyaltyLine = (() => {\n    if (!loyaltyAvailable || !loyaltyAnswer) return null\n    const a = loyaltyAnswer\n    const canUse = a.state === 'found' && !!a.ready && a.ready.type === 'free_item' && !!a.ready.dish && a.ready.dishVisible\n    const text = a.state === 'new' ? tDash('loyalty.lineNew')\n      : loyaltyUsed ? tDash('loyalty.lineAdded', { reward: loyaltyUsed.label })\n      : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })\n      : a.alreadyThisVisit ? tDash('loyalty.lineAlready')\n      : tDash('loyalty.lineFound', { n: a.stamps, target: a.target })\n    const open = a.state === 'found' ? () => onOpenLoyalty?.({ cardId: a.cardId }) : undefined\n    const state = a.state === 'new' ? 'new' : loyaltyUsed ? 'added' : a.ready ? 'ready' : a.alreadyThisVisit ? 'already' : 'found'\n    return (\n      <div className=\"flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2\" data-loyalty-line={state}>\n        <button type=\"button\" onClick={open} disabled={!open} title={open ? tDash('loyalty.openCustomer') : undefined}\n          className=\"flex-1 min-w-0 text-left text-sm font-medium text-green-800 disabled:cursor-default\" data-loyalty-line-open=\"\">{text}</button>\n        {state === 'ready' && canUse && (\n          <button type=\"button\" onClick={useLoyalty} className=\"shrink-0 rounded-lg bg-orange-600 px-3 py-1.5 text-sm font-semibold text-white\" data-loyalty-line-use=\"\">{tDash('loyalty.useIt')}</button>\n        )}\n        {state === 'added' && (\n          <button type=\"button\" onClick={undoLoyalty} className=\"shrink-0 rounded-lg border border-green-300 bg-white px-3 py-1.5 text-sm font-semibold text-green-800\" data-loyalty-line-undo=\"\">{tDash('loyalty.undo')}</button>\n        )}\n      </div>\n    )\n  })()\n\n  const adjustManualQty = (cartKey: string, delta: number) => {\n",
+   "\n  const adjustManualQty = (cartKey: string, delta: number) => {\n"
+  ],
+  [
+   "    setManualSlot(''); setManualItems([]); setAppliedDeals([])\n    setLoyaltyUsed(null); setLoyaltyAnswer(null)   // loyalty-3\n    setActiveDealBundle(null)\n",
+   "    setManualSlot(''); setManualItems([]); setAppliedDeals([])\n    setActiveDealBundle(null)\n"
+  ],
+  [
+   "        customerEmail: manualEmail || null,\n        // loyalty-3: \"use this customer's reward\" — an intent; the server decides the reward from the card for this email / phone\n        ...(loyaltyUsed && manualItems.some(i => i.loyalty === true) ? { loyaltyReward: { use: true, dish: loyaltyUsed.dish } } : {}),\n        slot: effectiveSlot,\n",
+   "        customerEmail: manualEmail || null,\n        slot: effectiveSlot,\n"
+  ],
+  [
+   "\n  // loyalty-3: from a 400px-wide panel the name and the time share ONE row (name flexible, time 170px) — the wrappers below turn into\n  // `display: contents` there, so the select, the buzzer and the ready line become cells of submitFields' name/time grid; under 400px\n  // everything stacks exactly as before. The buzzer (when the van has them) takes its own row under the pair, so nothing gets taller.\n  const NT_SELECT = ` @min-[400px]:col-start-2 @min-[400px]:row-start-1`\n  const pickupSlotSelector = (\n",
+   "\n  const pickupSlotSelector = (\n"
+  ],
+  [
+   "  const pickupSlotSelector = (\n    <div className=\"@min-[400px]:contents\">\n      {/* ── TIME + BUZZER SHARE ONE ROW ───────────────────────────────────────────────────────────\n",
+   "  const pickupSlotSelector = (\n    <div>\n      {/* ── TIME + BUZZER SHARE ONE ROW ───────────────────────────────────────────────────────────\n"
+  ],
+  [
+   "          gives up width, never the touch target. */}\n      <div className=\"flex items-stretch gap-2 @min-[400px]:contents\">\n      {manualSlots.length > 0 ? (\n",
+   "          gives up width, never the touch target. */}\n      <div className=\"flex items-stretch gap-2\">\n      {manualSlots.length > 0 ? (\n"
+  ],
+  [
+   "          onPointerDown={() => { capacityRefresher.request('dropdown-open') }}\n          onFocus={() => { capacityRefresher.request('dropdown-focus') }}\n          className={SLOT_SELECT_CLASS + NT_SELECT}\n          style={SLOT_SELECT_STYLE}\n        >\n",
+   "          onPointerDown={() => { capacityRefresher.request('dropdown-open') }}\n          onFocus={() => { capacityRefresher.request('dropdown-focus') }}\n          className={SLOT_SELECT_CLASS}\n          style={SLOT_SELECT_STYLE}\n        >\n"
+  ],
+  [
+   "          onChange={e => setManualSlot(e.target.value)}\n          className={SLOT_SELECT_CLASS + NT_SELECT}\n          style={SLOT_SELECT_STYLE}\n",
+   "          onChange={e => setManualSlot(e.target.value)}\n          className={SLOT_SELECT_CLASS}\n          style={SLOT_SELECT_STYLE}\n"
+  ],
+  [
+   "          onClick={() => setShowBuzzerPicker(true)}\n          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors @min-[400px]:col-span-2 @min-[400px]:row-start-2 @min-[400px]:justify-self-start ${\n            manualBuzzer != null\n",
+   "          onClick={() => setShowBuzzerPicker(true)}\n          className={`shrink-0 min-h-[44px] whitespace-nowrap rounded-xl px-3 py-3 text-sm font-semibold border transition-colors ${\n            manualBuzzer != null\n"
+  ],
+  [
+   "        // NOT show a basket-blind \"around 16:40\". The operator can still pick a specific slot + override.\n        <p className=\"text-xs text-red-600 font-semibold mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5\">⚠ {t('noSlotFits')}</p>\n      ) : !manualSlot && readyTime && (() => {\n",
+   "        // NOT show a basket-blind \"around 16:40\". The operator can still pick a specific slot + override.\n        <p className=\"text-xs text-red-600 font-semibold mt-1.5\">⚠ {t('noSlotFits')}</p>\n      ) : !manualSlot && readyTime && (() => {\n"
+  ],
+  [
+   "        return isFutureDay ? (\n          <div className=\"mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2 @min-[400px]:col-span-2 @min-[400px]:-mt-1\">\n            <span className=\"text-teal-600 text-base\">⚡</span>\n",
+   "        return isFutureDay ? (\n          <div className=\"mt-2 bg-teal-50 border border-teal-200 rounded-xl px-3 py-2.5 flex items-center gap-2\">\n            <span className=\"text-teal-600 text-base\">⚡</span>\n"
+  ],
+  [
+   "        ) : (\n          <p className=\"text-xs text-green-600 font-medium mt-1.5 @min-[400px]:col-span-2 @min-[400px]:-mt-1.5\">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>\n        )\n",
+   "        ) : (\n          <p className=\"text-xs text-green-600 font-medium mt-1.5\">⚡ {t('readyWait', { wait, time: formatSlot(readyTime, panelTime) })}</p>\n        )\n"
+  ],
+  [
+   "          className=\"w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400\" />}\n        {/* loyalty-3: ONE full-width loyalty line directly under the email and phone fields (inside the open section only) */}\n        {loyaltyLine}\n        <textarea placeholder={t('notesPlaceholder')} value={manualNotes} onChange={e => setManualNotes(e.target.value)} {...noFill('notes')}\n",
+   "          className=\"w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400\" />}\n        <textarea placeholder={t('notesPlaceholder')} value={manualNotes} onChange={e => setManualNotes(e.target.value)} {...noFill('notes')}\n"
+  ],
+  [
+   "      )}\n      {/* Pickup's name box. A delivery takes the name in the details panel. loyalty-3: from a 400px-wide panel the name and the time\n          share one row (pickupSlotSelector above); narrower, they stack as before. */}\n      {isDeliveryMode ? slotSelector : (\n        <div className=\"@container\" data-name-time=\"\">\n          <div className=\"grid gap-3 @min-[400px]:grid-cols-[minmax(0,1fr)_170px] @min-[400px]:gap-x-2\">\n            <input\n              type=\"text\"\n              placeholder={t('namePlaceholder')}\n              value={manualName}\n              onChange={e => setManualName(e.target.value)}\n              {...noFill('name')}\n              className=\"w-full min-w-0 border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 @min-[400px]:col-start-1 @min-[400px]:row-start-1\"\n            />\n            {pickupSlotSelector}\n          </div>\n        </div>\n      )}\n",
+   "      )}\n      {/* Pickup's name box, as before. A delivery takes the name in the details panel. */}\n      {!isDeliveryMode && (\n        <input\n          type=\"text\"\n          placeholder={t('namePlaceholder')}\n          value={manualName}\n          onChange={e => setManualName(e.target.value)}\n          {...noFill('name')}\n          className=\"w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400\"\n        />\n      )}\n"
+  ],
+  [
+   "      )}\n      {contactDetails}\n",
+   "      )}\n      {slotSelector}\n      {contactDetails}\n"
+  ],
+  [
+   "              const optBlocked = optionAddBlocked((item.modifiers || []).map(m => m.name))\n              // loyalty-3: the free dish from a loyalty reward — LOYALTY badge, no +, no price change; − takes it off (= Undo)\n              if (item.loyalty === true) return (\n                <div key={rowKey} className=\"flex items-start gap-2 py-1\" data-basket-loyalty=\"\">\n                  <div className=\"flex items-center gap-1 shrink-0 mt-0.5\">\n                    <button onClick={undoLoyalty} className=\"w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none\">−</button>\n                    <span className=\"w-5 text-center font-black text-sm text-slate-900\">1</span>\n                    <span className=\"w-6 h-6\" aria-hidden />\n                  </div>\n                  <div className=\"flex-1 min-w-0 flex items-center justify-between gap-2\">\n                    <span className=\"text-sm font-semibold text-slate-900 min-w-0 break-words\">{item.name} <span className=\"ml-1 align-middle text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5\">{tCard('loyaltyBadge')}</span></span>\n                    <span className=\"shrink-0 text-sm font-bold text-slate-900\">{amount(0)}</span>\n                  </div>\n                </div>\n              )\n              return (\n",
+   "              const optBlocked = optionAddBlocked((item.modifiers || []).map(m => m.name))\n              return (\n"
+  ],
+  [
+   "                  const rowKey = line.cartKey || line.name\n                  // loyalty-3: the free dish — LOYALTY badge, no +, no price change; − takes it off (= Undo)\n                  if (line.loyalty === true) return (\n                    <div key={rowKey} className=\"flex items-center gap-2 py-1.5 pl-3 mt-1\" data-basket-loyalty=\"\">\n                      <div className=\"flex items-center gap-1 shrink-0\">\n                        <button onClick={undoLoyalty} className=\"w-7 h-7 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none active:scale-90\">−</button>\n                        <span className=\"w-5 text-center font-black text-sm text-slate-900\">1</span>\n                        <span className=\"w-7 h-7\" aria-hidden />\n                      </div>\n                      <div className=\"flex-1 min-w-0\"><span className=\"text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5\">{tCard('loyaltyBadge')}</span></div>\n                      <span className=\"shrink-0 text-sm font-bold text-slate-900 tabular-nums\">{amount(0)}</span>\n                    </div>\n                  )\n                  const optBlocked = optionAddBlocked((line.modifiers || []).map(m => m.name))\n",
+   "                  const rowKey = line.cartKey || line.name\n                  const optBlocked = optionAddBlocked((line.modifiers || []).map(m => m.name))\n"
+  ]
+ ],
+ "components/dashboard/UserMenu.tsx": [
+  [
+   "  onOpenKDS?: () => void\n  /** loyalty-3: opens the Loyalty panel — shown below 1024px (phones, iPad portrait); wider screens have the link row's \"Loyalty\". */\n  onOpenLoyalty?: () => void\n}\n",
+   "  onOpenKDS?: () => void\n}\n"
+  ],
+  [
+   "  onOpenKDS,\n  onOpenLoyalty,\n}: UserMenuProps) {\n",
+   "  onOpenKDS,\n}: UserMenuProps) {\n"
+  ],
+  [
+   "                  {t('kitchenScreen')}\n                </button>\n              </div>\n            )}\n\n            {/* loyalty-3: Loyalty — below 1024px only (the link row has it from there up). Pro / Unlimited with loyalty on only. */}\n            {showOrderUtilities && onOpenLoyalty && (\n              <div className=\"lg:hidden border-b border-slate-100\">\n                <button\n                  onClick={() => { onOpenLoyalty(); setOpen(false) }}\n                  className=\"flex items-center gap-2 px-4 py-2 text-sm text-slate-700 w-full hover:bg-slate-50 text-left\"\n                  data-menu-loyalty=\"\"\n                >\n                  <svg className=\"w-4 h-4 text-slate-400 flex-shrink-0\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" aria-hidden>\n                    <path strokeLinecap=\"round\" strokeLinejoin=\"round\" strokeWidth={2} d=\"M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7\"/>\n                  </svg>\n                  {t('loyalty')}\n                </button>\n",
+   "                  {t('kitchenScreen')}\n                </button>\n"
+  ]
+ ],
+ "components/dashboard/types.ts": [
+  [
+   "  delivery_display?: { unit: 'miles' | 'km'; format: string }\n  /** loyalty-3: present only when the truck is on Pro / Unlimited AND loyalty is on — the Loyalty panel, link and + Add order line. */\n  loyalty_panel?: { on: true; target: number; rewardType: 'free_item' | 'amount_off' | null; rewardLabel: string | null }\n  /** ISO 4217, upper case — trucks.currency, carried by /api/dashboard's spread-and-redact projection. */\n",
+   "  delivery_display?: { unit: 'miles' | 'km'; format: string }\n  /** ISO 4217, upper case — trucks.currency, carried by /api/dashboard's spread-and-redact projection. */\n"
+  ],
+  [
+   "  name: string\n  quantity: number\n  unit_price: number\n  /** loyalty-2/3: a free dish from a loyalty reward (server-written; shown with the LOYALTY badge, its price can't be changed). */\n  loyalty?: boolean\n  modifiers?: { name: string; price: number; allergens?: string[]; dietary?: string[] }[]\n  specialInstructions?: string\n  cartKey?: string\n",
+   "  name: string\n  quantity: number\n  unit_price: number\n  modifiers?: { name: string; price: number; allergens?: string[]; dietary?: string[] }[]\n  specialInstructions?: string\n  cartKey?: string\n"
+  ]
+ ],
+ "components/loyalty/OrderStampCard.tsx": [
+  [
+   "  const buttons = ua === null ? { apple: null, google: null } : walletButtonsFor(ua, loyalty.wallet)\n  const amountText = reward.amountMinor ? formatMinorOrBare(reward.amountMinor, money, 'loyalty card') : null\n  const kind = progressKind({ type: reward.type, label: reward.label, dish: reward.dish, amountText })\n",
+   "  const buttons = ua === null ? { apple: null, google: null } : walletButtonsFor(ua, loyalty.wallet)\n  const amountText = reward.amountMinor ? formatMinorOrBare(reward.amountMinor, money, 'stamp card') : null\n  const kind = progressKind({ type: reward.type, label: reward.label, dish: reward.dish, amountText })\n"
+  ],
+  [
+   "    <div className=\"mb-4 text-left space-y-2\" data-order-loyalty=\"\">\n      {/* loyalty-3 (the loyalty-2 review): with a reward ready, \"Your reward is ready: {reward}\" comes FIRST, then \"Next reward: {n} stamps\n          to go\" — never \"0 stamps · …\". */}\n      <StampCard colour={loyalty.colour} title={t('loyalty.cardTitle', { truck: loyalty.truckName })} look={loyalty.stamp}\n",
+   "    <div className=\"mb-4 text-left space-y-2\" data-order-loyalty=\"\">\n      <StampCard colour={loyalty.colour} title={t('loyalty.cardTitle', { truck: loyalty.truckName })} look={loyalty.stamp}\n"
+  ],
+  [
+   "        target={card.target} filled={card.stamps} earnedLabel={t('loyalty.stampAlt')} emptyLabel={t('loyalty.stampEmptyAlt')}\n        top={card.ready\n          ? <p className=\"text-sm font-bold bg-white/15 rounded-lg px-3 py-2\" data-loyalty-ready=\"\">{t('loyalty.ready', { reward: card.ready.label })}</p>\n          : <p className=\"text-sm\" data-loyalty-earn=\"\">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}>\n        {card.ready\n          ? <p className=\"text-sm font-semibold\" data-loyalty-progress=\"\">{t('loyalty.nextReward', { n: card.left })}</p>\n          : <p className=\"text-sm font-semibold\" data-loyalty-progress=\"\">{progress}</p>}\n        {card.ready && <p className=\"text-sm\" data-loyalty-earn=\"\">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}\n        <p className=\"text-xs opacity-80\">{t('loyalty.perVisit')}</p>\n",
+   "        target={card.target} filled={card.stamps} earnedLabel={t('loyalty.stampAlt')} emptyLabel={t('loyalty.stampEmptyAlt')}\n        top={<p className=\"text-sm\" data-loyalty-earn=\"\">{card.alreadyThisVisit || card.stampedThisOrder ? t('loyalty.alreadyEarned') : t('loyalty.willEarn')}</p>}>\n        <p className=\"text-sm font-semibold\" data-loyalty-progress=\"\">{progress}</p>\n        <p className=\"text-xs opacity-80\">{t('loyalty.perVisit')}</p>\n"
+  ],
+  [
+   "        <p className=\"text-xs opacity-80\">{t('loyalty.perVisit')}</p>\n      </StampCard>\n",
+   "        <p className=\"text-xs opacity-80\">{t('loyalty.perVisit')}</p>\n        {card.ready && <p className=\"text-sm font-bold bg-white/15 rounded-lg px-3 py-2\" data-loyalty-ready=\"\">{t('loyalty.ready', { reward: card.ready.label })}</p>}\n      </StampCard>\n"
+  ]
+ ],
+ "components/loyalty/StampCard.tsx": [
+  [
+   "import { iconDataUrl, type StampIcon } from '@/lib/loyalty/icons'\nimport { stampRowSizes } from '@/lib/loyalty/rows'\n\n",
+   "import { iconDataUrl, type StampIcon } from '@/lib/loyalty/icons'\n\n"
+  ],
+  [
+   "export function StampCircles({ look, target, filled, earnedLabel, emptyLabel }: { look: StampLook; target: number; filled: number; earnedLabel: string; emptyLabel: string }) {\n  // loyalty-3: rows of up to 4 (5 for 10, 15 or 20), spread evenly — lib/loyalty/rows.ts, the same as the Wallet strip\n  const sizes = stampRowSizes(target)\n  const n = sizes.reduce((a, b) => a + b, 0)\n  const starts = sizes.map((_, r) => sizes.slice(0, r).reduce((a, b) => a + b, 0))\n  return (\n",
+   "export function StampCircles({ look, target, filled, earnedLabel, emptyLabel }: { look: StampLook; target: number; filled: number; earnedLabel: string; emptyLabel: string }) {\n  const n = Math.max(1, Math.min(20, target))\n  return (\n"
+  ],
+  [
+   "  return (\n    <div className=\"space-y-2\" data-stamp-circles=\"\" data-filled={Math.min(filled, n)} data-target={n} data-rows={sizes.join('+')}>\n      {sizes.map((size, r) => {\n        const start = starts[r]\n        return (\n",
+   "  return (\n    <ul className=\"flex flex-wrap gap-2\" data-stamp-circles=\"\" data-filled={Math.min(filled, n)} data-target={n}>\n      {Array.from({ length: n }, (_, i) => {\n        const on = i < filled\n        return (\n"
+  ],
+  [
+   "        return (\n          <ul key={r} className=\"flex gap-2\" data-stamp-row={r}>\n            {Array.from({ length: size }, (_, j) => {\n              const i = start + j\n              const on = i < filled\n              return (\n                <li key={i} aria-label={on ? earnedLabel : emptyLabel} data-stamp={on ? 'earned' : 'empty'}\n                  className=\"flex items-center justify-center rounded-full\"\n                  style={{ width: 34, height: 34, background: on ? '#fff' : 'transparent', border: on ? '2px solid #fff' : '2px dashed rgba(255,255,255,0.55)' }}>\n                  <StampMark look={look} colour={on ? '#000' : '#fff'} opacity={on ? 1 : 0.28} size={20} />\n                </li>\n              )\n            })}\n          </ul>\n        )\n",
+   "        return (\n          <li key={i} aria-label={on ? earnedLabel : emptyLabel} data-stamp={on ? 'earned' : 'empty'}\n            className=\"flex items-center justify-center rounded-full\"\n            style={{ width: 34, height: 34, background: on ? '#fff' : 'transparent', border: on ? '2px solid #fff' : '2px dashed rgba(255,255,255,0.55)' }}>\n            <StampMark look={look} colour={on ? '#000' : '#fff'} opacity={on ? 1 : 0.28} size={20} />\n          </li>\n        )\n"
+  ],
+  [
+   "      })}\n    </div>\n  )\n",
+   "      })}\n    </ul>\n  )\n"
+  ]
+ ],
+ "components/manage/AccountingSettings.tsx": [
+  [
+   "//   • \"WHERE EACH PART GOES\" — one dropdown per part from the program's own accounts and tax rates (refreshed on open), \"Create these for me\";\n//   • \"Send as drafts\" (Xero only — QuickBooks has no drafts), the Stripe feed note (\"Send now\" moved to Reports › Accounting only, loyalty-3 9b);\n//   • paused (\"Pick the account for {part} again\", the row marked), revoked, and a day of failures (\"Couldn't send {day}. We'll keep trying.\").\n",
+   "//   • \"WHERE EACH PART GOES\" — one dropdown per part from the program's own accounts and tax rates (refreshed on open), \"Create these for me\";\n//   • \"Send as drafts\" (Xero only — QuickBooks has no drafts), \"Send now\", the Stripe feed note;\n//   • paused (\"Pick the account for {part} again\", the row marked), revoked, and a day of failures (\"Couldn't send {day}. We'll keep trying.\").\n"
+  ],
+  [
+   "//     `waiting`, lib/accounting/history.ts waitingDay).\n// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts,\n// accounting_disconnect (app/api/manage/route.ts).\n",
+   "//     `waiting`, lib/accounting/history.ts waitingDay).\n// Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts, accounting_send_now,\n// accounting_disconnect (app/api/manage/route.ts).\n"
+  ],
+  [
+   "          <div className=\"flex flex-wrap gap-2 border-t border-slate-100 pt-3\">\n            {/* loyalty-3 9b: \"Send now\" lives only on Reports › Accounting now — Settings keeps \"See what's been sent ›\". */}\n            <button type=\"button\" className={`${btn} bg-white border-slate-300 text-red-700`} disabled={!!busy} data-accounting-disconnect=\"\"\n",
+   "          <div className=\"flex flex-wrap gap-2 border-t border-slate-100 pt-3\">\n            <button type=\"button\" className={`${btn} bg-slate-900 border-slate-900 text-white`} disabled={!!busy || paused} data-accounting-send-now=\"\"\n              onClick={() => { void run('send', 'accounting_send_now', {}, r => {\n                const res = (r?.result ?? {}) as { sent?: string[]; drafted?: string[] }\n                const n = (res.sent?.length ?? 0) + (res.drafted?.length ?? 0)\n                return n ? t('accounting.sendNowDone', { n }) : t('accounting.sendNowNothing')\n              }) }}>{t('accounting.sendNow')}</button>\n            <button type=\"button\" className={`${btn} bg-white border-slate-300 text-red-700`} disabled={!!busy} data-accounting-disconnect=\"\"\n"
+  ]
+ ],
+ "components/manage/reports/ReportsAccounting.tsx": [
+  [
+   "type Api = (action: string, extra?: Record<string, unknown>) => Promise<any>\ntype Status = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | 'sending' | null\ntype Day = {\n",
+   "type Api = (action: string, extra?: Record<string, unknown>) => Promise<any>\ntype Status = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | null\ntype Day = {\n"
+  ],
+  [
+   "const STATUS_TONE: Record<Exclude<Status, null>, string> = {\n  sent: 'text-emerald-700', draft: 'text-emerald-700', failed: 'text-amber-700', paused: 'text-red-700', nothing: 'text-slate-500', not_trading: 'text-slate-400', waiting: 'text-amber-700', sending: 'text-slate-600',\n}\n",
+   "const STATUS_TONE: Record<Exclude<Status, null>, string> = {\n  sent: 'text-emerald-700', draft: 'text-emerald-700', failed: 'text-amber-700', paused: 'text-red-700', nothing: 'text-slate-500', not_trading: 'text-slate-400', waiting: 'text-amber-700',\n}\n"
+  ],
+  [
+   "  nothing: 'accountingTab.status.nothing', not_trading: 'accountingTab.status.notTrading', waiting: 'accountingTab.status.waiting',\n  sending: 'accountingTab.status.sending',\n} as const\n",
+   "  nothing: 'accountingTab.status.nothing', not_trading: 'accountingTab.status.notTrading', waiting: 'accountingTab.status.waiting',\n} as const\n"
+  ]
+ ],
+ "lib/accounting/history.ts": [
+  [
+   "//       waiting (\"Waiting — close {event} to finish this day\") — an event that day is still open (accounting-1 open item 9);\n//       sending (\"Sending soon\", loyalty-3 9c) — complete but not sent yet, and the truck is connected (active, the day on or after its start):\n//         the next run sends it;\n//       null — complete but never going (no connection, revoked, before it started), or still in progress.\n//   • `waiting` (for Settings): the oldest day held open by an event the truck left open, whatever the range.\n",
+   "//       waiting (\"Waiting — close {event} to finish this day\") — an event that day is still open (accounting-1 open item 9);\n//       null — closed but not sent (no connection, before it started, or due at the next run), or still in progress.\n//   • `waiting` (for Settings): the oldest day held open by an event the truck left open, whatever the range.\n"
+  ],
+  [
+   "export const HISTORY_MAX_DAYS = 93\nexport type DayStatus = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | 'sending' | null\nexport interface HistEvent extends AccEvent { label: string }\n",
+   "export const HISTORY_MAX_DAYS = 93\nexport type DayStatus = 'sent' | 'draft' | 'failed' | 'paused' | 'nothing' | 'not_trading' | 'waiting' | null\nexport interface HistEvent extends AccEvent { label: string }\n"
+  ],
+  [
+   "    const docs = input.docs.filter(d => d.trading_day === day && d.total_minor > 0)\n    const c = input.conn\n    // loyalty-3 9c: complete, not sent, and the next run will send it → \"Sending soon\"; with no connection it stays blank\n    const goesNext = !!c && c.status === 'active' && day >= c.start_day\n    if (!s.closed || !docs.length) return goesNext ? { ...row, status: 'sending' as DayStatus } : row\n    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }\n",
+   "    const docs = input.docs.filter(d => d.trading_day === day && d.total_minor > 0)\n    if (!s.closed || !docs.length) return row\n    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }\n"
+  ],
+  [
+   "    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }\n    if (!c || c.status === 'revoked' || day < c.start_day) return row          // never going: the files are how this day reaches the books\n",
+   "    if (docs.every(d => d.status === 'sent' || d.status === 'draft')) return { ...row, status: (docs.some(d => d.status === 'draft') ? 'draft' : 'sent') as DayStatus }\n    const c = input.conn\n    if (!c || c.status === 'revoked' || day < c.start_day) return row          // never going: the files are how this day reaches the books\n"
+  ],
+  [
+   "    if (docs.some(d => d.status === 'failed')) return { ...row, status: 'failed' as DayStatus }\n    return { ...row, status: 'sending' as DayStatus }                          // pending: goes at the next run\n  })\n",
+   "    if (docs.some(d => d.status === 'failed')) return { ...row, status: 'failed' as DayStatus }\n    return row                                                                // pending: goes at the next run\n  })\n"
+  ]
+ ],
+ "lib/email.ts": [
+  [
+   "  specialInstructions?: string\n  /** loyalty-2: a loyalty reward line (at 0) — the customer’s email names it \"{dish} (loyalty reward)\" (loyalty-3 wording). */\n  loyalty?: boolean\n",
+   "  specialInstructions?: string\n  /** loyalty-2: a stamp card reward line (at 0) — the customer's email names it \"{dish} (stamp card reward)\". */\n  loyalty?: boolean\n"
+  ],
+  [
+   "  // loyalty-2: a stamp card reward reads \"{dish} (stamp card reward)\" (at 0) — in both parts of this email.\n  params = { ...params, items: params.items.map(i => i.loyalty === true ? { ...i, name: t('loyaltyLine', { dish: i.name }) } : i) }\n  // Single-sourced line rendering (item + deal rows) — see renderOrderLinesHtml.\n",
+   "  // loyalty-2: a stamp card reward reads \"{dish} (stamp card reward)\" (at 0) — in both parts of this email.\n  params = { ...params, items: params.items.map(i => i.loyalty === true ? { ...i, name: t('loyaltyLine', { reward: i.name }) } : i) }\n  // Single-sourced line rendering (item + deal rows) — see renderOrderLinesHtml.\n"
+  ]
+ ],
+ "lib/loyalty/checkout.ts": [
+  [
+   "//   • a free item → ONE ordinary line of that dish at 0 (no options), carrying `loyalty: true` and the reward's words, so the kitchen\n//     cooks it like any line (the KDS shows a \"LOYALTY\" badge, the ticket \"(LOYALTY)\") and the customer sees \"{dish} (loyalty reward)\"\n//     at 0 (loyalty-3's wording). Never folded into a discount. If the dish has been hidden (or deleted), any visible dish up to the reward dish's\n//     price then counts.\n",
+   "//   • a free item → ONE ordinary line of that dish at 0 (no options), carrying `loyalty: true` and the reward's words, so the kitchen\n//     cooks it like any line (the KDS shows a \"LOYALTY\" badge, the ticket \"(LOYALTY)\") and the customer sees \"{reward} (stamp card\n//     reward)\" at 0. Never folded into a discount. If the dish has been hidden (or deleted), any visible dish up to the reward dish's\n//     price then counts.\n"
+  ],
+  [
+   "import { toMinor, fromMinor } from '@/lib/order-repricing'\nimport { hasKey, keysOf } from './keys'\n\n",
+   "import { toMinor, fromMinor } from '@/lib/order-repricing'\n\n"
+  ],
+  [
+   "export async function resolveCheckoutReward(a: {\n  db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null; country?: string | null }\n  email: string | null | undefined; phone?: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date\n}): Promise<{ ok: true; reward: AppliedReward | null } | { ok: false; code: RewardRefusal }> {\n",
+   "export async function resolveCheckoutReward(a: {\n  db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null }\n  email: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date\n}): Promise<{ ok: true; reward: AppliedReward | null } | { ok: false; code: RewardRefusal }> {\n"
+  ],
+  [
+   "  const ref = typeof r.ref === 'string' && REF.test(r.ref) ? r.ref : null\n  const keys = keysOf(a.truck.id, a.email, a.phone, a.truck.country)   // loyalty-3: the card by the email, else the phone\n  if (!ref || !hasKey(keys) || isDemoIdentifier(a.truck.id) || !(await loyaltySwitchOn(a.db, a.req))) return { ok: false, code: 'loyalty_reward_unavailable' }\n  const store = supabaseLoyaltyStore(a.db)\n",
+   "  const ref = typeof r.ref === 'string' && REF.test(r.ref) ? r.ref : null\n  if (!ref || !a.email || isDemoIdentifier(a.truck.id) || !(await loyaltySwitchOn(a.db, a.req))) return { ok: false, code: 'loyalty_reward_unavailable' }\n  const store = supabaseLoyaltyStore(a.db)\n"
+  ],
+  [
+   "  const now = a.now ?? new Date()\n  const ready = await readyReward(store, a.truck.id, keys, now, ref)\n  if (!ready) return { ok: false, code: 'loyalty_reward_unavailable' }\n",
+   "  const now = a.now ?? new Date()\n  const ready = await readyReward(store, a.truck.id, a.email, now, ref)\n  if (!ready) return { ok: false, code: 'loyalty_reward_unavailable' }\n"
+  ]
+ ],
+ "lib/loyalty/mark.ts": [
+  [
+   "// THE COLOUR: there is no truck colour in HatchGrab (no column, no setting), so the card takes the logo's dominant colour, darkened\n// until white text on it reads (contrast ≥ 4.5:1); no logo, or a black/white/grey one → navy #0F2440 (loyalty-3; was HatchGrab's dark\n// orange).\nimport 'server-only'\n",
+   "// THE COLOUR: there is no truck colour in HatchGrab (no column, no setting), so the card takes the logo's dominant colour, darkened\n// until white text on it reads (contrast ≥ 4.5:1); no logo, or a black/white/grey one → HatchGrab's own dark orange. A decision to\n// confirm (report §2).\nimport 'server-only'\n"
+  ],
+  [
+   "export const PHOTO_SPLIT = 0.85\n// loyalty-3 (26 December 2026, the loyalty-2 review): no logo (or a grey one) → navy #0F2440 (contrast with white 15.9:1), not orange.\nexport const DEFAULT_CARD_COLOUR = '#0F2440'\n\n",
+   "export const PHOTO_SPLIT = 0.85\nexport const DEFAULT_CARD_COLOUR = '#C2410C'   // HatchGrab orange, darkened for white text (contrast 5.2:1)\n\n"
+  ],
+  [
+   "  if (sat < 0.25 || max < 40) return null\n  return darkenForWhite(r, g, b)\n}\n/** loyalty-3: darkened (hue kept) until white text has AT LEAST 4.5:1 — checked on the rounded colour that is actually used. */\nexport function darkenForWhite(r: number, g: number, b: number): string {\n  for (let k = 1; k > 0; k -= 0.02) {\n    const rr = Math.round(r * k), gg = Math.round(g * k), bb = Math.round(b * k)\n    if (contrastWithWhite(rr, gg, bb) >= 4.5) return hex(rr, gg, bb)\n  }\n  return '#000000'\n}\n/** Any card colour made safe for white text (a stored or computed one): darkened until 4.5:1; unreadable input → navy. */\nexport function readableCardColour(c: string | null | undefined): string {\n  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(c ?? '').trim())\n  if (!m) return DEFAULT_CARD_COLOUR\n  return darkenForWhite(parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16))\n}\n",
+   "  if (sat < 0.25 || max < 40) return null\n  let k = 1\n  while (contrastWithWhite(r * k, g * k, b * k) < 4.5 && k > 0.2) k -= 0.04\n  return hex(r * k, g * k, b * k)\n}\n"
+  ]
+ ],
+ "lib/loyalty/model.ts": [
+  [
+   "import { STAMP_ICONS, type StampIcon } from './icons'\nimport { contactOf } from './contact'\nimport { keysOfContact, type CardKeys } from './keys'\n// loyalty-3 (26 December 2026, docs/loyalty-3-report.md): a card is found by the order's email AND/OR its phone number (each a keyed\n// hash, lib/loyalty/keys.ts): an order with either earns its stamp. The decision carries both keys; the database function\n// (loyalty_apply_stamp_3) finds the card by the email, else the phone, else makes one.\n\n",
+   "import { STAMP_ICONS, type StampIcon } from './icons'\n\n"
+  ],
+  [
+   "  customerEmail: string | null\n  /** loyalty-3: the order's phone number as typed, and the truck's country (to read a national number). */\n  customerPhone?: string | null\n  country?: string | null\n  total: number | null\n",
+   "  customerEmail: string | null\n  total: number | null\n"
+  ],
+  [
+   "export type StampDecision =\n  | { stamp: true; customerKey: string; keys: CardKeys; stampedAt: string }\n  | { stamp: false; reason: 'loyalty_off' | 'demo_truck' | 'not_collected' | 'no_time' | 'before_enabled' | 'no_email' | 'zero_total' | 'test_mode' | 'cancelled' | 'refunded' | 'not_delivered_yet' }\n",
+   "export type StampDecision =\n  | { stamp: true; customerKey: string; stampedAt: string }\n  | { stamp: false; reason: 'loyalty_off' | 'demo_truck' | 'not_collected' | 'no_time' | 'before_enabled' | 'no_email' | 'zero_total' | 'test_mode' | 'cancelled' | 'refunded' | 'not_delivered_yet' }\n"
+  ],
+  [
+   "  if (nowIso && Date.parse(completedAt) > Date.parse(nowIso)) return { stamp: false, reason: 'not_delivered_yet' }   // loyalty-2: out for delivery, not yet due\n  const contact = contactOf(o.customerEmail, o.customerPhone, o.country)\n  if (!contact.email && !contact.phone) return { stamp: false, reason: 'no_email' }   // loyalty-3: no email AND no usable phone\n  if (!(Number(o.total) > 0)) return { stamp: false, reason: 'zero_total' }\n",
+   "  if (nowIso && Date.parse(completedAt) > Date.parse(nowIso)) return { stamp: false, reason: 'not_delivered_yet' }   // loyalty-2: out for delivery, not yet due\n  const email = normaliseEmail(o.customerEmail)\n  if (!email) return { stamp: false, reason: 'no_email' }\n  if (!(Number(o.total) > 0)) return { stamp: false, reason: 'zero_total' }\n"
+  ],
+  [
+   "  if (fullyRefunded(o)) return { stamp: false, reason: 'refunded' }\n  const keys = keysOfContact(o.truckId, contact)\n  return { stamp: true, customerKey: (keys.emailKey ?? keys.phoneKey)!, keys, stampedAt: completedAt }\n}\n",
+   "  if (fullyRefunded(o)) return { stamp: false, reason: 'refunded' }\n  return { stamp: true, customerKey: emailHash(o.truckId, email), stampedAt: completedAt }\n}\n"
+  ]
+ ],
+ "lib/loyalty/run.ts": [
+  [
+   "import { inQuietHours, outOfQuietHours } from '@/lib/reviews/model'\nimport type { CardKeys } from './keys'\n\n",
+   "import { inQuietHours, outOfQuietHours } from '@/lib/reviews/model'\n\n"
+  ],
+  [
+   "  timeZone: string\n  /** loyalty-3: the truck's country — a phone number written nationally is read in it. */\n  country?: string | null\n  /** Today's reward terms (the dish's name and price filled in), or null when the reward is not set up. */\n",
+   "  timeZone: string\n  /** Today's reward terms (the dish's name and price filled in), or null when the reward is not set up. */\n"
+  ],
+  [
+   "}\nexport type ApplyResult = { result: 'stamped' | 'duplicate' | 'wrong_truck' | 'same_visit'; cardId: string | null; stamps: number | null; rewardId: string | null\n  /** loyalty-3: the order's email and phone were on two different cards (the email's card was used, nothing merged). */\n  split?: boolean }\nexport type ReverseResult = { result: 'reversed' | 'already_reversed' | 'no_stamp'; cardId: string | null; stamps: number | null; voidedRewardId: string | null }\n",
+   "}\nexport type ApplyResult = { result: 'stamped' | 'duplicate' | 'wrong_truck' | 'same_visit'; cardId: string | null; stamps: number | null; rewardId: string | null }\nexport type ReverseResult = { result: 'reversed' | 'already_reversed' | 'no_stamp'; cardId: string | null; stamps: number | null; voidedRewardId: string | null }\n"
+  ],
+  [
+   "  redeemedRewards(truckId: string, sinceIso: string): Promise<{ orderKey: string; order: Facts | null }[]>\n  applyStamp(a: { truckId: string; customerKey: string; keys: CardKeys; orderKey: string; visitKey: string; stampedAt: string; stampsRequired: number;\n    settings: LoyaltySettings; terms: RewardTerms; notifyDueAt: string; nowIso: string }): Promise<ApplyResult>\n",
+   "  redeemedRewards(truckId: string, sinceIso: string): Promise<{ orderKey: string; order: Facts | null }[]>\n  applyStamp(a: { truckId: string; customerKey: string; orderKey: string; visitKey: string; stampedAt: string; stampsRequired: number;\n    settings: LoyaltySettings; terms: RewardTerms; notifyDueAt: string; nowIso: string }): Promise<ApplyResult>\n"
+  ],
+  [
+   "  for (const o of sorted) {\n    const d = stampDecision({ ...o, country: o.country ?? t.country ?? 'GB' }, s, deps.isDemo, nowIso)   // loyalty-3: the truck's country reads a phone\n    if (!d.stamp) { r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1; continue }\n",
+   "  for (const o of sorted) {\n    const d = stampDecision(o, s, deps.isDemo, nowIso)\n    if (!d.stamp) { r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1; continue }\n"
+  ],
+  [
+   "    if (!d.stamp) { r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1; continue }\n    const x = await store.applyStamp({ truckId: s.truckId, customerKey: d.customerKey, keys: d.keys, orderKey: o.orderKey, visitKey: visitKeyOf(o.eventId, d.stampedAt, t.timeZone),\n      stampedAt: d.stampedAt, stampsRequired: s.stampsRequired, settings: s, terms: t.terms!, notifyDueAt: outOfQuietHours(nowIso, t.timeZone), nowIso })\n",
+   "    if (!d.stamp) { r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1; continue }\n    const x = await store.applyStamp({ truckId: s.truckId, customerKey: d.customerKey, orderKey: o.orderKey, visitKey: visitKeyOf(o.eventId, d.stampedAt, t.timeZone),\n      stampedAt: d.stampedAt, stampsRequired: s.stampsRequired, settings: s, terms: t.terms!, notifyDueAt: outOfQuietHours(nowIso, t.timeZone), nowIso })\n"
+  ],
+  [
+   "  const eligible = orders.filter(o => {\n    const d = stampDecision({ ...o, country: o.country ?? t.country ?? 'GB' }, asIfAlwaysOn.settings, deps.isDemo, nowIso)\n    if (!d.stamp) r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1\n",
+   "  const eligible = orders.filter(o => {\n    const d = stampDecision(o, asIfAlwaysOn.settings, deps.isDemo, nowIso)\n    if (!d.stamp) r.skipped[d.reason] = (r.skipped[d.reason] ?? 0) + 1\n"
+  ]
+ ],
+ "lib/loyalty/service.ts": [
+  [
+   "// The email is never stored: it is normalised and hashed with the truck id (the same key reviews use), then thrown away.\nimport { heldElsewhere, isAvailable, nextSettings, progressOf, type LoyaltySettings, type Reward, type RewardTerms, type SettingsInput, type SettingsProblem } from './model'\nimport { hasKey, type CardKeys } from './keys'\n// loyalty-3 (26 December 2026, docs/loyalty-3-report.md): every lookup takes the card's KEYS (the email's and/or the phone's keyed\n// hashes, lib/loyalty/keys.ts) instead of an email: the card is the email's, else the phone's.\n\n",
+   "// The email is never stored: it is normalised and hashed with the truck id (the same key reviews use), then thrown away.\nimport { emailHash, heldElsewhere, isAvailable, nextSettings, normaliseEmail, progressOf, type LoyaltySettings, type Reward, type RewardTerms, type SettingsInput, type SettingsProblem } from './model'\n\n"
+  ],
+  [
+   "  menuItemBelongs(truckId: string, itemId: string): Promise<boolean>\n  card(truckId: string, keys: CardKeys): Promise<{ id: string; stamps: number; lifetimeStamps: number; target?: number | null } | null>\n  rewards(cardId: string): Promise<Reward[]>\n",
+   "  menuItemBelongs(truckId: string, itemId: string): Promise<boolean>\n  card(truckId: string, customerKey: string): Promise<{ id: string; stamps: number; lifetimeStamps: number; target?: number | null } | null>\n  rewards(cardId: string): Promise<Reward[]>\n"
+  ],
+  [
+   "/** The customer's card at this truck, or null: no usable email, loyalty not set up, or no card yet. */\nexport async function getLoyaltyCard(store: LoyaltyServiceStore, truckId: string, keys: CardKeys, now: Date = new Date()): Promise<LoyaltyCardView | null> {\n  if (!hasKey(keys)) return null\n  const [settings, card] = await Promise.all([store.settings(truckId), store.card(truckId, keys)])\n  if (!settings || !card) return null\n",
+   "/** The customer's card at this truck, or null: no usable email, loyalty not set up, or no card yet. */\nexport async function getLoyaltyCard(store: LoyaltyServiceStore, truckId: string, email: string, now: Date = new Date()): Promise<LoyaltyCardView | null> {\n  const e = normaliseEmail(email)\n  if (!e) return null\n  const [settings, card] = await Promise.all([store.settings(truckId), store.card(truckId, emailHash(truckId, e))])\n  if (!settings || !card) return null\n"
+  ],
+  [
+   " */\nexport async function readyReward(store: LoyaltyServiceStore, truckId: string, keys: CardKeys, now: Date = new Date(), ref: string | null = null): Promise<ReadyReward | null> {\n  if (!hasKey(keys)) return null\n  const card = await store.card(truckId, keys)\n  if (!card) return null\n",
+   " */\nexport async function readyReward(store: LoyaltyServiceStore, truckId: string, email: string, now: Date = new Date(), ref: string | null = null): Promise<ReadyReward | null> {\n  const e = normaliseEmail(email)\n  if (!e) return null\n  const card = await store.card(truckId, emailHash(truckId, e))\n  if (!card) return null\n"
+  ],
+  [
+   " *  an empty card (0 stamps). */\nexport async function cardForOrder(store: LoyaltyServiceStore, args: { truckId: string; keys: CardKeys; orderKey: string; visitKey: string | null; settings: LoyaltySettings; now?: Date }): Promise<OrderCardView | null> {\n  if (!hasKey(args.keys)) return null\n  const nowIso = (args.now ?? new Date()).toISOString()\n",
+   " *  an empty card (0 stamps). */\nexport async function cardForOrder(store: LoyaltyServiceStore, args: { truckId: string; email: string | null; orderKey: string; visitKey: string | null; settings: LoyaltySettings; now?: Date }): Promise<OrderCardView | null> {\n  const e = normaliseEmail(args.email)\n  if (!e) return null\n  const nowIso = (args.now ?? new Date()).toISOString()\n"
+  ],
+  [
+   "  const nowIso = (args.now ?? new Date()).toISOString()\n  const card = await store.card(args.truckId, args.keys)\n  if (!card) {\n",
+   "  const nowIso = (args.now ?? new Date()).toISOString()\n  const card = await store.card(args.truckId, emailHash(args.truckId, e))\n  if (!card) {\n"
+  ]
+ ],
+ "lib/loyalty/store.ts": [
+  [
+   "const PAGE = 1000, CHUNK = 200\nconst ORDER_COLS = 'order_key, truck_id, status, collected_at, customer_email, customer_phone, total, payment_status, event_id, order_type, delivery_due_at'   // loyalty-3: + customer_phone\nconst REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label'\n",
+   "const PAGE = 1000, CHUNK = 200\nconst ORDER_COLS = 'order_key, truck_id, status, collected_at, customer_email, total, payment_status, event_id, order_type, delivery_due_at'\nconst REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label'\n"
+  ],
+  [
+   "          : { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }\n      out.push({ settings, active: !!t && t.active !== false, planAllows: !!t && truckCan(t as never, catalog, 'loyalty'), country: s(t?.country) ?? 'GB',\n        timeZone: await truckTimeZone({ timezone: s(t?.timezone), country: s(t?.country) ?? 'GB' }), terms })\n",
+   "          : { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }\n      out.push({ settings, active: !!t && t.active !== false, planAllows: !!t && truckCan(t as never, catalog, 'loyalty'),\n        timeZone: await truckTimeZone({ timezone: s(t?.timezone), country: s(t?.country) ?? 'GB' }), terms })\n"
+  ],
+  [
+   "        let q = db.from('orders').select(ORDER_COLS).eq('truck_id', truckId).eq('status', 'collected').gte('collected_at', sinceIso)\n          .or('customer_email.not.is.null,customer_phone.not.is.null').gt('total', 0)   // loyalty-3: an email or a phone number\n        if (untilIso) q = q.lt('collected_at', untilIso)\n",
+   "        let q = db.from('orders').select(ORDER_COLS).eq('truck_id', truckId).eq('status', 'collected').gte('collected_at', sinceIso)\n          .not('customer_email', 'is', null).gt('total', 0)\n        if (untilIso) q = q.lt('collected_at', untilIso)\n"
+  ],
+  [
+   "        orderKey: String(o.order_key), truckId: String(o.truck_id), status: s(o.status), collectedAt: s(o.collected_at), customerEmail: s(o.customer_email),\n        customerPhone: s(o.customer_phone), total: n(o.total), paymentStatus: s(o.payment_status), eventId: s(o.event_id), orderType: s(o.order_type), deliveryDueAt: s(o.delivery_due_at),\n        ...pay.get(String(o.order_key))!,\n",
+   "        orderKey: String(o.order_key), truckId: String(o.truck_id), status: s(o.status), collectedAt: s(o.collected_at), customerEmail: s(o.customer_email),\n        total: n(o.total), paymentStatus: s(o.payment_status), eventId: s(o.event_id), orderType: s(o.order_type), deliveryDueAt: s(o.delivery_due_at),\n        ...pay.get(String(o.order_key))!,\n"
+  ],
+  [
+   "    async applyStamp(a): Promise<ApplyResult> {\n      // loyalty-3: the card by the email key, else the phone key, else a new one (migration 20261191)\n      const r = await rpcRow('loyalty_apply_stamp_3', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,\n        p_stamped_at: a.stampedAt, p_stamps_required: a.stampsRequired, p_expiry: a.settings.rewardExpiry,\n",
+   "    async applyStamp(a): Promise<ApplyResult> {\n      const r = await rpcRow('loyalty_apply_stamp_2', { p_truck_id: a.truckId, p_customer_key: a.customerKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,\n        p_stamped_at: a.stampedAt, p_stamps_required: a.stampsRequired, p_expiry: a.settings.rewardExpiry,\n"
+  ],
+  [
+   "        p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label, p_notify_due: a.notifyDueAt, p_now: a.nowIso })\n      return { result: r.out_result as ApplyResult['result'], cardId: s(r.out_card_id), stamps: n(r.out_stamps), rewardId: s(r.out_reward_id), split: r.out_split === true }\n    },\n",
+   "        p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label, p_notify_due: a.notifyDueAt, p_now: a.nowIso })\n      return { result: r.out_result as ApplyResult['result'], cardId: s(r.out_card_id), stamps: n(r.out_stamps), rewardId: s(r.out_reward_id) }\n    },\n"
+  ],
+  [
+   "    },\n    /** loyalty-3: the card for these keys — the email's card first, else the phone's (loyalty_card_keys). */\n    async card(truckId, keys) {\n      let cardId: string | null = null\n      for (const [kind, hash] of [['email', keys.emailKey], ['phone', keys.phoneKey]] as const) {\n        if (!hash || cardId) continue\n        const { data, error } = await db.from('loyalty_card_keys').select('card_id').eq('truck_id', truckId).eq('kind', kind).eq('key_hash', hash).maybeSingle()\n        fail('card key', error)\n        cardId = (data as Row | null)?.card_id ? String((data as Row).card_id) : null\n      }\n      if (!cardId) return null\n      const { data, error } = await db.from('loyalty_cards').select('id, stamps, lifetime_stamps, target').eq('id', cardId).eq('truck_id', truckId).maybeSingle()\n      fail('card', error)\n",
+   "    },\n    async card(truckId, customerKey) {\n      const { data, error } = await db.from('loyalty_cards').select('id, stamps, lifetime_stamps, target').eq('truck_id', truckId).eq('customer_key', customerKey).maybeSingle()\n      fail('card', error)\n"
+  ]
+ ],
+ "lib/loyalty/view.ts": [
+  [
+   "import { visitKeyOf, type LoyaltySettings } from './model'\nimport { markForLogo, readableCardColour, resolveStampStyle } from './mark'\nimport type { StampIcon } from './icons'\n",
+   "import { visitKeyOf, type LoyaltySettings } from './model'\nimport { DEFAULT_CARD_COLOUR, markForLogo, resolveStampStyle } from './mark'\nimport type { StampIcon } from './icons'\n"
+  ],
+  [
+   "import { isDemoIdentifier } from '@/lib/demo'\nimport { hasKey, keysOf } from './keys'\n\n",
+   "import { isDemoIdentifier } from '@/lib/demo'\n\n"
+  ],
+  [
+   "    truckName: String(truck.name ?? ''),\n    colour: readableCardColour(mark?.colour),   // loyalty-3: always ≥ 4.5:1 with white; no logo → navy #0F2440\n    stamp: style.kind === 'logo' && truck.logo_storage_path ? { kind: 'logo', url: markUrl(truck.id, truck.logo_storage_path) } : { kind: 'icon', icon: style.kind === 'icon' ? style.icon : 'star' },\n",
+   "    truckName: String(truck.name ?? ''),\n    colour: mark?.colour ?? DEFAULT_CARD_COLOUR,\n    stamp: style.kind === 'logo' && truck.logo_storage_path ? { kind: 'logo', url: markUrl(truck.id, truck.logo_storage_path) } : { kind: 'icon', icon: style.kind === 'icon' ? style.icon : 'star' },\n"
+  ],
+  [
+   " * The order confirmation's stamp card, or null. Shown ONLY when loyalty is on (the global switch — or the local override — the truck's\n * switch and its plan) and the order has an email or (loyalty-3) a phone number; never on a demo truck. Reached through the order's own link, for its own address.\n */\n",
+   " * The order confirmation's stamp card, or null. Shown ONLY when loyalty is on (the global switch — or the local override — the truck's\n * switch and its plan) and the order has an email; never on a demo truck. Reached through the order's own link, for its own address.\n */\n"
+  ],
+  [
+   "export async function loyaltyForOrder(db: SupabaseClient, req: { headers: { get(name: string): string | null } } | null,\n  o: { orderKey: string; truckId: string; email: string | null; phone?: string | null; eventId: string | null; at: string | null }): Promise<OrderLoyalty | null> {\n  if (isDemoIdentifier(o.truckId)) return null\n  if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off\n",
+   "export async function loyaltyForOrder(db: SupabaseClient, req: { headers: { get(name: string): string | null } } | null,\n  o: { orderKey: string; truckId: string; email: string | null; eventId: string | null; at: string | null }): Promise<OrderLoyalty | null> {\n  if (!o.email || isDemoIdentifier(o.truckId)) return null\n  if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off\n"
+  ],
+  [
+   "  if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off\n  // loyalty-3: the order's phone number counts too — read here (never added to the order page's own answer)\n  let phone = o.phone ?? null\n  if (phone === null || phone === undefined) {\n    const { data: ph } = await db.from('orders').select('customer_phone').eq('order_key', o.orderKey).maybeSingle()\n    phone = (ph as { customer_phone?: string | null } | null)?.customer_phone ?? null\n  }\n  if (!o.email && !phone) return null\n  const store = supabaseLoyaltyStore(db)\n",
+   "  if (!(await loyaltySwitchOn(db, req))) return null              // ← the only read while loyalty is off\n  const store = supabaseLoyaltyStore(db)\n"
+  ],
+  [
+   "  const tz = await truckTimeZone({ timezone: (truck as Truck).timezone ?? null, country: (truck as Truck).country ?? 'GB' })\n  const keys = keysOf(o.truckId, o.email, phone, (truck as Truck).country ?? 'GB')\n  if (!hasKey(keys)) return null\n  const card = await cardForOrder(store, { truckId: o.truckId, keys, orderKey: o.orderKey, settings,\n    visitKey: visitKeyOf(o.eventId, o.at ?? new Date().toISOString(), tz) })\n",
+   "  const tz = await truckTimeZone({ timezone: (truck as Truck).timezone ?? null, country: (truck as Truck).country ?? 'GB' })\n  const card = await cardForOrder(store, { truckId: o.truckId, email: o.email, orderKey: o.orderKey, settings,\n    visitKey: visitKeyOf(o.eventId, o.at ?? new Date().toISOString(), tz) })\n"
+  ],
+  [
+   "  const q = `o=${encodeURIComponent(o.orderKey)}&t=${encodeURIComponent(String((truck as Truck & { slug?: string }).slug ?? o.truckId))}`\n  // loyalty-3: a pass is made from the order's email (Wallet passes stay email-only): no email, no Wallet buttons\n  const wallet: WalletLinks = { apple: offer.apple && o.email ? `/api/wallet/apple?${q}` : null, google: offer.google && o.email ? `/api/wallet/google?${q}` : null }\n  return { ...(await cardLook(db, truck as Truck, settings)), card, reward, perVisit: true, wallet }\n",
+   "  const q = `o=${encodeURIComponent(o.orderKey)}&t=${encodeURIComponent(String((truck as Truck & { slug?: string }).slug ?? o.truckId))}`\n  const wallet: WalletLinks = { apple: offer.apple ? `/api/wallet/apple?${q}` : null, google: offer.google ? `/api/wallet/google?${q}` : null }\n  return { ...(await cardLook(db, truck as Truck, settings)), card, reward, perVisit: true, wallet }\n"
+  ]
+ ],
+ "lib/loyalty/wallet/apple.ts": [
+  [
+   "\nconst rgb = (hex: string) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim()); return m ? `rgb(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)})` : 'rgb(15, 36, 64)' }   // loyalty-3: navy, the card's default\n\n",
+   "\nconst rgb = (hex: string) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim()); return m ? `rgb(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)})` : 'rgb(194, 65, 12)' }\n\n"
+  ]
+ ],
+ "lib/loyalty/wallet/data.ts": [
+  [
+   "  const key = emailHash(String((truck as Row).id), email)   // the card key: the keyed hash of (truck + normalised email), as everywhere\n  // loyalty-3: through loyalty_card_keys, so a card first made by a phone number and later linked to this email is the one found\n  const { data: cardId, error } = await db.rpc('loyalty_card_for_pass_2', { p_truck_id: (truck as Row).id, p_email_key: key })\n  if (error || !cardId) return null\n",
+   "  const key = emailHash(String((truck as Row).id), email)   // the card key: the keyed hash of (truck + normalised email), as everywhere\n  const { data: cardId, error } = await db.rpc('loyalty_card_for_pass', { p_truck_id: (truck as Row).id, p_customer_key: key })\n  if (error || !cardId) return null\n"
+  ]
+ ],
+ "lib/loyalty/wallet/server.ts": [
+  [
+   "}\nexport const pkpassHeaders = (p: PassRow, updatedAt: string) => ({ 'content-type': PKPASS_TYPE, 'content-disposition': `attachment; filename=\"loyalty-card.pkpass\"`,\n  'last-modified': new Date(updatedAt).toUTCString(), 'cache-control': 'no-store' })\n",
+   "}\nexport const pkpassHeaders = (p: PassRow, updatedAt: string) => ({ 'content-type': PKPASS_TYPE, 'content-disposition': `attachment; filename=\"stamp-card.pkpass\"`,\n  'last-modified': new Date(updatedAt).toUTCString(), 'cache-control': 'no-store' })\n"
+  ]
+ ],
+ "lib/loyalty/wallet/strip.ts": [
+  [
+   "// card's stamps drawn server-side exactly as the order confirmation draws them: earned = the black mark on a white circle; to go = a faint\n// (28%) white mark in a dashed white circle; on the card's colour. loyalty-3: rows of up to 4 (5 for targets of 10, 15 or 20) — lib/loyalty/rows.ts.\n// The mark is the truck's logo mark (lib/loyalty/mark.ts: black ink on transparent) or one of the stamp icons (lib/loyalty/icons.ts).\n",
+   "// card's stamps drawn server-side exactly as the order confirmation draws them: earned = the black mark on a white circle; to go = a faint\n// (28%) white mark in a dashed white circle; on the card's colour. One row up to 10 stamps, two rows above that (the target is 2–20).\n// The mark is the truck's logo mark (lib/loyalty/mark.ts: black ink on transparent) or one of the stamp icons (lib/loyalty/icons.ts).\n"
+  ],
+  [
+   "import { iconSvg, type StampIcon } from '../icons'\nimport { stampRowSizes } from '../rows'\n\n",
+   "import { iconSvg, type StampIcon } from '../icons'\n\n"
+  ],
+  [
+   "\n/** The circles' geometry at `scale` (1, 2 or 3): loyalty-3 — rows of up to 4 (5 for 10, 15 or 20), as on every card (lib/loyalty/rows.ts). */\nexport function stripLayout(target: number, scale: number): { d: number; cells: { x: number; y: number }[] } {\n",
+   "\n/** The circles' geometry at `scale` (1, 2 or 3): one row up to 10, else two rows. */\nexport function stripLayout(target: number, scale: number): { d: number; cells: { x: number; y: number }[] } {\n"
+  ],
+  [
+   "  const W = STRIP_W * scale, H = STRIP_H * scale\n  const sizes = stampRowSizes(target)\n  const rows = sizes.length\n  const perRow = Math.max(...sizes)\n  const gap = 8 * scale, margin = 12 * scale\n  const d = Math.floor(Math.min((W - 2 * margin - (perRow - 1) * gap) / perRow, (H - 2 * margin - (rows - 1) * gap) / rows, 48 * scale))\n",
+   "  const W = STRIP_W * scale, H = STRIP_H * scale\n  const n = Math.max(1, Math.min(20, Math.round(target)))\n  const rows = n > 10 ? 2 : 1\n  const perRow = Math.ceil(n / rows)\n  const gap = 8 * scale, margin = 16 * scale\n  const d = Math.floor(Math.min((W - 2 * margin - (perRow - 1) * gap) / perRow, (H - 2 * margin - (rows - 1) * gap) / rows, 48 * scale))\n"
+  ],
+  [
+   "  const blockH = rows * d + (rows - 1) * gap\n  sizes.forEach((inRow, r) => {\n    const rowW = inRow * d + (inRow - 1) * gap\n",
+   "  const blockH = rows * d + (rows - 1) * gap\n  for (let i = 0; i < n; i++) {\n    const r = Math.floor(i / perRow), c = i % perRow\n    const inRow = r === rows - 1 ? n - perRow * (rows - 1) : perRow\n    const rowW = inRow * d + (inRow - 1) * gap\n"
+  ],
+  [
+   "    const rowW = inRow * d + (inRow - 1) * gap\n    for (let c = 0; c < inRow; c++) cells.push({ x: Math.round((W - rowW) / 2 + c * (d + gap)), y: Math.round((H - blockH) / 2 + r * (d + gap)) })\n  })\n  return { d, cells }\n",
+   "    const rowW = inRow * d + (inRow - 1) * gap\n    cells.push({ x: Math.round((W - rowW) / 2 + c * (d + gap)), y: Math.round((H - blockH) / 2 + r * (d + gap)) })\n  }\n  return { d, cells }\n"
+  ]
+ ]
+}

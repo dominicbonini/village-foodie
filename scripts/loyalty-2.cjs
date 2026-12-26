@@ -17,6 +17,7 @@ const fs = require('fs')
 const path = require('path')
 const REPO = path.resolve(__dirname, '..')
 const kit = require('./_render-kit.cjs')({ cacheTag: 'loyalty-2' })
+const L3 = require('./_loyalty-3-rpc.cjs')
 
 let pass = 0, fail = 0
 const t = (label, ok, detail) => { if (ok) { pass++; console.log('  ✓ ' + label) } else { fail++; console.log('  🔴 ' + label + (detail !== undefined ? `\n      ${typeof detail === 'string' ? detail.slice(0, 900) : JSON.stringify(detail).slice(0, 900)}` : '')) } }
@@ -53,7 +54,8 @@ function fakeDb(seed) {
       // PostgREST's or=(a.is.null,a.lt.X) — the two forms retention uses
       or(expr) {
         const parts = expr.split(',').map(p => { const [k, o, ...v] = p.split('.'); return { k, o, v: v.join('.') } })
-        filters.push(r => parts.some(p => p.o === 'is' ? (r[p.k] ?? null) === null : p.o === 'lt' ? r[p.k] != null && cmp(r[p.k], p.v) < 0 : false)); return self
+        // loyalty-3: also a.not.is.null (orders with an email OR a phone number)
+        filters.push(r => parts.some(p => p.o === 'is' ? (r[p.k] ?? null) === null : p.o === 'not' && p.v === 'is.null' ? (r[p.k] ?? null) !== null : p.o === 'lt' ? r[p.k] != null && cmp(r[p.k], p.v) < 0 : false)); return self
       },
       order(k, o = {}) { orders.push({ k, asc: o.ascending !== false }); return self }, limit(x) { limitN = x; return self }, range(a, b) { range = [a, b]; return self },
       maybeSingle() { single = 'maybe'; return self }, single() { single = 'one'; return self },
@@ -61,6 +63,7 @@ function fakeDb(seed) {
     const out = list => { const c = list.map(r => ({ ...r })); return single === 'maybe' ? { data: c[0] ?? null, error: null } : single === 'one' ? (c.length === 1 ? { data: c[0], error: null } : { data: null, error: { message: 'not one' } }) : { data: c, error: null } }
     function run() {
       calls.push({ table, op })
+      if (table === 'loyalty_card_keys') L3.backfill(T)   // loyalty-3: cards seeded straight into loyalty_cards get their email key, as 20261191's backfill
       const rows = (T[table] ??= [])
       if (op === 'insert') { rows.push(...payload.map(r => ({ ...r }))); return out(payload) }
       if (op === 'upsert') { for (const m of payload) { const i = rows.findIndex(r => r[conflict] === m[conflict]); if (i >= 0) rows[i] = { ...rows[i], ...m }; else rows.push({ ...m }) } return out(payload) }
@@ -68,7 +71,7 @@ function fakeDb(seed) {
       if (op === 'update') { hit.forEach(r => Object.assign(r, payload)); return out(hit) }
       if (op === 'delete') {
         T[table] = rows.filter(r => !hit.includes(r))
-        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_stamps = T.loyalty_stamps.filter(s => !gone.has(s.card_id)); T.loyalty_rewards = T.loyalty_rewards.filter(r => !gone.has(r.card_id)) }
+        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_stamps = T.loyalty_stamps.filter(s => !gone.has(s.card_id)); T.loyalty_rewards = T.loyalty_rewards.filter(r => !gone.has(r.card_id)); L3.cascade(T, [...gone]) }
         if (table === 'loyalty_stamps') { const gone = new Set(hit.map(r => r.id)); T.loyalty_rewards.forEach(r => { if (gone.has(r.earned_from_stamp_id)) r.earned_from_stamp_id = null }) }
         return out(wantRows ? hit : [])
       }
@@ -161,6 +164,8 @@ function fakeDb(seed) {
       return [{ out_result: 'restored', out_reward_id: r.id }]
     },
   }
+  // loyalty-3: 20261191's functions (scripts/_loyalty-3-rpc.cjs) — the store stamps through loyalty_apply_stamp_3 and finds cards by key
+  L3.add(RPC, T, id, expiryAt, live30)
   async function rpc(fn, args) {
     calls.push({ table: `rpc:${fn}`, op: 'rpc' })
     try { return { data: RPC[fn](args), error: null } } catch (e) { return { data: null, error: { message: e.message } } }
@@ -235,6 +240,8 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   const deps = { now: () => new Date(NOW), isDemo: L.isDemoIdentifier }
   const job = (db, more = {}) => L.runLoyaltyStamps(store(db), { ...deps, ...more })
   const keyOf = (email, truck = TRUCK) => M.emailHash(truck, M.normaliseEmail(email))
+  // loyalty-3: the service reads a card by its keys (email and/or phone) — an email-only card here
+  const EK = (email, truck = TRUCK) => ({ emailKey: keyOf(email, truck), phoneKey: null })
   const cardOf = (db, email, truck = TRUCK) => db.T.loyalty_cards.find(c => c.truck_id === truck && c.customer_key === keyOf(email, truck))
   const rewardsOf = (db, email) => { const c = cardOf(db, email); return c ? db.T.loyalty_rewards.filter(r => r.card_id === c.id) : [] }
   const useDb = db => { globalThis.__harnessDb = db; L.resetLoyaltySwitchCache(); return db }
@@ -268,7 +275,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     // a downgraded truck with an earned reward: still ready at checkout
     db.T.loyalty_cards.push({ id: uuid(70), truck_id: PAYG, customer_key: keyOf('pat@example.com', PAYG), stamps: 0, lifetime_stamps: 3, target: 3 })
     db.T.loyalty_rewards.push({ id: uuid(71), card_id: uuid(70), truck_id: PAYG, earned_at: ON_AT, expires_at: null, redeemed_at: null, voided_at: null, reward_type: 'free_item', reward_menu_item_id: DISH, reward_item_name: 'Margherita', reward_value_minor: 900, reward_label: 'Free Margherita' })
-    const ready = await L.readyReward(store(db), PAYG, 'pat@example.com', new Date(NOW))
+    const ready = await L.readyReward(store(db), PAYG, EK('pat@example.com', PAYG), new Date(NOW))
     t('downgraded: the reward already earned can still be used', ready?.rewardId === uuid(71), ready)
   }
 
@@ -368,9 +375,9 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     const db = world()
     db.T.loyalty_cards.push({ id: uuid(80), truck_id: TRUCK, customer_key: keyOf('old@example.com'), stamps: 0, lifetime_stamps: 3, target: 3 })
     db.T.loyalty_rewards.push({ id: uuid(81), card_id: uuid(80), truck_id: TRUCK, earned_at: iso(NOW - 200 * D), expires_at: iso(NOW - D), redeemed_at: null, voided_at: null, reward_type: 'free_item', reward_menu_item_id: DISH, reward_label: 'Free Margherita', reward_value_minor: 900 })
-    t('an expired reward is not offered at checkout', (await L.readyReward(store(db), TRUCK, 'old@example.com', new Date(NOW))) === null)
+    t('an expired reward is not offered at checkout', (await L.readyReward(store(db), TRUCK, EK('old@example.com', TRUCK), new Date(NOW))) === null)
     db.T.loyalty_rewards[0].expires_at = null
-    t('a no-expiry reward is', (await L.readyReward(store(db), TRUCK, 'old@example.com', new Date(NOW)))?.rewardId === uuid(81))
+    t('a no-expiry reward is', (await L.readyReward(store(db), TRUCK, EK('old@example.com', TRUCK), new Date(NOW)))?.rewardId === uuid(81))
   }
 
   // ══ 8 ══
@@ -402,7 +409,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     db2.T.order_payments.push(refund(used, 750)); db2.T.orders[0].payment_status = 'refunded'
     r = await job(db2)
     t('full refund of that order: the reward is given back (ready again)', r.restored === 1 && db2.T.loyalty_rewards[0].redeemed_at === null && !!db2.T.loyalty_rewards[0].restored_at, r)
-    t('…and offered at checkout again', (await L.readyReward(store(db2), TRUCK, 'use@example.com', new Date(NOW)))?.rewardId === uuid(91))
+    t('…and offered at checkout again', (await L.readyReward(store(db2), TRUCK, EK('use@example.com', TRUCK), new Date(NOW)))?.rewardId === uuid(91))
     db2.T.loyalty_rewards[0].redeemed_at = iso(NOW - D); db2.T.loyalty_rewards[0].redeemed_order_key = used.order_key
     db2.T.orders[0].payment_status = 'paid'; db2.T.orders[0].status = 'cancelled'; db2.T.order_payments = []
     r = await job(db2)
@@ -431,7 +438,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     db.T.orders.push(order('cora@example.com', 500, { order_key: uuid(600) }))
     const fin = await L.finaliseRedemption(db, uuid(600), [r.reward.freeLine], null)
     t('after the order is placed: redeemed against it; a second run says already_redeemed_here (idempotent)', fin === 'redeemed' && (await L.finaliseRedemption(db, uuid(600), [r.reward.freeLine], null)) === 'already_redeemed_here' && !!cardOf(db, 'cora@example.com').last_redeemed_at)
-    t('…and it is no longer offered', (await L.readyReward(store(db), TRUCK, 'cora@example.com', new Date(NOW))) === null)
+    t('…and it is no longer offered', (await L.readyReward(store(db), TRUCK, EK('cora@example.com', TRUCK), new Date(NOW))) === null)
     // hidden dish → any visible dish up to its old price
     db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db.find(m => m.id === DISH).is_available = false
     r = await ask(db, { request: { use: true, ref: 'checkout-cccc3', dish: 'Garlic bread' } })
@@ -483,7 +490,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     t('the truck\'s switch off: no new stamps', r.stamped === 0 && !db.T.loyalty_stamps.length, r)
     db.T.loyalty_cards.push({ id: uuid(50), truck_id: TRUCK, customer_key: keyOf('off@example.com'), stamps: 0, lifetime_stamps: 3, target: 3 })
     db.T.loyalty_rewards.push({ id: uuid(51), card_id: uuid(50), truck_id: TRUCK, earned_at: ON_AT, expires_at: null, redeemed_at: null, voided_at: null, reward_type: 'free_item', reward_menu_item_id: DISH, reward_label: 'Free Margherita', reward_value_minor: 900 })
-    t('…earned rewards still work', (await L.readyReward(store(db), TRUCK, 'off@example.com', new Date(NOW)))?.rewardId === uuid(51))
+    t('…earned rewards still work', (await L.readyReward(store(db), TRUCK, EK('off@example.com', TRUCK), new Date(NOW)))?.rewardId === uuid(51))
     const off = world({ orders: [order('g@example.com', 10)], global: false })
     r = await job(off)
     t('the global switch off: one read of platform_switches and nothing else', r.enabled === false && off.calls.length === 1 && off.calls[0].table === 'platform_switches', off.calls)
@@ -565,11 +572,12 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     const card = read('components/dashboard/OrderCard.tsx')
     t('the kitchen card (cook and full views): the line as usual plus a small LOYALTY badge — never a discount line', (card.match(/<LoyaltyBadge label=\{t\('loyaltyBadge'\)\} \/>/g) || []).length === 2 && L.translatorFor('en-GB', 'orderCard')('loyaltyBadge') === 'LOYALTY')
     const tc = L.translatorFor('en-GB', 'emailCustomer')
-    t('the customer email names it "Margherita (stamp card reward)" at £0', tc('loyaltyLine', { reward: 'Margherita' }) === 'Margherita (stamp card reward)' && /i\.loyalty === true \? \{ \.\.\.i, name: t\('loyaltyLine'/.test(read('lib/email.ts')))
-    const html = L.renderOrderLinesHtml([{ name: tc('loyaltyLine', { reward: 'Margherita' }), quantity: 1, unit_price: 0 }], [], { currency: 'GBP', locale: 'en-GB' })
-    t('…rendered as its own line at £0.00', html.includes('1× Margherita (stamp card reward)') && html.includes('£0.00'), html.slice(0, 300))
+    // loyalty-3: renamed "{dish} (loyalty reward)" and the placeholder is {dish}
+    t('the customer email names it "Margherita (loyalty reward)" at £0 (loyalty-3 rename)', tc('loyaltyLine', { dish: 'Margherita' }) === 'Margherita (loyalty reward)' && /i\.loyalty === true \? \{ \.\.\.i, name: t\('loyaltyLine', \{ dish: i\.name \}\)/.test(read('lib/email.ts')))
+    const html = L.renderOrderLinesHtml([{ name: tc('loyaltyLine', { dish: 'Margherita' }), quantity: 1, unit_price: 0 }], [], { currency: 'GBP', locale: 'en-GB' })
+    t('…rendered as its own line at £0.00', html.includes('1× Margherita (loyalty reward)') && html.includes('£0.00'), html.slice(0, 300))
     const page = read('app/(app)/trucks/[slug]/order/page.tsx')
-    t('the confirmation screen: the same words at 0 (in-memory and by its link)', (page.match(/tOrder\('loyalty\.rewardLine', \{ reward:/g) || []).length >= 3)
+    t('the confirmation screen: the same words at 0 (in-memory and by its link)', (page.match(/tOrder\('loyalty\.rewardLine', \{ dish:/g) || []).length >= 3)
   }
 
   // ══ 16 ══
@@ -584,10 +592,10 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     t('the card\'s sentence: "free {dish}" when the words still name the dish, else "Reward: {reward}"', L.progressKind({ type: 'free_item', label: 'Free Margherita', dish: 'Margherita', amountText: null }) === 'free' && L.progressKind({ type: 'free_item', label: 'Any pizza', dish: 'Margherita', amountText: null }) === 'other' && L.progressKind({ type: 'amount_off', label: '£3 off', dish: null, amountText: '£3' }) === 'money')
     const to = L.translatorFor('en-GB', 'order')
     t('the confirmation words: "3 stamps · 5 more for a free Margherita", "1 stamp per visit", the two earn lines, "linked"', to('loyalty.progressFree', { n: 3, left: 5, dish: 'Margherita' }) === '3 stamps · 5 more for a free Margherita' && to('loyalty.progressFree', { n: 1, left: 7, dish: 'Margherita' }).startsWith('1 stamp ·')
-      && to('loyalty.perVisit') === '1 stamp per visit' && to('loyalty.willEarn') === 'You’ll earn 1 stamp when you collect this order.' && to('loyalty.alreadyEarned') === 'You’ve already got a stamp for this visit.' && to('loyalty.linked') === 'Your stamp card is linked to your email. No account needed.')
-    t('the checkout box words', to('loyalty.boxTitle', { reward: 'Free Margherita' }) === 'You have a reward: Free Margherita' && to('loyalty.boxFrom', { truck: 'Forno' }) === 'From your Forno stamp card' && to('loyalty.useIt') === 'Use it' && to('loyalty.soldOut', { dish: 'Margherita' }) === 'Margherita is sold out. Your reward is saved for next time.' && to('loyalty.promoClash') === 'Rewards can’t be used with a promo code.')
+      && to('loyalty.perVisit') === '1 stamp per visit' && to('loyalty.willEarn') === 'You’ll earn 1 stamp when you collect this order.' && to('loyalty.alreadyEarned') === 'You’ve already got a stamp for this visit.' && to('loyalty.linked') === 'Your loyalty card is linked to your email or phone number. No account needed.')
+    t('the checkout box words', to('loyalty.boxTitle', { reward: 'Free Margherita' }) === 'You have a reward: Free Margherita' && to('loyalty.boxFrom', { truck: 'Forno' }) === 'From your Forno loyalty card' && to('loyalty.useIt') === 'Use it' && to('loyalty.soldOut', { dish: 'Margherita' }) === 'Margherita is sold out. Your reward is saved for next time.' && to('loyalty.promoClash') === 'Rewards can’t be used with a promo code.')
     const ts = L.translatorFor('en-GB', 'manageSettings')
-    t('the settings words: title, badge, subtitle, stamps help, customer text, lasts, stamps show, preview note, logo fallback, locked', ts('loyalty.title') === 'Stamp card' && ts('loyalty.badge') === 'Pro and Unlimited' && ts('loyalty.subtitle') === 'One stamp per visit. Customers collect them with their email.'
+    t('the settings words: title, badge, subtitle, stamps help, customer text, lasts, stamps show, preview note, logo fallback, locked', ts('loyalty.title') === 'Loyalty card' && ts('loyalty.badge') === 'Pro and Unlimited' && ts('loyalty.subtitle') === 'One stamp per visit. Customers collect them with their email or phone number.'
       && ts('loyalty.stampsHelp') === 'If you change this, customers part-way through keep their current target.' && ts('loyalty.customerText') === 'What customers see (filled in for you)' && ts('loyalty.locked') === 'Available on Pro and Unlimited'
       && ts('loyalty.previewNote') === 'Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.'
       && ts('loyalty.logoFallback') === 'Your logo doesn’t work well this small, so we’ve used an icon. You can change it.' && ts('loyalty.previewFree', { left: 3, dish: 'Margherita' }) === '3 more for a free Margherita')
@@ -634,6 +642,10 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   head('18 · translations: every new string in all 54 used bases; the 5 unused bases untouched')
   {
     const src = JSON.parse(read('docs/loyalty-2/strings-en.json'))
+    // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): 15 of these keys were reworded by loyalty-3 ("loyalty card", "{dish} (loyalty reward)")
+    // — their English, and so their placeholders, are now docs/loyalty-3/strings-en.json's, and loyalty-3 re-translated them (its own §8
+    // holds them); the loyalty-2 regional words for those keys are superseded.
+    const L3S = JSON.parse(read('docs/loyalty-3/strings-en.json'))
     const UNUSED = ['fil-PH', 'hi-IN', 'ta-LK', 'ur-PK', 'vi-VN']
     const BASES = JSON.parse(read('docs/loyalty-2/bases.json'))
     const get = (d, p) => p.split('.').reduce((o, k) => (o && typeof o === 'object' ? o[k] : undefined), d)
@@ -652,11 +664,11 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     const regional = JSON.parse(read('docs/loyalty-2/regional-overrides.json'))
     const files = [...BASES, ...Object.keys(regional).flatMap(r => { const [lang, ...rest] = r.split('-'); return rest.join('-').split('/').map(c => `${lang}-${c}`) })]
     for (const L2 of files) { const d = JSON.parse(read(`messages/${L2}.json`)); for (const k of Object.keys(src)) { const v = get(d, k); if (typeof v !== 'string') continue
-      try { if (argsOf(v) !== argsOf(src[k])) badArgs.push(`${L2}:${k} {${argsOf(v)}} ≠ {${argsOf(src[k])}}`) } catch (e) { badArgs.push(`${L2}:${k} does not parse`) } } }
+      try { const en = L3S[k] ?? src[k]; if (argsOf(v) !== argsOf(en)) badArgs.push(`${L2}:${k} {${argsOf(v)}} ≠ {${argsOf(en)}}`) } catch (e) { badArgs.push(`${L2}:${k} does not parse`) } } }
     t('every translation (bases and regional files) parses and uses exactly the English placeholders', !badArgs.length, badArgs.slice(0, 12))
     // the regional overrides recorded in docs/loyalty-2/regional-overrides.json are the words in messages/<regional>.json
     const regMiss = []
-    for (const [r, keys] of Object.entries(regional)) { const [lang, ...rest] = r.split('-'); for (const c of rest.join('-').split('/')) { const d = JSON.parse(read(`messages/${lang}-${c}.json`)); for (const [k, v] of Object.entries(keys)) if (get(d, k) !== v) regMiss.push(`${lang}-${c}:${k}`) } }
+    for (const [r, keys] of Object.entries(regional)) { const [lang, ...rest] = r.split('-'); for (const c of rest.join('-').split('/')) { const d = JSON.parse(read(`messages/${lang}-${c}.json`)); for (const [k, v] of Object.entries(keys)) if (!(k in L3S) && get(d, k) !== v) regMiss.push(`${lang}-${c}:${k}`) } }
     t(`the regional overrides are in place (${Object.keys(regional).join(', ')})`, !regMiss.length, regMiss.slice(0, 12))
   }
 

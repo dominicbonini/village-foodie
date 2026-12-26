@@ -144,9 +144,9 @@ async function manage(browser, width, kind) {
     let txt = await check(`${kind}`)
     t(`${W} ${kind}: the section is shown, titled "Loyalty", with the jump-bar entry`, await page.locator(`${SEL}:not([hidden])`).count() === 1 && (await page.locator(`${SEL} h2`).innerText()).trim() === 'Loyalty'
       && await page.evaluate(() => [...document.querySelectorAll('a,button')].some(e => e.textContent.trim() === 'Loyalty' && !e.closest('#loyalty'))))
-    // the title is the Settings sub-card heading (SUBCARD_HEADING: small capitals by CSS, as "Ask for Google reviews" beside it) — the text is "Stamp card"
-    t(`${W} ${kind}: the title text is exactly "Stamp card"`, await page.evaluate(() => [...document.querySelectorAll('[data-loyalty-header] p')].some(p => p.textContent.trim() === 'Stamp card')))
-    t(`${W} ${kind}: "Stamp card", the "Pro and Unlimited" badge, the subtitle, a switch`, /Stamp card/i.test(txt) && txt.includes('Pro and Unlimited') && txt.includes('One stamp per visit. Customers collect them with their email.') && await page.locator('[data-loyalty-switch] [role=switch]').count() === 1, txt.slice(0, 200))
+    // the title is the Settings sub-card heading (SUBCARD_HEADING: small capitals by CSS, as "Ask for Google reviews" beside it) — the text is "Loyalty card" (loyalty-3 rename)
+    t(`${W} ${kind}: the title text is exactly "Loyalty card"`, await page.evaluate(() => [...document.querySelectorAll('[data-loyalty-header] p')].some(p => p.textContent.trim() === 'Loyalty card')))
+    t(`${W} ${kind}: "Loyalty card", the "Pro and Unlimited" badge, the subtitle, a switch`, /Loyalty card/i.test(txt) && txt.includes('Pro and Unlimited') && txt.includes('One stamp per visit. Customers collect them with their email or phone number.') && await page.locator('[data-loyalty-switch] [role=switch]').count() === 1, txt.slice(0, 200))
     if (kind === 'payg') {
       t(`${W} payg: locked — "Available on Pro and Unlimited", the switch off and greyed, no settings`, txt.includes('Available on Pro and Unlimited') && await page.locator('[data-loyalty-switch] [role=switch]').isDisabled()
         && (await page.locator('[data-loyalty-switch] [role=switch]').getAttribute('aria-checked')) === 'false' && await page.locator('[data-loyalty-form]').count() === 0)
@@ -263,16 +263,18 @@ async function customer(browser, width) {
     t(`${W} no ready reward: nothing at all is shown (and the lookup was asked once)`, await page.locator('[data-loyalty-box]').count() === 0 && lookups >= 1)
     await emailBox.fill('sam@example.com'); await page.waitForSelector('[data-loyalty-box]', { timeout: 8000 }).catch(() => {})
     let txt = await check('box', '[data-loyalty-box]')
-    t(`${W} box: "You have a reward: Free Margherita" / "From your Pizza Kitchen stamp card" / "Use it"`, txt.includes('You have a reward: Free Margherita') && txt.includes('From your Pizza Kitchen stamp card') && await page.locator('[data-loyalty-use]').innerText().then(s => s.trim() === 'Use it'), txt)
+    // ⚠️ RE-PINNED (loyalty-3): one row "🎁 {reward} is ready" + Use it (from your … loyalty card)
+    t(`${W} box: "🎁 Free Margherita is ready" / "From your Pizza Kitchen loyalty card" / "Use it"`, txt.includes('🎁 Free Margherita is ready') && txt.includes('From your Pizza Kitchen loyalty card') && await page.locator('[data-loyalty-use]').innerText().then(s => s.trim() === 'Use it'), txt)
     await hidePortal(page); await page.locator('[data-loyalty-box]').scrollIntoViewIfNeeded()
     await page.locator('[data-loyalty-box]').screenshot({ path: path.join(OUT, `screens-6-checkout-box-${W}.png`) })
     await page.locator('[data-loyalty-use]').click(); await page.waitForTimeout(600)
     const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
-    t(`${W} Use it: "Margherita (stamp card reward)" at £0.00 in the order, the total still £3.50`, body.includes('Margherita (stamp card reward)') && (await page.locator('[data-loyalty-line]').innerText()).includes('£0.00') && /£3\.50/.test(body), body.slice(-500))
+    // ⚠️ RE-PINNED (loyalty-3): "{dish} (loyalty reward)" priced "Free"; the green "✓ … added" row with Undo
+    t(`${W} Use it: "Margherita (loyalty reward)" priced "Free" in the order, "✓ Free Margherita added", the total still £3.50`, body.includes('Margherita (loyalty reward)') && (await page.locator('[data-loyalty-line]').innerText()).includes('Free') && body.includes('✓ Free Margherita added') && /£3\.50/.test(body), body.slice(-500))
     t(`${W} Use it: the count includes the free dish ("2 items")`, /\b2 items\b/i.test(body), body.slice(0, 300))
     await hidePortal(page); await page.screenshot({ path: path.join(OUT, `screens-7-checkout-used-${W}.png`) })
-    await page.getByRole('button', { name: 'Remove', exact: true }).first().click(); await page.waitForTimeout(500)
-    t(`${W} Remove: the free line is gone, the box offers "Use it" again`, await page.locator('[data-loyalty-line]').count() === 0 && await page.locator('[data-loyalty-use]').count() === 1)
+    await page.locator('[data-loyalty-remove]').click(); await page.waitForTimeout(500)   // ⚠️ RE-PINNED (loyalty-3): Undo
+    t(`${W} Undo: the free line is gone, the box offers "Use it" again`, await page.locator('[data-loyalty-line]').count() === 0 && await page.locator('[data-loyalty-use]').count() === 1)
     t(`${W} checkout: nothing was posted but the lookup`, posts.length === 0, posts.join(', '))
     // the confirmation
     for (const r of [false, true]) {
@@ -282,15 +284,16 @@ async function customer(browser, width) {
       await page.waitForTimeout(600)
       txt = await check(r ? 'confirmation (ready)' : 'confirmation', '[data-order-loyalty]')
       if (!r) {
-        t(`${W} confirmation: "Pizza Kitchen stamp card", "You’ll earn 1 stamp when you collect this order.", 8 circles (5 earned), "5 stamps · 3 more for a free Margherita", "1 stamp per visit"`,
-          txt.includes('Pizza Kitchen stamp card') && txt.includes('You’ll earn 1 stamp when you collect this order.') && (await page.locator('[data-order-loyalty] [data-stamp="earned"]').count()) === 5 && (await page.locator('[data-order-loyalty] [data-stamp]').count()) === 8
+        t(`${W} confirmation: "Pizza Kitchen loyalty card", "You’ll earn 1 stamp when you collect this order.", 8 circles (5 earned), "5 stamps · 3 more for a free Margherita", "1 stamp per visit"`,
+          txt.includes('Pizza Kitchen loyalty card') && txt.includes('You’ll earn 1 stamp when you collect this order.') && (await page.locator('[data-order-loyalty] [data-stamp="earned"]').count()) === 5 && (await page.locator('[data-order-loyalty] [data-stamp]').count()) === 8
           && txt.includes('5 stamps · 3 more for a free Margherita') && txt.includes('1 stamp per visit') && !txt.includes('Your reward is ready'), txt)
-        t(`${W} confirmation: below the card, "Your stamp card is linked to your email. No account needed."`, (await page.locator('[data-loyalty-linked]').innerText()).trim() === 'Your stamp card is linked to your email. No account needed.')
+        t(`${W} confirmation: below the card, "Your loyalty card is linked to your email or phone number. No account needed."`, (await page.locator('[data-loyalty-linked]').innerText()).trim() === 'Your loyalty card is linked to your email or phone number. No account needed.')
         const page2 = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
-        t(`${W} confirmation: the free dish reads "Margherita (stamp card reward)"`, page2.includes('Margherita (stamp card reward)'))
+        t(`${W} confirmation: the free dish reads "Margherita (loyalty reward)"`, page2.includes('Margherita (loyalty reward)'))
         t(`${W} confirmation: the card is in the truck's colour`, await page.evaluate(() => getComputedStyle(document.querySelector('[data-order-loyalty] [data-stamp-card]')).backgroundColor) === 'rgb(180, 65, 42)')
       } else {
-        t(`${W} ready: "You’ve already got a stamp for this visit." and "Your reward is ready: Free Margherita"`, txt.includes('You’ve already got a stamp for this visit.') && txt.includes('Your reward is ready: Free Margherita'), txt)
+        // ⚠️ RE-PINNED (loyalty-3 7c): the ready line first, then "Next reward: 8 stamps to go" — never "0 stamps · …"
+        t(`${W} ready: "Your reward is ready: Free Margherita", then "Next reward: 8 stamps to go", "You’ve already got a stamp for this visit.", no "0 stamps"`, txt.includes('You’ve already got a stamp for this visit.') && txt.includes('Your reward is ready: Free Margherita') && txt.includes('Next reward: 8 stamps to go') && txt.indexOf('Your reward is ready') < txt.indexOf('Next reward') && !txt.includes('0 stamps'), txt)
       }
       await hidePortal(page); await page.locator('[data-order-loyalty]').screenshot({ path: path.join(OUT, `screens-${r ? '9-confirmation-ready' : '8-confirmation'}-${W}.png`) })
     }

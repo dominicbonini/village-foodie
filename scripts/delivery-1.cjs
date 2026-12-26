@@ -264,8 +264,11 @@ const SETTINGS = { delivery_on: true, delivery_radius_m: 4828, delivery_fee_mino
     // card (deliverySummary) under the switch, then (Pickup only) the name box, the time and "+ Add email / notes". The approved order
     // on screen is unchanged; only where the boxes live is new.
     const sf = pan.slice(pan.indexOf('const submitFields'), pan.indexOf('const submitButtons'))
-    const iSum = sf.indexOf('{deliverySummary}'), iName = sf.indexOf('{!isDeliveryMode && ('), iSlot = sf.indexOf('{slotSelector}'), iContact = sf.indexOf('{contactDetails}')
-    t('3 · Add order: name → address group (phone, postcode + Check, result, street, flat + town, driver note) → time + ready line → "+ Add email / notes"', iSum > 0 && iSum < iName && iName < iSlot && iSlot < iContact, [iSum, iName, iSlot, iContact])
+    // ⚠️ RE-PINNED (loyalty-3 5a, 26 December 2026): Pickup's name and time share one row (a container-query grid, data-name-time), so the
+    // two branches are one ternary — Delivery: {slotSelector} (its name lives in the address group); Pickup: the name input, then
+    // {pickupSlotSelector}. Same order on screen as before.
+    const iSum = sf.indexOf('{deliverySummary}'), iTern = sf.indexOf('{isDeliveryMode ? slotSelector : ('), iRow = sf.indexOf('data-name-time'), iName = sf.indexOf('<input', iRow), iSlot = sf.indexOf('{pickupSlotSelector}'), iContact = sf.indexOf('{contactDetails}')
+    t('3 · Add order: name → address group (phone, postcode + Check, result, street, flat + town, driver note) → time + ready line → "+ Add email / notes"', iSum > 0 && iSum < iTern && iTern < iRow && iRow < iName && iName < iSlot && iSlot < iContact, [iSum, iTern, iRow, iName, iSlot, iContact])
     const grp = pan.slice(pan.indexOf('const deliveryDetailsBody'), pan.indexOf('const deliveryPanelInner'))
     const at = k => grp.indexOf(k)
     // ⚠️ RE-PINNED (delivery-2, 16 Dec 2026): the postcode box carries the format's label (tAddr label.<postal>), and street, flat + town

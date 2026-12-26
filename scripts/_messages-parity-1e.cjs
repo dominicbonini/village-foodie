@@ -480,6 +480,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/accounting-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
 }
 
+// ⚠️ RE-PINNED (loyalty-3, 26 December 2026, docs/loyalty-3-report.md): the loyalty card rename, phone keys, the dashboard Loyalty
+// panel, the + Add order loyalty line and the checkout reward row — Dominic's exact English from the loyalty-3 brief, plus the panel's
+// own small messages (load / action failed, the line's tap label). 15 changed and 65 new keys; the list is docs/loyalty-3/strings-en.json,
+// and scripts/loyalty-3.cjs holds every key in every enabled base.
+{
+  const why = 'loyalty-3: loyalty card rename, phone keys, dashboard Loyalty panel, Add order line, checkout row (new or changed keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/loyalty-3/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

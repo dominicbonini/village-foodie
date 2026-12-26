@@ -465,7 +465,8 @@ const STUBS = {
   // (lib/reviews/link) import them too.
   // ⚠️ RE-PINNED (loyalty-2, 25 Dec 2026): loyalty-2 shares reviews' salted customer key and 21:00–08:00 hold (lib/loyalty/email.ts, run.ts,
   // wallet/apple.ts), as its brief asked — added beside loyalty-1's model.ts.
-  t('only the four new routes, the manage route and its Google reviews card (and the libraries themselves) import lib/reviews or lib/weather', importers.every(f => /^(lib\/reviews\/|lib\/weather\/|app\/api\/cron\/review-requests\/|app\/api\/cron\/weather\/|app\/api\/manage\/weather\/|app\/api\/reviews\/unsubscribe\/|lib\/loyalty\/(model|email|run)\.ts$|lib\/loyalty\/wallet\/apple\.ts$|app\/api\/manage\/route\.ts$|components\/manage\/GoogleReviewsCard\.tsx$)/.test(f)), importers)
+  // ⚠️ RE-PINNED (loyalty-3, 26 Dec 2026): phone keys use the same keyed hash (emailHash) — lib/loyalty/keys.ts and panel.ts import it too.
+  t('only the four new routes, the manage route and its Google reviews card (and the libraries themselves) import lib/reviews or lib/weather', importers.every(f => /^(lib\/reviews\/|lib\/weather\/|app\/api\/cron\/review-requests\/|app\/api\/cron\/weather\/|app\/api\/manage\/weather\/|app\/api\/reviews\/unsubscribe\/|lib\/loyalty\/(model|email|run|keys|panel)\.ts$|lib\/loyalty\/wallet\/apple\.ts$|app\/api\/manage\/route\.ts$|components\/manage\/GoogleReviewsCard\.tsx$)/.test(f)), importers)
   t('lib/email.ts, the order and dashboard routes and every page are byte-identical to before', ['lib/email.ts', 'app/api/dashboard/action/route.ts', 'app/api/manage/route.ts', 'vercel.json', 'proxy.ts'].every(f => execFileSync('git', ['diff', '--name-only', BASE, '7bc53b81', '--', f], { cwd: REPO }).toString().trim() === ''))
 
   console.log(`\nreviews-weather-1: ${pass} passed, ${fail} failed`)

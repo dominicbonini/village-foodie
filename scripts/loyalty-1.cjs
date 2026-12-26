@@ -52,7 +52,8 @@ function fakeDb(seed) {
       // ⚠️ RE-PINNED (loyalty-2): retention's 24-month card rule asks or=(last_redeemed_at.is.null,last_redeemed_at.lt.X)
       or(expr) {
         const parts = expr.split(',').map(p => { const [k, o, ...v] = p.split('.'); return { k, o, v: v.join('.') } })
-        filters.push(r => parts.some(p => p.o === 'is' ? (r[p.k] ?? null) === null : p.o === 'lt' ? r[p.k] != null && cmp(r[p.k], p.v) < 0 : false)); return self
+        // ⚠️ RE-PINNED (loyalty-3): the job also asks or=(customer_email.not.is.null,customer_phone.not.is.null)
+        filters.push(r => parts.some(p => p.o === 'is' ? (r[p.k] ?? null) === null : p.o === 'not' && p.v === 'is.null' ? (r[p.k] ?? null) !== null : p.o === 'lt' ? r[p.k] != null && cmp(r[p.k], p.v) < 0 : false)); return self
       },
       order(k, o = {}) { orders.push({ k, asc: o.ascending !== false }); return self }, limit(x) { limitN = x; return self }, range(a, b) { range = [a, b]; return self },
       maybeSingle() { single = 'maybe'; return self }, single() { single = 'one'; return self },
@@ -61,6 +62,7 @@ function fakeDb(seed) {
     const out = list => { const c = list.map(r => ({ ...r })); return single === 'maybe' ? { data: c[0] ?? null, error: null } : single === 'one' ? (c.length === 1 ? { data: c[0], error: null } : { data: null, error: { message: 'not one' } }) : { data: c, error: null } }
     function run() {
       calls.push({ table, op })
+      if (table === 'loyalty_card_keys') require('./_loyalty-3-rpc.cjs').backfill(T)   // ⚠️ RE-PINNED (loyalty-3): cards are found by key
       const rows = (T[table] ??= [])
       if (op === 'insert') { rows.push(...payload.map(r => ({ ...r }))); return out(payload) }
       if (op === 'upsert') {
@@ -72,7 +74,7 @@ function fakeDb(seed) {
       if (op === 'delete') {
         T[table] = rows.filter(r => !hit.includes(r))
         // ON DELETE CASCADE from loyalty_cards; ON DELETE SET NULL for a reward's earning stamp
-        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_stamps = T.loyalty_stamps.filter(s => !gone.has(s.card_id)); T.loyalty_rewards = T.loyalty_rewards.filter(r => !gone.has(r.card_id)) }
+        if (table === 'loyalty_cards') { const gone = new Set(hit.map(r => r.id)); T.loyalty_stamps = T.loyalty_stamps.filter(s => !gone.has(s.card_id)); T.loyalty_rewards = T.loyalty_rewards.filter(r => !gone.has(r.card_id)); require('./_loyalty-3-rpc.cjs').cascade(T, [...gone]) }
         if (table === 'loyalty_stamps') { const gone = new Set(hit.map(r => r.id)); T.loyalty_rewards.forEach(r => { if (gone.has(r.earned_from_stamp_id)) r.earned_from_stamp_id = null }) }
         return out(wantRows ? hit : [])
       }
@@ -201,6 +203,9 @@ function fakeDb(seed) {
       return ans('redeemed')
     },
   }
+  // ⚠️ RE-PINNED (loyalty-3, 26 December 2026, docs/loyalty-3-report.md): the code stamps through 20261191's loyalty_apply_stamp_3 —
+  // mirrored in scripts/_loyalty-3-rpc.cjs, shared with loyalty-2 and loyalty-3
+  require('./_loyalty-3-rpc.cjs').add(RPC, T, id, expiryAt, live30)
   async function rpc(fn, args) {
     calls.push({ table: `rpc:${fn}`, op: 'rpc' })
     try { return { data: RPC[fn](args), error: null } } catch (e) { return { data: null, error: { message: e.message } } }
@@ -249,6 +254,7 @@ function world(over = {}) {
     "export { supabaseLoyaltyStore } from '@/lib/loyalty/store'",
     "export { purgeOldLoyalty, deleteTruckLoyalty } from '@/lib/loyalty/retention'",
     "export { emailHash as reviewsEmailHash } from '@/lib/reviews/model'",
+    "export { keysOf } from '@/lib/loyalty/keys'",   // ⚠️ RE-PINNED (loyalty-3): the service reads a card by its keys
     "export { isDemoIdentifier } from '@/lib/demo'",
     "export { GET as loyaltyCron } from '@/app/api/cron/loyalty-stamps/route'",
   ].join('\n'), { define: { 'process.env.NODE_ENV': '"production"' }, stubs: { '@/lib/auth/admin': 'export async function verifyAdmin() { return false }',
@@ -326,9 +332,10 @@ function world(over = {}) {
     const keys = P.db.T.loyalty_stamps.map(s => s.order_key)
     t('🔴 two runs at once: still one stamp per order (5), one reward, Alice on 1 — the second meets "duplicate"', keys.length === 5 && new Set(keys).size === 5 && P.db.T.loyalty_rewards.length === 1 && cardOf(P.db, 'alice@example.com').stamps === 1 && p1.stamped + p2.stamped === 5, [p1, p2])
     const store = L.supabaseLoyaltyStore(P.db)
-    const again = await store.applyStamp({ truckId: TRUCK, customerKey: cardOf(P.db, 'alice@example.com').customer_key, orderKey: P.orders.a1.order_key, visitKey: 'e:again', stampedAt: P.orders.a1.collected_at, stampsRequired: 3, settings: { rewardExpiry: '12m' }, terms: { type: 'free_item', menuItemId: uuid(900), itemName: 'Coffee', amountMinor: null, valueMinor: 300, label: 'A free coffee' }, notifyDueAt: iso(NOW), nowIso: iso(NOW) })   // ⚠️ RE-PINNED (loyalty-2): applyStamp takes the visit, the settings and the reward's terms
+    const again = await store.applyStamp({ truckId: TRUCK, customerKey: cardOf(P.db, 'alice@example.com').customer_key, keys: { emailKey: cardOf(P.db, 'alice@example.com').customer_key, phoneKey: null }, orderKey: P.orders.a1.order_key, visitKey: 'e:again', stampedAt: P.orders.a1.collected_at, stampsRequired: 3, settings: { rewardExpiry: '12m' }, terms: { type: 'free_item', menuItemId: uuid(900), itemName: 'Coffee', amountMinor: null, valueMinor: 300, label: 'A free coffee' }, notifyDueAt: iso(NOW), nowIso: iso(NOW) })   // ⚠️ RE-PINNED (loyalty-2): applyStamp takes the visit, the settings and the reward's terms
+    // ⚠️ RE-PINNED (loyalty-3): applyStamp also takes the card's keys ({ emailKey, phoneKey })
     t('the database function refuses a second stamp for the same order ("duplicate") — the unique order_key is the guarantee', again.result === 'duplicate' && P.db.T.loyalty_stamps.length === 5, again)
-    const wrong = await store.applyStamp({ truckId: OTHER, customerKey: cardOf(P.db, 'alice@example.com').customer_key, orderKey: P.orders.b1.order_key, visitKey: 'e:wrong', stampedAt: iso(NOW), stampsRequired: 3, settings: { rewardExpiry: '12m' }, terms: { type: 'free_item', menuItemId: uuid(900), itemName: 'Coffee', amountMinor: null, valueMinor: 300, label: 'A free coffee' }, notifyDueAt: iso(NOW), nowIso: iso(NOW) })
+    const wrong = await store.applyStamp({ truckId: OTHER, customerKey: cardOf(P.db, 'alice@example.com').customer_key, keys: { emailKey: cardOf(P.db, 'alice@example.com').customer_key, phoneKey: null }, orderKey: P.orders.b1.order_key, visitKey: 'e:wrong', stampedAt: iso(NOW), stampsRequired: 3, settings: { rewardExpiry: '12m' }, terms: { type: 'free_item', menuItemId: uuid(900), itemName: 'Coffee', amountMinor: null, valueMinor: 300, label: 'A free coffee' }, notifyDueAt: iso(NOW), nowIso: iso(NOW) })
     t('…and a stamp for another truck\'s order ("wrong_truck")', wrong.result === 'wrong_truck')
   }
 
@@ -418,15 +425,15 @@ function world(over = {}) {
   }
 
   // ══ 8 ══
-  head('8 · getLoyaltyCard(truckId, email)')
+  head('8 · getLoyaltyCard(truckId, email)')   // ⚠️ RE-PINNED (loyalty-3): getLoyaltyCard(truckId, keys) — the keys made from the email by lib/loyalty/keys keysOf
   {
     const G = world()
     await job(G.db)
     const store = L.supabaseLoyaltyStore(G.db)
-    const v = await L.getLoyaltyCard(store, TRUCK, '  ALICE@example.COM ', new Date(NOW))
+    const v = await L.getLoyaltyCard(store, TRUCK, L.keysOf(TRUCK, '  ALICE@example.COM ', null, 'GB'), new Date(NOW))
     t('the card by email (any case or spacing): stamps 1, 3 required, 4 lifetime, one available reward', v && v.stamps === 1 && v.stampsRequired === 3 && v.lifetimeStamps === 4 && v.rewards.length === 1 && v.rewards[0].expiresAt === (d => { d.setUTCMonth(d.getUTCMonth() + 3); return d.toISOString() })(new Date(NOW)), v)   // ⚠️ RE-PINNED (loyalty-2): 3 months
-    t('an expired reward is not listed as available', (await L.getLoyaltyCard(store, TRUCK, 'alice@example.com', new Date(NOW + 125 * D))).rewards.length === 0)   // ⚠️ RE-PINNED (loyalty-2): 4 months on
-    t('no card, a bad email, or a truck with no settings → null', (await L.getLoyaltyCard(store, TRUCK, 'nobody@example.com')) === null && (await L.getLoyaltyCard(store, TRUCK, 'not an email')) === null && (await L.getLoyaltyCard(store, 'no-such-truck', 'alice@example.com')) === null)
+    t('an expired reward is not listed as available', (await L.getLoyaltyCard(store, TRUCK, L.keysOf(TRUCK, 'alice@example.com', null, 'GB'), new Date(NOW + 125 * D))).rewards.length === 0)   // ⚠️ RE-PINNED (loyalty-2): 4 months on
+    t('no card, a bad email, or a truck with no settings → null', (await L.getLoyaltyCard(store, TRUCK, L.keysOf(TRUCK, 'nobody@example.com', null, 'GB'))) === null && (await L.getLoyaltyCard(store, TRUCK, L.keysOf(TRUCK, 'not an email', null, 'GB'))) === null && (await L.getLoyaltyCard(store, 'no-such-truck', L.keysOf('no-such-truck', 'alice@example.com', null, 'GB'))) === null)
   }
 
   // ══ 9 ══
@@ -527,7 +534,9 @@ function world(over = {}) {
     // Settings › Loyalty and the delete block (manage), the lookup and stamp-mark routes and their components. Its own harness
     // (scripts/loyalty-2.cjs) covers each; this list is now exactly those plus loyalty-1's three.
     // ⚠️ RE-PINNED (loyalty-2 stage 2): + the three Wallet routes (app/api/wallet/…); lib/loyalty/wallet/ is loyalty-2's (the list above)
-    const L2_IMPORTERS = ['app/api/cron/loyalty-stamps/route.ts', 'app/api/dashboard/action/route.ts', 'app/api/loyalty/mark/[truckId]/route.ts', 'app/api/manage/route.ts', 'app/api/orders/[id]/route.ts', 'app/api/orders/loyalty-reward/route.ts', 'app/api/orders/submit/route.ts', 'app/api/wallet/apple/route.ts', 'app/api/wallet/apple/v1/[...path]/route.ts', 'app/api/wallet/google/route.ts', 'components/loyalty/OrderStampCard.tsx', 'components/loyalty/StampCard.tsx', 'components/manage/LoyaltySettings.tsx', 'lib/account-deletion.ts', 'lib/order-retention.ts', 'lib/payments/promote-draft.ts']
+    // ⚠️ RE-PINNED (loyalty-3, 26 December 2026, docs/loyalty-3-report.md): + the checkout's phone lookup (order page: lib/loyalty/contact),
+    // the dashboard's Loyalty panel switch (dashboard route), the menu's loyalty_on (menu route) and + Add order's loyalty line (AddOrderPanel).
+    const L2_IMPORTERS = ['app/(app)/trucks/[slug]/order/page.tsx', 'app/api/cron/loyalty-stamps/route.ts', 'app/api/dashboard/action/route.ts', 'app/api/dashboard/route.ts', 'app/api/loyalty/mark/[truckId]/route.ts', 'app/api/manage/route.ts', 'app/api/menu/[truckId]/route.ts', 'app/api/orders/[id]/route.ts', 'app/api/orders/loyalty-reward/route.ts', 'app/api/orders/submit/route.ts', 'app/api/wallet/apple/route.ts', 'app/api/wallet/apple/v1/[...path]/route.ts', 'app/api/wallet/google/route.ts', 'components/dashboard/AddOrderPanel.tsx', 'components/loyalty/OrderStampCard.tsx', 'components/loyalty/StampCard.tsx', 'components/manage/LoyaltySettings.tsx', 'lib/account-deletion.ts', 'lib/order-retention.ts', 'lib/payments/promote-draft.ts']
     t('🔴 lib/loyalty is imported only by loyalty-1\'s three (cron, retention, account deletion) and loyalty-2\'s listed files', J(importers) === J(L2_IMPORTERS), importers)
     // (a) of everything loyalty-1 committed, nothing under app/api or lib is outside its own files; (b) the order, dashboard-action,
     // payment and webhook code, the order pages and proxy.ts are byte-identical to before loyalty-1, committed or not
