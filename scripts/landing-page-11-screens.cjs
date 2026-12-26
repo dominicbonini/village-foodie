@@ -44,7 +44,8 @@ const PARENT = Object.fromEntries([...LOCALES_TS.match(/LOCALE_PARENT[^=]*= \{([
 const BASE_OF = loc => { const lang = loc.split('-')[0]; return localeFiles.find(f => f.startsWith(lang + '-') && readJson(path.join(MSG, f + '.json')).landingNew?.more?.heading) }
 const chainOf = loc => { const c = []; for (let l = loc; l; l = PARENT[l]) c.unshift(l); const base = /^en-/.test(loc) ? 'en-GB' : BASE_OF(loc); return ['en-GB', ...(base && base !== 'en-GB' && !c.includes(base) ? [base] : []), ...c.filter(l => l !== 'en-GB')] }
 const resolved = loc => { const r = {}; for (const l of chainOf(loc)) { const f = path.join(MSG, l + '.json'); if (fs.existsSync(f)) Object.assign(r, flat(readJson(f))) } return r }
-const KEYS = ['landingNew.ordering.eyebrow', 'landingNew.more.importsTitle']
+// ⚠️ RE-PINNED (website-features-1, 26 December 2026): the seventh card (this round's renamed "Automatic schedule import") is now the renamed profit card — Dominic removed the schedule card
+const KEYS = ['landingNew.ordering.eyebrow', 'landingNew.more.profitTitle']
 const norm = s => String(s ?? '').replace(/\s+/g, ' ').replace(/⁠/g, '').trim()
 const HIDE = 'nextjs-portal,[data-dev-toolbar]{display:none!important} html{scroll-behavior:auto!important}'
 
@@ -71,8 +72,8 @@ function staticChecks() {
       if (!/^en-/.test(loc) && v === en[k]) same.push(`${loc} ${k}`)
     }
   }
-  check('1 static', `en-GB: eyebrow "${en['landingNew.ordering.eyebrow']}", card "${en['landingNew.more.importsTitle']}"`,
-    en['landingNew.ordering.eyebrow'] === 'Made for life on the road' && en['landingNew.more.importsTitle'] === 'Automatic schedule import')
+  check('1 static', `en-GB: eyebrow "${en['landingNew.ordering.eyebrow']}", card "${en['landingNew.more.profitTitle']}"`,
+    en['landingNew.ordering.eyebrow'] === 'Made for life on the road' && en['landingNew.more.profitTitle'] === 'Profit, forecasts & accounting')
   check('1 static', `every locale (${LOCALES.length}) resolves both keys, non-empty`, !missing.length, missing.slice(0, 20))
   check('1 static', 'no value left as the English outside English locales', !same.length, same.slice(0, 20))
   const fpFile = path.join(BASE1, 'live-key-fingerprints.json')
@@ -186,7 +187,7 @@ async function browserChecks() {
   // ── 3 · the words (en, de, fr, ar; 1440 / 390 / 320) ──
   for (const [seg, loc] of [['uk', 'en-GB'], ['de', 'de-DE'], ['fr', 'fr-FR'], ['ae', 'ar-AE']]) {
     const r = resolved(loc), en = resolved('en-GB')
-    const want = { eyebrow: r['landingNew.ordering.eyebrow'], imports: r['landingNew.more.importsTitle'] }
+    const want = { eyebrow: r['landingNew.ordering.eyebrow'], imports: r['landingNew.more.profitTitle'] }   // ⚠️ RE-PINNED (website-features-1, 26 December 2026)
     for (const w of [1440, 390, 320]) {
       const scope = `3 words ${seg} ${w}`, ctx = await ctxOf(w), page = await ctx.newPage()
       await page.goto(`${B}/dev/landing-preview?country=${seg}`, { waitUntil: 'networkidle', timeout: 300000 })
@@ -196,7 +197,7 @@ async function browserChecks() {
       await ctx.close()
       const e = p.eyebrow
       const stale = (got, k) => loc !== 'en-GB' && (norm(got) === norm(en[k]) || norm(got) === k || /landingNew\./.test(got || ''))
-      const words = [['eyebrow', e?.text, 'landingNew.ordering.eyebrow'], ['imports', p.imports?.text, 'landingNew.more.importsTitle']]
+      const words = [['eyebrow', e?.text, 'landingNew.ordering.eyebrow'], ['imports', p.imports?.text, 'landingNew.more.profitTitle']]
       // the server caches a language's whole landingNew namespace (lib/i18n/registry.ts): a stale new eyebrow means the card's old words
       // on the same page are the cache too
       const nsStale = stale(e?.text, 'landingNew.ordering.eyebrow')

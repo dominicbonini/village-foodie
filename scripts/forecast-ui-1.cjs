@@ -211,7 +211,9 @@ function memDb(seed) {
       && en.labelGood === 'Good history' && en.labelSome === 'Some history' && en.labelEarly === 'Early estimate' && en.firstHere === 'First market here' && en.noForecast === 'No forecast yet'
       && en.needMarkets === 'We need a few markets here first. Your forecast starts after your third market at this pitch.' && en.addNote === '+ Add a note' && en.notesTitle === 'Notes from last time' && en.ranOut === 'ran out last time')
     const ft = read('lib/feature-table.ts')
-    t('pricing unchanged: forecasting is a hidden card bullet', /\{ feature: 'forecasting', hidden: true \}/.test(ft))
+    // ⚠️ RE-PINNED (website-features-1, 26 December 2026, Dominic's brief): forecasting is now a SHOWN Pro card bullet ("Sales forecasts &
+    // prep lists", after "Custom event types & pricing"), from the plan switch — no longer hidden.
+    t('pricing: forecasting is a shown card bullet from the plan switch (website-features-1)', /\{ feature: 'forecasting' \}/.test(ft) && !/\{ feature: 'forecasting', hidden: true \}/.test(ft))
     const vj = JSON.parse(read('vercel.json'))
     t('the snapshot cron runs every 15 minutes', vj.crons.some(c => c.path === '/api/cron/forecast-snapshots' && c.schedule === '7,22,37,52 * * * *'))
     const m1 = read('supabase/migrations/20261183_forecast_ui_1_snapshots.sql'), m2 = read('supabase/migrations/20261184_forecast_ui_1_plans.sql')

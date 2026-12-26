@@ -1,0 +1,353 @@
+{
+ "390": {
+  "more": {
+   "line": "Stock, events, staff and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Staff logins",
+    "Profit & reports",
+    "Automatic schedule import",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Everyone gets their own login. Every screen stays in sync.",
+    "See what you made at each pitch. Reports ready for your accountant.",
+    "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    8
+   ],
+   "height": 512,
+   "sw": 390,
+   "iw": 390,
+   "overflowX": "auto",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-users",
+    "lucide lucide-trending-up",
+    "lucide lucide-calendar-check",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 6775,
+    "left": 20,
+    "height": 629,
+    "btnTop": 7325,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7436,
+    "left": 20,
+    "height": 641,
+    "btnTop": 7999,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 8110,
+    "left": 20,
+    "height": 513,
+    "btnTop": 8543,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ },
+ "768": {
+  "more": {
+   "line": "Stock, events, staff and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Staff logins",
+    "Profit & reports",
+    "Automatic schedule import",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Everyone gets their own login. Every screen stays in sync.",
+    "See what you made at each pitch. Reports ready for your accountant.",
+    "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "height": 1090,
+   "sw": 768,
+   "iw": 768,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-users",
+    "lucide lucide-trending-up",
+    "lucide lucide-calendar-check",
+    "lucide lucide-shield-check"
+   ]
+  }
+ },
+ "1024": {
+  "more": {
+   "line": "Stock, events, staff and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Staff logins",
+    "Profit & reports",
+    "Automatic schedule import",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Everyone gets their own login. Every screen stays in sync.",
+    "See what you made at each pitch. Reports ready for your accountant.",
+    "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 807,
+   "sw": 1024,
+   "iw": 1024,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-users",
+    "lucide lucide-trending-up",
+    "lucide lucide-calendar-check",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 7167,
+    "left": 24,
+    "height": 771,
+    "btnTop": 7851,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7151,
+    "left": 357,
+    "height": 771,
+    "btnTop": 7835,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 7167,
+    "left": 691,
+    "height": 771,
+    "btnTop": 7851,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ },
+ "1280": {
+  "more": {
+   "line": "Stock, events, staff and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Staff logins",
+    "Profit & reports",
+    "Automatic schedule import",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Everyone gets their own login. Every screen stays in sync.",
+    "See what you made at each pitch. Reports ready for your accountant.",
+    "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 724,
+   "sw": 1280,
+   "iw": 1280,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-users",
+    "lucide lucide-trending-up",
+    "lucide lucide-calendar-check",
+    "lucide lucide-shield-check"
+   ]
+  }
+ },
+ "1440": {
+  "more": {
+   "line": "Stock, events, staff and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Staff logins",
+    "Profit & reports",
+    "Automatic schedule import",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Everyone gets their own login. Every screen stays in sync.",
+    "See what you made at each pitch. Reports ready for your accountant.",
+    "Dates on your website? We find and import them, so you don’t type them twice. You just approve.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 724,
+   "sw": 1440,
+   "iw": 1440,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-users",
+    "lucide lucide-trending-up",
+    "lucide lucide-calendar-check",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 6534,
+    "left": 144,
+    "height": 701,
+    "btnTop": 7148,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 6518,
+    "left": 536,
+    "height": 701,
+    "btnTop": 7132,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 6534,
+    "left": 928,
+    "height": 701,
+    "btnTop": 7148,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ }
+}

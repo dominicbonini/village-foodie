@@ -191,7 +191,9 @@ const PROD = { define: { 'process.env.NODE_ENV': '"production"' } }
   const oldRows = O.tableGroups({ catalog: OLDCAT, plans: O.tableColumns(OLDCAT, 'GB') }).flatMap(g => g.rows.map(r => r.id))
   // ⚠️ RE-PINNED (delivery-1, 15 December 2026): the hand order without the delivery rows — tableGroups leaves them out unless the
   // country has delivery (`delivery: true`), and this call passes none.
-  const handRows = L.FEATURE_GROUPS.flatMap(g => FT.filter(r => r.group === g && !O.DELIVERY_ROWS.includes(r.id)).map(r => r.id))
+  // ⚠️ RE-PINNED (website-features-1, 26 December 2026): …and without the accounting rows tableGroups hides when it is passed neither
+  // `connection` nor `sage` (the connection; the Sage-named files row — the no-Sage one shows).
+  const handRows = L.FEATURE_GROUPS.flatMap(g => FT.filter(r => r.group === g && !O.DELIVERY_ROWS.includes(r.id) && !['accounting_connection', 'accounting_files_sage'].includes(r.id)).map(r => r.id))
   t('without this round\'s two rows the rendered order IS the hand order (nothing else moves today)', JSON.stringify(oldRows) === JSON.stringify(handRows), oldRows)
 
   // ══ §4 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════

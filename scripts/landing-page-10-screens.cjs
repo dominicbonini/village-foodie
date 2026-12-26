@@ -61,7 +61,8 @@ const chainOf = loc => { const c = []; for (let l = loc; l; l = PARENT[l]) c.uns
 const resolved = loc => { const r = {}; for (const l of chainOf(loc)) { const f = path.join(MSG, l + '.json'); if (fs.existsSync(f)) Object.assign(r, flat(readJson(f))) } return r }
 
 // ── this round ──
-const MORE_CHANGED = ['eyebrow', 'stockText', 'eventsTitle', 'eventsText', 'importsTitle', 'importsText', 'certificatesText']
+// ⚠️ RE-PINNED (website-features-1, 26 December 2026): importsTitle / importsText were removed with the schedule card (Dominic), so they are no longer this round's keys
+const MORE_CHANGED = ['eyebrow', 'stockText', 'eventsTitle', 'eventsText', 'certificatesText']
 const KEYS = [...MORE_CHANGED.map(k => 'landingNew.more.' + k), 'landingNew.pricing.title', 'landingNew.pricing.noCard', 'landingNew.testimonial.quoted']
 // CLDR's primary quotation marks per language (cldr-json cldr-misc-full, delimiters.quotationStart / quotationEnd)
 const Q = { '“”': 'en az bn da es fil hi id km ko lo lv mn ms ne si sq sw ta th tr uz vi', '«»': 'am ca el hy it kk nb ru uk', '„“': 'bg cs de et hr is ka lt mk sk sl',
@@ -191,8 +192,10 @@ async function browserChecks() {
   const expOf = (r, loc) => ({
       eyebrow: r['landingNew.more.eyebrow'], quote: fmt(r['landingNew.testimonial.quoted'], loc, { quote: r['landing.testimonial.quote'] }),
       title: months ? fmt(r['landingNew.pricing.title'], loc, { months }) : r['landing.pricing.title'], noCard: r['landingNew.pricing.noCard'],
-      cards: [['stockTitle', 'stockText'], ['dealsTitle', 'dealsText'], ['eventsTitle', 'eventsText'], ['printingTitle', 'printingText'], [null, 'staffText'], ['profitTitle', 'profitText'], ['importsTitle', 'importsText'], ['certificatesTitle', 'certificatesText']]
-        .map(([t, x]) => ({ title: t ? r['landingNew.more.' + t] : r['comparison.features.staff.label'], text: r['landingNew.more.' + x] })),
+      // ⚠️ RE-PINNED (website-features-1, 26 December 2026): Dominic's eight cards (loyalty and reviews in place of staff and imports); the profit text names Sage only in GB/IE and the
+      // connection is off on the dev server, so GB (en-GB) reads profitText and the other preview countries profitTextNoSage
+      cards: [['stockTitle', 'stockText'], ['dealsTitle', 'dealsText'], ['eventsTitle', 'eventsText'], ['printingTitle', 'printingText'], ['loyaltyTitle', 'loyaltyText'], ['reviewsTitle', 'reviewsText'], ['profitTitle', loc === 'en-GB' ? 'profitText' : 'profitTextNoSage'], ['certificatesTitle', 'certificatesText']]
+        .map(([t, x]) => ({ title: r['landingNew.more.' + t], text: r['landingNew.more.' + x] })),
   })
   for (const [seg, loc, dir] of PAGES) {
     const r = resolved(loc), exp = expOf(r, loc)

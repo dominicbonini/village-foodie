@@ -488,6 +488,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   const why = 'loyalty-3: loyalty card rename, phone keys, dashboard Loyalty panel, Add order line, checkout row (new or changed keys)'
   for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/loyalty-3/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
 }
+// ⚠️ RE-PINNED (website-features-1, 26 December 2026, docs/website-features-1-report.md): the landing's "More than just online ordering"
+// cards (loyalty, Google reviews, profit/forecasts/accounting), the features table rows, the Pro card bullets, the loyalty search page,
+// its footer link and the product information line — Dominic's exact English from the website-features-1 brief and his Q1–Q4 answers.
+// 5 changed and 44 new keys; the list is docs/website-features-1/strings-en.json, and scripts/website-features-1.cjs holds every key in
+// every enabled base.
+{
+  const why = 'website-features-1: new features on the marketing site (new or changed keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/website-features-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
 
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)

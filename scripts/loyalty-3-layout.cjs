@@ -4,6 +4,8 @@
 //
 //   1 · the ONE dev server is running:  npm run dev   (http://localhost:3000)
 //   2 · node scripts/loyalty-3-layout.cjs before     (or: after)          SIZES=1024,1280,1512,ipad-l,ipad-p,390 (default)
+//       website-features-1: `after` serves capacity slots (the closed picker's checks, item 8a); `NO_SLOTS=1 … after` serves none, as `before`
+//       did, and is the run whose delivery column is compared with `before`.
 //
 // /dashboard/<token> on the dev server, ONE headless Chromium, EVERY /api call answered here from fixtures (the forecast-ui-1-screens
 // pattern): a made-up GB copy of the test truck, "Test Kitchen (loyalty-3)", with an open market, three orders (one with a free loyalty
@@ -70,6 +72,19 @@ function dashTruck() {
     // AFTER: Pro with loyalty on, so the Loyalty link (and, in a sheet, the ? menu item) are really there
     ...(PHASE === 'after' ? { loyalty_panel: { on: true, target: 8, rewardType: 'free_item', rewardLabel: 'Free Margherita' } } : {}) }
 }
+// website-features-1 item 8a (AFTER only): capacity slots, so + Add order draws the capacity picker (the one whose closed box now shows only
+// the time) — every 5 minutes from about 15 minutes ahead for 2 hours, the last one an after-closing (grace) time. No capacity inputs, so
+// every dot is green: the grace time is the one that carries the (amber) warning triangle.
+const SLOTS = (() => {
+  if (PHASE !== 'after' || process.env.NO_SLOTS) return []   // NO_SLOTS=1: the before fixture (no capacity slots), for the height comparison
+  const first = Math.ceil((now.getTime() + 15 * 60_000) / 300_000) * 300_000
+  const out = []
+  for (let i = 0; i <= 24; i++) {
+    const d = new Date(first + i * 300_000); if (ymdOf(d) !== TODAY) break
+    const hm = hmOf(d); out.push({ collection_time: hm, production_slot: hm, current_orders: 0, max_orders: 10, available: true, is_past: false, too_soon: false, is_grace: i === 24 })
+  }
+  return out
+})()
 const MENU_ITEMS = [['Margherita', 9.5, 'Pizza'], ['Pepperoni', 11, 'Pizza'], ['Nduja & Honey', 12.5, 'Pizza'], ['Garlic Bread', 4.5, 'Sides'], ['Dough Balls', 5, 'Sides'], ['San Pellegrino', 2.5, 'Drinks']]
   .map(([name, price, category], i) => ({ id: `item-${i}`, name, description: '', price, category, available: true, stock_remaining: null, allergens: [], dietary: [], spiciness: null, modifierGroups: [] }))
 const MENU = { truck: { id: TRUCK_ID, name: 'Test Kitchen (loyalty-3)', money: { currency: 'GBP', locale: 'en-GB' }, time: TIME },
@@ -105,7 +120,7 @@ async function wire(page) {
     if (u.pathname === '/api/events/affected-orders') return json({ orders: [] })
     if (u.pathname === '/api/event-types') return json({ ok: true, types: [] })
     if (u.pathname.startsWith('/api/menu/')) return json(MENU)
-    if (u.pathname.startsWith('/api/slots/')) return json({ slots: [], queueByCat: {}, catConfigs: {}, tz: TZ, queryDate: EV.event_date, capacityInputs: null })
+    if (u.pathname.startsWith('/api/slots/')) return json({ slots: SLOTS, queueByCat: {}, catConfigs: {}, tz: TZ, queryDate: EV.event_date, capacityInputs: null })
     if (u.pathname === '/api/dashboard/action') {
       const b = JSON.parse(req.postData() || '{}')
       if (b.action === 'loyalty_lookup' || b.action === 'loyalty_panel_list') return json({ ok: true, enabled: false })
@@ -144,7 +159,10 @@ function measureAdd() {
     const room = Math.round(b.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight))
     const labels = ['⚡ ASAP', '⚡ ASAP — 18:45', '\u2007 18:30 🟢', '× 18:30 🟠❗ Pizza 3/4 · Not enough time', '\u2007 18:30 🟡 Pizza 3/4', '× 18:30 🟢 Not enough time', '⚠️ 21:05 · After closing', '⚡ ASAP — over capacity (no slot fits)']
     const fit = labels.map(l => ({ l, w: Math.round(ctx.measureText(l).width) })).map(o => ({ ...o, fits: o.w <= room }))
-    return { sameRow: Math.abs(a.top - b.top) < 2, nameW: Math.round(a.width), timeW: Math.round(b.width), room, cut: fit.filter(o => !o.fits).map(o => `${o.l} (${o.w}px)`) }
+    // website-features-1 item 8a: the closed box shows only the time (the span over the select) — its words, and whether they are cut
+    const over = col.querySelector('[data-slot-closed]'); const words = over ? over.querySelector('.truncate') : null
+    const closed = over ? { text: words.textContent, warn: over.getAttribute('data-slot-closed'), cut: words.scrollWidth > words.clientWidth + 1, selectColor: cs.color } : null
+    return { sameRow: Math.abs(a.top - b.top) < 2, nameW: Math.round(a.width), timeW: Math.round(b.width), room, cut: fit.filter(o => !o.fits).map(o => `${o.l} (${o.w}px)`), closed }
   })() }
 }
 /** BEFORE only: a "Loyalty" link in the link row — a copy of Kitchen screen with its words changed, put before it. */
@@ -234,6 +252,17 @@ async function run() {
           await revealDetails(page)
           m[`add-${mode}-6`] = await page.evaluate(measureAdd)
           await shot(`add-${mode}-6`)
+          // website-features-1 item 8a: pick the after-closing time (warning) and an ordinary time (none) and read the closed box each time
+          const picker = page.locator('[data-slot-picker] select:visible')
+          if (PHASE === 'after' && mode === 'pickup' && SLOTS.length > 2 && await picker.count()) {
+            const grace = SLOTS[SLOTS.length - 1].collection_time, plain = SLOTS[2].collection_time
+            await picker.selectOption(grace); await page.waitForTimeout(300)
+            m['add-pickup-6-grace'] = await page.evaluate(measureAdd)
+            await shot('add-pickup-6-grace')
+            await picker.selectOption(plain); await page.waitForTimeout(300)
+            m['add-pickup-6-plain'] = await page.evaluate(measureAdd)
+            m.slotsPicked = { grace, plain }
+          }
           const sum = page.locator('details:visible > summary').first()
           if (await sum.count()) { await sum.scrollIntoViewIfNeeded(); await sum.click(); await page.waitForTimeout(400) }
           m[`add-${mode}-6-contact`] = await page.evaluate(measureAdd)
@@ -241,11 +270,22 @@ async function run() {
         }
         if (PHASE === 'after') {
           // loyalty-3 5a: one row from a 400px panel, stacked below it — read from the pickup measures
+          // website-features-1 item 8b: the threshold is now 390px (Dominic: the 1024 and 1512 laptop widths get the one row)
           const nt = (m['add-pickup-6'] || {}).nameAndTime
           if (nt) {
             const panelWide = nt.sameRow ? nt.nameW + nt.timeW + 8 : nt.nameW
-            t(`${size}: pickup name + time ${panelWide >= 400 ? 'share one row (time ~170px)' : 'stay stacked (panel under 400px)'}`,
-              panelWide >= 400 ? (nt.sameRow && Math.abs(nt.timeW - 170) <= 2) : !nt.sameRow, nt)
+            t(`${size}: pickup name + time ${panelWide >= 390 ? 'share one row (time ~170px)' : 'stay stacked (panel under 390px)'}`,
+              panelWide >= 390 ? (nt.sameRow && Math.abs(nt.timeW - 170) <= 2) : !nt.sameRow, nt)
+            if (['1024', '1512'].includes(size)) t(`${size}: website-features-1 8b — the laptop width gets the one-row layout`, nt.sameRow, nt)
+            // item 8a: the closed picker shows only the time ("⚡ 18:45" / "⚡ ASAP" for ASAP), never cut, the select's own text transparent
+            const c = nt.closed
+            if (SLOTS.length) t(`${size}: website-features-1 8a — the closed picker shows only the time ("${c && c.text}"), not cut`,
+              !!c && /^(⚡ )?(\d{1,2}[:.]\d{2}|ASAP)( ?[AP]M)?$/i.test(c.text) && !c.cut && /rgba\(0, 0, 0, 0\)|transparent/.test(c.selectColor), c)
+            const g = ((m['add-pickup-6-grace'] || {}).nameAndTime || {}).closed, pl = ((m['add-pickup-6-plain'] || {}).nameAndTime || {}).closed
+            if (SLOTS.length) t(`${size}: website-features-1 8a — an after-closing time shows "${m.slotsPicked && m.slotsPicked.grace}" and the warning triangle`,
+              !!g && m.slotsPicked && g.text === m.slotsPicked.grace && g.warn === 'amber' && !g.cut, g)
+            if (SLOTS.length) t(`${size}: website-features-1 8a — an ordinary time shows "${m.slotsPicked && m.slotsPicked.plain}" with no triangle`,
+              !!pl && m.slotsPicked && pl.text === m.slotsPicked.plain && pl.warn === 'ok', pl)
           }
         }
         t(`${size}: no page error`, errors.length === 0, errors.join(' / '))
@@ -261,6 +301,9 @@ async function run() {
       const b = B[size] || {}, a = measures[size] || {}
       if (b.orders && a.orders) t(`${size}: Orders — header, tab row and event bar no taller`, a.orders.header <= b.orders.header && a.orders.tabRow <= b.orders.tabRow && a.orders.eventBar <= b.orders.eventBar, { before: b.orders, after: a.orders })
       for (const k of ['add-pickup-empty', 'add-pickup-6', 'add-delivery-empty', 'add-delivery-6']) {
+        // website-features-1: the delivery column is compared only on the before fixture (NO_SLOTS=1) — with capacity slots a delivery
+        // shows its ready line, which the before run (no slots) never had
+        if (SLOTS.length && k.startsWith('add-delivery')) continue
         if (b[k] && a[k] && b[k].column != null && a[k].column != null) t(`${size}: ${k} (contact closed) no taller (${b[k].column} → ${a[k].column})`, a[k].column <= b[k].column, { before: b[k], after: a[k] })
       }
     }

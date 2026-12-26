@@ -1,0 +1,30 @@
+{
+  "es-MX": {
+    "landingNew.more.line": "Fidelización, previsiones, contabilidad, stock y papeleo, todo en un solo lugar.",
+    "landingNew.more.profitTitle": "Ganancias, previsiones y contabilidad",
+    "landingNew.more.profitText": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
+    "landingNew.more.profitTextNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+    "landingNew.more.profitTextSent": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+    "landingNew.more.profitTextSentNoSage": "Mira cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks.",
+    "featuresPage.detail.sales_forecasts": "Descubre cuántos pedidos y qué platillos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+    "featuresPage.detail.google_review_requests": "Cuando recogen su pedido, un email automático les pide a los clientes que te califiquen en Google. A cada cliente se le pide como máximo una vez cada 60 días.",
+    "solutionPages.loyalty.intro": "Dales a tus clientes frecuentes un motivo para volver. Una tarjeta de fidelidad digital que se llena sola: suman un sello en cada visita y obtienen el premio que tú elijas, sin app, cuenta ni tarjeta de papel.",
+    "solutionPages.loyalty.how.switchOn": "Activa la tarjeta de fidelidad y elige el premio, como un platillo gratis o un descuento.",
+    "solutionPages.loyalty.how.walkUp": "Los clientes de ventanilla también suman sellos cuando agregas su email o teléfono al pedido.",
+    "solutionPages.loyalty.control.reward": "El premio: un platillo gratis o un descuento",
+    "solutionPages.loyalty.built.automatic": "Nada extra que hacer en la ventanilla: los sellos se agregan solos",
+    "solutionPages.loyalty.built.kitchen": "Los platillos gratis aparecen en tu pantalla de cocina, para que no se te pase nada"
+  },
+  "es-AR/es-UY/es-PY": {
+    "landingNew.more.reviewsText": "Cuando retiran su pedido, los clientes reciben automáticamente una solicitud de reseña en Google.",
+    "landingNew.more.profitText": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero, QuickBooks o Sage.",
+    "landingNew.more.profitTextNoSage": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Archivos de ventas listos para Xero o QuickBooks.",
+    "landingNew.more.profitTextSent": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks, o archivos para Sage.",
+    "landingNew.more.profitTextSentNoSage": "Mirá cuánto ganaste en cada ubicación y qué preparar para la siguiente. Ventas enviadas automáticamente a Xero o QuickBooks.",
+    "featuresPage.detail.loyalty_stamp_cards": "Una tarjeta de fidelidad digital para tus clientes. Un sello por visita, el premio que vos elijas y sin app ni cuenta.",
+    "featuresPage.detail.sales_forecasts": "Descubrí cuántos pedidos y qué platos esperar en tus próximos mercados, calculado a partir de tus pedidos anteriores en la misma ubicación y el mismo día de la semana.",
+    "featuresPage.detail.accounting_files_sage": "Descargá tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+    "featuresPage.detail.accounting_files": "Descargá tus ventas diarias en el formato de importación de tu programa de contabilidad.",
+    "featuresPage.detail.google_review_requests": "Después del retiro, un email automático les pide a los clientes que te califiquen en Google. A cada cliente se le pide como máximo una vez cada 60 días."
+  }
+}

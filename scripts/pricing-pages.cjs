@@ -196,7 +196,9 @@ const withFourth = () => {
   t('three groups in order: Run your service, Online orders, Marketing & automation', inOrder(tt, ['Run your service', 'Online orders', 'Marketing & automation']))
   const rowsIn = count(tbl, 'role="rowheader"')
   // ⚠️ RE-PINNED (features-list-1, 4 November 2026): 34 feature rows (Advanced reporting off; three rows added).
-  t('every feature row (34) + 3 money rows + 4 group rows', rowsIn === 34 + 3 + 4, rowsIn)
+  // ⚠️ RE-PINNED (website-features-1, 26 December 2026): 37 — + Sales forecasts & prep lists, the accounting files (GB: the Sage-named
+  // row) and Google review requests; the Xero & QuickBooks connection row shows only while it is switched on (off here).
+  t('every feature row (37) + 3 money rows + 4 group rows', rowsIn === 37 + 3 + 4, rowsIn)
   // ⚠️ pricing-tidy (20 October 2026): two disclosures restored — markers on the rows, footnotes under the card-fee one.
   // ⚠️ RE-PINNED (compare-tidy F1, 20 October 2026): the markers follow ROW POSITION — Kitchen ticket printing (Run your
   // service) ¹, WhatsApp auto-replies (Marketing) ², and the footnotes in that order.
@@ -234,11 +236,14 @@ const withFourth = () => {
     const descs = [...tbl.matchAll(/<span class="pt-desc">(.*?)<\/span>/g)].map(m => text(m[1]))
     // ⚠️ RE-PINNED (features-list-1, 4 November 2026, docs/features-list-1-report.md): 34 rows — "Advanced reporting" off, and
     // Documents and reminders, Profit per event and Reports for your accountant added (scripts/features-list-1.cjs).
-    t('restore: every capability row (34) has its description, in table order, from featuresPage.detail; the money rows have none',
-      descs.length === 34 && FT.length === 34 && JSON.stringify(descs) === JSON.stringify(FT.map(r => text(msgs.detail[r.id]))), { n: descs.length, first: descs.slice(0, 2) })
+    // ⚠️ RE-PINNED (website-features-1, 26 December 2026): 37 (see above). The Sage-named and the plain files rows share one description.
+    t('restore: every capability row (37) has its description, in table order, from featuresPage.detail; the money rows have none',
+      descs.length === 37 && FT.length === 37 && JSON.stringify(descs) === JSON.stringify(FT.map(r => text(msgs.detail[r.id]))), { n: descs.length, first: descs.slice(0, 2) })
     const PLANISH = /\b(Starter|Max|Pro|Unlimited|Pay as you go|trial|plan|plans|tier)\b|[0-9£$€%]|first month|allowance|\bfee\b/i
-    const bad = [...Object.entries(msgs.detail), ...Object.entries(usMsgs.detail)].filter(([, v]) => PLANISH.test(v))
-    t('restore: no description names a plan, a number, a price, an allowance or a fee (en-GB and en-US)', bad.length === 0 && Object.keys(msgs.detail).length === 35, bad)   // ⚠️ RE-PINNED (features-list-1): 34; ⚠️ RE-PINNED (delivery-3, 16 Dec 2026): 35 — featuresPage.detail.delivery, the Delivery orders row’s description (shown only where delivery is offered, so the restore view’s 34 rows are unchanged)
+    // ⚠️ RE-PINNED (website-features-1, 26 December 2026): Google review requests' "at most once every 60 days" is Dominic's exact English
+    // (the brief) — a limit on emails, not a plan, price or allowance — so that one figure is allowed in that one row.
+    const bad = [...Object.entries(msgs.detail), ...Object.entries(usMsgs.detail)].filter(([k, v]) => PLANISH.test(k === 'google_review_requests' ? v.replace('60 days', 'days') : v))
+    t('restore: no description names a plan, a number, a price, an allowance or a fee (en-GB and en-US)', bad.length === 0 && Object.keys(msgs.detail).length === 40, bad)   // ⚠️ RE-PINNED (website-features-1): 40 — five new rows' descriptions   // ⚠️ RE-PINNED (features-list-1): 34; ⚠️ RE-PINNED (delivery-3, 16 Dec 2026): 35 — featuresPage.detail.delivery, the Delivery orders row’s description (shown only where delivery is offered, so the restore view’s 34 rows are unchanged)
     t('restore: the old cell glyphs — a text ✓ (no drawn tick), the faint —, an italic "Coming soon"', tbl.includes('<span class="pt-yes" aria-label="Included">✓</span>') && !tbl.includes('<svg') && tbl.includes('class="pt-soon"'))
     const featUS = await page('features', 'US')
     t('restore: US — the en-US descriptions ("grays out", "pickup time slot", "inquiries")', /grays out for customers right away/.test(featUS) && /Customers choose a pickup time slot/.test(featUS) && /WhatsApp inquiries/.test(featUS) && !/greys out/.test(featUS))

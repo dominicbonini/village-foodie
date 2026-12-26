@@ -87,7 +87,9 @@ head('1 · the event rows sit together, in ONLINE ORDERS')
     ['embed_schedule', 'private_events'],
     ['branded_qr_code', 'schedule_import'],
     ['event_types', 'branded_qr_code'],
-    ['ticket_printing', 'accountant_reports'],
+    // ⚠️ RE-PINNED (website-features-1, 26 December 2026): the accounting files row (on every plan) now sits between them — on the
+    // seeded (pre-deploy) catalogue the forecasts row too; Kitchen ticket printing follows the files row.
+    ['ticket_printing', 'accounting_files'],
   ]) {
     t(`🔴 '${nameOf(row)}' is directly after '${nameOf(anchor)}'`, at(anchor) >= 0 && at(row) === at(anchor) + 1)
     t(`⛔ …and in the same group ('${groupOf(row)}')`, groupOf(row) === groupOf(anchor))
@@ -113,7 +115,12 @@ head('2 · the same rows, the same words, the same gates')
       // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): 'Kitchen ticket printing' (Pro and Unlimited only) after the rows on every plan.
       'Offline order protection', 'Universal web dashboard', 'Meal deals & upsells',
       'Instant sold-out toggle', 'Automated stock countdown', 'Buzzer tracking',
-      'Documents and reminders', 'Profit per event', 'Reports for your accountant', 'Kitchen ticket printing', 'Take payment on your phone', 'Customer-facing display',
+      // ⚠️ RE-PINNED (website-features-1, 26 December 2026): 'Sales forecasts & prep lists' and 'Accounting files for Xero and QuickBooks'
+      // (no `sage` passed → the no-Sage name) after the accountant's reports. On THIS seeded catalogue Pay as you go still has forecasting
+      // (20261184 runs after the deploy, and the seed stops before it), so forecasts is on every plan here; post-deploy it moves after the
+      // files row (scripts/website-features-1.cjs checks the post-deploy rows). The connection row is hidden unless switched on.
+      'Documents and reminders', 'Profit per event', 'Reports for your accountant', 'Sales forecasts & prep lists', 'Accounting files for Xero and QuickBooks',
+      'Kitchen ticket printing', 'Take payment on your phone', 'Customer-facing display',
     ]],
     ['online', [
       // ⚠️ RE-PINNED (Stage B, Dominic, 20 October 2026): no 'Online ordering — Pay at Hatch' row; custom event types last.
@@ -124,8 +131,10 @@ head('2 · the same rows, the same words, the same gates')
       'Discovery map listing', 'Automatic schedule import', 'Branded QR code', 'Custom event types & pricing',
     ]],
     ['marketing', [
+      // ⚠️ RE-PINNED (website-features-1, 26 December 2026): 'Loyalty cards' (renamed again, live — no longer coming soon) and 'Google
+      // review requests' (new, every plan). Both on every plan on this seeded catalogue (Pay as you go keeps loyalty until 20261187).
+      'Google review requests', 'Loyalty cards',
       'Social media posts', 'WhatsApp auto-replies', 'Messenger & Instagram auto-replies', 'SMS order alerts',
-      'Digital loyalty cards',   // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): the rename — was 'Digital loyalty stamp cards'
     ]],
   ]
   const actual = O.tableGroups({ catalog, plans: O.tableColumns(catalog, 'GB') }).map(g => [g.group, g.rows.map(r => nameOf(r.id))])
@@ -139,9 +148,11 @@ head('2 · the same rows, the same words, the same gates')
   /* 🔴 NO ROW WAS LOST OR GAINED — 32 (the old 33 less 'Online ordering — Pay at Hatch', removed on Dominic's request,
      20 October 2026), whatever the WhatsApp flag (the flag decides "coming soon", not the row).
      ⚠️ RE-PINNED (features-list-1, 4 November 2026): 34 — one row out (Advanced reporting), three in.
-     ⚠️ RE-PINNED (delivery-1, 15 December 2026): 35 — "Delivery orders" in (shown only where the country has delivery). */
-  t('🔴 the list is 35 rows, with no duplicate id and no duplicate name, and every row has its words (en-GB)',
-    FEATURE_TABLE.length === 35 && new Set(ids).size === ids.length && new Set(ids.map(nameOf)).size === ids.length
+     ⚠️ RE-PINNED (delivery-1, 15 December 2026): 35 — "Delivery orders" in (shown only where the country has delivery).
+     ⚠️ RE-PINNED (website-features-1, 26 December 2026): 40 — forecasts, the two accounting-files rows (with / without Sage; one shows),
+     the Xero & QuickBooks connection (only while switched on) and Google review requests. */
+  t('🔴 the list is 40 rows, with no duplicate id and no duplicate name, and every row has its words (en-GB)',
+    FEATURE_TABLE.length === 40 && new Set(ids).size === ids.length && new Set(ids.map(nameOf)).size === ids.length
     && ids.every(id => typeof nameOf(id) === 'string' && nameOf(id).length > 0))
 
   /* ⛔ NO PLAN APPEARS IN THE LIST — no plan key and no per-plan cell. Which plan has a row is data. */
@@ -202,7 +213,8 @@ head('3 · one source, and nobody re-sorts it on the way to a screen')
     // payments. Still the one ordered list, still every renderer — only that call's argument is new.
     // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): tableGroups now takes the catalogue and the columns it orders against.
     t(`🔴 ${f} renders tableGroups({ …, catalog, plans }) rows with tableCell from lib/plan-offer`,
-      /from '@\/lib\/plan-offer'/.test(code) && /tableGroups\(\{ cards: [^}]*, catalog, plans(: tcols)? \}\)\.map\(/.test(code) && /g\.rows\.map\(/.test(code) && /tableCell\(catalog, r, p\)/.test(code))
+      // ⚠️ RE-PINNED (website-features-1, 26 December 2026): + `connection` and `sage` (which accounting rows show)
+      /from '@\/lib\/plan-offer'/.test(code) && /tableGroups\(\{ cards: [^}]*, catalog, plans(: tcols)?, connection(: opts\.connection === true)?, sage: [^}]* \}\)\.map\(/.test(code) && /g\.rows\.map\(/.test(code) && /tableCell\(catalog, r, p\)/.test(code))
     t(`⚠️ …and draws all three cell states (${f})`, /=== 'off'/.test(code) && /=== 'soon'/.test(code) && /cell\.comingSoon/.test(code))
   }
   t('🔴 /features and Manage › Billing render THE SAME component (<PlanTable …>)',
@@ -223,8 +235,9 @@ head('3 · one source, and nobody re-sorts it on the way to a screen')
   // can't take online card payments — still a FILTER of FEATURE_TABLE by group, so the order is untouched.
   // ⚠️ RE-PINNED (plan-features-1, 15 December 2026): it filters by group, then orders with byAvailability.
   // ⚠️ RE-PINNED (delivery-1, 15 December 2026): …and leaves out the delivery rows (DELIVERY_ROWS) unless `delivery` is true — still a filter.
+  // ⚠️ RE-PINNED (website-features-1, 26 December 2026): …and the accounting rows by `connection` / `sage` (accountingRowShown) — still a filter.
   t('⚠️ tableGroups filters FEATURE_TABLE by group, then orders each group with byAvailability',
-    /rows: byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === group && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\) && \(opts\.delivery === true \|\| !DELIVERY_ROWS\.includes\(r\.id\)\)\), r => r, opts\.catalog, opts\.plans\)/.test(read('lib/plan-offer.ts')))
+    /rows: byAvailability\(FEATURE_TABLE\.filter\(r => r\.group === group && \(opts\.cards !== false \|\| !CARD_ONLY_ROWS\.includes\(r\.id\)\) && \(opts\.delivery === true \|\| !DELIVERY_ROWS\.includes\(r\.id\)\)\s*&& accountingRowShown\(r\.id, opts\)\), r => r, opts\.catalog, opts\.plans\)/.test(read('lib/plan-offer.ts')))
 }
 
 // ── SUMMARY ───────────────────────────────────────────────────────────────────────────────────────

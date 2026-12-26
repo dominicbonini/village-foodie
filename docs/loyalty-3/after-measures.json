@@ -17,30 +17,80 @@
     "nameW": 358,
     "timeW": 358,
     "room": 310,
-    "cut": []
+    "cut": [],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 238,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358,
+    "room": 310,
+    "cut": [],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 238,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 358,
+    "timeW": 358,
+    "room": 310,
+    "cut": [],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 441,
+   "column": 419,
    "contactOpen": true,
    "nameAndTime": {
     "sameRow": false,
     "nameW": 358,
     "timeW": 358,
     "room": 310,
-    "cut": []
+    "cut": [],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
    "phone": "sheet opens only with items"
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 397,
+   "column": 419,
    "contactOpen": true,
    "nameAndTime": null
   }
@@ -55,36 +105,127 @@
    "loyaltyLink": "shown"
   },
   "add-pickup-empty": {
-   "column": 202,
+   "column": 141,
    "contactOpen": false,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "⚡ ASAP",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-pickup-6": {
-   "column": 260,
+   "column": 199,
    "contactOpen": false,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 418,
+   "column": 335,
    "contactOpen": true,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
@@ -93,12 +234,12 @@
    "nameAndTime": null
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 380,
+   "column": 402,
    "contactOpen": true,
    "nameAndTime": null
   }
@@ -127,7 +268,13 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ ASAP",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-pickup-6": {
@@ -145,11 +292,69 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 328,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 328,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 357,
+   "column": 335,
    "contactOpen": true,
    "nameAndTime": {
     "sameRow": true,
@@ -163,7 +368,13 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
@@ -172,12 +383,12 @@
    "nameAndTime": null
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 380,
+   "column": 402,
    "contactOpen": true,
    "nameAndTime": null
   }
@@ -192,36 +403,127 @@
    "loyaltyLink": "shown"
   },
   "add-pickup-empty": {
-   "column": 202,
+   "column": 141,
    "contactOpen": false,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "⚡ ASAP",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-pickup-6": {
-   "column": 260,
+   "column": 199,
    "contactOpen": false,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 418,
+   "column": 335,
    "contactOpen": true,
    "nameAndTime": {
-    "sameRow": false,
-    "nameW": 398,
-    "timeW": 398,
-    "room": 350,
-    "cut": []
+    "sameRow": true,
+    "nameW": 220,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
@@ -230,12 +532,12 @@
    "nameAndTime": null
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 380,
+   "column": 402,
    "contactOpen": true,
    "nameAndTime": null
   }
@@ -264,7 +566,13 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ ASAP",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-pickup-6": {
@@ -282,11 +590,69 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 286,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 177,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": true,
+    "nameW": 286,
+    "timeW": 170,
+    "room": 122,
+    "cut": [
+     "⚡ ASAP — 18:45 (130px)",
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "  18:30 🟡 Pizza 3/4 (153px)",
+     "× 18:30 🟢 Not enough time (208px)",
+     "⚠️ 21:05 · After closing (173px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 357,
+   "column": 335,
    "contactOpen": true,
    "nameAndTime": {
     "sameRow": true,
@@ -300,7 +666,13 @@
      "× 18:30 🟢 Not enough time (208px)",
      "⚠️ 21:05 · After closing (173px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
@@ -309,12 +681,12 @@
    "nameAndTime": null
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 380,
+   "column": 402,
    "contactOpen": true,
    "nameAndTime": null
   }
@@ -339,7 +711,13 @@
     "cut": [
      "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ ASAP",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-pickup-6": {
@@ -353,11 +731,61 @@
     "cut": [
      "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "⚡ 12:15",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
+  "add-pickup-6-grace": {
+   "column": 238,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312,
+    "room": 264,
+    "cut": [
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "14:15",
+     "warn": "amber",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "add-pickup-6-plain": {
+   "column": 238,
+   "contactOpen": false,
+   "nameAndTime": {
+    "sameRow": false,
+    "nameW": 312,
+    "timeW": 312,
+    "room": 264,
+    "cut": [
+     "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
+     "⚡ ASAP — over capacity (no slot fits) (281px)"
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
+   }
+  },
+  "slotsPicked": {
+   "grace": "14:15",
+   "plain": "12:25"
+  },
   "add-pickup-6-contact": {
-   "column": 418,
+   "column": 396,
    "contactOpen": true,
    "nameAndTime": {
     "sameRow": false,
@@ -367,7 +795,13 @@
     "cut": [
      "× 18:30 🟠❗ Pizza 3/4 · Not enough time (309px)",
      "⚡ ASAP — over capacity (no slot fits) (281px)"
-    ]
+    ],
+    "closed": {
+     "text": "12:25",
+     "warn": "ok",
+     "cut": false,
+     "selectColor": "rgba(0, 0, 0, 0)"
+    }
    }
   },
   "add-delivery-empty": {
@@ -376,12 +810,12 @@
    "nameAndTime": null
   },
   "add-delivery-6": {
-   "column": 269,
+   "column": 291,
    "contactOpen": false,
    "nameAndTime": null
   },
   "add-delivery-6-contact": {
-   "column": 380,
+   "column": 402,
    "contactOpen": true,
    "nameAndTime": null
   }

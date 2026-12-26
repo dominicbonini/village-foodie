@@ -1,0 +1,503 @@
+{
+ "390": {
+  "more": {
+   "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Loyalty cards",
+    "Google reviews",
+    "Profit, forecasts & accounting",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+    "Customers are asked for a Google review automatically after they collect.",
+    "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    8
+   ],
+   "height": 512,
+   "sw": 390,
+   "iw": 390,
+   "overflowX": "auto",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-gift",
+    "lucide lucide-star",
+    "lucide lucide-trending-up",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 6775,
+    "left": 20,
+    "height": 629,
+    "btnTop": 7325,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7436,
+    "left": 20,
+    "height": 712,
+    "btnTop": 8069,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 8180,
+    "left": 20,
+    "height": 513,
+    "btnTop": 8614,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ],
+  "pricing-connection": [
+   {
+    "plan": "payg",
+    "top": 6792,
+    "left": 20,
+    "height": 629,
+    "btnTop": 7342,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7453,
+    "left": 20,
+    "height": 747,
+    "btnTop": 8121,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Xero & QuickBooks connection",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 8232,
+    "left": 20,
+    "height": 513,
+    "btnTop": 8666,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ },
+ "768": {
+  "more": {
+   "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Loyalty cards",
+    "Google reviews",
+    "Profit, forecasts & accounting",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+    "Customers are asked for a Google review automatically after they collect.",
+    "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "height": 1119,
+   "sw": 768,
+   "iw": 768,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-gift",
+    "lucide lucide-star",
+    "lucide lucide-trending-up",
+    "lucide lucide-shield-check"
+   ]
+  }
+ },
+ "1024": {
+  "more": {
+   "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Loyalty cards",
+    "Google reviews",
+    "Profit, forecasts & accounting",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+    "Customers are asked for a Google review automatically after they collect.",
+    "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 807,
+   "sw": 1024,
+   "iw": 1024,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-gift",
+    "lucide lucide-star",
+    "lucide lucide-trending-up",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 7167,
+    "left": 24,
+    "height": 841,
+    "btnTop": 7922,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7151,
+    "left": 357,
+    "height": 841,
+    "btnTop": 7906,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 7167,
+    "left": 691,
+    "height": 841,
+    "btnTop": 7922,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ],
+  "pricing-connection": [
+   {
+    "plan": "payg",
+    "top": 7188,
+    "left": 24,
+    "height": 900,
+    "btnTop": 8001,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 7172,
+    "left": 357,
+    "height": 900,
+    "btnTop": 7985,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Xero & QuickBooks connection",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 7188,
+    "left": 691,
+    "height": 900,
+    "btnTop": 8001,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ },
+ "1280": {
+  "more": {
+   "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Loyalty cards",
+    "Google reviews",
+    "Profit, forecasts & accounting",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+    "Customers are asked for a Google review automatically after they collect.",
+    "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 724,
+   "sw": 1280,
+   "iw": 1280,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-gift",
+    "lucide lucide-star",
+    "lucide lucide-trending-up",
+    "lucide lucide-shield-check"
+   ]
+  }
+ },
+ "1440": {
+  "more": {
+   "line": "Loyalty, forecasts, accounting, stock and paperwork, all in one place.",
+   "titles": [
+    "Stock control",
+    "Meal deals & add-ons",
+    "Festival prices & private events",
+    "Ticket printing",
+    "Loyalty cards",
+    "Google reviews",
+    "Profit, forecasts & accounting",
+    "Certificates & reminders"
+   ],
+   "texts": [
+    "Set a count. Once a dish sells out, customers can’t order it.",
+    "Bundle dishes and offer extras at checkout.",
+    "Set your own prices for festivals. Give private events their own order link and QR code.",
+    "Print orders to your own Bluetooth or wired printer.",
+    "Customers collect a stamp every visit and earn a reward. No app or paper cards.",
+    "Customers are asked for a Google review automatically after they collect.",
+    "See what you made at each pitch and what to prep for the next. Sales files ready for Xero, QuickBooks or Sage.",
+    "Keep your certificates in one place. Get reminders before they expire, and send them to festival organisers in one tap."
+   ],
+   "rows": [
+    4,
+    4
+   ],
+   "height": 724,
+   "sw": 1440,
+   "iw": 1440,
+   "overflowX": "visible",
+   "icons": [
+    "lucide lucide-package",
+    "lucide lucide-tag",
+    "lucide lucide-lock",
+    "lucide lucide-printer",
+    "lucide lucide-gift",
+    "lucide lucide-star",
+    "lucide lucide-trending-up",
+    "lucide lucide-shield-check"
+   ]
+  },
+  "pricing": [
+   {
+    "plan": "payg",
+    "top": 6534,
+    "left": 144,
+    "height": 771,
+    "btnTop": 7218,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 6518,
+    "left": 536,
+    "height": 771,
+    "btnTop": 7202,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 6534,
+    "left": 928,
+    "height": 771,
+    "btnTop": 7218,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ],
+  "pricing-connection": [
+   {
+    "plan": "payg",
+    "top": 6555,
+    "left": 144,
+    "height": 806,
+    "btnTop": 7275,
+    "items": [
+     "Everything to run a service",
+     "Walk-up orders & kitchen screen",
+     "Online ordering",
+     "Pre-orders & collection times",
+     "Kitchen capacity management",
+     "Private events",
+     "iPhone, iPad and Android kitchen app"
+    ]
+   },
+   {
+    "plan": "pro",
+    "top": 6539,
+    "left": 536,
+    "height": 806,
+    "btnTop": 7259,
+    "items": [
+     "Everything in Pay as you go, plus",
+     "WhatsApp auto-replies",
+     "Social media posts — your Facebook and Instagram schedule — ready to post",
+     "Custom event types & pricing",
+     "Loyalty cards",
+     "Sales forecasts & prep lists",
+     "Xero & QuickBooks connection",
+     "Branded QR codes",
+     "Kitchen ticket printing"
+    ]
+   },
+   {
+    "plan": "unlimited",
+    "top": 6555,
+    "left": 928,
+    "height": 806,
+    "btnTop": 7275,
+    "items": [
+     "Everything in Pro, plus",
+     "Unlimited online orders, 0% HatchGrab fee",
+     "Same price in your busiest month"
+    ]
+   }
+  ]
+ }
+}

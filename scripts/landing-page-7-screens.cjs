@@ -38,7 +38,9 @@ const STAFF_TITLE = JSON.parse(fs.readFileSync(path.join(REPO, 'messages/en-GB.j
 const asHtml = t => t.replace(/&/g, "&amp;")
 const ACCENT = EN_MORE.heading.match(/<o>(.*?)<\/o>/)[1]   // "More than"
 const WORDS = [EN_MORE.eyebrow, `>${ACCENT}<`, EN_MORE.heading.replace(/<o>.*?<\/o>/, '').trim(), EN_MORE.line,
-  ...['stock', 'deals', 'events', 'printing', 'staff', 'profit', 'imports', 'certificates'].flatMap(k => [k === 'staff' ? STAFF_TITLE : EN_MORE[k + 'Title'], EN_MORE[k + 'Text']]),
+  // ⚠️ RE-PINNED (website-features-1, 26 December 2026): Dominic's eight cards — loyalty and Google reviews replace Staff logins and Automatic schedule import, and the profit card is
+  // "Profit, forecasts & accounting" (its text depends on Sage and the Xero/QuickBooks connection: GB with the connection off, as here, is profitText)
+  ...['stock', 'deals', 'events', 'printing', 'loyalty', 'reviews', 'profit', 'certificates'].flatMap(k => [EN_MORE[k + 'Title'], EN_MORE[k + 'Text']]),
   EN_MORE.link].map(asHtml)
 // Dominic, 9 Dec 2026: no "Coming soon" line — none of these may be in the section
 const GONE = ['Coming soon', 'Card payments on your phone', 'Loyalty stamp cards', 'Order ready']
@@ -146,7 +148,7 @@ function measure(sel) {
         m.card.bg === WHITE /* landing-checks-refresh: white cards on the cream band since landing-page-11 (were cream on white) */ && m.card.radius === '16px' && m.card.pad === '20px 20px' && /^0px/.test(m.card.border) && m.card.shadow && m.tile.w === 40 && m.tile.h === 40 && m.tile.radius === '11px' && m.tile.color === ORANGE && m.tile.icon
           && m.title.size === '16px' && m.title.weight === '700' && m.title.color === NAVY && m.text.size === '14px', { card: m.card, tile: m.tile, title: m.title, text: m.text })
       check(`${engine} ${w}`, `heading ${m.heading.size} ("${m.accent && m.accent.text}" ${m.accent && m.accent.color}), line ${m.line}; the eight titles in order (${m.texts.join(' · ')})`,
-        m.heading.size === '46px' && m.line === '19px' && m.accent && m.accent.text === ACCENT /* landing-checks-refresh: "More than" (landing-page-10) */ && m.accent.color === ORANGE && m.texts.length === 8 && m.texts[4] === STAFF_TITLE, m.texts)
+        m.heading.size === '46px' && m.line === '19px' && m.accent && m.accent.text === ACCENT /* landing-checks-refresh: "More than" (landing-page-10) */ && m.accent.color === ORANGE && m.texts.length === 8 && m.texts[4] === EN_MORE.loyaltyTitle /* ⚠️ RE-PINNED (website-features-1, 26 December 2026): was STAFF_TITLE */, m.texts)
       check(`${engine} ${w}`, `"Explore all features →" top-right (its right ${m.link.right} = the cards' ${m.list.right}; above the cards: ${m.link.bottom} ≤ ${m.list.top}) → ${m.link.href} (the header's Features: ${m.headerFeatures})`,
         near(m.link.right, m.list.right, 1) && m.link.bottom <= m.list.top && m.link.href === m.headerFeatures && !!m.link.href, m.link)
       check(`${engine} ${w}`, `dots hidden (${!m.dots.shown}); no sideways scroll (${m.sw}), nothing outside (${m.outside.length})`,

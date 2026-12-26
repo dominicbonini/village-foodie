@@ -108,9 +108,10 @@ function more(sel) {
     const r = await get(PREVIEW), at = r.body.indexOf('data-hg-section="more-built-in"'), html = r.body.slice(at, r.body.indexOf('</section>', at))
     // landing-checks-refresh (10 Dec 2026): the words are keys now and were reworded since (landing-page-10: "More than just online ordering.", its
     // line, the imports card; landing-page-11: "Automatic schedule import") — read from messages/en-GB.json (& as &amp;, as the server writes it)
-    const want = [`>${MORE_ACCENT}<`, MORE_REST, EN_MORE.line, EN_MORE.importsTitle, EN_MORE.importsText, EN_MORE.link].map(t => t.replace(/&/g, '&amp;'))
-    const missing = want.filter(w => !html.includes(w)), stale = ['built in', 'Swipe for more', 'Schedule imported for you'].filter(w => html.includes(w))
-    check('server', `the heading "${MORE_HEADING}" ("${MORE_ACCENT}" orange), line and the schedule card "${EN_MORE.importsTitle}" (landing-page-10 / -11); nothing old (${stale.length ? stale.join(', ') : 'none'})`, r.status === 200 && missing.length === 0 && stale.length === 0, { missing, stale })
+    // ⚠️ RE-PINNED (website-features-1, 26 December 2026): the schedule card is gone (Dominic) — the loyalty card stands in its place in this check, and the schedule card's title is stale
+    const want = [`>${MORE_ACCENT}<`, MORE_REST, EN_MORE.line, EN_MORE.loyaltyTitle, EN_MORE.loyaltyText, EN_MORE.link].map(t => t.replace(/&/g, '&amp;'))
+    const missing = want.filter(w => !html.includes(w)), stale = ['built in', 'Swipe for more', 'Schedule imported for you', 'Automatic schedule import'].filter(w => html.includes(w))
+    check('server', `the heading "${MORE_HEADING}" ("${MORE_ACCENT}" orange), line and the loyalty card "${EN_MORE.loyaltyTitle}" (website-features-1; was the schedule card); nothing old (${stale.length ? stale.join(', ') : 'none'})`, r.status === 200 && missing.length === 0 && stale.length === 0, { missing, stale })
     // Dominic's later notes (9 Dec): no "ORDER AHEAD, COLLECT WITH EASE"; no "Explore how online ordering works" link; pricing's free-months
     // line plain text (no box); "Send us a message" → the footer's Contact address
     const sec = name => { const i = r.body.indexOf(`data-hg-section="${name}"`); return r.body.slice(i, r.body.indexOf('</section>', i)) }

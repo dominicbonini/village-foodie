@@ -142,15 +142,18 @@ const NEW_SEO = ['preOrder', 'onlineOrdering', 'kds']
   }
   const mc = read('lib/marketing-country.ts'), px = read('proxy.ts'), tl = read('lib/top-level-routes.ts')
   t('routes: MarketingPage, ROUTER_PATH(S), countryPageOf, the proxy and the one-segment list know all three', PAGES.every(p => (mc.match(new RegExp(p, 'g')) || []).length >= 5 && px.includes(p) && tl.includes(`'${p}'`)))
+  // ⚠️ RE-PINNED (website-features-1, 26 December 2026): every list of the search pages reads offeredSolutionPages(catalog, code) — the
+  // three as before, plus the loyalty page only where an offered plan has loyalty; the page's hreflang set is filtered the same way
+  // (`alternates`). The three pages' own checks below are unchanged.
   const sm = read('lib/sitemap-hatchgrab.ts'), ll = read('lib/llms-text.ts')
-  t('the sitemap lists all three for every live country, monthly, with their own words\' date', /\.\.\.SOLUTION_PAGES\.map\(\(p\): SitemapEntry => \(\{ url: HATCHGRAB_ORIGIN \+ countryPagePath\(code, p\), lastModified: solutionAt, changeFrequency: 'monthly'/.test(sm))
-  t('/llms.txt lists all three per country and opens with the standard definition', /for \(const p of SOLUTION_PAGES\) L\.push/.test(ll) && /L\.push\(`> \$\{appDescriptionOf\('en-GB'\)\}`/.test(ll))
+  t('the sitemap lists all three for every live country, monthly, with their own words\' date', /\.\.\.offeredSolutionPages\(catalog, code\)\.map\(\(p\): SitemapEntry => \(\{ url: HATCHGRAB_ORIGIN \+ countryPagePath\(code, p\), lastModified: solutionAt, changeFrequency: 'monthly'/.test(sm))
+  t('/llms.txt lists all three per country and opens with the standard definition', /for \(const p of offeredSolutionPages\(catalog, c\.countryCode\)\) L\.push/.test(ll) && /L\.push\(`> \$\{appDescriptionOf\('en-GB'\)\}`/.test(ll))
   const sol = read('app/(public)/(site)/_solution/solution-page.tsx')
   const solCode = sol.split('\n').filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join('\n')
-  t('each page links to the other two by their descriptive link text (solutionPages.links.*)', /SOLUTION_PAGES\.filter\(p => p !== page\)\.map\(p => \(\{ href: countryPagePath\(s\.countryCode, p\), text: t\(`links\.\$\{SOLUTION_KEY\[p\]\}`\) \}\)\)/.test(sol))
-  t('each page has the canonical and hreflang of a country page (countryPageAlternates) and the Upload my menu demo', /countryPageAlternates\(page, s\.countryCode, visitor\.countryPage\.alternates\)/.test(sol) && /<DemoCta /.test(sol))
+  t('each page links to the other two by their descriptive link text (solutionPages.links.*)', /offeredSolutionPages\(catalog, s\.countryCode\)\.filter\(p => p !== page\)\.map\(p => \(\{ href: countryPagePath\(s\.countryCode, p\), text: t\(`links\.\$\{SOLUTION_KEY\[p\]\}`\) \}\)\)/.test(sol))
+  t('each page has the canonical and hreflang of a country page (countryPageAlternates) and the Upload my menu demo', /countryPageAlternates\(page, s\.countryCode, alternates \?\? \[\]\)/.test(sol) && /<DemoCta /.test(sol))
   t('the pages read plans from the shared data and type no price', /offerPlans\(catalog, s\.countryCode\)/.test(sol) && !/£\d|\$\d|€\d|\d+(\.\d+)?%/.test(solCode))
-  t('the product information page, /features and /faq link to the three pages', /SOLUTION_PAGES\.map\(p => \(\{ href: countryPagePath\(s\.countryCode, p\)/.test(read('app/(public)/(site)/product-information/page.tsx'))
+  t('the product information page, /features and /faq link to the three pages', /offeredSolutionPages\(catalog, s\.countryCode\)\.map\(p => \(\{ href: countryPagePath\(s\.countryCode, p\)/.test(read('app/(public)/(site)/product-information/page.tsx'))
     && /SOLUTION_PAGES\.map\(p => \(\{ href: countryPagePath\(code, p\)/.test(read('components/public/ProductInfoLink.tsx')))
   const landing = read('app/(public)/(site)/landing/page.tsx') + read('components/public/landing/landing-current-sections.tsx')
   // ⚠️ RE-PINNED (website-content-v3, 22 December 2026): Dominic's footer change — the shared footer's "Resources" column now links to the three
