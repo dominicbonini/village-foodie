@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Julat tarikh",
       "event": "📍 Acara",
       "filterBy": "Tapis mengikut",
-      "show": "Tunjuk",
       "range": "<from></from><sep>hingga</sep><until></until>",
       "selectEvent": "Pilih acara…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Tiada pesanan ditemui untuk tempoh ini.",
       "selectEvent": "Pilih acara di atas untuk melihat laporannya."
     },
-    "summary": {
-      "totals": "{n, plural, other {{count} pesanan}} · {total}"
-    },
     "revenue": {
       "title": "Pecahan hasil",
       "deals": "Hasil set kombo",
@@ -4603,9 +4599,6 @@
       "tips": "Tip",
       "serviceFees": "Yuran perkhidmatan",
       "cardFees": "Yuran kad"
-    },
-    "itemsSold": {
-      "title": "Item terjual"
     },
     "dealsCard": {
       "title": "Set kombo"
@@ -4690,10 +4683,7 @@
       "byEvent": "Mengikut acara",
       "event": "Acara",
       "sales": "Jualan bersih",
-      "eventNoProfit": "Tanda sengkang bermaksud bukan semua hidangan yang dijual di situ mempunyai kos.",
-      "downloadOrders": "⬇ Pesanan untuk akauntan anda",
-      "downloadEvents": "⬇ Acara untuk akauntan anda",
-      "downloadHelp": "Dua fail hamparan: satu baris untuk setiap pesanan, dan satu baris untuk setiap acara. Fail ini boleh dibuka dalam Excel, Numbers, Xero dan QuickBooks."
+      "eventNoProfit": "Tanda sengkang bermaksud bukan semua hidangan yang dijual di situ mempunyai kos."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, other {{count} pesanan tanpa kadar cukai tidak dimasukkan.}}"
     },
     "accounting": {
-      "title": "Muat turun untuk perisian perakaunan anda",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Untuk akauntan anda",
-      "line": "Satu invois sehari, dalam format import program itu sendiri. Pengguna FreeAgent: berikan fail terakhir kepada akauntan anda.",
-      "qbHidden": "QuickBooks tidak boleh mengimport invois apabila cukai jualan telah ditetapkan. Gunakan fail untuk akauntan anda, atau sambungkan QuickBooks dalam Tetapan.",
-      "rangeFrom": "Dari",
-      "rangeTo": "Hingga",
+      "qbHidden": "QuickBooks tidak boleh mengimport invois apabila cukai jualan telah ditetapkan. Gunakan ringkasan harian, atau sambungkan QuickBooks dalam Tetapan.",
       "help": {
         "xero": "Dalam Xero, pergi ke Sales › Invoices › Import. Nota kredit ada dalam fail yang sama.",
-        "quickbooks": "Dalam QuickBooks, pergi ke Baharu › Import data › Invois. Fail ini mengandungi invois harian sahaja: masukkan bayaran balik dan perubahan secara manual berdasarkan fail untuk akauntan anda.",
+        "quickbooks": "Dalam QuickBooks, pergi ke Baharu › Import data › Invois. Fail ini mengandungi invois harian sahaja: masukkan bayaran balik dan perubahan secara manual berdasarkan ringkasan harian.",
         "sage": "Dalam Sage, cipta dahulu pelanggan bernama “HatchGrab daily sales” dengan rujukan HATCHGRAB. Kemudian import fail di bawah Jualan › Entri pantas."
       },
       "downloaded": "{n, plural, other {# hari dimuat turun}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Belum ada hari berniaga yang selesai dalam tarikh ini.",
         "tooLong": "Pilih tempoh setahun atau kurang pada satu masa.",
         "qbTooMany": "QuickBooks mengimport sehingga 100 hari pada satu masa. Pilih julat yang lebih pendek.",
-        "sageRate": "Sage tidak boleh mengimport jualan pada kadar {rate}. Gunakan fail untuk akauntan anda.",
+        "sageRate": "Sage tidak boleh mengimport jualan pada kadar {rate}. Gunakan ringkasan harian.",
         "failed": "Fail tidak dapat dibuat. Cuba lagi."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Halaman laporan",
       "sales": "Jualan",
-      "forecasts": "Ramalan",
-      "accounting": "Perakaunan"
+      "forecasts": "Ramalan"
     },
     "forecasts": {
       "locked": "Tersedia dalam pelan Pro dan Tanpa had",
@@ -4877,9 +4861,6 @@
       "accNote": "Pasar yang tutup awal atau menghentikan pesanan dikecualikan secara automatik. Berdasarkan pesanan yang diambil dalam HatchGrab sahaja."
     },
     "accountingTab": {
-      "sending": "✓ Menghantar ke {program} · {organisation}",
-      "asDrafts": "Sebagai draf",
-      "eachMorning": "Setiap pagi, jualan semalam dihantar sebagai satu ringkasan harian.",
       "settings": "Tetapan ›",
       "notConnected": "Sambungkan Xero atau QuickBooks untuk menghantar jualan anda secara automatik.",
       "summariesTitle": "Ringkasan harian",
@@ -4891,7 +4872,6 @@
       "refund": "+ bayaran balik −{amount}",
       "details": "Butiran",
       "download": "⬇ Muat turun",
-      "loadError": "Tidak dapat memuatkan ini. Cuba lagi nanti.",
       "status": {
         "sent": "Dihantar",
         "draft": "Dihantar sebagai draf",

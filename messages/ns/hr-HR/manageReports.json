@@ -3,7 +3,6 @@
     "dateRange": "📅 Razdoblje",
     "event": "📍 Događaj",
     "filterBy": "Filtriraj po",
-    "show": "Prikaži",
     "range": "<from></from><sep>do</sep><until></until>",
     "selectEvent": "Odaberite događaj…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Za ovo razdoblje nema narudžbi.",
     "selectEvent": "Odaberite događaj iznad kako biste vidjeli njegov izvještaj."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} narudžba} few {{count} narudžbe} other {{count} narudžbi}} · {total}"
-  },
   "revenue": {
     "title": "Raščlamba prihoda",
     "deals": "Prihod od menija",
@@ -32,9 +28,6 @@
     "tips": "Napojnice",
     "serviceFees": "Naknade za uslugu",
     "cardFees": "Naknade za kartice"
-  },
-  "itemsSold": {
-    "title": "Prodani artikli"
   },
   "dealsCard": {
     "title": "Meniji"
@@ -119,10 +112,7 @@
     "byEvent": "Po događaju",
     "event": "Događaj",
     "sales": "Neto prodaja",
-    "eventNoProfit": "Crtica znači da nije za svako ondje prodano jelo postavljen trošak.",
-    "downloadOrders": "⬇ Narudžbe za vašeg knjigovođu",
-    "downloadEvents": "⬇ Događaji za vašeg knjigovođu",
-    "downloadHelp": "Dvije tablice: jedan redak za svaku narudžbu i jedan redak za svaki događaj. Otvaraju se u programima Excel, Numbers, Xero i QuickBooks."
+    "eventNoProfit": "Crtica znači da nije za svako ondje prodano jelo postavljen trošak."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} narudžba bez stope PDV-a nije uključena.} few {{count} narudžbe bez stope PDV-a nisu uključene.} other {{count} narudžbi bez stope PDV-a nije uključeno.}}"
   },
   "accounting": {
-    "title": "Preuzimanje za računovodstveni program",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Za vašeg računovođu",
-    "line": "Jedan račun dnevno, u formatu za uvoz tog programa. Korisnici programa FreeAgent: zadnju datoteku dajte računovođi.",
-    "qbHidden": "QuickBooks ne može uvesti račune kad je postavljen porez na promet. Upotrijebite datoteku za računovođu ili povežite QuickBooks u Postavkama.",
-    "rangeFrom": "Od",
-    "rangeTo": "Do",
+    "qbHidden": "QuickBooks ne može uvesti račune kad je postavljen porez na promet. Upotrijebite dnevni sažetak ili povežite QuickBooks u Postavkama.",
     "help": {
       "xero": "U programu Xero idite na Sales › Invoices › Import. Knjižna odobrenja nalaze se u istoj datoteci.",
-      "quickbooks": "U programu QuickBooks idite na Novo › Uvoz podataka › Računi. Datoteka sadrži samo dnevne račune: povrate i izmjene unesite ručno prema datoteci za računovođu.",
+      "quickbooks": "U programu QuickBooks idite na Novo › Uvoz podataka › Računi. Datoteka sadrži samo dnevne račune: povrate i izmjene unesite ručno prema dnevnom sažetku.",
       "sage": "U programu Sage najprije izradite kupca „HatchGrab daily sales” s referencom HATCHGRAB. Zatim uvezite datoteku u Prodaja › Brzi unosi."
     },
     "downloaded": "{n, plural, one {Preuzet # dan} few {Preuzeta # dana} other {Preuzeto # dana}}",
@@ -209,7 +194,7 @@
       "noDays": "U ovom razdoblju još nema završenih prodajnih dana.",
       "tooLong": "Odaberite najviše godinu dana odjednom.",
       "qbTooMany": "QuickBooks uvozi najviše 100 dana odjednom. Odaberite kraće razdoblje.",
-      "sageRate": "Sage ne može uvesti prodaju po stopi {rate}. Upotrijebite datoteku za računovođu.",
+      "sageRate": "Sage ne može uvesti prodaju po stopi {rate}. Upotrijebite dnevni sažetak.",
       "failed": "Datoteku nije bilo moguće izraditi. Pokušajte ponovno."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Stranice izvještaja",
     "sales": "Prodaja",
-    "forecasts": "Prognoze",
-    "accounting": "Računovodstvo"
+    "forecasts": "Prognoze"
   },
   "forecasts": {
     "locked": "Dostupno u paketima Pro i Neograničeno",
@@ -306,9 +290,6 @@
     "accNote": "Tržnice koje su ranije zatvorene ili su ranije zaustavile narudžbe automatski se izostavljaju. Temelji se samo na narudžbama primljenima u HatchGrabu."
   },
   "accountingTab": {
-    "sending": "✓ Šalje se u {program} · {organisation}",
-    "asDrafts": "Kao skice",
-    "eachMorning": "Svakog jutra jučerašnja prodaja šalje se kao jedan dnevni sažetak.",
     "settings": "Postavke ›",
     "notConnected": "Povežite Xero ili QuickBooks kako bi se vaša prodaja slala automatski.",
     "summariesTitle": "Dnevni sažeci",
@@ -320,7 +301,6 @@
     "refund": "+ povrat −{amount}",
     "details": "Pojedinosti",
     "download": "⬇ Preuzmi",
-    "loadError": "Učitavanje nije uspjelo. Pokušajte ponovno kasnije.",
     "status": {
       "sent": "Poslano",
       "draft": "Poslano kao skica",

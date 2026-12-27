@@ -3,7 +3,6 @@
     "dateRange": "📅 Sana oraligʻi",
     "event": "📍 Tadbir",
     "filterBy": "Filtr",
-    "show": "Koʻrsatish",
     "range": "<from></from><sep>—</sep><until></until>",
     "selectEvent": "Tadbirni tanlang…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Bu davr uchun buyurtmalar topilmadi.",
     "selectEvent": "Hisobotni koʻrish uchun yuqorida tadbirni tanlang."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} ta buyurtma} other {{count} ta buyurtma}} · {total}"
-  },
   "revenue": {
     "title": "Tushum tarkibi",
     "deals": "Kombolardan tushum",
@@ -32,9 +28,6 @@
     "tips": "Choychaqa",
     "serviceFees": "Xizmat yigʻimlari",
     "cardFees": "Karta komissiyalari"
-  },
-  "itemsSold": {
-    "title": "Sotilgan mahsulotlar"
   },
   "dealsCard": {
     "title": "Kombolar"
@@ -119,10 +112,7 @@
     "byEvent": "Tadbirlar boʻyicha",
     "event": "Tadbir",
     "sales": "Sof savdo",
-    "eventNoProfit": "Chiziqcha u yerda sotilgan har bir taomga tannarx belgilanmaganini bildiradi.",
-    "downloadOrders": "⬇ Buxgalter uchun buyurtmalar",
-    "downloadEvents": "⬇ Buxgalter uchun tadbirlar",
-    "downloadHelp": "Ikkita jadval fayli: har bir buyurtma uchun bitta qator va har bir tadbir uchun bitta qator. Ular Excel, Numbers, Xero va QuickBooks dasturlarida ochiladi."
+    "eventNoProfit": "Chiziqcha u yerda sotilgan har bir taomga tannarx belgilanmaganini bildiradi."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.} other {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.}}"
   },
   "accounting": {
-    "title": "Buxgalteriya dasturingiz uchun yuklab olish",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Buxgalteringiz uchun",
-    "line": "Kuniga bitta hisob-faktura, oʻsha dasturning oʻz import formatida. FreeAgent ishlatasizmi? Buxgalteringizga oxirgi faylni bering.",
-    "qbHidden": "Savdo soligʻi sozlangan boʻlsa, QuickBooks hisob-fakturalarni import qila olmaydi. Buxgalter uchun fayldan foydalaning yoki QuickBooks’ni Sozlamalarda ulang.",
-    "rangeFrom": "Sanadan",
-    "rangeTo": "Sanagacha",
+    "qbHidden": "Savdo soligʻi sozlangan boʻlsa, QuickBooks hisob-fakturalarni import qila olmaydi. Kunlik xulosadan foydalaning yoki QuickBooks’ni Sozlamalarda ulang.",
     "help": {
       "xero": "Xero’da Sales › Invoices › Import boʻlimiga oʻting. Kredit notalar ham shu faylda.",
-      "quickbooks": "QuickBooks’da Yangi › Maʼlumotlarni import qilish › Hisob-fakturalar boʻlimiga oʻting. Faylda faqat kunlik hisob-fakturalar bor: qaytarishlar va oʻzgarishlarni buxgalter uchun fayldan qoʻlda kiriting.",
+      "quickbooks": "QuickBooks’da Yangi › Maʼlumotlarni import qilish › Hisob-fakturalar boʻlimiga oʻting. Faylda faqat kunlik hisob-fakturalar bor: qaytarishlar va oʻzgarishlarni kunlik xulosadan qoʻlda kiriting.",
       "sage": "Sage’da avval “HatchGrab daily sales” nomli mijoz yarating va unga HATCHGRAB havolasini bering. Soʻng faylni Savdo › Tezkor yozuvlar boʻlimida import qiling."
     },
     "downloaded": "{n, plural, one {# kun yuklab olindi} other {# kun yuklab olindi}}",
@@ -209,7 +194,7 @@
       "noDays": "Bu sanalarda hali yakunlangan savdo kuni yoʻq.",
       "tooLong": "Bir martada koʻpi bilan bir yillik davrni tanlang.",
       "qbTooMany": "QuickBooks bir martada 100 kungacha import qiladi. Qisqaroq davrni tanlang.",
-      "sageRate": "Sage {rate} stavkadagi savdoni import qila olmaydi. Buxgalter uchun fayldan foydalaning.",
+      "sageRate": "Sage {rate} stavkadagi savdoni import qila olmaydi. Kunlik xulosadan foydalaning.",
       "failed": "Faylni yaratib boʻlmadi. Qayta urinib koʻring."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Hisobot sahifalari",
     "sales": "Savdo",
-    "forecasts": "Prognozlar",
-    "accounting": "Buxgalteriya"
+    "forecasts": "Prognozlar"
   },
   "forecasts": {
     "locked": "Pro va Cheksiz tariflarida mavjud",
@@ -306,9 +290,6 @@
     "accNote": "Erta yopilgan yoki buyurtmalar erta toʻxtatilgan bozorlar avtomatik ravishda hisobga olinmaydi. Faqat HatchGrab orqali qabul qilingan buyurtmalarga asoslanadi."
   },
   "accountingTab": {
-    "sending": "✓ {program} dasturiga yuborilmoqda · {organisation}",
-    "asDrafts": "Qoralama sifatida",
-    "eachMorning": "Har kuni ertalab kechagi savdo bitta kunlik xulosa sifatida yuboriladi.",
     "settings": "Sozlamalar ›",
     "notConnected": "Savdoni avtomatik yuborish uchun Xero yoki QuickBooks dasturini ulang.",
     "summariesTitle": "Kunlik xulosalar",
@@ -320,7 +301,6 @@
     "refund": "+ qaytarish −{amount}",
     "details": "Batafsil",
     "download": "⬇ Yuklab olish",
-    "loadError": "Yuklab boʻlmadi. Keyinroq qaytadan urinib koʻring.",
     "status": {
       "sent": "Yuborildi",
       "draft": "Qoralama sifatida yuborildi",

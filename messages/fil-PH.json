@@ -4228,7 +4228,6 @@
       "dateRange": "📅 Saklaw ng petsa",
       "event": "📍 Event",
       "filterBy": "I-filter ayon sa",
-      "show": "Ipakita",
       "range": "<from></from><sep>hanggang</sep><until></until>",
       "selectEvent": "Pumili ng event…",
       "eventOption": "{venue} · {date}",
@@ -4243,9 +4242,6 @@
       "noOrders": "Walang order na nahanap para sa panahong ito.",
       "selectEvent": "Pumili ng event sa itaas para makita ang report nito."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} order} other {{count} order}} · {total}"
-    },
     "revenue": {
       "title": "Breakdown ng revenue",
       "deals": "Revenue sa combo meals",
@@ -4257,9 +4253,6 @@
       "tips": "Tips",
       "serviceFees": "Service fees",
       "cardFees": "Card fees"
-    },
-    "itemsSold": {
-      "title": "Mga item na nabenta"
     },
     "dealsCard": {
       "title": "Combo meals"
@@ -4344,10 +4337,7 @@
       "byEvent": "Ayon sa event",
       "event": "Event",
       "sales": "Net sales",
-      "eventNoProfit": "Kapag may dash, ibig sabihin ay hindi lahat ng dish na nabenta roon ay may cost.",
-      "downloadOrders": "⬇ Mga order para sa accountant mo",
-      "downloadEvents": "⬇ Mga event para sa accountant mo",
-      "downloadHelp": "Dalawang spreadsheet file: isang row para sa bawat order, at isang row para sa bawat event. Nabubuksan ang mga ito sa Excel, Numbers, Xero at QuickBooks."
+      "eventNoProfit": "Kapag may dash, ibig sabihin ay hindi lahat ng dish na nabenta roon ay may cost."
     },
     "accountsCsv": {
       "header": {

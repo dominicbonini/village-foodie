@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Periode",
       "event": "📍 Arrangement",
       "filterBy": "Filtrer etter",
-      "show": "Vis",
       "range": "<from></from><sep>til</sep><until></until>",
       "selectEvent": "Velg et arrangement …",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Fant ingen bestillinger i denne perioden.",
       "selectEvent": "Velg et arrangement over for å se rapporten."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} bestilling} other {{count} bestillinger}} · {total}"
-    },
     "revenue": {
       "title": "Inntekter fordelt",
       "deals": "Måltidsinntekter",
@@ -4603,9 +4599,6 @@
       "tips": "Tips",
       "serviceFees": "Servicegebyrer",
       "cardFees": "Kortgebyrer"
-    },
-    "itemsSold": {
-      "title": "Solgte varer"
     },
     "dealsCard": {
       "title": "Måltider"
@@ -4690,10 +4683,7 @@
       "byEvent": "Per arrangement",
       "event": "Arrangement",
       "sales": "Nettosalg",
-      "eventNoProfit": "En strek betyr at ikke alle rettene som ble solgt der, har kostpris.",
-      "downloadOrders": "⬇ Bestillinger til regnskapsføreren",
-      "downloadEvents": "⬇ Arrangementer til regnskapsføreren",
-      "downloadHelp": "To regnearkfiler: én rad per bestilling og én rad per arrangement. De kan åpnes i Excel, Numbers, Xero og QuickBooks."
+      "eventNoProfit": "En strek betyr at ikke alle rettene som ble solgt der, har kostpris."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} bestilling uten mva.-sats er ikke tatt med.} other {{count} bestillinger uten mva.-sats er ikke tatt med.}}"
     },
     "accounting": {
-      "title": "Last ned til regnskapsprogrammet ditt",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Til regnskapsføreren din",
-      "line": "Én faktura per dag, i programmets eget importformat. Bruker du FreeAgent? Gi regnskapsføreren din den siste filen.",
-      "qbHidden": "QuickBooks kan ikke importere fakturaer når salgsskatt er satt opp. Bruk filen til regnskapsføreren, eller koble til QuickBooks under Innstillinger.",
-      "rangeFrom": "Fra",
-      "rangeTo": "Til",
+      "qbHidden": "QuickBooks kan ikke importere fakturaer når salgsskatt er satt opp. Bruk den daglige oppsummeringen, eller koble til QuickBooks under Innstillinger.",
       "help": {
         "xero": "I Xero går du til Sales › Invoices › Import. Kreditnotaene ligger i samme fil.",
-        "quickbooks": "I QuickBooks går du til Ny › Importer data › Fakturaer. Filen inneholder bare daglige fakturaer: før refusjoner og endringer manuelt ut fra filen til regnskapsføreren.",
+        "quickbooks": "I QuickBooks går du til Ny › Importer data › Fakturaer. Filen inneholder bare daglige fakturaer: før refusjoner og endringer manuelt ut fra den daglige oppsummeringen.",
         "sage": "I Sage oppretter du først en kunde som heter «HatchGrab daily sales», med referansen HATCHGRAB. Importer deretter filen under Salg › Hurtigregistrering."
       },
       "downloaded": "{n, plural, one {# dag lastet ned} other {# dager lastet ned}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Ingen avsluttede salgsdager i denne perioden ennå.",
         "tooLong": "Velg maks ett år om gangen.",
         "qbTooMany": "QuickBooks importerer maks 100 dager om gangen. Velg en kortere periode.",
-        "sageRate": "Sage kan ikke importere salg med {rate}. Bruk filen til regnskapsføreren.",
+        "sageRate": "Sage kan ikke importere salg med {rate}. Bruk den daglige oppsummeringen.",
         "failed": "Kunne ikke lage filen. Prøv igjen."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Rapportsider",
       "sales": "Salg",
-      "forecasts": "Prognoser",
-      "accounting": "Regnskap"
+      "forecasts": "Prognoser"
     },
     "forecasts": {
       "locked": "Tilgjengelig i abonnementene Pro og Ubegrenset",
@@ -4877,9 +4861,6 @@
       "accNote": "Markeder som stengte tidlig eller stoppet bestillinger, utelates automatisk. Basert bare på bestillinger tatt i HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Sender til {program} · {organisation}",
-      "asDrafts": "Som utkast",
-      "eachMorning": "Hver morgen sendes gårsdagens salg over som én daglig oppsummering.",
       "settings": "Innstillinger ›",
       "notConnected": "Koble til Xero eller QuickBooks for å sende salget ditt automatisk.",
       "summariesTitle": "Daglige oppsummeringer",
@@ -4891,7 +4872,6 @@
       "refund": "+ refusjon −{amount}",
       "details": "Detaljer",
       "download": "⬇ Last ned",
-      "loadError": "Kunne ikke laste inn. Prøv igjen senere.",
       "status": {
         "sent": "Sendt",
         "draft": "Sendt som utkast",

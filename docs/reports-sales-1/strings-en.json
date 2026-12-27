@@ -16,5 +16,8 @@
   "manageReports.sales.downloadHelp": "Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.",
   "manageReports.sales.sentTo": "Sent to {program}",
   "manageReports.sales.draftsOn": "drafts on",
-  "manageReports.sales.clamped": "Showing the last {n} days of these dates."
+  "manageReports.sales.clamped": "Showing the last {n} days of these dates.",
+  "manageReports.accounting.qbHidden": "QuickBooks can't import invoices when sales tax is set up. Use the daily summary, or connect QuickBooks in Settings.",
+  "manageReports.accounting.help.quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the daily summary.",
+  "manageReports.accounting.err.sageRate": "Sage can't import sales at {rate}. Use the daily summary."
 }

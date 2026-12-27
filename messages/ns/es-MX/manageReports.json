@@ -15,9 +15,7 @@
     "coverage": "{total, plural, one {Costo indicado en {withCost} de # platillo vendido} many {Costo indicado en {withCost} de # platillos vendidos} other {Costo indicado en {withCost} de # platillos vendidos}}",
     "partial": "Los platillos sin costo no se incluyen en el costo, así que esta ganancia es mayor de lo que es en realidad. Agrega un costo a cada platillo en la pestaña Menú.",
     "noCosts": "Todavía ningún platillo tiene costo. Agrega un costo a tus platillos en la pestaña Menú para ver tu ganancia.",
-    "eventNoProfit": "Un guion significa que no todos los platillos vendidos ahí tienen costo.",
-    "downloadOrders": "⬇ Pedidos para tu contador",
-    "downloadEvents": "⬇ Eventos para tu contador"
+    "eventNoProfit": "Un guion significa que no todos los platillos vendidos ahí tienen costo."
   },
   "accountsCsv": {
     "header": {
@@ -41,15 +39,11 @@
     "noRate": "{n, plural, one {{count} pedido sin tasa de IVA no está incluido.} other {{count} pedidos sin tasa de IVA no están incluidos.}}"
   },
   "accounting": {
-    "accountant": "⬇ Para tu contador",
-    "line": "Una factura por día, en el formato de importación de cada programa. Si usas FreeAgent, dale el último archivo a tu contador.",
-    "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usa el archivo para tu contador o conecta QuickBooks en Ajustes.",
     "help": {
       "xero": "En Xero, ve a Sales › Invoices › Import. Las notas de crédito van en el mismo archivo.",
-      "quickbooks": "En QuickBooks, ve a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: captura los reembolsos y los cambios a mano a partir del archivo para tu contador."
+      "quickbooks": "En QuickBooks, ve a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: captura los reembolsos y los cambios a mano a partir del resumen diario."
     },
     "err": {
-      "sageRate": "Sage no puede importar ventas al {rate}. Usa el archivo para tu contador.",
       "failed": "No se pudo crear el archivo. Inténtalo de nuevo."
     },
     "col": {
@@ -59,7 +53,6 @@
     "creditNote": "Nota de crédito"
   },
   "accountingTab": {
-    "loadError": "No se pudo cargar. Inténtalo más tarde.",
     "status": {
       "failed": "No se pudo enviar — reintentando"
     }

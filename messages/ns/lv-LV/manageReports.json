@@ -3,7 +3,6 @@
     "dateRange": "📅 Datumu diapazons",
     "event": "📍 Pasākums",
     "filterBy": "Filtrēt pēc",
-    "show": "Rādīt",
     "range": "<from></from><sep>līdz</sep><until></until>",
     "selectEvent": "Izvēlieties pasākumu…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Šajā periodā pasūtījumu nav.",
     "selectEvent": "Augstāk izvēlieties pasākumu, lai skatītu tā atskaiti."
   },
-  "summary": {
-    "totals": "{n, plural, zero {{count} pasūtījumu} one {{count} pasūtījums} other {{count} pasūtījumi}} · {total}"
-  },
   "revenue": {
     "title": "Ieņēmumu sadalījums",
     "deals": "Ieņēmumi no komplektiem",
@@ -32,9 +28,6 @@
     "tips": "Dzeramnauda",
     "serviceFees": "Apkalpošanas maksas",
     "cardFees": "Karšu komisijas"
-  },
-  "itemsSold": {
-    "title": "Pārdotās pozīcijas"
   },
   "dealsCard": {
     "title": "Komplekti"
@@ -119,10 +112,7 @@
     "byEvent": "Pa pasākumiem",
     "event": "Pasākums",
     "sales": "Neto pārdošana",
-    "eventNoProfit": "Svītra nozīmē, ka ne visiem tur pārdotajiem ēdieniem ir izmaksas.",
-    "downloadOrders": "⬇ Pasūtījumi jūsu grāmatvedim",
-    "downloadEvents": "⬇ Pasākumi jūsu grāmatvedim",
-    "downloadHelp": "Divas izklājlapu datnes: viena rinda par katru pasūtījumu un viena rinda par katru pasākumu. Tās var atvērt programmās Excel, Numbers, Xero un QuickBooks."
+    "eventNoProfit": "Svītra nozīmē, ka ne visiem tur pārdotajiem ēdieniem ir izmaksas."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, zero {{count} pasūtījumi bez PVN likmes nav iekļauti.} one {{count} pasūtījums bez PVN likmes nav iekļauts.} other {{count} pasūtījumi bez PVN likmes nav iekļauti.}}"
   },
   "accounting": {
-    "title": "Lejupielāde jūsu grāmatvedības programmai",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Jūsu grāmatvedim",
-    "line": "Viens rēķins dienā, attiecīgās programmas importa formātā. Izmantojat FreeAgent? Iedodiet grāmatvedim pēdējo failu.",
-    "qbHidden": "QuickBooks nevar importēt rēķinus, ja ir iestatīts tirdzniecības nodoklis. Izmantojiet failu grāmatvedim vai savienojiet QuickBooks sadaļā Iestatījumi.",
-    "rangeFrom": "No",
-    "rangeTo": "Līdz",
+    "qbHidden": "QuickBooks nevar importēt rēķinus, ja ir iestatīts tirdzniecības nodoklis. Izmantojiet dienas kopsavilkumu vai savienojiet QuickBooks sadaļā Iestatījumi.",
     "help": {
       "xero": "Xero atveriet Sales › Invoices › Import. Kredītrēķini ir tajā pašā failā.",
-      "quickbooks": "QuickBooks atveriet Jauns › Importēt datus › Rēķini. Failā ir tikai dienas rēķini: atmaksas un izmaiņas ievadiet manuāli pēc grāmatveža faila.",
+      "quickbooks": "QuickBooks atveriet Jauns › Importēt datus › Rēķini. Failā ir tikai dienas rēķini: atmaksas un izmaiņas ievadiet manuāli pēc dienas kopsavilkuma.",
       "sage": "Sage vispirms izveidojiet klientu ar nosaukumu “HatchGrab daily sales” un atsauci HATCHGRAB. Pēc tam importējiet failu sadaļā Pārdošana › Ātrie ieraksti."
     },
     "downloaded": "{n, plural, zero {Lejupielādētas # dienas} one {Lejupielādēta # diena} other {Lejupielādētas # dienas}}",
@@ -209,7 +194,7 @@
       "noDays": "Šajos datumos vēl nav pabeigtu tirdzniecības dienu.",
       "tooLong": "Izvēlieties ne vairāk kā gadu vienlaikus.",
       "qbTooMany": "QuickBooks vienlaikus importē līdz 100 dienām. Izvēlieties īsāku periodu.",
-      "sageRate": "Sage nevar importēt pārdošanu ar likmi {rate}. Izmantojiet failu grāmatvedim.",
+      "sageRate": "Sage nevar importēt pārdošanu ar likmi {rate}. Izmantojiet dienas kopsavilkumu.",
       "failed": "Neizdevās izveidot failu. Mēģiniet vēlreiz."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Pārskatu lapas",
     "sales": "Pārdošana",
-    "forecasts": "Prognozes",
-    "accounting": "Grāmatvedība"
+    "forecasts": "Prognozes"
   },
   "forecasts": {
     "locked": "Pieejams plānos “Pro” un “Neierobežots”",
@@ -306,9 +290,6 @@
     "accNote": "Tirgi, kas slēgti agrāk vai kuros pasūtījumi tika apturēti, automātiski netiek ņemti vērā. Balstīts tikai uz HatchGrab pieņemtajiem pasūtījumiem."
   },
   "accountingTab": {
-    "sending": "✓ Tiek sūtīts uz {program} · {organisation}",
-    "asDrafts": "Kā melnraksti",
-    "eachMorning": "Katru rītu vakardienas pārdošana tiek nosūtīta kā viens dienas kopsavilkums.",
     "settings": "Iestatījumi ›",
     "notConnected": "Savienojiet Xero vai QuickBooks, lai pārdošanu sūtītu automātiski.",
     "summariesTitle": "Dienas kopsavilkumi",
@@ -320,7 +301,6 @@
     "refund": "+ atmaksa −{amount}",
     "details": "Detaļas",
     "download": "⬇ Lejupielādēt",
-    "loadError": "Neizdevās ielādēt. Mēģiniet vēlreiz vēlāk.",
     "status": {
       "sent": "Nosūtīts",
       "draft": "Nosūtīts kā melnraksts",

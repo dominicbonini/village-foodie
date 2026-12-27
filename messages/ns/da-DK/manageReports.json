@@ -3,7 +3,6 @@
     "dateRange": "📅 Periode",
     "event": "📍 Arrangement",
     "filterBy": "Filtrér efter",
-    "show": "Vis",
     "range": "<from></from><sep>til</sep><until></until>",
     "selectEvent": "Vælg et arrangement…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Ingen bestillinger i denne periode.",
     "selectEvent": "Vælg et arrangement ovenfor for at se rapporten."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} bestilling} other {{count} bestillinger}} · {total}"
-  },
   "revenue": {
     "title": "Fordeling af omsætning",
     "deals": "Omsætning fra menuer",
@@ -32,9 +28,6 @@
     "tips": "Drikkepenge",
     "serviceFees": "Servicegebyrer",
     "cardFees": "Kortgebyrer"
-  },
-  "itemsSold": {
-    "title": "Solgte varer"
   },
   "dealsCard": {
     "title": "Menuer"
@@ -119,10 +112,7 @@
     "byEvent": "Pr. arrangement",
     "event": "Arrangement",
     "sales": "Nettosalg",
-    "eventNoProfit": "En streg betyder, at ikke alle retter solgt der har en kostpris.",
-    "downloadOrders": "⬇ Bestillinger til din revisor",
-    "downloadEvents": "⬇ Arrangementer til din revisor",
-    "downloadHelp": "To regnearksfiler: én række for hver bestilling og én række for hvert arrangement. De kan åbnes i Excel, Numbers, Xero og QuickBooks."
+    "eventNoProfit": "En streg betyder, at ikke alle retter solgt der har en kostpris."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} bestilling uden momssats er ikke medtaget.} other {{count} bestillinger uden momssats er ikke medtaget.}}"
   },
   "accounting": {
-    "title": "Download til dit regnskabsprogram",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Til din revisor",
-    "line": "Én faktura pr. dag i programmets eget importformat. Bruger du FreeAgent? Giv din revisor den sidste fil.",
-    "qbHidden": "QuickBooks kan ikke importere fakturaer, når salgsmoms er sat op. Brug filen til din revisor, eller forbind QuickBooks under Indstillinger.",
-    "rangeFrom": "Fra",
-    "rangeTo": "Til",
+    "qbHidden": "QuickBooks kan ikke importere fakturaer, når salgsmoms er sat op. Brug den daglige oversigt, eller forbind QuickBooks under Indstillinger.",
     "help": {
       "xero": "I Xero skal du gå til Sales › Invoices › Import. Kreditnotaer ligger i samme fil.",
-      "quickbooks": "I QuickBooks skal du gå til Ny › Importér data › Fakturaer. Filen indeholder kun daglige fakturaer: indtast refunderinger og ændringer manuelt ud fra filen til din revisor.",
+      "quickbooks": "I QuickBooks skal du gå til Ny › Importér data › Fakturaer. Filen indeholder kun daglige fakturaer: indtast refunderinger og ændringer manuelt ud fra den daglige oversigt.",
       "sage": "I Sage skal du først oprette en kunde ved navn »HatchGrab daily sales« med referencen HATCHGRAB. Importér derefter filen under Salg › Hurtige posteringer."
     },
     "downloaded": "{n, plural, one {# dag downloadet} other {# dage downloadet}}",
@@ -209,7 +194,7 @@
       "noDays": "Ingen afsluttede salgsdage i denne periode endnu.",
       "tooLong": "Vælg højst et år ad gangen.",
       "qbTooMany": "QuickBooks importerer højst 100 dage ad gangen. Vælg en kortere periode.",
-      "sageRate": "Sage kan ikke importere salg med {rate}. Brug filen til din revisor.",
+      "sageRate": "Sage kan ikke importere salg med {rate}. Brug den daglige oversigt.",
       "failed": "Filen kunne ikke oprettes. Prøv igen."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Rapportsider",
     "sales": "Salg",
-    "forecasts": "Prognoser",
-    "accounting": "Regnskab"
+    "forecasts": "Prognoser"
   },
   "forecasts": {
     "locked": "Tilgængeligt i abonnementerne Pro og Ubegrænset",
@@ -306,9 +290,6 @@
     "accNote": "Markeder, der lukkede tidligt eller stoppede bestillinger tidligt, udelades automatisk. Kun baseret på bestillinger modtaget i HatchGrab."
   },
   "accountingTab": {
-    "sending": "✓ Sender til {program} · {organisation}",
-    "asDrafts": "Som kladder",
-    "eachMorning": "Hver morgen sendes gårsdagens salg som én daglig oversigt.",
     "settings": "Indstillinger ›",
     "notConnected": "Forbind Xero eller QuickBooks for at sende dit salg automatisk.",
     "summariesTitle": "Daglige oversigter",
@@ -320,7 +301,6 @@
     "refund": "+ refundering −{amount}",
     "details": "Detaljer",
     "download": "⬇ Download",
-    "loadError": "Kunne ikke indlæses. Prøv igen senere.",
     "status": {
       "sent": "Sendt",
       "draft": "Sendt som kladde",

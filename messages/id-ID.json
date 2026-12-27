@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Rentang tanggal",
       "event": "📍 Acara",
       "filterBy": "Saring menurut",
-      "show": "Tampilkan",
       "range": "<from></from><sep>sampai</sep><until></until>",
       "selectEvent": "Pilih acara…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Tidak ada pesanan untuk periode ini.",
       "selectEvent": "Pilih acara di atas untuk melihat laporannya."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} pesanan} other {{count} pesanan}} · {total}"
-    },
     "revenue": {
       "title": "Rincian pendapatan",
       "deals": "Pendapatan promo",
@@ -4603,9 +4599,6 @@
       "tips": "Tip",
       "serviceFees": "Biaya layanan",
       "cardFees": "Biaya kartu"
-    },
-    "itemsSold": {
-      "title": "Item terjual"
     },
     "dealsCard": {
       "title": "Promo"
@@ -4690,10 +4683,7 @@
       "byEvent": "Per acara",
       "event": "Acara",
       "sales": "Penjualan bersih",
-      "eventNoProfit": "Tanda pisah berarti tidak semua hidangan yang terjual di sana punya modal.",
-      "downloadOrders": "⬇ Pesanan untuk akuntan Anda",
-      "downloadEvents": "⬇ Acara untuk akuntan Anda",
-      "downloadHelp": "Dua file spreadsheet: satu baris untuk tiap pesanan, dan satu baris untuk tiap acara. Bisa dibuka di Excel, Numbers, Xero, dan QuickBooks."
+      "eventNoProfit": "Tanda pisah berarti tidak semua hidangan yang terjual di sana punya modal."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} pesanan tanpa tarif PPN tidak disertakan.} other {{count} pesanan tanpa tarif PPN tidak disertakan.}}"
     },
     "accounting": {
-      "title": "Unduh untuk software akuntansi Anda",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Untuk akuntan Anda",
-      "line": "Satu faktur per hari, dalam format impor program tersebut. Pengguna FreeAgent: berikan file terakhir kepada akuntan Anda.",
-      "qbHidden": "QuickBooks tidak bisa mengimpor faktur jika pajak penjualan sudah diatur. Gunakan file untuk akuntan, atau hubungkan QuickBooks di Pengaturan.",
-      "rangeFrom": "Dari",
-      "rangeTo": "Sampai",
+      "qbHidden": "QuickBooks tidak bisa mengimpor faktur jika pajak penjualan sudah diatur. Gunakan ringkasan harian, atau hubungkan QuickBooks di Pengaturan.",
       "help": {
         "xero": "Di Xero, buka Sales › Invoices › Import. Nota kredit ada di file yang sama.",
-        "quickbooks": "Di QuickBooks, buka Baru › Impor data › Faktur. File ini hanya berisi faktur harian: masukkan pengembalian dana dan perubahan secara manual dari file untuk akuntan.",
+        "quickbooks": "Di QuickBooks, buka Baru › Impor data › Faktur. File ini hanya berisi faktur harian: masukkan pengembalian dana dan perubahan secara manual dari ringkasan harian.",
         "sage": "Di Sage, buat dulu pelanggan bernama “HatchGrab daily sales” dengan referensi HATCHGRAB. Lalu impor file di Penjualan › Entri cepat."
       },
       "downloaded": "{n, plural, other {# hari diunduh}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Belum ada hari berjualan yang selesai pada tanggal ini.",
         "tooLong": "Pilih rentang maksimal satu tahun.",
         "qbTooMany": "QuickBooks mengimpor maksimal 100 hari sekaligus. Pilih rentang yang lebih pendek.",
-        "sageRate": "Sage tidak bisa mengimpor penjualan dengan tarif {rate}. Gunakan file untuk akuntan Anda.",
+        "sageRate": "Sage tidak bisa mengimpor penjualan dengan tarif {rate}. Gunakan ringkasan harian.",
         "failed": "File tidak bisa dibuat. Coba lagi."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Halaman laporan",
       "sales": "Penjualan",
-      "forecasts": "Perkiraan",
-      "accounting": "Akuntansi"
+      "forecasts": "Perkiraan"
     },
     "forecasts": {
       "locked": "Tersedia di paket Pro dan Tanpa batas",
@@ -4877,9 +4861,6 @@
       "accNote": "Pasar yang tutup lebih awal atau menghentikan pesanan otomatis tidak dihitung. Hanya berdasarkan pesanan yang diterima di HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Mengirim ke {program} · {organisation}",
-      "asDrafts": "Sebagai draf",
-      "eachMorning": "Setiap pagi, penjualan kemarin dikirim sebagai satu ringkasan harian.",
       "settings": "Pengaturan ›",
       "notConnected": "Hubungkan Xero atau QuickBooks untuk mengirim penjualan Anda secara otomatis.",
       "summariesTitle": "Ringkasan harian",
@@ -4891,7 +4872,6 @@
       "refund": "+ pengembalian −{amount}",
       "details": "Detail",
       "download": "⬇ Unduh",
-      "loadError": "Tidak bisa dimuat. Coba lagi nanti.",
       "status": {
         "sent": "Terkirim",
         "draft": "Terkirim sebagai draf",

@@ -4574,7 +4574,6 @@
       "dateRange": "📅 기간",
       "event": "📍 영업 일정",
       "filterBy": "필터",
-      "show": "보기",
       "range": "<from></from><sep>~</sep><until></until>",
       "selectEvent": "영업 일정 선택…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "이 기간에 주문이 없습니다.",
       "selectEvent": "보고서를 보려면 위에서 영업 일정을 선택하세요."
     },
-    "summary": {
-      "totals": "{n, plural, one {주문 {count}건} other {주문 {count}건}} · {total}"
-    },
     "revenue": {
       "title": "매출 내역",
       "deals": "세트 메뉴 매출",
@@ -4603,9 +4599,6 @@
       "tips": "팁",
       "serviceFees": "서비스 수수료",
       "cardFees": "카드 수수료"
-    },
-    "itemsSold": {
-      "title": "판매 메뉴"
     },
     "dealsCard": {
       "title": "세트 메뉴"
@@ -4690,10 +4683,7 @@
       "byEvent": "영업 일정별",
       "event": "영업 일정",
       "sales": "순매출",
-      "eventNoProfit": "대시(–)는 그 영업 일정에서 판매한 메뉴 중 원가가 없는 메뉴가 있다는 뜻입니다.",
-      "downloadOrders": "⬇ 세무사용 주문 내역",
-      "downloadEvents": "⬇ 세무사용 영업 일정 내역",
-      "downloadHelp": "스프레드시트 파일 2개: 주문별로 한 행, 영업 일정별로 한 행입니다. Excel, Numbers, Xero, QuickBooks에서 열 수 있습니다."
+      "eventNoProfit": "대시(–)는 그 영업 일정에서 판매한 메뉴 중 원가가 없는 메뉴가 있다는 뜻입니다."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.} other {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.}}"
     },
     "accounting": {
-      "title": "회계 프로그램용 다운로드",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ 세무사용",
-      "line": "하루에 청구서 1건, 각 프로그램의 가져오기 형식으로 만듭니다. FreeAgent를 쓰신다면 마지막 파일을 세무사에게 전달하세요.",
-      "qbHidden": "QuickBooks에 판매세가 설정되어 있으면 청구서를 가져올 수 없습니다. 세무사용 파일을 쓰거나 설정에서 QuickBooks를 연결하세요.",
-      "rangeFrom": "시작일",
-      "rangeTo": "종료일",
+      "qbHidden": "QuickBooks에 판매세가 설정되어 있으면 청구서를 가져올 수 없습니다. 일일 요약을 쓰거나 설정에서 QuickBooks를 연결하세요.",
       "help": {
         "xero": "Xero에서 Sales › Invoices › Import로 이동하세요. 크레딧 노트도 같은 파일에 들어 있습니다.",
-        "quickbooks": "QuickBooks에서 새로 만들기 › 데이터 가져오기 › 청구서로 이동하세요. 이 파일에는 일별 청구서만 들어 있습니다. 환불과 변경 사항은 세무사용 파일을 보고 직접 입력하세요.",
+        "quickbooks": "QuickBooks에서 새로 만들기 › 데이터 가져오기 › 청구서로 이동하세요. 이 파일에는 일별 청구서만 들어 있습니다. 환불과 변경 사항은 일일 요약을 보고 직접 입력하세요.",
         "sage": "Sage에서 먼저 참조 코드 HATCHGRAB으로 “HatchGrab daily sales”라는 고객을 만드세요. 그런 다음 판매 › 빠른 입력에서 파일을 가져오세요."
       },
       "downloaded": "{n, plural, other {#일 치 다운로드함}}",
@@ -4780,7 +4765,7 @@
         "noDays": "이 기간에는 아직 마감된 영업일이 없습니다.",
         "tooLong": "한 번에 1년 이내로 선택하세요.",
         "qbTooMany": "QuickBooks는 한 번에 최대 100일 치까지 가져올 수 있습니다. 기간을 줄여 주세요.",
-        "sageRate": "Sage에서는 {rate} 세율의 매출을 가져올 수 없습니다. 세무사용 파일을 사용하세요.",
+        "sageRate": "Sage에서는 {rate} 세율의 매출을 가져올 수 없습니다. 일일 요약을 사용하세요.",
         "failed": "파일을 만들지 못했습니다. 다시 시도해 주세요."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "보고서 페이지",
       "sales": "매출",
-      "forecasts": "예측",
-      "accounting": "회계"
+      "forecasts": "예측"
     },
     "forecasts": {
       "locked": "Pro 및 무제한 요금제에서 이용 가능",
@@ -4877,9 +4861,6 @@
       "accNote": "일찍 마감했거나 주문을 일찍 중단한 마켓은 자동으로 제외돼요. HatchGrab에서 받은 주문만 기준으로 해요."
     },
     "accountingTab": {
-      "sending": "✓ {program}에 보내는 중 · {organisation}",
-      "asDrafts": "임시 저장으로",
-      "eachMorning": "매일 아침 전날 매출을 하루 요약 1건으로 보냅니다.",
       "settings": "설정 ›",
       "notConnected": "Xero 또는 QuickBooks를 연결하여 매출을 자동으로 보내세요.",
       "summariesTitle": "일일 요약",
@@ -4891,7 +4872,6 @@
       "refund": "+ 환불 −{amount}",
       "details": "상세",
       "download": "⬇ 다운로드",
-      "loadError": "불러오지 못했어요. 나중에 다시 시도하세요.",
       "status": {
         "sent": "전송됨",
         "draft": "임시 저장으로 전송됨",

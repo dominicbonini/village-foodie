@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Date range",
       "event": "📍 Event",
       "filterBy": "Filter by",
-      "show": "Show",
       "range": "<from></from><sep>to</sep><until></until>",
       "selectEvent": "Select an event…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "No orders found for this period.",
       "selectEvent": "Select an event above to view its report."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} order} other {{count} orders}} · {total}"
-    },
     "revenue": {
       "title": "Revenue breakdown",
       "deals": "Deal revenue",
@@ -4603,9 +4599,6 @@
       "tips": "Tips",
       "serviceFees": "Service fees",
       "cardFees": "Card fees"
-    },
-    "itemsSold": {
-      "title": "Items sold"
     },
     "dealsCard": {
       "title": "Deals"
@@ -4690,10 +4683,7 @@
       "byEvent": "By event",
       "event": "Event",
       "sales": "Net sales",
-      "eventNoProfit": "A dash means not every dish sold there has a cost.",
-      "downloadOrders": "⬇ Orders for your accountant",
-      "downloadEvents": "⬇ Events for your accountant",
-      "downloadHelp": "Two spreadsheet files: one row for each order, and one row for each event. They open in Excel, Numbers, Xero and QuickBooks."
+      "eventNoProfit": "A dash means not every dish sold there has a cost."
     },
     "accountsCsv": {
       "header": {
@@ -4760,16 +4750,13 @@
       "noRate": "{n, plural, one {{count} order with no VAT rate is not included.} other {{count} orders with no VAT rate are not included.}}"
     },
     "accounting": {
-      "title": "Download for your accounting software",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ For your accountant",
-      "line": "One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.",
-      "qbHidden": "QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings.",
+      "qbHidden": "QuickBooks can't import invoices when sales tax is set up. Use the daily summary, or connect QuickBooks in Settings.",
       "help": {
         "xero": "In Xero, go to Sales › Invoices › Import. Credit notes are in the same file.",
-        "quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the file for your accountant.",
+        "quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the daily summary.",
         "sage": "In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries."
       },
       "downloaded": "{n, plural, one {Downloaded # day} other {Downloaded # days}}",
@@ -4778,7 +4765,7 @@
         "noDays": "No finished trading days in these dates yet.",
         "tooLong": "Choose a year or less at a time.",
         "qbTooMany": "QuickBooks imports up to 100 days at a time. Choose a shorter range.",
-        "sageRate": "Sage can't import sales at {rate}. Use the file for your accountant.",
+        "sageRate": "Sage can't import sales at {rate}. Use the daily summary.",
         "failed": "Couldn't make the file. Try again."
       },
       "part": {
@@ -4838,15 +4825,12 @@
       "yes": "Yes",
       "noEvent": "No event",
       "creditNote": "Credit note",
-      "extraInvoice": "Extra invoice",
-      "rangeFrom": "From",
-      "rangeTo": "To"
+      "extraInvoice": "Extra invoice"
     },
     "sections": {
       "label": "Report pages",
       "sales": "Sales",
-      "forecasts": "Forecasts",
-      "accounting": "Accounting"
+      "forecasts": "Forecasts"
     },
     "forecasts": {
       "locked": "Available on Pro and Unlimited",
@@ -4877,9 +4861,6 @@
       "accNote": "Markets that closed early or stopped orders are left out automatically. Based only on orders taken in HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Sending to {program} · {organisation}",
-      "asDrafts": "As drafts",
-      "eachMorning": "Each morning, yesterday's sales go over as one daily summary.",
       "settings": "Settings ›",
       "notConnected": "Connect Xero or QuickBooks to send your sales automatically.",
       "summariesTitle": "Daily summaries",
@@ -4891,7 +4872,6 @@
       "refund": "+ refund −{amount}",
       "details": "Details",
       "download": "⬇ Download",
-      "loadError": "Couldn’t load this. Try again later.",
       "status": {
         "sent": "Sent",
         "draft": "Sent as draft",

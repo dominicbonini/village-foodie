@@ -3,7 +3,6 @@
     "dateRange": "📅 Periudha",
     "event": "📍 Eventi",
     "filterBy": "Filtro sipas",
-    "show": "Shfaq",
     "range": "<from></from><sep>deri</sep><until></until>",
     "selectEvent": "Zgjidhni një event…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Nuk u gjet asnjë porosi për këtë periudhë.",
     "selectEvent": "Zgjidhni një event më sipër për të parë raportin e tij."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} porosi} other {{count} porosi}} · {total}"
-  },
   "revenue": {
     "title": "Ndarja e të ardhurave",
     "deals": "Të ardhurat nga menutë kombo",
@@ -32,9 +28,6 @@
     "tips": "Bakshishet",
     "serviceFees": "Tarifat e shërbimit",
     "cardFees": "Tarifat e kartës"
-  },
-  "itemsSold": {
-    "title": "Artikujt e shitur"
   },
   "dealsCard": {
     "title": "Menutë kombo"
@@ -119,10 +112,7 @@
     "byEvent": "Sipas eventit",
     "event": "Eventi",
     "sales": "Shitjet neto",
-    "eventNoProfit": "Viza do të thotë që jo çdo pjatë e shitur atje ka kosto.",
-    "downloadOrders": "⬇ Porositë për kontabilistin",
-    "downloadEvents": "⬇ Eventet për kontabilistin",
-    "downloadHelp": "Dy skedarë tabelorë: një rresht për çdo porosi dhe një rresht për çdo event. Hapen në Excel, Numbers, Xero dhe QuickBooks."
+    "eventNoProfit": "Viza do të thotë që jo çdo pjatë e shitur atje ka kosto."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} porosi pa normë TVSH-je nuk është përfshirë.} other {{count} porosi pa normë TVSH-je nuk janë përfshirë.}}"
   },
   "accounting": {
-    "title": "Shkarko për programin e kontabilitetit",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Për kontabilistin tuaj",
-    "line": "Një faturë në ditë, në formatin e importit të atij programi. Përdoruesit e FreeAgent: jepini kontabilistit skedarin e fundit.",
-    "qbHidden": "QuickBooks nuk mund të importojë fatura kur është konfiguruar taksa e shitjes. Përdorni skedarin për kontabilistin ose lidhni QuickBooks te Cilësimet.",
-    "rangeFrom": "Nga",
-    "rangeTo": "Deri",
+    "qbHidden": "QuickBooks nuk mund të importojë fatura kur është konfiguruar taksa e shitjes. Përdorni përmbledhjen ditore ose lidhni QuickBooks te Cilësimet.",
     "help": {
       "xero": "Në Xero, shkoni te Sales › Invoices › Import. Notat e kreditit janë në të njëjtin skedar.",
-      "quickbooks": "Në QuickBooks, shkoni te I ri › Importo të dhëna › Faturat. Skedari ka vetëm faturat ditore: rimbursimet dhe ndryshimet futini me dorë sipas skedarit për kontabilistin.",
+      "quickbooks": "Në QuickBooks, shkoni te I ri › Importo të dhëna › Faturat. Skedari ka vetëm faturat ditore: rimbursimet dhe ndryshimet futini me dorë sipas përmbledhjes ditore.",
       "sage": "Në Sage, fillimisht krijoni një klient me emrin “HatchGrab daily sales” me referencën HATCHGRAB. Pastaj importoni skedarin te Shitjet › Regjistrime të shpejta."
     },
     "downloaded": "{n, plural, one {U shkarkua # ditë} other {U shkarkuan # ditë}}",
@@ -209,7 +194,7 @@
       "noDays": "Ende nuk ka ditë shitjesh të përfunduara në këto data.",
       "tooLong": "Zgjidhni deri në një vit njëherësh.",
       "qbTooMany": "QuickBooks importon deri në 100 ditë njëherësh. Zgjidhni një periudhë më të shkurtër.",
-      "sageRate": "Sage nuk mund të importojë shitje me normën {rate}. Përdorni skedarin për kontabilistin.",
+      "sageRate": "Sage nuk mund të importojë shitje me normën {rate}. Përdorni përmbledhjen ditore.",
       "failed": "Skedari nuk u krijua dot. Provoni përsëri."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Faqet e raporteve",
     "sales": "Shitjet",
-    "forecasts": "Parashikimet",
-    "accounting": "Kontabiliteti"
+    "forecasts": "Parashikimet"
   },
   "forecasts": {
     "locked": "E disponueshme në paketat Pro dhe Pa limit",
@@ -306,9 +290,6 @@
     "accNote": "Tregjet që u mbyllën herët ose ndalën porositë përjashtohen automatikisht. Bazuar vetëm në porositë e marra në HatchGrab."
   },
   "accountingTab": {
-    "sending": "✓ Po dërgohet te {program} · {organisation}",
-    "asDrafts": "Si drafte",
-    "eachMorning": "Çdo mëngjes, shitjet e djeshme dërgohen si një përmbledhje ditore.",
     "settings": "Cilësimet ›",
     "notConnected": "Lidhni Xero ose QuickBooks për t’i dërguar shitjet automatikisht.",
     "summariesTitle": "Përmbledhjet ditore",
@@ -320,7 +301,6 @@
     "refund": "+ rimbursim −{amount}",
     "details": "Detaje",
     "download": "⬇ Shkarko",
-    "loadError": "Nuk u ngarkua. Provoni sërish më vonë.",
     "status": {
       "sent": "U dërgua",
       "draft": "U dërgua si draft",

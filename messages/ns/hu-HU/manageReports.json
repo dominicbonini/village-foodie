@@ -3,7 +3,6 @@
     "dateRange": "📅 Időszak",
     "event": "📍 Esemény",
     "filterBy": "Szűrés",
-    "show": "Megjelenítés",
     "range": "<from></from><sep>–</sep><until></until>",
     "selectEvent": "Válasszon eseményt…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Ebben az időszakban nincs rendelés.",
     "selectEvent": "Válasszon fent egy eseményt a kimutatás megtekintéséhez."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} rendelés} other {{count} rendelés}} · {total}"
-  },
   "revenue": {
     "title": "Bevétel részletezése",
     "deals": "Menük bevétele",
@@ -32,9 +28,6 @@
     "tips": "Borravaló",
     "serviceFees": "Szolgáltatási díjak",
     "cardFees": "Kártyadíjak"
-  },
-  "itemsSold": {
-    "title": "Eladott tételek"
   },
   "dealsCard": {
     "title": "Menük"
@@ -119,10 +112,7 @@
     "byEvent": "Eseményenként",
     "event": "Esemény",
     "sales": "Nettó forgalom",
-    "eventNoProfit": "A „–” jel azt jelenti, hogy nem minden ott eladott ételnek van megadva költsége.",
-    "downloadOrders": "⬇ Rendelések a könyvelőnek",
-    "downloadEvents": "⬇ Események a könyvelőnek",
-    "downloadHelp": "Két táblázatfájl: egy sor minden rendeléshez és egy sor minden eseményhez. Megnyithatók ezekkel: Excel, Numbers, Xero és QuickBooks."
+    "eventNoProfit": "A „–” jel azt jelenti, hogy nem minden ott eladott ételnek van megadva költsége."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} áfakulcs nélküli rendelés nem szerepel benne.} other {{count} áfakulcs nélküli rendelés nem szerepel benne.}}"
   },
   "accounting": {
-    "title": "Letöltés könyvelőprogramhoz",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ A könyvelőjének",
-    "line": "Naponta egy számla, az adott program saját importformátumában. FreeAgent-felhasználóknak: az utolsó fájlt adja át a könyvelőjének.",
-    "qbHidden": "A QuickBooks nem tud számlákat importálni, ha forgalmi adó van beállítva. Használja a könyvelőnek szóló fájlt, vagy csatlakoztassa a QuickBookst a Beállításokban.",
-    "rangeFrom": "Kezdete",
-    "rangeTo": "Vége",
+    "qbHidden": "A QuickBooks nem tud számlákat importálni, ha forgalmi adó van beállítva. Használja a napi összesítőt, vagy csatlakoztassa a QuickBookst a Beállításokban.",
     "help": {
       "xero": "A Xeróban nyissa meg ezt: Sales › Invoices › Import. A jóváíró számlák ugyanebben a fájlban vannak.",
-      "quickbooks": "A QuickBooksban nyissa meg ezt: Új › Adatok importálása › Számlák. A fájl csak a napi számlákat tartalmazza: a visszatérítéseket és a módosításokat a könyvelőnek szóló fájl alapján kézzel rögzítse.",
+      "quickbooks": "A QuickBooksban nyissa meg ezt: Új › Adatok importálása › Számlák. A fájl csak a napi számlákat tartalmazza: a visszatérítéseket és a módosításokat a napi összesítő alapján kézzel rögzítse.",
       "sage": "A Sage-ben először hozzon létre egy „HatchGrab daily sales” nevű vevőt HATCHGRAB hivatkozással. Ezután importálja a fájlt itt: Értékesítés › Gyors bejegyzések."
     },
     "downloaded": "{n, plural, one {# nap letöltve} other {# nap letöltve}}",
@@ -209,7 +194,7 @@
       "noDays": "Ebben az időszakban még nincs lezárt értékesítési nap.",
       "tooLong": "Egyszerre legfeljebb egy évet válasszon.",
       "qbTooMany": "A QuickBooks egyszerre legfeljebb 100 napot tud importálni. Válasszon rövidebb időszakot.",
-      "sageRate": "A Sage nem tud {rate} kulcsú értékesítést importálni. Használja a könyvelőnek szóló fájlt.",
+      "sageRate": "A Sage nem tud {rate} kulcsú értékesítést importálni. Használja a napi összesítőt.",
       "failed": "Nem sikerült elkészíteni a fájlt. Próbálja újra."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Kimutatásoldalak",
     "sales": "Értékesítés",
-    "forecasts": "Előrejelzések",
-    "accounting": "Könyvelés"
+    "forecasts": "Előrejelzések"
   },
   "forecasts": {
     "locked": "A Pro és a Korlátlan csomagban érhető el",
@@ -306,9 +290,6 @@
     "accNote": "A korán zárt vagy a rendeléseket korán leállító piacok automatikusan kimaradnak. Csak a HatchGrabben felvett rendelések alapján."
   },
   "accountingTab": {
-    "sending": "✓ Küldés ide: {program} · {organisation}",
-    "asDrafts": "Piszkozatként",
-    "eachMorning": "Minden reggel a tegnapi értékesítés egyetlen napi összesítőként megy el.",
     "settings": "Beállítások ›",
     "notConnected": "Csatlakoztassa a Xero vagy a QuickBooks programot, hogy az értékesítés automatikusan elmenjen.",
     "summariesTitle": "Napi összesítők",
@@ -320,7 +301,6 @@
     "refund": "+ visszatérítés −{amount}",
     "details": "Részletek",
     "download": "⬇ Letöltés",
-    "loadError": "Nem sikerült betölteni. Próbálja újra később.",
     "status": {
       "sent": "Elküldve",
       "draft": "Piszkozatként elküldve",

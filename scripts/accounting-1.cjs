@@ -584,13 +584,15 @@ const COUNTRY = {
   // ══ 14 ══
   head('14 · translations: every new string in the 54 used bases (plus regional overrides), placeholders kept')
   {
-    const en = JSON.parse(read('docs/accounting-1/strings-en.json'))
+    // RE-PINNED (reports-sales-1 Q1 / Q2, 27 December 2026): the list as it stands now — five keys removed, qbHidden / help.quickbooks / err.sageRate reworded
+    const RS1 = require('./_reports-sales-1-keys.cjs')
+    const en = RS1.current(JSON.parse(read('docs/accounting-1/strings-en.json')))
     const bases = JSON.parse(read('docs/loyalty-2/bases.json'))
     const get = (o, k) => k.split('.').reduce((x, p) => (x == null ? x : x[p]), o)
     const ph = s => [...new Set([...String(s).matchAll(/\{\s*(\w+)\s*[,}]/g)].map(m => m[1]))].sort().join(',')   // arguments only ({x} or {x, plural …}), not a plural branch's words
-    const brief = ['manageReports.accounting.line', 'manageReports.accounting.qbHidden', 'manageSettings.accounting.subtitle', 'manageSettings.accounting.whereTitle', 'manageSettings.accounting.drafts', 'manageSettings.accounting.stripeNote', 'manageSettings.accounting.failure', 'manageSettings.accounting.paused']
+    const brief = ['manageReports.accounting.qbHidden', 'manageSettings.accounting.subtitle', 'manageSettings.accounting.whereTitle', 'manageSettings.accounting.drafts', 'manageSettings.accounting.stripeNote', 'manageSettings.accounting.failure', 'manageSettings.accounting.paused']
     const gbm = JSON.parse(read('messages/en-GB.json'))
-    t('the English is in en-GB, as the brief words it', Object.entries(en).every(([k, v]) => get(gbm, k) === v) && get(gbm, 'manageReports.accounting.line') === "One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file." && brief.every(k => en[k]))
+    t('RE-PINNED (reports-sales-1 Q1 / Q2): the English is in en-GB, as the brief words it (the old "One invoice per day…" line is removed; the three QuickBooks / Sage lines say "daily summary")', Object.entries(en).every(([k, v]) => get(gbm, k) === v) && RS1.REMOVED.every(k => get(gbm, k) === undefined) && brief.every(k => en[k]))
     const missing = [], badPh = []
     for (const b of bases) {
       const m = JSON.parse(read(`messages/${b}.json`))

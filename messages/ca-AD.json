@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Interval de dates",
       "event": "📍 Esdeveniment",
       "filterBy": "Filtra per",
-      "show": "Mostra",
       "range": "<from></from><sep>a</sep><until></until>",
       "selectEvent": "Tria un esdeveniment…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "No s’ha trobat cap comanda en aquest període.",
       "selectEvent": "Tria un esdeveniment a dalt per veure’n l’informe."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} comanda} other {{count} comandes}} · {total}"
-    },
     "revenue": {
       "title": "Desglossament dels ingressos",
       "deals": "Ingressos dels menús",
@@ -4603,9 +4599,6 @@
       "tips": "Propines",
       "serviceFees": "Comissions de servei",
       "cardFees": "Comissions per targeta"
-    },
-    "itemsSold": {
-      "title": "Productes venuts"
     },
     "dealsCard": {
       "title": "Menús"
@@ -4690,10 +4683,7 @@
       "byEvent": "Per esdeveniment",
       "event": "Esdeveniment",
       "sales": "Vendes netes",
-      "eventNoProfit": "Un guió vol dir que no tots els plats venuts allà tenen cost.",
-      "downloadOrders": "⬇ Comandes per al teu gestor",
-      "downloadEvents": "⬇ Esdeveniments per al teu gestor",
-      "downloadHelp": "Dos fitxers de full de càlcul: una fila per cada comanda i una fila per cada esdeveniment. S’obren amb Excel, Numbers, Xero i QuickBooks."
+      "eventNoProfit": "Un guió vol dir que no tots els plats venuts allà tenen cost."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} comanda sense tipus d’IVA no s’hi inclou.} other {{count} comandes sense tipus d’IVA no s’hi inclouen.}}"
     },
     "accounting": {
-      "title": "Baixa per al teu programa de comptabilitat",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Per al teu gestor",
-      "line": "Una factura per dia, en el format d’importació de cada programa. Si fas servir FreeAgent, dona l’últim fitxer al teu gestor.",
-      "qbHidden": "QuickBooks no pot importar factures si té configurat l’impost sobre vendes. Fes servir el fitxer per al teu gestor o connecta QuickBooks a Configuració.",
-      "rangeFrom": "Des de",
-      "rangeTo": "Fins a",
+      "qbHidden": "QuickBooks no pot importar factures si té configurat l’impost sobre vendes. Fes servir el resum diari o connecta QuickBooks a Configuració.",
       "help": {
         "xero": "A Xero, ves a Sales › Invoices › Import. Les factures rectificatives són al mateix fitxer.",
-        "quickbooks": "A QuickBooks, ves a Nou › Importa dades › Factures. El fitxer només té les factures diàries: introdueix els reemborsaments i els canvis a mà a partir del fitxer per al teu gestor.",
+        "quickbooks": "A QuickBooks, ves a Nou › Importa dades › Factures. El fitxer només té les factures diàries: introdueix els reemborsaments i els canvis a mà a partir del resum diari.",
         "sage": "A Sage, primer crea un client anomenat «HatchGrab daily sales» amb la referència HATCHGRAB. Després importa el fitxer a Vendes › Entrades ràpides."
       },
       "downloaded": "{n, plural, one {# dia baixat} other {# dies baixats}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Encara no hi ha dies de venda acabats en aquestes dates.",
         "tooLong": "Tria un any com a màxim cada vegada.",
         "qbTooMany": "QuickBooks importa fins a 100 dies cada vegada. Tria un període més curt.",
-        "sageRate": "Sage no pot importar vendes al {rate}. Fes servir el fitxer per al teu gestor.",
+        "sageRate": "Sage no pot importar vendes al {rate}. Fes servir el resum diari.",
         "failed": "No s’ha pogut crear el fitxer. Torna-ho a provar."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Pàgines d’informes",
       "sales": "Vendes",
-      "forecasts": "Previsions",
-      "accounting": "Comptabilitat"
+      "forecasts": "Previsions"
     },
     "forecasts": {
       "locked": "Disponible als plans Pro i Il·limitat",
@@ -4877,9 +4861,6 @@
       "accNote": "Els mercats que van tancar abans d’hora o van aturar les comandes abans d’hora s’exclouen automàticament. Només es basa en les comandes rebudes a HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ S’envia a {program} · {organisation}",
-      "asDrafts": "Com a esborranys",
-      "eachMorning": "Cada matí, les vendes d’ahir s’envien com un únic resum diari.",
       "settings": "Configuració ›",
       "notConnected": "Connecta Xero o QuickBooks per enviar les teves vendes automàticament.",
       "summariesTitle": "Resums diaris",
@@ -4891,7 +4872,6 @@
       "refund": "+ devolució −{amount}",
       "details": "Detalls",
       "download": "⬇ Baixa",
-      "loadError": "No s’ha pogut carregar. Torna-ho a provar més tard.",
       "status": {
         "sent": "Enviat",
         "draft": "Enviat com a esborrany",

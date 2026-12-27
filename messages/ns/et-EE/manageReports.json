@@ -3,7 +3,6 @@
     "dateRange": "📅 Ajavahemik",
     "event": "📍 Üritus",
     "filterBy": "Filtreeri",
-    "show": "Näita",
     "range": "<from></from><sep>kuni</sep><until></until>",
     "selectEvent": "Vali üritus…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Selle perioodi kohta tellimusi ei leitud.",
     "selectEvent": "Vali ülal üritus, et selle aruannet näha."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} tellimus} other {{count} tellimust}} · {total}"
-  },
   "revenue": {
     "title": "Tulude jaotus",
     "deals": "Pakkumiste tulu",
@@ -32,9 +28,6 @@
     "tips": "Jootraha",
     "serviceFees": "Teenustasud",
     "cardFees": "Kaarditasud"
-  },
-  "itemsSold": {
-    "title": "Müüdud tooted"
   },
   "dealsCard": {
     "title": "Pakkumised"
@@ -119,10 +112,7 @@
     "byEvent": "Ürituste kaupa",
     "event": "Üritus",
     "sales": "Netomüük",
-    "eventNoProfit": "Kriips tähendab, et kõigil seal müüdud roogadel pole kulu määratud.",
-    "downloadOrders": "⬇ Tellimused sinu raamatupidajale",
-    "downloadEvents": "⬇ Üritused sinu raamatupidajale",
-    "downloadHelp": "Kaks tabelifaili: üks rida iga tellimuse kohta ja üks rida iga ürituse kohta. Need avanevad programmides Excel, Numbers, Xero ja QuickBooks."
+    "eventNoProfit": "Kriips tähendab, et kõigil seal müüdud roogadel pole kulu määratud."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} tellimus ilma käibemaksumäärata ei ole arvestatud.} other {{count} tellimust ilma käibemaksumäärata ei ole arvestatud.}}"
   },
   "accounting": {
-    "title": "Laadi alla oma raamatupidamistarkvara jaoks",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Raamatupidajale",
-    "line": "Üks arve päevas, selle programmi enda impordivormingus. Kasutad FreeAgenti? Anna raamatupidajale viimane fail.",
-    "qbHidden": "QuickBooks ei saa arveid importida, kui müügimaks on seadistatud. Kasuta raamatupidaja faili või ühenda QuickBooks jaotises Seaded.",
-    "rangeFrom": "Alates",
-    "rangeTo": "Kuni",
+    "qbHidden": "QuickBooks ei saa arveid importida, kui müügimaks on seadistatud. Kasuta päevakokkuvõtet või ühenda QuickBooks jaotises Seaded.",
     "help": {
       "xero": "Ava Xeros Sales › Invoices › Import. Kreeditarved on samas failis.",
-      "quickbooks": "Ava QuickBooksis Uus › Impordi andmed › Arved. Failis on ainult päevaarved: sisesta tagastused ja muudatused käsitsi raamatupidaja faili põhjal.",
+      "quickbooks": "Ava QuickBooksis Uus › Impordi andmed › Arved. Failis on ainult päevaarved: sisesta tagastused ja muudatused käsitsi päevakokkuvõtte põhjal.",
       "sage": "Loo Sage’is esmalt klient nimega „HatchGrab daily sales“ viitega HATCHGRAB. Seejärel impordi fail jaotises Müük › Kiirkanded."
     },
     "downloaded": "{n, plural, one {Alla laaditud # päev} other {Alla laaditud # päeva}}",
@@ -209,7 +194,7 @@
       "noDays": "Nendel kuupäevadel pole veel lõpetatud müügipäevi.",
       "tooLong": "Vali korraga kuni üks aasta.",
       "qbTooMany": "QuickBooks impordib korraga kuni 100 päeva. Vali lühem periood.",
-      "sageRate": "Sage ei saa importida müüki määraga {rate}. Kasuta raamatupidaja faili.",
+      "sageRate": "Sage ei saa importida müüki määraga {rate}. Kasuta päevakokkuvõtet.",
       "failed": "Faili ei õnnestunud luua. Proovi uuesti."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Aruannete lehed",
     "sales": "Müük",
-    "forecasts": "Prognoosid",
-    "accounting": "Raamatupidamine"
+    "forecasts": "Prognoosid"
   },
   "forecasts": {
     "locked": "Saadaval paketis Pro ja Piiramatu",
@@ -306,9 +290,6 @@
     "accNote": "Turud, mis suleti varem või kus tellimused peatati, jäetakse automaatselt välja. Põhineb ainult HatchGrabis tehtud tellimustel."
   },
   "accountingTab": {
-    "sending": "✓ Saadetakse: {program} · {organisation}",
-    "asDrafts": "Mustanditena",
-    "eachMorning": "Igal hommikul läheb eilne müük teele ühe päevakokkuvõttena.",
     "settings": "Seaded ›",
     "notConnected": "Ühenda Xero või QuickBooks, et müük läheks automaatselt teele.",
     "summariesTitle": "Päevakokkuvõtted",
@@ -320,7 +301,6 @@
     "refund": "+ tagastus −{amount}",
     "details": "Üksikasjad",
     "download": "⬇ Laadi alla",
-    "loadError": "Laadimine ebaõnnestus. Proovi hiljem uuesti.",
     "status": {
       "sent": "Saadetud",
       "draft": "Saadetud mustandina",

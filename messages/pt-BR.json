@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Período",
       "event": "📍 Evento",
       "filterBy": "Filtrar por",
-      "show": "Mostrar",
       "range": "<from></from><sep>até</sep><until></until>",
       "selectEvent": "Selecione um evento…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Nenhum pedido encontrado neste período.",
       "selectEvent": "Selecione um evento acima para ver o relatório dele."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} pedido} other {{count} pedidos}} · {total}"
-    },
     "revenue": {
       "title": "Detalhamento do faturamento",
       "deals": "Faturamento com combos",
@@ -4603,9 +4599,6 @@
       "tips": "Gorjetas",
       "serviceFees": "Taxas de serviço",
       "cardFees": "Taxas de cartão"
-    },
-    "itemsSold": {
-      "title": "Itens vendidos"
     },
     "dealsCard": {
       "title": "Combos"
@@ -4690,10 +4683,7 @@
       "byEvent": "Por evento",
       "event": "Evento",
       "sales": "Vendas líquidas",
-      "eventNoProfit": "Um traço significa que nem todo prato vendido ali tem custo.",
-      "downloadOrders": "⬇ Pedidos para o seu contador",
-      "downloadEvents": "⬇ Eventos para o seu contador",
-      "downloadHelp": "Dois arquivos de planilha: uma linha para cada pedido e uma linha para cada evento. Eles abrem no Excel, Numbers, Xero e QuickBooks."
+      "eventNoProfit": "Um traço significa que nem todo prato vendido ali tem custo."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} pedido sem alíquota de IVA não está incluído.} other {{count} pedidos sem alíquota de IVA não estão incluídos.}}"
     },
     "accounting": {
-      "title": "Baixar para o seu programa de contabilidade",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Para o seu contador",
-      "line": "Uma fatura por dia, no formato de importação de cada programa. Usa o FreeAgent? Entregue o último arquivo ao seu contador.",
-      "qbHidden": "O QuickBooks não consegue importar faturas quando o imposto sobre vendas está configurado. Use o arquivo para o seu contador ou conecte o QuickBooks em Configurações.",
-      "rangeFrom": "De",
-      "rangeTo": "Até",
+      "qbHidden": "O QuickBooks não consegue importar faturas quando o imposto sobre vendas está configurado. Use o resumo diário ou conecte o QuickBooks em Configurações.",
       "help": {
         "xero": "No Xero, vá em Sales › Invoices › Import. As notas de crédito estão no mesmo arquivo.",
-        "quickbooks": "No QuickBooks, vá em Novo › Importar dados › Faturas. O arquivo tem só as faturas diárias: lance os reembolsos e as alterações manualmente a partir do arquivo para o seu contador.",
+        "quickbooks": "No QuickBooks, vá em Novo › Importar dados › Faturas. O arquivo tem só as faturas diárias: lance os reembolsos e as alterações manualmente a partir do resumo diário.",
         "sage": "No Sage, primeiro crie um cliente chamado “HatchGrab daily sales” com a referência HATCHGRAB. Depois importe o arquivo em Vendas › Lançamentos rápidos."
       },
       "downloaded": "{n, plural, one {# dia baixado} other {# dias baixados}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Ainda não há dias de venda encerrados nessas datas.",
         "tooLong": "Escolha no máximo um ano por vez.",
         "qbTooMany": "O QuickBooks importa até 100 dias por vez. Escolha um período mais curto.",
-        "sageRate": "O Sage não consegue importar vendas com alíquota de {rate}. Use o arquivo para o seu contador.",
+        "sageRate": "O Sage não consegue importar vendas com alíquota de {rate}. Use o resumo diário.",
         "failed": "Não foi possível gerar o arquivo. Tente de novo."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Páginas de relatórios",
       "sales": "Vendas",
-      "forecasts": "Previsões",
-      "accounting": "Contabilidade"
+      "forecasts": "Previsões"
     },
     "forecasts": {
       "locked": "Disponível nos planos Pro e Ilimitado",
@@ -4877,9 +4861,6 @@
       "accNote": "Feiras que fecharam mais cedo ou pausaram os pedidos ficam de fora automaticamente. Com base apenas nos pedidos feitos no HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Enviando para {program} · {organisation}",
-      "asDrafts": "Como rascunhos",
-      "eachMorning": "Toda manhã, as vendas de ontem vão como um único resumo diário.",
       "settings": "Configurações ›",
       "notConnected": "Conecte o Xero ou o QuickBooks para enviar suas vendas automaticamente.",
       "summariesTitle": "Resumos diários",
@@ -4891,7 +4872,6 @@
       "refund": "+ reembolso −{amount}",
       "details": "Detalhes",
       "download": "⬇ Baixar",
-      "loadError": "Não foi possível carregar. Tente de novo mais tarde.",
       "status": {
         "sent": "Enviado",
         "draft": "Enviado como rascunho",

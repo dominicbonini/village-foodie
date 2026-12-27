@@ -3,7 +3,6 @@
     "dateRange": "📅 तारीख़ की रेंज",
     "event": "📍 इवेंट",
     "filterBy": "फ़िल्टर",
-    "show": "दिखाएँ",
     "range": "<from></from><sep>से</sep><until></until>",
     "selectEvent": "इवेंट चुनें…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "इस अवधि में कोई ऑर्डर नहीं मिला।",
     "selectEvent": "रिपोर्ट देखने के लिए ऊपर कोई इवेंट चुनें।"
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} ऑर्डर} other {{count} ऑर्डर}} · {total}"
-  },
   "revenue": {
     "title": "आमदनी का ब्योरा",
     "deals": "कॉम्बो से आमदनी",
@@ -32,9 +28,6 @@
     "tips": "टिप",
     "serviceFees": "सर्विस शुल्क",
     "cardFees": "कार्ड शुल्क"
-  },
-  "itemsSold": {
-    "title": "बिके हुए आइटम"
   },
   "dealsCard": {
     "title": "कॉम्बो"
@@ -119,10 +112,7 @@
     "byEvent": "इवेंट के हिसाब से",
     "event": "इवेंट",
     "sales": "नेट बिक्री",
-    "eventNoProfit": "डैश (—) का मतलब है कि वहाँ बिकी हर डिश की लागत नहीं डाली गई है।",
-    "downloadOrders": "⬇ अकाउंटेंट के लिए ऑर्डर",
-    "downloadEvents": "⬇ अकाउंटेंट के लिए इवेंट",
-    "downloadHelp": "दो स्प्रेडशीट फ़ाइलें: एक में हर ऑर्डर की एक लाइन, दूसरी में हर इवेंट की एक लाइन। ये Excel, Numbers, Xero और QuickBooks में खुलती हैं।"
+    "eventNoProfit": "डैश (—) का मतलब है कि वहाँ बिकी हर डिश की लागत नहीं डाली गई है।"
   },
   "accountsCsv": {
     "header": {

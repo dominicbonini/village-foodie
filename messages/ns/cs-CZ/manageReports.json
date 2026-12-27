@@ -3,7 +3,6 @@
     "dateRange": "📅 Období",
     "event": "📍 Akce",
     "filterBy": "Filtrovat podle",
-    "show": "Zobrazit",
     "range": "<from></from><sep>až</sep><until></until>",
     "selectEvent": "Vyberte akci…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Za toto období nebyly nalezeny žádné objednávky.",
     "selectEvent": "Výše vyberte akci a zobrazte její statistiky."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} objednávka} few {{count} objednávky} other {{count} objednávek}} · {total}"
-  },
   "revenue": {
     "title": "Rozpis tržeb",
     "deals": "Tržby z menu",
@@ -32,9 +28,6 @@
     "tips": "Spropitné",
     "serviceFees": "Servisní poplatky",
     "cardFees": "Poplatky za karty"
-  },
-  "itemsSold": {
-    "title": "Prodané položky"
   },
   "dealsCard": {
     "title": "Menu"
@@ -119,10 +112,7 @@
     "byEvent": "Podle akcí",
     "event": "Akce",
     "sales": "Čisté tržby",
-    "eventNoProfit": "Pomlčka znamená, že ne všechna jídla prodaná na akci mají zadané náklady.",
-    "downloadOrders": "⬇ Objednávky pro účetní",
-    "downloadEvents": "⬇ Akce pro účetní",
-    "downloadHelp": "Dva tabulkové soubory: jeden řádek za každou objednávku a jeden řádek za každou akci. Otevřete je v programech Excel, Numbers, Xero a QuickBooks."
+    "eventNoProfit": "Pomlčka znamená, že ne všechna jídla prodaná na akci mají zadané náklady."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} objednávka bez sazby DPH není zahrnuta.} few {{count} objednávky bez sazby DPH nejsou zahrnuty.} other {{count} objednávek bez sazby DPH není zahrnuto.}}"
   },
   "accounting": {
-    "title": "Stáhnout pro účetní program",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Pro vašeho účetního",
-    "line": "Jedna faktura za den, v importním formátu daného programu. Uživatelé FreeAgent: poslední soubor předejte svému účetnímu.",
-    "qbHidden": "QuickBooks neumí importovat faktury, když je nastavená daň z prodeje. Použijte soubor pro účetního, nebo QuickBooks propojte v Nastavení.",
-    "rangeFrom": "Od",
-    "rangeTo": "Do",
+    "qbHidden": "QuickBooks neumí importovat faktury, když je nastavená daň z prodeje. Použijte denní souhrn, nebo QuickBooks propojte v Nastavení.",
     "help": {
       "xero": "V Xero přejděte do Sales › Invoices › Import. Dobropisy jsou ve stejném souboru.",
-      "quickbooks": "V QuickBooks přejděte do Nový › Importovat data › Faktury. Soubor obsahuje jen denní faktury: vratky a změny zadejte ručně podle souboru pro účetního.",
+      "quickbooks": "V QuickBooks přejděte do Nový › Importovat data › Faktury. Soubor obsahuje jen denní faktury: vratky a změny zadejte ručně podle denního souhrnu.",
       "sage": "V Sage nejprve vytvořte zákazníka „HatchGrab daily sales“ s referencí HATCHGRAB. Pak soubor importujte v Prodej › Rychlé záznamy."
     },
     "downloaded": "{n, plural, one {Stažen # den} few {Staženy # dny} many {Staženo # dne} other {Staženo # dní}}",
@@ -209,7 +194,7 @@
       "noDays": "V tomto období zatím nejsou žádné uzavřené prodejní dny.",
       "tooLong": "Vyberte najednou nejvýše jeden rok.",
       "qbTooMany": "QuickBooks importuje najednou nejvýše 100 dní. Vyberte kratší období.",
-      "sageRate": "Sage neumí importovat prodeje se sazbou {rate}. Použijte soubor pro účetního.",
+      "sageRate": "Sage neumí importovat prodeje se sazbou {rate}. Použijte denní souhrn.",
       "failed": "Soubor se nepodařilo vytvořit. Zkuste to znovu."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Stránky přehledů",
     "sales": "Prodeje",
-    "forecasts": "Prognózy",
-    "accounting": "Účetnictví"
+    "forecasts": "Prognózy"
   },
   "forecasts": {
     "locked": "K dispozici v tarifech Pro a Neomezený",
@@ -306,9 +290,6 @@
     "accNote": "Trhy, které zavřely dřív nebo dřív zastavily objednávky, se automaticky vynechávají. Vychází jen z objednávek přijatých v HatchGrab."
   },
   "accountingTab": {
-    "sending": "✓ Odesílá se do {program} · {organisation}",
-    "asDrafts": "Jako koncepty",
-    "eachMorning": "Každé ráno se včerejší prodeje odešlou jako jeden denní souhrn.",
     "settings": "Nastavení ›",
     "notConnected": "Propojte Xero nebo QuickBooks a prodeje se budou odesílat automaticky.",
     "summariesTitle": "Denní souhrny",
@@ -320,7 +301,6 @@
     "refund": "+ vrácení −{amount}",
     "details": "Podrobnosti",
     "download": "⬇ Stáhnout",
-    "loadError": "Nepodařilo se načíst. Zkuste to později znovu.",
     "status": {
       "sent": "Odesláno",
       "draft": "Odesláno jako koncept",

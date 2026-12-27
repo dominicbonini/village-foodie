@@ -276,7 +276,7 @@ function geometry(sel) {
         await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
         const txt = await check(page, 'reports US', '[data-accounting-downloads]')
         const btns = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-download]')].map(b => b.textContent.trim()))
-        t(`${W} RE-PINNED (reports-sales-1; "⬇ Daily summary"): reports (US with sales tax): no QuickBooks, no Sage; the line "QuickBooks can't import invoices when sales tax is set up…"`, btns.join('|') === '⬇ Xero|⬇ Daily summary' && txt.includes("QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings."), btns)
+        t(`${W} RE-PINNED (reports-sales-1; "⬇ Daily summary"): reports (US with sales tax): no QuickBooks, no Sage; the line "QuickBooks can't import invoices when sales tax is set up…"`, btns.join('|') === '⬇ Xero|⬇ Daily summary' && txt.includes("QuickBooks can't import invoices when sales tax is set up. Use the daily summary, or connect QuickBooks in Settings.")   /* RE-PINNED (reports-sales-1 Q1): "daily summary" */, btns)
         await shot(page, '9-reports-us', '[data-accounting-downloads]')
         await ctx.close()
       }

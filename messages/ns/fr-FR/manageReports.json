@@ -3,7 +3,6 @@
     "dateRange": "📅 Plage de dates",
     "event": "📍 Événement",
     "filterBy": "Filtrer par",
-    "show": "Afficher",
     "range": "<from></from><sep>au</sep><until></until>",
     "selectEvent": "Choisissez un événement…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Aucune commande sur cette période.",
     "selectEvent": "Choisissez un événement ci-dessus pour afficher son rapport."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} commande} other {{count} commandes}} · {total}"
-  },
   "revenue": {
     "title": "Détail du chiffre d’affaires",
     "deals": "CA des formules",
@@ -32,9 +28,6 @@
     "tips": "Pourboires",
     "serviceFees": "Frais de service",
     "cardFees": "Frais de carte"
-  },
-  "itemsSold": {
-    "title": "Articles vendus"
   },
   "dealsCard": {
     "title": "Formules"
@@ -119,10 +112,7 @@
     "byEvent": "Par événement",
     "event": "Événement",
     "sales": "Ventes nettes",
-    "eventNoProfit": "Un tiret signifie que certains plats vendus à cet événement n’ont pas de coût.",
-    "downloadOrders": "⬇ Commandes pour votre comptable",
-    "downloadEvents": "⬇ Événements pour votre comptable",
-    "downloadHelp": "Deux fichiers tableur : une ligne par commande et une ligne par événement. Ils s’ouvrent dans Excel, Numbers, Xero et QuickBooks."
+    "eventNoProfit": "Un tiret signifie que certains plats vendus à cet événement n’ont pas de coût."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} commande sans taux de TVA n’est pas incluse.} other {{count} commandes sans taux de TVA ne sont pas incluses.}}"
   },
   "accounting": {
-    "title": "Télécharger pour votre logiciel de comptabilité",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Pour votre comptable",
-    "line": "Une facture par jour, au format d’import propre à chaque logiciel. Utilisateurs de FreeAgent : donnez le dernier fichier à votre comptable.",
-    "qbHidden": "QuickBooks ne peut pas importer de factures lorsque la taxe sur les ventes est configurée. Utilisez le fichier pour votre comptable, ou connectez QuickBooks dans Paramètres.",
-    "rangeFrom": "Du",
-    "rangeTo": "Au",
+    "qbHidden": "QuickBooks ne peut pas importer de factures lorsque la taxe sur les ventes est configurée. Utilisez le récapitulatif journalier, ou connectez QuickBooks dans Paramètres.",
     "help": {
       "xero": "Dans Xero, allez dans Sales › Invoices › Import. Les avoirs sont dans le même fichier.",
-      "quickbooks": "Dans QuickBooks, allez dans Nouveau › Importer des données › Factures. Le fichier ne contient que les factures journalières : saisissez les remboursements et les modifications à la main à partir du fichier pour votre comptable.",
+      "quickbooks": "Dans QuickBooks, allez dans Nouveau › Importer des données › Factures. Le fichier ne contient que les factures journalières : saisissez les remboursements et les modifications à la main à partir du récapitulatif journalier.",
       "sage": "Dans Sage, créez d’abord un client nommé « HatchGrab daily sales » avec la référence HATCHGRAB. Importez ensuite le fichier dans Ventes › Saisies rapides."
     },
     "downloaded": "{n, plural, one {# jour téléchargé} other {# jours téléchargés}}",
@@ -209,7 +194,7 @@
       "noDays": "Aucune journée de vente terminée sur ces dates pour l’instant.",
       "tooLong": "Choisissez une période d’un an maximum.",
       "qbTooMany": "QuickBooks importe 100 jours maximum à la fois. Choisissez une période plus courte.",
-      "sageRate": "Sage ne peut pas importer de ventes à {rate}. Utilisez le fichier pour votre comptable.",
+      "sageRate": "Sage ne peut pas importer de ventes à {rate}. Utilisez le récapitulatif journalier.",
       "failed": "Impossible de créer le fichier. Réessayez."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Pages des rapports",
     "sales": "Ventes",
-    "forecasts": "Prévisions",
-    "accounting": "Comptabilité"
+    "forecasts": "Prévisions"
   },
   "forecasts": {
     "locked": "Disponible avec Pro et Illimité",
@@ -306,9 +290,6 @@
     "accNote": "Les marchés fermés plus tôt ou dont les commandes ont été arrêtées sont écartés automatiquement. Basé uniquement sur les commandes prises dans HatchGrab."
   },
   "accountingTab": {
-    "sending": "✓ Envoi vers {program} · {organisation}",
-    "asDrafts": "En brouillon",
-    "eachMorning": "Chaque matin, les ventes de la veille partent sous forme d’un récapitulatif journalier.",
     "settings": "Paramètres ›",
     "notConnected": "Connectez Xero ou QuickBooks pour envoyer vos ventes automatiquement.",
     "summariesTitle": "Récapitulatifs journaliers",
@@ -320,7 +301,6 @@
     "refund": "+ remboursement −{amount}",
     "details": "Détails",
     "download": "⬇ Télécharger",
-    "loadError": "Impossible de charger ceci. Réessayez plus tard.",
     "status": {
       "sent": "Envoyé",
       "draft": "Envoyé en brouillon",

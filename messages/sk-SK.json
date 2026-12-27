@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Obdobie",
       "event": "📍 Akcia",
       "filterBy": "Filtrovať podľa",
-      "show": "Zobraziť",
       "range": "<from></from><sep>do</sep><until></until>",
       "selectEvent": "Vyberte akciu…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Za toto obdobie sa nenašli žiadne objednávky.",
       "selectEvent": "Vyberte akciu vyššie a zobrazia sa jej štatistiky."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} objednávka} few {{count} objednávky} other {{count} objednávok}} · {total}"
-    },
     "revenue": {
       "title": "Rozpis tržieb",
       "deals": "Tržby z menu",
@@ -4603,9 +4599,6 @@
       "tips": "Prepitné",
       "serviceFees": "Servisné poplatky",
       "cardFees": "Poplatky za karty"
-    },
-    "itemsSold": {
-      "title": "Predané položky"
     },
     "dealsCard": {
       "title": "Menu"
@@ -4690,10 +4683,7 @@
       "byEvent": "Podľa akcií",
       "event": "Akcia",
       "sales": "Čisté tržby",
-      "eventNoProfit": "Pomlčka znamená, že nie všetky jedlá predané na akcii majú zadané náklady.",
-      "downloadOrders": "⬇ Objednávky pre účtovníka",
-      "downloadEvents": "⬇ Akcie pre účtovníka",
-      "downloadHelp": "Dva tabuľkové súbory: jeden riadok za každú objednávku a jeden riadok za každú akciu. Otvoríte ich v programoch Excel, Numbers, Xero a QuickBooks."
+      "eventNoProfit": "Pomlčka znamená, že nie všetky jedlá predané na akcii majú zadané náklady."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} objednávka bez sadzby DPH nie je zahrnutá.} few {{count} objednávky bez sadzby DPH nie sú zahrnuté.} other {{count} objednávok bez sadzby DPH nie je zahrnutých.}}"
     },
     "accounting": {
-      "title": "Stiahnuť pre účtovný program",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Pre vášho účtovníka",
-      "line": "Jedna faktúra za deň, v importnom formáte daného programu. Používatelia FreeAgent: posledný súbor odovzdajte účtovníkovi.",
-      "qbHidden": "QuickBooks nevie importovať faktúry, keď je nastavená daň z predaja. Použite súbor pre účtovníka alebo prepojte QuickBooks v Nastaveniach.",
-      "rangeFrom": "Od",
-      "rangeTo": "Do",
+      "qbHidden": "QuickBooks nevie importovať faktúry, keď je nastavená daň z predaja. Použite denný súhrn alebo prepojte QuickBooks v Nastaveniach.",
       "help": {
         "xero": "V Xero prejdite do Sales › Invoices › Import. Dobropisy sú v tom istom súbore.",
-        "quickbooks": "V QuickBooks prejdite do Nový › Importovať údaje › Faktúry. Súbor obsahuje len denné faktúry: vrátenia peňazí a zmeny zadajte ručne podľa súboru pre účtovníka.",
+        "quickbooks": "V QuickBooks prejdite do Nový › Importovať údaje › Faktúry. Súbor obsahuje len denné faktúry: vrátenia peňazí a zmeny zadajte ručne podľa denného súhrnu.",
         "sage": "V Sage najprv vytvorte zákazníka „HatchGrab daily sales“ s referenciou HATCHGRAB. Potom súbor importujte v Predaj › Rýchle záznamy."
       },
       "downloaded": "{n, plural, one {Stiahnutý # deň} few {Stiahnuté # dni} many {Stiahnutých # dňa} other {Stiahnutých # dní}}",
@@ -4780,7 +4765,7 @@
         "noDays": "V tomto období zatiaľ nie sú žiadne uzavreté predajné dni.",
         "tooLong": "Vyberte naraz najviac jeden rok.",
         "qbTooMany": "QuickBooks importuje naraz najviac 100 dní. Vyberte kratšie obdobie.",
-        "sageRate": "Sage nevie importovať predaj so sadzbou {rate}. Použite súbor pre účtovníka.",
+        "sageRate": "Sage nevie importovať predaj so sadzbou {rate}. Použite denný súhrn.",
         "failed": "Súbor sa nepodarilo vytvoriť. Skúste to znova."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Sekcie štatistík",
       "sales": "Predaj",
-      "forecasts": "Prognózy",
-      "accounting": "Účtovníctvo"
+      "forecasts": "Prognózy"
     },
     "forecasts": {
       "locked": "K dispozícii v plánoch Pro a Neobmedzený",
@@ -4877,9 +4861,6 @@
       "accNote": "Trhy, ktoré sa zatvorili skôr alebo zastavili objednávky, sa automaticky vynechávajú. Vychádza len z objednávok prijatých v HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Odosiela sa do {program} · {organisation}",
-      "asDrafts": "Ako koncepty",
-      "eachMorning": "Každé ráno sa včerajší predaj odošle ako jeden denný súhrn.",
       "settings": "Nastavenia ›",
       "notConnected": "Prepojte Xero alebo QuickBooks a predaj sa bude odosielať automaticky.",
       "summariesTitle": "Denné súhrny",
@@ -4891,7 +4872,6 @@
       "refund": "+ vrátenie −{amount}",
       "details": "Podrobnosti",
       "download": "⬇ Stiahnuť",
-      "loadError": "Nepodarilo sa načítať. Skúste to neskôr znova.",
       "status": {
         "sent": "Odoslané",
         "draft": "Odoslané ako koncept",

@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Aikaväli",
       "event": "📍 Tapahtuma",
       "filterBy": "Suodata",
-      "show": "Näytä",
       "range": "<from></from><sep>–</sep><until></until>",
       "selectEvent": "Valitse tapahtuma…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Tältä ajalta ei löytynyt tilauksia.",
       "selectEvent": "Valitse tapahtuma yltä nähdäksesi sen raportin."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} tilaus} other {{count} tilausta}} · {total}"
-    },
     "revenue": {
       "title": "Myynnin erittely",
       "deals": "Aterioiden myynti",
@@ -4603,9 +4599,6 @@
       "tips": "Juomarahat",
       "serviceFees": "Palvelumaksut",
       "cardFees": "Korttikulut"
-    },
-    "itemsSold": {
-      "title": "Myydyt tuotteet"
     },
     "dealsCard": {
       "title": "Ateriat"
@@ -4690,10 +4683,7 @@
       "byEvent": "Tapahtumittain",
       "event": "Tapahtuma",
       "sales": "Nettomyynti",
-      "eventNoProfit": "Viiva tarkoittaa, että kaikille siellä myydyille annoksille ei ole asetettu kustannusta.",
-      "downloadOrders": "⬇ Tilaukset kirjanpitäjällesi",
-      "downloadEvents": "⬇ Tapahtumat kirjanpitäjällesi",
-      "downloadHelp": "Kaksi taulukkotiedostoa: yksi rivi jokaisesta tilauksesta ja yksi rivi jokaisesta tapahtumasta. Ne aukeavat ohjelmissa Excel, Numbers, Xero ja QuickBooks."
+      "eventNoProfit": "Viiva tarkoittaa, että kaikille siellä myydyille annoksille ei ole asetettu kustannusta."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} tilaus ilman ALV-kantaa ei ole mukana.} other {{count} tilausta ilman ALV-kantaa ei ole mukana.}}"
     },
     "accounting": {
-      "title": "Lataa kirjanpito-ohjelmaasi varten",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Kirjanpitäjällesi",
-      "line": "Yksi lasku päivässä, ohjelman omassa tuontimuodossa. Käytätkö FreeAgentia? Anna kirjanpitäjällesi viimeinen tiedosto.",
-      "qbHidden": "QuickBooks ei voi tuoda laskuja, kun myyntivero on otettu käyttöön. Käytä kirjanpitäjän tiedostoa tai yhdistä QuickBooks kohdassa Asetukset.",
-      "rangeFrom": "Alkaen",
-      "rangeTo": "Päättyen",
+      "qbHidden": "QuickBooks ei voi tuoda laskuja, kun myyntivero on otettu käyttöön. Käytä päiväkoostetta tai yhdistä QuickBooks kohdassa Asetukset.",
       "help": {
         "xero": "Siirry Xerossa kohtaan Sales › Invoices › Import. Hyvityslaskut ovat samassa tiedostossa.",
-        "quickbooks": "Siirry QuickBooksissa kohtaan Uusi › Tuo tiedot › Laskut. Tiedostossa on vain päivittäiset laskut: kirjaa palautukset ja muutokset käsin kirjanpitäjän tiedoston perusteella.",
+        "quickbooks": "Siirry QuickBooksissa kohtaan Uusi › Tuo tiedot › Laskut. Tiedostossa on vain päivittäiset laskut: kirjaa palautukset ja muutokset käsin päiväkoosteen perusteella.",
         "sage": "Luo Sagessa ensin asiakas nimeltä ”HatchGrab daily sales”, viitteenä HATCHGRAB. Tuo sitten tiedosto kohdassa Myynti › Pikakirjaukset."
       },
       "downloaded": "{n, plural, one {Ladattu # päivä} other {Ladattu # päivää}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Näillä päivämäärillä ei ole vielä päättyneitä myyntipäiviä.",
         "tooLong": "Valitse enintään vuosi kerrallaan.",
         "qbTooMany": "QuickBooks tuo enintään 100 päivää kerrallaan. Valitse lyhyempi jakso.",
-        "sageRate": "Sage ei voi tuoda myyntiä verokannalla {rate}. Käytä kirjanpitäjän tiedostoa.",
+        "sageRate": "Sage ei voi tuoda myyntiä verokannalla {rate}. Käytä päiväkoostetta.",
         "failed": "Tiedoston luonti epäonnistui. Yritä uudelleen."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Raporttisivut",
       "sales": "Myynti",
-      "forecasts": "Ennusteet",
-      "accounting": "Kirjanpito"
+      "forecasts": "Ennusteet"
     },
     "forecasts": {
       "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
@@ -4877,9 +4861,6 @@
       "accNote": "Torit, jotka suljettiin aikaisin tai joilla tilaukset pysäytettiin, jätetään automaattisesti pois. Perustuu vain HatchGrabissa tehtyihin tilauksiin."
     },
     "accountingTab": {
-      "sending": "✓ Lähetetään: {program} · {organisation}",
-      "asDrafts": "Luonnoksina",
-      "eachMorning": "Joka aamu eilinen myynti lähtee yhtenä päiväkoosteena.",
       "settings": "Asetukset ›",
       "notConnected": "Yhdistä Xero tai QuickBooks, niin myyntisi lähtee automaattisesti.",
       "summariesTitle": "Päiväkoosteet",
@@ -4891,7 +4872,6 @@
       "refund": "+ hyvitys −{amount}",
       "details": "Tiedot",
       "download": "⬇ Lataa",
-      "loadError": "Lataus ei onnistunut. Yritä myöhemmin uudelleen.",
       "status": {
         "sent": "Lähetetty",
         "draft": "Lähetetty luonnoksena",

@@ -3,7 +3,6 @@
     "dateRange": "📅 期間",
     "event": "📍 出店",
     "filterBy": "絞り込み",
-    "show": "表示",
     "range": "<from></from><sep>〜</sep><until></until>",
     "selectEvent": "出店を選択…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "この期間の注文はありません。",
     "selectEvent": "レポートを表示するには、上で出店を選択してください。"
   },
-  "summary": {
-    "totals": "{n, plural, other {{count}件の注文}} · {total}"
-  },
   "revenue": {
     "title": "売上の内訳",
     "deals": "セットの売上",
@@ -32,9 +28,6 @@
     "tips": "チップ",
     "serviceFees": "サービス料",
     "cardFees": "カード手数料"
-  },
-  "itemsSold": {
-    "title": "販売した商品"
   },
   "dealsCard": {
     "title": "セット"
@@ -119,10 +112,7 @@
     "byEvent": "出店別",
     "event": "出店",
     "sales": "純売上",
-    "eventNoProfit": "「–」は、その出店で販売した商品の一部に原価が設定されていないことを表します。",
-    "downloadOrders": "⬇ 税理士向け：注文データ",
-    "downloadEvents": "⬇ 税理士向け：出店データ",
-    "downloadHelp": "表計算ファイル2つ：注文ごとに1行のファイルと、出店ごとに1行のファイルです。Excel、Numbers、Xero、QuickBooksで開けます。"
+    "eventNoProfit": "「–」は、その出店で販売した商品の一部に原価が設定されていないことを表します。"
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, other {消費税率のない注文{count}件は含まれていません。}}"
   },
   "accounting": {
-    "title": "会計ソフト用にダウンロード",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ 税理士向け",
-    "line": "1日につき請求書1件、各ソフトのインポート形式で作成します。FreeAgentをお使いの場合は、最後のファイルを税理士にお渡しください。",
-    "qbHidden": "QuickBooksでは、売上税を設定していると請求書をインポートできません。税理士向けのファイルを使うか、設定でQuickBooksを接続してください。",
-    "rangeFrom": "開始日",
-    "rangeTo": "終了日",
+    "qbHidden": "QuickBooksでは、売上税を設定していると請求書をインポートできません。日次まとめを使うか、設定でQuickBooksを接続してください。",
     "help": {
       "xero": "Xeroで Sales › Invoices › Import を開きます。クレジットノートも同じファイルに含まれています。",
-      "quickbooks": "QuickBooksで 新規 › データのインポート › 請求書 を開きます。このファイルには日ごとの請求書のみが含まれます。返金や修正は、税理士向けのファイルを見ながら手入力してください。",
+      "quickbooks": "QuickBooksで 新規 › データのインポート › 請求書 を開きます。このファイルには日ごとの請求書のみが含まれます。返金や修正は、日次まとめを見ながら手入力してください。",
       "sage": "Sageで、まず「HatchGrab daily sales」という名前の顧客を参照コードHATCHGRABで作成します。次に、販売 › クイック入力 でファイルをインポートします。"
     },
     "downloaded": "{n, plural, other {#日分をダウンロードしました}}",
@@ -209,7 +194,7 @@
       "noDays": "この期間に終了した営業日はまだありません。",
       "tooLong": "一度に選べる期間は1年以内です。",
       "qbTooMany": "QuickBooksで一度にインポートできるのは100日分までです。期間を短くしてください。",
-      "sageRate": "Sageでは税率{rate}の売上をインポートできません。税理士向けのファイルをお使いください。",
+      "sageRate": "Sageでは税率{rate}の売上をインポートできません。日次まとめをお使いください。",
       "failed": "ファイルを作成できませんでした。もう一度お試しください。"
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "レポートのページ",
     "sales": "売上",
-    "forecasts": "予測",
-    "accounting": "会計"
+    "forecasts": "予測"
   },
   "forecasts": {
     "locked": "Proと無制限プランでご利用いただけます",
@@ -306,9 +290,6 @@
     "accNote": "早めに終了した出店や、注文受付を停止した出店は自動的に除外されます。HatchGrabで受けた注文のみに基づいています。"
   },
   "accountingTab": {
-    "sending": "✓ {program}に送信中 · {organisation}",
-    "asDrafts": "下書きとして",
-    "eachMorning": "毎朝、前日の売上を1日分のまとめとして送信します。",
     "settings": "設定 ›",
     "notConnected": "XeroまたはQuickBooksと接続すると、売上を自動で送信できます。",
     "summariesTitle": "日次まとめ",
@@ -320,7 +301,6 @@
     "refund": "+ 返金 −{amount}",
     "details": "詳細",
     "download": "⬇ ダウンロード",
-    "loadError": "読み込めませんでした。しばらくしてからもう一度お試しください。",
     "status": {
       "sent": "送信済み",
       "draft": "下書きとして送信済み",

@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Tarix aralığı",
       "event": "📍 Tədbir",
       "filterBy": "Süzgəc",
-      "show": "Göstər",
       "range": "<from></from><sep>—</sep><until></until>",
       "selectEvent": "Tədbir seçin…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Bu dövr üçün sifariş tapılmadı.",
       "selectEvent": "Hesabatına baxmaq üçün yuxarıda tədbir seçin."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} sifariş} other {{count} sifariş}} · {total}"
-    },
     "revenue": {
       "title": "Gəlirin bölgüsü",
       "deals": "Kombo gəliri",
@@ -4603,9 +4599,6 @@
       "tips": "Çaypulu",
       "serviceFees": "Xidmət haqları",
       "cardFees": "Kart haqları"
-    },
-    "itemsSold": {
-      "title": "Satılan məhsullar"
     },
     "dealsCard": {
       "title": "Kombo menyular"
@@ -4690,10 +4683,7 @@
       "byEvent": "Tədbirlər üzrə",
       "event": "Tədbir",
       "sales": "Xalis satış",
-      "eventNoProfit": "Tire o deməkdir ki, orada satılan yeməklərin hamısının maya dəyəri yoxdur.",
-      "downloadOrders": "⬇ Mühasib üçün sifarişlər",
-      "downloadEvents": "⬇ Mühasib üçün tədbirlər",
-      "downloadHelp": "İki cədvəl faylı: hər sifariş üçün bir sətir və hər tədbir üçün bir sətir. Onlar Excel, Numbers, Xero və QuickBooks-da açılır."
+      "eventNoProfit": "Tire o deməkdir ki, orada satılan yeməklərin hamısının maya dəyəri yoxdur."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {ƏDV dərəcəsi olmayan {count} sifariş daxil edilməyib.} other {ƏDV dərəcəsi olmayan {count} sifariş daxil edilməyib.}}"
     },
     "accounting": {
-      "title": "Mühasibat proqramınız üçün yükləyin",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Mühasibiniz üçün",
-      "line": "Gündə bir faktura, həmin proqramın öz idxal formatında. FreeAgent istifadə edirsiniz? Mühasibinizə sonuncu faylı verin.",
-      "qbHidden": "Satış vergisi qurulubsa, QuickBooks fakturaları idxal edə bilmir. Mühasib üçün olan fayldan istifadə edin və ya QuickBooks-u Ayarlarda qoşun.",
-      "rangeFrom": "Başlanğıc",
-      "rangeTo": "Son",
+      "qbHidden": "Satış vergisi qurulubsa, QuickBooks fakturaları idxal edə bilmir. Gündəlik xülasədən istifadə edin və ya QuickBooks-u Ayarlarda qoşun.",
       "help": {
         "xero": "Xero-da Sales › Invoices › Import bölməsinə keçin. Kredit notaları da eyni fayldadır.",
-        "quickbooks": "QuickBooks-da Yeni › Məlumatların idxalı › Fakturalar bölməsinə keçin. Faylda yalnız gündəlik fakturalar var: geri qaytarmaları və dəyişiklikləri mühasib üçün olan fayldan əl ilə daxil edin.",
+        "quickbooks": "QuickBooks-da Yeni › Məlumatların idxalı › Fakturalar bölməsinə keçin. Faylda yalnız gündəlik fakturalar var: geri qaytarmaları və dəyişiklikləri gündəlik xülasədən əl ilə daxil edin.",
         "sage": "Sage-də əvvəlcə “HatchGrab daily sales” adlı müştəri yaradın və ona HATCHGRAB istinadını verin. Sonra faylı Satışlar › Sürətli qeydlər bölməsində idxal edin."
       },
       "downloaded": "{n, plural, one {# gün yükləndi} other {# gün yükləndi}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Bu tarixlərdə hələ başa çatmış iş günü yoxdur.",
         "tooLong": "Bir dəfəyə ən çoxu bir illik dövr seçin.",
         "qbTooMany": "QuickBooks bir dəfəyə 100 günə qədər idxal edir. Daha qısa dövr seçin.",
-        "sageRate": "Sage {rate} dərəcəli satışları idxal edə bilmir. Mühasib üçün olan fayldan istifadə edin.",
+        "sageRate": "Sage {rate} dərəcəli satışları idxal edə bilmir. Gündəlik xülasədən istifadə edin.",
         "failed": "Fayl yaradıla bilmədi. Yenidən cəhd edin."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Hesabat səhifələri",
       "sales": "Satış",
-      "forecasts": "Proqnozlar",
-      "accounting": "Mühasibat"
+      "forecasts": "Proqnozlar"
     },
     "forecasts": {
       "locked": "Pro və Limitsiz planlarında mövcuddur",
@@ -4877,9 +4861,6 @@
       "accNote": "Tez bağlanan və ya sifarişləri tez dayandıran bazarlar avtomatik çıxarılır. Yalnız HatchGrab-da qəbul edilən sifarişlərə əsaslanır."
     },
     "accountingTab": {
-      "sending": "✓ {program} sisteminə göndərilir · {organisation}",
-      "asDrafts": "Qaralama kimi",
-      "eachMorning": "Hər səhər dünənki satışlar bir gündəlik xülasə kimi göndərilir.",
       "settings": "Ayarlar ›",
       "notConnected": "Satışlarınızı avtomatik göndərmək üçün Xero və ya QuickBooks qoşun.",
       "summariesTitle": "Gündəlik xülasələr",
@@ -4891,7 +4872,6 @@
       "refund": "+ geri qaytarma −{amount}",
       "details": "Ətraflı",
       "download": "⬇ Yüklə",
-      "loadError": "Yükləmək alınmadı. Bir az sonra yenidən cəhd edin.",
       "status": {
         "sent": "Göndərildi",
         "draft": "Qaralama kimi göndərildi",

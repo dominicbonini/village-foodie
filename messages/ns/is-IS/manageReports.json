@@ -3,7 +3,6 @@
     "dateRange": "📅 Tímabil",
     "event": "📍 Viðburður",
     "filterBy": "Sía eftir",
-    "show": "Sýna",
     "range": "<from></from><sep>til</sep><until></until>",
     "selectEvent": "Veldu viðburð…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "Engar pantanir fundust á þessu tímabili.",
     "selectEvent": "Veldu viðburð hér fyrir ofan til að skoða skýrslu hans."
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} pöntun} other {{count} pantanir}} · {total}"
-  },
   "revenue": {
     "title": "Sundurliðun tekna",
     "deals": "Tekjur af tilboðum",
@@ -32,9 +28,6 @@
     "tips": "Þjórfé",
     "serviceFees": "Þjónustugjöld",
     "cardFees": "Kortagjöld"
-  },
-  "itemsSold": {
-    "title": "Seldar vörur"
   },
   "dealsCard": {
     "title": "Tilboð"
@@ -119,10 +112,7 @@
     "byEvent": "Eftir viðburðum",
     "event": "Viðburður",
     "sales": "Nettósala",
-    "eventNoProfit": "Strik þýðir að ekki eru allir réttir sem seldust þar með kostnað.",
-    "downloadOrders": "⬇ Pantanir fyrir bókarann",
-    "downloadEvents": "⬇ Viðburðir fyrir bókarann",
-    "downloadHelp": "Tvær töflureiknisskrár: ein lína fyrir hverja pöntun og ein lína fyrir hvern viðburð. Þær opnast í Excel, Numbers, Xero og QuickBooks."
+    "eventNoProfit": "Strik þýðir að ekki eru allir réttir sem seldust þar með kostnað."
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {{count} pöntun án VSK-hlutfalls er ekki með.} other {{count} pantanir án VSK-hlutfalls eru ekki með.}}"
   },
   "accounting": {
-    "title": "Sækja fyrir bókhaldskerfið þitt",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ Fyrir bókarann þinn",
-    "line": "Einn reikningur á dag, á innflutningssniði viðkomandi kerfis. Notar þú FreeAgent? Láttu bókarann fá síðustu skrána.",
-    "qbHidden": "QuickBooks getur ekki flutt inn reikninga þegar söluskattur er uppsettur. Notaðu skrána fyrir bókarann eða tengdu QuickBooks undir Stillingar.",
-    "rangeFrom": "Frá",
-    "rangeTo": "Til",
+    "qbHidden": "QuickBooks getur ekki flutt inn reikninga þegar söluskattur er uppsettur. Notaðu daglegu samantektina eða tengdu QuickBooks undir Stillingar.",
     "help": {
       "xero": "Í Xero ferðu í Sales › Invoices › Import. Kreditreikningar eru í sömu skrá.",
-      "quickbooks": "Í QuickBooks ferðu í Nýtt › Flytja inn gögn › Reikningar. Skráin inniheldur aðeins daglega reikninga: skráðu endurgreiðslur og breytingar handvirkt eftir skránni fyrir bókarann.",
+      "quickbooks": "Í QuickBooks ferðu í Nýtt › Flytja inn gögn › Reikningar. Skráin inniheldur aðeins daglega reikninga: skráðu endurgreiðslur og breytingar handvirkt eftir daglegu samantektinni.",
       "sage": "Í Sage stofnar þú fyrst viðskiptavin sem heitir „HatchGrab daily sales“ með tilvísuninni HATCHGRAB. Flyttu síðan skrána inn undir Sala › Flýtifærslur."
     },
     "downloaded": "{n, plural, one {# dagur sóttur} other {# dagar sóttir}}",
@@ -209,7 +194,7 @@
       "noDays": "Engir lokaðir söludagar á þessu tímabili enn.",
       "tooLong": "Veldu eitt ár eða minna í einu.",
       "qbTooMany": "QuickBooks flytur inn að hámarki 100 daga í einu. Veldu styttra tímabil.",
-      "sageRate": "Sage getur ekki flutt inn sölu með {rate}. Notaðu skrána fyrir bókarann.",
+      "sageRate": "Sage getur ekki flutt inn sölu með {rate}. Notaðu daglegu samantektina.",
       "failed": "Ekki tókst að búa til skrána. Reyndu aftur."
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "Skýrslusíður",
     "sales": "Sala",
-    "forecasts": "Spár",
-    "accounting": "Bókhald"
+    "forecasts": "Spár"
   },
   "forecasts": {
     "locked": "Í boði í Pro og Ótakmarkað",
@@ -306,9 +290,6 @@
     "accNote": "Markaðir sem lokuðu snemma eða stöðvuðu pantanir eru sjálfkrafa ekki taldir með. Byggt eingöngu á pöntunum sem teknar voru í HatchGrab."
   },
   "accountingTab": {
-    "sending": "✓ Sendum í {program} · {organisation}",
-    "asDrafts": "Sem drög",
-    "eachMorning": "Á hverjum morgni fer sala gærdagsins sem ein dagleg samantekt.",
     "settings": "Stillingar ›",
     "notConnected": "Tengdu Xero eða QuickBooks til að senda söluna sjálfkrafa.",
     "summariesTitle": "Daglegar samantektir",
@@ -320,7 +301,6 @@
     "refund": "+ endurgreiðsla −{amount}",
     "details": "Nánar",
     "download": "⬇ Sækja",
-    "loadError": "Ekki tókst að hlaða þessu. Reyndu aftur síðar.",
     "status": {
       "sent": "Sent",
       "draft": "Sent sem drög",

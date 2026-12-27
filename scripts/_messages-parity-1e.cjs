@@ -594,7 +594,13 @@ module.exports = function area({ t, head }) {
     const isStageA = k => { const c = stageAChange(k); return !!c && c.before === diff[k].before && c.after === diff[k].after }
     // ⚠️ RE-PINNED (ireland-1, 20 October 2026): ireland-1's two tradeArea rewordings (W.isIE1 — exact before / after) are
     // not Phase 1e's; both must show exactly as recorded.
-    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
+    // ⚠️ RE-PINNED (reports-sales-1 Q2, 27 December 2026, docs/reports-sales-1-report.md): the 16 manageReports keys the Reports › Sales
+    // rebuild left unused were removed from every language file (scripts/_reports-sales-1-keys.cjs REMOVED); one eb7ed44 had (filter.show,
+    // itemsSold.title, summary.totals) is named by that list while it is absent from messages/en-GB.json.
+    const RS1_REMOVED = require('./_reports-sales-1-keys.cjs').REMOVED
+    const gbNowRs1 = Object.fromEntries(W.LP2.leaves(W.LP2.readJson(path.join(REPO, 'messages/en-GB.json'))))
+    const isRS1Removed = k => RS1_REMOVED.includes(k) && !(k in gbNowRs1)
+    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && !isRS1Removed(k) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
     const ie1 = Object.keys(W.IE1_REWORDED)
     t(`ireland-1's tradeArea rewordings differ exactly as recorded (${ie1.length})`, ie1.every(k => W.isIE1(diff[k])), ie1.filter(k => !W.isIE1(diff[k])).join(', '))
     // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): a named key a plan stage REMOVED (W.LP2.stageA().removed — Stage B

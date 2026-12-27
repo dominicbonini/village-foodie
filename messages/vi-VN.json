@@ -4228,7 +4228,6 @@
       "dateRange": "📅 Khoảng ngày",
       "event": "📍 Sự kiện",
       "filterBy": "Lọc theo",
-      "show": "Hiện",
       "range": "<from></from><sep>đến</sep><until></until>",
       "selectEvent": "Chọn một sự kiện…",
       "eventOption": "{venue} · {date}",
@@ -4243,9 +4242,6 @@
       "noOrders": "Không có đơn hàng nào trong khoảng thời gian này.",
       "selectEvent": "Chọn một sự kiện ở trên để xem báo cáo."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} đơn} other {{count} đơn}} · {total}"
-    },
     "revenue": {
       "title": "Chi tiết doanh thu",
       "deals": "Doanh thu ưu đãi",
@@ -4257,9 +4253,6 @@
       "tips": "Tiền tip",
       "serviceFees": "Phí dịch vụ",
       "cardFees": "Phí thẻ"
-    },
-    "itemsSold": {
-      "title": "Món đã bán"
     },
     "dealsCard": {
       "title": "Ưu đãi"
@@ -4344,10 +4337,7 @@
       "byEvent": "Theo sự kiện",
       "event": "Sự kiện",
       "sales": "Doanh thu thuần",
-      "eventNoProfit": "Dấu gạch ngang nghĩa là không phải món nào bán ở đó cũng có giá vốn.",
-      "downloadOrders": "⬇ Đơn hàng cho kế toán",
-      "downloadEvents": "⬇ Sự kiện cho kế toán",
-      "downloadHelp": "Hai file bảng tính: mỗi đơn một dòng và mỗi sự kiện một dòng. Mở được bằng Excel, Numbers, Xero và QuickBooks."
+      "eventNoProfit": "Dấu gạch ngang nghĩa là không phải món nào bán ở đó cũng có giá vốn."
     },
     "accountsCsv": {
       "header": {

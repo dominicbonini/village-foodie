@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Zeitraum",
       "event": "📍 Event",
       "filterBy": "Filtern nach",
-      "show": "Anzeigen",
       "range": "<from></from><sep>bis</sep><until></until>",
       "selectEvent": "Event auswählen…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Für diesen Zeitraum wurden keine Bestellungen gefunden.",
       "selectEvent": "Wählen Sie oben ein Event aus, um seinen Bericht zu sehen."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} Bestellung} other {{count} Bestellungen}} · {total}"
-    },
     "revenue": {
       "title": "Umsatzaufschlüsselung",
       "deals": "Umsatz aus Menüs",
@@ -4603,9 +4599,6 @@
       "tips": "Trinkgeld",
       "serviceFees": "Servicegebühren",
       "cardFees": "Kartengebühren"
-    },
-    "itemsSold": {
-      "title": "Verkaufte Artikel"
     },
     "dealsCard": {
       "title": "Menüs"
@@ -4690,10 +4683,7 @@
       "byEvent": "Nach Event",
       "event": "Event",
       "sales": "Nettoumsatz",
-      "eventNoProfit": "Ein Strich bedeutet, dass nicht für jedes dort verkaufte Gericht Kosten hinterlegt sind.",
-      "downloadOrders": "⬇ Bestellungen für Ihre Buchhaltung",
-      "downloadEvents": "⬇ Events für Ihre Buchhaltung",
-      "downloadHelp": "Zwei Tabellendateien: eine Zeile pro Bestellung und eine Zeile pro Event. Sie lassen sich in Excel, Numbers, Xero und QuickBooks öffnen."
+      "eventNoProfit": "Ein Strich bedeutet, dass nicht für jedes dort verkaufte Gericht Kosten hinterlegt sind."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} Bestellung ohne MwSt.-Satz ist nicht enthalten.} other {{count} Bestellungen ohne MwSt.-Satz sind nicht enthalten.}}"
     },
     "accounting": {
-      "title": "Download für Ihre Buchhaltungssoftware",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Für Ihre Steuerberatung",
-      "line": "Eine Rechnung pro Tag, im Importformat des jeweiligen Programms. FreeAgent-Nutzer: Geben Sie Ihrer Steuerberatung die letzte Datei.",
-      "qbHidden": "QuickBooks kann keine Rechnungen importieren, wenn die Umsatzsteuer eingerichtet ist. Nutzen Sie die Datei für Ihre Steuerberatung oder verbinden Sie QuickBooks in den Einstellungen.",
-      "rangeFrom": "Von",
-      "rangeTo": "Bis",
+      "qbHidden": "QuickBooks kann keine Rechnungen importieren, wenn die Umsatzsteuer eingerichtet ist. Nutzen Sie die Tageszusammenfassung oder verbinden Sie QuickBooks in den Einstellungen.",
       "help": {
         "xero": "Gehen Sie in Xero zu Sales › Invoices › Import. Gutschriften sind in derselben Datei.",
-        "quickbooks": "Gehen Sie in QuickBooks zu Neu › Daten importieren › Rechnungen. Die Datei enthält nur Tagesrechnungen: Tragen Sie Erstattungen und Änderungen anhand der Datei für Ihre Steuerberatung von Hand ein.",
+        "quickbooks": "Gehen Sie in QuickBooks zu Neu › Daten importieren › Rechnungen. Die Datei enthält nur Tagesrechnungen: Tragen Sie Erstattungen und Änderungen anhand der Tageszusammenfassung von Hand ein.",
         "sage": "Legen Sie in Sage zuerst einen Kunden „HatchGrab daily sales“ mit der Referenz HATCHGRAB an. Importieren Sie die Datei dann unter Verkauf › Schnellerfassung."
       },
       "downloaded": "{n, plural, one {# Tag heruntergeladen} other {# Tage heruntergeladen}}",
@@ -4780,7 +4765,7 @@
         "noDays": "In diesem Zeitraum gibt es noch keine abgeschlossenen Verkaufstage.",
         "tooLong": "Wählen Sie höchstens ein Jahr auf einmal.",
         "qbTooMany": "QuickBooks importiert bis zu 100 Tage auf einmal. Wählen Sie einen kürzeren Zeitraum.",
-        "sageRate": "Sage kann keine Umsätze zu {rate} importieren. Nutzen Sie die Datei für Ihre Steuerberatung.",
+        "sageRate": "Sage kann keine Umsätze zu {rate} importieren. Nutzen Sie die Tageszusammenfassung.",
         "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Berichtsseiten",
       "sales": "Umsatz",
-      "forecasts": "Prognosen",
-      "accounting": "Buchhaltung"
+      "forecasts": "Prognosen"
     },
     "forecasts": {
       "locked": "Verfügbar in Pro und Unlimited",
@@ -4877,9 +4861,6 @@
       "accNote": "Märkte, die früher geschlossen oder Bestellungen gestoppt haben, werden automatisch ausgelassen. Basiert nur auf Bestellungen in HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Wird an {program} · {organisation} gesendet",
-      "asDrafts": "Als Entwürfe",
-      "eachMorning": "Jeden Morgen gehen die Umsätze vom Vortag als eine Tageszusammenfassung raus.",
       "settings": "Einstellungen ›",
       "notConnected": "Verbinden Sie Xero oder QuickBooks, um Ihre Umsätze automatisch zu senden.",
       "summariesTitle": "Tageszusammenfassungen",
@@ -4891,7 +4872,6 @@
       "refund": "+ Erstattung −{amount}",
       "details": "Details",
       "download": "⬇ Herunterladen",
-      "loadError": "Konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
       "status": {
         "sent": "Gesendet",
         "draft": "Als Entwurf gesendet",

@@ -315,11 +315,14 @@ function memDb(seed) {
   // ══ 10 ══
   head('10 · translations: every new string in en-GB and the 54 used bases (and the regional overrides)')
   {
-    const en = JSON.parse(read('docs/reports-layout-1/strings-en.json'))
+    // RE-PINNED (reports-sales-1 Q2, 27 December 2026): the list as it stands now — sections.accounting and accountingTab.sending / asDrafts /
+    // eachMorning / loadError were removed from every language file (scripts/_reports-sales-1-keys.cjs)
+    const RS1 = require('./_reports-sales-1-keys.cjs')
+    const en = RS1.current(JSON.parse(read('docs/reports-layout-1/strings-en.json')))
     en['manageReports.sections.sales'] = 'Sales'   // RE-PINNED (reports-sales-1): the pill is "Sales" now (was "Sales & profit")
     const get = (o, k) => k.split('.').reduce((x, p) => (x == null ? undefined : x[p]), o)
     const enGB = JSON.parse(read('messages/en-GB.json'))
-    t('the brief\'s English, exactly', Object.entries({
+    t('RE-PINNED (reports-sales-1 Q2): the brief\'s English, exactly (the keys removed since are absent from en-GB)', Object.entries(RS1.current({
       'manageReports.sections.sales': 'Sales', 'manageReports.sections.forecasts': 'Forecasts', 'manageReports.sections.accounting': 'Accounting',
       'manageReports.forecasts.locked': 'Available on Pro and Unlimited', 'manageReports.forecasts.prep': 'Prep', 'manageReports.forecasts.fullList': 'Full list ›',
       'manageReports.forecasts.weekTotal': 'This week: about {low}–{high} orders', 'manageReports.forecasts.weekCsv': '⬇ Prep list for the week',
@@ -332,7 +335,7 @@ function memDb(seed) {
       'manageReports.accountingTab.status.paused': 'Paused — pick an account again', 'manageReports.accountingTab.status.nothing': 'Nothing to send',
       'manageReports.accountingTab.status.waiting': 'Waiting — close {event} to finish this day', 'manageReports.accountingTab.status.notTrading': 'Not trading',
       'manageSettings.accounting.seeSent': "See what's been sent ›", 'manageSettings.accounting.waiting': '{day} is waiting for {event} to be closed.',
-    }).every(([k, v]) => get(enGB, k) === v && en[k] === v))
+    })).every(([k, v]) => get(enGB, k) === v && en[k] === v) && RS1.REMOVED.every(k => get(enGB, k) === undefined))
     t('en-GB carries every new key', Object.keys(en).every(k => get(enGB, k) === en[k]))
     const bases = ['am-ET', 'ar-AE', 'az-AZ', 'bg-BG', 'bn-BD', 'bs-BA', 'ca-AD', 'cs-CZ', 'da-DK', 'de-DE', 'el-GR', 'es-ES', 'et-EE', 'fi-FI', 'fr-FR', 'he-IL', 'hr-HR', 'hu-HU', 'hy-AM', 'id-ID', 'is-IS', 'it-IT', 'ja-JP', 'ka-GE', 'kk-KZ', 'km-KH', 'ko-KR', 'lo-LA',
       'lt-LT', 'lv-LV', 'mk-MK', 'mn-MN', 'ms-MY', 'nb-NO', 'ne-NP', 'nl-NL', 'pl-PL', 'pt-BR', 'pt-PT', 'ro-RO', 'ru-KZ', 'si-LK', 'sk-SK', 'sl-SI', 'sq-AL', 'sr-RS', 'sv-SE', 'sw-TZ', 'th-TH', 'tr-TR', 'uk-UA', 'uz-UZ', 'zh-HK', 'zh-TW']

@@ -195,6 +195,27 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
     const engCopies = Object.keys(msgs).filter(l => l.startsWith('en-') && l !== 'en-GB').filter(l => KEYS.some(k => get(msgs[l], k) !== undefined))
     t('no English regional file copies the new words (they inherit en-GB)', !engCopies.length, engCopies)
     t('es-MX: its old "Ventas y ganancia" override is gone (inherits "Ventas"); its accountant word kept ("contador")', get(msgs['es-MX'], 'manageReports.sections.sales') === undefined && /contador/.test(get(msgs['es-MX'], 'manageReports.sales.downloadHelp')))
+    // ── reports-sales-1 Q1 / Q2 (27 December 2026, Dominic: "Q1 A … Q2 A") ──
+    const RS1 = require('./_reports-sales-1-keys.cjs')
+    const old = JSON.parse(execFileSync('git', ['show', '32a043fb:messages/en-GB.json'], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 }))
+    t('Q1: en-GB — qbHidden, help.quickbooks and err.sageRate say "daily summary" (was "the file for your accountant")', Object.entries(RS1.CHANGED).every(([k, v]) => get(en, k) === v && /the file for your accountant/.test(get(old, k))))
+    const q1 = []
+    for (const l of bases) {
+      const oldL = JSON.parse(execFileSync('git', ['show', `32a043fb:messages/${l}.json`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 }))
+      for (const k of Object.keys(RS1.CHANGED)) {
+        const v = get(msgs[l], k), p = s => (String(s).match(/\{\w+\}/g) || []).sort().join()
+        if (typeof v !== 'string' || !v || v === get(en, k) || v === get(oldL, k) || p(v) !== p(get(en, k))) q1.push(`${l} ${k}`)
+      }
+    }
+    t('Q1: all 54 bases reworded (translated, changed since 32a043fb, placeholders kept)', !q1.length, q1.slice(0, 10))
+    t('Q1: es-AR / es-PY / es-UY keep voseo ("Usá el resumen diario"); es-MX keeps only "captura … resumen diario" (its other two now equal es-ES)', ['es-AR', 'es-PY', 'es-UY'].every(l => /^Usá el resumen diario/.test(get(JSON.parse(read(`messages/${l}.json`)), 'manageReports.accounting.err.sageRate').split('. ')[1]))
+      && get(msgs['es-MX'], 'manageReports.accounting.qbHidden') === undefined && get(msgs['es-MX'], 'manageReports.accounting.err.sageRate') === undefined && /captura .* resumen diario/.test(get(msgs['es-MX'], 'manageReports.accounting.help.quickbooks')))
+    const all = fs.readdirSync(path.join(REPO, 'messages')).filter(f => f.endsWith('.json'))
+    const left = all.flatMap(f => { const m = JSON.parse(read(`messages/${f}`)); return RS1.REMOVED.filter(k => get(m, k) !== undefined).map(k => `${f} ${k}`) })
+    t(`Q2: the ${RS1.REMOVED.length} unused manageReports keys are gone from all ${all.length} language files`, !left.length && RS1.REMOVED.length === 16, left.slice(0, 10))
+    const code = execFileSync('git', ['ls-files', 'app', 'components', 'lib'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(f => /\.(ts|tsx)$/.test(f)).map(f => read(f)).join('\n')
+    const used = RS1.REMOVED.map(k => k.replace('manageReports.', '')).filter(k => new RegExp(`['"\`]${k.replace(/\./g, '\\.')}['"\`]`).test(code) && !['accounting.title', 'sections.accounting'].includes(k))
+    t('Q2: no code asks for them (accounting.title / sections.accounting still exist in manageSettings, a different namespace)', !used.length, used)
     t('the per-namespace catalogue is in step (split-messages --check)', (() => { try { execFileSync('node', ['scripts/split-messages.cjs', '--check'], { cwd: REPO, stdio: 'pipe' }); return true } catch { return false } })())
   }
 

@@ -4228,7 +4228,6 @@
       "dateRange": "📅 تاریخوں کی حد",
       "event": "📍 ایونٹ",
       "filterBy": "فلٹر کریں",
-      "show": "دکھائیں",
       "range": "<from></from><sep>تا</sep><until></until>",
       "selectEvent": "ایونٹ منتخب کریں…",
       "eventOption": "{venue} · {date}",
@@ -4243,9 +4242,6 @@
       "noOrders": "اس مدت میں کوئی آرڈر نہیں ملا۔",
       "selectEvent": "رپورٹ دیکھنے کے لیے اوپر سے کوئی ایونٹ منتخب کریں۔"
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} آرڈر} other {{count} آرڈرز}} · {total}"
-    },
     "revenue": {
       "title": "آمدنی کی تفصیل",
       "deals": "ڈیلز سے آمدنی",
@@ -4257,9 +4253,6 @@
       "tips": "ٹپس",
       "serviceFees": "سروس فیس",
       "cardFees": "کارڈ فیس"
-    },
-    "itemsSold": {
-      "title": "فروخت شدہ آئٹمز"
     },
     "dealsCard": {
       "title": "ڈیلز"
@@ -4344,10 +4337,7 @@
       "byEvent": "ایونٹ کے لحاظ سے",
       "event": "ایونٹ",
       "sales": "خالص فروخت",
-      "eventNoProfit": "ڈیش (—) کا مطلب ہے کہ وہاں بکنے والی ہر ڈش کی لاگت درج نہیں۔",
-      "downloadOrders": "⬇ اکاؤنٹنٹ کے لیے آرڈرز",
-      "downloadEvents": "⬇ اکاؤنٹنٹ کے لیے ایونٹس",
-      "downloadHelp": "دو اسپریڈ شیٹ فائلیں: ایک میں ہر آرڈر کی ایک قطار، دوسری میں ہر ایونٹ کی ایک قطار۔ یہ Excel، Numbers، Xero اور QuickBooks میں کھلتی ہیں۔"
+      "eventNoProfit": "ڈیش (—) کا مطلب ہے کہ وہاں بکنے والی ہر ڈش کی لاگت درج نہیں۔"
     },
     "accountsCsv": {
       "header": {

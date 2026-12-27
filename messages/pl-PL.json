@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Zakres dat",
       "event": "📍 Wydarzenie",
       "filterBy": "Filtruj według",
-      "show": "Pokaż",
       "range": "<from></from><sep>do</sep><until></until>",
       "selectEvent": "Wybierz wydarzenie…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Brak zamówień w tym okresie.",
       "selectEvent": "Wybierz wydarzenie powyżej, aby zobaczyć jego raport."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} zamówienie} few {{count} zamówienia} many {{count} zamówień} other {{count} zamówienia}} · {total}"
-    },
     "revenue": {
       "title": "Podział przychodu",
       "deals": "Przychód z zestawów",
@@ -4603,9 +4599,6 @@
       "tips": "Napiwki",
       "serviceFees": "Opłaty serwisowe",
       "cardFees": "Opłaty za karty"
-    },
-    "itemsSold": {
-      "title": "Sprzedane pozycje"
     },
     "dealsCard": {
       "title": "Zestawy"
@@ -4690,10 +4683,7 @@
       "byEvent": "Według wydarzeń",
       "event": "Wydarzenie",
       "sales": "Sprzedaż netto",
-      "eventNoProfit": "Kreska oznacza, że nie wszystkie sprzedane tam dania mają podany koszt.",
-      "downloadOrders": "⬇ Zamówienia dla księgowości",
-      "downloadEvents": "⬇ Wydarzenia dla księgowości",
-      "downloadHelp": "Dwa pliki arkusza kalkulacyjnego: jeden wiersz na każde zamówienie i jeden wiersz na każde wydarzenie. Otworzysz je w programach Excel, Numbers, Xero i QuickBooks."
+      "eventNoProfit": "Kreska oznacza, że nie wszystkie sprzedane tam dania mają podany koszt."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} zamówienie bez stawki VAT nie jest uwzględnione.} few {{count} zamówienia bez stawki VAT nie są uwzględnione.} many {{count} zamówień bez stawki VAT nie jest uwzględnionych.} other {{count} zamówienia bez stawki VAT nie są uwzględnione.}}"
     },
     "accounting": {
-      "title": "Pobierz dla programu księgowego",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Dla księgowego",
-      "line": "Jedna faktura dziennie, w formacie importu danego programu. Korzystasz z FreeAgent? Przekaż księgowemu ostatni plik.",
-      "qbHidden": "QuickBooks nie importuje faktur, gdy skonfigurowany jest podatek od sprzedaży. Użyj pliku dla księgowego albo połącz QuickBooks w Ustawieniach.",
-      "rangeFrom": "Od",
-      "rangeTo": "Do",
+      "qbHidden": "QuickBooks nie importuje faktur, gdy skonfigurowany jest podatek od sprzedaży. Użyj dziennego podsumowania albo połącz QuickBooks w Ustawieniach.",
       "help": {
         "xero": "W Xero przejdź do Sales › Invoices › Import. Faktury korygujące są w tym samym pliku.",
-        "quickbooks": "W QuickBooks przejdź do Nowy › Importuj dane › Faktury. Plik zawiera tylko faktury dzienne: zwroty i zmiany wprowadź ręcznie na podstawie pliku dla księgowego.",
+        "quickbooks": "W QuickBooks przejdź do Nowy › Importuj dane › Faktury. Plik zawiera tylko faktury dzienne: zwroty i zmiany wprowadź ręcznie na podstawie dziennego podsumowania.",
         "sage": "W Sage najpierw utwórz klienta o nazwie „HatchGrab daily sales” z numerem referencyjnym HATCHGRAB. Następnie zaimportuj plik w Sprzedaż › Szybkie wpisy."
       },
       "downloaded": "{n, plural, one {Pobrano # dzień} few {Pobrano # dni} many {Pobrano # dni} other {Pobrano # dnia}}",
@@ -4780,7 +4765,7 @@
         "noDays": "W tym okresie nie ma jeszcze zakończonych dni sprzedaży.",
         "tooLong": "Wybierz naraz maksymalnie rok.",
         "qbTooMany": "QuickBooks importuje maksymalnie 100 dni naraz. Wybierz krótszy okres.",
-        "sageRate": "Sage nie importuje sprzedaży ze stawką {rate}. Użyj pliku dla księgowego.",
+        "sageRate": "Sage nie importuje sprzedaży ze stawką {rate}. Użyj dziennego podsumowania.",
         "failed": "Nie udało się utworzyć pliku. Spróbuj ponownie."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Strony raportów",
       "sales": "Sprzedaż",
-      "forecasts": "Prognozy",
-      "accounting": "Księgowość"
+      "forecasts": "Prognozy"
     },
     "forecasts": {
       "locked": "Dostępne w planach Pro i Bez limitu",
@@ -4877,9 +4861,6 @@
       "accNote": "Targi zamknięte wcześniej lub ze wstrzymanymi zamówieniami są pomijane automatycznie. Tylko na podstawie zamówień przyjętych w HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Wysyłanie do {program} · {organisation}",
-      "asDrafts": "Jako wersje robocze",
-      "eachMorning": "Każdego ranka wczorajsza sprzedaż trafia tam jako jedno dzienne podsumowanie.",
       "settings": "Ustawienia ›",
       "notConnected": "Połącz Xero lub QuickBooks, aby automatycznie wysyłać sprzedaż.",
       "summariesTitle": "Dzienne podsumowania",
@@ -4891,7 +4872,6 @@
       "refund": "+ zwrot −{amount}",
       "details": "Szczegóły",
       "download": "⬇ Pobierz",
-      "loadError": "Nie udało się tego wczytać. Spróbuj ponownie później.",
       "status": {
         "sent": "Wysłano",
         "draft": "Wysłano jako wersję roboczą",

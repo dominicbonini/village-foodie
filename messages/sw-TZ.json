@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Kipindi cha tarehe",
       "event": "📍 Tukio",
       "filterBy": "Chuja kwa",
-      "show": "Onyesha",
       "range": "<from></from><sep>hadi</sep><until></until>",
       "selectEvent": "Chagua tukio…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Hakuna oda zilizopatikana kwa kipindi hiki.",
       "selectEvent": "Chagua tukio hapo juu ili kutazama ripoti yake."
     },
-    "summary": {
-      "totals": "{n, plural, one {oda {count}} other {oda {count}}} · {total}"
-    },
     "revenue": {
       "title": "Mchanganuo wa mapato",
       "deals": "Mapato ya ofa za mlo",
@@ -4603,9 +4599,6 @@
       "tips": "Bakshishi",
       "serviceFees": "Ada za huduma",
       "cardFees": "Ada za kadi"
-    },
-    "itemsSold": {
-      "title": "Bidhaa zilizouzwa"
     },
     "dealsCard": {
       "title": "Ofa za mlo"
@@ -4690,10 +4683,7 @@
       "byEvent": "Kwa tukio",
       "event": "Tukio",
       "sales": "Mauzo halisi",
-      "eventNoProfit": "Kistari kinamaanisha kwamba si kila chakula kilichouzwa hapo kina gharama.",
-      "downloadOrders": "⬇ Oda kwa ajili ya mhasibu wako",
-      "downloadEvents": "⬇ Matukio kwa ajili ya mhasibu wako",
-      "downloadHelp": "Mafaili mawili ya lahajedwali: mstari mmoja kwa kila oda, na mstari mmoja kwa kila tukio. Yanafunguka kwenye Excel, Numbers, Xero na QuickBooks."
+      "eventNoProfit": "Kistari kinamaanisha kwamba si kila chakula kilichouzwa hapo kina gharama."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {Oda {count} isiyo na kiwango cha VAT haijajumuishwa.} other {Oda {count} zisizo na kiwango cha VAT hazijajumuishwa.}}"
     },
     "accounting": {
-      "title": "Pakua kwa programu yako ya uhasibu",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Kwa mhasibu wako",
-      "line": "Ankara moja kwa kila siku, katika muundo wa kuingiza data wa programu hiyo. Watumiaji wa FreeAgent: mpe mhasibu wako faili la mwisho.",
-      "qbHidden": "QuickBooks haiwezi kuingiza ankara ikiwa kodi ya mauzo imewekwa. Tumia faili la mhasibu wako, au unganisha QuickBooks kwenye Mipangilio.",
-      "rangeFrom": "Kuanzia",
-      "rangeTo": "Hadi",
+      "qbHidden": "QuickBooks haiwezi kuingiza ankara ikiwa kodi ya mauzo imewekwa. Tumia muhtasari wa kila siku, au unganisha QuickBooks kwenye Mipangilio.",
       "help": {
         "xero": "Kwenye Xero, nenda Sales › Invoices › Import. Hati za marejesho ziko kwenye faili hilo hilo.",
-        "quickbooks": "Kwenye QuickBooks, nenda New › Import data › Invoices. Faili lina ankara za kila siku pekee: weka marejesho ya pesa na mabadiliko kwa mkono kutoka kwenye faili la mhasibu wako.",
+        "quickbooks": "Kwenye QuickBooks, nenda New › Import data › Invoices. Faili lina ankara za kila siku pekee: weka marejesho ya pesa na mabadiliko kwa mkono kutoka kwenye muhtasari wa kila siku.",
         "sage": "Kwenye Sage, kwanza unda mteja anayeitwa “HatchGrab daily sales” mwenye kumbukumbu HATCHGRAB. Kisha ingiza faili chini ya Sales › Quick entries."
       },
       "downloaded": "{n, plural, one {Siku # imepakuliwa} other {Siku # zimepakuliwa}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Bado hakuna siku za biashara zilizokamilika katika tarehe hizi.",
         "tooLong": "Chagua mwaka mmoja au chini kwa wakati mmoja.",
         "qbTooMany": "QuickBooks huingiza hadi siku 100 kwa wakati mmoja. Chagua kipindi kifupi zaidi.",
-        "sageRate": "Sage haiwezi kuingiza mauzo ya kiwango cha {rate}. Tumia faili la mhasibu wako.",
+        "sageRate": "Sage haiwezi kuingiza mauzo ya kiwango cha {rate}. Tumia muhtasari wa kila siku.",
         "failed": "Imeshindikana kutengeneza faili. Jaribu tena."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Kurasa za ripoti",
       "sales": "Mauzo",
-      "forecasts": "Utabiri",
-      "accounting": "Uhasibu"
+      "forecasts": "Utabiri"
     },
     "forecasts": {
       "locked": "Inapatikana kwenye vifurushi vya Pro na Bila kikomo",
@@ -4877,9 +4861,6 @@
       "accNote": "Masoko yaliyofungwa mapema au yaliyosimamisha oda mapema huachwa nje kiotomatiki. Inategemea tu oda zilizopokelewa kupitia HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Inatuma kwenda {program} · {organisation}",
-      "asDrafts": "Kama rasimu",
-      "eachMorning": "Kila asubuhi, mauzo ya jana hutumwa kama muhtasari mmoja wa siku.",
       "settings": "Mipangilio ›",
       "notConnected": "Unganisha Xero au QuickBooks ili kutuma mauzo yako kiotomatiki.",
       "summariesTitle": "Muhtasari wa kila siku",
@@ -4891,7 +4872,6 @@
       "refund": "+ marejesho −{amount}",
       "details": "Maelezo",
       "download": "⬇ Pakua",
-      "loadError": "Imeshindwa kupakia. Jaribu tena baadaye.",
       "status": {
         "sent": "Imetumwa",
         "draft": "Imetumwa kama rasimu",

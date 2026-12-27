@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Periode",
       "event": "📍 Evenement",
       "filterBy": "Filteren op",
-      "show": "Tonen",
       "range": "<from></from><sep>t/m</sep><until></until>",
       "selectEvent": "Kies een evenement…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Geen bestellingen gevonden in deze periode.",
       "selectEvent": "Kies hierboven een evenement om het rapport te bekijken."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} bestelling} other {{count} bestellingen}} · {total}"
-    },
     "revenue": {
       "title": "Omzet uitgesplitst",
       "deals": "Omzet combideals",
@@ -4603,9 +4599,6 @@
       "tips": "Fooien",
       "serviceFees": "Servicekosten",
       "cardFees": "Kaartkosten"
-    },
-    "itemsSold": {
-      "title": "Verkochte producten"
     },
     "dealsCard": {
       "title": "Combideals"
@@ -4690,10 +4683,7 @@
       "byEvent": "Per evenement",
       "event": "Evenement",
       "sales": "Netto-omzet",
-      "eventNoProfit": "Een streepje betekent dat niet elk gerecht dat daar is verkocht een kostprijs heeft.",
-      "downloadOrders": "⬇ Bestellingen voor je boekhouder",
-      "downloadEvents": "⬇ Evenementen voor je boekhouder",
-      "downloadHelp": "Twee spreadsheetbestanden: één regel per bestelling en één regel per evenement. Ze openen in Excel, Numbers, Xero en QuickBooks."
+      "eventNoProfit": "Een streepje betekent dat niet elk gerecht dat daar is verkocht een kostprijs heeft."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} bestelling zonder btw-tarief is niet meegenomen.} other {{count} bestellingen zonder btw-tarief zijn niet meegenomen.}}"
     },
     "accounting": {
-      "title": "Download voor je boekhoudsoftware",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Voor je boekhouder",
-      "line": "Eén factuur per dag, in het importformaat van dat programma. Gebruik je FreeAgent? Geef je boekhouder dan het laatste bestand.",
-      "qbHidden": "QuickBooks kan geen facturen importeren als er omzetbelasting is ingesteld. Gebruik het bestand voor je boekhouder, of koppel QuickBooks in Instellingen.",
-      "rangeFrom": "Van",
-      "rangeTo": "Tot en met",
+      "qbHidden": "QuickBooks kan geen facturen importeren als er omzetbelasting is ingesteld. Gebruik het dagoverzicht, of koppel QuickBooks in Instellingen.",
       "help": {
         "xero": "Ga in Xero naar Sales › Invoices › Import. Creditnota’s staan in hetzelfde bestand.",
-        "quickbooks": "Ga in QuickBooks naar Nieuw › Gegevens importeren › Facturen. Het bestand bevat alleen dagfacturen: voer terugbetalingen en wijzigingen met de hand in aan de hand van het bestand voor je boekhouder.",
+        "quickbooks": "Ga in QuickBooks naar Nieuw › Gegevens importeren › Facturen. Het bestand bevat alleen dagfacturen: voer terugbetalingen en wijzigingen met de hand in aan de hand van het dagoverzicht.",
         "sage": "Maak in Sage eerst een klant aan met de naam ‘HatchGrab daily sales’ en de referentie HATCHGRAB. Importeer het bestand daarna via Verkoop › Snelle invoer."
       },
       "downloaded": "{n, plural, one {# dag gedownload} other {# dagen gedownload}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Nog geen afgeronde verkoopdagen in deze periode.",
         "tooLong": "Kies maximaal een jaar tegelijk.",
         "qbTooMany": "QuickBooks importeert maximaal 100 dagen tegelijk. Kies een kortere periode.",
-        "sageRate": "Sage kan geen verkopen tegen {rate} importeren. Gebruik het bestand voor je boekhouder.",
+        "sageRate": "Sage kan geen verkopen tegen {rate} importeren. Gebruik het dagoverzicht.",
         "failed": "Kon het bestand niet maken. Probeer het opnieuw."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Rapportpagina's",
       "sales": "Verkoop",
-      "forecasts": "Voorspellingen",
-      "accounting": "Boekhouding"
+      "forecasts": "Voorspellingen"
     },
     "forecasts": {
       "locked": "Beschikbaar bij Pro en Onbeperkt",
@@ -4877,9 +4861,6 @@
       "accNote": "Markten die eerder sloten of de bestellingen stopten, worden automatisch weggelaten. Alleen gebaseerd op bestellingen in HatchGrab."
     },
     "accountingTab": {
-      "sending": "✓ Wordt verstuurd naar {program} · {organisation}",
-      "asDrafts": "Als concept",
-      "eachMorning": "Elke ochtend gaat de verkoop van gisteren als één dagoverzicht naar je boekhouding.",
       "settings": "Instellingen ›",
       "notConnected": "Koppel Xero of QuickBooks om je verkoop automatisch te versturen.",
       "summariesTitle": "Dagoverzichten",
@@ -4891,7 +4872,6 @@
       "refund": "+ terugbetaling −{amount}",
       "details": "Details",
       "download": "⬇ Downloaden",
-      "loadError": "Kon dit niet laden. Probeer het later opnieuw.",
       "status": {
         "sent": "Verstuurd",
         "draft": "Als concept verstuurd",

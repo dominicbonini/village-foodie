@@ -3,7 +3,6 @@
     "dateRange": "📅 日期範圍",
     "event": "📍 活動",
     "filterBy": "篩選方式",
-    "show": "顯示",
     "range": "<from></from><sep>至</sep><until></until>",
     "selectEvent": "選擇活動…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "此期間沒有訂單。",
     "selectEvent": "請在上方選擇活動以查看其報告。"
   },
-  "summary": {
-    "totals": "{n, plural, other {{count} 張訂單}} · {total}"
-  },
   "revenue": {
     "title": "收入明細",
     "deals": "套餐收入",
@@ -32,9 +28,6 @@
     "tips": "小費",
     "serviceFees": "服務費",
     "cardFees": "刷卡手續費"
-  },
-  "itemsSold": {
-    "title": "已售食品"
   },
   "dealsCard": {
     "title": "套餐優惠"
@@ -119,10 +112,7 @@
     "byEvent": "按活動",
     "event": "活動",
     "sales": "淨銷售額",
-    "eventNoProfit": "顯示「–」代表該活動售出的菜式並非全部已設定成本。",
-    "downloadOrders": "⬇ 給會計師的訂單",
-    "downloadEvents": "⬇ 給會計師的活動",
-    "downloadHelp": "兩個試算表檔案：每張訂單一行，每個活動一行。可用 Excel、Numbers、Xero 及 QuickBooks 開啟。"
+    "eventNoProfit": "顯示「–」代表該活動售出的菜式並非全部已設定成本。"
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, other {有 {count} 張沒有增值稅率的訂單未計算在內。}}"
   },
   "accounting": {
-    "title": "下載至你的會計軟件",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ 給會計師",
-    "line": "每日一張發票，採用該軟件本身的匯入格式。FreeAgent 用戶：請把最後一個檔案交給你的會計師。",
-    "qbHidden": "QuickBooks 設定了銷售稅後便無法匯入發票。請使用給會計師的檔案，或在設定中連接 QuickBooks。",
-    "rangeFrom": "由",
-    "rangeTo": "至",
+    "qbHidden": "QuickBooks 設定了銷售稅後便無法匯入發票。請使用每日摘要，或在設定中連接 QuickBooks。",
     "help": {
       "xero": "在 Xero 中，前往 Sales › Invoices › Import。貸項通知單已包含在同一檔案內。",
-      "quickbooks": "在 QuickBooks 中，前往 新增 › 匯入資料 › 發票。檔案只包含每日發票：退款及更改請參照給會計師的檔案以人手輸入。",
+      "quickbooks": "在 QuickBooks 中，前往 新增 › 匯入資料 › 發票。檔案只包含每日發票：退款及更改請參照每日摘要以人手輸入。",
       "sage": "在 Sage 中，請先建立名為「HatchGrab daily sales」的客戶，參考編號為 HATCHGRAB。然後在 銷售 › 快速輸入 匯入檔案。"
     },
     "downloaded": "{n, plural, other {已下載 # 日}}",
@@ -209,7 +194,7 @@
       "noDays": "這段日期內暫時未有已完結的營業日。",
       "tooLong": "每次最多選擇一年。",
       "qbTooMany": "QuickBooks 每次最多匯入 100 日。請選擇較短的日期範圍。",
-      "sageRate": "Sage 無法匯入稅率 {rate} 的銷售。請使用給會計師的檔案。",
+      "sageRate": "Sage 無法匯入稅率 {rate} 的銷售。請使用每日摘要。",
       "failed": "未能建立檔案，請再試一次。"
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "報告頁面",
     "sales": "銷售",
-    "forecasts": "預測",
-    "accounting": "會計"
+    "forecasts": "預測"
   },
   "forecasts": {
     "locked": "適用於 Pro 及無上限計劃",
@@ -306,9 +290,6 @@
     "accNote": "提早收檔或提早停止接單的市集會自動剔除。只根據經 HatchGrab 收到的訂單計算。"
   },
   "accountingTab": {
-    "sending": "✓ 正傳送至 {program} · {organisation}",
-    "asDrafts": "草稿形式",
-    "eachMorning": "每天早上，前一日的銷售會以一份每日摘要傳送。",
     "settings": "設定 ›",
     "notConnected": "連接 Xero 或 QuickBooks，即可自動傳送你的銷售資料。",
     "summariesTitle": "每日摘要",
@@ -320,7 +301,6 @@
     "refund": "+ 退款 −{amount}",
     "details": "詳情",
     "download": "⬇ 下載",
-    "loadError": "未能載入，請稍後再試。",
     "status": {
       "sent": "已傳送",
       "draft": "已以草稿傳送",

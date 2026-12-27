@@ -3,7 +3,6 @@
     "dateRange": "📅 የቀን ክልል",
     "event": "📍 ዝግጅት",
     "filterBy": "በዚህ ያጣሩ",
-    "show": "ያሳዩ",
     "range": "<from></from><sep>እስከ</sep><until></until>",
     "selectEvent": "ዝግጅት ይምረጡ…",
     "eventOption": "{venue} · {date}",
@@ -18,9 +17,6 @@
     "noOrders": "ለዚህ ጊዜ ምንም ትዕዛዝ አልተገኘም።",
     "selectEvent": "ሪፖርቱን ለማየት ከላይ ዝግጅት ይምረጡ።"
   },
-  "summary": {
-    "totals": "{n, plural, one {{count} ትዕዛዝ} other {{count} ትዕዛዞች}} · {total}"
-  },
   "revenue": {
     "title": "የገቢ ዝርዝር",
     "deals": "የጥምር ምግብ (ኮምቦ) ገቢ",
@@ -32,9 +28,6 @@
     "tips": "ጉርሻዎች",
     "serviceFees": "የአገልግሎት ክፍያዎች",
     "cardFees": "የካርድ አገልግሎት ክፍያዎች"
-  },
-  "itemsSold": {
-    "title": "የተሸጡ ንጥሎች"
   },
   "dealsCard": {
     "title": "ጥምር ምግቦች (ኮምቦ)"
@@ -119,10 +112,7 @@
     "byEvent": "በዝግጅት",
     "event": "ዝግጅት",
     "sales": "የተጣራ ሽያጭ",
-    "eventNoProfit": "ሰረዝ (—) ማለት እዚያ የተሸጡት ሁሉም ምግቦች ወጪ የላቸውም ማለት ነው።",
-    "downloadOrders": "⬇ ትዕዛዞች ለሂሳብ ባለሙያዎ",
-    "downloadEvents": "⬇ ዝግጅቶች ለሂሳብ ባለሙያዎ",
-    "downloadHelp": "ሁለት የተመን ሉህ ፋይሎች፦ አንዱ ለእያንዳንዱ ትዕዛዝ አንድ ረድፍ፣ ሌላው ለእያንዳንዱ ዝግጅት አንድ ረድፍ ያለው። በExcel፣ በNumbers፣ በXero እና በQuickBooks ይከፈታሉ።"
+    "eventNoProfit": "ሰረዝ (—) ማለት እዚያ የተሸጡት ሁሉም ምግቦች ወጪ የላቸውም ማለት ነው።"
   },
   "accountsCsv": {
     "header": {
@@ -189,18 +179,13 @@
     "noRate": "{n, plural, one {VAT መጠን የሌለው {count} ትዕዛዝ አልተካተተም።} other {VAT መጠን የሌላቸው {count} ትዕዛዞች አልተካተቱም።}}"
   },
   "accounting": {
-    "title": "ለሂሳብ ሶፍትዌርዎ ያውርዱ",
     "xero": "⬇ Xero",
     "quickbooks": "⬇ QuickBooks",
     "sage": "⬇ Sage",
-    "accountant": "⬇ ለሂሳብ ባለሙያዎ",
-    "line": "በቀን አንድ ኢንቮይስ፣ በዚያው ፕሮግራም የራሱ የማስመጫ ቅርጸት። የFreeAgent ተጠቃሚዎች፦ የመጨረሻውን ፋይል ለሂሳብ ባለሙያዎ ይስጡ።",
-    "qbHidden": "የሽያጭ ታክስ ሲዋቀር QuickBooks ኢንቮይሶችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ፣ ወይም QuickBooksን በቅንብሮች ውስጥ ያገናኙ።",
-    "rangeFrom": "ከ",
-    "rangeTo": "እስከ",
+    "qbHidden": "የሽያጭ ታክስ ሲዋቀር QuickBooks ኢንቮይሶችን ማስመጣት አይችልም። ዕለታዊ ማጠቃለያውን ይጠቀሙ፣ ወይም QuickBooksን በቅንብሮች ውስጥ ያገናኙ።",
     "help": {
       "xero": "በXero ውስጥ ወደ Sales › Invoices › Import ይሂዱ። የክሬዲት ማስታወሻዎችም በዚያው ፋይል ውስጥ ናቸው።",
-      "quickbooks": "በQuickBooks ውስጥ ወደ New › Import data › Invoices ይሂዱ። ፋይሉ ዕለታዊ ኢንቮይሶችን ብቻ ይዟል፦ ተመላሽ ገንዘቦችንና ለውጦችን ለሂሳብ ባለሙያዎ ከተዘጋጀው ፋይል በእጅ ያስገቡ።",
+      "quickbooks": "በQuickBooks ውስጥ ወደ New › Import data › Invoices ይሂዱ። ፋይሉ ዕለታዊ ኢንቮይሶችን ብቻ ይዟል፦ ተመላሽ ገንዘቦችንና ለውጦችን ከዕለታዊ ማጠቃለያው በእጅ ያስገቡ።",
       "sage": "በSage ውስጥ መጀመሪያ «HatchGrab daily sales» የሚባል ደንበኛ በHATCHGRAB ማጣቀሻ ይፍጠሩ። ከዚያ ፋይሉን በSales › Quick entries ስር ያስመጡ።"
     },
     "downloaded": "{n, plural, one {# ቀን ወርዷል} other {# ቀናት ወርደዋል}}",
@@ -209,7 +194,7 @@
       "noDays": "በእነዚህ ቀናት ውስጥ እስካሁን የተጠናቀቀ የሽያጭ ቀን የለም።",
       "tooLong": "በአንድ ጊዜ አንድ ዓመት ወይም ከዚያ ያነሰ ይምረጡ።",
       "qbTooMany": "QuickBooks በአንድ ጊዜ እስከ 100 ቀናት ያስመጣል። አጠር ያለ ጊዜ ይምረጡ።",
-      "sageRate": "Sage በ{rate} የተደረጉ ሽያጮችን ማስመጣት አይችልም። ለሂሳብ ባለሙያዎ የተዘጋጀውን ፋይል ይጠቀሙ።",
+      "sageRate": "Sage በ{rate} የተደረጉ ሽያጮችን ማስመጣት አይችልም። ዕለታዊ ማጠቃለያውን ይጠቀሙ።",
       "failed": "ፋይሉን መፍጠር አልተቻለም። እንደገና ይሞክሩ።"
     },
     "part": {
@@ -274,8 +259,7 @@
   "sections": {
     "label": "የሪፖርት ገጾች",
     "sales": "ሽያጭ",
-    "forecasts": "ትንበያዎች",
-    "accounting": "ሂሳብ አያያዝ"
+    "forecasts": "ትንበያዎች"
   },
   "forecasts": {
     "locked": "በPro እና በያልተገደበ ዕቅዶች ላይ ይገኛል",
@@ -306,9 +290,6 @@
     "accNote": "ቀደም ብለው የተዘጉ ወይም ትዕዛዞችን ቀደም ብለው ያቆሙ ገበያዎች በራስ-ሰር አይቆጠሩም። በHatchGrab በተወሰዱ ትዕዛዞች ላይ ብቻ የተመሠረተ።"
   },
   "accountingTab": {
-    "sending": "✓ ወደ {program} በመላክ ላይ · {organisation}",
-    "asDrafts": "እንደ ረቂቅ",
-    "eachMorning": "በየማለዳው የትናንትናው ሽያጭ እንደ አንድ ዕለታዊ ማጠቃለያ ይላካል።",
     "settings": "ቅንብሮች ›",
     "notConnected": "ሽያጭዎን በራስ-ሰር ለመላክ Xeroን ወይም QuickBooksን ያገናኙ።",
     "summariesTitle": "ዕለታዊ ማጠቃለያዎች",
@@ -320,7 +301,6 @@
     "refund": "+ ተመላሽ −{amount}",
     "details": "ዝርዝሮች",
     "download": "⬇ ያውርዱ",
-    "loadError": "ይህን መጫን አልተቻለም። ቆይተው እንደገና ይሞክሩ።",
     "status": {
       "sent": "ተልኳል",
       "draft": "እንደ ረቂቅ ተልኳል",

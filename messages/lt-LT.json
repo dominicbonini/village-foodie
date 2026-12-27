@@ -4574,7 +4574,6 @@
       "dateRange": "📅 Laikotarpis",
       "event": "📍 Renginys",
       "filterBy": "Filtruoti pagal",
-      "show": "Rodyti",
       "range": "<from></from><sep>iki</sep><until></until>",
       "selectEvent": "Pasirinkite renginį…",
       "eventOption": "{venue} · {date}",
@@ -4589,9 +4588,6 @@
       "noOrders": "Šiuo laikotarpiu užsakymų nerasta.",
       "selectEvent": "Pasirinkite renginį viršuje, kad pamatytumėte jo ataskaitą."
     },
-    "summary": {
-      "totals": "{n, plural, one {{count} užsakymas} few {{count} užsakymai} many {{count} užsakymų} other {{count} užsakymų}} · {total}"
-    },
     "revenue": {
       "title": "Pajamų suskirstymas",
       "deals": "Pajamos iš rinkinių",
@@ -4603,9 +4599,6 @@
       "tips": "Arbatpinigiai",
       "serviceFees": "Aptarnavimo mokesčiai",
       "cardFees": "Kortelių mokesčiai"
-    },
-    "itemsSold": {
-      "title": "Parduoti patiekalai"
     },
     "dealsCard": {
       "title": "Rinkiniai"
@@ -4690,10 +4683,7 @@
       "byEvent": "Pagal renginį",
       "event": "Renginys",
       "sales": "Neto pardavimai",
-      "eventNoProfit": "Brūkšnys reiškia, kad ne visiems ten parduotiems patiekalams nustatyta savikaina.",
-      "downloadOrders": "⬇ Užsakymai jūsų buhalteriui",
-      "downloadEvents": "⬇ Renginiai jūsų buhalteriui",
-      "downloadHelp": "Du skaičiuoklės failai: viena eilutė kiekvienam užsakymui ir viena eilutė kiekvienam renginiui. Juos galima atidaryti programose Excel, Numbers, Xero ir QuickBooks."
+      "eventNoProfit": "Brūkšnys reiškia, kad ne visiems ten parduotiems patiekalams nustatyta savikaina."
     },
     "accountsCsv": {
       "header": {
@@ -4760,18 +4750,13 @@
       "noRate": "{n, plural, one {{count} užsakymas be PVM tarifo neįtrauktas.} few {{count} užsakymai be PVM tarifo neįtraukti.} many {{count} užsakymų be PVM tarifo neįtraukta.} other {{count} užsakymų be PVM tarifo neįtraukta.}}"
     },
     "accounting": {
-      "title": "Atsisiųsti jūsų apskaitos programai",
       "xero": "⬇ Xero",
       "quickbooks": "⬇ QuickBooks",
       "sage": "⬇ Sage",
-      "accountant": "⬇ Jūsų buhalteriui",
-      "line": "Viena sąskaita faktūra per dieną, tos programos importo formatu. Naudojate FreeAgent? Paskutinį failą perduokite buhalteriui.",
-      "qbHidden": "QuickBooks negali importuoti sąskaitų faktūrų, kai nustatytas pardavimo mokestis. Naudokite failą buhalteriui arba prijunkite QuickBooks skiltyje Nustatymai.",
-      "rangeFrom": "Nuo",
-      "rangeTo": "Iki",
+      "qbHidden": "QuickBooks negali importuoti sąskaitų faktūrų, kai nustatytas pardavimo mokestis. Naudokite dienos suvestinę arba prijunkite QuickBooks skiltyje Nustatymai.",
       "help": {
         "xero": "Xero eikite į Sales › Invoices › Import. Kreditinės sąskaitos yra tame pačiame faile.",
-        "quickbooks": "QuickBooks eikite į Nauja › Importuoti duomenis › Sąskaitos faktūros. Faile yra tik dienos sąskaitos: grąžinimus ir pakeitimus įveskite ranka pagal failą buhalteriui.",
+        "quickbooks": "QuickBooks eikite į Nauja › Importuoti duomenis › Sąskaitos faktūros. Faile yra tik dienos sąskaitos: grąžinimus ir pakeitimus įveskite ranka pagal dienos suvestinę.",
         "sage": "Sage pirmiausia sukurkite klientą „HatchGrab daily sales“ su nuoroda HATCHGRAB. Tada importuokite failą skiltyje Pardavimai › Greiti įrašai."
       },
       "downloaded": "{n, plural, one {Atsisiųsta # diena} few {Atsisiųstos # dienos} many {Atsisiųsta # dienos} other {Atsisiųsta # dienų}}",
@@ -4780,7 +4765,7 @@
         "noDays": "Šiomis datomis dar nėra baigtų prekybos dienų.",
         "tooLong": "Vienu metu pasirinkite ne daugiau kaip metus.",
         "qbTooMany": "QuickBooks vienu metu importuoja iki 100 dienų. Pasirinkite trumpesnį laikotarpį.",
-        "sageRate": "Sage negali importuoti pardavimų, kuriems taikomas {rate} tarifas. Naudokite failą buhalteriui.",
+        "sageRate": "Sage negali importuoti pardavimų, kuriems taikomas {rate} tarifas. Naudokite dienos suvestinę.",
         "failed": "Nepavyko sukurti failo. Bandykite dar kartą."
       },
       "part": {
@@ -4845,8 +4830,7 @@
     "sections": {
       "label": "Ataskaitų puslapiai",
       "sales": "Pardavimai",
-      "forecasts": "Prognozės",
-      "accounting": "Apskaita"
+      "forecasts": "Prognozės"
     },
     "forecasts": {
       "locked": "Prieinama planuose Pro ir Neribotas",
@@ -4877,9 +4861,6 @@
       "accNote": "Turgūs, kurie užsidarė anksčiau arba sustabdė užsakymus, automatiškai neįtraukiami. Remiamasi tik HatchGrab priimtais užsakymais."
     },
     "accountingTab": {
-      "sending": "✓ Siunčiama į {program} · {organisation}",
-      "asDrafts": "Kaip juodraščiai",
-      "eachMorning": "Kiekvieną rytą vakarykščiai pardavimai siunčiami kaip viena dienos suvestinė.",
       "settings": "Nustatymai ›",
       "notConnected": "Prijunkite Xero arba QuickBooks, kad pardavimai būtų siunčiami automatiškai.",
       "summariesTitle": "Dienos suvestinės",
@@ -4891,7 +4872,6 @@
       "refund": "+ grąžinimas −{amount}",
       "details": "Išsamiau",
       "download": "⬇ Atsisiųsti",
-      "loadError": "Nepavyko įkelti. Bandykite vėliau.",
       "status": {
         "sent": "Išsiųsta",
         "draft": "Išsiųsta kaip juodraštis",
