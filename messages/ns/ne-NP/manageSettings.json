@@ -10,7 +10,8 @@
     "autoReplies": "अटो-रिप्लाई",
     "accountDeletion": "खाता मेटाउने",
     "loyalty": "लोयल्टी",
-    "accounting": "लेखा"
+    "accounting": "लेखा",
+    "reviews": "समीक्षा"
   },
   "walkthrough": {
     "title": "HatchGrab मा नयाँ हुनुहुन्छ?",
@@ -393,6 +394,8 @@
       "tips": "टिप"
     },
     "seeSent": "के पठाइयो हेर्नुहोस् ›",
-    "waiting": "{day} का लागि {event} बन्द हुन बाँकी छ।"
+    "waiting": "{day} का लागि {event} बन्द हुन बाँकी छ।",
+    "needsXeroKeys": "Xero एपका कुञ्जी चाहिन्छ",
+    "needsIntuitKeys": "Intuit एपका कुञ्जी चाहिन्छ"
   }
 }

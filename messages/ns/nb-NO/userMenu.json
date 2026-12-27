@@ -15,5 +15,7 @@
   "terms": "Vilkår",
   "signOut": "Logg ut",
   "close": "Lukk",
-  "loyalty": "Lojalitet"
+  "loyalty": "Lojalitet",
+  "devPreview": "Dev-forhåndsvisning",
+  "devAccounting": "Regnskapstilkobling"
 }

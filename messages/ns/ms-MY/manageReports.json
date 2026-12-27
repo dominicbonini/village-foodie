@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Halaman laporan",
-    "sales": "Jualan & untung",
+    "sales": "Jualan",
     "forecasts": "Ramalan",
     "accounting": "Perakaunan"
   },
@@ -331,5 +331,19 @@
       "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut",
       "sending": "Akan dihantar tidak lama lagi"
     }
+  },
+  "sales": {
+    "followsDates": "Semua di bawah mengikut tarikh ini",
+    "average": "Purata pesanan",
+    "whatSold": "Apa yang terjual",
+    "allItems": "Semua item ›",
+    "money": "Wang",
+    "dlOrders": "⬇ Pesanan (hamparan)",
+    "dlEvents": "⬇ Acara (hamparan)",
+    "dlDaily": "⬇ Ringkasan harian",
+    "downloadHelp": "Fail Xero, QuickBooks dan Sage diimport terus ke dalam program itu. Hamparan dibuka dalam Excel atau Numbers. FreeAgent: berikan ringkasan harian kepada akauntan anda.",
+    "sentTo": "Dihantar ke {program}",
+    "draftsOn": "draf dihidupkan",
+    "clamped": "Menunjukkan {n} hari terakhir bagi tarikh ini."
   }
 }

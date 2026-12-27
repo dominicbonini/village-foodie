@@ -10,7 +10,8 @@
     "autoReplies": "Автоответы",
     "accountDeletion": "Удаление аккаунта",
     "loyalty": "Лояльность",
-    "accounting": "Бухгалтерия"
+    "accounting": "Бухгалтерия",
+    "reviews": "Отзывы"
   },
   "walkthrough": {
     "title": "Впервые в HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Чаевые"
     },
     "seeSent": "Посмотреть, что отправлено ›",
-    "waiting": "{day}: ожидается закрытие «{event}»."
+    "waiting": "{day}: ожидается закрытие «{event}».",
+    "needsXeroKeys": "Нужны ключи приложения Xero",
+    "needsIntuitKeys": "Нужны ключи приложения Intuit"
   }
 }

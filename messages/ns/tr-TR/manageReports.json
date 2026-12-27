@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Rapor sayfaları",
-    "sales": "Satış ve kâr",
+    "sales": "Satış",
     "forecasts": "Tahminler",
     "accounting": "Muhasebe"
   },
@@ -331,5 +331,19 @@
       "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın",
       "sending": "Yakında gönderilecek"
     }
+  },
+  "sales": {
+    "followsDates": "Aşağıdaki her şey bu tarihlere göre",
+    "average": "Ortalama sipariş",
+    "whatSold": "Neler satıldı",
+    "allItems": "Tüm ürünler ›",
+    "money": "Para",
+    "dlOrders": "⬇ Siparişler (tablo)",
+    "dlEvents": "⬇ Etkinlikler (tablo)",
+    "dlDaily": "⬇ Günlük özet",
+    "downloadHelp": "Xero, QuickBooks ve Sage dosyaları doğrudan o programa aktarılır. Tablolar Excel veya Numbers’ta açılır. FreeAgent: günlük özeti muhasebecinize verin.",
+    "sentTo": "{program} hesabına gönderildi",
+    "draftsOn": "taslaklar açık",
+    "clamped": "Bu tarihlerin son {n} günü gösteriliyor."
   }
 }

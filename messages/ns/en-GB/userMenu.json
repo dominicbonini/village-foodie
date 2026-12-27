@@ -15,5 +15,7 @@
   "terms": "Terms",
   "signOut": "Log out",
   "close": "Close",
-  "loyalty": "Loyalty"
+  "loyalty": "Loyalty",
+  "devPreview": "Dev preview",
+  "devAccounting": "Accounting connection"
 }

@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Rapportpagina's",
-    "sales": "Verkoop & winst",
+    "sales": "Verkoop",
     "forecasts": "Voorspellingen",
     "accounting": "Boekhouding"
   },
@@ -331,5 +331,19 @@
       "waiting": "Wacht — sluit {event} om deze dag af te ronden",
       "sending": "Wordt binnenkort verstuurd"
     }
+  },
+  "sales": {
+    "followsDates": "Alles hieronder volgt deze datums",
+    "average": "Gemiddelde bestelling",
+    "whatSold": "Wat er verkocht is",
+    "allItems": "Alle artikelen ›",
+    "money": "Geld",
+    "dlOrders": "⬇ Bestellingen (spreadsheet)",
+    "dlEvents": "⬇ Evenementen (spreadsheet)",
+    "dlDaily": "⬇ Dagoverzicht",
+    "downloadHelp": "Bestanden voor Xero, QuickBooks en Sage importeer je direct in dat programma. De spreadsheets openen in Excel of Numbers. FreeAgent: geef je boekhouder het dagoverzicht.",
+    "sentTo": "Verzonden naar {program}",
+    "draftsOn": "concepten aan",
+    "clamped": "De laatste {n} dagen van deze datums worden getoond."
   }
 }

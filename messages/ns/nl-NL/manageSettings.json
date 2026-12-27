@@ -10,7 +10,8 @@
     "autoReplies": "Automatische antwoorden",
     "accountDeletion": "Account verwijderen",
     "loyalty": "Klantbinding",
-    "accounting": "Boekhouding"
+    "accounting": "Boekhouding",
+    "reviews": "Reviews"
   },
   "walkthrough": {
     "title": "Nieuw bij HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Fooien"
     },
     "seeSent": "Bekijk wat er is verstuurd ›",
-    "waiting": "{day} wacht tot {event} is gesloten."
+    "waiting": "{day} wacht tot {event} is gesloten.",
+    "needsXeroKeys": "Xero-app-sleutels ontbreken",
+    "needsIntuitKeys": "Intuit-app-sleutels ontbreken"
   }
 }

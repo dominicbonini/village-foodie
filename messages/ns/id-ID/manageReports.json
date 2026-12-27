@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Halaman laporan",
-    "sales": "Penjualan & laba",
+    "sales": "Penjualan",
     "forecasts": "Perkiraan",
     "accounting": "Akuntansi"
   },
@@ -331,5 +331,19 @@
       "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut",
       "sending": "Segera dikirim"
     }
+  },
+  "sales": {
+    "followsDates": "Semua di bawah mengikuti tanggal ini",
+    "average": "Rata-rata pesanan",
+    "whatSold": "Yang terjual",
+    "allItems": "Semua item ›",
+    "money": "Uang",
+    "dlOrders": "⬇ Pesanan (spreadsheet)",
+    "dlEvents": "⬇ Acara (spreadsheet)",
+    "dlDaily": "⬇ Ringkasan harian",
+    "downloadHelp": "File Xero, QuickBooks, dan Sage langsung diimpor ke program tersebut. Spreadsheet bisa dibuka di Excel atau Numbers. FreeAgent: berikan ringkasan harian kepada akuntan Anda.",
+    "sentTo": "Dikirim ke {program}",
+    "draftsOn": "draf aktif",
+    "clamped": "Menampilkan {n} hari terakhir dari tanggal ini."
   }
 }

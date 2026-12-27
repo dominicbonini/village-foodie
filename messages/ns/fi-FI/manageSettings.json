@@ -10,7 +10,8 @@
     "autoReplies": "Automaattiset vastaukset",
     "accountDeletion": "Tilin poistaminen",
     "loyalty": "Kanta-asiakkaat",
-    "accounting": "Kirjanpito"
+    "accounting": "Kirjanpito",
+    "reviews": "Arvostelut"
   },
   "walkthrough": {
     "title": "Uusi HatchGrabin käyttäjä?",
@@ -393,6 +394,8 @@
       "tips": "Juomarahat"
     },
     "seeSent": "Katso, mitä on lähetetty ›",
-    "waiting": "{day} odottaa, että {event} päätetään."
+    "waiting": "{day} odottaa, että {event} päätetään.",
+    "needsXeroKeys": "Xero-sovelluksen avaimet puuttuvat",
+    "needsIntuitKeys": "Intuit-sovelluksen avaimet puuttuvat"
   }
 }

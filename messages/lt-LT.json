@@ -1760,7 +1760,9 @@
     "terms": "Sąlygos",
     "signOut": "Atsijungti",
     "close": "Uždaryti",
-    "loyalty": "Lojalumas"
+    "loyalty": "Lojalumas",
+    "devPreview": "Kūrėjo peržiūra",
+    "devAccounting": "Apskaitos ryšys"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Patiekalo nėra} not_collected {Užsakymas neatsiimtas} wrong_or_missing_item {Ne tas arba trūkstamas patiekalas} quality_issue {Kokybės problema} duplicate_payment {Dvigubas mokėjimas} customer_cancelled {Klientas atšaukė} other {Kita}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatiniai atsakymai",
       "accountDeletion": "Paskyros ištrynimas",
       "loyalty": "Lojalumas",
-      "accounting": "Apskaita"
+      "accounting": "Apskaita",
+      "reviews": "Atsiliepimai"
     },
     "walkthrough": {
       "title": "Pirmą kartą naudojatės HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Arbatpinigiai"
       },
       "seeSent": "Žiūrėti, kas išsiųsta ›",
-      "waiting": "{day} laukia, kol bus uždaryta: {event}."
+      "waiting": "{day} laukia, kol bus uždaryta: {event}.",
+      "needsXeroKeys": "Trūksta Xero programėlės raktų",
+      "needsIntuitKeys": "Trūksta Intuit programėlės raktų"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Ataskaitų puslapiai",
-      "sales": "Pardavimai ir pelnas",
+      "sales": "Pardavimai",
       "forecasts": "Prognozės",
       "accounting": "Apskaita"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta",
         "sending": "Netrukus bus išsiųsta"
       }
+    },
+    "sales": {
+      "followsDates": "Viskas žemiau atitinka šias datas",
+      "average": "Vidutinis užsakymas",
+      "whatSold": "Kas pardavė",
+      "allItems": "Visos prekės ›",
+      "money": "Pinigai",
+      "dlOrders": "⬇ Užsakymai (skaičiuoklė)",
+      "dlEvents": "⬇ Renginiai (skaičiuoklė)",
+      "dlDaily": "⬇ Dienos suvestinė",
+      "downloadHelp": "Xero, QuickBooks ir Sage failai importuojami tiesiai į tą programą. Skaičiuoklės atsidaro Excel arba Numbers. FreeAgent: perduokite buhalteriui dienos suvestinę.",
+      "sentTo": "Išsiųsta į {program}",
+      "draftsOn": "juodraščiai įjungti",
+      "clamped": "Rodomos paskutinės šių datų dienos: {n}."
     }
   },
   "socialPosts": {

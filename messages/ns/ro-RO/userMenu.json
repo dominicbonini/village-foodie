@@ -15,5 +15,7 @@
   "terms": "Termeni",
   "signOut": "Deconectare",
   "close": "Închideți",
-  "loyalty": "Fidelitate"
+  "loyalty": "Fidelitate",
+  "devPreview": "Previzualizare dev",
+  "devAccounting": "Conexiune contabilă"
 }

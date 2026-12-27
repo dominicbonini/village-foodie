@@ -1760,7 +1760,9 @@
     "terms": "利用規約",
     "signOut": "ログアウト",
     "close": "閉じる",
-    "loyalty": "ロイヤルティ"
+    "loyalty": "ロイヤルティ",
+    "devPreview": "開発プレビュー",
+    "devAccounting": "会計ソフト連携"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {商品の提供不可} not_collected {注文の未受け取り} wrong_or_missing_item {商品の誤り・不足} quality_issue {品質の問題} duplicate_payment {二重支払い} customer_cancelled {お客様によるキャンセル} other {その他}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "自動返信",
       "accountDeletion": "アカウントの削除",
       "loyalty": "ロイヤルティ",
-      "accounting": "会計"
+      "accounting": "会計",
+      "reviews": "口コミ"
     },
     "walkthrough": {
       "title": "HatchGrabは初めてですか？",
@@ -4561,7 +4564,9 @@
         "tips": "チップ"
       },
       "seeSent": "送信済みの内容を見る ›",
-      "waiting": "{day}は{event}の終了待ちです。"
+      "waiting": "{day}は{event}の終了待ちです。",
+      "needsXeroKeys": "Xeroアプリのキーが必要です",
+      "needsIntuitKeys": "Intuitアプリのキーが必要です"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "レポートのページ",
-      "sales": "売上と利益",
+      "sales": "売上",
       "forecasts": "予測",
       "accounting": "会計"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "待機中 — この日を確定するには{event}を終了してください",
         "sending": "まもなく送信"
       }
+    },
+    "sales": {
+      "followsDates": "以下はすべてこの期間に基づきます",
+      "average": "平均注文額",
+      "whatSold": "売れたもの",
+      "allItems": "すべての品目 ›",
+      "money": "お金",
+      "dlOrders": "⬇ 注文（表計算）",
+      "dlEvents": "⬇ 出店（表計算）",
+      "dlDaily": "⬇ 日次まとめ",
+      "downloadHelp": "Xero、QuickBooks、Sage用のファイルはそのソフトに直接インポートできます。表計算ファイルはExcelまたはNumbersで開けます。FreeAgentの場合：日次まとめを税理士にお渡しください。",
+      "sentTo": "{program}に送信済み",
+      "draftsOn": "下書きオン",
+      "clamped": "この期間の直近{n}日を表示しています。"
     }
   },
   "socialPosts": {

@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Ataskaitų puslapiai",
-    "sales": "Pardavimai ir pelnas",
+    "sales": "Pardavimai",
     "forecasts": "Prognozės",
     "accounting": "Apskaita"
   },
@@ -331,5 +331,19 @@
       "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta",
       "sending": "Netrukus bus išsiųsta"
     }
+  },
+  "sales": {
+    "followsDates": "Viskas žemiau atitinka šias datas",
+    "average": "Vidutinis užsakymas",
+    "whatSold": "Kas pardavė",
+    "allItems": "Visos prekės ›",
+    "money": "Pinigai",
+    "dlOrders": "⬇ Užsakymai (skaičiuoklė)",
+    "dlEvents": "⬇ Renginiai (skaičiuoklė)",
+    "dlDaily": "⬇ Dienos suvestinė",
+    "downloadHelp": "Xero, QuickBooks ir Sage failai importuojami tiesiai į tą programą. Skaičiuoklės atsidaro Excel arba Numbers. FreeAgent: perduokite buhalteriui dienos suvestinę.",
+    "sentTo": "Išsiųsta į {program}",
+    "draftsOn": "juodraščiai įjungti",
+    "clamped": "Rodomos paskutinės šių datų dienos: {n}."
   }
 }

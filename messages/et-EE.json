@@ -1760,7 +1760,9 @@
     "terms": "Tingimused",
     "signOut": "Logi välja",
     "close": "Sulge",
-    "loyalty": "Püsikliendid"
+    "loyalty": "Püsikliendid",
+    "devPreview": "Arenduse eelvaade",
+    "devAccounting": "Raamatupidamise ühendus"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Toode pole saadaval} not_collected {Tellimus jäi välja võtmata} wrong_or_missing_item {Vale või puuduv toode} quality_issue {Kvaliteediprobleem} duplicate_payment {Topeltmakse} customer_cancelled {Klient tühistas} other {Muu}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automaatvastused",
       "accountDeletion": "Konto kustutamine",
       "loyalty": "Püsikliendid",
-      "accounting": "Raamatupidamine"
+      "accounting": "Raamatupidamine",
+      "reviews": "Arvustused"
     },
     "walkthrough": {
       "title": "Esimest korda HatchGrabis?",
@@ -4561,7 +4564,9 @@
         "tips": "Jootraha"
       },
       "seeSent": "Vaata, mis on saadetud ›",
-      "waiting": "{day} ootab, kuni {event} lõpetatakse."
+      "waiting": "{day} ootab, kuni {event} lõpetatakse.",
+      "needsXeroKeys": "Xero rakenduse võtmed puuduvad",
+      "needsIntuitKeys": "Intuiti rakenduse võtmed puuduvad"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Aruannete lehed",
-      "sales": "Müük ja kasum",
+      "sales": "Müük",
       "forecasts": "Prognoosid",
       "accounting": "Raamatupidamine"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Ootel — lõpeta {event}, et päev valmis saaks",
         "sending": "Saadetakse peagi"
       }
+    },
+    "sales": {
+      "followsDates": "Kõik allpool järgib neid kuupäevi",
+      "average": "Keskmine tellimus",
+      "whatSold": "Mis müüs",
+      "allItems": "Kõik tooted ›",
+      "money": "Raha",
+      "dlOrders": "⬇ Tellimused (tabel)",
+      "dlEvents": "⬇ Üritused (tabel)",
+      "dlDaily": "⬇ Päevakokkuvõte",
+      "downloadHelp": "Xero, QuickBooksi ja Sage’i failid imporditakse otse sellesse programmi. Tabelid avanevad Excelis või Numbersis. FreeAgent: anna raamatupidajale päevakokkuvõte.",
+      "sentTo": "Saadetud: {program}",
+      "draftsOn": "mustandid sees",
+      "clamped": "Näidatakse nende kuupäevade viimast {n} päeva."
     }
   },
   "socialPosts": {

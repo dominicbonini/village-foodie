@@ -10,7 +10,8 @@
     "autoReplies": "ავტომატური პასუხები",
     "accountDeletion": "ანგარიშის წაშლა",
     "loyalty": "ლოიალობა",
-    "accounting": "ბუღალტერია"
+    "accounting": "ბუღალტერია",
+    "reviews": "შეფასებები"
   },
   "walkthrough": {
     "title": "HatchGrab-ში ახალი ხართ?",
@@ -393,6 +394,8 @@
       "tips": "ჩაის ფული"
     },
     "seeSent": "ნახეთ, რა გაიგზავნა ›",
-    "waiting": "{day} ელოდება {event}-ის დახურვას."
+    "waiting": "{day} ელოდება {event}-ის დახურვას.",
+    "needsXeroKeys": "საჭიროა Xero-ს აპის გასაღებები",
+    "needsIntuitKeys": "საჭიროა Intuit-ის აპის გასაღებები"
   }
 }

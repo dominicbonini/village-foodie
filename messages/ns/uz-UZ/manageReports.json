@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Hisobot sahifalari",
-    "sales": "Savdo va foyda",
+    "sales": "Savdo",
     "forecasts": "Prognozlar",
     "accounting": "Buxgalteriya"
   },
@@ -331,5 +331,19 @@
       "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping",
       "sending": "Tez orada yuboriladi"
     }
+  },
+  "sales": {
+    "followsDates": "Pastdagi hammasi shu sanalar boʻyicha",
+    "average": "Oʻrtacha buyurtma",
+    "whatSold": "Nima sotildi",
+    "allItems": "Barcha mahsulotlar ›",
+    "money": "Pul",
+    "dlOrders": "⬇ Buyurtmalar (jadval)",
+    "dlEvents": "⬇ Tadbirlar (jadval)",
+    "dlDaily": "⬇ Kunlik xulosa",
+    "downloadHelp": "Xero, QuickBooks va Sage fayllari toʻgʻridan-toʻgʻri oʻsha dasturga import qilinadi. Jadvallar Excel yoki Numbers’da ochiladi. FreeAgent: buxgalteringizga kunlik xulosani bering.",
+    "sentTo": "{program} ga yuborildi",
+    "draftsOn": "qoralamalar yoqilgan",
+    "clamped": "Shu sanalarning oxirgi {n} kuni koʻrsatilmoqda."
   }
 }

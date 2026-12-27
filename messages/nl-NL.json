@@ -1760,7 +1760,9 @@
     "terms": "Voorwaarden",
     "signOut": "Uitloggen",
     "close": "Sluiten",
-    "loyalty": "Klantbinding"
+    "loyalty": "Klantbinding",
+    "devPreview": "Dev-voorbeeld",
+    "devAccounting": "Boekhoudkoppeling"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item niet beschikbaar} not_collected {Bestelling niet afgehaald} wrong_or_missing_item {Verkeerd of ontbrekend item} quality_issue {Kwaliteitsprobleem} duplicate_payment {Dubbele betaling} customer_cancelled {Geannuleerd door klant} other {Anders}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatische antwoorden",
       "accountDeletion": "Account verwijderen",
       "loyalty": "Klantbinding",
-      "accounting": "Boekhouding"
+      "accounting": "Boekhouding",
+      "reviews": "Reviews"
     },
     "walkthrough": {
       "title": "Nieuw bij HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Fooien"
       },
       "seeSent": "Bekijk wat er is verstuurd ›",
-      "waiting": "{day} wacht tot {event} is gesloten."
+      "waiting": "{day} wacht tot {event} is gesloten.",
+      "needsXeroKeys": "Xero-app-sleutels ontbreken",
+      "needsIntuitKeys": "Intuit-app-sleutels ontbreken"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Rapportpagina's",
-      "sales": "Verkoop & winst",
+      "sales": "Verkoop",
       "forecasts": "Voorspellingen",
       "accounting": "Boekhouding"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Wacht — sluit {event} om deze dag af te ronden",
         "sending": "Wordt binnenkort verstuurd"
       }
+    },
+    "sales": {
+      "followsDates": "Alles hieronder volgt deze datums",
+      "average": "Gemiddelde bestelling",
+      "whatSold": "Wat er verkocht is",
+      "allItems": "Alle artikelen ›",
+      "money": "Geld",
+      "dlOrders": "⬇ Bestellingen (spreadsheet)",
+      "dlEvents": "⬇ Evenementen (spreadsheet)",
+      "dlDaily": "⬇ Dagoverzicht",
+      "downloadHelp": "Bestanden voor Xero, QuickBooks en Sage importeer je direct in dat programma. De spreadsheets openen in Excel of Numbers. FreeAgent: geef je boekhouder het dagoverzicht.",
+      "sentTo": "Verzonden naar {program}",
+      "draftsOn": "concepten aan",
+      "clamped": "De laatste {n} dagen van deze datums worden getoond."
     }
   },
   "socialPosts": {

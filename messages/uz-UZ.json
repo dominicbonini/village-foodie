@@ -1760,7 +1760,9 @@
     "terms": "Shartlar",
     "signOut": "Chiqish",
     "close": "Yopish",
-    "loyalty": "Sodiqlik"
+    "loyalty": "Sodiqlik",
+    "devPreview": "Ishlab chiquvchi koʻrinishi",
+    "devAccounting": "Buxgalteriya ulanishi"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Taom mavjud emas} not_collected {Buyurtma olib ketilmadi} wrong_or_missing_item {Notoʻgʻri yoki yetishmayotgan taom} quality_issue {Sifat muammosi} duplicate_payment {Takroriy toʻlov} customer_cancelled {Mijoz bekor qildi} other {Boshqa}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Avtojavoblar",
       "accountDeletion": "Hisobni oʻchirish",
       "loyalty": "Sodiqlik",
-      "accounting": "Buxgalteriya"
+      "accounting": "Buxgalteriya",
+      "reviews": "Sharhlar"
     },
     "walkthrough": {
       "title": "HatchGrab bilan endi tanishyapsizmi?",
@@ -4561,7 +4564,9 @@
         "tips": "Choychaqa"
       },
       "seeSent": "Nima yuborilganini koʻring ›",
-      "waiting": "{day} {event} tadbiri yopilishini kutmoqda."
+      "waiting": "{day} {event} tadbiri yopilishini kutmoqda.",
+      "needsXeroKeys": "Xero ilovasi kalitlari kerak",
+      "needsIntuitKeys": "Intuit ilovasi kalitlari kerak"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Hisobot sahifalari",
-      "sales": "Savdo va foyda",
+      "sales": "Savdo",
       "forecasts": "Prognozlar",
       "accounting": "Buxgalteriya"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping",
         "sending": "Tez orada yuboriladi"
       }
+    },
+    "sales": {
+      "followsDates": "Pastdagi hammasi shu sanalar boʻyicha",
+      "average": "Oʻrtacha buyurtma",
+      "whatSold": "Nima sotildi",
+      "allItems": "Barcha mahsulotlar ›",
+      "money": "Pul",
+      "dlOrders": "⬇ Buyurtmalar (jadval)",
+      "dlEvents": "⬇ Tadbirlar (jadval)",
+      "dlDaily": "⬇ Kunlik xulosa",
+      "downloadHelp": "Xero, QuickBooks va Sage fayllari toʻgʻridan-toʻgʻri oʻsha dasturga import qilinadi. Jadvallar Excel yoki Numbers’da ochiladi. FreeAgent: buxgalteringizga kunlik xulosani bering.",
+      "sentTo": "{program} ga yuborildi",
+      "draftsOn": "qoralamalar yoqilgan",
+      "clamped": "Shu sanalarning oxirgi {n} kuni koʻrsatilmoqda."
     }
   },
   "socialPosts": {

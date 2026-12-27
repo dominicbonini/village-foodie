@@ -1760,7 +1760,9 @@
     "terms": "Koşullar",
     "signOut": "Çıkış yap",
     "close": "Kapat",
-    "loyalty": "Sadakat"
+    "loyalty": "Sadakat",
+    "devPreview": "Geliştirici önizlemesi",
+    "devAccounting": "Muhasebe bağlantısı"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Ürün mevcut değil} not_collected {Sipariş teslim alınmadı} wrong_or_missing_item {Yanlış veya eksik ürün} quality_issue {Kalite sorunu} duplicate_payment {Mükerrer ödeme} customer_cancelled {Müşteri iptal etti} other {Diğer}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Otomatik yanıtlar",
       "accountDeletion": "Hesap silme",
       "loyalty": "Sadakat",
-      "accounting": "Muhasebe"
+      "accounting": "Muhasebe",
+      "reviews": "Yorumlar"
     },
     "walkthrough": {
       "title": "HatchGrab’de yeni misiniz?",
@@ -4561,7 +4564,9 @@
         "tips": "Bahşişler"
       },
       "seeSent": "Gönderilenleri görün ›",
-      "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor."
+      "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor.",
+      "needsXeroKeys": "Xero uygulama anahtarları gerekli",
+      "needsIntuitKeys": "Intuit uygulama anahtarları gerekli"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Rapor sayfaları",
-      "sales": "Satış ve kâr",
+      "sales": "Satış",
       "forecasts": "Tahminler",
       "accounting": "Muhasebe"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın",
         "sending": "Yakında gönderilecek"
       }
+    },
+    "sales": {
+      "followsDates": "Aşağıdaki her şey bu tarihlere göre",
+      "average": "Ortalama sipariş",
+      "whatSold": "Neler satıldı",
+      "allItems": "Tüm ürünler ›",
+      "money": "Para",
+      "dlOrders": "⬇ Siparişler (tablo)",
+      "dlEvents": "⬇ Etkinlikler (tablo)",
+      "dlDaily": "⬇ Günlük özet",
+      "downloadHelp": "Xero, QuickBooks ve Sage dosyaları doğrudan o programa aktarılır. Tablolar Excel veya Numbers’ta açılır. FreeAgent: günlük özeti muhasebecinize verin.",
+      "sentTo": "{program} hesabına gönderildi",
+      "draftsOn": "taslaklar açık",
+      "clamped": "Bu tarihlerin son {n} günü gösteriliyor."
     }
   },
   "socialPosts": {

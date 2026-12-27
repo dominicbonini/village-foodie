@@ -1760,7 +1760,9 @@
     "terms": "Услови",
     "signOut": "Одјави се",
     "close": "Затвори",
-    "loyalty": "Лојалност"
+    "loyalty": "Лојалност",
+    "devPreview": "Преглед за развој",
+    "devAccounting": "Сметководствена врска"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Артиклот не е достапен} not_collected {Нарачката не е подигната} wrong_or_missing_item {Погрешен артикл или артикл што недостасува} quality_issue {Проблем со квалитетот} duplicate_payment {Двојно плаќање} customer_cancelled {Клиентот откажа} other {Друго}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Автоматски одговори",
       "accountDeletion": "Бришење на сметката",
       "loyalty": "Лојалност",
-      "accounting": "Сметководство"
+      "accounting": "Сметководство",
+      "reviews": "Рецензии"
     },
     "walkthrough": {
       "title": "Нови сте на HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Бакшиш"
       },
       "seeSent": "Погледнете што е испратено ›",
-      "waiting": "{day} чека да се затвори {event}."
+      "waiting": "{day} чека да се затвори {event}.",
+      "needsXeroKeys": "Недостасуваат клучевите на апликацијата Xero",
+      "needsIntuitKeys": "Недостасуваат клучевите на апликацијата Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Страници со извештаи",
-      "sales": "Продажба и добивка",
+      "sales": "Продажба",
       "forecasts": "Прогнози",
       "accounting": "Сметководство"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Чека — затворете го {event} за да се заврши денот",
         "sending": "Наскоро ќе се испрати"
       }
+    },
+    "sales": {
+      "followsDates": "Сè подолу ги следи овие датуми",
+      "average": "Просечна нарачка",
+      "whatSold": "Што се продаде",
+      "allItems": "Сите артикли ›",
+      "money": "Пари",
+      "dlOrders": "⬇ Нарачки (табела)",
+      "dlEvents": "⬇ Настани (табела)",
+      "dlDaily": "⬇ Дневен преглед",
+      "downloadHelp": "Датотеките за Xero, QuickBooks и Sage се увезуваат директно во таа програма. Табелите се отвораат во Excel или Numbers. FreeAgent: дајте му го на сметководителот дневниот преглед.",
+      "sentTo": "Испратено до {program}",
+      "draftsOn": "нацрти вклучени",
+      "clamped": "Прикажани се последните денови од овие датуми: {n}."
     }
   },
   "socialPosts": {

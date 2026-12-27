@@ -1760,7 +1760,9 @@
     "terms": "AGB",
     "signOut": "Abmelden",
     "close": "Schließen",
-    "loyalty": "Kundenbindung"
+    "loyalty": "Kundenbindung",
+    "devPreview": "Dev-Vorschau",
+    "devAccounting": "Buchhaltungsverbindung"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikel nicht verfügbar} not_collected {Bestellung nicht abgeholt} wrong_or_missing_item {Falscher oder fehlender Artikel} quality_issue {Qualitätsproblem} duplicate_payment {Doppelte Zahlung} customer_cancelled {Vom Kunden storniert} other {Sonstiges}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatische Antworten",
       "accountDeletion": "Konto löschen",
       "loyalty": "Kundenbindung",
-      "accounting": "Buchhaltung"
+      "accounting": "Buchhaltung",
+      "reviews": "Bewertungen"
     },
     "walkthrough": {
       "title": "Neu bei HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Trinkgelder"
       },
       "seeSent": "Gesendetes ansehen ›",
-      "waiting": "{day} wartet darauf, dass {event} beendet wird."
+      "waiting": "{day} wartet darauf, dass {event} beendet wird.",
+      "needsXeroKeys": "Xero-App-Schlüssel fehlen",
+      "needsIntuitKeys": "Intuit-App-Schlüssel fehlen"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Berichtsseiten",
-      "sales": "Umsatz & Gewinn",
+      "sales": "Umsatz",
       "forecasts": "Prognosen",
       "accounting": "Buchhaltung"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen",
         "sending": "Wird bald gesendet"
       }
+    },
+    "sales": {
+      "followsDates": "Alles darunter folgt diesen Daten",
+      "average": "Durchschnittliche Bestellung",
+      "whatSold": "Was verkauft wurde",
+      "allItems": "Alle Artikel ›",
+      "money": "Geld",
+      "dlOrders": "⬇ Bestellungen (Tabelle)",
+      "dlEvents": "⬇ Events (Tabelle)",
+      "dlDaily": "⬇ Tageszusammenfassung",
+      "downloadHelp": "Xero-, QuickBooks- und Sage-Dateien lassen sich direkt in das jeweilige Programm importieren. Die Tabellen öffnen sich in Excel oder Numbers. FreeAgent: Geben Sie Ihrer Steuerberatung die Tageszusammenfassung.",
+      "sentTo": "Gesendet an {program}",
+      "draftsOn": "Entwürfe an",
+      "clamped": "Es werden die letzten {n} Tage dieses Zeitraums angezeigt."
     }
   },
   "socialPosts": {

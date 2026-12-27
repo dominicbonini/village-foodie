@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Pagine dei report",
-    "sales": "Vendite e profitti",
+    "sales": "Vendite",
     "forecasts": "Previsioni",
     "accounting": "Contabilità"
   },
@@ -331,5 +331,19 @@
       "waiting": "In attesa — chiudi {event} per completare la giornata",
       "sending": "Invio a breve"
     }
+  },
+  "sales": {
+    "followsDates": "Tutto ciò che segue usa queste date",
+    "average": "Ordine medio",
+    "whatSold": "Cosa si è venduto",
+    "allItems": "Tutti gli articoli ›",
+    "money": "Soldi",
+    "dlOrders": "⬇ Ordini (foglio di calcolo)",
+    "dlEvents": "⬇ Eventi (foglio di calcolo)",
+    "dlDaily": "⬇ Riepilogo giornaliero",
+    "downloadHelp": "I file per Xero, QuickBooks e Sage si importano direttamente in quel programma. I fogli di calcolo si aprono con Excel o Numbers. FreeAgent: dai il riepilogo giornaliero al tuo commercialista.",
+    "sentTo": "Inviato a {program}",
+    "draftsOn": "bozze attive",
+    "clamped": "Sono mostrati gli ultimi {n} giorni di queste date."
   }
 }

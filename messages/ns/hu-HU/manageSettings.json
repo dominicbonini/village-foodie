@@ -10,7 +10,8 @@
     "autoReplies": "Automatikus válaszok",
     "accountDeletion": "Fiók törlése",
     "loyalty": "Törzsvásárlók",
-    "accounting": "Könyvelés"
+    "accounting": "Könyvelés",
+    "reviews": "Értékelések"
   },
   "walkthrough": {
     "title": "Új a HatchGrabben?",
@@ -393,6 +394,8 @@
       "tips": "Borravalók"
     },
     "seeSent": "Elküldött tételek megtekintése ›",
-    "waiting": "{day}: várakozás, amíg {event} befejeződik."
+    "waiting": "{day}: várakozás, amíg {event} befejeződik.",
+    "needsXeroKeys": "Hiányoznak a Xero-alkalmazás kulcsai",
+    "needsIntuitKeys": "Hiányoznak az Intuit-alkalmazás kulcsai"
   }
 }

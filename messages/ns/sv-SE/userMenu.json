@@ -15,5 +15,7 @@
   "terms": "Villkor",
   "signOut": "Logga ut",
   "close": "Stäng",
-  "loyalty": "Lojalitet"
+  "loyalty": "Lojalitet",
+  "devPreview": "Dev-förhandsvisning",
+  "devAccounting": "Bokföringskoppling"
 }

@@ -53,6 +53,39 @@ interface UserMenuProps {
   onOpenKDS?: () => void
   /** loyalty-3: opens the Loyalty panel. loyalty-polish-1 (27 Dec 2026): shown at every width — the link row no longer has a "Loyalty". */
   onOpenLoyalty?: () => void
+  /** reports-sales-1 (27 Dec 2026): the "Dev preview" switches — passed by the dashboard and Manage only; drawn ONLY on the dev server
+   *  (NODE_ENV 'development'; a production build drops the block entirely). */
+  devPreview?: boolean
+}
+
+/* reports-sales-1: DEV PREVIEW (dev server only). Two switches, both ON by default, that write this browser's cookies and reload:
+ *   Loyalty               → hg-loyalty-local=on|off            (lib/loyalty/gate.ts)
+ *   Accounting connection → hg-accounting-preview=on|off       (lib/accounting/preview.ts — Settings › Accounting, Reports › Sales' "Sent to …")
+ *                           hg-accounting-connection=on|off    (lib/accounting/connection-shown.ts — the website's wording)
+ * A production build never reads any of the three (scripts/reports-sales-1.cjs proves it). */
+const DEV_COOKIE_AGE = 60 * 60 * 24 * 365
+function readCookie(name: string): string | null {
+  for (const part of document.cookie.split(';')) { const [k, ...v] = part.trim().split('='); if (k === name) return decodeURIComponent(v.join('=')) }
+  return null
+}
+function writeCookie(name: string, on: boolean) { document.cookie = `${name}=${on ? 'on' : 'off'}; path=/; max-age=${DEV_COOKIE_AGE}; samesite=lax` }
+function DevPreviewSection({ label }: { label: (k: 'devPreview' | 'loyalty' | 'devAccounting') => string }) {
+  const loyaltyOn = readCookie('hg-loyalty-local') !== 'off'
+  const accountingOn = readCookie('hg-accounting-preview') !== 'off'
+  const flip = (names: string[], on: boolean) => { names.forEach(n => writeCookie(n, on)); window.location.reload() }
+  return (
+    <div className="border-t border-slate-100 bg-amber-50/60 px-4 py-2" data-dev-preview="">
+      <p className="text-[11px] font-bold uppercase tracking-wide text-amber-700">{label('devPreview')}</p>
+      <div className="mt-1 flex items-center justify-between py-1" data-dev-preview-loyalty={loyaltyOn ? 'on' : 'off'}>
+        <span className="text-sm text-slate-700">{label('loyalty')}</span>
+        <Toggle on={loyaltyOn} ariaLabel={label('loyalty')} onToggle={() => flip(['hg-loyalty-local'], !loyaltyOn)} />
+      </div>
+      <div className="flex items-center justify-between py-1" data-dev-preview-accounting={accountingOn ? 'on' : 'off'}>
+        <span className="text-sm text-slate-700">{label('devAccounting')}</span>
+        <Toggle on={accountingOn} ariaLabel={label('devAccounting')} onToggle={() => flip(['hg-accounting-preview', 'hg-accounting-connection'], !accountingOn)} />
+      </div>
+    </div>
+  )
 }
 
 export default function UserMenu({
@@ -78,6 +111,7 @@ export default function UserMenu({
   onShowQR,
   onOpenKDS,
   onOpenLoyalty,
+  devPreview,
 }: UserMenuProps) {
   const t = useT('userMenu')
   // legal-languages-1: the documents in the truck's language (English with no provider — the admin page — as before).
@@ -296,6 +330,8 @@ export default function UserMenu({
                 two more action items. That styling is the whole reason this placement is unobjectionable;
                 promoting it to the action list is what would make the menu feel cluttered.
                 Routes come from lib/legal.ts; never type them here. */}
+            {devPreview && process.env.NODE_ENV === 'development' && <DevPreviewSection label={k => t(k)} />}
+
             <hr className="border-slate-100" />
             <Link
               href={privacyHref}

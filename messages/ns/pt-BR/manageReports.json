@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Páginas de relatórios",
-    "sales": "Vendas e lucro",
+    "sales": "Vendas",
     "forecasts": "Previsões",
     "accounting": "Contabilidade"
   },
@@ -331,5 +331,19 @@
       "waiting": "Aguardando — feche {event} para concluir este dia",
       "sending": "Envio em breve"
     }
+  },
+  "sales": {
+    "followsDates": "Tudo abaixo segue estas datas",
+    "average": "Pedido médio",
+    "whatSold": "O que vendeu",
+    "allItems": "Todos os itens ›",
+    "money": "Dinheiro",
+    "dlOrders": "⬇ Pedidos (planilha)",
+    "dlEvents": "⬇ Eventos (planilha)",
+    "dlDaily": "⬇ Resumo diário",
+    "downloadHelp": "Os arquivos do Xero, QuickBooks e Sage são importados direto nesse programa. As planilhas abrem no Excel ou no Numbers. FreeAgent: entregue o resumo diário ao seu contador.",
+    "sentTo": "Enviado para {program}",
+    "draftsOn": "rascunhos ativados",
+    "clamped": "Mostrando os últimos {n} dias destas datas."
   }
 }

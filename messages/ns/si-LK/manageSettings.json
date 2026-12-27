@@ -10,7 +10,8 @@
     "autoReplies": "ස්වයංක්‍රීය පිළිතුරු",
     "accountDeletion": "ගිණුම මකා දැමීම",
     "loyalty": "ලෝයල්ටි",
-    "accounting": "ගිණුම්කරණය"
+    "accounting": "ගිණුම්කරණය",
+    "reviews": "සමාලෝචන"
   },
   "walkthrough": {
     "title": "HatchGrab ඔබට අලුත්ද?",
@@ -393,6 +394,8 @@
       "tips": "ටිප්"
     },
     "seeSent": "යවා ඇති දේ බලන්න ›",
-    "waiting": "{event} වසන තෙක් {day} රැඳී සිටී."
+    "waiting": "{event} වසන තෙක් {day} රැඳී සිටී.",
+    "needsXeroKeys": "Xero යෙදුම් යතුරු අවශ්‍යයි",
+    "needsIntuitKeys": "Intuit යෙදුම් යතුරු අවශ්‍යයි"
   }
 }

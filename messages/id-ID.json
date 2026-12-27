@@ -1760,7 +1760,9 @@
     "terms": "Ketentuan",
     "signOut": "Keluar",
     "close": "Tutup",
-    "loyalty": "Loyalitas"
+    "loyalty": "Loyalitas",
+    "devPreview": "Pratinjau dev",
+    "devAccounting": "Koneksi akuntansi"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item tidak tersedia} not_collected {Pesanan tidak diambil} wrong_or_missing_item {Item salah atau kurang} quality_issue {Masalah kualitas} duplicate_payment {Pembayaran ganda} customer_cancelled {Dibatalkan pelanggan} other {Lainnya}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Balasan otomatis",
       "accountDeletion": "Penghapusan akun",
       "loyalty": "Loyalitas",
-      "accounting": "Akuntansi"
+      "accounting": "Akuntansi",
+      "reviews": "Ulasan"
     },
     "walkthrough": {
       "title": "Baru di HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Tip"
       },
       "seeSent": "Lihat yang sudah dikirim ›",
-      "waiting": "{day} menunggu {event} ditutup."
+      "waiting": "{day} menunggu {event} ditutup.",
+      "needsXeroKeys": "Perlu kunci aplikasi Xero",
+      "needsIntuitKeys": "Perlu kunci aplikasi Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Halaman laporan",
-      "sales": "Penjualan & laba",
+      "sales": "Penjualan",
       "forecasts": "Perkiraan",
       "accounting": "Akuntansi"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut",
         "sending": "Segera dikirim"
       }
+    },
+    "sales": {
+      "followsDates": "Semua di bawah mengikuti tanggal ini",
+      "average": "Rata-rata pesanan",
+      "whatSold": "Yang terjual",
+      "allItems": "Semua item ›",
+      "money": "Uang",
+      "dlOrders": "⬇ Pesanan (spreadsheet)",
+      "dlEvents": "⬇ Acara (spreadsheet)",
+      "dlDaily": "⬇ Ringkasan harian",
+      "downloadHelp": "File Xero, QuickBooks, dan Sage langsung diimpor ke program tersebut. Spreadsheet bisa dibuka di Excel atau Numbers. FreeAgent: berikan ringkasan harian kepada akuntan Anda.",
+      "sentTo": "Dikirim ke {program}",
+      "draftsOn": "draf aktif",
+      "clamped": "Menampilkan {n} hari terakhir dari tanggal ini."
     }
   },
   "socialPosts": {

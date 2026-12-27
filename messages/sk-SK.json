@@ -1760,7 +1760,9 @@
     "terms": "Podmienky",
     "signOut": "Odhlásiť sa",
     "close": "Zavrieť",
-    "loyalty": "Vernostný program"
+    "loyalty": "Vernostný program",
+    "devPreview": "Náhľad pre vývoj",
+    "devAccounting": "Prepojenie s účtovníctvom"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Položka nedostupná} not_collected {Objednávka nevyzdvihnutá} wrong_or_missing_item {Nesprávna alebo chýbajúca položka} quality_issue {Problém s kvalitou} duplicate_payment {Duplicitná platba} customer_cancelled {Zrušené zákazníkom} other {Iné}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatické odpovede",
       "accountDeletion": "Zrušenie účtu",
       "loyalty": "Vernostný program",
-      "accounting": "Účtovníctvo"
+      "accounting": "Účtovníctvo",
+      "reviews": "Recenzie"
     },
     "walkthrough": {
       "title": "Prvýkrát v HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Prepitné"
       },
       "seeSent": "Pozrite si, čo sa odoslalo ›",
-      "waiting": "{day} čaká na uzavretie udalosti {event}."
+      "waiting": "{day} čaká na uzavretie udalosti {event}.",
+      "needsXeroKeys": "Chýbajú kľúče aplikácie Xero",
+      "needsIntuitKeys": "Chýbajú kľúče aplikácie Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Sekcie štatistík",
-      "sales": "Predaj a zisk",
+      "sales": "Predaj",
       "forecasts": "Prognózy",
       "accounting": "Účtovníctvo"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Čaká sa — zatvorte {event} a deň sa dokončí",
         "sending": "Čoskoro sa odošle"
       }
+    },
+    "sales": {
+      "followsDates": "Všetko nižšie sa riadi týmito dátumami",
+      "average": "Priemerná objednávka",
+      "whatSold": "Čo sa predalo",
+      "allItems": "Všetky položky ›",
+      "money": "Peniaze",
+      "dlOrders": "⬇ Objednávky (tabuľka)",
+      "dlEvents": "⬇ Akcie (tabuľka)",
+      "dlDaily": "⬇ Denný súhrn",
+      "downloadHelp": "Súbory pre Xero, QuickBooks a Sage sa importujú priamo do daného programu. Tabuľky otvoríte v Exceli alebo Numbers. FreeAgent: odovzdajte účtovníkovi denný súhrn.",
+      "sentTo": "Odoslané do {program}",
+      "draftsOn": "koncepty zapnuté",
+      "clamped": "Zobrazené posledné dni z týchto dátumov: {n}."
     }
   },
   "socialPosts": {

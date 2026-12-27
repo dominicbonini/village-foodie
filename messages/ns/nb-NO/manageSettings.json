@@ -10,7 +10,8 @@
     "autoReplies": "Automatiske svar",
     "accountDeletion": "Slett konto",
     "loyalty": "Lojalitet",
-    "accounting": "Regnskap"
+    "accounting": "Regnskap",
+    "reviews": "Anmeldelser"
   },
   "walkthrough": {
     "title": "Ny på HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Tips"
     },
     "seeSent": "Se hva som er sendt ›",
-    "waiting": "{day} venter på at {event} blir avsluttet."
+    "waiting": "{day} venter på at {event} blir avsluttet.",
+    "needsXeroKeys": "Mangler Xero-appens nøkler",
+    "needsIntuitKeys": "Mangler Intuit-appens nøkler"
   }
 }

@@ -15,5 +15,7 @@
   "terms": "Käyttöehdot",
   "signOut": "Kirjaudu ulos",
   "close": "Sulje",
-  "loyalty": "Kanta-asiakkaat"
+  "loyalty": "Kanta-asiakkaat",
+  "devPreview": "Kehittäjän esikatselu",
+  "devAccounting": "Kirjanpitoyhteys"
 }

@@ -1760,7 +1760,9 @@
     "terms": "শর্তাবলি",
     "signOut": "লগ আউট",
     "close": "বন্ধ করুন",
-    "loyalty": "লয়্যালটি"
+    "loyalty": "লয়্যালটি",
+    "devPreview": "ডেভ প্রিভিউ",
+    "devAccounting": "অ্যাকাউন্টিং সংযোগ"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {আইটেম পাওয়া যাচ্ছে না} not_collected {অর্ডার পিকআপ করা হয়নি} wrong_or_missing_item {ভুল আইটেম বা আইটেম বাদ পড়েছে} quality_issue {মানের সমস্যা} duplicate_payment {দুবার পেমেন্ট} customer_cancelled {গ্রাহক বাতিল করেছেন} other {অন্য কারণ}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "অটো-রিপ্লাই",
       "accountDeletion": "অ্যাকাউন্ট ডিলিট",
       "loyalty": "লয়্যালটি",
-      "accounting": "অ্যাকাউন্টিং"
+      "accounting": "অ্যাকাউন্টিং",
+      "reviews": "রিভিউ"
     },
     "walkthrough": {
       "title": "HatchGrab-এ নতুন?",
@@ -4561,7 +4564,9 @@
         "tips": "টিপ"
       },
       "seeSent": "কী পাঠানো হয়েছে দেখুন ›",
-      "waiting": "{day} {event} বন্ধ হওয়ার অপেক্ষায় আছে।"
+      "waiting": "{day} {event} বন্ধ হওয়ার অপেক্ষায় আছে।",
+      "needsXeroKeys": "Xero অ্যাপের কী দরকার",
+      "needsIntuitKeys": "Intuit অ্যাপের কী দরকার"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "রিপোর্টের পাতা",
-      "sales": "বিক্রি ও লাভ",
+      "sales": "বিক্রি",
       "forecasts": "পূর্বাভাস",
       "accounting": "অ্যাকাউন্টিং"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "অপেক্ষায় — এই দিনটি শেষ করতে {event} বন্ধ করুন",
         "sending": "শিগগিরই পাঠানো হবে"
       }
+    },
+    "sales": {
+      "followsDates": "নিচের সবকিছু এই তারিখগুলো অনুযায়ী",
+      "average": "গড় অর্ডার",
+      "whatSold": "কী বিক্রি হয়েছে",
+      "allItems": "সব আইটেম ›",
+      "money": "টাকা",
+      "dlOrders": "⬇ অর্ডার (স্প্রেডশিট)",
+      "dlEvents": "⬇ ইভেন্ট (স্প্রেডশিট)",
+      "dlDaily": "⬇ দৈনিক সারসংক্ষেপ",
+      "downloadHelp": "Xero, QuickBooks ও Sage ফাইল সরাসরি সেই প্রোগ্রামে ইমপোর্ট হয়। স্প্রেডশিট Excel বা Numbers-এ খোলে। FreeAgent: দৈনিক সারসংক্ষেপটি আপনার হিসাবরক্ষককে দিন।",
+      "sentTo": "{program}-এ পাঠানো হয়েছে",
+      "draftsOn": "ড্রাফট চালু",
+      "clamped": "এই তারিখগুলোর শেষ {n} দিন দেখানো হচ্ছে।"
     }
   },
   "socialPosts": {

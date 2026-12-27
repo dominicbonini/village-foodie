@@ -15,5 +15,7 @@
   "terms": "Feltételek",
   "signOut": "Kijelentkezés",
   "close": "Bezárás",
-  "loyalty": "Törzsvásárlók"
+  "loyalty": "Törzsvásárlók",
+  "devPreview": "Fejlesztői előnézet",
+  "devAccounting": "Könyvelési kapcsolat"
 }

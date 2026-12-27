@@ -1760,7 +1760,9 @@
     "terms": "이용약관",
     "signOut": "로그아웃",
     "close": "닫기",
-    "loyalty": "단골 혜택"
+    "loyalty": "단골 혜택",
+    "devPreview": "개발 미리보기",
+    "devAccounting": "회계 연결"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {메뉴 제공 불가} not_collected {주문 미픽업} wrong_or_missing_item {잘못되거나 누락된 메뉴} quality_issue {품질 문제} duplicate_payment {중복 결제} customer_cancelled {손님 취소} other {기타}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "자동 응답",
       "accountDeletion": "계정 삭제",
       "loyalty": "단골 혜택",
-      "accounting": "회계"
+      "accounting": "회계",
+      "reviews": "리뷰"
     },
     "walkthrough": {
       "title": "HatchGrab이 처음이신가요?",
@@ -4561,7 +4564,9 @@
         "tips": "팁"
       },
       "seeSent": "보낸 내역 보기 ›",
-      "waiting": "{day}: {event} 마감을 기다리는 중입니다."
+      "waiting": "{day}: {event} 마감을 기다리는 중입니다.",
+      "needsXeroKeys": "Xero 앱 키가 필요합니다",
+      "needsIntuitKeys": "Intuit 앱 키가 필요합니다"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "보고서 페이지",
-      "sales": "매출 및 수익",
+      "sales": "매출",
       "forecasts": "예측",
       "accounting": "회계"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "대기 중 — 이 날을 마치려면 {event}을(를) 마감하세요",
         "sending": "곧 전송"
       }
+    },
+    "sales": {
+      "followsDates": "아래 내용은 모두 이 날짜를 따릅니다",
+      "average": "평균 주문 금액",
+      "whatSold": "판매된 품목",
+      "allItems": "전체 품목 ›",
+      "money": "금액",
+      "dlOrders": "⬇ 주문 (스프레드시트)",
+      "dlEvents": "⬇ 영업 일정 (스프레드시트)",
+      "dlDaily": "⬇ 일일 요약",
+      "downloadHelp": "Xero, QuickBooks, Sage 파일은 해당 프로그램에 바로 가져올 수 있습니다. 스프레드시트는 Excel이나 Numbers에서 열립니다. FreeAgent: 일일 요약을 세무사에게 전달하세요.",
+      "sentTo": "{program}(으)로 전송됨",
+      "draftsOn": "임시 저장 켜짐",
+      "clamped": "이 기간의 최근 {n}일을 표시합니다."
     }
   },
   "socialPosts": {

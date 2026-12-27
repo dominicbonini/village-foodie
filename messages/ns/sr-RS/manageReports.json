@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Stranice izveštaja",
-    "sales": "Prodaja i profit",
+    "sales": "Prodaja",
     "forecasts": "Prognoze",
     "accounting": "Knjigovodstvo"
   },
@@ -331,5 +331,19 @@
       "waiting": "Čeka — zatvorite {event} da biste završili ovaj dan",
       "sending": "Uskoro se šalje"
     }
+  },
+  "sales": {
+    "followsDates": "Sve ispod prati ove datume",
+    "average": "Prosečna porudžbina",
+    "whatSold": "Šta se prodalo",
+    "allItems": "Sve stavke ›",
+    "money": "Novac",
+    "dlOrders": "⬇ Porudžbine (tabela)",
+    "dlEvents": "⬇ Događaji (tabela)",
+    "dlDaily": "⬇ Dnevni pregled",
+    "downloadHelp": "Datoteke za Xero, QuickBooks i Sage uvoze se direktno u taj program. Tabele se otvaraju u Excelu ili Numbers-u. FreeAgent: knjigovođi dajte dnevni pregled.",
+    "sentTo": "Poslato u {program}",
+    "draftsOn": "nacrti uključeni",
+    "clamped": "Prikazani su poslednji dani ovih datuma: {n}."
   }
 }

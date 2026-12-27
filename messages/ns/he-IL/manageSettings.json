@@ -10,7 +10,8 @@
     "autoReplies": "מענה אוטומטי",
     "accountDeletion": "מחיקת החשבון",
     "loyalty": "מועדון לקוחות",
-    "accounting": "הנהלת חשבונות"
+    "accounting": "הנהלת חשבונות",
+    "reviews": "ביקורות"
   },
   "walkthrough": {
     "title": "חדשים ב-HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "טיפים"
     },
     "seeSent": "לצפייה במה שנשלח ›",
-    "waiting": "{day} ממתין לסיום {event}."
+    "waiting": "{day} ממתין לסיום {event}.",
+    "needsXeroKeys": "חסרים מפתחות האפליקציה של Xero",
+    "needsIntuitKeys": "חסרים מפתחות האפליקציה של Intuit"
   }
 }

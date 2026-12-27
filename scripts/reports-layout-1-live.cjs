@@ -8,6 +8,7 @@
 // /manage/<token> on the dev server, ONE headless Chromium, with EVERY /api call answered here from fixtures (the reviews-1-screens
 // pattern): a made-up GB copy of the test truck, "Test Kitchen (reports-layout-1)". Nothing reaches a database or any other service —
 // anything not on localhost is aborted. Steps at each width (UK, en-GB):
+// RE-PINNED (reports-sales-1): Reports › Accounting is now "Sent to …" in Reports › Sales; both hand-offs land there (no ?section=).
 //   ?tab=reports → Sales & profit (no ?section=); the Forecasts pill → ?section=forecasts; a link straight to ?section=accounting opens
 //   Reports › Accounting; "Settings ›" → Settings, #accounting, the Accounting section scrolled to below the bar (its tab lit);
 //   "See what's been sent ›" → Reports › Accounting again; the waiting line in Settings.
@@ -105,10 +106,12 @@ async function run() {
         await page.locator('[data-reports-section="forecasts"]').click(); await page.waitForSelector('[data-forecasts]'); await page.waitForTimeout(400)
         t(`${W} the Forecasts pill → ?section=forecasts (the tab stays reports)`, url().searchParams.get('section') === 'forecasts' && url().searchParams.get('tab') === 'reports', page.url())
         await page.goto(`${BASE}/manage/${TOKEN}?section=accounting`, { waitUntil: 'domcontentloaded', timeout: 180000 })
-        await page.waitForSelector('[data-accounting-tab-status="connected"]', { timeout: 180000 }); await page.waitForTimeout(500)
-        t(`${W} a link to ?section=accounting opens Reports › Accounting`, (await page.locator('[data-reports-section="accounting"]').getAttribute('aria-selected')) === 'true')
+        // RE-PINNED (reports-sales-1, 27 December 2026): the Accounting pill is gone — an old ?section=accounting link opens Reports › Sales at "Sent to …"
+        await page.waitForSelector('[data-reports-sent="connected"]', { timeout: 180000 }); await page.waitForTimeout(1200)
+        const sentAt = await page.evaluate(() => { const r = document.querySelector('[data-reports-sent="connected"]').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight } })
+        t(`${W} RE-PINNED (reports-sales-1): a link to ?section=accounting opens Reports › Sales, "Sent to Xero" in view`, (await page.locator('[data-reports-section="sales"]').getAttribute('aria-selected')) === 'true' && (await page.locator('[data-reports-section]').count()) === 2 && sentAt.top < sentAt.h && sentAt.bottom > 0, sentAt)
         await shot('1-reports-accounting')
-        await page.locator('[data-accounting-tab-settings]').click()
+        await page.locator('[data-reports-sent="connected"] [data-accounting-tab-settings]').click()
         await page.waitForSelector('[data-accounting-connected]', { timeout: 30000 }); await page.waitForTimeout(1800)
         const pos = await page.evaluate(() => {
           const s = document.getElementById('accounting'); const bar = document.querySelector('[data-settings-tab]')?.closest('[data-subtab-bar]')
@@ -119,8 +122,9 @@ async function run() {
         t(`${W} Settings › Accounting: "Wed 9 Dec is waiting for Night Market to be closed."`, (await page.locator('[data-accounting-waiting]').innerText()) === `${dayLabel('2026-12-09')} is waiting for Night Market to be closed.`)
         await shot('2-settings-accounting')
         await page.locator('[data-accounting-see-sent]').click()
-        await page.waitForSelector('[data-accounting-tab-status="connected"]', { timeout: 30000 }); await page.waitForTimeout(400)
-        t(`${W} "See what's been sent ›" → Reports › Accounting (?section=accounting, the #accounting dropped)`, (await page.locator('[data-reports-section="accounting"]').getAttribute('aria-selected')) === 'true' && url().searchParams.get('section') === 'accounting' && url().hash === '', page.url())
+        await page.waitForSelector('[data-reports-sent="connected"]', { timeout: 30000 }); await page.waitForTimeout(1200)
+        const seenAt = await page.evaluate(() => { const r = document.querySelector('[data-reports-sent="connected"]').getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight } })
+        t(`${W} RE-PINNED (reports-sales-1): "See what's been sent ›" → Reports › Sales at "Sent to …" (no ?section=, the #accounting dropped)`, (await page.locator('[data-reports-section="sales"]').getAttribute('aria-selected')) === 'true' && !url().searchParams.has('section') && seenAt.top < seenAt.h && seenAt.bottom > 0 && url().hash === '', page.url())
         t(`${W} no page error`, !errors.length, errors.join(' / '))
       } finally { await ctx.close() }
     }

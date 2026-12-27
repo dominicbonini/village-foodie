@@ -15,5 +15,7 @@
   "terms": "Termini",
   "signOut": "Esci",
   "close": "Chiudi",
-  "loyalty": "Fedeltà"
+  "loyalty": "Fedeltà",
+  "devPreview": "Anteprima dev",
+  "devAccounting": "Collegamento contabile"
 }

@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Rapportsidor",
-    "sales": "Försäljning och vinst",
+    "sales": "Försäljning",
     "forecasts": "Prognoser",
     "accounting": "Bokföring"
   },
@@ -331,5 +331,19 @@
       "waiting": "Väntar — stäng {event} för att slutföra dagen",
       "sending": "Skickas snart"
     }
+  },
+  "sales": {
+    "followsDates": "Allt nedan följer dessa datum",
+    "average": "Genomsnittlig beställning",
+    "whatSold": "Vad som sålde",
+    "allItems": "Alla artiklar ›",
+    "money": "Pengar",
+    "dlOrders": "⬇ Beställningar (kalkylblad)",
+    "dlEvents": "⬇ Evenemang (kalkylblad)",
+    "dlDaily": "⬇ Daglig sammanställning",
+    "downloadHelp": "Filerna för Xero, QuickBooks och Sage importeras direkt i programmet. Kalkylbladen öppnas i Excel eller Numbers. FreeAgent: ge din redovisningskonsult den dagliga sammanställningen.",
+    "sentTo": "Skickat till {program}",
+    "draftsOn": "utkast på",
+    "clamped": "Visar de senaste {n} dagarna av dessa datum."
   }
 }

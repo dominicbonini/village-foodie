@@ -1760,7 +1760,9 @@
     "terms": "ເງື່ອນໄຂການໃຊ້ງານ",
     "signOut": "ອອກຈາກລະບົບ",
     "close": "ປິດ",
-    "loyalty": "ລາງວັນລູກຄ້າປະຈຳ"
+    "loyalty": "ລາງວັນລູກຄ້າປະຈຳ",
+    "devPreview": "ຕົວຢ່າງສຳລັບນັກພັດທະນາ",
+    "devAccounting": "ການເຊື່ອມຕໍ່ບັນຊີ"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {ລາຍການບໍ່ມີ} not_collected {ລູກຄ້າບໍ່ມາຮັບອໍເດີ້} wrong_or_missing_item {ລາຍການຜິດ ຫຼື ຂາດ} quality_issue {ບັນຫາດ້ານຄຸນນະພາບ} duplicate_payment {ຈ່າຍເງິນຊ້ຳ} customer_cancelled {ລູກຄ້າຍົກເລີກ} other {ອື່ນໆ}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "ຕອບກັບອັດຕະໂນມັດ",
       "accountDeletion": "ການລຶບບັນຊີ",
       "loyalty": "ລາງວັນລູກຄ້າປະຈຳ",
-      "accounting": "ການບັນຊີ"
+      "accounting": "ການບັນຊີ",
+      "reviews": "ລີວິວ"
     },
     "walkthrough": {
       "title": "ຫາກໍເລີ່ມໃຊ້ HatchGrab ບໍ່?",
@@ -4561,7 +4564,9 @@
         "tips": "ເງິນທິບ"
       },
       "seeSent": "ເບິ່ງສິ່ງທີ່ສົ່ງແລ້ວ ›",
-      "waiting": "{day} ກຳລັງລໍຖ້າໃຫ້ປິດ {event}."
+      "waiting": "{day} ກຳລັງລໍຖ້າໃຫ້ປິດ {event}.",
+      "needsXeroKeys": "ຕ້ອງມີກະແຈແອັບ Xero",
+      "needsIntuitKeys": "ຕ້ອງມີກະແຈແອັບ Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "ໜ້າລາຍງານ",
-      "sales": "ຍອດຂາຍ ແລະ ກຳໄລ",
+      "sales": "ຍອດຂາຍ",
       "forecasts": "ການຄາດຄະເນ",
       "accounting": "ການບັນຊີ"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "ລໍຖ້າ — ປິດ {event} ເພື່ອປິດຍອດມື້ດັ່ງກ່າວ",
         "sending": "ຈະສົ່ງໃນໄວໆນີ້"
       }
+    },
+    "sales": {
+      "followsDates": "ທຸກຢ່າງດ້ານລຸ່ມເປັນໄປຕາມວັນທີເຫຼົ່ານີ້",
+      "average": "ອໍເດີ້ສະເລ່ຍ",
+      "whatSold": "ສິ່ງທີ່ຂາຍໄດ້",
+      "allItems": "ທຸກລາຍການ ›",
+      "money": "ເງິນ",
+      "dlOrders": "⬇ ອໍເດີ້ (ສະເປຣດຊີດ)",
+      "dlEvents": "⬇ ງານ (ສະເປຣດຊີດ)",
+      "dlDaily": "⬇ ສະຫຼຸບປະຈຳວັນ",
+      "downloadHelp": "ໄຟລ໌ Xero, QuickBooks ແລະ Sage ນຳເຂົ້າໂປຣແກຣມນັ້ນໄດ້ໂດຍກົງ. ສະເປຣດຊີດເປີດໄດ້ໃນ Excel ຫຼື Numbers. FreeAgent: ກະລຸນາສົ່ງສະຫຼຸບປະຈຳວັນໃຫ້ນັກບັນຊີຂອງທ່ານ.",
+      "sentTo": "ສົ່ງໄປ {program} ແລ້ວ",
+      "draftsOn": "ເປີດສະບັບຮ່າງ",
+      "clamped": "ກຳລັງສະແດງ {n} ມື້ສຸດທ້າຍຂອງວັນທີເຫຼົ່ານີ້."
     }
   },
   "socialPosts": {

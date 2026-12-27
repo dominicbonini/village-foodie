@@ -15,5 +15,7 @@
   "terms": "Skilmálar",
   "signOut": "Skrá út",
   "close": "Loka",
-  "loyalty": "Vildarkerfi"
+  "loyalty": "Vildarkerfi",
+  "devPreview": "Forskoðun fyrir þróun",
+  "devAccounting": "Bókhaldstenging"
 }

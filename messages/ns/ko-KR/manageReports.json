@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "보고서 페이지",
-    "sales": "매출 및 수익",
+    "sales": "매출",
     "forecasts": "예측",
     "accounting": "회계"
   },
@@ -331,5 +331,19 @@
       "waiting": "대기 중 — 이 날을 마치려면 {event}을(를) 마감하세요",
       "sending": "곧 전송"
     }
+  },
+  "sales": {
+    "followsDates": "아래 내용은 모두 이 날짜를 따릅니다",
+    "average": "평균 주문 금액",
+    "whatSold": "판매된 품목",
+    "allItems": "전체 품목 ›",
+    "money": "금액",
+    "dlOrders": "⬇ 주문 (스프레드시트)",
+    "dlEvents": "⬇ 영업 일정 (스프레드시트)",
+    "dlDaily": "⬇ 일일 요약",
+    "downloadHelp": "Xero, QuickBooks, Sage 파일은 해당 프로그램에 바로 가져올 수 있습니다. 스프레드시트는 Excel이나 Numbers에서 열립니다. FreeAgent: 일일 요약을 세무사에게 전달하세요.",
+    "sentTo": "{program}(으)로 전송됨",
+    "draftsOn": "임시 저장 켜짐",
+    "clamped": "이 기간의 최근 {n}일을 표시합니다."
   }
 }

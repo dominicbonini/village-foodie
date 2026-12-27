@@ -10,7 +10,8 @@
     "autoReplies": "Автоматични отговори",
     "accountDeletion": "Изтриване на акаунта",
     "loyalty": "Лоялност",
-    "accounting": "Счетоводство"
+    "accounting": "Счетоводство",
+    "reviews": "Отзиви"
   },
   "walkthrough": {
     "title": "Нови сте в HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Бакшиши"
     },
     "seeSent": "Вижте какво е изпратено ›",
-    "waiting": "{day} чака затварянето на {event}."
+    "waiting": "{day} чака затварянето на {event}.",
+    "needsXeroKeys": "Липсват ключовете на приложението Xero",
+    "needsIntuitKeys": "Липсват ключовете на приложението Intuit"
   }
 }

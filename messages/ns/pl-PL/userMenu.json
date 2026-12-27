@@ -15,5 +15,7 @@
   "terms": "Regulamin",
   "signOut": "Wyloguj się",
   "close": "Zamknij",
-  "loyalty": "Program lojalnościowy"
+  "loyalty": "Program lojalnościowy",
+  "devPreview": "Podgląd dev",
+  "devAccounting": "Połączenie z księgowością"
 }

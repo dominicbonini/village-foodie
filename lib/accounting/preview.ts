@@ -1,0 +1,62 @@
+// lib/accounting/preview.ts — reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): THE ACCOUNTING DEV PREVIEW. Server only.
+// On the dev server (NODE_ENV 'development') and ONLY there, Settings › Accounting and Reports › Sales' "Sent to …" section are shown by
+// default with accounting-1's fixture connection (the one scripts/accounting-1-screens.cjs draws: Xero, "Pizza Kitchen Ltd", drafts on),
+// so both can be looked at on localhost without any app keys. Read-only and offline: nothing is fetched from Xero or Intuit, and the
+// preview's Save / Create / Send now answer "done" without writing a row.
+//   • cookie `hg-accounting-preview`: absent or `on` = preview; `off` = the real behaviour (no keys → no section, as in production);
+//     `disconnected` = the preview's not-connected state (what the preview's Disconnect sets), with the Connect buttons disabled and
+//     labelled "Needs the Xero app keys" / "Needs the Intuit app keys" while those keys are missing.
+//   • The preview only stands in while NO program's keys are set; with real keys the real connection is read as usual.
+//   • 🔴 A production build never honours the cookie: accountingPreviewOn() is false whenever NODE_ENV is not 'development', and it needs
+//     a real request (jobs and crons never see the preview). Checked by scripts/reports-sales-1.cjs (bundled with NODE_ENV=production).
+import 'server-only'
+import { cookieOf } from '@/lib/loyalty/gate'
+import { configuredProviders, PROVIDERS, type ProviderId } from '@/lib/accounting/config'
+
+export const ACCOUNTING_PREVIEW_COOKIE = 'hg-accounting-preview'
+type Req = { headers: { get(name: string): string | null } } | null | undefined
+
+/** The preview's state for this request: null = no preview (production, no request, cookie `off`, or real keys are set). */
+export function accountingPreviewState(req: Req): null | 'connected' | 'disconnected' {
+  if (process.env.NODE_ENV !== 'development' || !req) return null
+  const v = cookieOf(req, ACCOUNTING_PREVIEW_COOKIE)
+  if (v === 'off') return null
+  if (configuredProviders().length > 0) return null
+  return v === 'disconnected' ? 'disconnected' : 'connected'
+}
+export const accountingPreviewOn = (req: Req): boolean => accountingPreviewState(req) !== null
+
+/** Dev server only: the programs whose keys are missing (their Connect buttons are drawn disabled, "Needs the … app keys"). */
+export function providersNeedingKeys(req: Req): ProviderId[] {
+  if (process.env.NODE_ENV !== 'development' || !req || cookieOf(req, ACCOUNTING_PREVIEW_COOKIE) === 'off') return []
+  const set = configuredProviders()
+  return PROVIDERS.filter(p => !set.includes(p))
+}
+
+// ── accounting-1's fixture (scripts/accounting-1-screens.cjs, the "connected" state) ─────────────────────────────────────────────
+const acc = (id: string, code: string, name: string) => ({ id, label: `${code} · ${name}` })
+const SALES = [acc('A200', '200', 'Sales'), acc('A260', '260', 'Other Revenue')]
+const PAYABLE = [acc('ACRD', '612', 'Card reader clearing'), acc('ACSH', '611', 'Cash takings'), acc('ASTR', '610', 'Stripe clearing'), acc('AWLK', '613', 'Walk-up takings'), acc('A090', '090', 'Business Bank Account')]
+const ALL = [...SALES, acc('ATIP', '820', 'Tips'), ...PAYABLE]
+export const PREVIEW_CONNECTION = {
+  provider: 'xero' as const, program: 'Xero', orgName: 'Pizza Kitchen Ltd', status: 'active' as const, pauseReason: null, pausePart: null, pausePartLabel: null,
+  drafts: true, draftsAvailable: true, lastSent: { at: '2 Dec, 05:04', day: 'Tue 1 Dec', amount: '£604.50', reference: 'HG-20261201-SALES' }, failure: null,
+  rows: [
+    { row: 'sales', picked: 'A200', choices: ALL }, { row: 'delivery', picked: 'A200', choices: ALL }, { row: 'tips', picked: 'ATIP', choices: ALL },
+    { row: 'online', picked: 'ASTR', choices: PAYABLE }, { row: 'cash', picked: 'ACSH', choices: PAYABLE }, { row: 'card', picked: 'ACRD', choices: PAYABLE },
+    { row: 'unmarked', picked: 'AWLK', choices: PAYABLE },
+  ],
+  taxRows: [
+    { key: 'none', rateMilli: null, picked: 'NONE', choices: [{ id: 'NONE', label: 'No VAT' }] },
+    { key: 'taxable:20000', rateMilli: 20000, picked: 'OUTPUT2', choices: [{ id: 'OUTPUT2', label: '20% (VAT on Income)' }] },
+  ],
+  creatable: ['unmarked'], chartAt: '2026-12-02T05:04:00Z', stale: false,
+  preview: true,
+}
+/** What get_accounting_history reads as the connection while the preview is on (start_day far back: every day counts). */
+export const PREVIEW_HISTORY_CONN = { provider: 'xero' as const, org_name: 'Pizza Kitchen Ltd', status: 'active' as const, drafts: true, start_day: '2000-01-01' }
+
+/** Settings › Accounting's page in the preview. */
+export function previewAccountingPage(state: 'connected' | 'disconnected', planAllows: boolean, taxWord: string, needsKeys: ProviderId[]) {
+  return { available: true as const, providers: [...PROVIDERS], planAllows, taxWord, connection: state === 'connected' ? PREVIEW_CONNECTION : null, needsKeys, preview: true }
+}

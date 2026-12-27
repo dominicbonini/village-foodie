@@ -10,6 +10,8 @@
 //   • reports-layout-1 (26 Dec 2026): "See what's been sent ›" (Reports › Accounting — the daily summaries and their statuses) under the
 //     one-line "Last sent", and "{day} is waiting for {event} to be closed." when an event left open holds a day back (get_accounting_settings
 //     `waiting`, lib/accounting/history.ts waitingDay).
+//   • reports-sales-1 (27 Dec 2026): "See what's been sent ›" opens Reports › Sales at its "Sent to …" section; on the dev server a missing
+//     program's Connect button is drawn disabled, "Needs the Xero app keys" / "Needs the Intuit app keys" (`needsKeys`).
 // Saved through /api/manage: get_accounting_settings, update_accounting_settings, accounting_create_accounts,
 // accounting_disconnect (app/api/manage/route.ts).
 import { useCallback, useEffect, useState } from 'react'
@@ -31,7 +33,9 @@ type Conn = {
   taxRows: { key: string; rateMilli: number | null; picked: string | null; choices: Choice[] }[]
   creatable: Row[]; chartAt: string | null; stale: boolean
 }
-type Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null; waiting?: { day: string; label: string; event: string } | null }
+type Page = { available: true; providers: ProviderId[]; planAllows: boolean; taxWord: string; connection: Conn | null; waiting?: { day: string; label: string; event: string } | null
+  /** reports-sales-1 (dev server only, lib/accounting/preview.ts): programs whose app keys are missing — drawn disabled, "Needs the … app keys". */
+  needsKeys?: ProviderId[] }
 
 const PROGRAM: Record<ProviderId, string> = { xero: 'Xero', quickbooks: 'QuickBooks' }
 /** The brief's rows, in its order: the tax row sits after Food and drink sales. */
@@ -115,9 +119,11 @@ export function AccountingSettings({ api, showToast, onAvailable, connectHref, o
 
   const connectButtons = (
     <div className="flex flex-wrap gap-2" data-accounting-connect="">
-      {page.providers.map(p => (
-        <a key={p} href={connectHref(p)} className={`${btn} bg-slate-900 border-slate-900 text-white`} data-accounting-connect-button={p}>{t('accounting.connect', { program: PROGRAM[p] })}</a>
-      ))}
+      {page.providers.map(p => page.needsKeys?.includes(p)
+        ? <button key={p} type="button" disabled className={`${btn} bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed`} data-accounting-connect-button={p} data-needs-keys="">
+            {t(p === 'xero' ? 'accounting.needsXeroKeys' : 'accounting.needsIntuitKeys')}</button>
+        : <a key={p} href={connectHref(p)} className={`${btn} bg-slate-900 border-slate-900 text-white`} data-accounting-connect-button={p}>{t('accounting.connect', { program: PROGRAM[p] })}</a>
+      )}
     </div>
   )
 

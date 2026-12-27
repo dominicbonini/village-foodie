@@ -53,7 +53,8 @@ import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // r
 import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2
 import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1
 import { ReportsForecasts } from '@/components/manage/reports/ReportsForecasts'   // reports-layout-1: Reports › Forecasts
-import { ReportsAccounting } from '@/components/manage/reports/ReportsAccounting'   // reports-layout-1: Reports › Accounting (with accounting-1's downloads)
+import { ReportsSent } from '@/components/manage/reports/ReportsSent'   // reports-sales-1: Reports › Sales' "Sent to {program}" (was Reports › Accounting)
+import { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // reports-sales-1: Reports › Sales' one "For your accountant" card
 import '@/lib/i18n/catalog/delivery'
 import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
@@ -468,8 +469,10 @@ const SETTINGS_SECTIONS: { id: string; label: string }[] = [
   { id: 'delivery', label: 'Delivery' },
   // loyalty-2: drawn only while loyalty is on platform-wide (or the local override in development) — the section asks the server.
   { id: 'loyalty', label: 'Loyalty' },
-  // accounting-1: drawn only while a Xero / QuickBooks app is set up (env vars) — the section asks the server. After Loyalty: there is no
-  // Reviews sub-tab (Google reviews is a card inside Order settings), so this is the place "after Reviews" lands.
+  // reports-sales-1 (27 December 2026): Reviews — the Google reviews card, moved out of Order settings unchanged. After Loyalty, before
+  // Accounting. Every plan, always drawn (the card itself decides what it shows).
+  { id: 'reviews', label: 'Reviews' },
+  // accounting-1: drawn only while a Xero / QuickBooks app is set up (env vars) — the section asks the server. After Reviews.
   { id: 'accounting', label: 'Accounting' },
   { id: 'truck-settings', label: 'Truck settings' },
   { id: 'schedule', label: 'Schedule' },
@@ -497,9 +500,11 @@ const isMenuSection = (v: unknown): v is MenuSection =>
   v === 'items' || v === 'capacity' || v === 'extras' || v === 'deals'
 /* reports-layout-1 (26 December 2026): REPORTS' THREE PILLS, in Settings' pill style. Sales & profit is the default and writes no `?section=`;
  * the ids can't collide with Menu's, Schedule's or Social's (each validator knows only its own). */
-type ReportsSection = 'sales' | 'forecasts' | 'accounting'
-const REPORTS_SECTIONS: ReportsSection[] = ['sales', 'forecasts', 'accounting']
-const isReportsSection = (v: unknown): v is ReportsSection => v === 'forecasts' || v === 'accounting' || v === 'sales'
+/* reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): TWO PILLS — Sales (the default; it merged Sales & profit and Accounting) and
+ * Forecasts. A `?section=accounting` link from before opens Sales at its "Sent to …" section. */
+type ReportsSection = 'sales' | 'forecasts'
+const REPORTS_SECTIONS: ReportsSection[] = ['sales', 'forecasts']
+const isReportsSection = (v: unknown): v is ReportsSection => v === 'forecasts' || v === 'sales'
 /* 🔴 THE OLD TAB KEYS, MAPPED. `?tab=deals` and `?tab=modifiers` are links that exist in the wild —
  * bookmarks, and anything that was ever pasted. They must land on Menu with the right pill, not on
  * the default tab with no explanation.
@@ -698,6 +703,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
   const [socialOpenEvent, setSocialOpenEvent] = useState<string | null>(null)
   const [menuSection, setMenuSection] = useState<MenuSection>('items')
   const [reportsSection, setReportsSection] = useState<ReportsSection>('sales')   // reports-layout-1
+  const [sentFocus, setSentFocus] = useState(0)   // reports-sales-1: bumped to open Reports › Sales at its "Sent to …" section
   const [allergenWizardOpen, setAllergenWizardOpen] = useState(false)   // Slice-3 allergen wizard overlay (lives in MenuTab)
   const [pendingVerifyEvents, setPendingVerifyEvents] = useState<any[] | null>(null)
   // ── T1: ONE TRIGGER, TWO CALLERS, AND A COMPLETION CALLBACK ONLY THE WIZARD SUPPLIES ─────────────
@@ -1066,6 +1072,10 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
     } else if (isReportsSection(sectionParam)) {
       setReportsSection(sectionParam)   // reports-layout-1
       if (!tabParam) setActiveTab('reports')
+    } else if (sectionParam === 'accounting') {
+      // reports-sales-1: the old Accounting pill's link — Sales, at its "Sent to …" section
+      setReportsSection('sales'); setSentFocus(n => n + 1)
+      if (!tabParam) setActiveTab('reports')
     }
     /* 🔴 RECORDED AFTER ALL FOUR BRANCHES, so it is true whenever the URL named a tab OR a section
      * that implies one — which is exactly the set of cases where the trial default must stand aside.
@@ -1073,7 +1083,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
      * nothing for the default to override. */
     urlAskedForTab.current =
       !!(tabParam && (allTabIds.includes(tabParam as Tab) || LEGACY_TAB_TO_MENU_SECTION[tabParam]))
-      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam)
+      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam) || sectionParam === 'accounting'
   }, [])
 
   /* ── 🔴 THE SECTION, WRITTEN BACK INTO THE URL ───────────────────────────────────────────────────
@@ -1527,6 +1537,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
           {t('header.ordersDashboard')}
         </AppLink>
         <UserMenu
+          devPreview   // reports-sales-1: the dev server's "Dev preview" switches (never drawn in production)
           operatorName={currentUserName || currentUserFirstName || ''}
           userEmail={currentUserEmail}
           token={token}
@@ -1675,9 +1686,9 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             and the moved table — is inside components/manage/KitchenCapacitySection.tsx, so the Menu
             tab gains one line rather than eight of SettingsTab's internals. */}
         {activeTab === 'menu' && menuSection === 'capacity' && <KitchenCapacitySection categories={categories} api={api} showToast={showToast} onFirstVanCategoryChange={(id, next) => setCategories(prev => prev.map(c => c.id === id ? { ...c, prep_secs: next.prep_secs ?? 0, batch_size: next.batch_size ?? 0, counts_toward_capacity: next.counts_toward_capacity } : c))} />}
-        {/* reports-layout-1: three pills — Sales & profit (everything Reports had, less the accounting downloads), Forecasts, Accounting. */}
+        {/* reports-sales-1: two pills — Sales (Sales & profit and Accounting merged) and Forecasts. */}
         {activeTab === 'reports' && (
-          <ReportsArea truck={truck} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast}
+          <ReportsArea truck={truck} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast} sentFocus={sentFocus}
             onOpenSettings={() => {
               // Settings › Accounting: the tab reads `#accounting` when it mounts and jumps there.
               try { const u = new URL(window.location.href); u.hash = 'accounting'; window.history.replaceState(window.history.state, '', u.toString()) } catch { /* no URL */ }
@@ -1727,7 +1738,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
         {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} onOpenReportsAccounting={() => {
             // reports-layout-1: drop the #accounting that "Settings ›" left, so a later visit to Settings opens at the top again
             try { const u = new URL(window.location.href); if (u.hash) { u.hash = ''; window.history.replaceState(window.history.state, '', u.toString()) } } catch { /* no URL */ }
-            setReportsSection('accounting'); setActiveTab('reports')
+            setReportsSection('sales'); setSentFocus(n => n + 1); setActiveTab('reports')   // reports-sales-1: Reports › Sales, at "Sent to …"
           }} />}
         {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast}
           /* Phase 3 screens: after the online payments section and before "Walk-up payments" — the new
@@ -12627,7 +12638,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   const SETTINGS_SECTION_KEYS = {
     'truck-details': 'truckDetails', contact: 'contact', 'order-settings': 'orderSettings', 'truck-settings': 'truckSettings',
     schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',
-    loyalty: 'loyalty', accounting: 'accounting',
+    loyalty: 'loyalty', reviews: 'reviews', accounting: 'accounting',
   } as const
   const { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight } = jump
   // delivery-1: Settings › Delivery only where the truck's country offers it (country_settings.delivery_available).
@@ -13336,8 +13347,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           </Card>
         )
       })()}
-      {/* reviews-1 (25 December 2026): Ask for Google reviews — every plan; owners and managers (the Settings tab is theirs). */}
-      <GoogleReviewsCard truckName={truck.name ?? ''} api={api} showToast={showToast} />
+      {/* reports-sales-1 (27 December 2026): the Google reviews card (reviews-1) moved to its own Settings › Reviews section, below. */}
       </section>
       {/* ══ SECTION: Delivery (delivery-1, 15 December 2026) — only where the truck's country offers delivery ══ */}
       {deliveryShown && (
@@ -13361,6 +13371,18 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
       >
         <h2 className="text-lg font-black text-slate-900">{t('sections.loyalty')}</h2>
         <LoyaltySettings api={api} showToast={showToast} onAvailable={setLoyaltyShown} />
+      </section>
+      {/* ══ SECTION: Reviews (reports-sales-1, 27 December 2026) — reviews-1's "Ask for Google reviews" card, unchanged, moved out of Order
+          settings. Every plan; owners and managers (the Settings tab is theirs). ══ */}
+      <section
+        id="reviews"
+        ref={el => { if (el) sectionEls.current.set('reviews', el); else sectionEls.current.delete('reviews') }}
+        style={{ scrollMarginTop: pinnedTop }}
+        className="scroll-mt-0 space-y-6"
+        data-settings-reviews=""
+      >
+        <h2 className="text-lg font-black text-slate-900">{t('sections.reviews')}</h2>
+        <GoogleReviewsCard truckName={truck.name ?? ''} api={api} showToast={showToast} />
       </section>
       {/* ══ SECTION: Accounting — Xero / QuickBooks (accounting-1, 25 December 2026) — mounted always so it can ask; shown only when set up ══ */}
       <section
@@ -15454,7 +15476,15 @@ function explodeOrderItems(
  * in en-GB and en-US. A line keyed by it shows that label; every other line shows the truck's own category name. */
 const OTHER_REVENUE_BUCKET = 'Other'
 
-function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: any) => Promise<any> }) {
+/* reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): REPORTS › SALES — Sales & profit and Accounting in one page. ONE filter at the
+ * top (Date range with its presets, or Event; "Everything below follows these dates") drives every section, in this order:
+ *   Totals (Sales · Orders · Profit · Average order) → What sold (top items, "All items ›", the revenue by category; Deals and Customisations
+ *   after it, as before) → Money (the accountant totals) → For your accountant (every download: AccountingDownloads) → Sent to {program}
+ *   (ReportsSent; connected only) → Orders (the breakdown, with its Orders / Items switch and Export CSV).
+ * The dates are the ones APPLIED (View report, a preset, or an event picked); with the Event filter the accounting files and the sent list use
+ * that event's trading day. */
+function ReportsTab({ truck, api, showToast, onOpenSettings, sentFocus = 0 }: { truck: Truck | null; api: (a: string, e?: any) => Promise<any>
+  showToast?: ShowToast; onOpenSettings?: () => void; sentFocus?: number }) {
   // Stage A2: override → the truck's EFFECTIVE plan's switch → allowed (lib/useFeatures.ts, the plan catalogue).
   const features = useFeatures(truck)
   const hasAdvanced = truck ? features.can('advanced_reporting') : false
@@ -15510,7 +15540,13 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
 
 
 
+  // reports-sales-1: the dates every section follows — set when a report is loaded (event: that event's trading day).
+  const [applied, setApplied] = useState<{ from: string; to: string } | null>(null)
+  const [showAllItems, setShowAllItems] = useState(false)
   const loadReport = async (from = dateFrom, to = dateTo, eventId = reportEventId, mode = filterMode) => {
+    if (mode === 'date') setApplied(from && to && from <= to ? { from, to } : null)
+    else { const ev = recentEvents.find(e => e.id === eventId); setApplied(ev?.event_date ? { from: ev.event_date, to: ev.event_date } : null) }
+    setShowAllItems(false)
     setLoading(true)
     try {
       const r = await api('get_report', {
@@ -15788,6 +15824,25 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
   const colTotal = 'font-medium text-slate-900 flex-shrink-0'
   const colMuted = 'text-slate-400 flex-shrink-0'
 
+  /* reports-sales-1: FOR YOUR ACCOUNTANT (every download, for the applied dates) and SENT TO {PROGRAM} — drawn whether or not the dates have
+   * orders ("No sales in these dates." then), and not before a report is loaded. */
+  const spreadsheetsOff = !accounts || accountRowsInScope.length === 0
+  const spreadsheetBtn = (kind: 'orders' | 'events') => (
+    <button key={kind} type="button" onClick={() => downloadAccounts(kind)} disabled={spreadsheetsOff} data-accounts-download={kind}
+      className="px-4 py-2 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50">
+      {t(kind === 'orders' ? 'sales.dlOrders' : 'sales.dlEvents')}</button>
+  )
+  const accountantAndSent = applied && (
+    <>
+      <AccountingDownloads api={api} from={applied.from} to={applied.to} spreadsheets={<>{spreadsheetBtn('orders')}{spreadsheetBtn('events')}</>}>
+        {/* france-records-1: daily totals by VAT rate, for the truck's e-reporting platform — its own month picker, unchanged. */}
+        {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}
+      </AccountingDownloads>
+      <ReportsSent api={api} fmt={truckFmt} from={applied.from} to={applied.to} focus={sentFocus}
+        showToast={(m, k) => showToast?.(m, k === 'error' ? 'error' : 'success')} onOpenSettings={() => onOpenSettings?.()} />
+    </>
+  )
+
   return (
     <div className="flex flex-col gap-5">
       {/* ── Filter bar ── */}
@@ -15836,22 +15891,6 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
             })}
           </select>
         )}
-        {/* Row 3: results actions */}
-        <div className={`flex items-center gap-2 ${orders.length === 0 ? 'invisible' : ''}`}>
-          <button onClick={() => setItemView('orders')}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${itemView === 'orders' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-            {t('filter.orders')}
-          </button>
-          <button onClick={() => setItemView('items')}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium ${itemView === 'items' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-            {t('filter.items')}
-          </button>
-          <button onClick={itemView === 'orders' ? exportCSV : exportItemsCSV}
-            disabled={orders.length === 0}
-            className="ml-auto p-2 border border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 transition-colors text-base leading-none">
-            ⬇
-          </button>
-        </div>
       </div>
       {/* Desktop toolbar — rearranged (CSS/layout only; same handlers + button styles). Row 1 = filter
           group (left: mode toggle over a FIXED-HEIGHT input area) | stacked actions (right: View report
@@ -15911,33 +15950,17 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
           <div className="flex-shrink-0 self-start flex items-center gap-2 h-10">
             <VanFilter vans={vans} value={vanFilter} onChange={setVanFilter} showUnassigned={hasUnassignedEvents} />
           </div>
-          {/* MIDDLE: Show [Orders | Items] view toggle — TOP-aligned (self-start) so it sits inline on the
-              top button line with the "Filter by" toggle (left) and "View report" (right). */}
-          <div className={`flex-shrink-0 self-start flex items-center gap-2 h-10 ${orders.length === 0 ? 'invisible' : ''}`}>
-            <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">{t('filter.show')}</span>
-            <button onClick={() => setItemView('orders')}
-              className={`${itemView === 'orders' ? 'bg-slate-800 text-white px-3 py-1.5 rounded-lg text-sm font-medium' : 'border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-sm hover:bg-slate-50'}`}>
-              {t('filter.orders')}
-            </button>
-            <button onClick={() => setItemView('items')}
-              className={`${itemView === 'items' ? 'bg-slate-800 text-white px-3 py-1.5 rounded-lg text-sm font-medium' : 'border border-slate-200 text-slate-600 px-3 py-1.5 rounded-lg text-sm hover:bg-slate-50'}`}>
-              {t('filter.items')}
-            </button>
-          </div>
-          {/* RIGHT: View report (primary) stacked over Export CSV (secondary), equal width, right-aligned */}
+          {/* RIGHT: View report. reports-sales-1: Export CSV and the Orders / Items switch moved into the Orders card. */}
           <div className="flex-shrink-0 flex flex-col gap-2 w-[150px]">
             <button onClick={() => loadReport()} disabled={loading || (filterMode === 'event' && !reportEventId)}
               className="h-10 w-full px-4 bg-orange-600 text-white text-sm font-medium rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50">
               {loading ? t('filter.loading') : t('filter.viewReport')}
             </button>
-            <button onClick={itemView === 'orders' ? exportCSV : exportItemsCSV}
-              disabled={orders.length === 0}
-              className={`h-10 w-full px-4 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors ${orders.length === 0 ? 'invisible' : ''}`}>
-              {t('filter.exportCsv')}
-            </button>
           </div>
         </div>
       </div>
+      {/* reports-sales-1: the one filter drives the whole page */}
+      <p className="-mt-2 text-xs text-slate-500" data-reports-follows="">{t('sales.followsDates')}</p>
 
       {/* ── No data states ── */}
       {reportData === null && reportLoaded && (
@@ -15946,35 +15969,80 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
       {filterMode === 'event' && !reportEventId && !reportLoaded && (
         <p className="text-sm text-slate-400 text-center py-10">{t('empty.selectEvent')}</p>
       )}
+      {orders.length === 0 && accountantAndSent}
       {orders.length > 0 && (
         <>
-          {/* ── Summary line ── */}
-          <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
-            {reportHeader && (
-              <p className="text-xs text-slate-500 mb-0.5">{reportHeader}</p>
-            )}
-            {/* 🔴 THE ACTIVE SCOPE TRAVELS WITH THE NUMBERS. A filtered report screenshotted or printed
-                must never read as a whole-truck total, so the van label sits ON the totals line, not only
-                in the dropdown above it. Rendered whenever the truck has >1 van — including "All trucks",
-                because "no chip" would then be ambiguous between "unfiltered" and "single-van truck".
-                ⚠️ reportHeader (the venue · date line above) exists in EVENT mode only, so the totals line
-                is the one place present in both modes. */}
-            <p className="text-base font-bold text-slate-900">
-              {t('summary.totals', { n: orders.length, count: String(orders.length), total: money(revenueBreakdown.total) })}
-              {vans.length > 1 && (
-                <span className="ml-2 align-middle inline-block text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg px-2 py-0.5">
-                  {vanFilterLabel(vans, vanFilter, reportCountry.locale)}
-                </span>
-              )}
-            </p>
-          </div>
+          {/* ── reports-sales-1: TOTALS — Sales · Orders · Profit · Average order (the accounts' figures; Profit "—" while no dish sold has a cost,
+              the warning is in Money). Staff get no accounts: then the screen's own orders and food total. ── */}
+          {(() => {
+            const tt = accounts ? accountSummary.totals : null
+            const salesMinor = tt ? tt.grossMinor : Math.round(revenueBreakdown.total * 100)
+            const n = tt ? tt.orders : orders.length
+            const fmtM = (minor: number) => (tt ? accMoney(minor) : money(minor / 100))
+            const stat = (key: string, label: string, value: string) => (
+              <div key={key} className="min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2.5" data-reports-total={key}>
+                <p className="text-xs font-medium text-slate-500 truncate">{label}</p>
+                <p className="text-lg font-black text-slate-900 tabular-nums truncate">{value}</p>
+              </div>
+            )
+            return (
+              <div className="space-y-2" data-reports-totals="">
+                {(reportHeader || vans.length > 1) && (
+                  <p className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    {reportHeader && <span>{reportHeader}</span>}
+                    {/* 🔴 THE ACTIVE SCOPE TRAVELS WITH THE NUMBERS — a filtered report must never read as a whole-truck total. */}
+                    {vans.length > 1 && (
+                      <span className="inline-block text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg px-2 py-0.5">
+                        {vanFilterLabel(vans, vanFilter, reportCountry.locale)}
+                      </span>
+                    )}
+                  </p>
+                )}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                  {stat('sales', t('sections.sales'), fmtM(salesMinor))}
+                  {stat('orders', t('accounting.col.orders'), String(n))}
+                  {stat('profit', t('accounts.profit'), tt && tt.dishesWithCost > 0 ? accMoney(tt.profitMinor) : '—')}
+                  {stat('average', t('sales.average'), n > 0 ? fmtM(Math.round(salesMinor / n)) : '—')}
+                </div>
+              </div>
+            )
+          })()}
 
           {/* ── Advanced analytics (Pro/Max only) ── */}
           {hasAdvanced && (
             <>
-              {/* Revenue breakdown */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4">
-                <p className="text-sm font-semibold text-slate-900 mb-3">{t('revenue.title')}</p>
+              {/* reports-sales-1: WHAT SOLD — the top items (qty and total), "All items ›" for the full table, then the revenue by category. */}
+              <div className="bg-white border border-slate-200 rounded-xl p-4" data-reports-what-sold="">
+                <p className="text-sm font-semibold text-slate-900 mb-3">{t('sales.whatSold')}</p>
+                {reportData?.topItems && reportData.topItems.length > 0 && (
+                  <>
+                    <table className="w-full table-fixed text-sm" data-reports-items={showAllItems ? 'all' : 'top'}>
+                      <colgroup><col className="w-8" /><col /><col className="w-12" /><col className="w-20" /></colgroup>
+                      <thead>
+                        <tr className="text-xs text-slate-400 border-b border-slate-100">
+                          <th className="font-medium text-left py-1">#</th>
+                          <th className="font-medium text-left py-1">{t('table.item')}</th>
+                          <th className="font-medium text-right py-1">{t('table.qty')}</th>
+                          <th className="font-medium text-right py-1">{t('table.total')}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(showAllItems ? reportData.topItems : reportData.topItems.slice(0, 5)).map((item, i) => (
+                          <tr key={i} className="border-b border-slate-50 last:border-0">
+                            <td className="py-1.5 text-xs text-slate-300">{i + 1}</td>
+                            <td className="py-1.5 text-slate-700 truncate">{item.name}</td>
+                            <td className="py-1.5 text-right text-slate-400 tabular-nums">{item.qty}</td>
+                            <td className="py-1.5 text-right font-medium text-slate-900 tabular-nums">{money(item.revenue)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {!showAllItems && reportData.topItems.length > 5 && (
+                      <button type="button" onClick={() => setShowAllItems(true)} className="mt-2 text-sm font-semibold text-orange-600 hover:text-orange-700" data-reports-all-items="">{t('sales.allItems')}</button>
+                    )}
+                  </>
+                )}
+                <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mt-4 mb-2">{t('revenue.title')}</p>
                 <div className="space-y-2">
                   {/* Menu-item revenue SPLIT per category (sums to the old "Menu items" total). */}
                   {revenueBreakdown.categories.map((c) => (
@@ -16010,34 +16078,6 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
                   ))}
                 </div>
               </div>
-
-              {/* Items sold */}
-              {reportData?.topItems && reportData.topItems.length > 0 && (
-                <div className="bg-white border border-slate-200 rounded-xl p-4">
-                  <p className="text-sm font-semibold text-slate-900 mb-3">{t('itemsSold.title')}</p>
-                  <table className="w-full table-fixed text-sm">
-                    <colgroup><col className="w-8" /><col /><col className="w-12" /><col className="w-20" /></colgroup>
-                    <thead>
-                      <tr className="text-xs text-slate-400 border-b border-slate-100">
-                        <th className="font-medium text-left py-1">#</th>
-                        <th className="font-medium text-left py-1">{t('table.item')}</th>
-                        <th className="font-medium text-right py-1">{t('table.qty')}</th>
-                        <th className="font-medium text-right py-1">{t('table.total')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {reportData.topItems.map((item, i) => (
-                        <tr key={i} className="border-b border-slate-50 last:border-0">
-                          <td className="py-1.5 text-xs text-slate-300">{i + 1}</td>
-                          <td className="py-1.5 text-slate-700 truncate">{item.name}</td>
-                          <td className="py-1.5 text-right text-slate-400 tabular-nums">{item.qty}</td>
-                          <td className="py-1.5 text-right font-medium text-slate-900 tabular-nums">{money(item.revenue)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
 
               {/* Deals */}
               {dealBreakdown.length > 0 && (
@@ -16120,8 +16160,8 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
             const sub = (label: string) => <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mt-4 mb-2">{label}</p>
             const anyCost = tt.dishesWithCost > 0
             return (
-              <div className="bg-white border border-slate-200 rounded-xl p-4" data-accounts>
-                <p className="text-sm font-semibold text-slate-900">{t('accounts.title')}</p>
+              <div className="bg-white border border-slate-200 rounded-xl p-4" data-accounts data-reports-money="">
+                <p className="text-sm font-semibold text-slate-900">{t('sales.money')}</p>
                 <p className="text-xs text-slate-400 mt-0.5 mb-3">{t('accounts.help')}</p>
                 <div className="space-y-2">
                   {row(t('accounts.gross'), accMoney(tt.grossMinor), { key: 'gross' })}
@@ -16174,25 +16214,35 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
                     {accountSummary.events.some(e => e.profitMinor == null) && <p className="text-xs text-slate-400 mt-1">{t('accounts.eventNoProfit')}</p>}
                   </>
                 )}
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <button onClick={() => downloadAccounts('orders')} data-accounts-download="orders"
-                    className="px-4 py-2 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors">{t('accounts.downloadOrders')}</button>
-                  <button onClick={() => downloadAccounts('events')} data-accounts-download="events"
-                    className="px-4 py-2 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors">{t('accounts.downloadEvents')}</button>
-                </div>
-                <p className="text-xs text-slate-400 mt-2">{t('accounts.downloadHelp')}</p>
-                {/* france-records-1: daily totals by VAT rate, for the truck's e-reporting platform — its own period picker. */}
-                {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}
               </div>
             )
           })()}
+
+          {accountantAndSent}
 
           {/* ── Results table ── desktop = fixed-column grid (# | Date | Time | Channel | Item | Qty |
               Total), no overlap; venue+customer dropped on-screen (still in the CSV). Date = dd/mm/yy,
               Time = own column (mobile shows just dd/mm). Items view groups each DEAL as a parent row
               (deal name + single deal price) with indented member items (no per-item price). */}
           <div className="bg-white border border-slate-200 rounded-xl p-4">
-            <p className="text-sm font-semibold text-slate-900 mb-3">{itemView === 'orders' ? t('breakdown.orders') : t('breakdown.items')}</p>
+            {/* reports-sales-1: the Orders / Items switch and Export CSV, moved here from the filter bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3" data-reports-orders-head="">
+              <p className="text-sm font-semibold text-slate-900">{itemView === 'orders' ? t('breakdown.orders') : t('breakdown.items')}</p>
+              <div className="flex items-center gap-2">
+                <button onClick={() => setItemView('orders')}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${itemView === 'orders' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+                  {t('filter.orders')}
+                </button>
+                <button onClick={() => setItemView('items')}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium ${itemView === 'items' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+                  {t('filter.items')}
+                </button>
+                <button onClick={itemView === 'orders' ? exportCSV : exportItemsCSV} disabled={orders.length === 0} data-reports-export=""
+                  className="px-3 py-1.5 border border-slate-200 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap">
+                  {t('filter.exportCsv')}
+                </button>
+              </div>
+            </div>
             {/* Desktop fixed-column header (shared by both views) */}
             <div className="hidden sm:grid grid-cols-[2.5rem_4.5rem_3.5rem_5rem_1fr_2.5rem_5rem] gap-2 text-xs font-medium text-slate-400 border-b border-slate-100 pb-1.5">
               <span>#</span><span>{t('table.date')}</span><span>{t('table.time')}</span><span>{t('table.channel')}</span><span>{t('table.item')}</span><span className="text-right">{t('table.qty')}</span><span className="text-right">{t('table.total')}</span>
@@ -16344,22 +16394,18 @@ function ReportsTab({ truck, api }: { truck: Truck | null; api: (a: string, e?: 
 type PendingEmailChange = { id: string; new_email: string; requested_at: string; expired_at: string }
 
 
-/* ══ reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md): MANAGE › REPORTS' THREE PILLS ══════════════════════════════
- * The bar is the first thing in the scroller (so it pins flush, like Menu's), the notices under it, then the chosen pill's page:
- *   • Sales & profit — ReportsTab, exactly as it was, less accounting-1's "Download for your accounting software" (moved to Accounting);
- *   • Forecasts — components/manage/reports/ReportsForecasts.tsx (the dashboard's former "Next market" panel, the next 7 days, accuracy);
- *     Pro and Unlimited ('forecasting'), Pay as you go sees it locked;
- *   • Accounting — components/manage/reports/ReportsAccounting.tsx (the connection's status, the daily summaries, the import files). */
-function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpenSettings }: {
+/* ══ reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md); reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md):
+ * MANAGE › REPORTS' TWO PILLS. The bar is the first thing in the scroller (so it pins flush, like Menu's), the notices under it, then the page:
+ *   • Sales — ReportsTab: one filter, then Totals, What sold, Money, For your accountant (every download), Sent to {program}, Orders;
+ *   • Forecasts — components/manage/reports/ReportsForecasts.tsx (unchanged); Pro and Unlimited ('forecasting'), Pay as you go sees it locked. */
+function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpenSettings, sentFocus }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the page's api() answers any action's shape (as ReportsTab's)
   truck: Truck | null; api: (a: string, e?: any) => Promise<any>; notices: React.ReactNode
-  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast; onOpenSettings: () => void
+  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast; onOpenSettings: () => void; sentFocus: number
 }) {
   const t = useT('manageReports')
   const features = useFeatures(truck)
   const ts = useTruckTime()
-  const fmt = moneyFormatOf(useCountrySettings())
-  const today = getLocalDateInTz(ts.timeZone)
   return (
     <>
       <SubTabBar label={t('sections.label')} className="mb-4">
@@ -16370,12 +16416,8 @@ function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpe
         ))}
       </SubTabBar>
       {notices}
-      {section === 'sales' && <ReportsTab truck={truck} api={api} />}
+      {section === 'sales' && <ReportsTab truck={truck} api={api} showToast={showToast} onOpenSettings={onOpenSettings} sentFocus={sentFocus} />}
       {section === 'forecasts' && <ReportsForecasts api={api} time={ts} country={truck?.country} allowed={truck ? features.can('forecasting') : false} />}
-      {section === 'accounting' && (
-        <ReportsAccounting api={api} fmt={fmt} defaultFrom={addDaysYmd(today, -7)} defaultTo={addDaysYmd(today, -1)}
-          showToast={(m, k) => showToast(m, k === 'error' ? 'error' : 'success')} onOpenSettings={onOpenSettings} />
-      )}
     </>
   )
 }

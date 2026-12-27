@@ -10,7 +10,8 @@
     "autoReplies": "ការឆ្លើយតបស្វ័យប្រវត្តិ",
     "accountDeletion": "ការលុបគណនី",
     "loyalty": "ភាពស្មោះត្រង់",
-    "accounting": "គណនេយ្យ"
+    "accounting": "គណនេយ្យ",
+    "reviews": "ការវាយតម្លៃ"
   },
   "walkthrough": {
     "title": "ទើបតែចាប់ផ្តើមប្រើ HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "ទឹកតែ"
     },
     "seeSent": "មើលអ្វីដែលបានផ្ញើ ›",
-    "waiting": "{day} កំពុងរង់ចាំឱ្យបិទ {event}។"
+    "waiting": "{day} កំពុងរង់ចាំឱ្យបិទ {event}។",
+    "needsXeroKeys": "ត្រូវការសោកម្មវិធី Xero",
+    "needsIntuitKeys": "ត្រូវការសោកម្មវិធី Intuit"
   }
 }

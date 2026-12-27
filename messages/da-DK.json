@@ -1760,7 +1760,9 @@
     "terms": "Vilkår",
     "signOut": "Log ud",
     "close": "Luk",
-    "loyalty": "Loyalitet"
+    "loyalty": "Loyalitet",
+    "devPreview": "Dev-forhåndsvisning",
+    "devAccounting": "Regnskabsforbindelse"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vare ikke tilgængelig} not_collected {Bestilling ikke afhentet} wrong_or_missing_item {Forkert eller manglende vare} quality_issue {Kvalitetsproblem} duplicate_payment {Dobbeltbetaling} customer_cancelled {Kunden annullerede} other {Andet}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatiske svar",
       "accountDeletion": "Sletning af konto",
       "loyalty": "Loyalitet",
-      "accounting": "Regnskab"
+      "accounting": "Regnskab",
+      "reviews": "Anmeldelser"
     },
     "walkthrough": {
       "title": "Ny hos HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Drikkepenge"
       },
       "seeSent": "Se, hvad der er sendt ›",
-      "waiting": "{day} venter på, at {event} bliver lukket."
+      "waiting": "{day} venter på, at {event} bliver lukket.",
+      "needsXeroKeys": "Mangler Xero-appens nøgler",
+      "needsIntuitKeys": "Mangler Intuit-appens nøgler"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Rapportsider",
-      "sales": "Salg og fortjeneste",
+      "sales": "Salg",
       "forecasts": "Prognoser",
       "accounting": "Regnskab"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Venter — luk {event} for at afslutte dagen",
         "sending": "Sendes snart"
       }
+    },
+    "sales": {
+      "followsDates": "Alt nedenfor følger disse datoer",
+      "average": "Gennemsnitlig bestilling",
+      "whatSold": "Hvad der blev solgt",
+      "allItems": "Alle varer ›",
+      "money": "Penge",
+      "dlOrders": "⬇ Bestillinger (regneark)",
+      "dlEvents": "⬇ Arrangementer (regneark)",
+      "dlDaily": "⬇ Daglig oversigt",
+      "downloadHelp": "Filerne til Xero, QuickBooks og Sage importeres direkte i programmet. Regnearkene åbner i Excel eller Numbers. FreeAgent: giv din revisor den daglige oversigt.",
+      "sentTo": "Sendt til {program}",
+      "draftsOn": "kladder til",
+      "clamped": "Viser de sidste {n} dage af disse datoer."
     }
   },
   "socialPosts": {

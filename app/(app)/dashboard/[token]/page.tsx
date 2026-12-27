@@ -4379,6 +4379,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
             expression below is what it was: `!inWalk`, `sm:hidden` on a demo, and the Admin entry only off a demo (isAdmin is false). */}
         {(!inWalk||(isAdmin&&!inFrame))&&<span className={isDemo&&!isAdmin ? 'sm:hidden' : undefined}>
         <UserMenu
+          devPreview={!isDemo}   // reports-sales-1: the dev server's "Dev preview" switches (never drawn in production)
           showIdentity={!isDemo}
           operatorName={currentUserName || currentUserFirstName || ''}
           userEmail={currentUserEmail}

@@ -10,7 +10,8 @@
     "autoReplies": "ตอบกลับอัตโนมัติ",
     "accountDeletion": "การลบบัญชี",
     "loyalty": "สะสมแต้ม",
-    "accounting": "การบัญชี"
+    "accounting": "การบัญชี",
+    "reviews": "รีวิว"
   },
   "walkthrough": {
     "title": "เพิ่งเริ่มใช้ HatchGrab ใช่ไหม",
@@ -393,6 +394,8 @@
       "tips": "ทิป"
     },
     "seeSent": "ดูสิ่งที่ส่งไปแล้ว ›",
-    "waiting": "{day} กำลังรอให้ปิด {event}"
+    "waiting": "{day} กำลังรอให้ปิด {event}",
+    "needsXeroKeys": "ต้องมีคีย์แอป Xero",
+    "needsIntuitKeys": "ต้องมีคีย์แอป Intuit"
   }
 }

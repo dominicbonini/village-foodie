@@ -1,23 +1,20 @@
 'use client'
-// components/manage/reports/ReportsAccounting.tsx — reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md). MANAGE › REPORTS ›
-// ACCOUNTING: what's been sent, and the import files.
-//   • THE STATUS CARD (only while a Xero / QuickBooks app is set up — no card when connections are switched off):
-//       connected — "✓ Sending to {program} · {organisation}", "As drafts" when drafts are on, "Each morning, yesterday's sales go over as one
-//                   daily summary.", Send now, Settings ›;
-//       not connected (Pro / Unlimited) — "Connect Xero or QuickBooks to send your sales automatically." and Settings ›;
-//       Pay as you go — "Available on Pro and Unlimited".
-//   • DAILY SUMMARIES — get_accounting_history (lib/accounting/history.ts; read-only, nothing is closed by looking): the last 14 days by
-//     default, with a range picker; day, markets, total (with "+ refund −£x" for a credit note that day), status and reference. Statuses:
-//     Sent, Sent as draft, Couldn't send — retrying, Paused — pick an account again, Nothing to send, Waiting — close {event} to finish this
-//     day, Not trading. "Details": that day's audit report (the "For your accountant" row, accounting-1) and its download.
-//   • "Download for your accounting software" — accounting-1's block, moved here from Sales & profit unchanged (components/manage/
-//     AccountingDownloads.tsx, in its own card).
-import { useCallback, useEffect, useState } from 'react'
+// components/manage/reports/ReportsSent.tsx (was ReportsAccounting.tsx) — reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md); reports-sales-1
+// (27 December 2026, docs/reports-sales-1-report.md): Reports › Sales' "SENT TO {PROGRAM}" SECTION (the Accounting sub-tab is gone — merged
+// into Sales). It follows the page's one filter (`from`/`to`; with the Event filter, that event's trading day), at most the latest 93 days of it.
+//   • connected (active or paused): "Sent to {program} · {organisation} · drafts on", Send now (not while paused), Settings ›, and the daily
+//     summaries for the dates — get_accounting_history (lib/accounting/history.ts; read-only, nothing is closed by looking): day, markets,
+//     total (with "+ refund −£x" for a credit note that day), status and reference. Statuses: Sent, Sent as draft, Sending soon, Couldn't
+//     send — retrying, Paused — pick an account again, Waiting — close {event} to finish this day, Nothing to send, Not trading. "Details":
+//     that day's audit report (the daily summary's row, accounting-1) and its download.
+//   • not connected on Pro / Unlimited: one line, "Connect Xero or QuickBooks to send your sales automatically. Settings ›".
+//   • Pay as you go, or connections switched off (no program's app keys): nothing.
+// On the dev server the fixture connection stands in while no keys are set (lib/accounting/preview.ts; cookie hg-accounting-preview).
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/manageReports'
 import '@/lib/i18n/catalog/manageSettings'
 import { formatMinor, type MoneyFormat } from '@/lib/money-format'
-import { AccountingDownloads } from '@/components/manage/AccountingDownloads'
 import type { DaySummary, Line } from '@/lib/accounting/model'
 import type { AccountantColumn } from '@/lib/accounting/files'
 
@@ -45,40 +42,48 @@ const STATUS_KEY = {
   sending: 'accountingTab.status.sending',
 } as const
 const REASON_KEY: Record<string, string> = { no_days: 'noDays', too_long: 'tooLong', qb_too_many: 'qbTooMany', sage_rate: 'sageRate' }
+/** get_accounting_history's longest range (lib/accounting/history.ts HISTORY_MAX_DAYS). */
+export const SENT_MAX_DAYS = 93
+const addDays = (ymd: string, n: number) => { const d = new Date(`${ymd}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000) + 1
 
-export function ReportsAccounting({ api, fmt, defaultFrom, defaultTo, showToast, onOpenSettings }: {
+export function ReportsSent({ api, fmt, from, to, showToast, onOpenSettings, focus = 0 }: {
   api: Api
   /** The truck's money format (the amounts in Details). */
   fmt: MoneyFormat
-  /** The download block's starting dates — the same as Sales & profit's (the last 7 days). */
-  defaultFrom: string
-  defaultTo: string
+  /** The page's applied dates (YYYY-MM-DD). */
+  from: string
+  to: string
   showToast: (msg: string, kind?: 'success' | 'error') => void
   /** Opens Settings › Accounting. */
   onOpenSettings: () => void
+  /** Bumped by Settings › Accounting's "See what's been sent ›": scroll this section into view once it has drawn. */
+  focus?: number
 }) {
   const t = useT('manageReports')
   const tS = useT('manageSettings')
   const [hist, setHist] = useState<History | null>(null)
   const [failed, setFailed] = useState(false)
-  const [from, setFrom] = useState<string | null>(null)
-  const [to, setTo] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [open, setOpen] = useState<Day | null>(null)
+  const ref = useRef<HTMLElement | null>(null)
+  // at most the latest 93 days of the page's dates (the history's own limit)
+  const clamped = from && to && daysBetween(from, to) > SENT_MAX_DAYS
+  const f = clamped ? addDays(to, -(SENT_MAX_DAYS - 1)) : from
 
-  const load = useCallback(async (f: string | null, tt: string | null) => {
+  const load = useCallback(async () => {
+    if (!f || !to || f > to) return
     try {
-      const r = await api('get_accounting_history', f && tt ? { from: f, to: tt } : {})
-      if (r?.ok) { setHist(r as History); setFailed(false); if (!f) { setFrom(r.from); setTo(r.to) } } else setFailed(true)
+      const r = await api('get_accounting_history', { from: f, to })
+      if (r?.ok) { setHist(r as History); setFailed(false) } else setFailed(true)
     } catch { setFailed(true) }
-  }, [api])
-  useEffect(() => { const id = setTimeout(() => { void load(null, null) }, 0); return () => clearTimeout(id) }, [load])
-  // A changed range is read again (debounced), once both ends are valid.
+  }, [api, f, to])
+  useEffect(() => { const id = setTimeout(() => { void load() }, 0); return () => clearTimeout(id) }, [load])
   useEffect(() => {
-    if (!from || !to || !hist || (from === hist.from && to === hist.to) || from > to) return
-    const id = setTimeout(() => { void load(from, to) }, 300)
+    if (!focus || !hist) return
+    const id = setTimeout(() => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
     return () => clearTimeout(id)
-  }, [from, to, hist, load])
+  }, [focus, hist])
 
   const sendNow = async () => {
     setBusy(true)
@@ -87,36 +92,22 @@ export function ReportsAccounting({ api, fmt, defaultFrom, defaultTo, showToast,
       const res = (r?.result ?? {}) as { sent?: string[]; drafted?: string[] }
       const n = (res.sent?.length ?? 0) + (res.drafted?.length ?? 0)
       showToast(n ? tS('accounting.sendNowDone', { n }) : tS('accounting.sendNowNothing'), 'success')
-      await load(from, to)
+      await load()
     } catch { showToast(tS('accounting.saveFailed'), 'error') } finally { setBusy(false) }
   }
 
-  const settingsLink = (
-    <button type="button" onClick={onOpenSettings} className={`${btn} bg-white border-slate-300 text-slate-800`} data-accounting-tab-settings="">{t('accountingTab.settings')}</button>
-  )
-  const c = hist?.connection
-  const statusCard = !hist || !hist.available ? null : !hist.planAllows ? (
-    <div className={CARD} data-accounting-tab-status="locked">
-      <p className="text-sm font-semibold text-slate-700">{tS('accounting.locked')}</p>
-    </div>
-  ) : c && c.status !== 'revoked' ? (
-    <div className={`${CARD} space-y-3`} data-accounting-tab-status="connected">
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm font-semibold text-emerald-700" data-accounting-tab-sending="">{t('accountingTab.sending', { program: c.program, organisation: c.orgName ?? '' })}</p>
-        {c.drafts && <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600" data-accounting-tab-drafts="">{t('accountingTab.asDrafts')}</span>}
-      </div>
-      <p className="text-sm text-slate-600">{t('accountingTab.eachMorning')}</p>
-      <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => { void sendNow() }} disabled={busy || c.status === 'paused'} className={`${btn} bg-slate-900 border-slate-900 text-white`} data-accounting-tab-send="">{tS('accounting.sendNow')}</button>
-        {settingsLink}
-      </div>
-    </div>
-  ) : (
-    <div className={`${CARD} space-y-3`} data-accounting-tab-status="not-connected">
-      <p className="text-sm text-slate-700">{t('accountingTab.notConnected')}</p>
-      <div>{settingsLink}</div>
-    </div>
-  )
+  // Pay as you go, or connections switched off: nothing at all.
+  if (failed && !hist) return null
+  if (!hist || !hist.available || !hist.planAllows) return null
+  const c = hist.connection
+  if (!c || c.status === 'revoked') {
+    return (
+      <p ref={el => { ref.current = el }} className="text-sm text-slate-600 px-1" data-reports-sent="not-connected">
+        {t('accountingTab.notConnected')}{' '}
+        <button type="button" onClick={onOpenSettings} className="font-semibold text-orange-600 hover:text-orange-700 whitespace-nowrap" data-accounting-tab-settings="">{t('accountingTab.settings')}</button>
+      </p>
+    )
+  }
 
   const statusText = (d: Day) => d.status === 'waiting' ? t('accountingTab.status.waiting', { event: d.waitingEvent || d.label }) : d.status ? t(STATUS_KEY[d.status]) : ''
   const totalCell = (d: Day) => d.status === 'not_trading' || d.total == null ? null : (
@@ -130,77 +121,67 @@ export function ReportsAccounting({ api, fmt, defaultFrom, defaultTo, showToast,
     : null
 
   return (
-    <div className="space-y-4" data-accounting-tab="">
-      {statusCard}
-
-      <section className={CARD} data-accounting-tab-days="">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-bold uppercase tracking-wide text-slate-500">{t('accountingTab.summariesTitle')}</p>
-          {from && to && (
-            <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-              <input type="date" value={from} max={to || undefined} onChange={e => setFrom(e.target.value)} aria-label={t('accounting.rangeFrom')}
-                className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" data-accounting-tab-from="" />
-              <span aria-hidden="true">–</span>
-              <input type="date" value={to} min={from || undefined} onChange={e => setTo(e.target.value)} aria-label={t('accounting.rangeTo')}
-                className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" data-accounting-tab-to="" />
-            </div>
-          )}
+    <section ref={el => { ref.current = el }} className={`${CARD} space-y-3 scroll-mt-24`} data-reports-sent="connected" data-accounting-tab="">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <p className="text-sm font-semibold text-slate-900 min-w-0 break-words" data-accounting-tab-sending="">
+          {t('sales.sentTo', { program: c.program })}
+          {c.orgName && <span className="font-normal text-slate-600"> · {c.orgName}</span>}
+          {c.drafts && <span className="font-normal text-slate-500" data-accounting-tab-drafts=""> · {t('sales.draftsOn')}</span>}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => { void sendNow() }} disabled={busy || c.status === 'paused'} className={`${btn} bg-slate-900 border-slate-900 text-white`} data-accounting-tab-send="">{tS('accounting.sendNow')}</button>
+          <button type="button" onClick={onOpenSettings} className={`${btn} bg-white border-slate-300 text-slate-800`} data-accounting-tab-settings="">{t('accountingTab.settings')}</button>
         </div>
-        {!hist ? (failed ? <p className="text-sm text-slate-500 mt-3">{t('accountingTab.loadError')}</p> : <div className="h-24 mt-3 animate-pulse bg-slate-50 rounded-lg" />) : (
-          <>
-            {/* laptop: a table */}
-            <table className="hidden sm:table w-full mt-3 text-sm">
-              <thead><tr className="text-left text-xs text-slate-400 border-b border-slate-100">
-                <th className="font-medium pb-1.5 w-32">{t('accountingTab.colDay')}</th>
-                <th className="font-medium pb-1.5">{t('accountingTab.colMarkets')}</th>
-                <th className="font-medium pb-1.5 text-right w-32">{t('accountingTab.colTotal')}</th>
-                <th className="font-medium pb-1.5 pl-4">{t('accountingTab.colStatus')}</th>
-                <th className="font-medium pb-1.5">{t('accountingTab.colReference')}</th>
-                <th className="pb-1.5 w-16"><span className="sr-only">{t('accountingTab.details')}</span></th>
-              </tr></thead>
-              <tbody>
-                {hist.days.map(d => (
-                  <tr key={d.day} className="border-b border-slate-50 last:border-0 align-top" data-accounting-tab-day={d.day} data-status={d.status ?? ''}>
-                    <td className="py-2 text-slate-800 whitespace-nowrap">{d.label}</td>
-                    <td className="py-2 text-slate-600 break-words pr-3">{d.markets.join(', ')}</td>
-                    <td className="py-2 text-right">{totalCell(d)}</td>
-                    <td className={`py-2 pl-4 ${d.status ? STATUS_TONE[d.status] : ''}`} data-accounting-tab-status-text="">{statusText(d)}</td>
-                    <td className="py-2 text-xs text-slate-500 font-mono">{d.references.map(r => <span key={r} className="block whitespace-nowrap">{r}</span>)}</td>
-                    <td className="py-2 text-right">{detailsBtn(d)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {/* phone: one block per day */}
-            <ul className="sm:hidden mt-2 divide-y divide-slate-100">
-              {hist.days.map(d => (
-                <li key={d.day} className="py-2.5" data-accounting-tab-day-m={d.day}>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-slate-800">{d.label}</p>
-                      {d.markets.length > 0 && <p className="text-xs text-slate-500 break-words">{d.markets.join(', ')}</p>}
-                    </div>
-                    <div className="text-right text-sm shrink-0">{totalCell(d)}</div>
-                  </div>
-                  <div className="flex items-start justify-between gap-3 mt-1">
-                    <div className="min-w-0">
-                      <p className={`text-sm ${d.status ? STATUS_TONE[d.status] : ''}`}>{statusText(d)}</p>
-                      {d.references.length > 0 && <p className="text-[11px] text-slate-400 font-mono break-all">{d.references.join(' · ')}</p>}
-                    </div>
-                    {detailsBtn(d)}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-
-      {/* accounting-1's block, moved here from Sales & profit (its own card; staff, refused its offer, see nothing) */}
-      <AccountingDownloads api={api} defaultFrom={defaultFrom} defaultTo={defaultTo} standalone />
-
+      </div>
+      {clamped && <p className="text-xs text-slate-500" data-reports-sent-clamped="">{t('sales.clamped', { n: SENT_MAX_DAYS })}</p>}
+      <div data-accounting-tab-days="">
+        {/* laptop: a table */}
+        <table className="hidden sm:table w-full text-sm">
+          <thead><tr className="text-left text-xs text-slate-400 border-b border-slate-100">
+            <th className="font-medium pb-1.5 w-28">{t('accountingTab.colDay')}</th>
+            <th className="font-medium pb-1.5">{t('accountingTab.colMarkets')}</th>
+            <th className="font-medium pb-1.5 text-right w-28">{t('accountingTab.colTotal')}</th>
+            <th className="font-medium pb-1.5 pl-4">{t('accountingTab.colStatus')}</th>
+            <th className="font-medium pb-1.5 hidden lg:table-cell">{t('accountingTab.colReference')}</th>
+            <th className="pb-1.5 w-16"><span className="sr-only">{t('accountingTab.details')}</span></th>
+          </tr></thead>
+          <tbody>
+            {hist.days.map(d => (
+              <tr key={d.day} className="border-b border-slate-50 last:border-0 align-top" data-accounting-tab-day={d.day} data-status={d.status ?? ''}>
+                <td className="py-2 text-slate-800 whitespace-nowrap">{d.label}</td>
+                <td className="py-2 text-slate-600 break-words pr-3">{d.markets.join(', ')}</td>
+                <td className="py-2 text-right">{totalCell(d)}</td>
+                <td className={`py-2 pl-4 ${d.status ? STATUS_TONE[d.status] : ''}`} data-accounting-tab-status-text="">{statusText(d)}</td>
+                <td className="py-2 text-xs text-slate-500 font-mono hidden lg:table-cell">{d.references.map(r => <span key={r} className="block whitespace-nowrap">{r}</span>)}</td>
+                <td className="py-2 text-right">{detailsBtn(d)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {/* phone: one block per day */}
+        <ul className="sm:hidden divide-y divide-slate-100">
+          {hist.days.map(d => (
+            <li key={d.day} className="py-2.5" data-accounting-tab-day-m={d.day}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-slate-800">{d.label}</p>
+                  {d.markets.length > 0 && <p className="text-xs text-slate-500 break-words">{d.markets.join(', ')}</p>}
+                </div>
+                <div className="text-right text-sm shrink-0">{totalCell(d)}</div>
+              </div>
+              <div className="flex items-start justify-between gap-3 mt-1">
+                <div className="min-w-0">
+                  <p className={`text-sm ${d.status ? STATUS_TONE[d.status] : ''}`}>{statusText(d)}</p>
+                  {d.references.length > 0 && <p className="text-[11px] text-slate-400 font-mono break-all">{d.references.join(' · ')}</p>}
+                </div>
+                {detailsBtn(d)}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
       {open && open.summary && <DayDetails api={api} day={open} summary={open.summary} fmt={fmt} onClose={() => setOpen(null)} />}
-    </div>
+    </section>
   )
 }
 

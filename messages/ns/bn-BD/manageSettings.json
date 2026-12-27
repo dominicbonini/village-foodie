@@ -10,7 +10,8 @@
     "autoReplies": "অটো-রিপ্লাই",
     "accountDeletion": "অ্যাকাউন্ট ডিলিট",
     "loyalty": "লয়্যালটি",
-    "accounting": "অ্যাকাউন্টিং"
+    "accounting": "অ্যাকাউন্টিং",
+    "reviews": "রিভিউ"
   },
   "walkthrough": {
     "title": "HatchGrab-এ নতুন?",
@@ -393,6 +394,8 @@
       "tips": "টিপ"
     },
     "seeSent": "কী পাঠানো হয়েছে দেখুন ›",
-    "waiting": "{day} {event} বন্ধ হওয়ার অপেক্ষায় আছে।"
+    "waiting": "{day} {event} বন্ধ হওয়ার অপেক্ষায় আছে।",
+    "needsXeroKeys": "Xero অ্যাপের কী দরকার",
+    "needsIntuitKeys": "Intuit অ্যাপের কী দরকার"
   }
 }

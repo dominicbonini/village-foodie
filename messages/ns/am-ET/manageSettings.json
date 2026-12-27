@@ -10,7 +10,8 @@
     "autoReplies": "ራስ-ሰር ምላሽ",
     "accountDeletion": "አካውንት መሰረዝ",
     "loyalty": "ታማኝነት",
-    "accounting": "ሂሳብ አያያዝ"
+    "accounting": "ሂሳብ አያያዝ",
+    "reviews": "ግምገማዎች"
   },
   "walkthrough": {
     "title": "HatchGrab ለእርስዎ አዲስ ነው?",
@@ -393,6 +394,8 @@
       "tips": "ጉርሻዎች"
     },
     "seeSent": "የተላከውን ይመልከቱ ›",
-    "waiting": "{day} ዝግጅቱ {event} እስኪዘጋ እየጠበቀ ነው።"
+    "waiting": "{day} ዝግጅቱ {event} እስኪዘጋ እየጠበቀ ነው።",
+    "needsXeroKeys": "የXero መተግበሪያ ቁልፎች ያስፈልጋሉ",
+    "needsIntuitKeys": "የIntuit መተግበሪያ ቁልፎች ያስፈልጋሉ"
   }
 }

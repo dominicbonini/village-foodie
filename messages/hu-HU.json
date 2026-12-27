@@ -1760,7 +1760,9 @@
     "terms": "Feltételek",
     "signOut": "Kijelentkezés",
     "close": "Bezárás",
-    "loyalty": "Törzsvásárlók"
+    "loyalty": "Törzsvásárlók",
+    "devPreview": "Fejlesztői előnézet",
+    "devAccounting": "Könyvelési kapcsolat"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {A termék nem elérhető} not_collected {A rendelést nem vették át} wrong_or_missing_item {Hibás vagy hiányzó tétel} quality_issue {Minőségi probléma} duplicate_payment {Kétszeres fizetés} customer_cancelled {A vásárló lemondta} other {Egyéb}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatikus válaszok",
       "accountDeletion": "Fiók törlése",
       "loyalty": "Törzsvásárlók",
-      "accounting": "Könyvelés"
+      "accounting": "Könyvelés",
+      "reviews": "Értékelések"
     },
     "walkthrough": {
       "title": "Új a HatchGrabben?",
@@ -4561,7 +4564,9 @@
         "tips": "Borravalók"
       },
       "seeSent": "Elküldött tételek megtekintése ›",
-      "waiting": "{day}: várakozás, amíg {event} befejeződik."
+      "waiting": "{day}: várakozás, amíg {event} befejeződik.",
+      "needsXeroKeys": "Hiányoznak a Xero-alkalmazás kulcsai",
+      "needsIntuitKeys": "Hiányoznak az Intuit-alkalmazás kulcsai"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Kimutatásoldalak",
-      "sales": "Értékesítés és nyereség",
+      "sales": "Értékesítés",
       "forecasts": "Előrejelzések",
       "accounting": "Könyvelés"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson",
         "sending": "Hamarosan küldjük"
       }
+    },
+    "sales": {
+      "followsDates": "Minden lent ezeket a dátumokat követi",
+      "average": "Átlagos rendelés",
+      "whatSold": "Mi fogyott",
+      "allItems": "Összes tétel ›",
+      "money": "Pénz",
+      "dlOrders": "⬇ Rendelések (táblázat)",
+      "dlEvents": "⬇ Események (táblázat)",
+      "dlDaily": "⬇ Napi összesítő",
+      "downloadHelp": "A Xero-, QuickBooks- és Sage-fájlok közvetlenül az adott programba importálhatók. A táblázatok Excelben vagy Numbersben nyílnak meg. FreeAgent: adja át a könyvelőjének a napi összesítőt.",
+      "sentTo": "Elküldve ide: {program}",
+      "draftsOn": "piszkozatok bekapcsolva",
+      "clamped": "E dátumok utolsó {n} napja látható."
     }
   },
   "socialPosts": {

@@ -15,5 +15,7 @@
   "terms": "이용약관",
   "signOut": "로그아웃",
   "close": "닫기",
-  "loyalty": "단골 혜택"
+  "loyalty": "단골 혜택",
+  "devPreview": "개발 미리보기",
+  "devAccounting": "회계 연결"
 }

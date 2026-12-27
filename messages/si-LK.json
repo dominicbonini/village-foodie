@@ -1760,7 +1760,9 @@
     "terms": "නියමයන්",
     "signOut": "ඉවත් වන්න",
     "close": "වසන්න",
-    "loyalty": "ලෝයල්ටි"
+    "loyalty": "ලෝයල්ටි",
+    "devPreview": "සංවර්ධක පෙරදසුන",
+    "devAccounting": "ගිණුම්කරණ සම්බන්ධතාව"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {අයිතමය ලබා ගත නොහැක} not_collected {ඇණවුම ලබා ගෙන නැත} wrong_or_missing_item {වැරදි හෝ අඩු අයිතමයක්} quality_issue {ගුණාත්මක ගැටලුවක්} duplicate_payment {දෙවරක් ගෙවීම} customer_cancelled {පාරිභෝගිකයා අවලංගු කළා} other {වෙනත්}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "ස්වයංක්‍රීය පිළිතුරු",
       "accountDeletion": "ගිණුම මකා දැමීම",
       "loyalty": "ලෝයල්ටි",
-      "accounting": "ගිණුම්කරණය"
+      "accounting": "ගිණුම්කරණය",
+      "reviews": "සමාලෝචන"
     },
     "walkthrough": {
       "title": "HatchGrab ඔබට අලුත්ද?",
@@ -4561,7 +4564,9 @@
         "tips": "ටිප්"
       },
       "seeSent": "යවා ඇති දේ බලන්න ›",
-      "waiting": "{event} වසන තෙක් {day} රැඳී සිටී."
+      "waiting": "{event} වසන තෙක් {day} රැඳී සිටී.",
+      "needsXeroKeys": "Xero යෙදුම් යතුරු අවශ්‍යයි",
+      "needsIntuitKeys": "Intuit යෙදුම් යතුරු අවශ්‍යයි"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "වාර්තා පිටු",
-      "sales": "විකුණුම් සහ ලාභය",
+      "sales": "විකුණුම්",
       "forecasts": "පුරෝකථන",
       "accounting": "ගිණුම්කරණය"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "රැඳී සිටිමින් — මෙම දිනය අවසන් කිරීමට {event} වසන්න",
         "sending": "ඉක්මනින් යවනු ඇත"
       }
+    },
+    "sales": {
+      "followsDates": "පහත සියල්ල මෙම දින අනුව",
+      "average": "සාමාන්‍ය ඇණවුම",
+      "whatSold": "විකුණුණු දේ",
+      "allItems": "සියලු අයිතම ›",
+      "money": "මුදල්",
+      "dlOrders": "⬇ ඇණවුම් (පැතුරුම්පත)",
+      "dlEvents": "⬇ සිදුවීම් (පැතුරුම්පත)",
+      "dlDaily": "⬇ දෛනික සාරාංශය",
+      "downloadHelp": "Xero, QuickBooks සහ Sage ගොනු එම වැඩසටහනට කෙලින්ම ආයාත වේ. පැතුරුම්පත් Excel හෝ Numbers තුළ විවෘත වේ. FreeAgent: දෛනික සාරාංශය ඔබේ ගණකාධිකාරීට දෙන්න.",
+      "sentTo": "{program} වෙත යවන ලදී",
+      "draftsOn": "කෙටුම්පත් සක්‍රියයි",
+      "clamped": "මෙම දිනවල අවසාන දින {n} පෙන්වයි."
     }
   },
   "socialPosts": {

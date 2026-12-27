@@ -1,13 +1,16 @@
 'use client'
-// components/manage/AccountingDownloads.tsx — accounting-1 (25 December 2026, docs/accounting-1-report.md): Manage › Reports, under the
-// accountant section — "Download for your accounting software": ⬇ Xero, ⬇ QuickBooks, ⬇ Sage, ⬇ For your accountant. Every plan.
-// One sales invoice per trading day plus credit notes, in each program's own import format (lib/accounting/files.ts, built on the server by
-// get_accounting_file — downloading closes the finished days in the range). Its own date range, starting from the Reports dates.
+// components/manage/AccountingDownloads.tsx — accounting-1 (25 December 2026, docs/accounting-1-report.md): the import files — ⬇ Xero,
+// ⬇ QuickBooks, ⬇ Sage and the accountant's daily summary. Every plan. One sales invoice per trading day plus credit notes, in each program's
+// own import format (lib/accounting/files.ts, built on the server by get_accounting_file — downloading closes the finished days in the range).
 //   • QuickBooks: hidden for a US truck with sales tax, with the line "QuickBooks can't import invoices when sales tax is set up…";
 //   • Sage: GB and IE trucks only, with its help line (the "HatchGrab daily sales" customer must exist first) always shown;
 //   • after a download, that program's one-line import help;
-//   • accounting-1 review: shown even when the Reports period has no orders (in its own card then, `standalone`); when ITS dates have no
-//     sales (get_accounting_file 'offer' with the range → hasSales), "No sales in these dates." instead of the buttons.
+//   • when the dates have no sales (get_accounting_file 'offer' with the range → hasSales), "No sales in these dates." instead of the buttons.
+// reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): Reports › Sales' ONE "FOR YOUR ACCOUNTANT" CARD. It no longer has dates of
+// its own — the page's one filter decides them (`from`/`to`; with the Event filter, that event's trading day) — and it holds every download, in
+// the brief's order: ⬇ Xero, ⬇ QuickBooks, ⬇ Sage, then the page's two spreadsheets (`spreadsheets`: ⬇ Orders, ⬇ Events), ⬇ Daily summary (the
+// accountant file, renamed), the help line, then `children` (france-records-1's "Daily totals by VAT rate", with its own month picker).
+// The requests are accounting-1's, unchanged (same format, from, to), so each file is byte-for-byte what it was.
 import { useEffect, useState } from 'react'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/manageReports'
@@ -15,25 +18,24 @@ import '@/lib/i18n/catalog/manageReports'
 type Format = 'xero' | 'quickbooks' | 'sage' | 'accountant'
 const REASON_KEY: Record<string, string> = { no_days: 'noDays', too_long: 'tooLong', qb_too_many: 'qbTooMany', sage_rate: 'sageRate' }
 
-export function AccountingDownloads({ api, defaultFrom, defaultTo, standalone = false }: {
+export function AccountingDownloads({ api, from, to, spreadsheets, children }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape
   api: (action: string, extra?: Record<string, unknown>) => Promise<any>
-  defaultFrom: string
-  defaultTo: string
-  /** In its own card (the accountant card isn't shown: no orders in the Reports period) — the card is drawn here, so nothing shows when
-   *  the offer is refused (staff). */
-  standalone?: boolean
+  /** The page's applied dates (YYYY-MM-DD). */
+  from: string
+  to: string
+  /** The page's two spreadsheet buttons (⬇ Orders, ⬇ Events), drawn after Sage. */
+  spreadsheets?: React.ReactNode
+  /** Under the help line: france-records-1's daily totals by VAT rate (its own month picker), where the country has it. */
+  children?: React.ReactNode
 }) {
   const t = useT('manageReports')
   const [offer, setOffer] = useState<{ quickbooks: boolean; sage: boolean } | null>(null)
-  const [from, setFrom] = useState(defaultFrom)
-  const [to, setTo] = useState(defaultTo)
   const [busy, setBusy] = useState<Format | null>(null)
   const [note, setNote] = useState<{ kind: 'ok' | 'error'; text: string; help?: string } | null>(null)
   /** Whether the chosen dates have sales: null until the first answer (the buttons then show, as before). */
   const [hasSales, setHasSales] = useState<boolean | null>(null)
 
-  useEffect(() => { setFrom(defaultFrom); setTo(defaultTo) }, [defaultFrom, defaultTo])
   useEffect(() => {
     // the offer and, for these dates, whether there are sales — asked again (debounced) when the dates change; nothing is closed by asking
     let live = true
@@ -72,16 +74,8 @@ export function AccountingDownloads({ api, defaultFrom, defaultTo, standalone = 
       className="px-4 py-2 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50">{label}</button>
   )
   return (
-    <div className={standalone ? 'bg-white border border-slate-200 rounded-xl p-4 space-y-2' : 'border-t border-slate-100 mt-5 pt-4 space-y-2'}
-      data-accounting-downloads="" {...(standalone ? { 'data-accounting-standalone': '' } : {})}>
-      <p className="text-sm font-semibold text-slate-800">{t('accounting.title')}</p>
-      <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
-        <input type="date" value={from} max={to || undefined} onChange={e => setFrom(e.target.value)} aria-label={t('accounting.rangeFrom')}
-          className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" data-accounting-from="" />
-        <span aria-hidden="true">–</span>
-        <input type="date" value={to} min={from || undefined} onChange={e => setTo(e.target.value)} aria-label={t('accounting.rangeTo')}
-          className="rounded-lg border border-slate-200 px-2 py-1.5 text-sm" data-accounting-to="" />
-      </div>
+    <section className="bg-white border border-slate-200 rounded-xl p-4 space-y-2" data-accounting-downloads="" data-reports-accountant="">
+      <p className="text-sm font-semibold text-slate-900">{t('accounts.title')}</p>
       {hasSales === false
         ? <p className="text-sm text-slate-500" data-accounting-no-sales="">{t('accounting.noSales')}</p>
         : <>
@@ -89,9 +83,10 @@ export function AccountingDownloads({ api, defaultFrom, defaultTo, standalone = 
             {button('xero', t('accounting.xero'))}
             {offer.quickbooks && button('quickbooks', t('accounting.quickbooks'))}
             {offer.sage && button('sage', t('accounting.sage'))}
-            {button('accountant', t('accounting.accountant'))}
+            {spreadsheets}
+            {button('accountant', t('sales.dlDaily'))}
           </div>
-          <p className="text-xs text-slate-400" data-accounting-line="">{t('accounting.line')}</p>
+          <p className="text-xs text-slate-400" data-accounting-line="">{t('sales.downloadHelp')}</p>
           {offer.sage && <p className="text-xs text-slate-500" data-accounting-sage-help="">{t('accounting.help.sage')}</p>}
           {!offer.quickbooks && <p className="text-xs text-slate-500" data-accounting-qb-hidden="">{t('accounting.qbHidden')}</p>}
         </>}
@@ -101,6 +96,7 @@ export function AccountingDownloads({ api, defaultFrom, defaultTo, standalone = 
           {note.help && <p className="mt-0.5">{note.help}</p>}
         </div>
       )}
-    </div>
+      {children}
+    </section>
   )
 }

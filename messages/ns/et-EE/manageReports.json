@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Aruannete lehed",
-    "sales": "Müük ja kasum",
+    "sales": "Müük",
     "forecasts": "Prognoosid",
     "accounting": "Raamatupidamine"
   },
@@ -331,5 +331,19 @@
       "waiting": "Ootel — lõpeta {event}, et päev valmis saaks",
       "sending": "Saadetakse peagi"
     }
+  },
+  "sales": {
+    "followsDates": "Kõik allpool järgib neid kuupäevi",
+    "average": "Keskmine tellimus",
+    "whatSold": "Mis müüs",
+    "allItems": "Kõik tooted ›",
+    "money": "Raha",
+    "dlOrders": "⬇ Tellimused (tabel)",
+    "dlEvents": "⬇ Üritused (tabel)",
+    "dlDaily": "⬇ Päevakokkuvõte",
+    "downloadHelp": "Xero, QuickBooksi ja Sage’i failid imporditakse otse sellesse programmi. Tabelid avanevad Excelis või Numbersis. FreeAgent: anna raamatupidajale päevakokkuvõte.",
+    "sentTo": "Saadetud: {program}",
+    "draftsOn": "mustandid sees",
+    "clamped": "Näidatakse nende kuupäevade viimast {n} päeva."
   }
 }

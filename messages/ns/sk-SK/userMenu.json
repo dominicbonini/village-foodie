@@ -15,5 +15,7 @@
   "terms": "Podmienky",
   "signOut": "Odhlásiť sa",
   "close": "Zavrieť",
-  "loyalty": "Vernostný program"
+  "loyalty": "Vernostný program",
+  "devPreview": "Náhľad pre vývoj",
+  "devAccounting": "Prepojenie s účtovníctvom"
 }

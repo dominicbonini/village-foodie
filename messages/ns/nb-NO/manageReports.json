@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Rapportsider",
-    "sales": "Salg og fortjeneste",
+    "sales": "Salg",
     "forecasts": "Prognoser",
     "accounting": "Regnskap"
   },
@@ -331,5 +331,19 @@
       "waiting": "Venter — avslutt {event} for å fullføre denne dagen",
       "sending": "Sendes snart"
     }
+  },
+  "sales": {
+    "followsDates": "Alt nedenfor følger disse datoene",
+    "average": "Gjennomsnittlig bestilling",
+    "whatSold": "Hva som ble solgt",
+    "allItems": "Alle varer ›",
+    "money": "Penger",
+    "dlOrders": "⬇ Bestillinger (regneark)",
+    "dlEvents": "⬇ Arrangementer (regneark)",
+    "dlDaily": "⬇ Daglig oppsummering",
+    "downloadHelp": "Filene for Xero, QuickBooks og Sage importeres rett inn i programmet. Regnearkene åpnes i Excel eller Numbers. FreeAgent: gi regnskapsføreren din den daglige oppsummeringen.",
+    "sentTo": "Sendt til {program}",
+    "draftsOn": "utkast på",
+    "clamped": "Viser de siste {n} dagene av disse datoene."
   }
 }

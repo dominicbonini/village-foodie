@@ -10,7 +10,8 @@
     "autoReplies": "Auto-replies",
     "accountDeletion": "Account deletion",
     "loyalty": "Loyalty",
-    "accounting": "Accounting"
+    "accounting": "Accounting",
+    "reviews": "Reviews"
   },
   "walkthrough": {
     "title": "New to HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Tips"
     },
     "seeSent": "See what's been sent ›",
-    "waiting": "{day} is waiting for {event} to be closed."
+    "waiting": "{day} is waiting for {event} to be closed.",
+    "needsXeroKeys": "Needs the Xero app keys",
+    "needsIntuitKeys": "Needs the Intuit app keys"
   }
 }

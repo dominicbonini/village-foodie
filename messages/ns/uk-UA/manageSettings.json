@@ -10,7 +10,8 @@
     "autoReplies": "Автовідповіді",
     "accountDeletion": "Видалення облікового запису",
     "loyalty": "Лояльність",
-    "accounting": "Бухгалтерія"
+    "accounting": "Бухгалтерія",
+    "reviews": "Відгуки"
   },
   "walkthrough": {
     "title": "Вперше в HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Чайові"
     },
     "seeSent": "Переглянути надіслане ›",
-    "waiting": "{day}: очікує, доки закриють {event}."
+    "waiting": "{day}: очікує, доки закриють {event}.",
+    "needsXeroKeys": "Потрібні ключі застосунку Xero",
+    "needsIntuitKeys": "Потрібні ключі застосунку Intuit"
   }
 }

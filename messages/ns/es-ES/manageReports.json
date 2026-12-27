@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Páginas de informes",
-    "sales": "Ventas y beneficio",
+    "sales": "Ventas",
     "forecasts": "Previsiones",
     "accounting": "Contabilidad"
   },
@@ -331,5 +331,19 @@
       "waiting": "En espera — termina {event} para cerrar este día",
       "sending": "Se enviará pronto"
     }
+  },
+  "sales": {
+    "followsDates": "Todo lo de abajo sigue estas fechas",
+    "average": "Pedido medio",
+    "whatSold": "Lo que se vendió",
+    "allItems": "Todos los productos ›",
+    "money": "Dinero",
+    "dlOrders": "⬇ Pedidos (hoja de cálculo)",
+    "dlEvents": "⬇ Eventos (hoja de cálculo)",
+    "dlDaily": "⬇ Resumen diario",
+    "downloadHelp": "Los archivos de Xero, QuickBooks y Sage se importan directamente en ese programa. Las hojas de cálculo se abren en Excel o Numbers. FreeAgent: dale el resumen diario a tu gestor.",
+    "sentTo": "Enviado a {program}",
+    "draftsOn": "borradores activados",
+    "clamped": "Se muestran los últimos {n} días de estas fechas."
   }
 }

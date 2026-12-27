@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Skýrslusíður",
-    "sales": "Sala og hagnaður",
+    "sales": "Sala",
     "forecasts": "Spár",
     "accounting": "Bókhald"
   },
@@ -331,5 +331,19 @@
       "waiting": "Í bið — lokaðu {event} til að ljúka deginum",
       "sending": "Sent bráðlega"
     }
+  },
+  "sales": {
+    "followsDates": "Allt hér fyrir neðan fylgir þessum dagsetningum",
+    "average": "Meðalpöntun",
+    "whatSold": "Hvað seldist",
+    "allItems": "Allar vörur ›",
+    "money": "Peningar",
+    "dlOrders": "⬇ Pantanir (töflureiknir)",
+    "dlEvents": "⬇ Viðburðir (töflureiknir)",
+    "dlDaily": "⬇ Dagleg samantekt",
+    "downloadHelp": "Skrár fyrir Xero, QuickBooks og Sage eru fluttar beint inn í viðkomandi kerfi. Töflureiknisskrárnar opnast í Excel eða Numbers. FreeAgent: láttu bókarann fá daglegu samantektina.",
+    "sentTo": "Sent til {program}",
+    "draftsOn": "drög virk",
+    "clamped": "Sýnir síðustu {n} daga þessara dagsetninga."
   }
 }

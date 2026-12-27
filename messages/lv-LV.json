@@ -1760,7 +1760,9 @@
     "terms": "Noteikumi",
     "signOut": "Izrakstīties",
     "close": "Aizvērt",
-    "loyalty": "Lojalitāte"
+    "loyalty": "Lojalitāte",
+    "devPreview": "Izstrādes priekšskatījums",
+    "devAccounting": "Grāmatvedības savienojums"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Pozīcija nav pieejama} not_collected {Pasūtījums nav saņemts} wrong_or_missing_item {Nepareiza vai trūkstoša pozīcija} quality_issue {Kvalitātes problēma} duplicate_payment {Dubults maksājums} customer_cancelled {Klients atcēla} other {Cits}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automātiskās atbildes",
       "accountDeletion": "Konta dzēšana",
       "loyalty": "Lojalitāte",
-      "accounting": "Grāmatvedība"
+      "accounting": "Grāmatvedība",
+      "reviews": "Atsauksmes"
     },
     "walkthrough": {
       "title": "Pirmo reizi HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Dzeramnauda"
       },
       "seeSent": "Skatīt, kas nosūtīts ›",
-      "waiting": "{day} gaida, kad tiks aizvērts pasākums {event}."
+      "waiting": "{day} gaida, kad tiks aizvērts pasākums {event}.",
+      "needsXeroKeys": "Trūkst Xero lietotnes atslēgu",
+      "needsIntuitKeys": "Trūkst Intuit lietotnes atslēgu"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Pārskatu lapas",
-      "sales": "Pārdošana un peļņa",
+      "sales": "Pārdošana",
       "forecasts": "Prognozes",
       "accounting": "Grāmatvedība"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu",
         "sending": "Drīz tiks nosūtīts"
       }
+    },
+    "sales": {
+      "followsDates": "Viss zemāk atbilst šiem datumiem",
+      "average": "Vidējais pasūtījums",
+      "whatSold": "Kas tika pārdots",
+      "allItems": "Visas preces ›",
+      "money": "Nauda",
+      "dlOrders": "⬇ Pasūtījumi (izklājlapa)",
+      "dlEvents": "⬇ Pasākumi (izklājlapa)",
+      "dlDaily": "⬇ Dienas kopsavilkums",
+      "downloadHelp": "Xero, QuickBooks un Sage datnes importē tieši attiecīgajā programmā. Izklājlapas atveras programmā Excel vai Numbers. FreeAgent: iedodiet grāmatvedim dienas kopsavilkumu.",
+      "sentTo": "Nosūtīts uz {program}",
+      "draftsOn": "melnraksti ieslēgti",
+      "clamped": "Rādītas šo datumu pēdējās dienas: {n}."
     }
   },
   "socialPosts": {

@@ -1760,7 +1760,9 @@
     "terms": "Condicions",
     "signOut": "Tanca la sessió",
     "close": "Tanca",
-    "loyalty": "Fidelitat"
+    "loyalty": "Fidelitat",
+    "devPreview": "Previsualització dev",
+    "devAccounting": "Connexió comptable"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Producte no disponible} not_collected {Comanda no recollida} wrong_or_missing_item {Producte equivocat o que falta} quality_issue {Problema de qualitat} duplicate_payment {Pagament duplicat} customer_cancelled {Cancel·lada pel client} other {Altres}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Respostes automàtiques",
       "accountDeletion": "Supressió del compte",
       "loyalty": "Fidelitat",
-      "accounting": "Comptabilitat"
+      "accounting": "Comptabilitat",
+      "reviews": "Ressenyes"
     },
     "walkthrough": {
       "title": "Ets nou a HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Propines"
       },
       "seeSent": "Mira què s’ha enviat ›",
-      "waiting": "{day} està esperant que es tanqui {event}."
+      "waiting": "{day} està esperant que es tanqui {event}.",
+      "needsXeroKeys": "Falten les claus de l’app de Xero",
+      "needsIntuitKeys": "Falten les claus de l’app d’Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Pàgines d’informes",
-      "sales": "Vendes i beneficis",
+      "sales": "Vendes",
       "forecasts": "Previsions",
       "accounting": "Comptabilitat"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "En espera — tanca {event} per acabar aquest dia",
         "sending": "S’enviarà aviat"
       }
+    },
+    "sales": {
+      "followsDates": "Tot el que hi ha a sota segueix aquestes dates",
+      "average": "Comanda mitjana",
+      "whatSold": "El que s’ha venut",
+      "allItems": "Tots els productes ›",
+      "money": "Diners",
+      "dlOrders": "⬇ Comandes (full de càlcul)",
+      "dlEvents": "⬇ Esdeveniments (full de càlcul)",
+      "dlDaily": "⬇ Resum diari",
+      "downloadHelp": "Els fitxers de Xero, QuickBooks i Sage s’importen directament en aquell programa. Els fulls de càlcul s’obren amb Excel o Numbers. FreeAgent: dona el resum diari al teu gestor.",
+      "sentTo": "Enviat a {program}",
+      "draftsOn": "esborranys activats",
+      "clamped": "Es mostren els últims {n} dies d’aquestes dates."
     }
   },
   "socialPosts": {

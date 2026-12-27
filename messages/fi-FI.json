@@ -1760,7 +1760,9 @@
     "terms": "Käyttöehdot",
     "signOut": "Kirjaudu ulos",
     "close": "Sulje",
-    "loyalty": "Kanta-asiakkaat"
+    "loyalty": "Kanta-asiakkaat",
+    "devPreview": "Kehittäjän esikatselu",
+    "devAccounting": "Kirjanpitoyhteys"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Tuote ei saatavilla} not_collected {Tilausta ei noudettu} wrong_or_missing_item {Väärä tai puuttuva tuote} quality_issue {Laatuongelma} duplicate_payment {Kaksinkertainen maksu} customer_cancelled {Asiakas perui} other {Muu}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automaattiset vastaukset",
       "accountDeletion": "Tilin poistaminen",
       "loyalty": "Kanta-asiakkaat",
-      "accounting": "Kirjanpito"
+      "accounting": "Kirjanpito",
+      "reviews": "Arvostelut"
     },
     "walkthrough": {
       "title": "Uusi HatchGrabin käyttäjä?",
@@ -4561,7 +4564,9 @@
         "tips": "Juomarahat"
       },
       "seeSent": "Katso, mitä on lähetetty ›",
-      "waiting": "{day} odottaa, että {event} päätetään."
+      "waiting": "{day} odottaa, että {event} päätetään.",
+      "needsXeroKeys": "Xero-sovelluksen avaimet puuttuvat",
+      "needsIntuitKeys": "Intuit-sovelluksen avaimet puuttuvat"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Raporttisivut",
-      "sales": "Myynti ja voitto",
+      "sales": "Myynti",
       "forecasts": "Ennusteet",
       "accounting": "Kirjanpito"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Odottaa — päätä {event}, niin päivä valmistuu",
         "sending": "Lähetetään pian"
       }
+    },
+    "sales": {
+      "followsDates": "Kaikki alla noudattaa näitä päivämääriä",
+      "average": "Keskiostos",
+      "whatSold": "Mitä myytiin",
+      "allItems": "Kaikki tuotteet ›",
+      "money": "Raha",
+      "dlOrders": "⬇ Tilaukset (taulukko)",
+      "dlEvents": "⬇ Tapahtumat (taulukko)",
+      "dlDaily": "⬇ Päiväkooste",
+      "downloadHelp": "Xero-, QuickBooks- ja Sage-tiedostot tuodaan suoraan kyseiseen ohjelmaan. Taulukot aukeavat Excelissä tai Numbersissa. FreeAgent: anna kirjanpitäjällesi päiväkooste.",
+      "sentTo": "Lähetetty: {program}",
+      "draftsOn": "luonnokset päällä",
+      "clamped": "Näytetään näiden päivien viimeiset {n} päivää."
     }
   },
   "socialPosts": {

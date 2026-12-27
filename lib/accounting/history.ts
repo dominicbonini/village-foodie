@@ -112,7 +112,10 @@ export type HistoryAnswer = {
   waiting: { day: string; label: string; event: string } | null
 } | { ok: false; reason: 'bad_range' }
 
-export async function accountingHistory(db: SupabaseClient, truck: Truck, planAllows: boolean, from?: unknown, to?: unknown, now = new Date()): Promise<HistoryAnswer> {
+/** reports-sales-1: `preview` (dev server only, lib/accounting/preview.ts) stands in for the connection while no program's keys are set:
+ *  the days are still worked out read-only from the truck's own orders and events; only the connection is the fixture's. */
+export async function accountingHistory(db: SupabaseClient, truck: Truck, planAllows: boolean, from?: unknown, to?: unknown, now = new Date(),
+  preview?: { conn: (ConnLite & { org_name: string | null; drafts: boolean }) | null }): Promise<HistoryAnswer> {
   const b = await truckBooks(truck)
   const last = lastPossibleDay(now, b.timeZone)
   const t2 = typeof to === 'string' && to ? to : last
@@ -129,10 +132,10 @@ export async function accountingHistory(db: SupabaseClient, truck: Truck, planAl
   const { data: docData, error: docErr } = await db.from('accounting_documents').select('trading_day, kind, reference, status, total_minor').eq('truck_id', truck.id).eq('book', '')
     .gte('trading_day', f2).lte('trading_day', t2).limit(1000)
   if (docErr) throw new Error(`[accounting] read failed: ${docErr.message}`)
-  const available = configuredProviders().length > 0
+  const available = configuredProviders().length > 0 || !!preview
   type ConnRead = ConnLite & { org_name: string | null; drafts: boolean }
-  let conn: ConnRead | null = null
-  if (available) {
+  let conn: ConnRead | null = preview?.conn ?? null
+  if (available && !preview) {
     const { data } = await db.from('accounting_connections').select('provider, org_name, status, drafts, start_day').eq('truck_id', truck.id).maybeSingle()
     const row = data as ConnRead | null
     if (row && providerConfigured(row.provider)) conn = row

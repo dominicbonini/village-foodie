@@ -1760,7 +1760,9 @@
     "terms": "Regulamin",
     "signOut": "Wyloguj się",
     "close": "Zamknij",
-    "loyalty": "Program lojalnościowy"
+    "loyalty": "Program lojalnościowy",
+    "devPreview": "Podgląd dev",
+    "devAccounting": "Połączenie z księgowością"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Pozycja niedostępna} not_collected {Zamówienie nieodebrane} wrong_or_missing_item {Błędna lub brakująca pozycja} quality_issue {Problem z jakością} duplicate_payment {Podwójna płatność} customer_cancelled {Anulowane przez klienta} other {Inne}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatyczne odpowiedzi",
       "accountDeletion": "Usuwanie konta",
       "loyalty": "Program lojalnościowy",
-      "accounting": "Księgowość"
+      "accounting": "Księgowość",
+      "reviews": "Opinie"
     },
     "walkthrough": {
       "title": "Pierwszy raz w HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Napiwki"
       },
       "seeSent": "Zobacz, co zostało wysłane ›",
-      "waiting": "{day}: czeka na zamknięcie wydarzenia {event}."
+      "waiting": "{day}: czeka na zamknięcie wydarzenia {event}.",
+      "needsXeroKeys": "Brak kluczy aplikacji Xero",
+      "needsIntuitKeys": "Brak kluczy aplikacji Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Strony raportów",
-      "sales": "Sprzedaż i zysk",
+      "sales": "Sprzedaż",
       "forecasts": "Prognozy",
       "accounting": "Księgowość"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Oczekuje — zamknij {event}, aby zakończyć ten dzień",
         "sending": "Wyślemy wkrótce"
       }
+    },
+    "sales": {
+      "followsDates": "Wszystko poniżej dotyczy tych dat",
+      "average": "Średnie zamówienie",
+      "whatSold": "Co się sprzedało",
+      "allItems": "Wszystkie pozycje ›",
+      "money": "Pieniądze",
+      "dlOrders": "⬇ Zamówienia (arkusz)",
+      "dlEvents": "⬇ Wydarzenia (arkusz)",
+      "dlDaily": "⬇ Dzienne podsumowanie",
+      "downloadHelp": "Pliki Xero, QuickBooks i Sage importujesz prosto do danego programu. Arkusze otworzysz w Excelu lub Numbers. FreeAgent: przekaż księgowemu dzienne podsumowanie.",
+      "sentTo": "Wysłano do {program}",
+      "draftsOn": "wersje robocze włączone",
+      "clamped": "Pokazano ostatnie dni z tego zakresu: {n}."
     }
   },
   "socialPosts": {

@@ -10,7 +10,8 @@
     "autoReplies": "Balasan otomatis",
     "accountDeletion": "Penghapusan akun",
     "loyalty": "Loyalitas",
-    "accounting": "Akuntansi"
+    "accounting": "Akuntansi",
+    "reviews": "Ulasan"
   },
   "walkthrough": {
     "title": "Baru di HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Tip"
     },
     "seeSent": "Lihat yang sudah dikirim ›",
-    "waiting": "{day} menunggu {event} ditutup."
+    "waiting": "{day} menunggu {event} ditutup.",
+    "needsXeroKeys": "Perlu kunci aplikasi Xero",
+    "needsIntuitKeys": "Perlu kunci aplikasi Intuit"
   }
 }

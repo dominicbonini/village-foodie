@@ -15,5 +15,7 @@
   "terms": "Conditions",
   "signOut": "Se déconnecter",
   "close": "Fermer",
-  "loyalty": "Fidélité"
+  "loyalty": "Fidélité",
+  "devPreview": "Aperçu dev",
+  "devAccounting": "Connexion comptable"
 }

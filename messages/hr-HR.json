@@ -1760,7 +1760,9 @@
     "terms": "Uvjeti",
     "signOut": "Odjava",
     "close": "Zatvori",
-    "loyalty": "Vjernost kupaca"
+    "loyalty": "Vjernost kupaca",
+    "devPreview": "Pregled za razvoj",
+    "devAccounting": "Veza s računovodstvom"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikl nije dostupan} not_collected {Narudžba nije preuzeta} wrong_or_missing_item {Pogrešan artikl ili artikl nedostaje} quality_issue {Problem s kvalitetom} duplicate_payment {Dvostruko plaćanje} customer_cancelled {Kupac je otkazao} other {Ostalo}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatski odgovori",
       "accountDeletion": "Brisanje računa",
       "loyalty": "Vjernost kupaca",
-      "accounting": "Računovodstvo"
+      "accounting": "Računovodstvo",
+      "reviews": "Recenzije"
     },
     "walkthrough": {
       "title": "Novi ste u HatchGrabu?",
@@ -4561,7 +4564,9 @@
         "tips": "Napojnice"
       },
       "seeSent": "Pogledajte što je poslano ›",
-      "waiting": "{day} čeka da se {event} završi."
+      "waiting": "{day} čeka da se {event} završi.",
+      "needsXeroKeys": "Nedostaju ključevi aplikacije Xero",
+      "needsIntuitKeys": "Nedostaju ključevi aplikacije Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Stranice izvještaja",
-      "sales": "Prodaja i dobit",
+      "sales": "Prodaja",
       "forecasts": "Prognoze",
       "accounting": "Računovodstvo"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Na čekanju — završite {event} kako bi se dan zaključio",
         "sending": "Uskoro se šalje"
       }
+    },
+    "sales": {
+      "followsDates": "Sve ispod prati ove datume",
+      "average": "Prosječna narudžba",
+      "whatSold": "Što se prodalo",
+      "allItems": "Sve stavke ›",
+      "money": "Novac",
+      "dlOrders": "⬇ Narudžbe (tablica)",
+      "dlEvents": "⬇ Događaji (tablica)",
+      "dlDaily": "⬇ Dnevni sažetak",
+      "downloadHelp": "Datoteke za Xero, QuickBooks i Sage uvoze se izravno u taj program. Tablice se otvaraju u Excelu ili Numbersu. FreeAgent: računovođi dajte dnevni sažetak.",
+      "sentTo": "Poslano u {program}",
+      "draftsOn": "skice uključene",
+      "clamped": "Prikazani su zadnji dani ovih datuma: {n}."
     }
   },
   "socialPosts": {

@@ -15,5 +15,7 @@
   "terms": "Uvjeti",
   "signOut": "Odjava",
   "close": "Zatvori",
-  "loyalty": "Vjernost kupaca"
+  "loyalty": "Vjernost kupaca",
+  "devPreview": "Pregled za razvoj",
+  "devAccounting": "Veza s računovodstvom"
 }

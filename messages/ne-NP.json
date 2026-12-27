@@ -1760,7 +1760,9 @@
     "terms": "सर्तहरू",
     "signOut": "साइन आउट",
     "close": "बन्द गर्नुहोस्",
-    "loyalty": "लोयल्टी"
+    "loyalty": "लोयल्टी",
+    "devPreview": "डेभ पूर्वावलोकन",
+    "devAccounting": "लेखा जडान"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {आइटम उपलब्ध छैन} not_collected {अर्डर लगिएन} wrong_or_missing_item {गलत वा छुटेको आइटम} quality_issue {गुणस्तरको समस्या} duplicate_payment {दोहोरो भुक्तानी} customer_cancelled {ग्राहकले रद्द गर्नुभयो} other {अन्य}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "अटो-रिप्लाई",
       "accountDeletion": "खाता मेटाउने",
       "loyalty": "लोयल्टी",
-      "accounting": "लेखा"
+      "accounting": "लेखा",
+      "reviews": "समीक्षा"
     },
     "walkthrough": {
       "title": "HatchGrab मा नयाँ हुनुहुन्छ?",
@@ -4561,7 +4564,9 @@
         "tips": "टिप"
       },
       "seeSent": "के पठाइयो हेर्नुहोस् ›",
-      "waiting": "{day} का लागि {event} बन्द हुन बाँकी छ।"
+      "waiting": "{day} का लागि {event} बन्द हुन बाँकी छ।",
+      "needsXeroKeys": "Xero एपका कुञ्जी चाहिन्छ",
+      "needsIntuitKeys": "Intuit एपका कुञ्जी चाहिन्छ"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "रिपोर्ट पृष्ठहरू",
-      "sales": "बिक्री र नाफा",
+      "sales": "बिक्री",
       "forecasts": "पूर्वानुमान",
       "accounting": "लेखा"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "पर्खँदै — यो दिन पूरा गर्न {event} बन्द गर्नुहोस्",
         "sending": "छिट्टै पठाइनेछ"
       }
+    },
+    "sales": {
+      "followsDates": "तलका सबै यी मितिअनुसार छन्",
+      "average": "औसत अर्डर",
+      "whatSold": "के बिक्यो",
+      "allItems": "सबै वस्तु ›",
+      "money": "पैसा",
+      "dlOrders": "⬇ अर्डर (स्प्रेडसिट)",
+      "dlEvents": "⬇ कार्यक्रम (स्प्रेडसिट)",
+      "dlDaily": "⬇ दैनिक सारांश",
+      "downloadHelp": "Xero, QuickBooks र Sage फाइल सिधै त्यही प्रोग्राममा इम्पोर्ट हुन्छन्। स्प्रेडसिट Excel वा Numbers मा खुल्छन्। FreeAgent: दैनिक सारांश आफ्नो लेखापाललाई दिनुहोस्।",
+      "sentTo": "{program} मा पठाइयो",
+      "draftsOn": "ड्राफ्ट खुला",
+      "clamped": "यी मितिका अन्तिम {n} दिन देखाइँदै छ।"
     }
   },
   "socialPosts": {

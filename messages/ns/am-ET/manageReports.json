@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "የሪፖርት ገጾች",
-    "sales": "ሽያጭ እና ትርፍ",
+    "sales": "ሽያጭ",
     "forecasts": "ትንበያዎች",
     "accounting": "ሂሳብ አያያዝ"
   },
@@ -331,5 +331,19 @@
       "waiting": "በመጠባበቅ ላይ — ይህን ቀን ለመጨረስ {event} የሚለውን ዝግጅት ይዝጉ",
       "sending": "በቅርቡ ይላካል"
     }
+  },
+  "sales": {
+    "followsDates": "ከታች ያለው ሁሉ በእነዚህ ቀኖች ነው",
+    "average": "አማካይ ትዕዛዝ",
+    "whatSold": "የተሸጠው",
+    "allItems": "ሁሉም ዕቃዎች ›",
+    "money": "ገንዘብ",
+    "dlOrders": "⬇ ትዕዛዞች (የተመን ሉህ)",
+    "dlEvents": "⬇ ዝግጅቶች (የተመን ሉህ)",
+    "dlDaily": "⬇ ዕለታዊ ማጠቃለያ",
+    "downloadHelp": "የXero፣ የQuickBooks እና የSage ፋይሎች በቀጥታ ወደዚያ ፕሮግራም ይገባሉ። የተመን ሉሆቹ በExcel ወይም በNumbers ይከፈታሉ። FreeAgent፦ ዕለታዊ ማጠቃለያውን ለሂሳብ ባለሙያዎ ይስጡ።",
+    "sentTo": "ወደ {program} ተልኳል",
+    "draftsOn": "ረቂቆች በርተዋል",
+    "clamped": "የእነዚህ ቀኖች የመጨረሻ {n} ቀናት እየታዩ ነው።"
   }
 }

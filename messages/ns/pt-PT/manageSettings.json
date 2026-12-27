@@ -10,7 +10,8 @@
     "autoReplies": "Respostas automáticas",
     "accountDeletion": "Eliminar conta",
     "loyalty": "Fidelização",
-    "accounting": "Contabilidade"
+    "accounting": "Contabilidade",
+    "reviews": "Avaliações"
   },
   "walkthrough": {
     "title": "É novo no HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Gorjetas"
     },
     "seeSent": "Ver o que foi enviado ›",
-    "waiting": "{day} está a aguardar o fecho de {event}."
+    "waiting": "{day} está a aguardar o fecho de {event}.",
+    "needsXeroKeys": "Faltam as chaves da app Xero",
+    "needsIntuitKeys": "Faltam as chaves da app Intuit"
   }
 }

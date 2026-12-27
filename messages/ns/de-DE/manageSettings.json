@@ -10,7 +10,8 @@
     "autoReplies": "Automatische Antworten",
     "accountDeletion": "Konto löschen",
     "loyalty": "Kundenbindung",
-    "accounting": "Buchhaltung"
+    "accounting": "Buchhaltung",
+    "reviews": "Bewertungen"
   },
   "walkthrough": {
     "title": "Neu bei HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Trinkgelder"
     },
     "seeSent": "Gesendetes ansehen ›",
-    "waiting": "{day} wartet darauf, dass {event} beendet wird."
+    "waiting": "{day} wartet darauf, dass {event} beendet wird.",
+    "needsXeroKeys": "Xero-App-Schlüssel fehlen",
+    "needsIntuitKeys": "Intuit-App-Schlüssel fehlen"
   }
 }

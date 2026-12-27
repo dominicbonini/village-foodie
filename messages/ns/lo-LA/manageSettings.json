@@ -10,7 +10,8 @@
     "autoReplies": "ຕອບກັບອັດຕະໂນມັດ",
     "accountDeletion": "ການລຶບບັນຊີ",
     "loyalty": "ລາງວັນລູກຄ້າປະຈຳ",
-    "accounting": "ການບັນຊີ"
+    "accounting": "ການບັນຊີ",
+    "reviews": "ລີວິວ"
   },
   "walkthrough": {
     "title": "ຫາກໍເລີ່ມໃຊ້ HatchGrab ບໍ່?",
@@ -393,6 +394,8 @@
       "tips": "ເງິນທິບ"
     },
     "seeSent": "ເບິ່ງສິ່ງທີ່ສົ່ງແລ້ວ ›",
-    "waiting": "{day} ກຳລັງລໍຖ້າໃຫ້ປິດ {event}."
+    "waiting": "{day} ກຳລັງລໍຖ້າໃຫ້ປິດ {event}.",
+    "needsXeroKeys": "ຕ້ອງມີກະແຈແອັບ Xero",
+    "needsIntuitKeys": "ຕ້ອງມີກະແຈແອັບ Intuit"
   }
 }

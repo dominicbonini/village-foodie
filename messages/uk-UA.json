@@ -1760,7 +1760,9 @@
     "terms": "Умови",
     "signOut": "Вийти",
     "close": "Закрити",
-    "loyalty": "Лояльність"
+    "loyalty": "Лояльність",
+    "devPreview": "Попередній перегляд для розробки",
+    "devAccounting": "Зв’язок із бухгалтерією"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Позиція недоступна} not_collected {Замовлення не забрали} wrong_or_missing_item {Неправильна або відсутня позиція} quality_issue {Проблема з якістю} duplicate_payment {Подвійна оплата} customer_cancelled {Клієнт скасував} other {Інше}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Автовідповіді",
       "accountDeletion": "Видалення облікового запису",
       "loyalty": "Лояльність",
-      "accounting": "Бухгалтерія"
+      "accounting": "Бухгалтерія",
+      "reviews": "Відгуки"
     },
     "walkthrough": {
       "title": "Вперше в HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Чайові"
       },
       "seeSent": "Переглянути надіслане ›",
-      "waiting": "{day}: очікує, доки закриють {event}."
+      "waiting": "{day}: очікує, доки закриють {event}.",
+      "needsXeroKeys": "Потрібні ключі застосунку Xero",
+      "needsIntuitKeys": "Потрібні ключі застосунку Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Сторінки звітів",
-      "sales": "Продажі й прибуток",
+      "sales": "Продажі",
       "forecasts": "Прогнози",
       "accounting": "Бухгалтерія"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Очікує — закрийте {event}, щоб завершити цей день",
         "sending": "Незабаром надішлемо"
       }
+    },
+    "sales": {
+      "followsDates": "Усе нижче — за ці дати",
+      "average": "Середнє замовлення",
+      "whatSold": "Що продалося",
+      "allItems": "Усі позиції ›",
+      "money": "Гроші",
+      "dlOrders": "⬇ Замовлення (таблиця)",
+      "dlEvents": "⬇ Заходи (таблиця)",
+      "dlDaily": "⬇ Щоденний підсумок",
+      "downloadHelp": "Файли для Xero, QuickBooks і Sage імпортуються просто в цю програму. Таблиці відкриваються в Excel або Numbers. FreeAgent: передайте бухгалтеру щоденний підсумок.",
+      "sentTo": "Надіслано в {program}",
+      "draftsOn": "чернетки ввімкнено",
+      "clamped": "Показано останні дні з цих дат: {n}."
     }
   },
   "socialPosts": {

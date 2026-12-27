@@ -5,6 +5,8 @@
 //     marketing pages stay static.
 //   • In development only: the cookie `hg-accounting-connection=on|off` overrides it, so both versions of the pages can be looked at on
 //     localhost without touching any environment file (the precedent: site-look's `hg-look`, loyalty's `hg-loyalty-local`).
+//   • reports-sales-1 (27 December 2026): on the dev server the connection is SHOWN BY DEFAULT (no cookie = on); only `off` hides it — the
+//     same default as Settings › Accounting's preview (lib/accounting/preview.ts). Production is unchanged.
 // Used by the landing ("Profit, forecasts & accounting" card), the pricing cards, the features table, the product information page and
 // /llms.txt. The connection is still gated per plan by `accounting_connection` (plan_features) wherever a plan is named.
 import 'server-only'
@@ -18,7 +20,7 @@ export async function accountingConnectionShown(): Promise<boolean> {
   try {
     const { cookies } = await import('next/headers')
     const v = (await cookies()).get(CONNECTION_PREVIEW_COOKIE)?.value
-    return v === 'on' ? true : v === 'off' ? false : live
+    return process.env.NODE_ENV === 'development' ? v !== 'off' : v === 'on' ? true : v === 'off' ? false : live
   } catch {
     return live   // outside a request (a script, a build step): the environment alone
   }

@@ -10,7 +10,8 @@
     "autoReplies": "자동 응답",
     "accountDeletion": "계정 삭제",
     "loyalty": "단골 혜택",
-    "accounting": "회계"
+    "accounting": "회계",
+    "reviews": "리뷰"
   },
   "walkthrough": {
     "title": "HatchGrab이 처음이신가요?",
@@ -393,6 +394,8 @@
       "tips": "팁"
     },
     "seeSent": "보낸 내역 보기 ›",
-    "waiting": "{day}: {event} 마감을 기다리는 중입니다."
+    "waiting": "{day}: {event} 마감을 기다리는 중입니다.",
+    "needsXeroKeys": "Xero 앱 키가 필요합니다",
+    "needsIntuitKeys": "Intuit 앱 키가 필요합니다"
   }
 }

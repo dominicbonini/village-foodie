@@ -10,7 +10,8 @@
     "autoReplies": "Automaatvastused",
     "accountDeletion": "Konto kustutamine",
     "loyalty": "Püsikliendid",
-    "accounting": "Raamatupidamine"
+    "accounting": "Raamatupidamine",
+    "reviews": "Arvustused"
   },
   "walkthrough": {
     "title": "Esimest korda HatchGrabis?",
@@ -393,6 +394,8 @@
       "tips": "Jootraha"
     },
     "seeSent": "Vaata, mis on saadetud ›",
-    "waiting": "{day} ootab, kuni {event} lõpetatakse."
+    "waiting": "{day} ootab, kuni {event} lõpetatakse.",
+    "needsXeroKeys": "Xero rakenduse võtmed puuduvad",
+    "needsIntuitKeys": "Intuiti rakenduse võtmed puuduvad"
   }
 }

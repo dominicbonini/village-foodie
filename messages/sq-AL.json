@@ -1760,7 +1760,9 @@
     "terms": "Kushtet",
     "signOut": "Dil",
     "close": "Mbyll",
-    "loyalty": "Besnikëria"
+    "loyalty": "Besnikëria",
+    "devPreview": "Pamje paraprake dev",
+    "devAccounting": "Lidhja me kontabilitetin"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikulli nuk disponohet} not_collected {Porosia nuk u mor} wrong_or_missing_item {Artikull i gabuar ose që mungon} quality_issue {Problem me cilësinë} duplicate_payment {Pagesë e dyfishtë} customer_cancelled {Klienti e anuloi} other {Tjetër}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Përgjigjet automatike",
       "accountDeletion": "Fshirja e llogarisë",
       "loyalty": "Besnikëria",
-      "accounting": "Kontabiliteti"
+      "accounting": "Kontabiliteti",
+      "reviews": "Vlerësimet"
     },
     "walkthrough": {
       "title": "I ri në HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Bakshishet"
       },
       "seeSent": "Shihni çfarë është dërguar ›",
-      "waiting": "{day} pret që të mbyllet {event}."
+      "waiting": "{day} pret që të mbyllet {event}.",
+      "needsXeroKeys": "Duhen çelësat e aplikacionit Xero",
+      "needsIntuitKeys": "Duhen çelësat e aplikacionit Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Faqet e raporteve",
-      "sales": "Shitjet dhe fitimi",
+      "sales": "Shitjet",
       "forecasts": "Parashikimet",
       "accounting": "Kontabiliteti"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë",
         "sending": "Dërgohet së shpejti"
       }
+    },
+    "sales": {
+      "followsDates": "Gjithçka më poshtë ndjek këto data",
+      "average": "Porosia mesatare",
+      "whatSold": "Çfarë u shit",
+      "allItems": "Të gjithë artikujt ›",
+      "money": "Paratë",
+      "dlOrders": "⬇ Porositë (tabelë)",
+      "dlEvents": "⬇ Eventet (tabelë)",
+      "dlDaily": "⬇ Përmbledhja ditore",
+      "downloadHelp": "Skedarët për Xero, QuickBooks dhe Sage importohen drejtpërdrejt në atë program. Tabelat hapen në Excel ose Numbers. FreeAgent: jepini kontabilistit përmbledhjen ditore.",
+      "sentTo": "U dërgua te {program}",
+      "draftsOn": "draftet aktive",
+      "clamped": "Po shfaqen {n} ditët e fundit të këtyre datave."
     }
   },
   "socialPosts": {

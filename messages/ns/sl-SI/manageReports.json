@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Strani poročil",
-    "sales": "Prodaja in dobiček",
+    "sales": "Prodaja",
     "forecasts": "Napovedi",
     "accounting": "Računovodstvo"
   },
@@ -331,5 +331,19 @@
       "waiting": "Čaka — zaprite {event}, da zaključite ta dan",
       "sending": "Kmalu bo poslano"
     }
+  },
+  "sales": {
+    "followsDates": "Vse spodaj sledi tem datumom",
+    "average": "Povprečno naročilo",
+    "whatSold": "Kaj se je prodalo",
+    "allItems": "Vsi artikli ›",
+    "money": "Denar",
+    "dlOrders": "⬇ Naročila (preglednica)",
+    "dlEvents": "⬇ Dogodki (preglednica)",
+    "dlDaily": "⬇ Dnevni povzetek",
+    "downloadHelp": "Datoteke za Xero, QuickBooks in Sage se uvozijo neposredno v ta program. Preglednice odprete v Excelu ali Numbers. FreeAgent: računovodji dajte dnevni povzetek.",
+    "sentTo": "Poslano v {program}",
+    "draftsOn": "osnutki vklopljeni",
+    "clamped": "Prikazani so zadnji dnevi teh datumov: {n}."
   }
 }

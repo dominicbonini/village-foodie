@@ -1760,7 +1760,9 @@
     "terms": "Шарттар",
     "signOut": "Шығу",
     "close": "Жабу",
-    "loyalty": "Адалдық бағдарламасы"
+    "loyalty": "Адалдық бағдарламасы",
+    "devPreview": "Әзірлеу алдын ала көрінісі",
+    "devAccounting": "Бухгалтериямен байланыс"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Позиция қолжетімсіз} not_collected {Тапсырыс алынбады} wrong_or_missing_item {Қате немесе жетіспейтін позиция} quality_issue {Сапа мәселесі} duplicate_payment {Қайталанған төлем} customer_cancelled {Клиент бас тартты} other {Басқа}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Автожауаптар",
       "accountDeletion": "Тіркелгіні жою",
       "loyalty": "Адалдық бағдарламасы",
-      "accounting": "Бухгалтерия"
+      "accounting": "Бухгалтерия",
+      "reviews": "Пікірлер"
     },
     "walkthrough": {
       "title": "HatchGrab жүйесінде жаңасыз ба?",
@@ -4561,7 +4564,9 @@
         "tips": "Шайпұл"
       },
       "seeSent": "Не жіберілгенін көру ›",
-      "waiting": "{day} {event} жабылуын күтуде."
+      "waiting": "{day} {event} жабылуын күтуде.",
+      "needsXeroKeys": "Xero қолданбасының кілттері керек",
+      "needsIntuitKeys": "Intuit қолданбасының кілттері керек"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Есеп беттері",
-      "sales": "Сатылым және пайда",
+      "sales": "Сатылым",
       "forecasts": "Болжамдар",
       "accounting": "Бухгалтерия"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Күтуде — бұл күнді аяқтау үшін {event} жабыңыз",
         "sending": "Жақында жіберіледі"
       }
+    },
+    "sales": {
+      "followsDates": "Төмендегінің бәрі осы күндер бойынша",
+      "average": "Орташа тапсырыс",
+      "whatSold": "Не сатылды",
+      "allItems": "Барлық позициялар ›",
+      "money": "Ақша",
+      "dlOrders": "⬇ Тапсырыстар (кесте)",
+      "dlEvents": "⬇ Іс-шаралар (кесте)",
+      "dlDaily": "⬇ Күндік жиынтық",
+      "downloadHelp": "Xero, QuickBooks және Sage файлдары сол бағдарламаға тікелей импортталады. Кестелер Excel не Numbers бағдарламасында ашылады. FreeAgent: бухгалтеріңізге күндік жиынтықты беріңіз.",
+      "sentTo": "{program} жүйесіне жіберілді",
+      "draftsOn": "жобалар қосулы",
+      "clamped": "Осы күндердің соңғы {n} күні көрсетілген."
     }
   },
   "socialPosts": {

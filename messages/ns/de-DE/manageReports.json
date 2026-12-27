@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Berichtsseiten",
-    "sales": "Umsatz & Gewinn",
+    "sales": "Umsatz",
     "forecasts": "Prognosen",
     "accounting": "Buchhaltung"
   },
@@ -331,5 +331,19 @@
       "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen",
       "sending": "Wird bald gesendet"
     }
+  },
+  "sales": {
+    "followsDates": "Alles darunter folgt diesen Daten",
+    "average": "Durchschnittliche Bestellung",
+    "whatSold": "Was verkauft wurde",
+    "allItems": "Alle Artikel ›",
+    "money": "Geld",
+    "dlOrders": "⬇ Bestellungen (Tabelle)",
+    "dlEvents": "⬇ Events (Tabelle)",
+    "dlDaily": "⬇ Tageszusammenfassung",
+    "downloadHelp": "Xero-, QuickBooks- und Sage-Dateien lassen sich direkt in das jeweilige Programm importieren. Die Tabellen öffnen sich in Excel oder Numbers. FreeAgent: Geben Sie Ihrer Steuerberatung die Tageszusammenfassung.",
+    "sentTo": "Gesendet an {program}",
+    "draftsOn": "Entwürfe an",
+    "clamped": "Es werden die letzten {n} Tage dieses Zeitraums angezeigt."
   }
 }

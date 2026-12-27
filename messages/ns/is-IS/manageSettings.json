@@ -10,7 +10,8 @@
     "autoReplies": "Sjálfvirk svör",
     "accountDeletion": "Eyðing aðgangs",
     "loyalty": "Vildarkerfi",
-    "accounting": "Bókhald"
+    "accounting": "Bókhald",
+    "reviews": "Umsagnir"
   },
   "walkthrough": {
     "title": "Nýr hjá HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Þjórfé"
     },
     "seeSent": "Sjá hvað hefur verið sent ›",
-    "waiting": "{day} bíður eftir að {event} verði lokað."
+    "waiting": "{day} bíður eftir að {event} verði lokað.",
+    "needsXeroKeys": "Vantar lykla Xero-forritsins",
+    "needsIntuitKeys": "Vantar lykla Intuit-forritsins"
   }
 }

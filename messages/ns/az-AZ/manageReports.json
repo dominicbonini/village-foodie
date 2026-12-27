@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Hesabat səhifələri",
-    "sales": "Satış və mənfəət",
+    "sales": "Satış",
     "forecasts": "Proqnozlar",
     "accounting": "Mühasibat"
   },
@@ -331,5 +331,19 @@
       "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın",
       "sending": "Tezliklə göndəriləcək"
     }
+  },
+  "sales": {
+    "followsDates": "Aşağıdakıların hamısı bu tarixlərə əsaslanır",
+    "average": "Orta sifariş",
+    "whatSold": "Nə satıldı",
+    "allItems": "Bütün məhsullar ›",
+    "money": "Pul",
+    "dlOrders": "⬇ Sifarişlər (cədvəl)",
+    "dlEvents": "⬇ Tədbirlər (cədvəl)",
+    "dlDaily": "⬇ Gündəlik xülasə",
+    "downloadHelp": "Xero, QuickBooks və Sage faylları birbaşa həmin proqrama idxal olunur. Cədvəllər Excel və ya Numbers-da açılır. FreeAgent: gündəlik xülasəni mühasibinizə verin.",
+    "sentTo": "{program} proqramına göndərildi",
+    "draftsOn": "qaralamalar aktivdir",
+    "clamped": "Bu tarixlərin son {n} günü göstərilir."
   }
 }

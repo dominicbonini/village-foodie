@@ -1760,7 +1760,9 @@
     "terms": "Termos",
     "signOut": "Sair",
     "close": "Fechar",
-    "loyalty": "Fidelidade"
+    "loyalty": "Fidelidade",
+    "devPreview": "Prévia dev",
+    "devAccounting": "Conexão contábil"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item indisponível} not_collected {Pedido não retirado} wrong_or_missing_item {Item errado ou faltando} quality_issue {Problema de qualidade} duplicate_payment {Pagamento duplicado} customer_cancelled {Cliente cancelou} other {Outro}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Respostas automáticas",
       "accountDeletion": "Exclusão da conta",
       "loyalty": "Fidelidade",
-      "accounting": "Contabilidade"
+      "accounting": "Contabilidade",
+      "reviews": "Avaliações"
     },
     "walkthrough": {
       "title": "Primeira vez no HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Gorjetas"
       },
       "seeSent": "Ver o que já foi enviado ›",
-      "waiting": "{day} está aguardando o encerramento de {event}."
+      "waiting": "{day} está aguardando o encerramento de {event}.",
+      "needsXeroKeys": "Faltam as chaves do app Xero",
+      "needsIntuitKeys": "Faltam as chaves do app Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Páginas de relatórios",
-      "sales": "Vendas e lucro",
+      "sales": "Vendas",
       "forecasts": "Previsões",
       "accounting": "Contabilidade"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Aguardando — feche {event} para concluir este dia",
         "sending": "Envio em breve"
       }
+    },
+    "sales": {
+      "followsDates": "Tudo abaixo segue estas datas",
+      "average": "Pedido médio",
+      "whatSold": "O que vendeu",
+      "allItems": "Todos os itens ›",
+      "money": "Dinheiro",
+      "dlOrders": "⬇ Pedidos (planilha)",
+      "dlEvents": "⬇ Eventos (planilha)",
+      "dlDaily": "⬇ Resumo diário",
+      "downloadHelp": "Os arquivos do Xero, QuickBooks e Sage são importados direto nesse programa. As planilhas abrem no Excel ou no Numbers. FreeAgent: entregue o resumo diário ao seu contador.",
+      "sentTo": "Enviado para {program}",
+      "draftsOn": "rascunhos ativados",
+      "clamped": "Mostrando os últimos {n} dias destas datas."
     }
   },
   "socialPosts": {

@@ -10,7 +10,8 @@
     "autoReplies": "Përgjigjet automatike",
     "accountDeletion": "Fshirja e llogarisë",
     "loyalty": "Besnikëria",
-    "accounting": "Kontabiliteti"
+    "accounting": "Kontabiliteti",
+    "reviews": "Vlerësimet"
   },
   "walkthrough": {
     "title": "I ri në HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Bakshishet"
     },
     "seeSent": "Shihni çfarë është dërguar ›",
-    "waiting": "{day} pret që të mbyllet {event}."
+    "waiting": "{day} pret që të mbyllet {event}.",
+    "needsXeroKeys": "Duhen çelësat e aplikacionit Xero",
+    "needsIntuitKeys": "Duhen çelësat e aplikacionit Intuit"
   }
 }

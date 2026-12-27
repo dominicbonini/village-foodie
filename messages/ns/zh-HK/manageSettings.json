@@ -10,7 +10,8 @@
     "autoReplies": "自動回覆",
     "accountDeletion": "刪除帳戶",
     "loyalty": "會員獎賞",
-    "accounting": "會計"
+    "accounting": "會計",
+    "reviews": "評價"
   },
   "walkthrough": {
     "title": "初次使用 HatchGrab？",
@@ -393,6 +394,8 @@
       "tips": "小費"
     },
     "seeSent": "查看已傳送的內容 ›",
-    "waiting": "{day} 正等待 {event} 關閉。"
+    "waiting": "{day} 正等待 {event} 關閉。",
+    "needsXeroKeys": "需要 Xero 應用程式金鑰",
+    "needsIntuitKeys": "需要 Intuit 應用程式金鑰"
   }
 }

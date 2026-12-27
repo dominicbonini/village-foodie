@@ -11,7 +11,7 @@
    "ok": true
   },
   {
-   "name": "390 a link to ?section=accounting opens Reports › Accounting",
+   "name": "390 RE-PINNED (reports-sales-1): a link to ?section=accounting opens Reports › Sales, \"Sent to Xero\" in view",
    "ok": true
   },
   {
@@ -23,7 +23,7 @@
    "ok": true
   },
   {
-   "name": "390 \"See what's been sent ›\" → Reports › Accounting (?section=accounting, the #accounting dropped)",
+   "name": "390 RE-PINNED (reports-sales-1): \"See what's been sent ›\" → Reports › Sales at \"Sent to …\" (no ?section=, the #accounting dropped)",
    "ok": true
   },
   {
@@ -39,7 +39,7 @@
    "ok": true
   },
   {
-   "name": "1280 a link to ?section=accounting opens Reports › Accounting",
+   "name": "1280 RE-PINNED (reports-sales-1): a link to ?section=accounting opens Reports › Sales, \"Sent to Xero\" in view",
    "ok": true
   },
   {
@@ -51,7 +51,7 @@
    "ok": true
   },
   {
-   "name": "1280 \"See what's been sent ›\" → Reports › Accounting (?section=accounting, the #accounting dropped)",
+   "name": "1280 RE-PINNED (reports-sales-1): \"See what's been sent ›\" → Reports › Sales at \"Sent to …\" (no ?section=, the #accounting dropped)",
    "ok": true
   },
   {

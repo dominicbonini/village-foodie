@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Pārskatu lapas",
-    "sales": "Pārdošana un peļņa",
+    "sales": "Pārdošana",
     "forecasts": "Prognozes",
     "accounting": "Grāmatvedība"
   },
@@ -331,5 +331,19 @@
       "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu",
       "sending": "Drīz tiks nosūtīts"
     }
+  },
+  "sales": {
+    "followsDates": "Viss zemāk atbilst šiem datumiem",
+    "average": "Vidējais pasūtījums",
+    "whatSold": "Kas tika pārdots",
+    "allItems": "Visas preces ›",
+    "money": "Nauda",
+    "dlOrders": "⬇ Pasūtījumi (izklājlapa)",
+    "dlEvents": "⬇ Pasākumi (izklājlapa)",
+    "dlDaily": "⬇ Dienas kopsavilkums",
+    "downloadHelp": "Xero, QuickBooks un Sage datnes importē tieši attiecīgajā programmā. Izklājlapas atveras programmā Excel vai Numbers. FreeAgent: iedodiet grāmatvedim dienas kopsavilkumu.",
+    "sentTo": "Nosūtīts uz {program}",
+    "draftsOn": "melnraksti ieslēgti",
+    "clamped": "Rādītas šo datumu pēdējās dienas: {n}."
   }
 }

@@ -1760,7 +1760,9 @@
     "terms": "პირობები",
     "signOut": "გასვლა",
     "close": "დახურვა",
-    "loyalty": "ლოიალობა"
+    "loyalty": "ლოიალობა",
+    "devPreview": "დეველოპერის გადახედვა",
+    "devAccounting": "ბუღალტრული კავშირი"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {პოზიცია მიუწვდომელია} not_collected {შეკვეთა არ წაუღიათ} wrong_or_missing_item {არასწორი ან გამოტოვებული პოზიცია} quality_issue {ხარისხის პრობლემა} duplicate_payment {ორმაგი გადახდა} customer_cancelled {მომხმარებელმა გააუქმა} other {სხვა}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "ავტომატური პასუხები",
       "accountDeletion": "ანგარიშის წაშლა",
       "loyalty": "ლოიალობა",
-      "accounting": "ბუღალტერია"
+      "accounting": "ბუღალტერია",
+      "reviews": "შეფასებები"
     },
     "walkthrough": {
       "title": "HatchGrab-ში ახალი ხართ?",
@@ -4561,7 +4564,9 @@
         "tips": "ჩაის ფული"
       },
       "seeSent": "ნახეთ, რა გაიგზავნა ›",
-      "waiting": "{day} ელოდება {event}-ის დახურვას."
+      "waiting": "{day} ელოდება {event}-ის დახურვას.",
+      "needsXeroKeys": "საჭიროა Xero-ს აპის გასაღებები",
+      "needsIntuitKeys": "საჭიროა Intuit-ის აპის გასაღებები"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "ანგარიშების გვერდები",
-      "sales": "გაყიდვები და მოგება",
+      "sales": "გაყიდვები",
       "forecasts": "პროგნოზები",
       "accounting": "ბუღალტერია"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "მოლოდინში — ამ დღის დასასრულებლად დახურეთ {event}",
         "sending": "მალე გაიგზავნება"
       }
+    },
+    "sales": {
+      "followsDates": "ქვემოთ ყველაფერი ამ თარიღებს მიჰყვება",
+      "average": "საშუალო შეკვეთა",
+      "whatSold": "რა გაიყიდა",
+      "allItems": "ყველა პოზიცია ›",
+      "money": "ფული",
+      "dlOrders": "⬇ შეკვეთები (ცხრილი)",
+      "dlEvents": "⬇ ღონისძიებები (ცხრილი)",
+      "dlDaily": "⬇ დღიური შეჯამება",
+      "downloadHelp": "Xero-ს, QuickBooks-ისა და Sage-ის ფაილები პირდაპირ შესაბამის პროგრამაში შედის. ცხრილები იხსნება Excel-ში ან Numbers-ში. FreeAgent: ბუღალტერს დღიური შეჯამება მიეცით.",
+      "sentTo": "გაიგზავნა: {program}",
+      "draftsOn": "მონახაზები ჩართულია",
+      "clamped": "ნაჩვენებია ამ თარიღების ბოლო {n} დღე."
     }
   },
   "socialPosts": {

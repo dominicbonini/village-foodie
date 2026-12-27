@@ -181,10 +181,10 @@ async function run() {
         await page.locator('[data-timing="next_morning"]').click(); await page.waitForTimeout(300)
         t(`${W} timing: "Next morning" chosen and saved`, (await page.locator('[data-timing="next_morning"]').getAttribute('aria-checked')) === 'true' && log.some(l => l[0] === 'update' && l[1].timing === 'next_morning'))
         await check('timing'); await shot('8-timing')
-        // the card in its place: the Order settings section, viewport shot
+        // the card in its place: RE-PINNED (reports-sales-1) — its own Settings sub-tab "Reviews" (was the Order settings section), viewport shot
         await page.evaluate(() => { document.querySelectorAll('nextjs-portal').forEach(e => { e.style.display = 'none' }) }).catch(() => {})
         await page.screenshot({ path: path.join(OUT, `screens-9-in-settings-${W}.png`) })
-        t(`${W}: the card sits in the Order settings section`, await page.evaluate(() => !!document.querySelector('#order-settings [data-reviews-card]')))
+        t(`${W}: RE-PINNED (reports-sales-1): the card sits in Settings › Reviews, not in Order settings`, await page.evaluate(() => !!document.querySelector('#reviews[data-settings-reviews] [data-reviews-card]') && !document.querySelector('#order-settings [data-reviews-card]')))
         t(`${W}: no page error`, errors.length === 0, errors.join(' / '))
       } catch (e) {
         t(`${W}: ran to the end`, false, String(e).slice(0, 500))

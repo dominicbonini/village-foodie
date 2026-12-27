@@ -10,7 +10,8 @@
     "autoReplies": "Автожауаптар",
     "accountDeletion": "Тіркелгіні жою",
     "loyalty": "Адалдық бағдарламасы",
-    "accounting": "Бухгалтерия"
+    "accounting": "Бухгалтерия",
+    "reviews": "Пікірлер"
   },
   "walkthrough": {
     "title": "HatchGrab жүйесінде жаңасыз ба?",
@@ -393,6 +394,8 @@
       "tips": "Шайпұл"
     },
     "seeSent": "Не жіберілгенін көру ›",
-    "waiting": "{day} {event} жабылуын күтуде."
+    "waiting": "{day} {event} жабылуын күтуде.",
+    "needsXeroKeys": "Xero қолданбасының кілттері керек",
+    "needsIntuitKeys": "Intuit қолданбасының кілттері керек"
   }
 }

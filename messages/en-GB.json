@@ -1760,7 +1760,9 @@
     "terms": "Terms",
     "signOut": "Log out",
     "close": "Close",
-    "loyalty": "Loyalty"
+    "loyalty": "Loyalty",
+    "devPreview": "Dev preview",
+    "devAccounting": "Accounting connection"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item unavailable} not_collected {Order not collected} wrong_or_missing_item {Wrong or missing item} quality_issue {Quality issue} duplicate_payment {Duplicate payment} customer_cancelled {Customer cancelled} other {Other}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Auto-replies",
       "accountDeletion": "Account deletion",
       "loyalty": "Loyalty",
-      "accounting": "Accounting"
+      "accounting": "Accounting",
+      "reviews": "Reviews"
     },
     "walkthrough": {
       "title": "New to HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Tips"
       },
       "seeSent": "See what's been sent ›",
-      "waiting": "{day} is waiting for {event} to be closed."
+      "waiting": "{day} is waiting for {event} to be closed.",
+      "needsXeroKeys": "Needs the Xero app keys",
+      "needsIntuitKeys": "Needs the Intuit app keys"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Report pages",
-      "sales": "Sales & profit",
+      "sales": "Sales",
       "forecasts": "Forecasts",
       "accounting": "Accounting"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Waiting — close {event} to finish this day",
         "sending": "Sending soon"
       }
+    },
+    "sales": {
+      "followsDates": "Everything below follows these dates",
+      "average": "Average order",
+      "whatSold": "What sold",
+      "allItems": "All items ›",
+      "money": "Money",
+      "dlOrders": "⬇ Orders (spreadsheet)",
+      "dlEvents": "⬇ Events (spreadsheet)",
+      "dlDaily": "⬇ Daily summary",
+      "downloadHelp": "Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.",
+      "sentTo": "Sent to {program}",
+      "draftsOn": "drafts on",
+      "clamped": "Showing the last {n} days of these dates."
     }
   },
   "socialPosts": {

@@ -1760,7 +1760,9 @@
     "terms": "Skilmálar",
     "signOut": "Skrá út",
     "close": "Loka",
-    "loyalty": "Vildarkerfi"
+    "loyalty": "Vildarkerfi",
+    "devPreview": "Forskoðun fyrir þróun",
+    "devAccounting": "Bókhaldstenging"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vara ekki fáanleg} not_collected {Pöntun ekki sótt} wrong_or_missing_item {Röng vara eða vöru vantaði} quality_issue {Gæðavandamál} duplicate_payment {Tvígreitt} customer_cancelled {Viðskiptavinur hætti við} other {Annað}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Sjálfvirk svör",
       "accountDeletion": "Eyðing aðgangs",
       "loyalty": "Vildarkerfi",
-      "accounting": "Bókhald"
+      "accounting": "Bókhald",
+      "reviews": "Umsagnir"
     },
     "walkthrough": {
       "title": "Nýr hjá HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Þjórfé"
       },
       "seeSent": "Sjá hvað hefur verið sent ›",
-      "waiting": "{day} bíður eftir að {event} verði lokað."
+      "waiting": "{day} bíður eftir að {event} verði lokað.",
+      "needsXeroKeys": "Vantar lykla Xero-forritsins",
+      "needsIntuitKeys": "Vantar lykla Intuit-forritsins"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Skýrslusíður",
-      "sales": "Sala og hagnaður",
+      "sales": "Sala",
       "forecasts": "Spár",
       "accounting": "Bókhald"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Í bið — lokaðu {event} til að ljúka deginum",
         "sending": "Sent bráðlega"
       }
+    },
+    "sales": {
+      "followsDates": "Allt hér fyrir neðan fylgir þessum dagsetningum",
+      "average": "Meðalpöntun",
+      "whatSold": "Hvað seldist",
+      "allItems": "Allar vörur ›",
+      "money": "Peningar",
+      "dlOrders": "⬇ Pantanir (töflureiknir)",
+      "dlEvents": "⬇ Viðburðir (töflureiknir)",
+      "dlDaily": "⬇ Dagleg samantekt",
+      "downloadHelp": "Skrár fyrir Xero, QuickBooks og Sage eru fluttar beint inn í viðkomandi kerfi. Töflureiknisskrárnar opnast í Excel eða Numbers. FreeAgent: láttu bókarann fá daglegu samantektina.",
+      "sentTo": "Sent til {program}",
+      "draftsOn": "drög virk",
+      "clamped": "Sýnir síðustu {n} daga þessara dagsetninga."
     }
   },
   "socialPosts": {

@@ -33,6 +33,7 @@ function asBefore(file, text) {
   return r
 }
 const NEW_FILES = [
+  // reports-sales-1: ReportsAccounting.tsx was renamed ReportsSent.tsx (kept here as this round created it)
   'components/manage/reports/ReportsForecasts.tsx', 'components/manage/reports/ReportsAccounting.tsx',
   'lib/forecast/week.ts', 'lib/forecast/review.ts', 'lib/accounting/history.ts',
 ]

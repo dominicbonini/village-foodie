@@ -1760,7 +1760,9 @@
     "terms": "Պայմաններ",
     "signOut": "Դուրս գալ",
     "close": "Փակել",
-    "loyalty": "Հավատարմություն"
+    "loyalty": "Հավատարմություն",
+    "devPreview": "Մշակման նախադիտում",
+    "devAccounting": "Հաշվապահական կապ"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Ապրանքը հասանելի չէ} not_collected {Պատվերը չի վերցվել} wrong_or_missing_item {Սխալ կամ բացակայող ապրանք} quality_issue {Որակի խնդիր} duplicate_payment {Կրկնակի վճարում} customer_cancelled {Հաճախորդը չեղարկել է} other {Այլ}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Ավտոմատ պատասխաններ",
       "accountDeletion": "Հաշվի ջնջում",
       "loyalty": "Հավատարմություն",
-      "accounting": "Հաշվապահություն"
+      "accounting": "Հաշվապահություն",
+      "reviews": "Կարծիքներ"
     },
     "walkthrough": {
       "title": "Նո՞ր եք HatchGrab-ում",
@@ -4561,7 +4564,9 @@
         "tips": "Թեյավճարներ"
       },
       "seeSent": "Տեսնել ուղարկվածը ›",
-      "waiting": "{day}-ը սպասում է, որ {event}-ը փակվի։"
+      "waiting": "{day}-ը սպասում է, որ {event}-ը փակվի։",
+      "needsXeroKeys": "Պետք են Xero հավելվածի բանալիները",
+      "needsIntuitKeys": "Պետք են Intuit հավելվածի բանալիները"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Հաշվետվությունների էջեր",
-      "sales": "Վաճառք և շահույթ",
+      "sales": "Վաճառք",
       "forecasts": "Կանխատեսումներ",
       "accounting": "Հաշվապահություն"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Սպասում է — փակեք {event}-ը՝ այս օրն ավարտելու համար",
         "sending": "Շուտով կուղարկվի"
       }
+    },
+    "sales": {
+      "followsDates": "Ներքևում ամեն ինչ այս ամսաթվերով է",
+      "average": "Միջին պատվեր",
+      "whatSold": "Ինչ վաճառվեց",
+      "allItems": "Բոլոր ապրանքները ›",
+      "money": "Գումար",
+      "dlOrders": "⬇ Պատվերներ (աղյուսակ)",
+      "dlEvents": "⬇ Միջոցառումներ (աղյուսակ)",
+      "dlDaily": "⬇ Օրական ամփոփագիր",
+      "downloadHelp": "Xero-ի, QuickBooks-ի և Sage-ի ֆայլերը ներմուծվում են անմիջապես այդ ծրագիր։ Աղյուսակները բացվում են Excel-ում կամ Numbers-ում։ FreeAgent՝ օրական ամփոփագիրը տվեք ձեր հաշվապահին։",
+      "sentTo": "Ուղարկված է {program}",
+      "draftsOn": "սևագրերը միացված են",
+      "clamped": "Ցուցադրվում են այս ամսաթվերի վերջին {n} օրերը։"
     }
   },
   "socialPosts": {

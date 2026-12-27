@@ -1760,7 +1760,9 @@
     "terms": "Şərtlər",
     "signOut": "Çıxış",
     "close": "Bağla",
-    "loyalty": "Loyallıq"
+    "loyalty": "Loyallıq",
+    "devPreview": "Tərtibatçı önizləməsi",
+    "devAccounting": "Mühasibat bağlantısı"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Məhsul mövcud deyil} not_collected {Sifariş götürülməyib} wrong_or_missing_item {Səhv və ya çatışmayan məhsul} quality_issue {Keyfiyyət problemi} duplicate_payment {Təkrar ödəniş} customer_cancelled {Müştəri ləğv edib} other {Digər}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Avtomatik cavablar",
       "accountDeletion": "Hesabın silinməsi",
       "loyalty": "Loyallıq",
-      "accounting": "Mühasibat"
+      "accounting": "Mühasibat",
+      "reviews": "Rəylər"
     },
     "walkthrough": {
       "title": "HatchGrab-da yenisiniz?",
@@ -4561,7 +4564,9 @@
         "tips": "Çaypulu"
       },
       "seeSent": "Nələrin göndərildiyinə baxın ›",
-      "waiting": "{day} {event} tədbirinin bağlanmasını gözləyir."
+      "waiting": "{day} {event} tədbirinin bağlanmasını gözləyir.",
+      "needsXeroKeys": "Xero tətbiqinin açarları lazımdır",
+      "needsIntuitKeys": "Intuit tətbiqinin açarları lazımdır"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Hesabat səhifələri",
-      "sales": "Satış və mənfəət",
+      "sales": "Satış",
       "forecasts": "Proqnozlar",
       "accounting": "Mühasibat"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Gözləyir — bu günü bitirmək üçün {event} tədbirini bağlayın",
         "sending": "Tezliklə göndəriləcək"
       }
+    },
+    "sales": {
+      "followsDates": "Aşağıdakıların hamısı bu tarixlərə əsaslanır",
+      "average": "Orta sifariş",
+      "whatSold": "Nə satıldı",
+      "allItems": "Bütün məhsullar ›",
+      "money": "Pul",
+      "dlOrders": "⬇ Sifarişlər (cədvəl)",
+      "dlEvents": "⬇ Tədbirlər (cədvəl)",
+      "dlDaily": "⬇ Gündəlik xülasə",
+      "downloadHelp": "Xero, QuickBooks və Sage faylları birbaşa həmin proqrama idxal olunur. Cədvəllər Excel və ya Numbers-da açılır. FreeAgent: gündəlik xülasəni mühasibinizə verin.",
+      "sentTo": "{program} proqramına göndərildi",
+      "draftsOn": "qaralamalar aktivdir",
+      "clamped": "Bu tarixlərin son {n} günü göstərilir."
     }
   },
   "socialPosts": {

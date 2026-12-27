@@ -10,7 +10,8 @@
     "autoReplies": "Automatiniai atsakymai",
     "accountDeletion": "Paskyros ištrynimas",
     "loyalty": "Lojalumas",
-    "accounting": "Apskaita"
+    "accounting": "Apskaita",
+    "reviews": "Atsiliepimai"
   },
   "walkthrough": {
     "title": "Pirmą kartą naudojatės HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Arbatpinigiai"
     },
     "seeSent": "Žiūrėti, kas išsiųsta ›",
-    "waiting": "{day} laukia, kol bus uždaryta: {event}."
+    "waiting": "{day} laukia, kol bus uždaryta: {event}.",
+    "needsXeroKeys": "Trūksta Xero programėlės raktų",
+    "needsIntuitKeys": "Trūksta Intuit programėlės raktų"
   }
 }

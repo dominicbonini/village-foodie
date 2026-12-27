@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Pages des rapports",
-    "sales": "Ventes et bénéfices",
+    "sales": "Ventes",
     "forecasts": "Prévisions",
     "accounting": "Comptabilité"
   },
@@ -331,5 +331,19 @@
       "waiting": "En attente — terminez {event} pour finaliser cette journée",
       "sending": "Envoi imminent"
     }
+  },
+  "sales": {
+    "followsDates": "Tout ce qui suit dépend de ces dates",
+    "average": "Panier moyen",
+    "whatSold": "Ce qui s’est vendu",
+    "allItems": "Tous les articles ›",
+    "money": "Argent",
+    "dlOrders": "⬇ Commandes (tableur)",
+    "dlEvents": "⬇ Événements (tableur)",
+    "dlDaily": "⬇ Récapitulatif journalier",
+    "downloadHelp": "Les fichiers Xero, QuickBooks et Sage s’importent directement dans le logiciel. Les fichiers tableur s’ouvrent dans Excel ou Numbers. FreeAgent : donnez le récapitulatif journalier à votre comptable.",
+    "sentTo": "Envoyé vers {program}",
+    "draftsOn": "brouillons activés",
+    "clamped": "Affichage des {n} derniers jours de ces dates."
   }
 }

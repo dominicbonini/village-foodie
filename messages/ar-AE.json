@@ -1760,7 +1760,9 @@
     "terms": "الشروط",
     "signOut": "تسجيل الخروج",
     "close": "إغلاق",
-    "loyalty": "الولاء"
+    "loyalty": "الولاء",
+    "devPreview": "معاينة التطوير",
+    "devAccounting": "الربط المحاسبي"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {صنف غير متوفر} not_collected {لم يُستلم الطلب} wrong_or_missing_item {صنف خاطئ أو ناقص} quality_issue {مشكلة في الجودة} duplicate_payment {دفع مكرر} customer_cancelled {ألغى العميل الطلب} other {سبب آخر}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "الردود التلقائية",
       "accountDeletion": "حذف الحساب",
       "loyalty": "الولاء",
-      "accounting": "المحاسبة"
+      "accounting": "المحاسبة",
+      "reviews": "التقييمات"
     },
     "walkthrough": {
       "title": "جديد على HatchGrab؟",
@@ -4561,7 +4564,9 @@
         "tips": "الإكراميات"
       },
       "seeSent": "اطّلع على ما تم إرساله ›",
-      "waiting": "{day} في انتظار إغلاق {event}."
+      "waiting": "{day} في انتظار إغلاق {event}.",
+      "needsXeroKeys": "تحتاج إلى مفاتيح تطبيق Xero",
+      "needsIntuitKeys": "تحتاج إلى مفاتيح تطبيق Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "صفحات التقارير",
-      "sales": "المبيعات والأرباح",
+      "sales": "المبيعات",
       "forecasts": "التوقعات",
       "accounting": "المحاسبة"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "قيد الانتظار — أغلق {event} لإنهاء هذا اليوم",
         "sending": "سيُرسل قريبًا"
       }
+    },
+    "sales": {
+      "followsDates": "كل ما يلي يتبع هذه التواريخ",
+      "average": "متوسط الطلب",
+      "whatSold": "ما تم بيعه",
+      "allItems": "كل الأصناف ›",
+      "money": "المال",
+      "dlOrders": "⬇ الطلبات (جدول بيانات)",
+      "dlEvents": "⬇ الفعاليات (جدول بيانات)",
+      "dlDaily": "⬇ الملخص اليومي",
+      "downloadHelp": "ملفات Xero وQuickBooks وSage تُستورد مباشرة إلى ذلك البرنامج. جداول البيانات تفتح في Excel أو Numbers. FreeAgent: أعطِ محاسبك الملخص اليومي.",
+      "sentTo": "أُرسل إلى {program}",
+      "draftsOn": "المسودات مفعّلة",
+      "clamped": "تُعرض آخر {n} يومًا من هذه التواريخ."
     }
   },
   "socialPosts": {

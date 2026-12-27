@@ -15,5 +15,7 @@
   "terms": "Koşullar",
   "signOut": "Çıkış yap",
   "close": "Kapat",
-  "loyalty": "Sadakat"
+  "loyalty": "Sadakat",
+  "devPreview": "Geliştirici önizlemesi",
+  "devAccounting": "Muhasebe bağlantısı"
 }

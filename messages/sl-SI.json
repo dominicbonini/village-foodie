@@ -1760,7 +1760,9 @@
     "terms": "Pogoji",
     "signOut": "Odjava",
     "close": "Zapri",
-    "loyalty": "Program zvestobe"
+    "loyalty": "Program zvestobe",
+    "devPreview": "Predogled za razvoj",
+    "devAccounting": "Povezava z računovodstvom"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikel ni na voljo} not_collected {Naročilo ni prevzeto} wrong_or_missing_item {Napačen ali manjkajoč artikel} quality_issue {Težava s kakovostjo} duplicate_payment {Podvojeno plačilo} customer_cancelled {Stranka je preklicala} other {Drugo}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Samodejni odgovori",
       "accountDeletion": "Izbris računa",
       "loyalty": "Program zvestobe",
-      "accounting": "Računovodstvo"
+      "accounting": "Računovodstvo",
+      "reviews": "Ocene"
     },
     "walkthrough": {
       "title": "Prvič uporabljate HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Napitnine"
       },
       "seeSent": "Oglejte si, kaj je bilo poslano ›",
-      "waiting": "{day} čaka, da se zapre {event}."
+      "waiting": "{day} čaka, da se zapre {event}.",
+      "needsXeroKeys": "Manjkajo ključi aplikacije Xero",
+      "needsIntuitKeys": "Manjkajo ključi aplikacije Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Strani poročil",
-      "sales": "Prodaja in dobiček",
+      "sales": "Prodaja",
       "forecasts": "Napovedi",
       "accounting": "Računovodstvo"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Čaka — zaprite {event}, da zaključite ta dan",
         "sending": "Kmalu bo poslano"
       }
+    },
+    "sales": {
+      "followsDates": "Vse spodaj sledi tem datumom",
+      "average": "Povprečno naročilo",
+      "whatSold": "Kaj se je prodalo",
+      "allItems": "Vsi artikli ›",
+      "money": "Denar",
+      "dlOrders": "⬇ Naročila (preglednica)",
+      "dlEvents": "⬇ Dogodki (preglednica)",
+      "dlDaily": "⬇ Dnevni povzetek",
+      "downloadHelp": "Datoteke za Xero, QuickBooks in Sage se uvozijo neposredno v ta program. Preglednice odprete v Excelu ali Numbers. FreeAgent: računovodji dajte dnevni povzetek.",
+      "sentTo": "Poslano v {program}",
+      "draftsOn": "osnutki vklopljeni",
+      "clamped": "Prikazani so zadnji dnevi teh datumov: {n}."
     }
   },
   "socialPosts": {

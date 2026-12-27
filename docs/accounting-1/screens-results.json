@@ -151,15 +151,15 @@
    "ok": true
   },
   {
-   "name": "390 reports: \"Download for your accounting software\" under the accountant card, the two existing buttons kept",
+   "name": "390 RE-PINNED (reports-sales-1): one card \"For your accountant\", the two existing CSVs in it as \"⬇ Orders (spreadsheet)\" / \"⬇ Events (spreadsheet)\"",
    "ok": true
   },
   {
-   "name": "390 reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ For your accountant\"",
+   "name": "390 RE-PINNED (reports-sales-1): reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ Daily summary\" (was \"⬇ For your accountant\")",
    "ok": true
   },
   {
-   "name": "390 reports: the line \"One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.\"",
+   "name": "390 RE-PINNED (reports-sales-1): the help line \"Xero, QuickBooks and Sage files import straight into that program. …\"",
    "ok": true
   },
   {
@@ -191,7 +191,7 @@
    "ok": true
   },
   {
-   "name": "390 reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
+   "name": "390 RE-PINNED (reports-sales-1; \"⬇ Daily summary\"): reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
    "ok": true
   },
   {
@@ -203,11 +203,11 @@
    "ok": true
   },
   {
-   "name": "390 reports, no orders: the accountant card is absent, the download block stands in its own card",
+   "name": "390 RE-PINNED (reports-sales-1): reports, no orders: no Money card; the accountant card still shows (for the report's dates)",
    "ok": true
   },
   {
-   "name": "390 reports, no sales: \"No sales in these dates.\" instead of the buttons; the dates stay to pick others",
+   "name": "390 RE-PINNED (reports-sales-1): reports, no sales: \"No sales in these dates.\" instead of the buttons; the report's own filter picks other dates (no dates in the card)",
    "ok": true
   },
   {
@@ -363,15 +363,15 @@
    "ok": true
   },
   {
-   "name": "1280 reports: \"Download for your accounting software\" under the accountant card, the two existing buttons kept",
+   "name": "1280 RE-PINNED (reports-sales-1): one card \"For your accountant\", the two existing CSVs in it as \"⬇ Orders (spreadsheet)\" / \"⬇ Events (spreadsheet)\"",
    "ok": true
   },
   {
-   "name": "1280 reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ For your accountant\"",
+   "name": "1280 RE-PINNED (reports-sales-1): reports (GB): \"⬇ Xero\", \"⬇ QuickBooks\", \"⬇ Sage\", \"⬇ Daily summary\" (was \"⬇ For your accountant\")",
    "ok": true
   },
   {
-   "name": "1280 reports: the line \"One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file.\"",
+   "name": "1280 RE-PINNED (reports-sales-1): the help line \"Xero, QuickBooks and Sage files import straight into that program. …\"",
    "ok": true
   },
   {
@@ -403,7 +403,7 @@
    "ok": true
   },
   {
-   "name": "1280 reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
+   "name": "1280 RE-PINNED (reports-sales-1; \"⬇ Daily summary\"): reports (US with sales tax): no QuickBooks, no Sage; the line \"QuickBooks can't import invoices when sales tax is set up…\"",
    "ok": true
   },
   {
@@ -415,11 +415,11 @@
    "ok": true
   },
   {
-   "name": "1280 reports, no orders: the accountant card is absent, the download block stands in its own card",
+   "name": "1280 RE-PINNED (reports-sales-1): reports, no orders: no Money card; the accountant card still shows (for the report's dates)",
    "ok": true
   },
   {
-   "name": "1280 reports, no sales: \"No sales in these dates.\" instead of the buttons; the dates stay to pick others",
+   "name": "1280 RE-PINNED (reports-sales-1): reports, no sales: \"No sales in these dates.\" instead of the buttons; the report's own filter picks other dates (no dates in the card)",
    "ok": true
   },
   {

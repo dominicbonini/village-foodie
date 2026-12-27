@@ -8,6 +8,8 @@
 //   • SETTINGS — the real AccountingSettings card inside a Settings-style section: not connected (Connect Xero / Connect QuickBooks),
 //     connected to Xero (drafts on, last sent, the eight rows, Create these for me, the Stripe note — Send now gone since loyalty-3 9b), paused (cash account
 //     deleted: the message and the row marked), a day of failures, revoked, connected to QuickBooks (no drafts switch), Pay as you go (locked).
+//   • RE-PINNED (reports-sales-1): REPORTS is Reports › Sales' one accountant card ("For your accountant": the import buttons, the two
+//     spreadsheets, Daily summary, the new help line); the rules below are accounting-1's and unchanged.
 //   • REPORTS — the real ReportsTab: the accountant card with the four buttons and the line (GB: Xero, QuickBooks, Sage, For your
 //     accountant), a download (the note and Xero's help), and a US truck with sales tax (QuickBooks hidden, its line; no Sage).
 // Checks: the exact English, nothing sticks out of its box or the screen, no sideways scroll, no page error. Writes
@@ -50,9 +52,10 @@ async function bundle(entrySrc) {
       b.onResolve({ filter: /^next\/(navigation|link|image)$/ }, a => ({ path: a.path, namespace: 'stub' }))
       b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({ contents: STUBS[a.path], loader: 'js', resolveDir: REPO }))
       b.onLoad({ filter: /app\/\(app\)\/manage\/\[token\]\/page\.tsx$/ }, a => (a.path === MANAGE
-        // reports-layout-1 (26 Dec 2026) moved the download block to Reports › Accounting: this harness checks accounting-1's own layout, so it
-        // bundles the page as accounting-1 left it (scripts/_named-reports-layout-1.cjs); the block's component is unchanged.
-        ? { contents: require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', fs.readFileSync(MANAGE, 'utf8')) + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) } : undefined))
+        // RE-PINNED (reports-sales-1, 27 December 2026): the download block is now Reports › Sales' ONE accountant card ("For your accountant",
+        // the report's dates), so this harness bundles today's page and checks accounting-1's rules (country, QuickBooks' sales tax, the note)
+        // on that card. (reports-layout-1 had bundled accounting-1's own layout via scripts/_named-reports-layout-1.cjs.)
+        ? { contents: fs.readFileSync(MANAGE, 'utf8') + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) } : undefined))
     } }],
   })
   return fs.readFileSync(path.join(dir, 'bundle.js'), 'utf8')
@@ -252,18 +255,18 @@ function geometry(sel) {
       {
         const { ctx, page, errors } = await open('view=reports', '[data-accounting-downloads]')
         await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
-        const txt = await check(page, 'reports', '[data-accounts]')
-        t(`${W} reports: "Download for your accounting software" under the accountant card, the two existing buttons kept`, txt.includes('Download for your accounting software') && (await page.locator('[data-accounts-download="orders"]').count()) === 1 && (await page.locator('[data-accounts-download="events"]').count()) === 1)
+        const txt = await check(page, 'reports', '[data-accounting-downloads]')
+        t(`${W} RE-PINNED (reports-sales-1): one card "For your accountant", the two existing CSVs in it as "⬇ Orders (spreadsheet)" / "⬇ Events (spreadsheet)"`, txt.startsWith('For your accountant') && (await page.locator('[data-accounting-downloads] [data-accounts-download="orders"]').innerText()) === '⬇ Orders (spreadsheet)' && (await page.locator('[data-accounting-downloads] [data-accounts-download="events"]').innerText()) === '⬇ Events (spreadsheet)', txt.slice(0, 200))
         const btns = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-download]')].map(b => b.textContent.trim()))
-        t(`${W} reports (GB): "⬇ Xero", "⬇ QuickBooks", "⬇ Sage", "⬇ For your accountant"`, btns.join('|') === '⬇ Xero|⬇ QuickBooks|⬇ Sage|⬇ For your accountant', btns)
-        t(`${W} reports: the line "One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file."`, txt.includes("One invoice per day, in that program's own import format. FreeAgent users: give your accountant the last file."))
+        t(`${W} RE-PINNED (reports-sales-1): reports (GB): "⬇ Xero", "⬇ QuickBooks", "⬇ Sage", "⬇ Daily summary" (was "⬇ For your accountant")`, btns.join('|') === '⬇ Xero|⬇ QuickBooks|⬇ Sage|⬇ Daily summary', btns)
+        t(`${W} RE-PINNED (reports-sales-1): the help line "Xero, QuickBooks and Sage files import straight into that program. …"`, txt.includes('Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.'))
         t(`${W} reports (GB): Sage's help line (the "HatchGrab daily sales" customer first)`, txt.includes('In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries.'))
-        await shot(page, '7-reports', '[data-accounts]')
+        await shot(page, '7-reports', '[data-accounting-downloads]')
         const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), page.locator('[data-accounting-download="xero"]').click()])
         await page.waitForTimeout(300)
         const note = await page.locator('[data-accounting-note]').innerText().catch(() => '')
         t(`${W} ⬇ Xero: the file downloads (hatchgrab-xero-…csv), "Downloaded 3 days" and Xero's import help`, dl && /^hatchgrab-xero-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2}\.csv$/.test(dl.suggestedFilename()) && note.includes('Downloaded 3 days') && note.includes('In Xero, go to Sales › Invoices › Import. Credit notes are in the same file.'), [dl && dl.suggestedFilename(), note])
-        await check(page, 'reports after download', '[data-accounts]')
+        await check(page, 'reports after download', '[data-accounting-downloads]')
         await shot(page, '8-reports-downloaded', '[data-accounting-downloads]')
         t(`${W} reports: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
@@ -271,9 +274,9 @@ function geometry(sel) {
       {
         const { ctx, page } = await open('view=reports&country=US', '[data-accounting-downloads]')
         await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
-        const txt = await check(page, 'reports US', '[data-accounts]')
+        const txt = await check(page, 'reports US', '[data-accounting-downloads]')
         const btns = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-download]')].map(b => b.textContent.trim()))
-        t(`${W} reports (US with sales tax): no QuickBooks, no Sage; the line "QuickBooks can't import invoices when sales tax is set up…"`, btns.join('|') === '⬇ Xero|⬇ For your accountant' && txt.includes("QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings."), btns)
+        t(`${W} RE-PINNED (reports-sales-1; "⬇ Daily summary"): reports (US with sales tax): no QuickBooks, no Sage; the line "QuickBooks can't import invoices when sales tax is set up…"`, btns.join('|') === '⬇ Xero|⬇ Daily summary' && txt.includes("QuickBooks can't import invoices when sales tax is set up. Use the file for your accountant, or connect QuickBooks in Settings."), btns)
         await shot(page, '9-reports-us', '[data-accounting-downloads]')
         await ctx.close()
       }
@@ -281,11 +284,11 @@ function geometry(sel) {
         // accounting-1 review (6c): no orders in the period → the block in its own card; no sales in its dates → the sentence, no buttons
         const { ctx, page, errors } = await open('view=reports&empty=1', '[data-accounting-no-sales]')
         await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
-        const txt = await check(page, 'reports no sales', '[data-accounting-standalone]')
-        t(`${W} reports, no orders: the accountant card is absent, the download block stands in its own card`, (await page.locator('[data-accounts]').count()) === 0 && (await page.locator('[data-accounting-standalone][data-accounting-downloads]').count()) === 1)
-        t(`${W} reports, no sales: "No sales in these dates." instead of the buttons; the dates stay to pick others`, txt.includes('No sales in these dates.') && (await page.locator('[data-accounting-download]').count()) === 0 && (await page.locator('[data-accounting-from]').count()) === 1 && (await page.locator('[data-accounting-to]').count()) === 1)
+        const txt = await check(page, 'reports no sales', '[data-accounting-downloads]')
+        t(`${W} RE-PINNED (reports-sales-1): reports, no orders: no Money card; the accountant card still shows (for the report's dates)`, (await page.locator('[data-accounts]').count()) === 0 && (await page.locator('[data-accounting-downloads]').count()) === 1)
+        t(`${W} RE-PINNED (reports-sales-1): reports, no sales: "No sales in these dates." instead of the buttons; the report's own filter picks other dates (no dates in the card)`, txt.includes('No sales in these dates.') && (await page.locator('[data-accounting-download]').count()) === 0 && (await page.locator('[data-accounting-from]').count()) === 0)
         t(`${W} reports, no sales: no page error`, !errors.length, errors.join(' / '))
-        await shot(page, '10-reports-no-sales', '[data-accounting-standalone]')
+        await shot(page, '10-reports-no-sales', '[data-accounting-downloads]')
         await ctx.close()
       }
     }

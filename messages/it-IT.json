@@ -1760,7 +1760,9 @@
     "terms": "Termini",
     "signOut": "Esci",
     "close": "Chiudi",
-    "loyalty": "Fedeltà"
+    "loyalty": "Fedeltà",
+    "devPreview": "Anteprima dev",
+    "devAccounting": "Collegamento contabile"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Articolo non disponibile} not_collected {Ordine non ritirato} wrong_or_missing_item {Articolo sbagliato o mancante} quality_issue {Problema di qualità} duplicate_payment {Pagamento doppio} customer_cancelled {Annullato dal cliente} other {Altro}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Risposte automatiche",
       "accountDeletion": "Eliminazione account",
       "loyalty": "Fedeltà",
-      "accounting": "Contabilità"
+      "accounting": "Contabilità",
+      "reviews": "Recensioni"
     },
     "walkthrough": {
       "title": "Sei nuovo su HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Mance"
       },
       "seeSent": "Vedi cosa è stato inviato ›",
-      "waiting": "{day}: in attesa della chiusura di {event}."
+      "waiting": "{day}: in attesa della chiusura di {event}.",
+      "needsXeroKeys": "Mancano le chiavi dell’app Xero",
+      "needsIntuitKeys": "Mancano le chiavi dell’app Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Pagine dei report",
-      "sales": "Vendite e profitti",
+      "sales": "Vendite",
       "forecasts": "Previsioni",
       "accounting": "Contabilità"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "In attesa — chiudi {event} per completare la giornata",
         "sending": "Invio a breve"
       }
+    },
+    "sales": {
+      "followsDates": "Tutto ciò che segue usa queste date",
+      "average": "Ordine medio",
+      "whatSold": "Cosa si è venduto",
+      "allItems": "Tutti gli articoli ›",
+      "money": "Soldi",
+      "dlOrders": "⬇ Ordini (foglio di calcolo)",
+      "dlEvents": "⬇ Eventi (foglio di calcolo)",
+      "dlDaily": "⬇ Riepilogo giornaliero",
+      "downloadHelp": "I file per Xero, QuickBooks e Sage si importano direttamente in quel programma. I fogli di calcolo si aprono con Excel o Numbers. FreeAgent: dai il riepilogo giornaliero al tuo commercialista.",
+      "sentTo": "Inviato a {program}",
+      "draftsOn": "bozze attive",
+      "clamped": "Sono mostrati gli ultimi {n} giorni di queste date."
     }
   },
   "socialPosts": {

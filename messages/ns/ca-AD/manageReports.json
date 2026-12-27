@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Pàgines d’informes",
-    "sales": "Vendes i beneficis",
+    "sales": "Vendes",
     "forecasts": "Previsions",
     "accounting": "Comptabilitat"
   },
@@ -331,5 +331,19 @@
       "waiting": "En espera — tanca {event} per acabar aquest dia",
       "sending": "S’enviarà aviat"
     }
+  },
+  "sales": {
+    "followsDates": "Tot el que hi ha a sota segueix aquestes dates",
+    "average": "Comanda mitjana",
+    "whatSold": "El que s’ha venut",
+    "allItems": "Tots els productes ›",
+    "money": "Diners",
+    "dlOrders": "⬇ Comandes (full de càlcul)",
+    "dlEvents": "⬇ Esdeveniments (full de càlcul)",
+    "dlDaily": "⬇ Resum diari",
+    "downloadHelp": "Els fitxers de Xero, QuickBooks i Sage s’importen directament en aquell programa. Els fulls de càlcul s’obren amb Excel o Numbers. FreeAgent: dona el resum diari al teu gestor.",
+    "sentTo": "Enviat a {program}",
+    "draftsOn": "esborranys activats",
+    "clamped": "Es mostren els últims {n} dies d’aquestes dates."
   }
 }

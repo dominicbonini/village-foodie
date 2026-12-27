@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "報告頁面",
-    "sales": "銷售及利潤",
+    "sales": "銷售",
     "forecasts": "預測",
     "accounting": "會計"
   },
@@ -331,5 +331,19 @@
       "waiting": "等待中 — 請關閉 {event} 以完成這一日",
       "sending": "即將傳送"
     }
+  },
+  "sales": {
+    "followsDates": "以下所有內容按這些日期顯示",
+    "average": "平均訂單",
+    "whatSold": "賣出了甚麼",
+    "allItems": "所有項目 ›",
+    "money": "金錢",
+    "dlOrders": "⬇ 訂單（試算表）",
+    "dlEvents": "⬇ 活動（試算表）",
+    "dlDaily": "⬇ 每日摘要",
+    "downloadHelp": "Xero、QuickBooks 及 Sage 檔案可直接匯入該軟件。試算表可用 Excel 或 Numbers 開啟。FreeAgent：請把每日摘要交給你的會計師。",
+    "sentTo": "已傳送至 {program}",
+    "draftsOn": "草稿已開啟",
+    "clamped": "正顯示這些日期中最近 {n} 日。"
   }
 }

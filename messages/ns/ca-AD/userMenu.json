@@ -15,5 +15,7 @@
   "terms": "Condicions",
   "signOut": "Tanca la sessió",
   "close": "Tanca",
-  "loyalty": "Fidelitat"
+  "loyalty": "Fidelitat",
+  "devPreview": "Previsualització dev",
+  "devAccounting": "Connexió comptable"
 }

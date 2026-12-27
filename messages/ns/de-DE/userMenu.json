@@ -15,5 +15,7 @@
   "terms": "AGB",
   "signOut": "Abmelden",
   "close": "Schließen",
-  "loyalty": "Kundenbindung"
+  "loyalty": "Kundenbindung",
+  "devPreview": "Dev-Vorschau",
+  "devAccounting": "Buchhaltungsverbindung"
 }

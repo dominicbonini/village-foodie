@@ -10,7 +10,8 @@
     "autoReplies": "Răspunsuri automate",
     "accountDeletion": "Ștergerea contului",
     "loyalty": "Fidelitate",
-    "accounting": "Contabilitate"
+    "accounting": "Contabilitate",
+    "reviews": "Recenzii"
   },
   "walkthrough": {
     "title": "Sunteți nou pe HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Bacșișuri"
     },
     "seeSent": "Vedeți ce s-a trimis ›",
-    "waiting": "{day} așteaptă închiderea evenimentului {event}."
+    "waiting": "{day} așteaptă închiderea evenimentului {event}.",
+    "needsXeroKeys": "Lipsesc cheile aplicației Xero",
+    "needsIntuitKeys": "Lipsesc cheile aplicației Intuit"
   }
 }

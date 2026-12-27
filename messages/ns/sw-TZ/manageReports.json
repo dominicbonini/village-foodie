@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Kurasa za ripoti",
-    "sales": "Mauzo na faida",
+    "sales": "Mauzo",
     "forecasts": "Utabiri",
     "accounting": "Uhasibu"
   },
@@ -331,5 +331,19 @@
       "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii",
       "sending": "Itatumwa hivi karibuni"
     }
+  },
+  "sales": {
+    "followsDates": "Kila kitu hapa chini kinafuata tarehe hizi",
+    "average": "Wastani wa oda",
+    "whatSold": "Kilichouzwa",
+    "allItems": "Bidhaa zote ›",
+    "money": "Pesa",
+    "dlOrders": "⬇ Oda (lahajedwali)",
+    "dlEvents": "⬇ Matukio (lahajedwali)",
+    "dlDaily": "⬇ Muhtasari wa kila siku",
+    "downloadHelp": "Mafaili ya Xero, QuickBooks na Sage huingizwa moja kwa moja kwenye programu hiyo. Lahajedwali hufunguka kwenye Excel au Numbers. FreeAgent: mpe mhasibu wako muhtasari wa kila siku.",
+    "sentTo": "Imetumwa kwa {program}",
+    "draftsOn": "rasimu zimewashwa",
+    "clamped": "Inaonyesha siku {n} za mwisho za tarehe hizi."
   }
 }

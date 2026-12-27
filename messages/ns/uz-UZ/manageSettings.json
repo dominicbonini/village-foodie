@@ -10,7 +10,8 @@
     "autoReplies": "Avtojavoblar",
     "accountDeletion": "Hisobni oʻchirish",
     "loyalty": "Sodiqlik",
-    "accounting": "Buxgalteriya"
+    "accounting": "Buxgalteriya",
+    "reviews": "Sharhlar"
   },
   "walkthrough": {
     "title": "HatchGrab bilan endi tanishyapsizmi?",
@@ -393,6 +394,8 @@
       "tips": "Choychaqa"
     },
     "seeSent": "Nima yuborilganini koʻring ›",
-    "waiting": "{day} {event} tadbiri yopilishini kutmoqda."
+    "waiting": "{day} {event} tadbiri yopilishini kutmoqda.",
+    "needsXeroKeys": "Xero ilovasi kalitlari kerak",
+    "needsIntuitKeys": "Intuit ilovasi kalitlari kerak"
   }
 }

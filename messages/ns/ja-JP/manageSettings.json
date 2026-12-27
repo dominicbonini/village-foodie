@@ -10,7 +10,8 @@
     "autoReplies": "自動返信",
     "accountDeletion": "アカウントの削除",
     "loyalty": "ロイヤルティ",
-    "accounting": "会計"
+    "accounting": "会計",
+    "reviews": "口コミ"
   },
   "walkthrough": {
     "title": "HatchGrabは初めてですか？",
@@ -393,6 +394,8 @@
       "tips": "チップ"
     },
     "seeSent": "送信済みの内容を見る ›",
-    "waiting": "{day}は{event}の終了待ちです。"
+    "waiting": "{day}は{event}の終了待ちです。",
+    "needsXeroKeys": "Xeroアプリのキーが必要です",
+    "needsIntuitKeys": "Intuitアプリのキーが必要です"
   }
 }

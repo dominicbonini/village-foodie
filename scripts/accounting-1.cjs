@@ -278,7 +278,8 @@ const COUNTRY = {
     t('for your accountant: one row per day, 32 columns, the references, events with totals', ar.length === 4 && ar[0].length === 32 && ar[1][1] === 'HG-20261201-SALES' && /Market Square \(7 · 57\.50\)/.test(ar[1][21]), ar.slice(0, 2))
     const frAcc = F.parseCsv(F.accountantFile(frDays, E.fileWords('fr-FR', { currency: 'EUR', locale: 'fr-FR' }), n => n))
     t('for your accountant (France): columns per rate (5,5 %, 10 %, 20 %)', frAcc[0].length === 32 + 12 && frAcc[0].some(h => /5,5/.test(h)), frAcc[0].slice(32))
-    t('the two existing CSVs are untouched (Orders / Events for your accountant)', /downloadAccounts\('orders'\)/.test(read('app/(app)/manage/[token]/page.tsx')) && /downloadAccounts\('events'\)/.test(read('app/(app)/manage/[token]/page.tsx')))
+    // RE-PINNED (reports-sales-1): the two CSVs are "⬇ Orders (spreadsheet)" / "⬇ Events (spreadsheet)" in the one accountant card; the same downloadAccounts code makes them
+    t('RE-PINNED (reports-sales-1): the two existing CSVs stay (Orders / Events (spreadsheet)), made by the same downloadAccounts', /const spreadsheetBtn = \(kind: 'orders' \| 'events'\) => \(\s*\n\s*<button key=\{kind\} type="button" onClick=\{\(\) => downloadAccounts\(kind\)\}/.test(read('app/(app)/manage/[token]/page.tsx')) && /spreadsheetBtn\('orders'\)\}\{spreadsheetBtn\('events'\)/.test(read('app/(app)/manage/[token]/page.tsx')))
   }
 
   // ══ 9–11 ══ posting
@@ -693,7 +694,8 @@ const COUNTRY = {
     const comp = read('components/manage/AccountingDownloads.tsx'), page = RL1.asBefore('app/(app)/manage/[token]/page.tsx', read('app/(app)/manage/[token]/page.tsx')), route = RL1.asBefore('app/api/manage/route.ts', read('app/api/manage/route.ts'))
     t('the block: "No sales in these dates." instead of the buttons when its dates have none', /hasSales === false\s*\n\s*\? <p [^>]*data-accounting-no-sales=""[^>]*>\{t\('accounting\.noSales'\)\}/.test(comp) && L.translatorFor('en-GB', 'manageReports')('accounting.noSales') === 'No sales in these dates.')
     t('the block asks again when its dates change (offer with from/to)', /api\('get_accounting_file', \{ format: 'offer', from, to \}\)/.test(comp) && /\[api, from, to\]/.test(comp))
-    t('Reports: the block shows in its own card whenever the accountant card doesn\'t (no orders in the period); staff still see nothing (the offer is refused, so it renders nothing — the card is drawn inside it)', /\{reportLoaded && !\(orders\.length > 0 && accounts && accountRowsInScope\.length > 0\) && \(\s*\n\s*<AccountingDownloads api=\{api\} defaultFrom=\{dateFrom\} defaultTo=\{dateTo\} standalone \/>/.test(page) && /if \(!offer\) return null/.test(comp) && /standalone \? 'bg-white border border-slate-200 rounded-xl p-4 space-y-2'/.test(comp) && /'get_accounting_file', 'get_accounting_settings',\n  \]\n  if \(staffBlockedActions/.test(route))
+    // RE-PINNED (reports-sales-1): one accountant card for the applied dates, drawn whether or not there are orders (after the empty state when there are none)
+    t('RE-PINNED (reports-sales-1): Reports: the accountant card shows for the applied dates with or without orders; staff still see nothing (the offer is refused, so it renders nothing — the card is drawn inside it)', /const accountantAndSent = applied && \(\s*\n\s*<>\s*\n\s*<AccountingDownloads api=\{api\} from=\{applied\.from\} to=\{applied\.to\}/.test(page) && /\{orders\.length === 0 && accountantAndSent\}/.test(page) && /if \(!offer\) return null/.test(comp) && /<section className="bg-white border border-slate-200 rounded-xl p-4 space-y-2" data-accounting-downloads=""/.test(comp) && /'get_accounting_file', 'get_accounting_settings',\n  \]\n  if \(staffBlockedActions/.test(route))
     t('the route passes the range to the offer', /accountingOffer\(supabase, truck as never, from, to\)/.test(route))
   }
 

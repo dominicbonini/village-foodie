@@ -19,6 +19,9 @@
 // The Daily summaries fixture is the REAL server answer scripts/reports-layout-1.cjs writes (docs/reports-layout-1/history-example.json,
 // lib/accounting/history.ts over its in-memory database), with days re-labelled as the server would in en-GB and the statuses it cannot
 // reach in that fixture (draft, failed, paused, a refund) set on copies of its sent day.
+// RE-PINNED (reports-sales-1, 27 December 2026): two pills (Sales / Forecasts). The ACCOUNTING checks now run on "Sent to …" inside
+// Reports › Sales (the applied dates; no own range picker; not connected = one line; Pay as you go / switched off = nothing) and the one
+// accountant card; the import buttons are still compared byte for byte with accounting-1's page (1641a646 undone, its AccountingDownloads).
 // Checks: the exact English, nothing sticks out of its box or the screen, no sideways scroll, no page error. Writes
 // docs/reports-layout-1/screens-<step>-<width>.png and screens-results.json (images stay out of git).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
@@ -148,6 +151,7 @@ const STUBS = {
   'next/link': "import React from 'react'; export default function Link(p) { const { href, children, prefetch, replace, scroll, ...rest } = p; return React.createElement('a', { href: typeof href === 'string' ? href : '#', ...rest }, children) }",
   'next/image': "import React from 'react'; export default function Image(p) { const { src, alt, fill, priority, quality, placeholder, blurDataURL, unoptimized, loader, ...rest } = p; return React.createElement('img', { src: typeof src === 'string' ? src : '', alt, ...rest }) }",
 }
+const gitShow = spec => require('child_process').execFileSync('git', ['show', spec], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 })
 async function bundle(entrySrc, before) {
   const esbuild = require(path.join(REPO, 'node_modules/esbuild'))
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hg-rl1-'))
@@ -161,12 +165,16 @@ async function bundle(entrySrc, before) {
     plugins: [{ name: 'stubs', setup(b) {
       b.onResolve({ filter: /^next\/(navigation|link|image)$/ }, a => ({ path: a.path, namespace: 'stub' }))
       b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({ contents: STUBS[a.path], loader: 'js', resolveDir: REPO }))
+      // RE-PINNED (reports-sales-1): the before page mounts accounting-1's AccountingDownloads (its own dates, standalone) — 1641a646's file
+      b.onLoad({ filter: /components\/manage\/AccountingDownloads\.tsx$/ }, a => (before && a.path === path.join(REPO, 'components/manage/AccountingDownloads.tsx')
+        ? { contents: gitShow('1641a646:components/manage/AccountingDownloads.tsx'), loader: 'tsx', resolveDir: path.dirname(a.path) } : undefined))
       b.onLoad({ filter: /app\/\(app\)\/manage\/\[token\]\/page\.tsx$/ }, a => {
         if (a.path !== MANAGE) return undefined
         const src = fs.readFileSync(MANAGE, 'utf8')
         // before: the page exactly as accounting-1 left it (commit 6774c813's text, scripts/_named-reports-layout-1.cjs)
+        // RE-PINNED (reports-sales-1): undone over the page as reports-layout-1 left it (1641a646), since reports-sales-1 rebuilt Sales
         return before
-          ? { contents: require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', src) + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) }
+          ? { contents: require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', gitShow('1641a646:app/(app)/manage/[token]/page.tsx')) + '\nexport { ReportsTab }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) }
           : { contents: src + '\nexport { ReportsArea }\n', loader: 'tsx', resolveDir: path.dirname(MANAGE) }
       })
     } }],
@@ -303,7 +311,10 @@ function salesText(dropDownloads) {
       const calls = (page, action) => page.evaluate(a => window.__calls.filter(c => c.action === a), action)
       const ROOT = '[data-harness-root]'
 
-      head(`THE PILLS AND SALES & PROFIT ${W}`)
+      // RE-PINNED (reports-sales-1, 27 December 2026, docs/reports-sales-1-report.md): two pills, Sales (default) / Forecasts; Sales now holds
+      // the one accountant card and "Sent to …". "Before" is accounting-1's page (asBefore over the page at 1641a646, with that commit's
+      // AccountingDownloads) — kept so the import buttons can be compared byte for byte below.
+      head(`THE PILLS AND SALES ${W}`)
       let beforeText = '', beforeDownloads = 0
       {
         const { ctx, page, errors } = await open('/before?x=1', '[data-accounting-downloads]')
@@ -317,14 +328,14 @@ function salesText(dropDownloads) {
       }
       {
         const { ctx, page, errors } = await open('/?x=1', '[data-reports-section="sales"]')
-        await page.waitForSelector('[data-accounts]', { timeout: 20000 }); await page.waitForTimeout(300)
+        await page.waitForSelector('[data-accounts]', { timeout: 20000 }); await page.waitForSelector('[data-accounting-downloads]', { timeout: 20000 }); await page.waitForTimeout(300)
         const pills = await page.evaluate(() => [...document.querySelectorAll('[data-reports-section]')].map(b => [b.getAttribute('data-reports-section'), b.textContent.trim(), b.getAttribute('aria-selected'), b.className]))
-        t(`${W} three pills: "Sales & profit" (selected, the default) / "Forecasts" / "Accounting"`, pills.map(p => p[1]).join('|') === 'Sales & profit|Forecasts|Accounting' && pills[0][2] === 'true' && pills[1][2] === 'false', pills)
+        t(`${W} RE-PINNED (reports-sales-1): two pills: "Sales" (selected, the default) / "Forecasts"`, pills.map(p => p[1]).join('|') === 'Sales|Forecasts' && pills[0][2] === 'true' && pills[1][2] === 'false', pills)
         t(`${W} the pills are Settings' pill style (subtabBtn: rounded-full, slate-900 when on)`, /rounded-full/.test(pills[0][3]) && /bg-slate-900 text-white/.test(pills[0][3]) && /bg-slate-100/.test(pills[1][3]))
         t(`${W} the pill bar is labelled "Report pages"`, (await page.locator('[data-subtab-bar]').getAttribute('aria-label')) === 'Report pages')
         const after = await page.evaluate(salesText, false)
-        t(`${W} Sales & profit: no download block any more`, (await page.locator('[data-accounting-downloads]').count()) === 0)
-        t(`${W} Sales & profit: otherwise word for word the same as before (the two accountant CSVs stay)`, after === beforeText && /Download for your accountant|accountant/i.test(after), { before: beforeText.slice(0, 300), after: after.slice(0, 300), firstDiff: [...after].findIndex((c, i) => c !== beforeText[i]) })
+        t(`${W} RE-PINNED (reports-sales-1): Sales holds ONE accountant card ("For your accountant") and "Sent to Xero"`, (await page.locator('[data-accounting-downloads]').count()) === 1 && (await page.locator('[data-reports-sent="connected"]').count()) === 1 && /For your accountant/.test(after) && /Sent to Xero/.test(after), after.slice(0, 300))
+        t(`${W} RE-PINNED (reports-sales-1): the before page still had the two accountant CSVs (they are "Orders / Events (spreadsheet)" now)`, /accountant/i.test(beforeText) && (await page.locator('[data-accounts-download]').count()) === 2)
         await check(page, 'sales', ROOT)
         await shot(page, '2-sales-after', null)
         t(`${W} sales: no page error`, !errors.length, errors.join(' / '))
@@ -438,18 +449,22 @@ function salesText(dropDownloads) {
         await ctx.close()
       }
 
-      head(`ACCOUNTING ${W}`)
+      // RE-PINNED (reports-sales-1): the Accounting pill is gone — its status card and daily summaries are "Sent to …" in Reports › Sales, for
+      // the dates the report applied (no own range picker); its download block is the one accountant card above it.
+      head(`SENT TO … (REPORTS › SALES) ${W}`)
       const rowSel = width < 640 ? '[data-accounting-tab-day-m]' : '[data-accounting-tab-day]'
+      const SENT = '[data-reports-sent="connected"]'
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=connected', '[data-accounting-tab-status="connected"]')
+        const { ctx, page, errors } = await open('/?acc=connected', SENT)
         await page.waitForSelector(rowSel)
-        const txt = await check(page, 'accounting connected', ROOT)
-        t(`${W} status card: "✓ Sending to Xero · Pizza Kitchen Ltd", "As drafts", the line, Send now, Settings ›`, (await page.locator('[data-accounting-tab-sending]').innerText()) === '✓ Sending to Xero · Pizza Kitchen Ltd'
-          && (await page.locator('[data-accounting-tab-drafts]').innerText()) === 'As drafts' && txt.includes("Each morning, yesterday's sales go over as one daily summary.")
-          && (await page.locator('[data-accounting-tab-send]').innerText()) === 'Send now' && (await page.locator('[data-accounting-tab-settings]').innerText()) === 'Settings ›')
+        await check(page, 'accounting connected', ROOT)
+        const txt = (await page.locator(SENT).innerText()).replace(/\s+/g, ' ')
+        t(`${W} RE-PINNED: "Sent to Xero · Pizza Kitchen Ltd · drafts on", Send now, Settings ›`, (await page.locator('[data-accounting-tab-sending]').innerText()).replace(/\s+/g, ' ') === 'Sent to Xero · Pizza Kitchen Ltd · drafts on'
+          && (await page.locator(`${SENT} [data-accounting-tab-send]`).innerText()) === 'Send now' && (await page.locator(`${SENT} [data-accounting-tab-settings]`).innerText()) === 'Settings ›', txt.slice(0, 200))
         const hist = await calls(page, 'get_accounting_history')
-        t(`${W} DAILY SUMMARIES: the last 14 days by default (no range sent; the server's 26 Nov – 9 Dec), newest first`, txt.includes('DAILY SUMMARIES') && hist.length === 1 && !hist[0].body.from
-          && (await page.locator('[data-accounting-tab-from]').inputValue()) === '2026-11-26' && (await page.locator('[data-accounting-tab-to]').inputValue()) === '2026-12-09' && (await page.locator(rowSel).count()) === 14)
+        const offer = (await calls(page, 'get_accounting_file')).find(c => c.body.format === 'offer')
+        t(`${W} RE-PINNED: the daily summaries are read for the report's applied dates (the same from / to as the accountant card); the server's days shown`, hist.length >= 1 && !!hist[0].body.from && offer && hist[0].body.from === offer.body.from && hist[0].body.to === offer.body.to
+          && (await page.locator(rowSel).count()) === 14, { hist: hist.map(c => c.body), offer: offer && offer.body })
         const statusOf = async day => (await page.locator(`${rowSel.slice(0, -1)}="${day}"]`).innerText()).replace(/\s+/g, ' ')
         const want = [
           ['2026-12-09', 'Waiting — close Night Market to finish this day'], ['2026-12-08', 'Sent as draft'], ['2026-12-07', 'Sent'], ['2026-12-06', 'Not trading'],
@@ -458,11 +473,11 @@ function salesText(dropDownloads) {
         ]
         for (const [day, s] of want) { const r = await statusOf(day); t(`${W} ${dayLabel(day)}: "${s}"`, r.includes(s) && r.includes(dayLabel(day)), r) }
         const r8 = await statusOf('2026-12-08'), r7 = await statusOf('2026-12-07'), r2 = await statusOf('2026-12-02'), r9 = await statusOf('2026-12-09'), r6 = await statusOf('2026-12-06')
-        t(`${W} a credit note that day: total "£20.00" with "+ refund −£4.50", both references`, r8.includes('£20.00') && r8.includes('+ refund −£4.50') && r8.includes('HG-20261208-SALES') && r8.includes('HG-20261208-ADJ'), r8)
+        t(`${W} a credit note that day: total "£20.00" with "+ refund −£4.50"${width < 1024 ? '' : ', both references'}`, r8.includes('£20.00') && r8.includes('+ refund −£4.50') && (width < 1024 || (r8.includes('HG-20261208-SALES') && r8.includes('HG-20261208-ADJ'))), r8)
         t(`${W} an extra invoice that day: "+ £2.50"`, r2.includes('+ £2.50'), r2)
-        t(`${W} Sent: its market, total and reference`, r7.includes('Market Square') && r7.includes('£9.50') && r7.includes('HG-20261207-SALES'), r7)
+        t(`${W} Sent: its market, total${width < 1024 ? '' : ' and reference'}`, r7.includes('Market Square') && r7.includes('£9.50') && (width < 1024 || r7.includes('HG-20261207-SALES')), r7)
         t(`${W} Waiting: no total, no Details; Not trading: no total, no Details`, !r9.includes('£') && !r9.includes('Details') && !r6.includes('£') && !r6.includes('Details'), [r9, r6])
-        await shot(page, '9-accounting-connected', null)
+        await shot(page, '9-accounting-connected', SENT)
         // Details and its download
         await page.locator(`[data-accounting-tab-details="2026-12-07"]:visible`).click(); await page.waitForSelector('[data-accounting-tab-details-dialog]')
         const det = await page.locator('[data-accounting-tab-details-dialog]').innerText()
@@ -475,17 +490,15 @@ function salesText(dropDownloads) {
           && dl.suggestedFilename() === 'hatchgrab-accountant-2026-12-07-to-2026-12-07.csv' && fs.readFileSync(await dl.path(), 'utf8') === FILE_CSV, askD)
         await page.locator('[data-accounting-tab-details-dialog] button', { hasText: 'Close' }).click()
         // Send now, Settings ›
-        await page.locator('[data-accounting-tab-send]').click(); await page.waitForTimeout(400)
-        t(`${W} Send now: accounting_send_now, "1 document sent", the days read again`, (await calls(page, 'accounting_send_now')).length === 1 && await page.evaluate(() => window.__toasts.some(x => x[0] === '1 document sent')) && (await calls(page, 'get_accounting_history')).length === 2)
-        await page.locator('[data-accounting-tab-settings]').click()
+        const h0 = (await calls(page, 'get_accounting_history')).length
+        await page.locator(`${SENT} [data-accounting-tab-send]`).click(); await page.waitForTimeout(400)
+        t(`${W} Send now: accounting_send_now, "1 document sent", the days read again`, (await calls(page, 'accounting_send_now')).length === 1 && await page.evaluate(() => window.__toasts.some(x => x[0] === '1 document sent')) && (await calls(page, 'get_accounting_history')).length === h0 + 1)
+        await page.locator(`${SENT} [data-accounting-tab-settings]`).click()
         t(`${W} Settings › opens Settings › Accounting (onOpenSettings)`, await page.evaluate(() => window.__settingsOpened === 1))
-        // the range picker
-        await page.locator('[data-accounting-tab-from]').fill('2026-12-01'); await page.waitForTimeout(700)
-        t(`${W} the range picker reads the chosen days (from 1 Dec to 9 Dec)`, (await calls(page, 'get_accounting_history')).some(c => c.body.from === '2026-12-01' && c.body.to === '2026-12-09'))
-        // the download block, moved: the same requests and bytes as from Sales & profit before
+        // the accountant card: the same import requests and bytes as from Sales & profit before (accounting-1's page)
         await page.locator('[data-accounting-downloads]').scrollIntoViewIfNeeded()
         const btns = await page.evaluate(() => [...document.querySelectorAll('[data-accounting-download]')].map(b => b.textContent.trim()))
-        t(`${W} the download block is here, in its own card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ For your accountant`, btns.join('|') === '⬇ Xero|⬇ QuickBooks|⬇ Sage|⬇ For your accountant' && (await page.locator('[data-accounting-standalone]').count()) === 1, btns)
+        t(`${W} RE-PINNED: the import buttons in the accountant card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ Daily summary (was "⬇ For your accountant")`, btns.join('|') === '⬇ Xero|⬇ QuickBooks|⬇ Sage|⬇ Daily summary', btns)
         const nowFiles = []
         for (let i = 0; i < btns.length; i++) {
           const [d] = await Promise.all([page.waitForEvent('download'), page.locator('[data-accounting-download]').nth(i).click()])
@@ -493,7 +506,7 @@ function salesText(dropDownloads) {
           await page.waitForTimeout(200)
         }
         const nowAsk = (await calls(page, 'get_accounting_file')).filter(c => c.body.format !== 'offer' && !(c.body.format === 'accountant' && c.body.from === c.body.to && c.body.from === '2026-12-07')).map(c => c.body)
-        await shot(page, '11-accounting-downloads', '[data-accounting-standalone]')
+        await shot(page, '11-accounting-downloads', '[data-accounting-downloads]')
         t(`${W} accounting connected: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
         const b = await open('/before?x=1', '[data-accounting-downloads]')
@@ -509,51 +522,50 @@ function salesText(dropDownloads) {
         await b.ctx.close()
       }
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=draftsoff', '[data-accounting-tab-status="connected"]')
-        t(`${W} connected, drafts off: no "As drafts" tag`, (await page.locator('[data-accounting-tab-drafts]').count()) === 0 && (await page.locator('[data-accounting-tab-sending]').innerText()) === '✓ Sending to Xero · Pizza Kitchen Ltd')
+        const { ctx, page, errors } = await open('/?acc=draftsoff', SENT)
+        t(`${W} connected, drafts off: no "drafts on"`, (await page.locator('[data-accounting-tab-drafts]').count()) === 0 && (await page.locator('[data-accounting-tab-sending]').innerText()).replace(/\s+/g, ' ') === 'Sent to Xero · Pizza Kitchen Ltd')
         await check(page, 'drafts off', ROOT)
-        await shot(page, '12-accounting-drafts-off', '[data-accounting-tab-status]')
+        await shot(page, '12-accounting-drafts-off', SENT)
         t(`${W} drafts off: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
       {
-        const { ctx, page } = await open('/?section=accounting&acc=paused', '[data-accounting-tab-status="connected"]')
-        t(`${W} connected but paused: Send now is off`, await page.locator('[data-accounting-tab-send]').isDisabled())
+        const { ctx, page } = await open('/?acc=paused', SENT)
+        t(`${W} connected but paused: Send now is off`, await page.locator(`${SENT} [data-accounting-tab-send]`).isDisabled())
         await ctx.close()
       }
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=notconnected', '[data-accounting-tab-status="not-connected"]')
-        const s = await page.locator('[data-accounting-tab-status]').innerText()
-        t(`${W} not connected: "Connect Xero or QuickBooks to send your sales automatically." and "Settings ›"`, s.includes('Connect Xero or QuickBooks to send your sales automatically.') && s.includes('Settings ›') && !s.includes('Send now'))
+        const { ctx, page, errors } = await open('/?acc=notconnected', '[data-reports-sent="not-connected"]')
+        const s = (await page.locator('[data-reports-sent="not-connected"]').innerText()).replace(/\s+/g, ' ').trim()
+        t(`${W} RE-PINNED: not connected: the single line "Connect Xero or QuickBooks to send your sales automatically. Settings ›" — no days, no Send now`, s === 'Connect Xero or QuickBooks to send your sales automatically. Settings ›' && (await page.locator(rowSel).count()) === 0 && (await page.locator('[data-accounting-tab-send]').count()) === 0, s)
+        await page.locator('[data-reports-sent="not-connected"] [data-accounting-tab-settings]').click()
+        t(`${W} not connected: Settings › opens Settings › Accounting`, await page.evaluate(() => window.__settingsOpened === 1))
         await check(page, 'not connected', ROOT)
-        // loyalty-3 9c: with no connection a complete-but-unsent day keeps a blank status
-        await page.waitForSelector('[data-accounting-tab-day="2026-12-01"]', { state: 'attached', timeout: 15000 }).catch(() => {})
-        const st1 = await page.locator('[data-accounting-tab-day="2026-12-01"]').getAttribute('data-status').catch(() => 'missing')
-        t(`${W} not connected: the complete-but-unsent day's status is blank (no "Sending soon")`, st1 === '' && !(await page.locator('body').innerText()).includes('Sending soon'), st1)
-        await shot(page, '13-accounting-not-connected', '[data-accounting-tab-status]')
+        await shot(page, '13-accounting-not-connected', '[data-reports-sent="not-connected"]')
         t(`${W} not connected: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=payg', '[data-accounting-tab-status="locked"]')
-        t(`${W} Pay as you go: the locked line only ("Available on Pro and Unlimited")`, (await page.locator('[data-accounting-tab-status]').innerText()).trim() === 'Available on Pro and Unlimited')
+        const { ctx, page, errors } = await open('/?acc=payg', '[data-accounting-downloads]')
+        await page.waitForTimeout(500)
+        t(`${W} RE-PINNED: Pay as you go: no "Sent to …" and no line at all; the accountant card stays`, (await page.locator('[data-reports-sent]').count()) === 0 && (await page.locator('[data-accounting-downloads]').count()) === 1)
         await check(page, 'payg', ROOT)
-        await shot(page, '14-accounting-payg', '[data-accounting-tab-status]')
+        await shot(page, '14-accounting-payg', null)
         t(`${W} payg: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=off', rowSel)
-        await page.waitForSelector('[data-accounting-downloads]')
-        t(`${W} connections switched off: no status card; the days and the download block still show`, (await page.locator('[data-accounting-tab-status]').count()) === 0 && (await page.locator(rowSel).count()) === 14 && (await page.locator('[data-accounting-downloads]').count()) === 1)
+        const { ctx, page, errors } = await open('/?acc=off', '[data-accounting-downloads]')
+        await page.waitForTimeout(500)
+        t(`${W} RE-PINNED: connections switched off: no "Sent to …" and no line; the accountant card still shows`, (await page.locator('[data-reports-sent]').count()) === 0 && (await page.locator(rowSel).count()) === 0 && (await page.locator('[data-accounting-downloads]').count()) === 1)
         await check(page, 'off', ROOT)
         await shot(page, '15-accounting-off', null)
         t(`${W} off: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
       {
-        const { ctx, page, errors } = await open('/?section=accounting&acc=connected&empty=1', '[data-accounting-no-sales]')
-        t(`${W} the moved block, no sales in its dates: "No sales in these dates." instead of the buttons`, (await page.locator('[data-accounting-no-sales]').innerText()).includes('No sales in these dates.') && (await page.locator('[data-accounting-download]').count()) === 0)
+        const { ctx, page, errors } = await open('/?acc=connected&empty=1', '[data-accounting-no-sales]')
+        t(`${W} the accountant card, no sales in its dates: "No sales in these dates." instead of the buttons`, (await page.locator('[data-accounting-no-sales]').innerText()).includes('No sales in these dates.') && (await page.locator('[data-accounting-download]').count()) === 0)
         t(`${W} no sales: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }
@@ -563,7 +575,7 @@ function salesText(dropDownloads) {
         const { ctx, page, errors } = await open('/?view=settings', '[data-accounting-connected]')
         const txt = await check(page, 'settings', '#accounting')
         t(`${W} Settings keeps the connection, the mapping, the drafts switch and "Last sent"`, txt.includes('✓ Connected to Xero · Pizza Kitchen Ltd') && txt.includes('Last sent:') && (await page.locator('[data-accounting-row]').count()) >= 1 && (await page.locator('[data-accounting-drafts]').count()) === 1)
-        t(`${W} "See what's been sent ›" → Reports › Accounting`, (await page.locator('[data-accounting-see-sent]').innerText()) === "See what's been sent ›")
+        t(`${W} "See what's been sent ›" → Reports › Sales at "Sent to …" (RE-PINNED reports-sales-1; the page's jump is in reports-sales-1-screens)`, (await page.locator('[data-accounting-see-sent]').innerText()) === "See what's been sent ›")
         await page.locator('[data-accounting-see-sent]').click()
         t(`${W} See what's been sent › calls onSeeSent`, await page.evaluate(() => window.__seeSent === 1))
         t(`${W} "Wed 9 Dec is waiting for Night Market to be closed."`, (await page.locator('[data-accounting-waiting]').innerText()) === `${dayLabel('2026-12-09')} is waiting for Night Market to be closed.`, await page.locator('[data-accounting-waiting]').innerText().catch(() => ''))

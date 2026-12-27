@@ -58,9 +58,6 @@
     },
     "creditNote": "Nota de crédito"
   },
-  "sections": {
-    "sales": "Ventas y ganancia"
-  },
   "accountingTab": {
     "loadError": "No se pudo cargar. Inténtalo más tarde.",
     "status": {
@@ -70,5 +67,8 @@
   "forecasts": {
     "weekTitle": "Próximos 7 días — para comprar insumos",
     "colDish": "Platillo"
+  },
+  "sales": {
+    "downloadHelp": "Los archivos de Xero, QuickBooks y Sage se importan directamente en ese programa. Las hojas de cálculo se abren en Excel o Numbers. FreeAgent: dale el resumen diario a tu contador."
   }
 }

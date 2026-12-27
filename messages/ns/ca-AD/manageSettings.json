@@ -10,7 +10,8 @@
     "autoReplies": "Respostes automàtiques",
     "accountDeletion": "Supressió del compte",
     "loyalty": "Fidelitat",
-    "accounting": "Comptabilitat"
+    "accounting": "Comptabilitat",
+    "reviews": "Ressenyes"
   },
   "walkthrough": {
     "title": "Ets nou a HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Propines"
     },
     "seeSent": "Mira què s’ha enviat ›",
-    "waiting": "{day} està esperant que es tanqui {event}."
+    "waiting": "{day} està esperant que es tanqui {event}.",
+    "needsXeroKeys": "Falten les claus de l’app de Xero",
+    "needsIntuitKeys": "Falten les claus de l’app d’Intuit"
   }
 }

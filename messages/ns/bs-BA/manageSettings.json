@@ -10,7 +10,8 @@
     "autoReplies": "Automatski odgovori",
     "accountDeletion": "Brisanje računa",
     "loyalty": "Program vjernosti",
-    "accounting": "Računovodstvo"
+    "accounting": "Računovodstvo",
+    "reviews": "Recenzije"
   },
   "walkthrough": {
     "title": "Novi ste u HatchGrabu?",
@@ -393,6 +394,8 @@
       "tips": "Napojnice"
     },
     "seeSent": "Pogledajte šta je poslano ›",
-    "waiting": "{day} čeka da se zatvori {event}."
+    "waiting": "{day} čeka da se zatvori {event}.",
+    "needsXeroKeys": "Nedostaju ključevi aplikacije Xero",
+    "needsIntuitKeys": "Nedostaju ključevi aplikacije Intuit"
   }
 }

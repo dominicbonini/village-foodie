@@ -15,5 +15,7 @@
   "terms": "Pogoji",
   "signOut": "Odjava",
   "close": "Zapri",
-  "loyalty": "Program zvestobe"
+  "loyalty": "Program zvestobe",
+  "devPreview": "Predogled za razvoj",
+  "devAccounting": "Povezava z računovodstvom"
 }

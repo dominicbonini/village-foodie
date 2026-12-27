@@ -1,0 +1,20 @@
+{
+  "manageSettings.sections.reviews": "Reviews",
+  "manageSettings.accounting.needsXeroKeys": "Needs the Xero app keys",
+  "manageSettings.accounting.needsIntuitKeys": "Needs the Intuit app keys",
+  "userMenu.devPreview": "Dev preview",
+  "userMenu.devAccounting": "Accounting connection",
+  "manageReports.sections.sales": "Sales",
+  "manageReports.sales.followsDates": "Everything below follows these dates",
+  "manageReports.sales.average": "Average order",
+  "manageReports.sales.whatSold": "What sold",
+  "manageReports.sales.allItems": "All items ›",
+  "manageReports.sales.money": "Money",
+  "manageReports.sales.dlOrders": "⬇ Orders (spreadsheet)",
+  "manageReports.sales.dlEvents": "⬇ Events (spreadsheet)",
+  "manageReports.sales.dlDaily": "⬇ Daily summary",
+  "manageReports.sales.downloadHelp": "Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.",
+  "manageReports.sales.sentTo": "Sent to {program}",
+  "manageReports.sales.draftsOn": "drafts on",
+  "manageReports.sales.clamped": "Showing the last {n} days of these dates."
+}

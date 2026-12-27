@@ -10,7 +10,8 @@
     "autoReplies": "Automatické odpovědi",
     "accountDeletion": "Smazání účtu",
     "loyalty": "Věrnostní program",
-    "accounting": "Účetnictví"
+    "accounting": "Účetnictví",
+    "reviews": "Recenze"
   },
   "walkthrough": {
     "title": "Jste v HatchGrab noví?",
@@ -393,6 +394,8 @@
       "tips": "Spropitné"
     },
     "seeSent": "Zobrazit, co bylo odesláno ›",
-    "waiting": "{day} čeká na uzavření akce {event}."
+    "waiting": "{day} čeká na uzavření akce {event}.",
+    "needsXeroKeys": "Chybí klíče aplikace Xero",
+    "needsIntuitKeys": "Chybí klíče aplikace Intuit"
   }
 }

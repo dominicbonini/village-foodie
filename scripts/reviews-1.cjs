@@ -397,11 +397,14 @@ const BEFORE = '1f7dce0a'   // batch-2 just before reviews-1
   t('true of the code — "a scrambled version of your email address, not the address itself": requests and opt-outs hold email_hash only', !/customer_email|email text/.test(read('supabase/migrations/20261072_reviews_weather_1.sql').replace(/--.*$/gm, '')) && !/email_hash: email|customer_email/.test(read('lib/reviews/store.ts').split('insertRequest')[1].split('dueRequests')[0]))
 
   // ══ 11 ══
-  head('11 · the card (Manage › Settings › Order settings)')
+  head('11 · the card (Manage › Settings › Reviews — RE-PINNED reports-sales-1; was Order settings)')
   const card = read('components/manage/GoogleReviewsCard.tsx')
   const page = read('app/(app)/manage/[token]/page.tsx')
   const secStart = page.indexOf('id="order-settings"'), secEnd = page.indexOf('id="delivery"')
-  t('in the Order settings section (no new tab or section added)', page.slice(secStart, secEnd).includes('<GoogleReviewsCard ') && !/id: 'reviews'|id: 'google-reviews'/.test(page.slice(page.indexOf('SETTINGS_SECTIONS'), page.indexOf('SETTINGS_SECTIONS') + 1200)))
+  // RE-PINNED (reports-sales-1): the card moved, unchanged, out of Order settings into its own Settings sub-tab "Reviews" (after Loyalty, before Accounting)
+  const revStart = page.lastIndexOf('<section', page.indexOf('data-settings-reviews=""')), revEnd = page.indexOf('</section>', revStart)
+  t('RE-PINNED (reports-sales-1): in Settings › Reviews (its own sub-tab, between Loyalty and Accounting); Order settings no longer holds it', !page.slice(secStart, secEnd).includes('<GoogleReviewsCard ') && page.slice(revStart, revEnd).includes('<GoogleReviewsCard truckName={truck.name ?? \'\'} api={api} showToast={showToast} />') && (page.match(/<GoogleReviewsCard /g) || []).length === 1
+    && /\{ id: 'loyalty', label: 'Loyalty' \},[\s\S]{0,400}?\{ id: 'reviews', label: 'Reviews' \},[\s\S]{0,400}?\{ id: 'accounting'/.test(page))
   t('the switch is disabled until there is a valid link; the paste box checks with lib/reviews/link; Find my business only when the server has the key', /disabled=\{busy \|\| \(!s\.enabled && !linkOk\)\}/.test(card) && /import \{ checkGoogleReviewUrl \} from '@\/lib\/reviews\/link'/.test(card) && /\{findOk && \(/.test(card))
   t('results show name + address; tapping one asks to confirm before saving', /setPicked\(p\)/.test(card) && /data-reviews-confirm/.test(card) && /save\(\{ place: picked \}\)/.test(card))
   t('the four timing choices and the 60-day line; the header words as given', /TIMINGS: Timing\[\] = \['1h', '2h', '4h', 'next_morning'\]/.test(card) && enMs.limits === 'Each customer is asked at most once every 60 days, never for cancelled or refunded orders, and can unsubscribe at any time.' && enMs.title === 'Ask for Google reviews' && enMs.help === 'When an order is marked collected or delivered, we email the customer a link to review you on Google.'

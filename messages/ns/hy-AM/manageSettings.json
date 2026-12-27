@@ -10,7 +10,8 @@
     "autoReplies": "Ավտոմատ պատասխաններ",
     "accountDeletion": "Հաշվի ջնջում",
     "loyalty": "Հավատարմություն",
-    "accounting": "Հաշվապահություն"
+    "accounting": "Հաշվապահություն",
+    "reviews": "Կարծիքներ"
   },
   "walkthrough": {
     "title": "Նո՞ր եք HatchGrab-ում",
@@ -393,6 +394,8 @@
       "tips": "Թեյավճարներ"
     },
     "seeSent": "Տեսնել ուղարկվածը ›",
-    "waiting": "{day}-ը սպասում է, որ {event}-ը փակվի։"
+    "waiting": "{day}-ը սպասում է, որ {event}-ը փակվի։",
+    "needsXeroKeys": "Պետք են Xero հավելվածի բանալիները",
+    "needsIntuitKeys": "Պետք են Intuit հավելվածի բանալիները"
   }
 }

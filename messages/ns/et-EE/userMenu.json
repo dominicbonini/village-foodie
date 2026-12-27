@@ -15,5 +15,7 @@
   "terms": "Tingimused",
   "signOut": "Logi välja",
   "close": "Sulge",
-  "loyalty": "Püsikliendid"
+  "loyalty": "Püsikliendid",
+  "devPreview": "Arenduse eelvaade",
+  "devAccounting": "Raamatupidamise ühendus"
 }

@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Faqet e raporteve",
-    "sales": "Shitjet dhe fitimi",
+    "sales": "Shitjet",
     "forecasts": "Parashikimet",
     "accounting": "Kontabiliteti"
   },
@@ -331,5 +331,19 @@
       "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë",
       "sending": "Dërgohet së shpejti"
     }
+  },
+  "sales": {
+    "followsDates": "Gjithçka më poshtë ndjek këto data",
+    "average": "Porosia mesatare",
+    "whatSold": "Çfarë u shit",
+    "allItems": "Të gjithë artikujt ›",
+    "money": "Paratë",
+    "dlOrders": "⬇ Porositë (tabelë)",
+    "dlEvents": "⬇ Eventet (tabelë)",
+    "dlDaily": "⬇ Përmbledhja ditore",
+    "downloadHelp": "Skedarët për Xero, QuickBooks dhe Sage importohen drejtpërdrejt në atë program. Tabelat hapen në Excel ose Numbers. FreeAgent: jepini kontabilistit përmbledhjen ditore.",
+    "sentTo": "U dërgua te {program}",
+    "draftsOn": "draftet aktive",
+    "clamped": "Po shfaqen {n} ditët e fundit të këtyre datave."
   }
 }

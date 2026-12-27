@@ -15,5 +15,7 @@
   "terms": "Ketentuan",
   "signOut": "Keluar",
   "close": "Tutup",
-  "loyalty": "Loyalitas"
+  "loyalty": "Loyalitas",
+  "devPreview": "Pratinjau dev",
+  "devAccounting": "Koneksi akuntansi"
 }

@@ -1,5 +1,5 @@
 {
- "pass": 232,
+ "pass": 230,
  "fail": 0,
  "results": [
   {
@@ -11,7 +11,7 @@
    "ok": true
   },
   {
-   "name": "390 three pills: \"Sales & profit\" (selected, the default) / \"Forecasts\" / \"Accounting\"",
+   "name": "390 RE-PINNED (reports-sales-1): two pills: \"Sales\" (selected, the default) / \"Forecasts\"",
    "ok": true
   },
   {
@@ -23,11 +23,11 @@
    "ok": true
   },
   {
-   "name": "390 Sales & profit: no download block any more",
+   "name": "390 RE-PINNED (reports-sales-1): Sales holds ONE accountant card (\"For your accountant\") and \"Sent to Xero\"",
    "ok": true
   },
   {
-   "name": "390 Sales & profit: otherwise word for word the same as before (the two accountant CSVs stay)",
+   "name": "390 RE-PINNED (reports-sales-1): the before page still had the two accountant CSVs (they are \"Orders / Events (spreadsheet)\" now)",
    "ok": true
   },
   {
@@ -239,11 +239,11 @@
    "ok": true
   },
   {
-   "name": "390 status card: \"✓ Sending to Xero · Pizza Kitchen Ltd\", \"As drafts\", the line, Send now, Settings ›",
+   "name": "390 RE-PINNED: \"Sent to Xero · Pizza Kitchen Ltd · drafts on\", Send now, Settings ›",
    "ok": true
   },
   {
-   "name": "390 DAILY SUMMARIES: the last 14 days by default (no range sent; the server's 26 Nov – 9 Dec), newest first",
+   "name": "390 RE-PINNED: the daily summaries are read for the report's applied dates (the same from / to as the accountant card); the server's days shown",
    "ok": true
   },
   {
@@ -279,7 +279,7 @@
    "ok": true
   },
   {
-   "name": "390 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\", both references",
+   "name": "390 a credit note that day: total \"£20.00\" with \"+ refund −£4.50\"",
    "ok": true
   },
   {
@@ -287,7 +287,7 @@
    "ok": true
   },
   {
-   "name": "390 Sent: its market, total and reference",
+   "name": "390 Sent: its market, total",
    "ok": true
   },
   {
@@ -323,11 +323,7 @@
    "ok": true
   },
   {
-   "name": "390 the range picker reads the chosen days (from 1 Dec to 9 Dec)",
-   "ok": true
-  },
-  {
-   "name": "390 the download block is here, in its own card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ For your accountant",
+   "name": "390 RE-PINNED: the import buttons in the accountant card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ Daily summary (was \"⬇ For your accountant\")",
    "ok": true
   },
   {
@@ -339,7 +335,7 @@
    "ok": true
   },
   {
-   "name": "390 connected, drafts off: no \"As drafts\" tag",
+   "name": "390 connected, drafts off: no \"drafts on\"",
    "ok": true
   },
   {
@@ -363,7 +359,11 @@
    "ok": true
   },
   {
-   "name": "390 not connected: \"Connect Xero or QuickBooks to send your sales automatically.\" and \"Settings ›\"",
+   "name": "390 RE-PINNED: not connected: the single line \"Connect Xero or QuickBooks to send your sales automatically. Settings ›\" — no days, no Send now",
+   "ok": true
+  },
+  {
+   "name": "390 not connected: Settings › opens Settings › Accounting",
    "ok": true
   },
   {
@@ -379,15 +379,11 @@
    "ok": true
   },
   {
-   "name": "390 not connected: the complete-but-unsent day's status is blank (no \"Sending soon\")",
-   "ok": true
-  },
-  {
    "name": "390 not connected: no page error",
    "ok": true
   },
   {
-   "name": "390 Pay as you go: the locked line only (\"Available on Pro and Unlimited\")",
+   "name": "390 RE-PINNED: Pay as you go: no \"Sent to …\" and no line at all; the accountant card stays",
    "ok": true
   },
   {
@@ -407,7 +403,7 @@
    "ok": true
   },
   {
-   "name": "390 connections switched off: no status card; the days and the download block still show",
+   "name": "390 RE-PINNED: connections switched off: no \"Sent to …\" and no line; the accountant card still shows",
    "ok": true
   },
   {
@@ -427,7 +423,7 @@
    "ok": true
   },
   {
-   "name": "390 the moved block, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
+   "name": "390 the accountant card, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
    "ok": true
   },
   {
@@ -451,7 +447,7 @@
    "ok": true
   },
   {
-   "name": "390 \"See what's been sent ›\" → Reports › Accounting",
+   "name": "390 \"See what's been sent ›\" → Reports › Sales at \"Sent to …\" (RE-PINNED reports-sales-1; the page's jump is in reports-sales-1-screens)",
    "ok": true
   },
   {
@@ -475,7 +471,7 @@
    "ok": true
   },
   {
-   "name": "1280 three pills: \"Sales & profit\" (selected, the default) / \"Forecasts\" / \"Accounting\"",
+   "name": "1280 RE-PINNED (reports-sales-1): two pills: \"Sales\" (selected, the default) / \"Forecasts\"",
    "ok": true
   },
   {
@@ -487,11 +483,11 @@
    "ok": true
   },
   {
-   "name": "1280 Sales & profit: no download block any more",
+   "name": "1280 RE-PINNED (reports-sales-1): Sales holds ONE accountant card (\"For your accountant\") and \"Sent to Xero\"",
    "ok": true
   },
   {
-   "name": "1280 Sales & profit: otherwise word for word the same as before (the two accountant CSVs stay)",
+   "name": "1280 RE-PINNED (reports-sales-1): the before page still had the two accountant CSVs (they are \"Orders / Events (spreadsheet)\" now)",
    "ok": true
   },
   {
@@ -703,11 +699,11 @@
    "ok": true
   },
   {
-   "name": "1280 status card: \"✓ Sending to Xero · Pizza Kitchen Ltd\", \"As drafts\", the line, Send now, Settings ›",
+   "name": "1280 RE-PINNED: \"Sent to Xero · Pizza Kitchen Ltd · drafts on\", Send now, Settings ›",
    "ok": true
   },
   {
-   "name": "1280 DAILY SUMMARIES: the last 14 days by default (no range sent; the server's 26 Nov – 9 Dec), newest first",
+   "name": "1280 RE-PINNED: the daily summaries are read for the report's applied dates (the same from / to as the accountant card); the server's days shown",
    "ok": true
   },
   {
@@ -787,11 +783,7 @@
    "ok": true
   },
   {
-   "name": "1280 the range picker reads the chosen days (from 1 Dec to 9 Dec)",
-   "ok": true
-  },
-  {
-   "name": "1280 the download block is here, in its own card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ For your accountant",
+   "name": "1280 RE-PINNED: the import buttons in the accountant card: ⬇ Xero / ⬇ QuickBooks / ⬇ Sage / ⬇ Daily summary (was \"⬇ For your accountant\")",
    "ok": true
   },
   {
@@ -803,7 +795,7 @@
    "ok": true
   },
   {
-   "name": "1280 connected, drafts off: no \"As drafts\" tag",
+   "name": "1280 connected, drafts off: no \"drafts on\"",
    "ok": true
   },
   {
@@ -827,7 +819,11 @@
    "ok": true
   },
   {
-   "name": "1280 not connected: \"Connect Xero or QuickBooks to send your sales automatically.\" and \"Settings ›\"",
+   "name": "1280 RE-PINNED: not connected: the single line \"Connect Xero or QuickBooks to send your sales automatically. Settings ›\" — no days, no Send now",
+   "ok": true
+  },
+  {
+   "name": "1280 not connected: Settings › opens Settings › Accounting",
    "ok": true
   },
   {
@@ -843,15 +839,11 @@
    "ok": true
   },
   {
-   "name": "1280 not connected: the complete-but-unsent day's status is blank (no \"Sending soon\")",
-   "ok": true
-  },
-  {
    "name": "1280 not connected: no page error",
    "ok": true
   },
   {
-   "name": "1280 Pay as you go: the locked line only (\"Available on Pro and Unlimited\")",
+   "name": "1280 RE-PINNED: Pay as you go: no \"Sent to …\" and no line at all; the accountant card stays",
    "ok": true
   },
   {
@@ -871,7 +863,7 @@
    "ok": true
   },
   {
-   "name": "1280 connections switched off: no status card; the days and the download block still show",
+   "name": "1280 RE-PINNED: connections switched off: no \"Sent to …\" and no line; the accountant card still shows",
    "ok": true
   },
   {
@@ -891,7 +883,7 @@
    "ok": true
   },
   {
-   "name": "1280 the moved block, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
+   "name": "1280 the accountant card, no sales in its dates: \"No sales in these dates.\" instead of the buttons",
    "ok": true
   },
   {
@@ -915,7 +907,7 @@
    "ok": true
   },
   {
-   "name": "1280 \"See what's been sent ›\" → Reports › Accounting",
+   "name": "1280 \"See what's been sent ›\" → Reports › Sales at \"Sent to …\" (RE-PINNED reports-sales-1; the page's jump is in reports-sales-1-screens)",
    "ok": true
   },
   {

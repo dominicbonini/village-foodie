@@ -10,7 +10,8 @@
     "autoReplies": "Αυτόματες απαντήσεις",
     "accountDeletion": "Διαγραφή λογαριασμού",
     "loyalty": "Πιστότητα πελατών",
-    "accounting": "Λογιστική"
+    "accounting": "Λογιστική",
+    "reviews": "Κριτικές"
   },
   "walkthrough": {
     "title": "Νέοι στο HatchGrab;",
@@ -393,6 +394,8 @@
       "tips": "Φιλοδωρήματα"
     },
     "seeSent": "Δείτε τι έχει σταλεί ›",
-    "waiting": "{day}: αναμονή για τη λήξη του {event}."
+    "waiting": "{day}: αναμονή για τη λήξη του {event}.",
+    "needsXeroKeys": "Λείπουν τα κλειδιά της εφαρμογής Xero",
+    "needsIntuitKeys": "Λείπουν τα κλειδιά της εφαρμογής Intuit"
   }
 }

@@ -10,7 +10,8 @@
     "autoReplies": "Majibu ya kiotomatiki",
     "accountDeletion": "Kufuta akaunti",
     "loyalty": "Mpango wa uaminifu",
-    "accounting": "Uhasibu"
+    "accounting": "Uhasibu",
+    "reviews": "Maoni"
   },
   "walkthrough": {
     "title": "Mgeni kwenye HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Bakshishi"
     },
     "seeSent": "Angalia kilichotumwa ›",
-    "waiting": "{day} inasubiri {event} ifungwe."
+    "waiting": "{day} inasubiri {event} ifungwe.",
+    "needsXeroKeys": "Inahitaji funguo za programu ya Xero",
+    "needsIntuitKeys": "Inahitaji funguo za programu ya Intuit"
   }
 }

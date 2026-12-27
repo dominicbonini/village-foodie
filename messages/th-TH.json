@@ -1760,7 +1760,9 @@
     "terms": "ข้อกำหนด",
     "signOut": "ออกจากระบบ",
     "close": "ปิด",
-    "loyalty": "สะสมแต้ม"
+    "loyalty": "สะสมแต้ม",
+    "devPreview": "ตัวอย่างสำหรับนักพัฒนา",
+    "devAccounting": "การเชื่อมต่อบัญชี"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {สินค้าหมด} not_collected {ลูกค้าไม่มารับออเดอร์} wrong_or_missing_item {รายการผิดหรือขาด} quality_issue {ปัญหาด้านคุณภาพ} duplicate_payment {ชำระเงินซ้ำ} customer_cancelled {ลูกค้ายกเลิก} other {อื่นๆ}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "ตอบกลับอัตโนมัติ",
       "accountDeletion": "การลบบัญชี",
       "loyalty": "สะสมแต้ม",
-      "accounting": "การบัญชี"
+      "accounting": "การบัญชี",
+      "reviews": "รีวิว"
     },
     "walkthrough": {
       "title": "เพิ่งเริ่มใช้ HatchGrab ใช่ไหม",
@@ -4561,7 +4564,9 @@
         "tips": "ทิป"
       },
       "seeSent": "ดูสิ่งที่ส่งไปแล้ว ›",
-      "waiting": "{day} กำลังรอให้ปิด {event}"
+      "waiting": "{day} กำลังรอให้ปิด {event}",
+      "needsXeroKeys": "ต้องมีคีย์แอป Xero",
+      "needsIntuitKeys": "ต้องมีคีย์แอป Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "หน้ารายงาน",
-      "sales": "ยอดขายและกำไร",
+      "sales": "ยอดขาย",
       "forecasts": "การคาดการณ์",
       "accounting": "การบัญชี"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "รออยู่ — ปิด {event} เพื่อปิดยอดวันนี้",
         "sending": "จะส่งเร็วๆ นี้"
       }
+    },
+    "sales": {
+      "followsDates": "ทุกอย่างด้านล่างเป็นไปตามวันที่เหล่านี้",
+      "average": "ยอดเฉลี่ยต่อออเดอร์",
+      "whatSold": "สิ่งที่ขายได้",
+      "allItems": "ทุกรายการ ›",
+      "money": "เงิน",
+      "dlOrders": "⬇ ออเดอร์ (สเปรดชีต)",
+      "dlEvents": "⬇ อีเวนต์ (สเปรดชีต)",
+      "dlDaily": "⬇ สรุปรายวัน",
+      "downloadHelp": "ไฟล์สำหรับ Xero, QuickBooks และ Sage นำเข้าโปรแกรมนั้นได้โดยตรง สเปรดชีตเปิดได้ใน Excel หรือ Numbers ผู้ใช้ FreeAgent: ส่งสรุปรายวันให้นักบัญชีของคุณ",
+      "sentTo": "ส่งไปยัง {program} แล้ว",
+      "draftsOn": "เปิดฉบับร่าง",
+      "clamped": "แสดง {n} วันล่าสุดของช่วงวันที่นี้"
     }
   },
   "socialPosts": {

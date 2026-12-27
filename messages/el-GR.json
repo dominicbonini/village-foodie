@@ -1760,7 +1760,9 @@
     "terms": "Όροι",
     "signOut": "Αποσύνδεση",
     "close": "Κλείσιμο",
-    "loyalty": "Πιστότητα πελατών"
+    "loyalty": "Πιστότητα πελατών",
+    "devPreview": "Προεπισκόπηση dev",
+    "devAccounting": "Σύνδεση λογιστικής"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Μη διαθέσιμο προϊόν} not_collected {Η παραγγελία δεν παραλήφθηκε} wrong_or_missing_item {Λάθος ή ελλιπές προϊόν} quality_issue {Πρόβλημα ποιότητας} duplicate_payment {Διπλή πληρωμή} customer_cancelled {Ακύρωση από τον πελάτη} other {Άλλο}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Αυτόματες απαντήσεις",
       "accountDeletion": "Διαγραφή λογαριασμού",
       "loyalty": "Πιστότητα πελατών",
-      "accounting": "Λογιστική"
+      "accounting": "Λογιστική",
+      "reviews": "Κριτικές"
     },
     "walkthrough": {
       "title": "Νέοι στο HatchGrab;",
@@ -4561,7 +4564,9 @@
         "tips": "Φιλοδωρήματα"
       },
       "seeSent": "Δείτε τι έχει σταλεί ›",
-      "waiting": "{day}: αναμονή για τη λήξη του {event}."
+      "waiting": "{day}: αναμονή για τη λήξη του {event}.",
+      "needsXeroKeys": "Λείπουν τα κλειδιά της εφαρμογής Xero",
+      "needsIntuitKeys": "Λείπουν τα κλειδιά της εφαρμογής Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Σελίδες αναφορών",
-      "sales": "Πωλήσεις & κέρδος",
+      "sales": "Πωλήσεις",
       "forecasts": "Προβλέψεις",
       "accounting": "Λογιστική"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Σε αναμονή — ολοκληρώστε το {event} για να κλείσει η ημέρα",
         "sending": "Αποστολή σύντομα"
       }
+    },
+    "sales": {
+      "followsDates": "Όλα παρακάτω ακολουθούν αυτές τις ημερομηνίες",
+      "average": "Μέση παραγγελία",
+      "whatSold": "Τι πουλήθηκε",
+      "allItems": "Όλα τα είδη ›",
+      "money": "Χρήματα",
+      "dlOrders": "⬇ Παραγγελίες (υπολογιστικό φύλλο)",
+      "dlEvents": "⬇ Εκδηλώσεις (υπολογιστικό φύλλο)",
+      "dlDaily": "⬇ Ημερήσια σύνοψη",
+      "downloadHelp": "Τα αρχεία για Xero, QuickBooks και Sage εισάγονται απευθείας στο αντίστοιχο πρόγραμμα. Τα υπολογιστικά φύλλα ανοίγουν σε Excel ή Numbers. FreeAgent: δώστε στον λογιστή σας την ημερήσια σύνοψη.",
+      "sentTo": "Στάλθηκε στο {program}",
+      "draftsOn": "πρόχειρα ενεργά",
+      "clamped": "Εμφανίζονται οι τελευταίες {n} ημέρες αυτών των ημερομηνιών."
     }
   },
   "socialPosts": {

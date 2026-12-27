@@ -10,7 +10,8 @@
     "autoReplies": "Автомат хариулт",
     "accountDeletion": "Бүртгэл устгах",
     "loyalty": "Лоялти",
-    "accounting": "Нягтлан бодох бүртгэл"
+    "accounting": "Нягтлан бодох бүртгэл",
+    "reviews": "Сэтгэгдэл"
   },
   "walkthrough": {
     "title": "HatchGrab-д шинэ үү?",
@@ -393,6 +394,8 @@
       "tips": "Цайны мөнгө"
     },
     "seeSent": "Юу илгээснийг харах ›",
-    "waiting": "{day} өдөр {event} хаагдахыг хүлээж байна."
+    "waiting": "{day} өдөр {event} хаагдахыг хүлээж байна.",
+    "needsXeroKeys": "Xero аппын түлхүүр хэрэгтэй",
+    "needsIntuitKeys": "Intuit аппын түлхүүр хэрэгтэй"
   }
 }

@@ -10,7 +10,8 @@
     "autoReplies": "Balasan automatik",
     "accountDeletion": "Pemadaman akaun",
     "loyalty": "Kesetiaan",
-    "accounting": "Perakaunan"
+    "accounting": "Perakaunan",
+    "reviews": "Ulasan"
   },
   "walkthrough": {
     "title": "Baru menggunakan HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Tip"
     },
     "seeSent": "Lihat apa yang telah dihantar ›",
-    "waiting": "{day} sedang menunggu {event} ditutup."
+    "waiting": "{day} sedang menunggu {event} ditutup.",
+    "needsXeroKeys": "Perlu kunci apl Xero",
+    "needsIntuitKeys": "Perlu kunci apl Intuit"
   }
 }

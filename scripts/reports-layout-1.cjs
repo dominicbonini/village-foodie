@@ -271,32 +271,33 @@ function memDb(seed) {
   {
     const route = read('app/api/manage/route.ts')
     t('get_forecast_review: Pro and Unlimited (the \'forecasting\' gate), read-only', /if \(action === 'get_forecast_review'\) \{\s*\n\s*const refused = await gateFeature\('forecasting' as Feature\)/.test(route) && /forecastReview\(supabase, truck as never, await truckTimeZone\(truck\), new Date\(\)\)/.test(route))
-    t('get_accounting_history: every plan, the connection\'s plan flag passed, its range', /accountingHistory\(supabase, truck as never, truckCan\(truck, await getPlanCatalog\(\), 'accounting_connection' as Feature\), body\.from, body\.to\)/.test(route))
+    t('get_accounting_history: every plan, the connection\'s plan flag passed, its range', /accountingHistory\(supabase, truck as never, truckCan\(truck, await getPlanCatalog\(\), 'accounting_connection' as Feature\), body\.from, body\.to,/.test(route))   // RE-PINNED (reports-sales-1): a 7th argument, the dev preview, follows the range
     t('both are tab actions (errorsManage codes) and refused to staff (Reports is owner / manager)', (route.match(/'get_forecast_review', 'get_accounting_history'/g) || []).length === 2)
     t('get_accounting_settings adds the waiting day for a connected truck', /waiting: await waitingDay\(supabase, truck as never, b\.locale, b\.timeZone\)/.test(route))
     t('the outlook route is unchanged (days 1–31; the 7-day read is days: 7)', /if \(action === 'get_market_outlook'\)/.test(route) && /MAX_DAYS = 31, DEFAULT_DAYS = 7/.test(read('lib/forecast/outlook.ts')))
   }
 
   // ══ 8 ══
-  head('8 · the Manage page: three pills, the URL, the moved block, Settings › Accounting')
+  head('8 · the Manage page: the pills, the URL, the moved block, Settings › Accounting (RE-PINNED reports-sales-1: two pills, Sales + Forecasts)')
   {
     const page = read('app/(app)/manage/[token]/page.tsx')
-    t('Reports has the shared pill bar (SubTabBar + subtabBtn, as Settings / Menu): Sales & profit, Forecasts, Accounting — Sales & profit first (default)', /const REPORTS_SECTIONS: ReportsSection\[\] = \['sales', 'forecasts', 'accounting'\]/.test(page)
+    t('RE-PINNED (reports-sales-1): Reports has the shared pill bar (SubTabBar + subtabBtn, as Settings / Menu): Sales, Forecasts — Sales first (default)', /const REPORTS_SECTIONS: ReportsSection\[\] = \['sales', 'forecasts'\]/.test(page)
       && /useState<ReportsSection>\('sales'\)/.test(page) && /<SubTabBar label=\{t\('sections\.label'\)\} className="mb-4">\s*\n\s*\{REPORTS_SECTIONS\.map\(id => \(\s*\n\s*<button key=\{id\} role="tab" aria-selected=\{section === id\} onClick=\{\(\) => onSection\(id\)\} className=\{subtabBtn\(section === id\)\}/.test(page))
     t('the bar pins flush: reports is in TABS_WITH_SUBTABS; the notices render under the bar', /const TABS_WITH_SUBTABS: Tab\[\] = \['menu', 'schedule', 'social', 'settings', 'reports'\]/.test(page) && /<\/SubTabBar>\s*\n\s*\{notices\}/.test(page))
     t('?section=forecasts / accounting opens that pill (and Reports); Sales & profit writes no param', /else if \(isReportsSection\(sectionParam\)\) \{\s*\n\s*setReportsSection\(sectionParam\)/.test(page) && /\? \(reportsSection === 'sales' \? null : reportsSection\)/.test(page))
     const reportsTab = page.slice(page.indexOf('function ReportsTab('), page.indexOf('function ReportsArea('))
-    t('Sales & profit = ReportsTab with NO accounting download block (both mounts gone); the two accountant CSVs stay', !/AccountingDownloads/.test(reportsTab) && /downloadAccounts\('orders'\)/.test(reportsTab) && /downloadAccounts\('events'\)/.test(reportsTab) && /<DailyTotalsCsv/.test(reportsTab))
-    t('Sales & profit is otherwise the same code: undoing this round\'s page edits gives accounting-1\'s page (scripts/_named-reports-layout-1.cjs)', require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', page) === git('show', '6774c813:app/(app)/manage/[token]/page.tsx'))
-    const acc = read('components/manage/reports/ReportsAccounting.tsx')
-    t('Accounting mounts the block unchanged, in its own card (standalone) with the last 7 days', /<AccountingDownloads api=\{api\} defaultFrom=\{defaultFrom\} defaultTo=\{defaultTo\} standalone \/>/.test(acc) && /defaultFrom=\{addDaysYmd\(today, -7\)\} defaultTo=\{addDaysYmd\(today, -1\)\}/.test(page))
-    t('AccountingDownloads itself is untouched since accounting-1', read('components/manage/AccountingDownloads.tsx') === git('show', '6774c813:components/manage/AccountingDownloads.tsx'))
+    t('RE-PINNED (reports-sales-1): Sales = ReportsTab with ONE accountant card (AccountingDownloads, for the applied dates) holding the two spreadsheets and the daily totals by VAT rate', (reportsTab.match(/<AccountingDownloads /g) || []).length === 1 && /<AccountingDownloads api=\{api\} from=\{applied\.from\} to=\{applied\.to\}/.test(reportsTab) && /downloadAccounts\(kind\)/.test(reportsTab) && /spreadsheetBtn\('orders'\)\}\{spreadsheetBtn\('events'\)/.test(reportsTab) && /<DailyTotalsCsv/.test(reportsTab))
+    // RE-PINNED (reports-sales-1): reports-sales-1 rebuilt the Sales code, so the undo is checked on the page as this round left it (1641a646, before reports-sales-1)
+    t('RE-PINNED (reports-sales-1): this round\'s page edits, undone on the page as it left them (1641a646), give accounting-1\'s page (scripts/_named-reports-layout-1.cjs)', require('./_named-reports-layout-1.cjs').asBefore('app/(app)/manage/[token]/page.tsx', git('show', '1641a646:app/(app)/manage/[token]/page.tsx')) === git('show', '6774c813:app/(app)/manage/[token]/page.tsx'))
+    const acc = read('components/manage/reports/ReportsSent.tsx')   // RE-PINNED (reports-sales-1): ReportsAccounting.tsx → ReportsSent.tsx, mounted in Sales
+    t('RE-PINNED (reports-sales-1): the Accounting pill is gone — "Sent to …" (ReportsSent) is mounted in Sales for the applied dates, and there is no standalone block', !fs.existsSync(path.join(REPO, 'components/manage/reports/ReportsAccounting.tsx')) && /export function ReportsSent\(/.test(acc) && /<ReportsSent api=\{api\} fmt=\{truckFmt\} from=\{applied\.from\} to=\{applied\.to\}/.test(page) && !/<AccountingDownloads[^>]*standalone/.test(page))
+    t('RE-PINNED (reports-sales-1): AccountingDownloads asks for the files exactly as accounting-1 did (get_accounting_file { format, from, to } and the offer)', /api\('get_accounting_file', \{ format, from, to \}\)/.test(read('components/manage/AccountingDownloads.tsx')) && /format: 'offer', from, to/.test(read('components/manage/AccountingDownloads.tsx')))
     t('Forecasts: allowed = the truck\'s \'forecasting\' feature; Pay as you go sees "Available on Pro and Unlimited"', /allowed=\{truck \? features\.can\('forecasting'\) : false\}/.test(page) && /data-forecasts-locked=""/.test(read('components/manage/reports/ReportsForecasts.tsx')))
     t('"Settings ›" opens Settings › Accounting (#accounting, the tab\'s own jump)', /u\.hash = 'accounting'/.test(page) && /setActiveTab\('settings'\)/.test(page))
     const set = read('components/manage/AccountingSettings.tsx')
     t('Settings ›: the Accounting section (shown only after its own read) asks the #hash jump again once it is there (retryHash)', /const retryHash = useCallback\(\(\) => setHashTry\(n => n \+ 1\), \[\]\)/.test(page) && /\}, \[active, pinnedTop, jumpTo, hashTry\]\)/.test(page)
       && /onAvailable=\{a => \{ setAccountingShown\(a\); if \(a\) jump\.retryHash\(\) \}\}/.test(page))
-    t('Settings › Accounting: "See what\'s been sent ›" opens Reports › Accounting (and drops the #accounting "Settings ›" left)', /data-accounting-see-sent=""[^>]*>\{t\('accounting\.seeSent'\)\}/.test(set) && /onOpenReportsAccounting=\{\(\) => \{[\s\S]{0,400}?u\.hash = ''[\s\S]{0,200}?setReportsSection\('accounting'\); setActiveTab\('reports'\)\s*\}\}/.test(page))
+    t('RE-PINNED (reports-sales-1): Settings › Accounting: "See what\'s been sent ›" opens Reports › Sales at the Sent section (and drops the #accounting "Settings ›" left)', /data-accounting-see-sent=""[^>]*>\{t\('accounting\.seeSent'\)\}/.test(set) && /onOpenReportsAccounting=\{\(\) => \{[\s\S]{0,400}?u\.hash = ''[\s\S]{0,200}?setReportsSection\('sales'\); setSentFocus\(n => n \+ 1\); setActiveTab\('reports'\)/.test(page))
     t('Settings › Accounting: "{day} is waiting for {event} to be closed." when a day is held', /page\.waiting && <p [^>]*data-accounting-waiting=""[^>]*>\{t\('accounting\.waiting', \{ day: page\.waiting\.label/.test(set))
     t('Settings keeps the connection, the mapping, the drafts switch and the one-line Last sent', /data-accounting-connected=""/.test(set) && /data-accounting-where=""/.test(set) && /data-accounting-drafts=""/.test(set) && /data-accounting-last-sent=""/.test(set))
   }
@@ -304,7 +305,8 @@ function memDb(seed) {
   // ══ 9 ══
   head('9 · the import files: the same code as accounting-1 (byte for byte)')
   {
-    const same = ['lib/accounting/files.ts', 'lib/accounting/export.ts', 'lib/accounting/close.ts', 'lib/accounting/model.ts', 'lib/accounting/store.ts', 'lib/accounting/coding.ts', 'lib/accounting/offer.ts', 'components/manage/AccountingDownloads.tsx']
+    // RE-PINNED (reports-sales-1): AccountingDownloads.tsx left this list (it now takes the page's dates; its requests are pinned in section 8)
+    const same = ['lib/accounting/files.ts', 'lib/accounting/export.ts', 'lib/accounting/close.ts', 'lib/accounting/model.ts', 'lib/accounting/store.ts', 'lib/accounting/coding.ts', 'lib/accounting/offer.ts']
     const changed = same.filter(f => read(f) !== git('show', `6774c813:${f}`))
     t('every file that makes or downloads an import file is unchanged since accounting-1 (6774c813)', !changed.length, changed)
     t('the route\'s get_accounting_file branch is unchanged', (() => { const a = read('app/api/manage/route.ts'), b = git('show', '6774c813:app/api/manage/route.ts'); const cut = s => s.slice(s.indexOf("if (action === 'get_accounting_file') {"), s.indexOf('// Settings › Accounting: shown only')); return cut(a) === cut(b) && cut(a).length > 100 })())
@@ -314,10 +316,11 @@ function memDb(seed) {
   head('10 · translations: every new string in en-GB and the 54 used bases (and the regional overrides)')
   {
     const en = JSON.parse(read('docs/reports-layout-1/strings-en.json'))
+    en['manageReports.sections.sales'] = 'Sales'   // RE-PINNED (reports-sales-1): the pill is "Sales" now (was "Sales & profit")
     const get = (o, k) => k.split('.').reduce((x, p) => (x == null ? undefined : x[p]), o)
     const enGB = JSON.parse(read('messages/en-GB.json'))
     t('the brief\'s English, exactly', Object.entries({
-      'manageReports.sections.sales': 'Sales & profit', 'manageReports.sections.forecasts': 'Forecasts', 'manageReports.sections.accounting': 'Accounting',
+      'manageReports.sections.sales': 'Sales', 'manageReports.sections.forecasts': 'Forecasts', 'manageReports.sections.accounting': 'Accounting',
       'manageReports.forecasts.locked': 'Available on Pro and Unlimited', 'manageReports.forecasts.prep': 'Prep', 'manageReports.forecasts.fullList': 'Full list ›',
       'manageReports.forecasts.weekTotal': 'This week: about {low}–{high} orders', 'manageReports.forecasts.weekCsv': '⬇ Prep list for the week',
       'manageReports.forecasts.noForecastYet': 'No forecast yet — we need a few markets here first.', 'manageReports.forecasts.inRange': 'In range', 'manageReports.forecasts.busier': 'Busier', 'manageReports.forecasts.quieter': 'Quieter',
@@ -347,8 +350,8 @@ function memDb(seed) {
     t(`all ${bases.length} used bases carry every new key, placeholders intact, translated`, !probs.length, probs.slice(0, 12))
     // the regional overrides (as accounting-1): voseo for es-AR / es-UY / es-PY, Mexican words for es-MX — only where they differ from es-ES
     const reg = { 'es-AR': ['manageReports.accountingTab.notConnected', /^Conectá /], 'es-UY': ['manageReports.accountingTab.status.paused', /volvé/], 'es-PY': ['manageReports.accountingTab.status.waiting', /terminá \{event\}/], 'es-MX': ['manageReports.forecasts.colDish', /^Platillo$/] }
-    t('regional overrides: es-AR / es-UY / es-PY voseo (Conectá, volvé, terminá), es-MX (Platillo, Ventas y ganancia)', Object.entries(reg).every(([l, [k, re]]) => re.test(String(get(JSON.parse(read(`messages/${l}.json`)), k))))
-      && get(JSON.parse(read('messages/es-MX.json')), 'manageReports.sections.sales') === 'Ventas y ganancia')
+    t('RE-PINNED (reports-sales-1): regional overrides: es-AR / es-UY / es-PY voseo (Conectá, volvé, terminá), es-MX (Platillo; its "Ventas y ganancia" override is gone — "Sales" is es-ES "Ventas")', Object.entries(reg).every(([l, [k, re]]) => re.test(String(get(JSON.parse(read(`messages/${l}.json`)), k))))
+      && get(JSON.parse(read('messages/es-MX.json')), 'manageReports.sections.sales') === undefined)
     t('messages/ns and the catalogue match messages/*.json', (() => { try { return /✓/.test(execFileSync('node', ['scripts/split-messages.cjs', '--check'], { cwd: REPO, encoding: 'utf8' })) } catch { return false } })())
   }
 

@@ -10,7 +10,8 @@
     "autoReplies": "Otomatik yanıtlar",
     "accountDeletion": "Hesap silme",
     "loyalty": "Sadakat",
-    "accounting": "Muhasebe"
+    "accounting": "Muhasebe",
+    "reviews": "Yorumlar"
   },
   "walkthrough": {
     "title": "HatchGrab’de yeni misiniz?",
@@ -393,6 +394,8 @@
       "tips": "Bahşişler"
     },
     "seeSent": "Gönderilenleri görün ›",
-    "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor."
+    "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor.",
+    "needsXeroKeys": "Xero uygulama anahtarları gerekli",
+    "needsIntuitKeys": "Intuit uygulama anahtarları gerekli"
   }
 }

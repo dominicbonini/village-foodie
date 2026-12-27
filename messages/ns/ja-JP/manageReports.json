@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "レポートのページ",
-    "sales": "売上と利益",
+    "sales": "売上",
     "forecasts": "予測",
     "accounting": "会計"
   },
@@ -331,5 +331,19 @@
       "waiting": "待機中 — この日を確定するには{event}を終了してください",
       "sending": "まもなく送信"
     }
+  },
+  "sales": {
+    "followsDates": "以下はすべてこの期間に基づきます",
+    "average": "平均注文額",
+    "whatSold": "売れたもの",
+    "allItems": "すべての品目 ›",
+    "money": "お金",
+    "dlOrders": "⬇ 注文（表計算）",
+    "dlEvents": "⬇ 出店（表計算）",
+    "dlDaily": "⬇ 日次まとめ",
+    "downloadHelp": "Xero、QuickBooks、Sage用のファイルはそのソフトに直接インポートできます。表計算ファイルはExcelまたはNumbersで開けます。FreeAgentの場合：日次まとめを税理士にお渡しください。",
+    "sentTo": "{program}に送信済み",
+    "draftsOn": "下書きオン",
+    "clamped": "この期間の直近{n}日を表示しています。"
   }
 }

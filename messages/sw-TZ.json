@@ -1760,7 +1760,9 @@
     "terms": "Masharti",
     "signOut": "Toka",
     "close": "Funga",
-    "loyalty": "Mpango wa uaminifu"
+    "loyalty": "Mpango wa uaminifu",
+    "devPreview": "Onyesho la dev",
+    "devAccounting": "Muunganisho wa uhasibu"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Bidhaa haipatikani} not_collected {Oda haikuchukuliwa} wrong_or_missing_item {Bidhaa si sahihi au imekosekana} quality_issue {Tatizo la ubora} duplicate_payment {Malipo yamejirudia} customer_cancelled {Mteja ameghairi} other {Nyingine}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Majibu ya kiotomatiki",
       "accountDeletion": "Kufuta akaunti",
       "loyalty": "Mpango wa uaminifu",
-      "accounting": "Uhasibu"
+      "accounting": "Uhasibu",
+      "reviews": "Maoni"
     },
     "walkthrough": {
       "title": "Mgeni kwenye HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Bakshishi"
       },
       "seeSent": "Angalia kilichotumwa ›",
-      "waiting": "{day} inasubiri {event} ifungwe."
+      "waiting": "{day} inasubiri {event} ifungwe.",
+      "needsXeroKeys": "Inahitaji funguo za programu ya Xero",
+      "needsIntuitKeys": "Inahitaji funguo za programu ya Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Kurasa za ripoti",
-      "sales": "Mauzo na faida",
+      "sales": "Mauzo",
       "forecasts": "Utabiri",
       "accounting": "Uhasibu"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii",
         "sending": "Itatumwa hivi karibuni"
       }
+    },
+    "sales": {
+      "followsDates": "Kila kitu hapa chini kinafuata tarehe hizi",
+      "average": "Wastani wa oda",
+      "whatSold": "Kilichouzwa",
+      "allItems": "Bidhaa zote ›",
+      "money": "Pesa",
+      "dlOrders": "⬇ Oda (lahajedwali)",
+      "dlEvents": "⬇ Matukio (lahajedwali)",
+      "dlDaily": "⬇ Muhtasari wa kila siku",
+      "downloadHelp": "Mafaili ya Xero, QuickBooks na Sage huingizwa moja kwa moja kwenye programu hiyo. Lahajedwali hufunguka kwenye Excel au Numbers. FreeAgent: mpe mhasibu wako muhtasari wa kila siku.",
+      "sentTo": "Imetumwa kwa {program}",
+      "draftsOn": "rasimu zimewashwa",
+      "clamped": "Inaonyesha siku {n} za mwisho za tarehe hizi."
     }
   },
   "socialPosts": {

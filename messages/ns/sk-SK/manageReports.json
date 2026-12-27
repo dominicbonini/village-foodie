@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Sekcie štatistík",
-    "sales": "Predaj a zisk",
+    "sales": "Predaj",
     "forecasts": "Prognózy",
     "accounting": "Účtovníctvo"
   },
@@ -331,5 +331,19 @@
       "waiting": "Čaká sa — zatvorte {event} a deň sa dokončí",
       "sending": "Čoskoro sa odošle"
     }
+  },
+  "sales": {
+    "followsDates": "Všetko nižšie sa riadi týmito dátumami",
+    "average": "Priemerná objednávka",
+    "whatSold": "Čo sa predalo",
+    "allItems": "Všetky položky ›",
+    "money": "Peniaze",
+    "dlOrders": "⬇ Objednávky (tabuľka)",
+    "dlEvents": "⬇ Akcie (tabuľka)",
+    "dlDaily": "⬇ Denný súhrn",
+    "downloadHelp": "Súbory pre Xero, QuickBooks a Sage sa importujú priamo do daného programu. Tabuľky otvoríte v Exceli alebo Numbers. FreeAgent: odovzdajte účtovníkovi denný súhrn.",
+    "sentTo": "Odoslané do {program}",
+    "draftsOn": "koncepty zapnuté",
+    "clamped": "Zobrazené posledné dni z týchto dátumov: {n}."
   }
 }

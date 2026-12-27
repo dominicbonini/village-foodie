@@ -498,6 +498,15 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/website-features-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
 }
 
+// ⚠️ RE-PINNED (reports-sales-1, 27 December 2026, docs/reports-sales-1-report.md): Reports › Sales (one filter, totals, What sold, Money,
+// the one accountant card, "Sent to …"), Settings › Reviews, the "Needs the … app keys" buttons and the ? menu's Dev preview — Dominic's
+// exact English from the reports-sales-1 brief. 1 changed and 17 new keys; the list is docs/reports-sales-1/strings-en.json, and
+// scripts/reports-sales-1.cjs holds every key in every used base.
+{
+  const why = 'reports-sales-1: Reports › Sales, Settings › Reviews, dev preview (new or changed keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/reports-sales-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
+
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)
   const F = W.catalogues('F'), A = W.catalogues('A')

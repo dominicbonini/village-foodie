@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Report pages",
-    "sales": "Sales & profit",
+    "sales": "Sales",
     "forecasts": "Forecasts",
     "accounting": "Accounting"
   },
@@ -331,5 +331,19 @@
       "waiting": "Waiting — close {event} to finish this day",
       "sending": "Sending soon"
     }
+  },
+  "sales": {
+    "followsDates": "Everything below follows these dates",
+    "average": "Average order",
+    "whatSold": "What sold",
+    "allItems": "All items ›",
+    "money": "Money",
+    "dlOrders": "⬇ Orders (spreadsheet)",
+    "dlEvents": "⬇ Events (spreadsheet)",
+    "dlDaily": "⬇ Daily summary",
+    "downloadHelp": "Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.",
+    "sentTo": "Sent to {program}",
+    "draftsOn": "drafts on",
+    "clamped": "Showing the last {n} days of these dates."
   }
 }

@@ -1760,7 +1760,9 @@
     "terms": "Termeni",
     "signOut": "Deconectare",
     "close": "Închideți",
-    "loyalty": "Fidelitate"
+    "loyalty": "Fidelitate",
+    "devPreview": "Previzualizare dev",
+    "devAccounting": "Conexiune contabilă"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Produs indisponibil} not_collected {Comandă neridicată} wrong_or_missing_item {Produs greșit sau lipsă} quality_issue {Problemă de calitate} duplicate_payment {Plată duplicată} customer_cancelled {Anulată de client} other {Altul}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Răspunsuri automate",
       "accountDeletion": "Ștergerea contului",
       "loyalty": "Fidelitate",
-      "accounting": "Contabilitate"
+      "accounting": "Contabilitate",
+      "reviews": "Recenzii"
     },
     "walkthrough": {
       "title": "Sunteți nou pe HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Bacșișuri"
       },
       "seeSent": "Vedeți ce s-a trimis ›",
-      "waiting": "{day} așteaptă închiderea evenimentului {event}."
+      "waiting": "{day} așteaptă închiderea evenimentului {event}.",
+      "needsXeroKeys": "Lipsesc cheile aplicației Xero",
+      "needsIntuitKeys": "Lipsesc cheile aplicației Intuit"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Pagini de rapoarte",
-      "sales": "Vânzări și profit",
+      "sales": "Vânzări",
       "forecasts": "Prognoze",
       "accounting": "Contabilitate"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "În așteptare — închideți {event} pentru a încheia această zi",
         "sending": "Se trimite în curând"
       }
+    },
+    "sales": {
+      "followsDates": "Tot ce urmează folosește aceste date",
+      "average": "Comanda medie",
+      "whatSold": "Ce s-a vândut",
+      "allItems": "Toate produsele ›",
+      "money": "Bani",
+      "dlOrders": "⬇ Comenzi (foaie de calcul)",
+      "dlEvents": "⬇ Evenimente (foaie de calcul)",
+      "dlDaily": "⬇ Rezumat zilnic",
+      "downloadHelp": "Fișierele Xero, QuickBooks și Sage se importă direct în programul respectiv. Foile de calcul se deschid în Excel sau Numbers. FreeAgent: dați-i contabilului rezumatul zilnic.",
+      "sentTo": "Trimis către {program}",
+      "draftsOn": "ciorne activate",
+      "clamped": "Se afișează ultimele {n} zile din aceste date."
     }
   },
   "socialPosts": {

@@ -4428,15 +4428,24 @@ export async function POST(req: NextRequest) {
   if (action === 'get_accounting_settings') {
     const { accountingPage } = await import('@/lib/accounting/service')
     try {
-      const page = await accountingPage(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature))
+      const planAllows = truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature)
+      // reports-sales-1: the dev server's preview (lib/accounting/preview.ts) — accounting-1's fixture connection while no keys are set.
+      const pv = await import('@/lib/accounting/preview')
+      const pstate = pv.accountingPreviewState(req)
+      if (pstate) {
+        const { loadChargeRules } = await import('@/lib/order-charge-rules')
+        const taxWord = (await loadChargeRules(truck as never)).taxLabel || 'VAT'
+        return NextResponse.json(pv.previewAccountingPage(pstate, planAllows, taxWord, pv.providersNeedingKeys(req)))
+      }
+      const page = await accountingPage(supabase, truck as never, planAllows)
       // reports-layout-1: "{day} is waiting for {event} to be closed." — the oldest day an event left open holds back (connected trucks).
       if (page.available && page.connection) {
         const { waitingDay } = await import('@/lib/accounting/history')
         const { truckBooks } = await import('@/lib/accounting/export')
         const b = await truckBooks(truck as never)
-        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone) })
+        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone), needsKeys: pv.providersNeedingKeys(req) })
       }
-      return NextResponse.json(page)
+      return NextResponse.json(page.available ? { ...page, needsKeys: pv.providersNeedingKeys(req) } : page)
     } catch (e) {
       console.error('[accounting] settings read failed:', e instanceof Error ? e.message : e)
       return refuse('settings_save_failed', 500)
@@ -4444,6 +4453,18 @@ export async function POST(req: NextRequest) {
   }
   if (action === 'update_accounting_settings' || action === 'accounting_create_accounts' || action === 'accounting_send_now' || action === 'accounting_disconnect') {
     const { configuredProviders } = await import('@/lib/accounting/config')
+    // reports-sales-1: the dev server's preview answers "done" and writes nothing (no row, no program reached). Its Disconnect switches the
+    // preview to its not-connected state for this browser (the ? menu's Dev preview switch puts it back).
+    const pv = await import('@/lib/accounting/preview')
+    if (pv.accountingPreviewOn(req)) {
+      if (action === 'accounting_disconnect') {
+        const res = NextResponse.json({ ok: true })
+        res.cookies.set(pv.ACCOUNTING_PREVIEW_COOKIE, 'disconnected', { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+        return res
+      }
+      return NextResponse.json(action === 'accounting_send_now' ? { ok: true, result: { sent: [], drafted: [] } }
+        : action === 'accounting_create_accounts' ? { ok: true, created: [] } : { ok: true })
+    }
     if (!configuredProviders().length) return refuse('unknown_action', 400)
     // Disconnect is always allowed (a truck that left Pro can still remove its tokens); the rest need the plan.
     if (action !== 'accounting_disconnect') { const refused = await gateFeature('accounting_connection' as Feature); if (refused) return refused }
@@ -4480,7 +4501,9 @@ export async function POST(req: NextRequest) {
   if (action === 'get_accounting_history') {
     const { accountingHistory } = await import('@/lib/accounting/history')
     try {
-      const r = await accountingHistory(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature), body.from, body.to)
+      const { accountingPreviewState, PREVIEW_HISTORY_CONN } = await import('@/lib/accounting/preview')   // reports-sales-1: dev preview
+      const r = await accountingHistory(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature), body.from, body.to,
+        undefined, (s => s ? { conn: s === 'connected' ? PREVIEW_HISTORY_CONN : null } : undefined)(accountingPreviewState(req)))
       return NextResponse.json(r, { status: r.ok ? 200 : 400 })
     } catch (e) {
       console.error('[accounting] history failed:', e instanceof Error ? e.message : e)

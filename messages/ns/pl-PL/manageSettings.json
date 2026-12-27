@@ -10,7 +10,8 @@
     "autoReplies": "Automatyczne odpowiedzi",
     "accountDeletion": "Usuwanie konta",
     "loyalty": "Program lojalnościowy",
-    "accounting": "Księgowość"
+    "accounting": "Księgowość",
+    "reviews": "Opinie"
   },
   "walkthrough": {
     "title": "Pierwszy raz w HatchGrab?",
@@ -393,6 +394,8 @@
       "tips": "Napiwki"
     },
     "seeSent": "Zobacz, co zostało wysłane ›",
-    "waiting": "{day}: czeka na zamknięcie wydarzenia {event}."
+    "waiting": "{day}: czeka na zamknięcie wydarzenia {event}.",
+    "needsXeroKeys": "Brak kluczy aplikacji Xero",
+    "needsIntuitKeys": "Brak kluczy aplikacji Intuit"
   }
 }

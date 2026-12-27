@@ -1760,7 +1760,9 @@
     "terms": "Villkor",
     "signOut": "Logga ut",
     "close": "Stäng",
-    "loyalty": "Lojalitet"
+    "loyalty": "Lojalitet",
+    "devPreview": "Dev-förhandsvisning",
+    "devAccounting": "Bokföringskoppling"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Varan finns inte} not_collected {Beställningen hämtades inte} wrong_or_missing_item {Fel eller saknad vara} quality_issue {Kvalitetsproblem} duplicate_payment {Dubbel betalning} customer_cancelled {Kunden avbokade} other {Annat}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "Automatiska svar",
       "accountDeletion": "Radera konto",
       "loyalty": "Lojalitet",
-      "accounting": "Bokföring"
+      "accounting": "Bokföring",
+      "reviews": "Recensioner"
     },
     "walkthrough": {
       "title": "Ny på HatchGrab?",
@@ -4561,7 +4564,9 @@
         "tips": "Dricks"
       },
       "seeSent": "Se vad som har skickats ›",
-      "waiting": "{day} väntar på att {event} stängs."
+      "waiting": "{day} väntar på att {event} stängs.",
+      "needsXeroKeys": "Saknar Xero-appens nycklar",
+      "needsIntuitKeys": "Saknar Intuit-appens nycklar"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "Rapportsidor",
-      "sales": "Försäljning och vinst",
+      "sales": "Försäljning",
       "forecasts": "Prognoser",
       "accounting": "Bokföring"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "Väntar — stäng {event} för att slutföra dagen",
         "sending": "Skickas snart"
       }
+    },
+    "sales": {
+      "followsDates": "Allt nedan följer dessa datum",
+      "average": "Genomsnittlig beställning",
+      "whatSold": "Vad som sålde",
+      "allItems": "Alla artiklar ›",
+      "money": "Pengar",
+      "dlOrders": "⬇ Beställningar (kalkylblad)",
+      "dlEvents": "⬇ Evenemang (kalkylblad)",
+      "dlDaily": "⬇ Daglig sammanställning",
+      "downloadHelp": "Filerna för Xero, QuickBooks och Sage importeras direkt i programmet. Kalkylbladen öppnas i Excel eller Numbers. FreeAgent: ge din redovisningskonsult den dagliga sammanställningen.",
+      "sentTo": "Skickat till {program}",
+      "draftsOn": "utkast på",
+      "clamped": "Visar de senaste {n} dagarna av dessa datum."
     }
   },
   "socialPosts": {

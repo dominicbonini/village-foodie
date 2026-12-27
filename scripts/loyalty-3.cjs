@@ -481,7 +481,8 @@ const TRUCK_ROW = { id: TRUCK, name: 'Forno Test', plan: 'pro', country: 'GB', t
   // ══ 10 ══
   head('10 · from the reports-layout-1 review')
   {
-    const set = read('components/manage/AccountingSettings.tsx'), rep = read('components/manage/reports/ReportsAccounting.tsx')
+    // RE-PINNED (reports-sales-1): Reports › Accounting became "Sent to …" in Reports › Sales (ReportsAccounting.tsx → ReportsSent.tsx)
+    const set = read('components/manage/AccountingSettings.tsx'), rep = read('components/manage/reports/ReportsSent.tsx')
     t('b · "Send now" is gone from Settings › Accounting; "See what\'s been sent ›" stays; Reports › Accounting keeps Send now', !/data-accounting-send-now|accounting_send_now|accounting\.sendNow'/.test(set) && /data-accounting-see-sent/.test(set) && /data-accounting-tab-send/.test(rep))
     const hist = read('lib/accounting/history.ts')
     t('c · "Sending soon": complete, not sent, connected (active, on or after its start); blank with no connection', /'sending'/.test(hist) && /goesNext = !!c && c\.status === 'active' && day >= c\.start_day/.test(hist) && /sending: 'accountingTab\.status\.sending'/.test(rep) && L.translatorFor('en-GB', 'manageReports')('accountingTab.status.sending') === 'Sending soon')

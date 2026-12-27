@@ -1760,7 +1760,9 @@
     "terms": "የአገልግሎት ውሎች",
     "signOut": "ይውጡ",
     "close": "ይዝጉ",
-    "loyalty": "ታማኝነት"
+    "loyalty": "ታማኝነት",
+    "devPreview": "የገንቢ ቅድመ እይታ",
+    "devAccounting": "የሂሳብ ግንኙነት"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {ንጥሉ አይገኝም} not_collected {ትዕዛዙ አልተወሰደም} wrong_or_missing_item {የተሳሳተ ወይም የጎደለ ንጥል} quality_issue {የጥራት ችግር} duplicate_payment {የተደገመ ክፍያ} customer_cancelled {ደንበኛው ሰርዟል} other {ሌላ}}",
@@ -4178,7 +4180,8 @@
       "autoReplies": "ራስ-ሰር ምላሽ",
       "accountDeletion": "አካውንት መሰረዝ",
       "loyalty": "ታማኝነት",
-      "accounting": "ሂሳብ አያያዝ"
+      "accounting": "ሂሳብ አያያዝ",
+      "reviews": "ግምገማዎች"
     },
     "walkthrough": {
       "title": "HatchGrab ለእርስዎ አዲስ ነው?",
@@ -4561,7 +4564,9 @@
         "tips": "ጉርሻዎች"
       },
       "seeSent": "የተላከውን ይመልከቱ ›",
-      "waiting": "{day} ዝግጅቱ {event} እስኪዘጋ እየጠበቀ ነው።"
+      "waiting": "{day} ዝግጅቱ {event} እስኪዘጋ እየጠበቀ ነው።",
+      "needsXeroKeys": "የXero መተግበሪያ ቁልፎች ያስፈልጋሉ",
+      "needsIntuitKeys": "የIntuit መተግበሪያ ቁልፎች ያስፈልጋሉ"
     }
   },
   "manageReports": {
@@ -4839,7 +4844,7 @@
     },
     "sections": {
       "label": "የሪፖርት ገጾች",
-      "sales": "ሽያጭ እና ትርፍ",
+      "sales": "ሽያጭ",
       "forecasts": "ትንበያዎች",
       "accounting": "ሂሳብ አያያዝ"
     },
@@ -4897,6 +4902,20 @@
         "waiting": "በመጠባበቅ ላይ — ይህን ቀን ለመጨረስ {event} የሚለውን ዝግጅት ይዝጉ",
         "sending": "በቅርቡ ይላካል"
       }
+    },
+    "sales": {
+      "followsDates": "ከታች ያለው ሁሉ በእነዚህ ቀኖች ነው",
+      "average": "አማካይ ትዕዛዝ",
+      "whatSold": "የተሸጠው",
+      "allItems": "ሁሉም ዕቃዎች ›",
+      "money": "ገንዘብ",
+      "dlOrders": "⬇ ትዕዛዞች (የተመን ሉህ)",
+      "dlEvents": "⬇ ዝግጅቶች (የተመን ሉህ)",
+      "dlDaily": "⬇ ዕለታዊ ማጠቃለያ",
+      "downloadHelp": "የXero፣ የQuickBooks እና የSage ፋይሎች በቀጥታ ወደዚያ ፕሮግራም ይገባሉ። የተመን ሉሆቹ በExcel ወይም በNumbers ይከፈታሉ። FreeAgent፦ ዕለታዊ ማጠቃለያውን ለሂሳብ ባለሙያዎ ይስጡ።",
+      "sentTo": "ወደ {program} ተልኳል",
+      "draftsOn": "ረቂቆች በርተዋል",
+      "clamped": "የእነዚህ ቀኖች የመጨረሻ {n} ቀናት እየታዩ ነው።"
     }
   },
   "socialPosts": {

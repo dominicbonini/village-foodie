@@ -273,7 +273,7 @@
   },
   "sections": {
     "label": "Kimutatásoldalak",
-    "sales": "Értékesítés és nyereség",
+    "sales": "Értékesítés",
     "forecasts": "Előrejelzések",
     "accounting": "Könyvelés"
   },
@@ -331,5 +331,19 @@
       "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson",
       "sending": "Hamarosan küldjük"
     }
+  },
+  "sales": {
+    "followsDates": "Minden lent ezeket a dátumokat követi",
+    "average": "Átlagos rendelés",
+    "whatSold": "Mi fogyott",
+    "allItems": "Összes tétel ›",
+    "money": "Pénz",
+    "dlOrders": "⬇ Rendelések (táblázat)",
+    "dlEvents": "⬇ Események (táblázat)",
+    "dlDaily": "⬇ Napi összesítő",
+    "downloadHelp": "A Xero-, QuickBooks- és Sage-fájlok közvetlenül az adott programba importálhatók. A táblázatok Excelben vagy Numbersben nyílnak meg. FreeAgent: adja át a könyvelőjének a napi összesítőt.",
+    "sentTo": "Elküldve ide: {program}",
+    "draftsOn": "piszkozatok bekapcsolva",
+    "clamped": "E dátumok utolsó {n} napja látható."
   }
 }
