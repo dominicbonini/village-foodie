@@ -16,6 +16,13 @@
 //                so two overlapping runs cannot both send. A send Brevo REFUSES is un-marked so the next hour retries; a
 //                send whose outcome is unknown (a network error) stays marked — never risk a second copy;
 //   • counted  — demo_events 'followup_sent' (Admin › Demos).
+//   • demo-emails-dedupe-1 (27 December 2026, docs/demo-emails-dedupe-1-report.md) — ONCE PER PERSON, NEVER AFTER SIGN-UP:
+//       – not to an address that belongs to an account (operators.email, any case — lib/demo-email-once.ts hasAccountFor), whether or not
+//         the sign-up claimed this demo (a sign-up from elsewhere, or an existing account, used to get it);
+//       – not to an address another demo already sent it to (any demo, followup_sent_at set) — checked before the claim, and AGAIN after
+//         it: of two demos of one address claimed at once (two overlapping sweeps), the earlier claim (then the lower truck id) keeps
+//         it and the other gives its claim back, so the address gets one;
+//       – `sentEmails` tells the day-11 reminder which addresses had this email in this sweep (one email per person per sweep).
 // 🔴 NO TOKEN, NO LINK. The email carries no link at all: it asks the visitor to reply.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
@@ -25,6 +32,7 @@ import { localeForTruck } from '@/lib/i18n/server-locale'
 import { translatorFor } from '@/lib/i18n/translator'
 import type { AppLocale } from '@/lib/i18n/locales'
 import { HATCHGRAB_HELLO } from '@/lib/email-config'
+import { hasAccountFor, normaliseDemoEmail } from '@/lib/demo-email-once'
 import '@/lib/i18n/catalog/demoFollowup'
 
 export const FOLLOWUP_AFTER_MINS = 60
@@ -109,14 +117,16 @@ export function brevoFollowupSender(apiKey: string): FollowupSend {
 export interface FollowupRun { due: number; sent: number; held: number; skipped: number; failed: number
   /** demo-email (23 December 2026): the demos sent the follow-up in this run — the day-11 reminder (lib/demo-expiry-reminder.ts) waits a
    *  sweep for them, so one demo never gets two emails in the same hour. */
-  sentIds?: string[] }
+  sentIds?: string[]
+  /** demo-emails-dedupe-1: the addresses (lowercase) sent the follow-up in this run — the reminder skips them this sweep. */
+  sentEmails?: string[] }
 
 /**
  * Sends every follow-up that is due now. Never throws for one demo: each is decided on its own. `send` is the Brevo sender
  * in production and a recorder in the harness; with no sender at all nothing is claimed and nothing is sent.
  */
 export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send: FollowupSend | null): Promise<FollowupRun> {
-  const run: FollowupRun = { due: 0, sent: 0, held: 0, skipped: 0, failed: 0, sentIds: [] }
+  const run: FollowupRun = { due: 0, sent: 0, held: 0, skipped: 0, failed: 0, sentIds: [], sentEmails: [] }
   if (!send) return run
   const latest = new Date(now.getTime() - FOLLOWUP_AFTER_MINS * 60_000).toISOString()
   const earliest = new Date(now.getTime() - FOLLOWUP_MAX_AGE_HOURS * 3_600_000).toISOString()
@@ -142,11 +152,24 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
       const tz = await truckTimeZone(truck as { country?: string | null; timezone?: string | null })
       if (!inSendWindow(now, tz)) { run.held++; continue }
 
+      // demo-emails-dedupe-1: never after sign-up (an account with this address), never twice to one person (another demo sent it).
+      const account = await hasAccountFor(supabase, to)
+      if (account === null) { run.held++; continue }   // could not tell — try again next hour rather than guess
+      if (account) { run.skipped++; continue }
+      if (await followupSentToAddress(supabase, to, truckId)) { run.skipped++; continue }
+
       // ONCE: claim the send first. A second overlapping run finds the column set and claims nothing.
       const stamp = now.toISOString()
       const { data: claimed } = await supabase.from('demo_sessions').update({ followup_sent_at: stamp })
         .eq('truck_id', truckId).is('followup_sent_at', null).is('claimed_by_operator_id', null).select('truck_id')
       if (!claimed || (claimed as unknown[]).length === 0) { run.skipped++; continue }
+      // …and once per PERSON: another demo of this address claimed at the same moment? The earlier claim (then the lower id) keeps it.
+      const standDown = await followupSentToAddress(supabase, to, truckId, { stamp, truckId }).catch(() => null)
+      if (standDown !== false) {   // true: another demo has it · null: could not check — give the claim back either way (null retries next hour)
+        await supabase.from('demo_sessions').update({ followup_sent_at: null }).eq('truck_id', truckId).eq('followup_sent_at', stamp)
+        if (standDown) run.skipped++; else run.held++
+        continue
+      }
 
       const locale = await localeForTruck(truck as { country?: string | null })
       const msg = renderFollowup(followupWords(locale), { rtl: isRtlLocale(locale) })
@@ -154,6 +177,7 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
       if (outcome === 'sent') {
         run.sent++
         run.sentIds?.push(truckId)
+        run.sentEmails?.push(normaliseDemoEmail(to))
         await recordDemoEvent(supabase, { demoId: truckId, event: 'followup_sent', source: 'landing' })
       } else {
         run.failed++
@@ -168,4 +192,21 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
     }
   }
   return run
+}
+
+/**
+ * demo-emails-dedupe-1: has ANOTHER demo of this address had the follow-up? Without `mine`: any other demo with followup_sent_at set.
+ * With `mine` (just after claiming): only one that wins over this claim — claimed earlier, or at the same instant with a lower truck id
+ * — so of two simultaneous claims exactly one stands down.
+ */
+export async function followupSentToAddress(
+  supabase: SupabaseClient, email: string, exceptTruckId: string, mine?: { stamp: string; truckId: string },
+): Promise<boolean> {
+  const { data, error } = await supabase.from('demo_sessions').select('truck_id, followup_sent_at')
+    .eq('visitor_email', normaliseDemoEmail(email)).not('followup_sent_at', 'is', null).neq('truck_id', exceptTruckId).limit(20)
+  if (error) throw new Error(`follow-up address check failed: ${error.message}`)
+  const rows = (data ?? []) as { truck_id: string; followup_sent_at: string }[]
+  if (!mine) return rows.length > 0
+  const t = (iso: string) => new Date(iso).getTime()
+  return rows.some(r => t(r.followup_sent_at) < t(mine.stamp) || (t(r.followup_sent_at) === t(mine.stamp) && String(r.truck_id) < mine.truckId))
 }

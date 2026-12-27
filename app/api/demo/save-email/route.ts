@@ -8,7 +8,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
-import { saveDemoEmail, markReturnEmailSent, recordDemoVisitorEmail } from '@/lib/demo-session'
+import { saveDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
+import { claimDemoLinkEmail, releaseDemoLinkEmail } from '@/lib/demo-email-once'   // demo-emails-dedupe-1: one link email per demo and address
 import { recordDemoEvent } from '@/lib/demo-events'   // demo-email: where a pop-up email came from
 import { isAdminRequest } from '@/lib/demo-guard'
 import { HATCHGRAB_SENDER } from '@/lib/email-config'
@@ -80,9 +81,16 @@ export async function POST(req: NextRequest) {
   }
   const locale = await localeForTruck(truck)
 
+  // 🔴 demo-emails-dedupe-1 (27 December 2026): ONE DEMO-LINK EMAIL PER DEMO AND ADDRESS (lib/demo-email-once.ts). Claimed FIRST — before
+  // the save below writes the address — so a capture that comes second (the ready screen after the building screen, "Email me the link"
+  // after either, or two requests at once) finds the claim and sends nothing. The save, the 14 days, the visitor email and the count
+  // still happen every time. Only with a sender configured: with no key nothing is claimed, so nothing is used up.
+  const claim = process.env.BREVO_API_KEY ? await claimDemoLinkEmail(supabase, truck.id as string, email) : null
+
   const saved = await saveDemoEmail(supabase, truck.id as string, email)
   if (!saved.ok || !saved.expiresAt) {
     // Honest failure — the visitor asked us to keep something and we couldn't. Do not pretend otherwise.
+    if (claim) await releaseDemoLinkEmail(supabase, truck.id as string, claim)   // nothing was sent: give the claim back
     return NextResponse.json(onboardingErrorBody(locale, 'demo_save_failed'), { status: 500 })
   }
   // demo-email-fixes (23 December 2026, open items 126–127): EVERY save is ALSO the demo's visitor email (visitor_email +
@@ -115,10 +123,20 @@ export async function POST(req: NextRequest) {
   // emails-i18n-1: the email is built by lib/account-emails.ts demoSaveEmail (the same HTML, in the demo's language and direction).
   const mail = demoSaveEmail({ locale, returnUrl, deletionDate, daysLeft })
 
+  // demo-emails-dedupe-1: this demo already sent its link to this address — nothing is sent again. The answer is still a success
+  // (`alreadySent`): the visitor has the link in their inbox, and every screen treats it as saved.
+  if (claim && !claim.claimed && claim.reason === 'already-sent') {
+    return NextResponse.json({ ok: true, emailSent: false, alreadySent: true, expiresAt: saved.expiresAt, deletionDate })
+  }
+  if (claim && !claim.claimed) {
+    console.warn(`[demo/save-email] link email not claimed for ${truck.id} (${claim.reason}${claim.detail ? `: ${claim.detail}` : ''}) — not sent`)
+    return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate, warning: t('notSent') })
+  }
+
   const apiKey = process.env.BREVO_API_KEY
   if (apiKey) {
     try {
-      await fetch('https://api.brevo.com/v3/smtp/email', {
+      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: { 'accept': 'application/json', 'api-key': apiKey, 'content-type': 'application/json' },
         body: JSON.stringify({
@@ -129,7 +147,13 @@ export async function POST(req: NextRequest) {
           htmlContent: mail.html,
         }),
       })
-      await markReturnEmailSent(supabase, truck.id as string)
+      // demo-emails-dedupe-1: the claim already stamped email_sent_at. A refusal (4xx) certainly sent nothing: give the claim back and
+      // say so, as for a failed send. A 5xx may have gone — keep the claim (never risk a second copy).
+      if (!res.ok && res.status < 500) {
+        if (claim) await releaseDemoLinkEmail(supabase, truck.id as string, claim)
+        console.error(`[demo/save-email] return-link email refused: Brevo ${res.status}`)
+        return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate, warning: t('notSent') })
+      }
     } catch (err) {
       // The email is saved and the demo IS extended, so this is not a total failure — but the visitor was
       // promised a link. Tell them the truth rather than a bare success.

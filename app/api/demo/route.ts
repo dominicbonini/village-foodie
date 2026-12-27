@@ -38,6 +38,7 @@ import { saveDemoMenuFiles } from '@/lib/demo-menu-files'
 import { recordDemoEvent } from '@/lib/demo-events'
 import { isAdminRequest } from '@/lib/demo-guard'   // demo-kitchen-2: an admin's own steps are not counted
 import { sendDemoLinkEmail } from '@/lib/demo-link-email'
+import { claimDemoLinkEmail, releaseDemoLinkEmail, linkSendCertainlyFailed } from '@/lib/demo-email-once'   // demo-emails-dedupe-1
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { truckTimeSettings } from '@/lib/truck-time'
 import { readMenuPages, menuPagesRefusal } from '@/lib/menu-pages-server'   // menu-import-pages-1: up to 3 pages
@@ -261,8 +262,14 @@ async function emailDemoLink(req: NextRequest, truckId: string, slug: string, to
     const locale = truck ? await localeForTruck(truck) : DEFAULT_LOCALE
     const time = truck ? await truckTimeSettings(truck).catch(() => null) : null
     const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || new URL(req.url).origin
+    // demo-emails-dedupe-1: the same once-per-(demo, address) claim as every other capture (lib/demo-email-once.ts).
+    const claim = process.env.BREVO_API_KEY ? await claimDemoLinkEmail(supabase, truckId, to) : null
+    if (claim && !claim.claimed) { console.warn(`[demo] link email for ${truckId} not sent: ${claim.reason}`); return false }
     const r = await sendDemoLinkEmail({ to, slug, expiresAt: (session?.expires_at as string | null) ?? null, locale, time, base })
-    if (!r.sent) console.warn(`[demo] link email not sent for ${truckId}: ${r.reason}`)
+    if (!r.sent) {
+      console.warn(`[demo] link email not sent for ${truckId}: ${r.reason}`)
+      if (claim && linkSendCertainlyFailed(r)) await releaseDemoLinkEmail(supabase, truckId, claim)
+    }
     return r.sent
   } catch (err) {
     console.warn(`[demo] link email failed for ${truckId}:`, err)

@@ -229,6 +229,7 @@ async function run(): Promise<NextResponse> {
     reminders = await sendDueExpiryReminders(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null, {
       base: process.env.NEXT_PUBLIC_HATCHGRAB_URL || HATCHGRAB_ORIGIN,
       skipIds: new Set(followups?.sentIds ?? []),
+      skipEmails: new Set(followups?.sentEmails ?? []),   // demo-emails-dedupe-1: one email per person per sweep, across their demos
     })
   } catch (err) {
     console.error('[demo-cleanup] expiry reminders failed:', err instanceof Error ? err.message : err)

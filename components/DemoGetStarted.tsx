@@ -444,7 +444,8 @@ export function DemoGetStarted({ token, slug, eventSlug = null, label, className
         localStorage.setItem(storeKey, until)
         localStorage.setItem(emailKey, email.trim())
       } catch { /* private mode */ }
-      if (data.emailSent === false) {
+      // demo-emails-dedupe-1: `alreadySent` — this demo's link already went to this address, so nothing was sent again; not an error.
+      if (data.emailSent === false && !data.alreadySent) {
         setError(data.warning ?? { code: 'savedNoEmail' })
       }
       return until

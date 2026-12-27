@@ -141,8 +141,11 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
     globalThis.fetch = realFetch; delete process.env.BREVO_API_KEY
   }
   const wr2 = read('app/api/demo/walkthrough/route.ts')
+  // ⚠️ RE-PINNED (demo-emails-dedupe-1, 27 Dec 2026 — docs/demo-emails-dedupe-1-report.md §3.1). Was: `if (!saved.ok) return refuse(500,
+  // 'save_failed')` straight after saveDemoEmail. The once-per-(demo, address) claim now runs BEFORE the save, and a failed save gives it
+  // back first; the save, the 14 days and the order are unchanged. The email counts themselves are scripts/demo-emails-dedupe-1.cjs's.
   t('"Email me the link" (end of the demo) also keeps it 14 days (saveDemoEmail), then the visitor email, email_given and its ONE link email, stating the new date',
-    /const saved = await saveDemoEmail\(supabase, truck\.id, email\)\s*if \(!saved\.ok\) return refuse\(500, 'save_failed'\)\s*const stored = await recordDemoVisitorEmail/.test(wr2)
+    /const claim = process\.env\.BREVO_API_KEY \? await claimDemoLinkEmail\(supabase, truck\.id, email\) : null\s*const saved = await saveDemoEmail\(supabase, truck\.id, email\)\s*if \(!saved\.ok\) \{ if \(claim\) await releaseDemoLinkEmail\(supabase, truck\.id, claim\); return refuse\(500, 'save_failed'\) \}\s*const stored = await recordDemoVisitorEmail/.test(wr2)
     && /expiresAt: saved\.expiresAt \?\? /.test(wr2) && !/api\/demo\/save-email/.test(wr2))
   t('the save emails are unchanged (demoSaveEmail, demoLinkEmail, demoFollowup words untouched)', JSON.stringify(en.demoSaveEmail) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoSaveEmail)
     && JSON.stringify(en.demoFollowup) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoFollowup))

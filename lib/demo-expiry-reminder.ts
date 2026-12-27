@@ -16,6 +16,12 @@
 //                cannot both send. A send Brevo REFUSES is un-marked so the next hour retries; an unknown outcome stays marked;
 //   • from     — "Dominic from HatchGrab", reply-to hello@hatchgrab.com (the founder email's sender), in the demo's language;
 //   • counted  — demo_events 'expiry_reminder_sent' (Admin › Demos).
+//   • demo-emails-dedupe-1 (27 December 2026, docs/demo-emails-dedupe-1-report.md) — NEVER AFTER SIGN-UP, ONE AT A TIME PER PERSON:
+//       – not to an address that belongs to an account (lib/demo-email-once.ts hasAccountFor) — whether or not the sign-up claimed this demo;
+//       – not to an address the founder email went to in THIS sweep (skipEmails — two demos of one person, one email per sweep);
+//       – not to an address another of its demos was reminded about in the last REMINDER_BEFORE_HOURS (two demos built the same day
+//         would otherwise remind the same person twice for the same moment) — checked before the claim and again after it, the
+//         earlier claim (then the lower truck id) keeping it.
 // {date} = the deletion date in the demo country's long date format on the demo's clock, as /api/demo/save-email states it.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
@@ -30,6 +36,7 @@ import { withEmailDirection } from '@/lib/email-layout'
 import { HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'
 import { demoWalkthroughUrl } from '@/lib/demo-link-email'
+import { hasAccountFor, normaliseDemoEmail } from '@/lib/demo-email-once'
 import '@/lib/i18n/catalog/demoExpiryReminder'
 
 export const REMINDER_BEFORE_HOURS = 72
@@ -81,6 +88,8 @@ export interface ReminderRun { due: number; sent: number; held: number; skipped:
 export async function sendDueExpiryReminders(
   supabase: SupabaseClient, now: Date, send: FollowupSend | null, opts: {
     base: string; skipIds?: ReadonlySet<string>
+    /** demo-emails-dedupe-1: addresses (lowercase) sent the founder email in this same sweep — their reminder waits for the next run. */
+    skipEmails?: ReadonlySet<string>
     /** Checks only: limit the run to these demos (scripts/_demo-email-live.cjs runs it on ONE test demo of the live database, so no real
      *  visitor's demo is ever claimed by a check). The sweep never passes it. */
     only?: readonly string[]
@@ -104,6 +113,7 @@ export async function sendDueExpiryReminders(
     const to = (row.visitor_email ?? '').trim()
     if (!isDemoIdentifier(truckId) || !to) { run.skipped++; continue }
     if (opts.skipIds?.has(truckId)) { run.held++; continue }   // the founder email went this sweep — next run
+    if (opts.skipEmails?.has(normaliseDemoEmail(to))) { run.held++; continue }   // demo-emails-dedupe-1: …to this person, for another demo
     try {
       const { data: truck } = await supabase.from('trucks').select('id, slug, country, timezone').eq('id', truckId).maybeSingle()
       if (!truck || !truck.slug) { run.skipped++; continue }
@@ -111,12 +121,23 @@ export async function sendDueExpiryReminders(
       if (!count) { run.skipped++; continue }
       const time = timeSettingsOr(await truckTimeSettings(truck as { country?: string | null; timezone?: string | null }).catch(() => null), 'demo expiry reminder')
       if (!inSendWindow(now, time.timeZone)) { run.held++; continue }
+      // demo-emails-dedupe-1: never after sign-up; one reminder at a time per person.
+      const account = await hasAccountFor(supabase, to)
+      if (account === null) { run.held++; continue }
+      if (account) { run.skipped++; continue }
+      if (await reminderSentToAddress(supabase, to, truckId, now)) { run.skipped++; continue }
 
       // ONCE: claim the send first. A second overlapping run finds the column set and claims nothing.
       const stamp = now.toISOString()
       const { data: claimed } = await supabase.from('demo_sessions').update({ expiry_reminder_sent_at: stamp })
         .eq('truck_id', truckId).is('expiry_reminder_sent_at', null).is('claimed_by_operator_id', null).select('truck_id')
       if (!claimed || (claimed as unknown[]).length === 0) { run.skipped++; continue }
+      const standDown = await reminderSentToAddress(supabase, to, truckId, now, { stamp, truckId }).catch(() => null)
+      if (standDown !== false) {
+        await supabase.from('demo_sessions').update({ expiry_reminder_sent_at: null }).eq('truck_id', truckId).eq('expiry_reminder_sent_at', stamp)
+        if (standDown) run.skipped++; else run.held++
+        continue
+      }
 
       const locale = await localeForTruck(truck as { country?: string | null })
       const date = formatLongDate(localDateOfInstant(row.expires_at, time.timeZone), time)
@@ -138,4 +159,21 @@ export async function sendDueExpiryReminders(
     }
   }
   return run
+}
+
+/**
+ * demo-emails-dedupe-1: was ANOTHER demo of this address reminded in the last REMINDER_BEFORE_HOURS? With `mine` (just after claiming):
+ * only one that wins over this claim — earlier, or at the same instant with a lower truck id.
+ */
+export async function reminderSentToAddress(
+  supabase: SupabaseClient, email: string, exceptTruckId: string, now: Date, mine?: { stamp: string; truckId: string },
+): Promise<boolean> {
+  const since = new Date(now.getTime() - REMINDER_BEFORE_HOURS * 3_600_000).toISOString()
+  const { data, error } = await supabase.from('demo_sessions').select('truck_id, expiry_reminder_sent_at')
+    .eq('visitor_email', normaliseDemoEmail(email)).gte('expiry_reminder_sent_at', since).neq('truck_id', exceptTruckId).limit(20)
+  if (error) throw new Error(`reminder address check failed: ${error.message}`)
+  const rows = (data ?? []) as { truck_id: string; expiry_reminder_sent_at: string }[]
+  if (!mine) return rows.length > 0
+  const t = (iso: string) => new Date(iso).getTime()
+  return rows.some(r => t(r.expiry_reminder_sent_at) < t(mine.stamp) || (t(r.expiry_reminder_sent_at) === t(mine.stamp) && String(r.truck_id) < mine.truckId))
 }

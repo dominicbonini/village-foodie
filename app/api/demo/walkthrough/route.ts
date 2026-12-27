@@ -32,6 +32,7 @@ import { displayTruckName } from '@/lib/demo'
 import { createHash } from 'node:crypto'
 import { isDemoEmail, recordDemoVisitorEmail, saveDemoEmail } from '@/lib/demo-session'
 import { sendDemoLinkEmail } from '@/lib/demo-link-email'
+import { claimDemoLinkEmail, releaseDemoLinkEmail, linkSendCertainlyFailed } from '@/lib/demo-email-once'   // demo-emails-dedupe-1
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { demoLinkEmailRatelimit, demoLinkDemoRatelimit } from '@/lib/ratelimit'
 import { makeCompanionOrder, realCompanionDeps } from '@/lib/demo-companion'
@@ -203,16 +204,28 @@ export async function POST(req: NextRequest) {
     }
     const { data: session } = await supabase.from('demo_sessions').select('expires_at').eq('truck_id', truck.id).maybeSingle()
     if (!session) return refuse(410, 'demo_gone')
+    // 🔴 demo-emails-dedupe-1 (27 December 2026): ONE DEMO-LINK EMAIL PER DEMO AND ADDRESS (lib/demo-email-once.ts), claimed before the
+    // save writes the address. An address the pop-up (or an earlier "Email me the link") already sent this demo's link to gets nothing
+    // more; the save, the 14 days and the count still happen. With no sender key nothing is claimed.
+    const claim = process.env.BREVO_API_KEY ? await claimDemoLinkEmail(supabase, truck.id, email) : null
     const saved = await saveDemoEmail(supabase, truck.id, email)
-    if (!saved.ok) return refuse(500, 'save_failed')
+    if (!saved.ok) { if (claim) await releaseDemoLinkEmail(supabase, truck.id, claim); return refuse(500, 'save_failed') }
     const stored = await recordDemoVisitorEmail(supabase, truck.id, email, false)
-    if (!stored) return refuse(500, 'save_failed')
+    if (!stored) { if (claim) await releaseDemoLinkEmail(supabase, truck.id, claim); return refuse(500, 'save_failed') }
     await recordDemoEvent(supabase, { demoId: truck.id, event: 'email_given', byAdmin })
     const locale = await localeForTruck(truck)
     const time = await truckTimeSettings(truck).catch(() => null)
     const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || new URL(req.url).origin
+    // Already sent to this address for this demo: a success with nothing sent (the screen shows its "sent" line — the link is in their inbox).
+    if (claim && !claim.claimed) {
+      if (claim.reason !== 'already-sent') console.warn(`[demo/walkthrough] link email not claimed for ${truck.id}: ${claim.reason}${claim.detail ? ` (${claim.detail})` : ''}`)
+      return NextResponse.json({ ok: true, sent: false, alreadySent: claim.reason === 'already-sent' })
+    }
     const r = await sendDemoLinkEmail({ to: email, slug: truck.slug, expiresAt: saved.expiresAt ?? (session as { expires_at?: string | null }).expires_at ?? null, locale, time, base })
-    if (!r.sent) console.warn(`[demo/walkthrough] link email not sent for ${truck.id}: ${r.reason}`)
+    if (!r.sent) {
+      console.warn(`[demo/walkthrough] link email not sent for ${truck.id}: ${r.reason}`)
+      if (claim && linkSendCertainlyFailed(r)) await releaseDemoLinkEmail(supabase, truck.id, claim)
+    }
     return NextResponse.json({ ok: true, sent: r.sent })
   }
 
