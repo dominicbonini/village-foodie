@@ -431,6 +431,7 @@ export function AddOrderPanel({
   // "Use it" adds the reward dish at 0 with the LOYALTY badge (or makes one already in the basket free); the server re-decides the
   // reward from the customer's own card when the order is placed (app/api/dashboard/action 'manual').
   const [loyaltyAnswer, setLoyaltyAnswer] = useState<LoyaltyLookup | null>(null)
+  const [contactOpen, setContactOpen] = useState(false)   // loyalty-polish-1: is "+ Add email / phone / notes" open (its summary row changes when closed)
   const [loyaltyUsed, setLoyaltyUsed] = useState<{ rewardId: string; dish: string; label: string; converted: BasketItem | null } | null>(null)
   const [manualSlot, setManualSlot] = useState('')
   // Operator Add Order: which top-level category tab is selected (null ⇒ default to the first).
@@ -2656,13 +2657,32 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     </button>
   )) : null
 
+  // loyalty-polish-1 (27 Dec 2026): with the section CLOSED, its own summary row says what the loyalty line inside says, in short —
+  // "{email or phone} · ✓ Loyalty 7 of 8" / "· ✓ New loyalty card" / "· 🎁 {reward} added" / "· 🎁 {reward} ready". One line: a long email
+  // is cut with "…", the loyalty part never is. Nothing typed, no answer yet, loyalty off, or the section open → the row reads as before.
+  const loyaltySummary = (() => {
+    if (contactOpen || !loyaltyAvailable || !loyaltyAnswer || !loyaltyKey) return null
+    const a = loyaltyAnswer
+    const status = a.state === 'new' ? tDash('loyalty.summaryNew')
+      : loyaltyUsed ? tDash('loyalty.summaryAdded', { reward: loyaltyUsed.label })
+      : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
+      : tDash('loyalty.summaryFound', { n: a.stamps, target: a.target })
+    const who = loyaltyContact.email ? manualEmail.trim() : manualPhone.trim()
+    return (
+      <span className="inline-flex max-w-[calc(100%-1rem)] align-bottom whitespace-nowrap" data-contact-summary="">
+        <span className="min-w-0 truncate text-slate-600" data-summary-contact="">{who}</span>
+        <span className="shrink-0 font-medium text-green-700" data-summary-loyalty="">{'\u00A0·\u00A0'}{status}</span>
+      </span>
+    )
+  })()
+
   const contactDetails = (
-    <details>
+    <details onToggle={e => setContactOpen(e.currentTarget.open)}>
       {/* delivery-1: on a delivery order the phone has moved into the address group — this keeps email and notes only. */}
       {/* review-fixes-1 (26 Dec 2026): the small pale grey is the heading's only — it sat on <details>, so the email, phone and notes boxes
           inherited it and typed text looked like a placeholder. They now take the panel's normal text colour, like the name box; their
           placeholders stay pale (the same half-strength placeholder as the name box). */}
-      <summary className="cursor-pointer select-none py-1 text-xs text-slate-400">{isDeliveryMode ? tD('phone.addEmailNotes') : t('addContact')}</summary>
+      <summary className="cursor-pointer select-none py-1 text-xs text-slate-400">{loyaltySummary ?? (isDeliveryMode ? tD('phone.addEmailNotes') : t('addContact'))}</summary>
       <div className="mt-2 flex flex-col gap-2">
         <input type="text" inputMode="email" placeholder={t('emailPlaceholder')} value={manualEmail} {...noFill('email')}
           onChange={e => setManualEmail(e.target.value)}

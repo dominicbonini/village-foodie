@@ -679,7 +679,10 @@
       "lineAlready": "✓ Treuekarte gefunden · Stempel für diesen Besuch schon erhalten",
       "useIt": "Einlösen",
       "undo": "Rückgängig",
-      "openCustomer": "Treuekarte dieses Kunden öffnen"
+      "openCustomer": "Treuekarte dieses Kunden öffnen",
+      "summaryFound": "✓ Treuekarte {n} von {target}",
+      "summaryNew": "✓ Neue Treuekarte",
+      "summaryAdded": "🎁 {reward} hinzugefügt"
     }
   },
   "soldOut": {

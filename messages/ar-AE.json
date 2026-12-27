@@ -679,7 +679,10 @@
       "lineAlready": "✓ تم العثور على بطاقة الولاء · حصل بالفعل على ختم لهذه الزيارة",
       "useIt": "استخدمها",
       "undo": "تراجع",
-      "openCustomer": "فتح بطاقة الولاء لهذا العميل"
+      "openCustomer": "فتح بطاقة الولاء لهذا العميل",
+      "summaryFound": "✓ الولاء {n} من {target}",
+      "summaryNew": "✓ بطاقة ولاء جديدة",
+      "summaryAdded": "🎁 تمت إضافة {reward}"
     }
   },
   "soldOut": {

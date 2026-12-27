@@ -467,6 +467,9 @@
     "lineAlready": "✓ Sadakat kartı bulundu · bu ziyaret için zaten damga aldı",
     "useIt": "Kullan",
     "undo": "Geri al",
-    "openCustomer": "Bu müşterinin sadakat kartını aç"
+    "openCustomer": "Bu müşterinin sadakat kartını aç",
+    "summaryFound": "✓ Sadakat {n}/{target}",
+    "summaryNew": "✓ Yeni sadakat kartı",
+    "summaryAdded": "🎁 {reward} eklendi"
   }
 }

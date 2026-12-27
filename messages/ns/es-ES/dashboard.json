@@ -467,6 +467,9 @@
     "lineAlready": "✓ Tarjeta de fidelidad encontrada · ya tiene un sello por esta visita",
     "useIt": "Usarlo",
     "undo": "Deshacer",
-    "openCustomer": "Abrir la tarjeta de fidelidad de este cliente"
+    "openCustomer": "Abrir la tarjeta de fidelidad de este cliente",
+    "summaryFound": "✓ Fidelización {n} de {target}",
+    "summaryNew": "✓ Tarjeta de fidelidad nueva",
+    "summaryAdded": "🎁 Añadido: {reward}"
   }
 }

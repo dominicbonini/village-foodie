@@ -679,7 +679,10 @@
       "lineAlready": "✓ Lojalitātes karte atrasta · par šo apmeklējumu zīmogs jau piešķirts",
       "useIt": "Izmantot",
       "undo": "Atsaukt",
-      "openCustomer": "Atvērt šī klienta lojalitātes karti"
+      "openCustomer": "Atvērt šī klienta lojalitātes karti",
+      "summaryFound": "✓ Lojalitāte {n} no {target}",
+      "summaryNew": "✓ Jauna lojalitātes karte",
+      "summaryAdded": "🎁 Pievienots: {reward}"
     }
   },
   "soldOut": {

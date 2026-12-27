@@ -679,7 +679,10 @@
       "lineAlready": "✓ U gjet karta e besnikërisë · ka marrë tashmë vulë për këtë vizitë",
       "useIt": "Përdore",
       "undo": "Zhbëj",
-      "openCustomer": "Hap kartën e besnikërisë së këtij klienti"
+      "openCustomer": "Hap kartën e besnikërisë së këtij klienti",
+      "summaryFound": "✓ Besnikëria {n} nga {target}",
+      "summaryNew": "✓ Kartë e re besnikërie",
+      "summaryAdded": "🎁 U shtua: {reward}"
     }
   },
   "soldOut": {

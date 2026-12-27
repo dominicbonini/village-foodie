@@ -467,6 +467,9 @@
     "lineAlready": "✓ የታማኝነት ካርድ ተገኝቷል · ለዚህ ጉብኝት ማህተም አስቀድሞ ተሰጥቷል",
     "useIt": "ይጠቀሙበት",
     "undo": "ይቀልብሱ",
-    "openCustomer": "የዚህን ደንበኛ የታማኝነት ካርድ ይክፈቱ"
+    "openCustomer": "የዚህን ደንበኛ የታማኝነት ካርድ ይክፈቱ",
+    "summaryFound": "✓ ታማኝነት ከ{target} {n}",
+    "summaryNew": "✓ አዲስ የታማኝነት ካርድ",
+    "summaryAdded": "🎁 {reward} ታክሏል"
   }
 }

@@ -467,6 +467,9 @@
     "lineAlready": "✓ Kartu loyalitas ditemukan · sudah dapat stempel untuk kunjungan ini",
     "useIt": "Gunakan",
     "undo": "Urungkan",
-    "openCustomer": "Buka kartu loyalitas pelanggan ini"
+    "openCustomer": "Buka kartu loyalitas pelanggan ini",
+    "summaryFound": "✓ Loyalitas {n} dari {target}",
+    "summaryNew": "✓ Kartu loyalitas baru",
+    "summaryAdded": "🎁 {reward} ditambahkan"
   }
 }

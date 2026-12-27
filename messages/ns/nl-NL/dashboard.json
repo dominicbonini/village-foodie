@@ -467,6 +467,9 @@
     "lineAlready": "✓ Spaarkaart gevonden · al een stempel voor dit bezoek",
     "useIt": "Gebruiken",
     "undo": "Ongedaan maken",
-    "openCustomer": "Spaarkaart van deze klant openen"
+    "openCustomer": "Spaarkaart van deze klant openen",
+    "summaryFound": "✓ Spaarkaart {n} van {target}",
+    "summaryNew": "✓ Nieuwe spaarkaart",
+    "summaryAdded": "🎁 {reward} toegevoegd"
   }
 }

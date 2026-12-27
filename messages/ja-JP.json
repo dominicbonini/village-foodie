@@ -679,7 +679,10 @@
       "lineAlready": "✓ ポイントカードあり · 今回のご来店分のスタンプは付与済み",
       "useIt": "使う",
       "undo": "元に戻す",
-      "openCustomer": "このお客様のポイントカードを開く"
+      "openCustomer": "このお客様のポイントカードを開く",
+      "summaryFound": "✓ ロイヤルティ {target}個中{n}個",
+      "summaryNew": "✓ 新しいポイントカード",
+      "summaryAdded": "🎁 {reward}を追加しました"
     }
   },
   "soldOut": {

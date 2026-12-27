@@ -467,6 +467,9 @@
     "lineAlready": "✓ Kadi ya uaminifu imepatikana · tayari amepata muhuri kwa ziara hii",
     "useIt": "Itumie",
     "undo": "Tendua",
-    "openCustomer": "Fungua kadi ya uaminifu ya mteja huyu"
+    "openCustomer": "Fungua kadi ya uaminifu ya mteja huyu",
+    "summaryFound": "✓ Kadi ya uaminifu {n} kati ya {target}",
+    "summaryNew": "✓ Kadi mpya ya uaminifu",
+    "summaryAdded": "🎁 Imeongezwa: {reward}"
   }
 }

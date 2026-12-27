@@ -467,6 +467,9 @@
     "lineAlready": "✓ Carta fedeltà trovata · timbro già ricevuto per questa visita",
     "useIt": "Usalo",
     "undo": "Annulla",
-    "openCustomer": "Apri la carta fedeltà di questo cliente"
+    "openCustomer": "Apri la carta fedeltà di questo cliente",
+    "summaryFound": "✓ Fedeltà {n} di {target}",
+    "summaryNew": "✓ Nuova carta fedeltà",
+    "summaryAdded": "🎁 Aggiunto: {reward}"
   }
 }

@@ -467,6 +467,9 @@
     "lineAlready": "✓ Věrnostní karta nalezena · razítko za tuto návštěvu už má",
     "useIt": "Uplatnit",
     "undo": "Zpět",
-    "openCustomer": "Otevřít věrnostní kartu tohoto zákazníka"
+    "openCustomer": "Otevřít věrnostní kartu tohoto zákazníka",
+    "summaryFound": "✓ Věrnostní karta {n} z {target}",
+    "summaryNew": "✓ Nová věrnostní karta",
+    "summaryAdded": "🎁 {reward} přidáno"
   }
 }

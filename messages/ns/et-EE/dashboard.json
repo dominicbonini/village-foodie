@@ -467,6 +467,9 @@
     "lineAlready": "✓ Püsikliendikaart leitud · selle külastuse tempel on juba saadud",
     "useIt": "Kasuta",
     "undo": "Võta tagasi",
-    "openCustomer": "Ava selle kliendi püsikliendikaart"
+    "openCustomer": "Ava selle kliendi püsikliendikaart",
+    "summaryFound": "✓ Püsikliendikaart {n}/{target}",
+    "summaryNew": "✓ Uus püsikliendikaart",
+    "summaryAdded": "🎁 {reward} lisatud"
   }
 }

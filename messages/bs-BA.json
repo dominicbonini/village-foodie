@@ -679,7 +679,10 @@
       "lineAlready": "✓ Kartica vjernosti pronađena · pečat za ovu posjetu je već dobijen",
       "useIt": "Iskoristi",
       "undo": "Poništi",
-      "openCustomer": "Otvori karticu vjernosti ovog kupca"
+      "openCustomer": "Otvori karticu vjernosti ovog kupca",
+      "summaryFound": "✓ Kartica vjernosti {n} od {target}",
+      "summaryNew": "✓ Nova kartica vjernosti",
+      "summaryAdded": "🎁 {reward} dodano"
     }
   },
   "soldOut": {

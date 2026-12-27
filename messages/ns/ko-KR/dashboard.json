@@ -467,6 +467,9 @@
     "lineAlready": "✓ 단골 카드 확인 · 이번 방문 스탬프는 이미 적립됨",
     "useIt": "사용하기",
     "undo": "실행 취소",
-    "openCustomer": "이 손님의 단골 카드 열기"
+    "openCustomer": "이 손님의 단골 카드 열기",
+    "summaryFound": "✓ 단골 혜택 {target}개 중 {n}개",
+    "summaryNew": "✓ 새 단골 카드",
+    "summaryAdded": "🎁 {reward} 추가됨"
   }
 }

@@ -467,6 +467,9 @@
     "lineAlready": "✓ Targeta de fidelitat trobada · ja té el segell d’aquesta visita",
     "useIt": "Fes-lo servir",
     "undo": "Desfés",
-    "openCustomer": "Obre la targeta de fidelitat d’aquest client"
+    "openCustomer": "Obre la targeta de fidelitat d’aquest client",
+    "summaryFound": "✓ Fidelitat {n} de {target}",
+    "summaryNew": "✓ Targeta de fidelitat nova",
+    "summaryAdded": "🎁 {reward} afegit"
   }
 }

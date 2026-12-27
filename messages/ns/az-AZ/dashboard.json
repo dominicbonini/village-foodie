@@ -467,6 +467,9 @@
     "lineAlready": "✓ Loyallıq kartı tapıldı · bu ziyarət üçün artıq möhür alıb",
     "useIt": "İstifadə et",
     "undo": "Geri al",
-    "openCustomer": "Bu müştərinin loyallıq kartını aç"
+    "openCustomer": "Bu müştərinin loyallıq kartını aç",
+    "summaryFound": "✓ Loyallıq {n} / {target}",
+    "summaryNew": "✓ Yeni loyallıq kartı",
+    "summaryAdded": "🎁 {reward} əlavə edildi"
   }
 }

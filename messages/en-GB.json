@@ -679,7 +679,10 @@
       "lineAlready": "✓ Loyalty card found · already got a stamp for this visit",
       "useIt": "Use it",
       "undo": "Undo",
-      "openCustomer": "Open this customer’s loyalty card"
+      "openCustomer": "Open this customer’s loyalty card",
+      "summaryFound": "✓ Loyalty {n} of {target}",
+      "summaryNew": "✓ New loyalty card",
+      "summaryAdded": "🎁 {reward} added"
     }
   },
   "soldOut": {

@@ -679,7 +679,10 @@
       "lineAlready": "✓ Kartica lojalnosti pronađena · pečat za ovu posetu je već dodeljen",
       "useIt": "Iskoristi",
       "undo": "Poništi",
-      "openCustomer": "Otvori karticu lojalnosti ovog kupca"
+      "openCustomer": "Otvori karticu lojalnosti ovog kupca",
+      "summaryFound": "✓ Kartica lojalnosti {n} od {target}",
+      "summaryNew": "✓ Nova kartica lojalnosti",
+      "summaryAdded": "🎁 Dodato: {reward}"
     }
   },
   "soldOut": {

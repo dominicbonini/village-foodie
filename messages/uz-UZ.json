@@ -679,7 +679,10 @@
       "lineAlready": "✓ Sodiqlik kartasi topildi · bu tashrif uchun muhr allaqachon olingan",
       "useIt": "Ishlatish",
       "undo": "Qaytarish",
-      "openCustomer": "Mijozning sodiqlik kartasini ochish"
+      "openCustomer": "Mijozning sodiqlik kartasini ochish",
+      "summaryFound": "✓ Sodiqlik {n} / {target}",
+      "summaryNew": "✓ Yangi sodiqlik kartasi",
+      "summaryAdded": "🎁 Qoʻshildi: {reward}"
     }
   },
   "soldOut": {

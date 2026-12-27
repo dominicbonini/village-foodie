@@ -467,6 +467,9 @@
     "lineAlready": "✓ Carte de fidélité trouvée · tampon déjà obtenu pour cette visite",
     "useIt": "L’utiliser",
     "undo": "Annuler",
-    "openCustomer": "Ouvrir la carte de fidélité de ce client"
+    "openCustomer": "Ouvrir la carte de fidélité de ce client",
+    "summaryFound": "✓ Fidélité {n} sur {target}",
+    "summaryNew": "✓ Nouvelle carte de fidélité",
+    "summaryAdded": "🎁 Récompense ajoutée : {reward}"
   }
 }

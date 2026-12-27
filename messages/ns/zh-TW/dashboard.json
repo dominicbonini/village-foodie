@@ -467,6 +467,9 @@
     "lineAlready": "✓ 找到集點卡 · 這次消費已集過點",
     "useIt": "使用",
     "undo": "復原",
-    "openCustomer": "開啟這位顧客的集點卡"
+    "openCustomer": "開啟這位顧客的集點卡",
+    "summaryFound": "✓ 集點 {n}/{target}",
+    "summaryNew": "✓ 新集點卡",
+    "summaryAdded": "🎁 已加入 {reward}"
   }
 }

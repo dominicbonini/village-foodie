@@ -467,6 +467,9 @@
     "lineAlready": "✓ Hűségkártya megtalálva · erre a látogatásra már kapott pecsétet",
     "useIt": "Beváltás",
     "undo": "Visszavonás",
-    "openCustomer": "A vásárló hűségkártyájának megnyitása"
+    "openCustomer": "A vásárló hűségkártyájának megnyitása",
+    "summaryFound": "✓ Hűségkártya {n}/{target}",
+    "summaryNew": "✓ Új hűségkártya",
+    "summaryAdded": "🎁 Hozzáadva: {reward}"
   }
 }

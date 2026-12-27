@@ -467,6 +467,9 @@
     "lineAlready": "✓ Kartica zvestobe najdena · žig za ta obisk je že dodeljen",
     "useIt": "Uporabi",
     "undo": "Razveljavi",
-    "openCustomer": "Odpri kartico zvestobe te stranke"
+    "openCustomer": "Odpri kartico zvestobe te stranke",
+    "summaryFound": "✓ Kartica zvestobe {n} od {target}",
+    "summaryNew": "✓ Nova kartica zvestobe",
+    "summaryAdded": "🎁 Dodano: {reward}"
   }
 }

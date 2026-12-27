@@ -679,7 +679,10 @@
       "lineAlready": "✓ Cartão de fidelização encontrado · já recebeu um carimbo nesta visita",
       "useIt": "Usar",
       "undo": "Anular",
-      "openCustomer": "Abrir o cartão de fidelização deste cliente"
+      "openCustomer": "Abrir o cartão de fidelização deste cliente",
+      "summaryFound": "✓ Fidelização {n} de {target}",
+      "summaryNew": "✓ Novo cartão de fidelização",
+      "summaryAdded": "🎁 Adicionado: {reward}"
     }
   },
   "soldOut": {

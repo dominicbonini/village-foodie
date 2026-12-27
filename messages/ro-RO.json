@@ -679,7 +679,10 @@
       "lineAlready": "✓ Card de fidelitate găsit · a primit deja o ștampilă pentru această vizită",
       "useIt": "Folosiți-o",
       "undo": "Anulați",
-      "openCustomer": "Deschideți cardul de fidelitate al acestui client"
+      "openCustomer": "Deschideți cardul de fidelitate al acestui client",
+      "summaryFound": "✓ Fidelitate {n} din {target}",
+      "summaryNew": "✓ Card de fidelitate nou",
+      "summaryAdded": "🎁 Adăugat: {reward}"
     }
   },
   "soldOut": {

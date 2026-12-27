@@ -679,7 +679,10 @@
       "lineAlready": "✓ Lojalitetskort funnet · har allerede fått stempel for dette besøket",
       "useIt": "Bruk den",
       "undo": "Angre",
-      "openCustomer": "Åpne lojalitetskortet til denne kunden"
+      "openCustomer": "Åpne lojalitetskortet til denne kunden",
+      "summaryFound": "✓ Lojalitet {n} av {target}",
+      "summaryNew": "✓ Nytt lojalitetskort",
+      "summaryAdded": "🎁 {reward} lagt til"
     }
   },
   "soldOut": {

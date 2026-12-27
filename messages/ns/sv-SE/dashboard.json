@@ -467,6 +467,9 @@
     "lineAlready": "✓ Lojalitetskort hittat · har redan fått en stämpel för det här besöket",
     "useIt": "Använd",
     "undo": "Ångra",
-    "openCustomer": "Öppna kundens lojalitetskort"
+    "openCustomer": "Öppna kundens lojalitetskort",
+    "summaryFound": "✓ Lojalitet {n} av {target}",
+    "summaryNew": "✓ Nytt lojalitetskort",
+    "summaryAdded": "🎁 {reward} har lagts till"
   }
 }

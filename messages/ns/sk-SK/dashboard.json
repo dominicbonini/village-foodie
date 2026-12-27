@@ -467,6 +467,9 @@
     "lineAlready": "✓ Vernostná karta nájdená · pečiatku za túto návštevu už dostal(a)",
     "useIt": "Použiť",
     "undo": "Späť",
-    "openCustomer": "Otvoriť vernostnú kartu tohto zákazníka"
+    "openCustomer": "Otvoriť vernostnú kartu tohto zákazníka",
+    "summaryFound": "✓ Vernostná karta {n} z {target}",
+    "summaryNew": "✓ Nová vernostná karta",
+    "summaryAdded": "🎁 Pridané: {reward}"
   }
 }

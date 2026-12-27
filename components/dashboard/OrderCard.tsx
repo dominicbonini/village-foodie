@@ -1631,7 +1631,8 @@ export function OrderCard({
                           <span className={`flex-1 font-normal transition-all ${allDone ? 'line-through text-slate-400' : 'text-slate-900'}`}>
                             {/* review-fixes-1 (26 Dec 2026): "1×" and the dish stay together (a no-break space), and the LOYALTY badge follows
                                 after an ordinary space, so it wraps to the next line as a whole instead of pushing "1×" onto a line of its own
-                                and the price out of its column. */}
+                                and the price out of its column. loyalty-polish-1: it sits straight after the dish whenever the line has
+                                room (see the narrower price column below); only when it truly doesn't does the whole badge drop. */}
                             {line.quantity}×{'\u00A0'}{line.name}
                             {(line as { loyalty?: unknown }).loyalty === true && <>{' '}<LoyaltyBadge label={t('loyaltyBadge')} /></>}
                             {partDone && <span className="text-orange-500 text-xs font-black ml-1.5">({struck}/{line.quantity})</span>}
@@ -1650,7 +1651,13 @@ export function OrderCard({
                             ? <span className="text-right tabular-nums w-16 flex-shrink-0 text-xs text-green-500 font-bold">✓</span>
                             : hideAmounts
                               ? null
-                              : <span className="text-right tabular-nums w-16 flex-shrink-0 text-sm text-slate-900">{amount(line.unit_price * line.quantity)}</span>
+                              : (line as { loyalty?: unknown }).loyalty === true
+                                /* loyalty-polish-1 (27 Dec 2026): the free dish's price column is only as wide as its own "£0.00", not
+                                   the fixed w-16 — the spare width goes to the name, so the LOYALTY badge fits on the dish's line where
+                                   it used to drop below it (KDS grid at 1024, the Orders cards). Still right-aligned at the row's end,
+                                   so it lines up with the other prices; it never shrinks, so it stays on the first line. */
+                                ? <span className="text-right tabular-nums flex-shrink-0 whitespace-nowrap text-sm text-slate-900">{amount(line.unit_price * line.quantity)}</span>
+                                : <span className="text-right tabular-nums w-16 flex-shrink-0 text-sm text-slate-900">{amount(line.unit_price * line.quantity)}</span>
                           }
                         </button>
                         {(line.modifiers?.length || line.specialInstructions) && (

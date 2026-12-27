@@ -679,7 +679,10 @@
       "lineAlready": "✓ Rasta lojalumo kortelė · už šį apsilankymą antspaudas jau gautas",
       "useIt": "Panaudoti",
       "undo": "Anuliuoti",
-      "openCustomer": "Atidaryti šio kliento lojalumo kortelę"
+      "openCustomer": "Atidaryti šio kliento lojalumo kortelę",
+      "summaryFound": "✓ Lojalumas {n} iš {target}",
+      "summaryNew": "✓ Nauja lojalumo kortelė",
+      "summaryAdded": "🎁 Pridėta: {reward}"
     }
   },
   "soldOut": {

@@ -4396,7 +4396,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
           onCopyOrderLink={handleCopyOrderLink}
           onShowQR={handleShowQR}
           onOpenKDS={handleOpenKDS}
-          onOpenLoyalty={loyaltyPanelOn?()=>openLoyalty(null):undefined}
+          onOpenLoyalty={loyaltyPanelOn&&!isDemo?()=>openLoyalty(null):undefined}   // loyalty-polish-1: the ? menu is the panel's only way in from the header, at every width
         />
         </span>}
       </AppHeader>
@@ -4448,11 +4448,6 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
                 {isDemo&&<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>}
                 {tDash('header.qrCode')}
               </button>
-              {/* loyalty-3: the Loyalty panel — from 1024px up (laptop, iPad landscape); below that it's in the ? menu, because at iPad
-                  portrait the row has no room for a fourth link (Step 0, docs/loyalty-3-report.md). Pro / Unlimited with loyalty on only. */}
-              {loyaltyPanelOn&&!isDemo&&<button onClick={()=>openLoyalty(null)} className="hidden lg:flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap" data-loyalty-link="">
-                {tDash('header.loyalty')}
-              </button>}
               {!inWalk&&<button onClick={handleOpenKDS} className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-500 hover:text-white transition-colors whitespace-nowrap">
                 {tDash('header.kitchenScreen')}
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>

@@ -679,7 +679,10 @@
       "lineAlready": "✓ Kad kesetiaan ditemui · sudah dapat cop untuk lawatan ini",
       "useIt": "Guna",
       "undo": "Buat asal",
-      "openCustomer": "Buka kad kesetiaan pelanggan ini"
+      "openCustomer": "Buka kad kesetiaan pelanggan ini",
+      "summaryFound": "✓ Kesetiaan {n} daripada {target}",
+      "summaryNew": "✓ Kad kesetiaan baharu",
+      "summaryAdded": "🎁 {reward} ditambah"
     }
   },
   "soldOut": {

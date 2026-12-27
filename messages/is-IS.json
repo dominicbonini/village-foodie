@@ -679,7 +679,10 @@
       "lineAlready": "✓ Vildarkort fannst · hefur þegar fengið stimpil fyrir þessa heimsókn",
       "useIt": "Nota",
       "undo": "Afturkalla",
-      "openCustomer": "Opna vildarkort þessa viðskiptavinar"
+      "openCustomer": "Opna vildarkort þessa viðskiptavinar",
+      "summaryFound": "✓ Vildarkerfi {n} af {target}",
+      "summaryNew": "✓ Nýtt vildarkort",
+      "summaryAdded": "🎁 Bætt við: {reward}"
     }
   },
   "soldOut": {

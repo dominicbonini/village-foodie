@@ -467,6 +467,9 @@
     "lineAlready": "✓ 已找到獎賞卡 · 今次光顧已獲得印花",
     "useIt": "使用",
     "undo": "復原",
-    "openCustomer": "開啟此顧客的獎賞卡"
+    "openCustomer": "開啟此顧客的獎賞卡",
+    "summaryFound": "✓ 會員獎賞 {n}/{target}",
+    "summaryNew": "✓ 新獎賞卡",
+    "summaryAdded": "🎁 已加入 {reward}"
   }
 }

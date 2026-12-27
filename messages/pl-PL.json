@@ -679,7 +679,10 @@
       "lineAlready": "✓ Znaleziono kartę lojalnościową · pieczątka za tę wizytę już przyznana",
       "useIt": "Wykorzystaj",
       "undo": "Cofnij",
-      "openCustomer": "Otwórz kartę lojalnościową tego klienta"
+      "openCustomer": "Otwórz kartę lojalnościową tego klienta",
+      "summaryFound": "✓ Karta lojalnościowa {n} z {target}",
+      "summaryNew": "✓ Nowa karta lojalnościowa",
+      "summaryAdded": "🎁 Dodano: {reward}"
     }
   },
   "soldOut": {

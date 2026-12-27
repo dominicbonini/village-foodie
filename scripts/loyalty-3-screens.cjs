@@ -217,13 +217,9 @@ async function panel(browser, size) {
   const { errors, calls } = await wire(page)
   try {
     await go(page)
-    const wide = SIZE[size].width >= 1024
-    const link = page.locator('[data-loyalty-link]:visible')
-    t(`${W} ${wide ? 'the "Loyalty" link sits in the link row, before Kitchen screen' : 'no link in the row (below 1024 px) — the ? menu has it'}`, wide
-      ? (await link.count()) === 1 && (await link.innerText()).trim() === 'Loyalty' && await page.evaluate(() => { const l = document.querySelector('[data-loyalty-link]'); const k = [...document.querySelectorAll('button')].find(b => /Kitchen screen/.test(b.textContent || '')); return !!l && !!k && l.getBoundingClientRect().right <= k.getBoundingClientRect().left + 1 && Math.abs(l.getBoundingClientRect().top - k.getBoundingClientRect().top) < 4 })
-      : (await link.count()) === 0)
-    if (wide) await link.click()
-    else t(`${W} the ? menu has "Loyalty" and it opens the panel`, await openFromMenu(page))
+    // RE-PINNED (loyalty-polish-1, 27 Dec 2026): no "Loyalty" in the link row at any width — the ? menu has it everywhere
+    t(`${W} no "Loyalty" link in the row — the ? menu has it`, (await page.locator('[data-loyalty-link]').count()) === 0)
+    t(`${W} the ? menu has "Loyalty" and it opens the panel`, await openFromMenu(page))
     await page.waitForSelector('[data-loyalty-panel]', { timeout: 10000 })
     await page.waitForSelector('[data-loyalty-row]', { timeout: 10000 }).catch(() => {})
     await page.waitForTimeout(700)   // the slide-in

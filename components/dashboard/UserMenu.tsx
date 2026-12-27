@@ -51,7 +51,7 @@ interface UserMenuProps {
   onCopyOrderLink?: () => void
   onShowQR?: () => void
   onOpenKDS?: () => void
-  /** loyalty-3: opens the Loyalty panel — shown below 1024px (phones, iPad portrait); wider screens have the link row's "Loyalty". */
+  /** loyalty-3: opens the Loyalty panel. loyalty-polish-1 (27 Dec 2026): shown at every width — the link row no longer has a "Loyalty". */
   onOpenLoyalty?: () => void
 }
 
@@ -200,9 +200,10 @@ export default function UserMenu({
               </div>
             )}
 
-            {/* loyalty-3: Loyalty — below 1024px only (the link row has it from there up). Pro / Unlimited with loyalty on only. */}
+            {/* loyalty-3: Loyalty, straight after Order link / QR code / Kitchen screen. Pro / Unlimited with loyalty on only.
+                loyalty-polish-1 (27 Dec 2026): at every width — it left the dashboard's link row, which reads as it did before loyalty-3. */}
             {showOrderUtilities && onOpenLoyalty && (
-              <div className="lg:hidden border-b border-slate-100">
+              <div className="border-b border-slate-100">
                 <button
                   onClick={() => { onOpenLoyalty(); setOpen(false) }}
                   className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 w-full hover:bg-slate-50 text-left"
