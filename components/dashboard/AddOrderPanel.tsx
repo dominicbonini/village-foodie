@@ -2657,9 +2657,12 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
   )) : null
 
   const contactDetails = (
-    <details className="text-xs text-slate-400">
+    <details>
       {/* delivery-1: on a delivery order the phone has moved into the address group — this keeps email and notes only. */}
-      <summary className="cursor-pointer select-none py-1">{isDeliveryMode ? tD('phone.addEmailNotes') : t('addContact')}</summary>
+      {/* review-fixes-1 (26 Dec 2026): the small pale grey is the heading's only — it sat on <details>, so the email, phone and notes boxes
+          inherited it and typed text looked like a placeholder. They now take the panel's normal text colour, like the name box; their
+          placeholders stay pale (the same half-strength placeholder as the name box). */}
+      <summary className="cursor-pointer select-none py-1 text-xs text-slate-400">{isDeliveryMode ? tD('phone.addEmailNotes') : t('addContact')}</summary>
       <div className="mt-2 flex flex-col gap-2">
         <input type="text" inputMode="email" placeholder={t('emailPlaceholder')} value={manualEmail} {...noFill('email')}
           onChange={e => setManualEmail(e.target.value)}

@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "Επί τόπου",
     "cardOnline": "Κάρτα online",
-    "payAtTruck": "Πληρωμή κατά την παραλαβή",
+    "payAtTruck": "Πληρώστε στην παραλαβή",
     "cost": "Κόστος πιάτων που πουλήθηκαν",
     "profit": "Κέρδος",
     "coverage": "{total, plural, one {Κόστος ορίστηκε για {withCost} από # πιάτο που πουλήθηκε} other {Κόστος ορίστηκε για {withCost} από # πιάτα που πουλήθηκαν}}",

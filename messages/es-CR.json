@@ -210,5 +210,10 @@
     "phone": {
       "flat": "Apartamento — opcional"
     }
+  },
+  "manageReports": {
+    "accounts": {
+      "payAtTruck": "Pago al recoger"
+    }
   }
 }

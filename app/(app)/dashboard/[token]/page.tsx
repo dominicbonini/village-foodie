@@ -4778,7 +4778,7 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
               </div>
               {/* Right-hand controls: on lg+ this becomes a stack with Add extra wait ABOVE Prep, beside
                   the stat boxes (the boxes flex-shrink to make room). On sm–lg it's just Prep (unchanged). */}
-              <div className={"hidden sm:flex sm:flex-col gap-1.5 sm:ml-2 sm:shrink-0 md:w-40"}>
+              <div className={"hidden sm:flex sm:flex-col gap-1.5 sm:ml-2 sm:shrink-0 md:min-w-40"}>{/* review-fixes-1 (26 Dec 2026): at least 160px, wider when "⏱ Add extra wait" needs it (it was cut at a fixed 160px) — the stat boxes give way */}
                 <div className={'hidden md:block'}>{renderExtraWait('w-full')}</div>
                 <button onClick={()=>setShowPrepList(p=>!p)} className={`font-bold text-xs px-2.5 py-2 rounded-xl transition-colors ${showPrepList?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600 hover:bg-slate-200'}`} title={tDash('prep.buttonTitle')}>📋 {tDash('prep.button')}</button>
               </div>

@@ -462,7 +462,7 @@
     "dashboardActor": "Tauler",
     "lineNew": "✓ Targeta de fidelitat nova · primer segell en recollir",
     "lineFound": "✓ Targeta de fidelitat trobada · {n} de {target} · segell en recollir",
-    "lineReady": "✓ Targeta de fidelitat trobada · 🎁 {reward} a punt",
+    "lineReady": "🎁 {reward} a punt",
     "lineAdded": "✓ {reward} afegit",
     "lineAlready": "✓ Targeta de fidelitat trobada · ja té el segell d’aquesta visita",
     "useIt": "Fes-lo servir",

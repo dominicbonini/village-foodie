@@ -462,7 +462,7 @@
     "dashboardActor": "Nadzorna ploča",
     "lineNew": "✓ Nova kartica vjernosti · prvi pečat pri preuzimanju",
     "lineFound": "✓ Kartica vjernosti pronađena · {n} od {target} · pečat pri preuzimanju",
-    "lineReady": "✓ Kartica vjernosti pronađena · 🎁 nagrada spremna: {reward}",
+    "lineReady": "🎁 Nagrada spremna: {reward}",
     "lineAdded": "✓ Dodano: {reward}",
     "lineAlready": "✓ Kartica vjernosti pronađena · pečat za ovaj posjet već je dobiven",
     "useIt": "Iskoristi",

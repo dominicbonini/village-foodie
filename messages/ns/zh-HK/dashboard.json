@@ -462,7 +462,7 @@
     "dashboardActor": "訂單控制台",
     "lineNew": "✓ 新獎賞卡 · 取餐時獲得第一個印花",
     "lineFound": "✓ 已找到獎賞卡 · {n}/{target} · 取餐時加印花",
-    "lineReady": "✓ 已找到獎賞卡 · 🎁 {reward} 已準備好",
+    "lineReady": "🎁 {reward} 已準備好",
     "lineAdded": "✓ 已加入 {reward}",
     "lineAlready": "✓ 已找到獎賞卡 · 今次光顧已獲得印花",
     "useIt": "使用",

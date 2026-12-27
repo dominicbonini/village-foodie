@@ -110,7 +110,7 @@
     "online": "Veebis",
     "walkUp": "Kohapeal",
     "cardOnline": "Kaart veebis",
-    "payAtTruck": "Tasumine kättesaamisel",
+    "payAtTruck": "Maksa kättesaamisel",
     "cost": "Müüdud roogade kulu",
     "profit": "Kasum",
     "coverage": "{total, plural, one {Kulu on määratud {withCost} roale # müüdud roast} other {Kulu on määratud {withCost} roale # müüdud roast}}",

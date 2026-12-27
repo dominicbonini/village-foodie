@@ -48,6 +48,12 @@ function amountBreaks(x: string): string {
 // site-look-2 (Dominic, 9 Dec 2026): the trial note has no 🎁 — landing-i18n-2 (10 Dec 2026): it is the key landingNew.features.trialLine
 // (the note's words without the emoji, every language), so the emoji is no longer stripped here.
 
+/** review-fixes-1 (26 December 2026): a feature name never breaks at its hyphen ("pre-ordering", "auto-replies", "Online-Vorbestellung"):
+ *  a WORD JOINER (U+2060, invisible, zero-width) after each hyphen between two letters forbids the break there, in every language, while
+ *  the hyphen stays the font's own glyph (a U+2011 non-breaking hyphen is missing from many fonts). A word too long for its column can
+ *  still break as a last resort (`overflow-wrap: break-word` on the name), so nothing overflows. The visible text is unchanged. */
+export const keepHyphens = (text: string): string => text.replace(/(\p{L}\p{M}*)-(?=\p{L})/gu, '$1-\u2060')
+
 export function FeaturesPlanTable({ catalog, settings, highlight, details, months, copy = FEATURES_TABLE_COPY, connection = false }: {
   catalog: PlanCatalog
   settings: CountrySettings
@@ -78,9 +84,9 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
     ? t('pay.feeMonthly', { mark: offersOnlineCardPayments(settings) ? '*' : '' })
     : t(offersOnlineCardPayments(settings) ? 'pay.fee' : 'pay.feeNoMark')
   const rowName = (id: string, note?: Parameters<typeof noteMarker>[0]) => (note
-    ? <span>{tRow(`row.${id}.name` as never)}<sup className="pt-sup">{noteMarker(note)}</sup></span>
-    : tRow(`row.${id}.name` as never))
-  const phoneName = (text: string, note?: Parameters<typeof noteMarker>[0]) => (note ? <span>{text}<sup className="pt-sup">{noteMarker(note)}</sup></span> : text)
+    ? <span>{keepHyphens(tRow(`row.${id}.name` as never))}<sup className="pt-sup">{noteMarker(note)}</sup></span>
+    : keepHyphens(tRow(`row.${id}.name` as never)))
+  const phoneName = (text: string, note?: Parameters<typeof noteMarker>[0]) => (note ? <span>{keepHyphens(text)}<sup className="pt-sup">{noteMarker(note)}</sup></span> : keepHyphens(text))
   // the money cells, as the live table writes them
   const included = (p: TableColumn): ReactNode => (p.shape === 'feeOnly' ? null : p.includedMinor === null ? b(t('cell.unlimited')) : <b className="pt-b pt-amt">{amountBreaks(whole(p.includedMinor))}</b>)
   const feeCell = (p: TableColumn): ReactNode => (p.shape === 'noFee' ? b(pctLabel(0, settings))
@@ -120,9 +126,9 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
       </div>
       <div className="pt-rowgroup" role="rowgroup">
         <Group label={t('group.pay')} />
-        <Row label={name(t('pay.included'))} cells={plans.map(p => (included(p) === null ? none : val(included(p))))} />
-        <Row label={name(feeLabel)} cells={plans.map(p => val(feeCell(p)))} />
-        <Row label={name(t('pay.walkUp'))} cells={plans.map(p => (walkUp(p) === null ? none : val(walkUp(p))))} />
+        <Row label={name(keepHyphens(t('pay.included')))} cells={plans.map(p => (included(p) === null ? none : val(included(p))))} />
+        <Row label={name(keepHyphens(feeLabel))} cells={plans.map(p => val(feeCell(p)))} />
+        <Row label={name(keepHyphens(t('pay.walkUp')))} cells={plans.map(p => (walkUp(p) === null ? none : val(walkUp(p))))} />
       </div>
       {groups.map(g => (
         <div key={g.group} className="pt-rowgroup" role="rowgroup">
@@ -157,9 +163,9 @@ export function FeaturesPlanTable({ catalog, settings, highlight, details, month
   const compactPlans: CompactPlan[] = plans.map(p => ({ key: p.plan.key, name: p.plan.name, price: formatAmount(p.monthlyMinor, money) }))
   const compactGroups: CompactGroup[] = [
     { key: 'pay', label: t('group.pay'), rows: [
-      { id: 'pay-included', name: t('pay.included'), cells: plans.map(p => k(p, cVal(p, included(p)))) },
-      { id: 'pay-fee', name: feeLabel, cells: plans.map(p => k(p, cVal(p, feeCell(p)))) },
-      { id: 'pay-walkup', name: t('pay.walkUp'), cells: plans.map(p => k(p, cVal(p, walkUp(p)))) },
+      { id: 'pay-included', name: keepHyphens(t('pay.included')), cells: plans.map(p => k(p, cVal(p, included(p)))) },
+      { id: 'pay-fee', name: keepHyphens(feeLabel), cells: plans.map(p => k(p, cVal(p, feeCell(p)))) },
+      { id: 'pay-walkup', name: keepHyphens(t('pay.walkUp')), cells: plans.map(p => k(p, cVal(p, walkUp(p)))) },
     ] },
     ...groups.map(g => ({ key: g.group, label: t(`group.${g.group}` as never), rows: g.rows.map(r => ({
       // site-look-2 Decision 1B: a shorter phone name where one is set — landing-i18n-2: landingNew.features.phoneRow.<id>, every language

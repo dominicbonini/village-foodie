@@ -462,7 +462,7 @@
     "dashboardActor": "Panel",
     "lineNew": "✓ Yeni sadakat kartı · ilk damga teslim alınınca",
     "lineFound": "✓ Sadakat kartı bulundu · {n}/{target} · damga teslim alınınca eklenir",
-    "lineReady": "✓ Sadakat kartı bulundu · 🎁 {reward} hazır",
+    "lineReady": "🎁 {reward} hazır",
     "lineAdded": "✓ {reward} eklendi",
     "lineAlready": "✓ Sadakat kartı bulundu · bu ziyaret için zaten damga aldı",
     "useIt": "Kullan",

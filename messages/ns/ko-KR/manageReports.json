@@ -110,7 +110,7 @@
     "online": "온라인",
     "walkUp": "현장 주문",
     "cardOnline": "온라인 카드 결제",
-    "payAtTruck": "현장 결제",
+    "payAtTruck": "현장에서 결제",
     "cost": "판매 메뉴 원가",
     "profit": "이익",
     "coverage": "{total, plural, one {판매된 메뉴 #개 중 원가 설정: {withCost}개} other {판매된 메뉴 #개 중 원가 설정: {withCost}개}}",

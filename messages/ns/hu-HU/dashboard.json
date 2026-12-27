@@ -462,7 +462,7 @@
     "dashboardActor": "Vezérlőpult",
     "lineNew": "✓ Új hűségkártya · első pecsét átvételkor",
     "lineFound": "✓ Hűségkártya megtalálva · {n}/{target} · pecsét átvételkor",
-    "lineReady": "✓ Hűségkártya megtalálva · 🎁 kész: {reward}",
+    "lineReady": "🎁 Kész: {reward}",
     "lineAdded": "✓ Hozzáadva: {reward}",
     "lineAlready": "✓ Hűségkártya megtalálva · erre a látogatásra már kapott pecsétet",
     "useIt": "Beváltás",

@@ -462,7 +462,7 @@
     "dashboardActor": "Vadības panelis",
     "lineNew": "✓ Jauna lojalitātes karte · pirmais zīmogs pēc saņemšanas",
     "lineFound": "✓ Lojalitātes karte atrasta · {n} no {target} · zīmogs tiks pievienots pēc saņemšanas",
-    "lineReady": "✓ Lojalitātes karte atrasta · 🎁 balva gatava: {reward}",
+    "lineReady": "🎁 Balva gatava: {reward}",
     "lineAdded": "✓ Pievienots: {reward}",
     "lineAlready": "✓ Lojalitātes karte atrasta · par šo apmeklējumu zīmogs jau piešķirts",
     "useIt": "Izmantot",

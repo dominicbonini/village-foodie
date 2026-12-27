@@ -462,7 +462,7 @@
     "dashboardActor": "Přehled",
     "lineNew": "✓ Nová věrnostní karta · první razítko při vyzvednutí",
     "lineFound": "✓ Věrnostní karta nalezena · {n} z {target} · razítko při vyzvednutí",
-    "lineReady": "✓ Věrnostní karta nalezena · 🎁 {reward} připraveno",
+    "lineReady": "🎁 {reward} připraveno",
     "lineAdded": "✓ {reward} přidáno",
     "lineAlready": "✓ Věrnostní karta nalezena · razítko za tuto návštěvu už má",
     "useIt": "Uplatnit",

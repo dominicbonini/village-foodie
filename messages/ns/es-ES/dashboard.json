@@ -462,7 +462,7 @@
     "dashboardActor": "Panel",
     "lineNew": "✓ Tarjeta de fidelidad nueva · primer sello al recoger",
     "lineFound": "✓ Tarjeta de fidelidad encontrada · {n} de {target} · sello al recoger",
-    "lineReady": "✓ Tarjeta de fidelidad encontrada · 🎁 premio listo: {reward}",
+    "lineReady": "🎁 Premio listo: {reward}",
     "lineAdded": "✓ Añadido: {reward}",
     "lineAlready": "✓ Tarjeta de fidelidad encontrada · ya tiene un sello por esta visita",
     "useIt": "Usarlo",

@@ -462,7 +462,7 @@
     "dashboardActor": "Panel",
     "lineNew": "✓ Nowa karta lojalnościowa · pierwsza pieczątka przy odbiorze",
     "lineFound": "✓ Znaleziono kartę lojalnościową · {n} z {target} · pieczątka przy odbiorze",
-    "lineReady": "✓ Znaleziono kartę lojalnościową · 🎁 nagroda gotowa: {reward}",
+    "lineReady": "🎁 Nagroda gotowa: {reward}",
     "lineAdded": "✓ Dodano: {reward}",
     "lineAlready": "✓ Znaleziono kartę lojalnościową · pieczątka za tę wizytę już przyznana",
     "useIt": "Wykorzystaj",

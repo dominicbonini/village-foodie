@@ -1331,15 +1331,19 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
     </button>
   )
 
-  const screenOnBtn = (label: string, wordsOnly = false) => (
+  // review-fixes-1 (26 December 2026): `iconBelowXl` — from 1024 to 1279px (an iPad in landscape) the wide header's button is the ☀️/🌙
+  // alone, its words kept for screen readers (sr-only) and as the tooltip, so the header stays on one row. Below 1024px (where the
+  // header wraps anyway) and from 1280px the words show as before. The phone's words-only mount is unchanged.
+  const screenOnBtn = (label: string, wordsOnly = false, iconBelowXl = false) => (
     <button
       type="button"
       onClick={toggleKeepScreenOn}
       aria-pressed={screenHeld}
+      title={iconBelowXl ? label : undefined}
       className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${screenHeld ? 'bg-teal-600 text-white' : 'bg-slate-200 text-slate-600'}`}
     >
       {!wordsOnly && <span aria-hidden>{screenHeld ? '☀️' : '🌙'}</span>}
-      <span>{label}</span>
+      <span className={iconBelowXl ? 'lg:max-xl:sr-only' : undefined}>{label}</span>
     </button>
   )
 
@@ -2101,8 +2105,11 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             adding a second child would have inserted 8px between the truck and the van at EVERY width.
             The two spans are inside the original span instead, which keeps them one run of text.
             ⚠️ `sm:shrink-0` RESTORES TODAY'S BEHAVIOUR ABOVE THE BREAKPOINT. At `sm:` and up this block
-            cannot shrink, so `truncate` can never engage and the ellipsis cannot appear. */}
-        <div className="flex items-center gap-2 min-w-0 shrink sm:shrink-0">
+            cannot shrink, so `truncate` can never engage and the ellipsis cannot appear.
+            review-fixes-1 (26 December 2026): EXCEPT FROM 1024 TO 1279px (an iPad in landscape), where the header has to stay on one row.
+            There the block wraps as if it were 7rem wide (`basis-28`), grows back to its full name whenever the row has room
+            (`grow` + `max-w-max`) and only otherwise truncates the truck name, the van still whole. Elsewhere it is exactly as before. */}
+        <div className="flex items-center gap-2 min-w-0 shrink sm:shrink-0 lg:max-xl:shrink lg:max-xl:grow lg:max-xl:basis-28 lg:max-xl:max-w-max">
           <div className="w-2 h-2 rounded-full bg-green-500 shrink-0" />
           <span className="font-medium text-slate-900 flex min-w-0">
             {/* 🔴 THE VAN IS A LAST RESORT, NOT A FIXED BLOCK, AND THE TWO SHRINK FACTORS ARE HOW.
@@ -2449,7 +2456,7 @@ export default function KdsPage({ token: tokenProp, vanId: vanIdProp, vanName: v
             handler, its `aria-pressed` and its classes are byte-identical, only its position moved.
             ⚠️ It keeps `hidden sm:block`, so the phone row is untouched; the phone's own `sm:hidden`
             mount on the expanded line is a separate call to the same helper and is not touched either. */}
-        <div className="hidden sm:block shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'))}</div>
+        <div className="hidden sm:block shrink-0">{screenOnBtn(screenHeld ? t('header.screenOn') : t('header.screenOff'), false, true)}</div>
 
         {/* ── "Open cook screen" REMOVED — IT BECAME A LINK THAT LIED. ──────────────────────────────
             🔴 It opened `?view=cook` in a second tab, and `?view=cook` is no longer read by anything:

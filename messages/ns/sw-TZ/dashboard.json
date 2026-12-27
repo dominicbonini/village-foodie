@@ -462,7 +462,7 @@
     "dashboardActor": "Dashibodi",
     "lineNew": "✓ Kadi mpya ya uaminifu · muhuri wa kwanza oda ikichukuliwa",
     "lineFound": "✓ Kadi ya uaminifu imepatikana · {n} kati ya {target} · muhuri utaongezwa oda ikichukuliwa",
-    "lineReady": "✓ Kadi ya uaminifu imepatikana · 🎁 zawadi tayari: {reward}",
+    "lineReady": "🎁 Zawadi tayari: {reward}",
     "lineAdded": "✓ Imeongezwa: {reward}",
     "lineAlready": "✓ Kadi ya uaminifu imepatikana · tayari amepata muhuri kwa ziara hii",
     "useIt": "Itumie",

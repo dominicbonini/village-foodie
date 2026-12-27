@@ -462,7 +462,7 @@
     "dashboardActor": "Dashboard",
     "lineNew": "✓ Nieuwe spaarkaart · eerste stempel bij afhalen",
     "lineFound": "✓ Spaarkaart gevonden · {n} van {target} · stempel bij afhalen",
-    "lineReady": "✓ Spaarkaart gevonden · 🎁 {reward} klaar",
+    "lineReady": "🎁 {reward} klaar",
     "lineAdded": "✓ {reward} toegevoegd",
     "lineAlready": "✓ Spaarkaart gevonden · al een stempel voor dit bezoek",
     "useIt": "Gebruiken",

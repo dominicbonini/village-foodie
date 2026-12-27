@@ -462,7 +462,7 @@
     "dashboardActor": "Ish paneli",
     "lineNew": "✓ Yangi sodiqlik kartasi · birinchi muhr olib ketilganda",
     "lineFound": "✓ Sodiqlik kartasi topildi · {n} / {target} · muhr olib ketilganda qoʻshiladi",
-    "lineReady": "✓ Sodiqlik kartasi topildi · 🎁 mukofot tayyor: {reward}",
+    "lineReady": "🎁 Mukofot tayyor: {reward}",
     "lineAdded": "✓ Qoʻshildi: {reward}",
     "lineAlready": "✓ Sodiqlik kartasi topildi · bu tashrif uchun muhr allaqachon olingan",
     "useIt": "Ishlatish",

@@ -462,7 +462,7 @@
     "dashboardActor": "Paneli",
     "lineNew": "✓ Kartë e re besnikërie · vula e parë kur të merret porosia",
     "lineFound": "✓ U gjet karta e besnikërisë · {n} nga {target} · vula shtohet kur të merret porosia",
-    "lineReady": "✓ U gjet karta e besnikërisë · 🎁 shpërblimi gati: {reward}",
+    "lineReady": "🎁 Shpërblimi gati: {reward}",
     "lineAdded": "✓ U shtua: {reward}",
     "lineAlready": "✓ U gjet karta e besnikërisë · ka marrë tashmë vulë për këtë vizitë",
     "useIt": "Përdore",

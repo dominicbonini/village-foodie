@@ -502,6 +502,32 @@ export function formatShortDate(ymd: string, ts: TimeSettings | null | undefined
   return s.dateOrder === 'mdy' ? `${wd}, ${mo} ${d}` : `${wd} ${d} ${mo}`
 }
 
+/**
+ * review-fixes-1 (26 December 2026): a range of calendar dates in the app's normal date style — Intl's own range form in the truck's
+ * locale, with the app's short month word (monthName: GB "Sep", never "Sept"). GB "1–30 Nov 2026", "21 Nov – 10 Dec 2026",
+ * "15 Dec 2026 – 4 Jan 2027"; US "Nov 1 – 30, 2026". One day reads as that day. Pinned to UTC like formatYmd, so a date never shifts.
+ */
+export function formatYmdRange(from: string, to: string, ts: TimeSettings | null | undefined): string {
+  const s = timeSettingsOr(ts, 'formatYmdRange')
+  const at = (ymd: string) => { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, (m || 1) - 1, d || 1)) }
+  const opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
+  const f = new Intl.DateTimeFormat(intlDateLocale(s.locale), opts) as Intl.DateTimeFormat & {
+    formatRangeToParts?: (a: Date, b: Date) => { type: string; value: string; source: 'startRange' | 'endRange' | 'shared' }[]
+  }
+  if (typeof f.formatRangeToParts !== 'function') {
+    return from === to ? formatYmdShortMonth(from, s, opts) : `${formatYmdShortMonth(from, s, opts)} – ${formatYmdShortMonth(to, s, opts)}`
+  }
+  const raw = f.formatRangeToParts(at(from), at(to))
+  // the app's short month word replaces Intl's only where Intl wrote a word (never a numeric month: ja "2026/11/01", zh "2026/11/1")
+  const parts = raw.map(p => (p.type === 'month' && !/^\d+$/.test(p.value) ? monthName(p.source === 'endRange' ? to : from, s.locale, 'short') : p.value))
+  // The dash between the two halves is written the same on every device (Intl's spacing differs by engine: "1–30" or "1 – 30" with
+  // thin spaces): no spaces between two DAYS ("1–30 Nov 2026"), one plain space each side otherwise ("21 Nov – 10 Dec 2026").
+  return parts.map((v, i) => {
+    if (!/^[\s\u2009\u202f\u00a0]*[–-][\s\u2009\u202f\u00a0]*$/.test(v) || !/\s|\u2009|\u202f|\u00a0/.test(v)) return v
+    return raw[i - 1]?.type === 'day' && raw[i + 1]?.type === 'day' ? '–' : ' – '
+  }).join('')
+}
+
 /** "27 October 2026" (GB) or "October 27, 2026" (US) — a whole date for an email or a settings line. */
 export function formatLongDate(ymd: string, ts: TimeSettings | null | undefined): string {
   return formatYmd(ymd, timeSettingsOr(ts, 'formatLongDate'), { day: 'numeric', month: 'long', year: 'numeric' })

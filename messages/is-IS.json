@@ -674,7 +674,7 @@
       "dashboardActor": "Pantanayfirlit",
       "lineNew": "✓ Nýtt vildarkort · fyrsti stimpill þegar pöntunin er sótt",
       "lineFound": "✓ Vildarkort fannst · {n} af {target} · stimpill bætist við þegar pöntunin er sótt",
-      "lineReady": "✓ Vildarkort fannst · 🎁 Tilbúið: {reward}",
+      "lineReady": "🎁 Tilbúið: {reward}",
       "lineAdded": "✓ Bætt við: {reward}",
       "lineAlready": "✓ Vildarkort fannst · hefur þegar fengið stimpil fyrir þessa heimsókn",
       "useIt": "Nota",

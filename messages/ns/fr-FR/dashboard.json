@@ -462,7 +462,7 @@
     "dashboardActor": "Tableau de bord",
     "lineNew": "✓ Nouvelle carte de fidélité · premier tampon au retrait",
     "lineFound": "✓ Carte de fidélité trouvée · {n} sur {target} · tampon ajouté au retrait",
-    "lineReady": "✓ Carte de fidélité trouvée · 🎁 récompense prête : {reward}",
+    "lineReady": "🎁 Récompense prête : {reward}",
     "lineAdded": "✓ Récompense ajoutée : {reward}",
     "lineAlready": "✓ Carte de fidélité trouvée · tampon déjà obtenu pour cette visite",
     "useIt": "L’utiliser",

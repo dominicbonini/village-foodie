@@ -628,9 +628,6 @@
     "csv": {
       "collectionTime": "Pickup time"
     },
-    "accounts": {
-      "payAtTruck": "Pay at the truck"
-    },
     "daily": {
       "title": "Daily totals by tax rate",
       "button": "Daily totals by tax rate (CSV)",

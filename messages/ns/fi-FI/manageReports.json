@@ -110,7 +110,7 @@
     "online": "Verkossa",
     "walkUp": "Paikan päällä",
     "cardOnline": "Kortti verkossa",
-    "payAtTruck": "Maksu noudettaessa",
+    "payAtTruck": "Maksa noudettaessa",
     "cost": "Myytyjen annosten kustannus",
     "profit": "Voitto",
     "coverage": "{total, plural, one {Kustannus asetettu {withCost} annokselle # myydystä annoksesta} other {Kustannus asetettu {withCost} annokselle # myydystä annoksesta}}",

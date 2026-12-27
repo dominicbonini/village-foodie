@@ -1,5 +1,8 @@
 {
   "csv": {
     "collectionTime": "Heure de récupération"
+  },
+  "accounts": {
+    "payAtTruck": "Payer sur place"
   }
 }

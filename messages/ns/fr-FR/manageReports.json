@@ -110,7 +110,7 @@
     "online": "En ligne",
     "walkUp": "Au comptoir",
     "cardOnline": "Carte en ligne",
-    "payAtTruck": "Paiement sur place",
+    "payAtTruck": "Payer au retrait",
     "cost": "Coût des plats vendus",
     "profit": "Bénéfice",
     "coverage": "{total, plural, one {Coût renseigné pour {withCost} sur # plat vendu} many {Coût renseigné pour {withCost} sur # plats vendus} other {Coût renseigné pour {withCost} sur # plats vendus}}",

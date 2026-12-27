@@ -462,7 +462,7 @@
     "dashboardActor": "Valdymo skydelis",
     "lineNew": "✓ Nauja lojalumo kortelė · pirmas antspaudas atsiėmus",
     "lineFound": "✓ Rasta lojalumo kortelė · {n} iš {target} · antspaudas bus pridėtas atsiėmus",
-    "lineReady": "✓ Rasta lojalumo kortelė · 🎁 paruošta: {reward}",
+    "lineReady": "🎁 Paruošta: {reward}",
     "lineAdded": "✓ Pridėta: {reward}",
     "lineAlready": "✓ Rasta lojalumo kortelė · už šį apsilankymą antspaudas jau gautas",
     "useIt": "Panaudoti",

@@ -462,7 +462,7 @@
     "dashboardActor": "Sifarişlər paneli",
     "lineNew": "✓ Yeni loyallıq kartı · ilk möhür götürüləndə",
     "lineFound": "✓ Loyallıq kartı tapıldı · {n} / {target} · möhür götürüləndə əlavə olunur",
-    "lineReady": "✓ Loyallıq kartı tapıldı · 🎁 {reward} hazırdır",
+    "lineReady": "🎁 {reward} hazırdır",
     "lineAdded": "✓ {reward} əlavə edildi",
     "lineAlready": "✓ Loyallıq kartı tapıldı · bu ziyarət üçün artıq möhür alıb",
     "useIt": "İstifadə et",

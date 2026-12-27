@@ -462,7 +462,7 @@
     "dashboardActor": "Ohjauspaneeli",
     "lineNew": "✓ Uusi kanta-asiakaskortti · ensimmäinen leima noudettaessa",
     "lineFound": "✓ Kanta-asiakaskortti löytyi · {n}/{target} · leima noudettaessa",
-    "lineReady": "✓ Kanta-asiakaskortti löytyi · 🎁 {reward} valmis",
+    "lineReady": "🎁 {reward} valmis",
     "lineAdded": "✓ {reward} lisätty",
     "lineAlready": "✓ Kanta-asiakaskortti löytyi · leima tästä käynnistä on jo saatu",
     "useIt": "Käytä",

@@ -67,11 +67,6 @@
       "printHelp": "Print or display this code so customers can scan and pre-order. Place it at your counter, on your van, or share it online."
     }
   },
-  "manageReports": {
-    "accounts": {
-      "payAtTruck": "Pay at the truck"
-    }
-  },
   "socialPosts": {
     "socialTagPlaceholder": "@stellenboschfoodfest"
   },

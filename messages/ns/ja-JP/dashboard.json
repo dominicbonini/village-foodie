@@ -462,7 +462,7 @@
     "dashboardActor": "ダッシュボード",
     "lineNew": "✓ 新しいポイントカード · 受け取り時に最初のスタンプ",
     "lineFound": "✓ ポイントカードあり · {target}個中{n}個 · 受け取り時にスタンプ追加",
-    "lineReady": "✓ ポイントカードあり · 🎁 {reward}を利用可能",
+    "lineReady": "🎁 {reward}を利用可能",
     "lineAdded": "✓ {reward}を追加しました",
     "lineAlready": "✓ ポイントカードあり · 今回のご来店分のスタンプは付与済み",
     "useIt": "使う",

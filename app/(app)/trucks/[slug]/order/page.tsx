@@ -1958,37 +1958,46 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           if (!byCat.has(cat)) byCat.set(cat, [])
           byCat.get(cat)!.push(b)
         }
+        // review-fixes-1 (26 Dec 2026): the free dish sits under ITS OWN dish's category (e.g. PIZZA), indented like every other
+        // dish, last in that group — not after whichever category came last. Its category is the menu's word on the dish; a dish
+        // the menu no longer lists (it cannot be used then: loyaltyDishState) would fall to the bottom, still indented.
+        const loyaltyCat = loyaltyUsed?.dish ? ((menu?.items ?? []).find(i => i.name === loyaltyUsed.dish)?.category ?? null) : null
+        if (loyaltyCat && !byCat.has(loyaltyCat)) byCat.set(loyaltyCat, [])
         const orderedCats = [
           ...catOrder.filter(c => byCat.has(c)),
           ...[...byCat.keys()].filter(c => !catOrder.includes(c)),
         ]
-        return orderedCats.map(cat => (
-          <div key={cat}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">{cat}</p>
-            <div className="pl-3">
-              {byCat.get(cat)!.map(b => (
-                <OrderLineItem
-                  key={b.cartKey}
-                  name={b.menuItem.name}
-                  quantity={b.quantity}
-                  unitPrice={b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)}
-                  basePrice={b.menuItem.price}
-                  modifiers={b.modifiers}
-                  specialInstructions={b.specialInstructions}
-                  variant="customer"
-                />
-              ))}
-            </div>
+        // loyalty-2: the free dish — its own line at 0, never folded into a discount.
+        const loyaltyRow = loyaltyUsed?.dish ? (
+          <div className="flex items-center justify-between gap-1.5" data-loyalty-line="">
+            <span className="text-xs text-slate-600 flex-1 min-w-0">{tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish })}</span>
+            <span className="text-xs text-green-700 font-medium shrink-0">{tOrder('loyalty.free')}</span>
           </div>
-        ))
+        ) : null
+        return (<>
+          {orderedCats.map(cat => (
+            <div key={cat}>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">{cat}</p>
+              <div className="pl-3">
+                {byCat.get(cat)!.map(b => (
+                  <OrderLineItem
+                    key={b.cartKey}
+                    name={b.menuItem.name}
+                    quantity={b.quantity}
+                    unitPrice={b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)}
+                    basePrice={b.menuItem.price}
+                    modifiers={b.modifiers}
+                    specialInstructions={b.specialInstructions}
+                    variant="customer"
+                  />
+                ))}
+                {cat === loyaltyCat && loyaltyRow}
+              </div>
+            </div>
+          ))}
+          {!loyaltyCat && loyaltyRow && <div className="pl-3">{loyaltyRow}</div>}
+        </>)
       })()}
-      {/* loyalty-2: the free dish — its own line at 0, never folded into a discount. */}
-      {loyaltyUsed?.dish && (
-        <div className="flex justify-between text-xs" data-loyalty-line="">
-          <span className="text-slate-700">{tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish })}</span>
-          <span className="text-green-700 font-medium">{tOrder('loyalty.free')}</span>
-        </div>
-      )}
       {discountAmt > 0 && (
         <div className="flex justify-between text-xs">
           <span className="text-green-600">{!appliedCode && loyaltyDiscount ? tOrder('loyalty.rewardLine', { dish: loyaltyOffer?.label ?? '' }) : tOrder('code', { code: appliedCode?.code ?? '' })}</span>

@@ -77,11 +77,6 @@
       "walkup_orders": "Take and manage orders at the truck, paid on your own card terminal."
     }
   },
-  "manageReports": {
-    "accounts": {
-      "payAtTruck": "Pay at the truck"
-    }
-  },
   "errorsCustomer": {
     "delivery_not_found": "We couldn’t find that postal code.",
     "delivery_lookup_down": "We can’t check postal codes right now. Try again soon."

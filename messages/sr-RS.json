@@ -674,7 +674,7 @@
       "dashboardActor": "Kontrolna tabla",
       "lineNew": "✓ Nova kartica lojalnosti · prvi pečat pri preuzimanju",
       "lineFound": "✓ Kartica lojalnosti pronađena · {n} od {target} · pečat se dodaje pri preuzimanju",
-      "lineReady": "✓ Kartica lojalnosti pronađena · 🎁 nagrada spremna: {reward}",
+      "lineReady": "🎁 Nagrada spremna: {reward}",
       "lineAdded": "✓ Dodato: {reward}",
       "lineAlready": "✓ Kartica lojalnosti pronađena · pečat za ovu posetu je već dodeljen",
       "useIt": "Iskoristi",

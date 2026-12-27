@@ -110,7 +110,7 @@
     "online": "Tiešsaistē",
     "walkUp": "Uz vietas",
     "cardOnline": "Karte tiešsaistē",
-    "payAtTruck": "Apmaksa saņemot",
+    "payAtTruck": "Maksājiet saņemot",
     "cost": "Pārdoto ēdienu izmaksas",
     "profit": "Peļņa",
     "coverage": "{total, plural, zero {Izmaksas iestatītas {withCost} no # pārdotajiem ēdieniem} one {Izmaksas iestatītas {withCost} no # pārdotā ēdiena} other {Izmaksas iestatītas {withCost} no # pārdotajiem ēdieniem}}",

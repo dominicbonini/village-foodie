@@ -462,7 +462,7 @@
     "dashboardActor": "Dashboard",
     "lineNew": "✓ Neue Treuekarte · erster Stempel bei Abholung",
     "lineFound": "✓ Treuekarte gefunden · {n} von {target} · Stempel bei Abholung",
-    "lineReady": "✓ Treuekarte gefunden · 🎁 {reward} bereit",
+    "lineReady": "🎁 {reward} bereit",
     "lineAdded": "✓ {reward} hinzugefügt",
     "lineAlready": "✓ Treuekarte gefunden · Stempel für diesen Besuch schon erhalten",
     "useIt": "Einlösen",

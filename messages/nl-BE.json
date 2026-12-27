@@ -85,5 +85,10 @@
     "card": {
       "cardAndOut": "Kaart & onderweg"
     }
+  },
+  "manageReports": {
+    "accounts": {
+      "payAtTruck": "Ter plaatse betalen"
+    }
   }
 }

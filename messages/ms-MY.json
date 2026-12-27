@@ -674,7 +674,7 @@
       "dashboardActor": "Papan pemuka",
       "lineNew": "✓ Kad kesetiaan baharu · cop pertama semasa diambil",
       "lineFound": "✓ Kad kesetiaan ditemui · {n} daripada {target} · cop ditambah semasa diambil",
-      "lineReady": "✓ Kad kesetiaan ditemui · 🎁 {reward} sedia",
+      "lineReady": "🎁 {reward} sedia",
       "lineAdded": "✓ {reward} ditambah",
       "lineAlready": "✓ Kad kesetiaan ditemui · sudah dapat cop untuk lawatan ini",
       "useIt": "Guna",

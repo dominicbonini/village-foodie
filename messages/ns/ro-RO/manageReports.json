@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "La fața locului",
     "cardOnline": "Card online",
-    "payAtTruck": "Plata la ridicare",
+    "payAtTruck": "Plătiți la ridicare",
     "cost": "Costul preparatelor vândute",
     "profit": "Profit",
     "coverage": "{total, plural, one {Cost setat pentru {withCost} din # preparat vândut} few {Cost setat pentru {withCost} din # preparate vândute} other {Cost setat pentru {withCost} din # de preparate vândute}}",

@@ -462,7 +462,7 @@
     "dashboardActor": "Dasbor",
     "lineNew": "✓ Kartu loyalitas baru · stempel pertama saat diambil",
     "lineFound": "✓ Kartu loyalitas ditemukan · {n} dari {target} · stempel ditambahkan saat diambil",
-    "lineReady": "✓ Kartu loyalitas ditemukan · 🎁 {reward} siap",
+    "lineReady": "🎁 {reward} siap",
     "lineAdded": "✓ {reward} ditambahkan",
     "lineAlready": "✓ Kartu loyalitas ditemukan · sudah dapat stempel untuk kunjungan ini",
     "useIt": "Gunakan",

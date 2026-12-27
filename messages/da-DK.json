@@ -674,7 +674,7 @@
       "dashboardActor": "Oversigt",
       "lineNew": "✓ Nyt loyalitetskort · første stempel ved afhentning",
       "lineFound": "✓ Loyalitetskort fundet · {n} af {target} · stempel ved afhentning",
-      "lineReady": "✓ Loyalitetskort fundet · 🎁 {reward} er klar",
+      "lineReady": "🎁 {reward} er klar",
       "lineAdded": "✓ {reward} tilføjet",
       "lineAlready": "✓ Loyalitetskort fundet · har allerede fået stempel for dette besøg",
       "useIt": "Brug den",

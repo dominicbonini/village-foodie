@@ -462,7 +462,7 @@
     "dashboardActor": "Nadzorna plošča",
     "lineNew": "✓ Nova kartica zvestobe · prvi žig ob prevzemu",
     "lineFound": "✓ Kartica zvestobe najdena · {n} od {target} · žig ob prevzemu",
-    "lineReady": "✓ Kartica zvestobe najdena · 🎁 nagrada pripravljena: {reward}",
+    "lineReady": "🎁 Nagrada pripravljena: {reward}",
     "lineAdded": "✓ Dodano: {reward}",
     "lineAlready": "✓ Kartica zvestobe najdena · žig za ta obisk je že dodeljen",
     "useIt": "Uporabi",

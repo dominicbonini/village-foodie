@@ -674,7 +674,7 @@
       "dashboardActor": "Översikt",
       "lineNew": "✓ Nytt lojalitetskort · första stämpeln vid upphämtning",
       "lineFound": "✓ Lojalitetskort hittat · {n} av {target} · stämpel läggs till vid upphämtning",
-      "lineReady": "✓ Lojalitetskort hittat · 🎁 belöning klar: {reward}",
+      "lineReady": "🎁 Belöning klar: {reward}",
       "lineAdded": "✓ {reward} har lagts till",
       "lineAlready": "✓ Lojalitetskort hittat · har redan fått en stämpel för det här besöket",
       "useIt": "Använd",

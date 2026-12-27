@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "En ventanilla",
     "cardOnline": "Tarjeta online",
-    "payAtTruck": "Pago al recoger",
+    "payAtTruck": "Paga al recoger",
     "cost": "Coste de los platos vendidos",
     "profit": "Beneficio",
     "coverage": "{total, plural, one {Coste indicado en {withCost} de # plato vendido} many {Coste indicado en {withCost} de # platos vendidos} other {Coste indicado en {withCost} de # platos vendidos}}",

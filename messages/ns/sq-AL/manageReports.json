@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "Në vend",
     "cardOnline": "Kartë online",
-    "payAtTruck": "Pagesë në marrje",
+    "payAtTruck": "Paguaj në marrje",
     "cost": "Kostoja e pjatave të shitura",
     "profit": "Fitimi",
     "coverage": "{total, plural, one {Kosto e caktuar për {withCost} nga # pjatë e shitur} other {Kosto e caktuar për {withCost} nga # pjata të shitura}}",

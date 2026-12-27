@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "Walk-up",
     "cardOnline": "Card online",
-    "payAtTruck": "Pay at Hatch",
+    "payAtTruck": "Pay at the truck",
     "cost": "Cost of dishes sold",
     "profit": "Profit",
     "coverage": "{total, plural, one {Cost set for {withCost} of # dish sold} other {Cost set for {withCost} of # dishes sold}}",

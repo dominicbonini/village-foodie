@@ -462,7 +462,7 @@
     "dashboardActor": "Töölaud",
     "lineNew": "✓ Uus püsikliendikaart · esimene tempel kättesaamisel",
     "lineFound": "✓ Püsikliendikaart leitud · {n}/{target} · tempel kättesaamisel",
-    "lineReady": "✓ Püsikliendikaart leitud · 🎁 {reward} on valmis",
+    "lineReady": "🎁 {reward} on valmis",
     "lineAdded": "✓ {reward} lisatud",
     "lineAlready": "✓ Püsikliendikaart leitud · selle külastuse tempel on juba saadud",
     "useIt": "Kasuta",

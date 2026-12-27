@@ -674,7 +674,7 @@
       "dashboardActor": "控制台",
       "lineNew": "✓ 新集點卡 · 取餐時集第一點",
       "lineFound": "✓ 找到集點卡 · {n}/{target} · 取餐時集點",
-      "lineReady": "✓ 找到集點卡 · 🎁 {reward} 已可兌換",
+      "lineReady": "🎁 {reward} 已可兌換",
       "lineAdded": "✓ 已加入 {reward}",
       "lineAlready": "✓ 找到集點卡 · 這次消費已集過點",
       "useIt": "使用",

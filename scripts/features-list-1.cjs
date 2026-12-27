@@ -33,6 +33,9 @@ const ROWS = () => WF.rowsWith(WF.WORLD)
 const FAQ = () => JSON.parse(JSON.stringify({ faq_sections: FIX.faq_sections, faq_items: FIX.faq_items, faq_translations: [] }))
 const text = s => String(s).replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, '\'').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim()
+  // ⚠️ RE-PINNED (review-fixes-1, 26 December 2026): a feature name's hyphen is followed by an invisible WORD JOINER (U+2060,
+  // FeaturesPlanTable keepHyphens) so it never breaks there; the visible text is the message's, so the comparison drops it.
+  .replace(/\u2060/g, '')
 
 async function render(ctx, page, seg) {
   const M = await ctx.bundle(`fl1-${page.replace(/\W+/g, '-')}`, `export { default as Page } from '${page}'\nexport { clearPlanCatalogCache as __p } from '@/lib/plans-server'`)

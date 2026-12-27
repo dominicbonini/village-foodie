@@ -110,7 +110,7 @@
     "online": "Internetu",
     "walkUp": "Vietoje",
     "cardOnline": "Kortele internetu",
-    "payAtTruck": "Mokėjimas atsiimant",
+    "payAtTruck": "Mokėkite atsiimdami",
     "cost": "Parduotų patiekalų savikaina",
     "profit": "Pelnas",
     "coverage": "{total, plural, one {Savikaina nustatyta {withCost} iš # parduoto patiekalo} few {Savikaina nustatyta {withCost} iš # parduotų patiekalų} many {Savikaina nustatyta {withCost} iš # parduoto patiekalo} other {Savikaina nustatyta {withCost} iš # parduotų patiekalų}}",

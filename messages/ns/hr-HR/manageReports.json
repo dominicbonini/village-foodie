@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "Na licu mjesta",
     "cardOnline": "Kartica online",
-    "payAtTruck": "Plaćanje pri preuzimanju",
+    "payAtTruck": "Platite pri preuzimanju",
     "cost": "Trošak prodanih jela",
     "profit": "Dobit",
     "coverage": "{total, plural, one {Trošak postavljen za {withCost} od # prodanog jela} few {Trošak postavljen za {withCost} od # prodana jela} other {Trošak postavljen za {withCost} od # prodanih jela}}",

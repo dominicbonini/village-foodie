@@ -1520,7 +1520,7 @@ export function OrderCard({
                           It is a <p> and not a <button> because Full's row is a tick target carrying a
                           price column and this one is neither — that is the ITEM RENDERER differing,
                           which is deliberate and stays. The TYPE does not differ. */}
-                      <p className="text-sm font-normal text-slate-900 py-1.5">{line.quantity}× {line.name}{line.loyalty && <LoyaltyBadge label={t('loyaltyBadge')} />}</p>
+                      <p className="text-sm font-normal text-slate-900 py-1.5">{line.quantity}×{'\u00A0'}{line.name}{line.loyalty && <>{' '}<LoyaltyBadge label={t('loyaltyBadge')} /></>}</p>
                       {(line.modifiers?.length || line.note) && (
                         /* `pl-4` is Full's indent for this block (it read `pl-3` here). */
                         <div className="pl-4">
@@ -1629,8 +1629,11 @@ export function OrderCard({
                               : 'cursor-default'
                           }`}>
                           <span className={`flex-1 font-normal transition-all ${allDone ? 'line-through text-slate-400' : 'text-slate-900'}`}>
-                            {line.quantity}× {line.name}
-                            {(line as { loyalty?: unknown }).loyalty === true && <LoyaltyBadge label={t('loyaltyBadge')} />}
+                            {/* review-fixes-1 (26 Dec 2026): "1×" and the dish stay together (a no-break space), and the LOYALTY badge follows
+                                after an ordinary space, so it wraps to the next line as a whole instead of pushing "1×" onto a line of its own
+                                and the price out of its column. */}
+                            {line.quantity}×{'\u00A0'}{line.name}
+                            {(line as { loyalty?: unknown }).loyalty === true && <>{' '}<LoyaltyBadge label={t('loyaltyBadge')} /></>}
                             {partDone && <span className="text-orange-500 text-xs font-black ml-1.5">({struck}/{line.quantity})</span>}
                           </span>
                           {/* ⚠️ THE `✓` ARM IS NOT MONEY AND IS UNTOUCHED — it is the all-struck mark,
@@ -1785,5 +1788,5 @@ export function OrderCard({
 
 /** loyalty-2 (25 December 2026): the small "LOYALTY" mark on a stamp card reward's line — the dish is cooked like any other. */
 function LoyaltyBadge({ label }: { label: string }) {
-  return <span className="ml-1.5 align-middle text-[10px] font-black tracking-wide leading-none px-1.5 py-0.5 rounded bg-violet-100 text-violet-700" data-loyalty-badge="">{label}</span>
+  return <span className="ml-0.5 inline-block whitespace-nowrap align-middle text-[10px] font-black tracking-wide leading-none px-1.5 py-0.5 rounded bg-violet-100 text-violet-700" data-loyalty-badge="">{label}</span>
 }

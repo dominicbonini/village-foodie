@@ -462,7 +462,7 @@
     "dashboardActor": "대시보드",
     "lineNew": "✓ 새 단골 카드 · 픽업 시 첫 스탬프",
     "lineFound": "✓ 단골 카드 확인 · {target}개 중 {n}개 · 픽업 시 스탬프 적립",
-    "lineReady": "✓ 단골 카드 확인 · 🎁 {reward} 준비됨",
+    "lineReady": "🎁 {reward} 준비됨",
     "lineAdded": "✓ {reward} 추가됨",
     "lineAlready": "✓ 단골 카드 확인 · 이번 방문 스탬프는 이미 적립됨",
     "useIt": "사용하기",

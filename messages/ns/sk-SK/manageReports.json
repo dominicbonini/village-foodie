@@ -110,7 +110,7 @@
     "online": "Online",
     "walkUp": "Na mieste",
     "cardOnline": "Kartou online",
-    "payAtTruck": "Platba pri vyzdvihnutí",
+    "payAtTruck": "Zaplatiť pri vyzdvihnutí",
     "cost": "Náklady na predané jedlá",
     "profit": "Zisk",
     "coverage": "{total, plural, one {Náklady zadané pri {withCost} z # predaného jedla} few {Náklady zadané pri {withCost} z # predaných jedál} many {Náklady zadané pri {withCost} z # predaného jedla} other {Náklady zadané pri {withCost} z # predaných jedál}}",

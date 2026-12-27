@@ -674,7 +674,7 @@
       "dashboardActor": "Painel",
       "lineNew": "✓ Novo cartão de fidelização · primeiro carimbo no levantamento",
       "lineFound": "✓ Cartão de fidelização encontrado · {n} de {target} · carimbo no levantamento",
-      "lineReady": "✓ Cartão de fidelização encontrado · 🎁 recompensa pronta: {reward}",
+      "lineReady": "🎁 Recompensa pronta: {reward}",
       "lineAdded": "✓ Adicionado: {reward}",
       "lineAlready": "✓ Cartão de fidelização encontrado · já recebeu um carimbo nesta visita",
       "useIt": "Usar",

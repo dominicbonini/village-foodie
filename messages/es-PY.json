@@ -1420,7 +1420,7 @@
       "collectionTime": "Horario de retiro"
     },
     "accounts": {
-      "payAtTruck": "Pago al retirar",
+      "payAtTruck": "Pagá al retirar",
       "cost": "Costo de los platos vendidos",
       "coverage": "{total, plural, one {Costo indicado en {withCost} de # plato vendido} many {Costo indicado en {withCost} de # platos vendidos} other {Costo indicado en {withCost} de # platos vendidos}}",
       "partial": "Los platos sin costo no se incluyen en el costo, así que esta ganancia es mayor de lo que es en realidad. Agregá un costo a cada plato en la pestaña Menú.",

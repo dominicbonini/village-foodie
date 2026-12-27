@@ -9,7 +9,8 @@ import { useCountrySettings } from '@/components/CountrySettingsProvider'
 import { periodKindFor, recentPeriods, defaultPeriod } from '@/lib/accounts/periods'
 import { dailyTotals, dailyTotalsCsv, type DailyInput, type DailyWords } from '@/lib/accounts/daily-totals'
 import { registrationKindOf } from '@/lib/business-details'
-import { getLocalDateInTz } from '@/lib/time-utils'
+import { getLocalDateInTz, formatYmdRange } from '@/lib/time-utils'
+import { useTruckTime } from '@/components/TruckTimeContext'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/manageReports'
 import '@/lib/i18n/catalog/manageSettings'
@@ -26,6 +27,7 @@ export function DailyTotalsCsv({ truck, api, currency }: {
   currency: string
 }) {
   const cs = useCountrySettings()
+  const ts = useTruckTime()   // review-fixes-1: the period names in the app's date style ("1–30 Nov 2026"), not ISO
   const t = useT('manageReports')
   const tS = useT('manageSettings')
   const country = truck.country ?? cs.countryCode
@@ -77,7 +79,7 @@ export function DailyTotalsCsv({ truck, api, currency }: {
       <p className="text-xs text-slate-500 mt-0.5">{t('daily.help')}</p>
       <div className="flex flex-wrap items-center gap-2 mt-2">
         <select aria-label={t('daily.period')} value={choice} onChange={e => pick(e.target.value)} className={sel} data-daily-period>
-          {presets.map(p => <option key={`${p.from}|${p.to}`} value={`${p.from}|${p.to}`}>{`${p.from} – ${p.to}`}</option>)}
+          {presets.map(p => <option key={`${p.from}|${p.to}`} value={`${p.from}|${p.to}`}>{formatYmdRange(p.from, p.to, ts)}</option>)}
           <option value="custom">{t('daily.custom')}</option>
         </select>
         {choice === 'custom' && (<>

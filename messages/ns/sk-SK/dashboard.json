@@ -462,7 +462,7 @@
     "dashboardActor": "Prehľad",
     "lineNew": "✓ Nová vernostná karta · prvá pečiatka pri vyzdvihnutí",
     "lineFound": "✓ Vernostná karta nájdená · {n} z {target} · pečiatka pri vyzdvihnutí",
-    "lineReady": "✓ Vernostná karta nájdená · 🎁 pripravená odmena: {reward}",
+    "lineReady": "🎁 Pripravená odmena: {reward}",
     "lineAdded": "✓ Pridané: {reward}",
     "lineAlready": "✓ Vernostná karta nájdená · pečiatku za túto návštevu už dostal(a)",
     "useIt": "Použiť",

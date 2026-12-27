@@ -674,7 +674,7 @@
       "dashboardActor": "Dashboard",
       "lineNew": "✓ Nuova carta fedeltà · primo timbro al ritiro",
       "lineFound": "✓ Carta fedeltà trovata · {n} di {target} · timbro aggiunto al ritiro",
-      "lineReady": "✓ Carta fedeltà trovata · 🎁 Premio pronto: {reward}",
+      "lineReady": "🎁 Premio pronto: {reward}",
       "lineAdded": "✓ Aggiunto: {reward}",
       "lineAlready": "✓ Carta fedeltà trovata · timbro già ricevuto per questa visita",
       "useIt": "Usalo",

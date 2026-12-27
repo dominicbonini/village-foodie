@@ -110,7 +110,7 @@
     "online": "En línia",
     "walkUp": "Presencial",
     "cardOnline": "Targeta en línia",
-    "payAtTruck": "Pagament en recollir",
+    "payAtTruck": "Paga en recollir",
     "cost": "Cost dels plats venuts",
     "profit": "Benefici",
     "coverage": "{total, plural, one {Cost configurat per a {withCost} de # plat venut} other {Cost configurat per a {withCost} de # plats venuts}}",

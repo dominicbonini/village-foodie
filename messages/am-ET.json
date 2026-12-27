@@ -674,7 +674,7 @@
       "dashboardActor": "ዳሽቦርድ",
       "lineNew": "✓ አዲስ የታማኝነት ካርድ · ሲወሰድ የመጀመሪያው ማህተም",
       "lineFound": "✓ የታማኝነት ካርድ ተገኝቷል · ከ{target} {n} · ሲወሰድ ማህተም ይታከላል",
-      "lineReady": "✓ የታማኝነት ካርድ ተገኝቷል · 🎁 {reward} ዝግጁ ነው",
+      "lineReady": "🎁 {reward} ዝግጁ ነው",
       "lineAdded": "✓ {reward} ታክሏል",
       "lineAlready": "✓ የታማኝነት ካርድ ተገኝቷል · ለዚህ ጉብኝት ማህተም አስቀድሞ ተሰጥቷል",
       "useIt": "ይጠቀሙበት",

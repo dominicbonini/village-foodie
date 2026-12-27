@@ -27,11 +27,6 @@
       }
     }
   },
-  "manageReports": {
-    "accounts": {
-      "payAtTruck": "Pay at the truck"
-    }
-  },
   "errorsCustomer": {
     "delivery_not_found": "We couldn’t find that Eircode.",
     "delivery_lookup_down": "We can’t check Eircodes right now. Try again soon."

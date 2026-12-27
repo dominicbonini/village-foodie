@@ -204,9 +204,6 @@
   "manageReports": {
     "csv": {
       "collectionTime": "Pick-up time"
-    },
-    "accounts": {
-      "payAtTruck": "Pay at the truck"
     }
   },
   "socialPosts": {

@@ -462,7 +462,7 @@
     "dashboardActor": "Oversikt",
     "lineNew": "✓ Nytt lojalitetskort · første stempel ved henting",
     "lineFound": "✓ Lojalitetskort funnet · {n} av {target} · stempel ved henting",
-    "lineReady": "✓ Lojalitetskort funnet · 🎁 {reward} klar",
+    "lineReady": "🎁 {reward} klar",
     "lineAdded": "✓ {reward} lagt til",
     "lineAlready": "✓ Lojalitetskort funnet · har allerede fått stempel for dette besøket",
     "useIt": "Bruk den",

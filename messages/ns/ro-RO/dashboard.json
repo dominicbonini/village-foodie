@@ -462,7 +462,7 @@
     "dashboardActor": "Panou de control",
     "lineNew": "✓ Card de fidelitate nou · prima ștampilă la ridicare",
     "lineFound": "✓ Card de fidelitate găsit · {n} din {target} · ștampila se adaugă la ridicare",
-    "lineReady": "✓ Card de fidelitate găsit · 🎁 recompensă gata: {reward}",
+    "lineReady": "🎁 Recompensă gata: {reward}",
     "lineAdded": "✓ Adăugat: {reward}",
     "lineAlready": "✓ Card de fidelitate găsit · a primit deja o ștampilă pentru această vizită",
     "useIt": "Folosiți-o",

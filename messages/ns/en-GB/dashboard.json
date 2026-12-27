@@ -462,7 +462,7 @@
     "dashboardActor": "Dashboard",
     "lineNew": "✓ New loyalty card · first stamp when collected",
     "lineFound": "✓ Loyalty card found · {n} of {target} · stamp added when collected",
-    "lineReady": "✓ Loyalty card found · 🎁 {reward} ready",
+    "lineReady": "🎁 {reward} ready",
     "lineAdded": "✓ {reward} added",
     "lineAlready": "✓ Loyalty card found · already got a stamp for this visit",
     "useIt": "Use it",

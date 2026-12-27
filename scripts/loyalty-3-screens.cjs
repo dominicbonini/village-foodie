@@ -322,7 +322,8 @@ async function line(browser, size) {
     await email.fill('again@example.com'); await page.waitForTimeout(1000)
     t(`${W} "✓ Loyalty card found · already got a stamp for this visit"`, (await lineTxt()) === '✓ Loyalty card found · already got a stamp for this visit')
     await email.fill('ready@example.com'); await page.waitForTimeout(1000)
-    t(`${W} "✓ Loyalty card found · 🎁 Free Margherita ready" with an orange "Use it"`, (await lineTxt()).startsWith('✓ Loyalty card found · 🎁 Free Margherita ready') && (await txtOf(page, '[data-loyalty-line-use]:visible')) === 'Use it' && /\bbg-orange-600\b/.test(await page.locator('[data-loyalty-line-use]:visible').first().getAttribute('class')))
+    // ⚠️ RE-PINNED (review-fixes-1, 26 December 2026): the ready state drops "✓ Loyalty card found ·" so it fits one line at tablet widths
+    t(`${W} "🎁 Free Margherita ready" with an orange "Use it"`, (await lineTxt()).startsWith('🎁 Free Margherita ready') && (await txtOf(page, '[data-loyalty-line-use]:visible')) === 'Use it' && /\bbg-orange-600\b/.test(await page.locator('[data-loyalty-line-use]:visible').first().getAttribute('class')))
     await shot(page, '5-line-ready', size, 'details[open]')
     await page.locator('[data-loyalty-line-use]:visible').click(); await page.waitForTimeout(500)
     const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')

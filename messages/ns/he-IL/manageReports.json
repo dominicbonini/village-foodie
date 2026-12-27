@@ -110,7 +110,7 @@
     "online": "אונליין",
     "walkUp": "הזמנה במקום",
     "cardOnline": "כרטיס אונליין",
-    "payAtTruck": "תשלום באיסוף",
+    "payAtTruck": "תשלום במקום",
     "cost": "עלות המנות שנמכרו",
     "profit": "רווח",
     "coverage": "{total, plural, one {עלות מוגדרת: {withCost} מתוך מנה אחת שנמכרה} two {עלות מוגדרת: {withCost} מתוך שתי מנות שנמכרו} other {עלות מוגדרת: {withCost} מתוך # מנות שנמכרו}}",
