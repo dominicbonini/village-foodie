@@ -213,3 +213,22 @@ Coverage:
 - The dev server I started for this round was stopped.
 - The base worktree was removed.
 - Nothing is left running.
+
+---
+
+## 9 · Addendum — Q1 and Q2 done (27 December 2026, commit a0c85c45)
+
+Dominic answered **Q1 A** and **Q2 A**.
+
+- **Q1:** three strings now say "the daily summary" instead of "the file for your accountant" (`qbHidden`, `help.quickbooks`, `err.sageRate`), in en-GB and all 54 bases. es-AR / es-PY / es-UY keep voseo ("Usá el resumen diario"). es-MX keeps only its `help.quickbooks` override ("captura"); its other two overrides now matched es-ES and were removed.
+- **Q2:** 16 unused manageReports keys were removed from every language file (114 files): `summary.totals`, `filter.show`, `itemsSold.title`, `sections.accounting`, `accounting.title/accountant/line/rangeFrom/rangeTo`, `accounts.downloadOrders/downloadEvents/downloadHelp`, `accountingTab.sending/asDrafts/eachMorning/loadError`.
+  - The §7 list said `accounts.help`, but that key is still used (the Money card's note), so it stays. The unused one was `accounts.downloadHelp`.
+  - Four keys that §7 did not name were also made unused by this round, and are removed too: `filter.show`, `itemsSold.title`, `summary.totals`, `accountingTab.loadError`.
+- **Checks:**
+  - split check passes;
+  - messages-parity 65 failed, all already failing at base (4 fewer than base);
+  - reports-sales-1 68/0 (it now checks Q1/Q2);
+  - reports-layout-1 74/0, accounting-1 153/0, accounting-1-screens 106/0, loyalty-2 121/0, loyalty-3 86/0;
+  - reviews-1 87/1 and costs-accounts-1 fail exactly as at base;
+  - tsc clean.
+- **Harness changes:** `scripts/_reports-sales-1-keys.cjs` (the removed and changed keys) is read by accounting-1, reports-layout-1 and messages-parity 1e.
