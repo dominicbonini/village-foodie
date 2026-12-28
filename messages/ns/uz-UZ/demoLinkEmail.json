@@ -1,8 +1,7 @@
 {
-  "subject": "HatchGrab demongiz — mana havolangiz",
+  "subject": "HatchGrab demongiz havolasi",
   "heading": "Demongiz tayyor",
-  "intro": "Mana menyungiz asosida yaratgan demomiz havolasi. Undan mijozlaringizdan biri kabi buyurtma bering, soʻng buyurtma ish panelingizga qanday kelishini kuzating. Hisobga kirish shart emas — shunchaki bosing.",
+  "intro": "Menyuingiz joylangan demo havolasi shu yerda. Tizimga kirish shart emas: shunchaki bosing. Har safar ochganingizda sinab koʻrish uchun yangi savdo kuni tayyor boʻladi.",
   "button": "Demoni ochish",
-  "deletionOn": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: {date} kuni uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing.",
-  "deletionWeek": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: 7 kundan keyin uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing."
+  "keepUntil": "Demongizni {date} gacha saqlaymiz, soʻng uni menyungiz bilan birga oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun demoda “Bepul boshlash” tugmasini bosing: u oʻzingizning hisobingizga oʻtadi. Karta talab qilinmaydi."
 }

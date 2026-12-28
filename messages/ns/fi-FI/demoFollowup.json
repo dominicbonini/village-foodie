@@ -5,5 +5,7 @@
   "help": "Jos sinulla on kysyttävää tai haluat apua ruokarekkasi käyttöönotossa, vastaa vain tähän sähköpostiin. Vastaan sinulle henkilökohtaisesti, ja autan aina mielelläni.",
   "signoff": "Parhain terveisin,",
   "role": "Perustaja, HatchGrab",
-  "stop": "Vastaa ”lopeta”, niin en lähetä sinulle enää sähköpostia."
+  "stopLink": "Lopeta nämä sähköpostit",
+  "stopped": "Et saa enää demoon liittyviä sähköposteja.",
+  "stopInvalid": "Tämä linkki ei ole voimassa."
 }

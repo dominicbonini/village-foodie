@@ -2251,12 +2251,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Ang HatchGrab demo mo — narito ang link pabalik",
-    "heading": "Naka-save na ang demo mo",
-    "intro": "Narito ang link pabalik sa demo na may menu mo. Hindi kailangan ng login — i-tap lang.",
-    "button": "Buksan ang demo ko",
-    "freshDay": "Tuwing babalik ka, magse-set up kami ng bagong araw ng pagtitinda para may mapaglaruan ka.",
-    "deletion": "Demo ito, kaya hindi namin ito itatago habambuhay — buburahin namin ito at ang menu sa\n                <b>{date}</b> ({days, plural, one {# araw} other {# araw}}). Kung mag-sign up ka bago\n                iyon, sasama sa iyo ang menu mo.",
     "notSent": "Na-save, pero hindi namin maipadala ang email ngayon."
   },
   "demoGetStarted": {
@@ -7199,12 +7193,8 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Ang HatchGrab demo mo — narito ang link mo",
     "heading": "Ready na ang demo mo",
-    "intro": "Narito ang link sa demo na ginawa namin mula sa menu mo. Mag-order dito na parang isa ka sa mga customer mo, tapos panoorin ang pagdating ng order sa iyong dashboard. Walang login na kailangan — i-tap lang ito.",
-    "button": "Buksan ang demo ko",
-    "deletionOn": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, sa {date}. Para mapanatili ang menu mo, i-tap ang “Simulan nang libre” sa demo bago ito ma-delete.",
-    "deletionWeek": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, pagkalipas ng 7 araw. Para mapanatili ang menu mo, i-tap ang “Simulan nang libre” sa demo bago ito ma-delete."
+    "button": "Buksan ang demo ko"
   },
   "demoFollowup": {
     "subject": "Salamat sa pagsubok sa HatchGrab",
@@ -7212,8 +7202,7 @@
     "intro": "Ako si Dominic, ang founder ng HatchGrab. Maraming salamat sa pagsubok ng demo gamit ang menu mo.",
     "help": "Kung may tanong ka, o gusto mo ng tulong sa pag-set up ng truck mo, i-reply mo lang ang email na ito. Ako mismo ang sasagot sa iyo, at lagi akong masayang tumulong.",
     "signoff": "Ingat,",
-    "role": "Founder, HatchGrab",
-    "stop": "Mag-reply ng “stop” at hindi na kita ie-email ulit."
+    "role": "Founder, HatchGrab"
   },
   "demoWalk": {
     "defaultName": "Mika",

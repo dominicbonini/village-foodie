@@ -5,5 +5,7 @@
   "help": "Om du har frågor eller vill ha hjälp att sätta upp din foodtruck är det bara att svara på det här mejlet. Jag svarar personligen och hjälper gärna till.",
   "signoff": "Vänliga hälsningar",
   "role": "Grundare, HatchGrab",
-  "stop": "Svara ”stopp” så mejlar jag dig inte igen."
+  "stopLink": "Stoppa de här mejlen",
+  "stopped": "Du får inga fler mejl om demon.",
+  "stopInvalid": "Den här länken är inte giltig."
 }

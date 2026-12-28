@@ -5,5 +5,7 @@
   "help": "Savollaringiz boʻlsa yoki fudtrakingizni sozlashda yordam kerak boʻlsa, shu xatga javob yozing. Sizga shaxsan oʻzim javob beraman — yordam berishdan doim xursandman.",
   "signoff": "Eng yaxshi tilaklar bilan,",
   "role": "HatchGrab asoschisi",
-  "stop": "“stop” deb javob yozsangiz, sizga boshqa xat yubormayman."
+  "stopLink": "Bu xatlarni toʻxtatish",
+  "stopped": "Endi demo haqidagi xatlar kelmaydi.",
+  "stopInvalid": "Bu havola yaroqsiz."
 }

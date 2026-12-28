@@ -1,8 +1,7 @@
 {
-  "subject": "Tu demo de HatchGrab: aquí tienes tu enlace",
+  "subject": "El enlace a tu demo de HatchGrab",
   "heading": "Tu demo está lista",
-  "intro": "Aquí tienes el enlace a la demo que hemos creado con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
+  "intro": "Aquí tienes el enlace a la demo con tu carta. No hace falta iniciar sesión: solo tienes que tocarlo. Cada vez que la abras, tendrás un día de venta nuevo para probar.",
   "button": "Abrir mi demo",
-  "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine.",
-  "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, pasados 7 días. Para conservar tu carta, pulsa “Empezar gratis” en la demo antes de que se elimine."
+  "keepUntil": "Guardaremos tu demo hasta el {date}; después la eliminaremos junto con tu carta. Para conservar tu carta, pulsa “Empezar gratis” en la demo: pasará a tu propia cuenta. Sin tarjeta."
 }

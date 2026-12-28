@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Vaše demo HatchGrab — tady je odkaz zpět",
-    "heading": "Vaše demo je uložené",
-    "intro": "Tady je odkaz zpět na demo s vaším jídelním lístkem. Přihlášení není potřeba — stačí na něj klepnout.",
-    "button": "Otevřít moje demo",
-    "freshDay": "Pokaždé, když se vrátíte, připravíme nový den prodeje, abyste si měli s čím hrát.",
-    "deletion": "Tohle je demo, takže ho neuchováváme navždy — demo i jídelní lístek smažeme\n                <b>{date}</b> (za {days, plural, one {# den} few {# dny} other {# dní}}). Pokud se zaregistrujete\n                dřív, váš jídelní lístek půjde s vámi.",
     "notSent": "Uloženo, ale e-mail se teď nepodařilo odeslat."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Vyberte…"
   },
   "demoLinkEmail": {
-    "subject": "Vaše demo HatchGrab — tady je odkaz",
+    "subject": "Odkaz na vaše demo HatchGrab",
     "heading": "Vaše demo je připravené",
-    "intro": "Tady je odkaz na demo, které jsme vytvořili z vašeho jídelního lístku. Objednejte si z něj jako jeden z vašich zákazníků a pak sledujte, jak objednávka dorazí do vašeho přehledu. Není potřeba se přihlašovat — stačí klepnout.",
+    "intro": "Tady je odkaz na demo s vaším jídelním lístkem. Přihlášení není potřeba: stačí na něj klepnout. Pokaždé, když ho otevřete, čeká vás nový den prodeje na vyzkoušení.",
     "button": "Otevřít moje demo",
-    "deletionOn": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme.",
-    "deletionWeek": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 7 dnech. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme."
+    "keepUntil": "Vaše demo si necháme do {date}, pak ho i s vaším jídelním lístkem smažeme. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“: přesune se do vašeho vlastního účtu. Bez platební karty."
   },
   "demoFollowup": {
     "subject": "Děkuji, že jste vyzkoušeli HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Pokud máte jakékoli dotazy nebo byste chtěli pomoct s nastavením svého food trucku, stačí odpovědět na tento e-mail. Ozvu se vám osobně a vždy rád pomůžu.",
     "signoff": "S pozdravem",
     "role": "Zakladatel, HatchGrab",
-    "stop": "Odpovězte „stop“ a už vám nebudu psát."
+    "stopLink": "Zrušit tyto e-maily",
+    "stopped": "Další e-maily k demu už nedostanete.",
+    "stopInvalid": "Tento odkaz není platný."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Bez platební karty.",
     "openDemo": "Nebo otevřete své demo",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Zrušit tyto e-maily"
   },
   "locationBanner": {
     "question": "Vaše země: {country}?",

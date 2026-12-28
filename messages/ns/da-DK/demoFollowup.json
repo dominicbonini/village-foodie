@@ -5,5 +5,7 @@
   "help": "Hvis du har spørgsmål eller gerne vil have en hånd med at sætte din foodtruck op, så svar bare på denne mail. Jeg svarer dig personligt og hjælper altid gerne.",
   "signoff": "Bedste hilsner",
   "role": "Stifter, HatchGrab",
-  "stop": "Svar »stop«, så skriver jeg ikke til dig igen."
+  "stopLink": "Stop disse e-mails",
+  "stopped": "Du får ikke flere e-mails om demoen.",
+  "stopInvalid": "Dette link er ikke gyldigt."
 }

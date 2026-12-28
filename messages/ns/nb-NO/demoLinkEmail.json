@@ -1,8 +1,7 @@
 {
-  "subject": "HatchGrab-demoen din – her er lenken",
+  "subject": "Lenken til HatchGrab-demoen din",
   "heading": "Demoen din er klar",
-  "intro": "Her er lenken til demoen vi lagde av menyen din. Bestill fra den som en av kundene dine, og se bestillingen komme inn i oversikten din. Ingen innlogging nødvendig – bare trykk på den.",
+  "intro": "Her er lenken til demoen med menyen din. Du trenger ikke logge inn: Bare trykk på den. Hver gang du åpner den, venter en ny salgsdag du kan prøve.",
   "button": "Åpne demoen min",
-  "deletionOn": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, den {date}. Vil du beholde menyen din, trykker du på «Start gratis» i demoen før den slettes.",
-  "deletionWeek": "Dette er en demo, så vi tar ikke vare på den: Vi sletter den, og menyen du lastet opp, etter 7 dager. Vil du beholde menyen din, trykker du på «Start gratis» i demoen før den slettes."
+  "keepUntil": "Vi tar vare på demoen din til {date}, og så sletter vi den sammen med menyen din. Vil du beholde menyen din, trykker du på «Start gratis» i demoen: Den flyttes over til din egen konto. Du trenger ikke kort."
 }

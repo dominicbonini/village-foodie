@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Your HatchGrab demo — here’s your link back",
-    "heading": "Your demo is saved",
-    "intro": "Here’s your link back to the demo with your menu in it. No login needed — just tap it.",
-    "button": "Open my demo",
-    "freshDay": "Each time you come back we’ll set up a fresh day’s trading so there’s something to play with.",
-    "deletion": "This is a demo, so we don’t keep it forever — we’ll delete it and the menu on\n                <b>{date}</b> ({days, plural, one {# day} other {# days}}). If you sign up before\n                then, your menu comes with you.",
     "notSent": "Saved, but we couldn’t send the email just now."
   },
   "demoGetStarted": {
@@ -7782,12 +7776,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Your HatchGrab demo — here’s your link",
+    "subject": "Your HatchGrab demo link",
     "heading": "Your demo is ready",
-    "intro": "Here’s the link to the demo we built from your menu. Order from it like one of your customers, then watch the order arrive on your dashboard. No login needed — just tap it.",
+    "intro": "Here’s the link to the demo with your menu in it. No login needed: just tap it. Each time you open it, there’s a fresh day’s trading to try.",
     "button": "Open my demo",
-    "deletionOn": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. To keep your menu, tap “Start free” in the demo before it’s deleted.",
-    "deletionWeek": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 7 days. To keep your menu, tap “Start free” in the demo before it’s deleted."
+    "keepUntil": "We’ll keep your demo until {date}, then delete it and your menu. To keep your menu, tap “Start free” in the demo: it moves into your own account. No card needed."
   },
   "demoFollowup": {
     "subject": "Thanks for trying HatchGrab",
@@ -7796,7 +7789,9 @@
     "help": "If you have any questions, or would like a hand setting up your truck, just reply to this email. I'll get back to you personally and I'm always happy to help.",
     "signoff": "Best wishes,",
     "role": "Founder, HatchGrab",
-    "stop": "Reply \"stop\" and I won't email you again."
+    "stopLink": "Stop these emails",
+    "stopped": "You won’t get any more demo emails.",
+    "stopInvalid": "This link isn’t valid."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8978,7 +8973,8 @@
     "noCard": "No card needed.",
     "openDemo": "Or open your demo",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Stop these emails"
   },
   "locationBanner": {
     "question": "In {country}?",

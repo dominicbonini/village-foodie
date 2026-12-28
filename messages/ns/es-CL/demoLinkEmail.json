@@ -1,5 +1,4 @@
 {
-  "intro": "Aquí tienes el enlace a la demo que creamos con tu carta. Haz un pedido como uno de tus clientes y mira cómo llega a tu panel. No hace falta iniciar sesión: solo tienes que tocarlo.",
-  "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, el {date}. Para conservar tu carta, toca “Empezar gratis” en la demo antes de que se elimine.",
-  "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con la carta que subiste, en 7 días. Para conservar tu carta, toca “Empezar gratis” en la demo antes de que se elimine."
+  "intro": "Aquí tienes el enlace a la demo con tu carta. No hace falta iniciar sesión: solo tienes que tocarlo. Cada vez que la abras, tendrás un nuevo día de venta para probar.",
+  "keepUntil": "Guardaremos tu demo hasta el {date}; después la eliminaremos junto con tu carta. Para conservar tu carta, toca “Empezar gratis” en la demo: pasará a tu propia cuenta. Sin tarjeta."
 }

@@ -7,6 +7,10 @@
 // 🔴 THE LINK CARRIES NO TOKEN: `/try/<slug>`, the walkthrough page, which reads the demo by its slug — the same
 // identifier the customer order page already shows in its URL. The dashboard token never leaves the server here.
 // BEST-EFFORT: a failed send is logged and reported to the caller, never thrown — the visitor already has their demo.
+// 🔴 demo-emails-dedupe-2 (28 December 2026): THE ONE DEMO-LINK EMAIL. The build ("email me when it's ready"), the walkthrough's
+// "Email me the link" and /api/demo/save-email (the pop-up, DemoGetStarted) all send THIS template — the save email
+// (lib/account-emails.ts demoSaveEmail, "Your demo is saved") is gone, and with it the second wording. Its deletion sentence names the
+// stored expiry date in bold; with no date (never expected: every caller has saved the email first) the sentence is left out, not guessed.
 import { HATCHGRAB_SENDER, HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import { translatorFor } from '@/lib/i18n/translator'
 import { formatLongDate, localDateOfInstant, timeSettingsOr, type TimeSettings } from '@/lib/time-utils'
@@ -30,9 +34,13 @@ export async function sendDemoLinkEmail(p: {
   const t = translatorFor(p.locale, 'demoLinkEmail')
   const url = demoWalkthroughUrl(p.base, p.slug)
   const ts = timeSettingsOr(p.time, 'demo link email')
-  // demo-v3-1 (14 December 2026): the button is "Start free" now and a demo with no email lives 7 days — two new keys (deletionOn,
-  // deletionWeek) in place of deletion / deletionSoon, which named the old button and 24 hours.
-  const deletion = p.expiresAt ? t('deletionOn', { date: formatLongDate(localDateOfInstant(p.expiresAt, ts.timeZone), ts) }) : t('deletionWeek')
+  // demo-emails-dedupe-2: one `keepUntil` sentence with the stored date (the old deletionOn / deletionWeek pair is gone; `deletion` itself was retired in demo-v3-1 and is not reused). The date goes in
+  // bold through a marker: the words are escaped first, then the marker's place takes the bold date.
+  const date = p.expiresAt ? formatLongDate(localDateOfInstant(p.expiresAt, ts.timeZone), ts) : null
+  if (!date) console.warn(`[demo-link-email] ${p.slug}: no expiry date — the deletion sentence is left out`)
+  const DATE_MARK = '[[HG-DATE]]'
+  const deletionText = date ? t('keepUntil', { date }) : ''
+  const deletionHtml = date ? esc(t('keepUntil', { date: DATE_MARK })).replace(DATE_MARK, `<b>${esc(date)}</b>`) : ''
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -51,10 +59,10 @@ export async function sendDemoLinkEmail(p: {
               <a href="${esc(url)}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${esc(t('button'))}</a>
             </p>
             <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0"/>
-            <p style="color:#64748b;font-size:13px">${esc(deletion)}</p>
+            ${deletionHtml ? `<p style="color:#64748b;font-size:13px">${deletionHtml}</p>` : ''}
             <p style="color:#94a3b8;font-size:12px">HatchGrab · hatchgrab.com</p>
           </div>`),
-        textContent: `${t('heading')}\n\n${t('intro')}\n\n${url}\n\n${deletion}`,
+        textContent: `${t('heading')}\n\n${t('intro')}\n\n${url}${deletionText ? `\n\n${deletionText}` : ''}`,
       }),
     })
     if (!res.ok) return { sent: false, reason: `Brevo ${res.status}` }

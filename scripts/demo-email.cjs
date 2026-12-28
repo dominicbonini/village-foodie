@@ -147,8 +147,12 @@ globalThis.fetch = async () => { throw new Error('no network in this harness') }
   t('"Email me the link" (end of the demo) also keeps it 14 days (saveDemoEmail), then the visitor email, email_given and its ONE link email, stating the new date',
     /const claim = process\.env\.BREVO_API_KEY \? await claimDemoLinkEmail\(supabase, truck\.id, email\) : null\s*const saved = await saveDemoEmail\(supabase, truck\.id, email\)\s*if \(!saved\.ok\) \{ if \(claim\) await releaseDemoLinkEmail\(supabase, truck\.id, claim\); return refuse\(500, 'save_failed'\) \}\s*const stored = await recordDemoVisitorEmail/.test(wr2)
     && /expiresAt: saved\.expiresAt \?\? /.test(wr2) && !/api\/demo\/save-email/.test(wr2))
-  t('the save emails are unchanged (demoSaveEmail, demoLinkEmail, demoFollowup words untouched)', JSON.stringify(en.demoSaveEmail) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoSaveEmail)
-    && JSON.stringify(en.demoFollowup) === JSON.stringify(JSON.parse(require('child_process').execSync('git show HEAD:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString()).demoFollowup))
+  // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 Dec 2026 — docs/demo-emails-dedupe-2-report.md). Was: demoSaveEmail and demoFollowup equal to
+  // `git show HEAD` (this task changed no email words). dedupe-2 changed them on purpose: the save email is gone (only its "saved, not
+  // sent" sentence stays) and the founder email's "Reply stop" line became a "Stop these emails" link. The words themselves are
+  // scripts/demo-emails-dedupe-2.cjs's.
+  t('the save emails as dedupe-2 left them (demoSaveEmail = notSent only; demoFollowup with stopLink, no "Reply stop")', Object.keys(en.demoSaveEmail).join() === 'notSent'
+    && en.demoFollowup.stopLink === 'Stop these emails' && !('stop' in en.demoFollowup))
   t('the three new events in DEMO_EVENTS and the migration\'s CHECK, with expiry_reminder_sent_at', ['email_building', 'email_ready_screen', 'expiry_reminder_sent'].every(e => ev.includes(`'${e}'`) && mig.includes(`'${e}'`)) && /add column if not exists expiry_reminder_sent_at timestamptz/.test(mig))
   t('Admin › Demos counts them', ['email_building', 'email_ready_screen', 'expiry_reminder_sent'].every(e => read('components/admin/DemosTab.tsx').includes(`['${e}'`)))
 

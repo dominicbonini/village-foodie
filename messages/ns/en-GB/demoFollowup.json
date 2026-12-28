@@ -5,5 +5,7 @@
   "help": "If you have any questions, or would like a hand setting up your truck, just reply to this email. I'll get back to you personally and I'm always happy to help.",
   "signoff": "Best wishes,",
   "role": "Founder, HatchGrab",
-  "stop": "Reply \"stop\" and I won't email you again."
+  "stopLink": "Stop these emails",
+  "stopped": "You won’t get any more demo emails.",
+  "stopInvalid": "This link isn’t valid."
 }

@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "HatchGrab-kynningin þín — hér er tengillinn til baka",
-    "heading": "Kynningin þín er vistuð",
-    "intro": "Hér er tengillinn aftur í kynninguna með matseðlinum þínum. Engin innskráning — ýttu bara á hann.",
-    "button": "Opna kynninguna mína",
-    "freshDay": "Í hvert skipti sem þú kemur aftur setjum við upp nýjan söludag svo að þú hafir eitthvað til að prófa.",
-    "deletion": "Þetta er kynning, svo við geymum hana ekki að eilífu — við eyðum henni og matseðlinum þann\n                <b>{date}</b> (eftir {days, plural, one {# dag} other {# daga}}). Ef þú skráir þig fyrir\n                þann tíma fylgir matseðillinn þér.",
     "notSent": "Vistað, en ekki tókst að senda tölvupóstinn í augnablikinu."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Kynningin þín á HatchGrab — hér er tengillinn",
+    "subject": "Tengillinn á HatchGrab-kynninguna þína",
     "heading": "Kynningin þín er tilbúin",
-    "intro": "Hér er tengillinn á kynninguna sem við bjuggum til úr matseðlinum þínum. Pantaðu eins og viðskiptavinur og sjáðu svo pöntunina birtast í pantanayfirlitinu þínu. Engin innskráning — ýttu bara á tengilinn.",
+    "intro": "Hér er tengillinn á kynninguna með matseðlinum þínum. Engin innskráning: ýttu bara á hann. Í hvert skipti sem þú opnar hana bíður þín nýr söludagur til að prófa.",
     "button": "Opna kynninguna mína",
-    "deletionOn": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp {date}. Til að halda matseðlinum skaltu ýta á „Byrja frítt“ í kynningunni áður en henni er eytt.",
-    "deletionWeek": "Þetta er kynning, svo við geymum hana ekki: við eyðum henni og matseðlinum sem þú hlóðst upp eftir 7 daga. Til að halda matseðlinum skaltu ýta á „Byrja frítt“ í kynningunni áður en henni er eytt."
+    "keepUntil": "Við geymum kynninguna þína til {date} og eyðum henni svo ásamt matseðlinum þínum. Til að halda matseðlinum skaltu ýta á „Byrja frítt“ í kynningunni: hann flyst yfir á þinn eigin aðgang. Ekkert greiðslukort þarf."
   },
   "demoFollowup": {
     "subject": "Takk fyrir að prófa HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Ef þú hefur einhverjar spurningar eða vilt fá aðstoð við að setja upp matarvagninn þinn skaltu bara svara þessum pósti. Ég svara þér sjálfur og er alltaf boðinn og búinn að hjálpa.",
     "signoff": "Bestu kveðjur,",
     "role": "Stofnandi HatchGrab",
-    "stop": "Svaraðu „hætta“ og ég sendi þér ekki fleiri pósta."
+    "stopLink": "Hætta að fá þessa pósta",
+    "stopped": "Þú færð ekki fleiri pósta um kynninguna.",
+    "stopInvalid": "Þessi tengill er ekki gildur."
   },
   "demoWalk": {
     "defaultName": "Anna",
@@ -8980,7 +8975,8 @@
     "noCard": "Ekkert greiðslukort þarf.",
     "openDemo": "Eða opnaðu kynninguna þína",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Hætta að fá þessa pósta"
   },
   "locationBanner": {
     "question": "Landið þitt: {country}?",

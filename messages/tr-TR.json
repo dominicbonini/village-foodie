@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "HatchGrab demonuz — geri dönüş bağlantınız burada",
-    "heading": "Demonuz kaydedildi",
-    "intro": "Menünüzün yer aldığı demoya geri dönüş bağlantınız burada. Giriş gerekmez — dokunmanız yeterli.",
-    "button": "Demomu aç",
-    "freshDay": "Her geri döndüğünüzde, deneyecek bir şeyler olsun diye yeni bir satış günü hazırlarız.",
-    "deletion": "Bu bir demo olduğu için onu sonsuza kadar saklamıyoruz — demoyu ve menüyü\n                <b>{date}</b> tarihinde ({days, plural, one {# gün} other {# gün}} sonra) sileceğiz. O tarihten önce\n                kaydolursanız menünüz sizinle gelir.",
     "notSent": "Kaydedildi, ancak e-postayı şu anda gönderemedik."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "HatchGrab demonuz — bağlantınız burada",
+    "subject": "HatchGrab demonuzun bağlantısı",
     "heading": "Demonuz hazır",
-    "intro": "Menünüzden hazırladığımız demonun bağlantısı burada. Müşterilerinizden biri gibi sipariş verin, ardından siparişin panelinize düşmesini izleyin. Giriş yapmanız gerekmez — dokunmanız yeterli.",
+    "intro": "Menünüzün yer aldığı demonun bağlantısı burada. Giriş gerekmez: dokunmanız yeterli. Her açtığınızda denemeniz için yeni bir satış günü sizi bekler.",
     "button": "Demomu aç",
-    "deletionOn": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü {date} tarihinde sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın.",
-    "deletionWeek": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü 7 gün sonra sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın."
+    "keepUntil": "Demonuzu {date} tarihine kadar saklayacağız, ardından menünüzle birlikte sileceğiz. Menünüzü korumak için demoda “Ücretsiz başla” düğmesine basın: menünüz kendi hesabınıza taşınır. Kart gerekmez."
   },
   "demoFollowup": {
     "subject": "HatchGrab’i denediğiniz için teşekkürler",
@@ -7798,7 +7791,9 @@
     "help": "Herhangi bir sorunuz olursa ya da food truck’ınızı kurarken yardım isterseniz bu e-postayı yanıtlamanız yeterli. Size bizzat dönüş yapacağım; yardımcı olmaktan her zaman memnuniyet duyarım.",
     "signoff": "En iyi dileklerimle,",
     "role": "Kurucu, HatchGrab",
-    "stop": "“iptal” yazıp yanıtlarsanız size bir daha e-posta göndermem."
+    "stopLink": "Bu e-postaları durdur",
+    "stopped": "Artık demo e-postaları almayacaksınız.",
+    "stopInvalid": "Bu bağlantı geçerli değil."
   },
   "demoWalk": {
     "defaultName": "Deniz",
@@ -8980,7 +8975,8 @@
     "noCard": "Kart gerekmez.",
     "openDemo": "Ya da demonuzu açın",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Bu e-postaları durdur"
   },
   "locationBanner": {
     "question": "Ülkeniz: {country}?",

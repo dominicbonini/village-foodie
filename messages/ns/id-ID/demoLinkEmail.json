@@ -1,8 +1,7 @@
 {
-  "subject": "Demo HatchGrab Anda — ini link-nya",
+  "subject": "Link demo HatchGrab Anda",
   "heading": "Demo Anda sudah siap",
-  "intro": "Ini link demo yang kami buat dari menu Anda. Pesan lewat demo itu seperti pelanggan Anda, lalu lihat pesanan masuk ke dasbor Anda. Tidak perlu login — cukup ketuk link-nya.",
+  "intro": "Ini link ke demo yang berisi menu Anda. Tanpa perlu masuk akun: cukup ketuk. Setiap kali Anda membukanya, ada hari jualan baru yang bisa dicoba.",
   "button": "Buka demo saya",
-  "deletionOn": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus pada {date}. Untuk menyimpan menu Anda, tekan “Mulai gratis” di demo sebelum demo dihapus.",
-  "deletionWeek": "Ini hanya demo, jadi tidak kami simpan: demo ini, beserta menu yang Anda unggah, akan kami hapus setelah 7 hari. Untuk menyimpan menu Anda, tekan “Mulai gratis” di demo sebelum demo dihapus."
+  "keepUntil": "Kami simpan demo Anda sampai {date}, lalu demo dan menu Anda akan kami hapus. Untuk menyimpan menu Anda, tekan “Mulai gratis” di demo: menu akan pindah ke akun Anda sendiri. Tanpa kartu."
 }

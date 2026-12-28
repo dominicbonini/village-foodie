@@ -1,8 +1,7 @@
 {
-  "subject": "HatchGrab demonuz — bağlantınız burada",
+  "subject": "HatchGrab demonuzun bağlantısı",
   "heading": "Demonuz hazır",
-  "intro": "Menünüzden hazırladığımız demonun bağlantısı burada. Müşterilerinizden biri gibi sipariş verin, ardından siparişin panelinize düşmesini izleyin. Giriş yapmanız gerekmez — dokunmanız yeterli.",
+  "intro": "Menünüzün yer aldığı demonun bağlantısı burada. Giriş gerekmez: dokunmanız yeterli. Her açtığınızda denemeniz için yeni bir satış günü sizi bekler.",
   "button": "Demomu aç",
-  "deletionOn": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü {date} tarihinde sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın.",
-  "deletionWeek": "Bu bir demo, bu yüzden saklamıyoruz: demoyu ve yüklediğiniz menüyü 7 gün sonra sileceğiz. Menünüzü korumak için, silinmeden önce demoda “Ücretsiz başla” düğmesine basın."
+  "keepUntil": "Demonuzu {date} tarihine kadar saklayacağız, ardından menünüzle birlikte sileceğiz. Menünüzü korumak için demoda “Ücretsiz başla” düğmesine basın: menünüz kendi hesabınıza taşınır. Kart gerekmez."
 }

@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Sinu HatchGrabi demo — siin on link tagasi",
-    "heading": "Sinu demo on salvestatud",
-    "intro": "Siin on link tagasi demosse, kus on sinu menüü. Sisselogimist pole vaja — lihtsalt puuduta seda.",
-    "button": "Ava minu demo",
-    "freshDay": "Iga kord, kui tagasi tuled, seame valmis uue müügipäeva, et oleks millega katsetada.",
-    "deletion": "See on demo, seega me ei hoia seda igavesti — kustutame selle koos menüüga kuupäeval\n                <b>{date}</b> ({days, plural, one {# päeva pärast} other {# päeva pärast}}). Kui registreerud enne\n                seda, tuleb sinu menüü sinuga kaasa.",
     "notSent": "Salvestatud, kuid me ei saanud e-kirja praegu saata."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Vali…"
   },
   "demoLinkEmail": {
-    "subject": "Sinu HatchGrabi demo — siin on sinu link",
+    "subject": "Sinu HatchGrabi demo link",
     "heading": "Sinu demo on valmis",
-    "intro": "Siin on link demole, mille sinu menüü põhjal tegime. Telli sealt nagu üks sinu klientidest ja vaata, kuidas tellimus sinu töölauale jõuab. Sisselogimist pole vaja — lihtsalt puuduta linki.",
+    "intro": "Siin on link demole, kus on sinu menüü. Sisselogimist pole vaja: lihtsalt puuduta seda. Iga kord, kui selle avad, ootab sind uus müügipäev katsetamiseks.",
     "button": "Ava minu demo",
-    "deletionOn": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga kuupäeval {date}. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta“.",
-    "deletionWeek": "See on demo, seega me seda alles ei hoia: kustutame selle koos sinu üles laaditud menüüga 7 päeva pärast. Kui soovid oma menüü alles hoida, puuduta enne kustutamist demos „Alusta tasuta“."
+    "keepUntil": "Hoiame sinu demot alles kuni {date}, seejärel kustutame selle koos sinu menüüga. Kui soovid oma menüü alles hoida, puuduta demos „Alusta tasuta“: see liigub sinu enda kontole. Kaarti pole vaja."
   },
   "demoFollowup": {
     "subject": "Aitäh, et proovisid HatchGrabi",
@@ -7798,7 +7791,9 @@
     "help": "Kui sul on küsimusi või soovid abi oma toiduauto seadistamisel, vasta lihtsalt sellele e-kirjale. Vastan sulle isiklikult ja aitan alati hea meelega.",
     "signoff": "Parimate soovidega",
     "role": "Asutaja, HatchGrab",
-    "stop": "Vasta „stopp“ ja ma ei saada sulle enam e-kirju."
+    "stopLink": "Lõpeta need e-kirjad",
+    "stopped": "Sa ei saa enam demo kohta e-kirju.",
+    "stopInvalid": "See link ei kehti."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Kaarti pole vaja.",
     "openDemo": "Või ava oma demo",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Lõpeta need e-kirjad"
   },
   "locationBanner": {
     "question": "Sinu riik: {country}?",

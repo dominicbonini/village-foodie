@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Demo-ul dumneavoastră HatchGrab — iată linkul de revenire",
-    "heading": "Demo-ul dumneavoastră este salvat",
-    "intro": "Iată linkul de revenire la demo-ul cu meniul dumneavoastră. Nu este nevoie de conectare — doar atingeți-l.",
-    "button": "Deschideți demo-ul",
-    "freshDay": "De fiecare dată când reveniți, pregătim o zi nouă de vânzări, ca să aveți cu ce experimenta.",
-    "deletion": "Acesta este un demo, așa că nu îl păstrăm pentru totdeauna — îl vom șterge, împreună cu meniul, pe\n                <b>{date}</b> ({days, plural, one {# zi} few {# zile} other {# de zile}}). Dacă vă înregistrați înainte\n                de atunci, meniul vine cu dumneavoastră.",
     "notSent": "Salvat, dar nu am putut trimite e-mailul chiar acum."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Alegeți…"
   },
   "demoLinkEmail": {
-    "subject": "Demo-ul dumneavoastră HatchGrab — iată linkul",
+    "subject": "Linkul către demo-ul dumneavoastră HatchGrab",
     "heading": "Demo-ul este gata",
-    "intro": "Iată linkul către demo-ul pe care l-am construit din meniul dumneavoastră. Comandați din el ca unul dintre clienți, apoi urmăriți cum sosește comanda în panoul de control. Nu este nevoie de autentificare — doar atingeți linkul.",
+    "intro": "Iată linkul către demo-ul cu meniul dumneavoastră. Nu este nevoie de conectare: doar atingeți-l. De fiecare dată când îl deschideți, vă așteaptă o nouă zi de vânzări de încercat.",
     "button": "Deschideți demo-ul",
-    "deletionOn": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, pe {date}. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters.",
-    "deletionWeek": "Acesta este un demo, așa că nu îl păstrăm: îl vom șterge, împreună cu meniul încărcat, după 7 zile. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo înainte să fie șters."
+    "keepUntil": "Vă păstrăm demo-ul până pe {date}, apoi îl ștergem împreună cu meniul dumneavoastră. Pentru a vă păstra meniul, apăsați „Start gratuit” în demo: va trece în propriul dumneavoastră cont. Nu este nevoie de card."
   },
   "demoFollowup": {
     "subject": "Vă mulțumesc că ați încercat HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Dacă aveți întrebări sau doriți ajutor la configurarea food truck-ului, răspundeți pur și simplu la acest e-mail. Vă voi răspunde personal și vă ajut oricând cu plăcere.",
     "signoff": "Toate cele bune,",
     "role": "Fondator, HatchGrab",
-    "stop": "Răspundeți „stop” și nu vă mai trimit e-mailuri."
+    "stopLink": "Opriți aceste e-mailuri",
+    "stopped": "Nu veți mai primi e-mailuri despre demo.",
+    "stopInvalid": "Acest link nu este valid."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Nu este nevoie de card.",
     "openDemo": "Sau deschideți demo-ul",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Opriți aceste e-mailuri"
   },
   "locationBanner": {
     "question": "Țara dumneavoastră: {country}?",

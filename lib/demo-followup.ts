@@ -23,7 +23,10 @@
 //         it: of two demos of one address claimed at once (two overlapping sweeps), the earlier claim (then the lower truck id) keeps
 //         it and the other gives its claim back, so the address gets one;
 //       – `sentEmails` tells the day-11 reminder which addresses had this email in this sweep (one email per person per sweep).
-// 🔴 NO TOKEN, NO LINK. The email carries no link at all: it asks the visitor to reply.
+//   • demo-emails-dedupe-2 (28 December 2026, docs/demo-emails-dedupe-2-report.md) — "STOP THESE EMAILS": the footer carries a one-click
+//     link (no login) and the RFC 8058 one-click headers (lib/demo-email-stop.ts); the "Reply stop" line is gone. Not to an address on the
+//     stop list (public.demo_email_stops); a list that cannot be read holds the email for the next hour.
+// 🔴 NO TOKEN. The only link is the stop link: the address's hash and its signature, never a demo or dashboard token.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
 import { recordDemoEvent } from '@/lib/demo-events'
@@ -33,6 +36,8 @@ import { translatorFor } from '@/lib/i18n/translator'
 import type { AppLocale } from '@/lib/i18n/locales'
 import { HATCHGRAB_HELLO } from '@/lib/email-config'
 import { hasAccountFor, normaliseDemoEmail } from '@/lib/demo-email-once'
+import { demoEmailsStopped, demoEmailStopUrl, oneClickHeaders } from '@/lib/demo-email-stop'   // demo-emails-dedupe-2
+import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 import '@/lib/i18n/catalog/demoFollowup'
 
 export const FOLLOWUP_AFTER_MINS = 60
@@ -58,18 +63,21 @@ export function inSendWindow(at: Date, timeZone: string): boolean {
   return m >= SEND_FROM_MINS && m < QUIET_FROM_MINS
 }
 
-export interface FollowupWords { subject: string; greeting: string; intro: string; help: string; signoff: string; role: string; stop: string }
+export interface FollowupWords { subject: string; greeting: string; intro: string; help: string; signoff: string; role: string
+  /** demo-emails-dedupe-2: the footer link's words ("Stop these emails") — in place of the old "Reply stop" line. */
+  stopLink: string }
 
 /** The approved words in a locale (en-GB fills any gap, as everywhere). */
 export function followupWords(locale: AppLocale): FollowupWords {
   const t = translatorFor(locale, 'demoFollowup')
-  return { subject: t('subject'), greeting: t('greeting'), intro: t('intro'), help: t('help'), signoff: t('signoff'), role: t('role'), stop: t('stop') }
+  return { subject: t('subject'), greeting: t('greeting'), intro: t('intro'), help: t('help'), signoff: t('signoff'), role: t('role'), stopLink: t('stopLink') }
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-/** Plain and personal: no banner, no logo, no button — a short letter. `dir` for the right-to-left languages. */
-export function renderFollowup(w: FollowupWords, opts: { rtl?: boolean } = {}): { subject: string; html: string; text: string } {
+/** Plain and personal: no banner, no logo, no button — a short letter. `dir` for the right-to-left languages. `stopUrl`: the address's
+ *  "Stop these emails" link (lib/demo-email-stop.ts) — left out when there is none. */
+export function renderFollowup(w: FollowupWords, opts: { rtl?: boolean; stopUrl?: string | null } = {}): { subject: string; html: string; text: string } {
   const dir = opts.rtl ? ' dir="rtl"' : ''
   const p = 'margin:0 0 16px'
   const html = `<div${dir} style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1e293b;max-width:560px">
@@ -77,9 +85,8 @@ export function renderFollowup(w: FollowupWords, opts: { rtl?: boolean } = {}): 
 <p style="${p}">${esc(w.intro)}</p>
 <p style="${p}">${esc(w.help)}</p>
 <p style="${p}">${esc(w.signoff)}<br>Dominic<br>${esc(w.role)}</p>
-<p style="margin:24px 0 0;color:#64748b;font-size:13px">${esc(w.stop)}</p>
-</div>`
-  const text = [w.greeting, '', w.intro, '', w.help, '', w.signoff, 'Dominic', w.role, '', w.stop].join('\n')
+${opts.stopUrl ? `<p style="margin:24px 0 0;color:#64748b;font-size:13px"><a href="${esc(opts.stopUrl)}" style="color:#64748b">${esc(w.stopLink)}</a></p>\n` : ''}</div>`
+  const text = [w.greeting, '', w.intro, '', w.help, '', w.signoff, 'Dominic', w.role, ...(opts.stopUrl ? ['', `${w.stopLink}: ${opts.stopUrl}`] : [])].join('\n')
   return { subject: w.subject, html, text }
 }
 
@@ -88,11 +95,12 @@ export const isRtlLocale = (locale: string) => RTL.has(locale.split('-')[0])
 
 /** 'sent' (accepted), 'refused' (definitely not sent — safe to retry), 'unknown' (may have been sent — never retry). */
 export type FollowupOutcome = 'sent' | 'refused' | 'unknown'
-export type FollowupSend = (msg: { to: string; subject: string; html: string; text: string }) => Promise<FollowupOutcome>
+/** demo-emails-dedupe-2: `headers` — the one-click List-Unsubscribe pair, passed to Brevo as they are. */
+export type FollowupSend = (msg: { to: string; subject: string; html: string; text: string; headers?: Record<string, string> }) => Promise<FollowupOutcome>
 
 /** The real sender: Brevo, the existing verified HatchGrab address, as "Dominic from HatchGrab", reply-to hello@. */
 export function brevoFollowupSender(apiKey: string): FollowupSend {
-  return async ({ to, subject, html, text }) => {
+  return async ({ to, subject, html, text, headers }) => {
     try {
       const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
@@ -102,6 +110,7 @@ export function brevoFollowupSender(apiKey: string): FollowupSend {
           to: [{ email: to }],
           replyTo: { email: HATCHGRAB_HELLO },   // FOLLOWUP_REPLY_TO — written as the constant so the sender check (email-sender-1) reads it
           subject, htmlContent: html, textContent: text,
+          ...(headers ? { headers } : {}),
         }),
       })
       if (res.ok) return 'sent'
@@ -125,7 +134,11 @@ export interface FollowupRun { due: number; sent: number; held: number; skipped:
  * Sends every follow-up that is due now. Never throws for one demo: each is decided on its own. `send` is the Brevo sender
  * in production and a recorder in the harness; with no sender at all nothing is claimed and nothing is sent.
  */
-export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send: FollowupSend | null): Promise<FollowupRun> {
+export async function sendDueFollowups(
+  supabase: SupabaseClient, now: Date, send: FollowupSend | null,
+  /** demo-emails-dedupe-2: the site base the stop link points at. */
+  base: string = process.env.NEXT_PUBLIC_HATCHGRAB_URL || HATCHGRAB_ORIGIN,
+): Promise<FollowupRun> {
   const run: FollowupRun = { due: 0, sent: 0, held: 0, skipped: 0, failed: 0, sentIds: [], sentEmails: [] }
   if (!send) return run
   const latest = new Date(now.getTime() - FOLLOWUP_AFTER_MINS * 60_000).toISOString()
@@ -152,6 +165,11 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
       const tz = await truckTimeZone(truck as { country?: string | null; timezone?: string | null })
       if (!inSendWindow(now, tz)) { run.held++; continue }
 
+      // demo-emails-dedupe-2: never to an address that pressed "Stop these emails" (or that Admin stopped). Unreadable list → hold.
+      const stopped = await demoEmailsStopped(supabase, to)
+      if (stopped === null) { run.held++; continue }
+      if (stopped) { run.skipped++; continue }
+
       // demo-emails-dedupe-1: never after sign-up (an account with this address), never twice to one person (another demo sent it).
       const account = await hasAccountFor(supabase, to)
       if (account === null) { run.held++; continue }   // could not tell — try again next hour rather than guess
@@ -172,8 +190,9 @@ export async function sendDueFollowups(supabase: SupabaseClient, now: Date, send
       }
 
       const locale = await localeForTruck(truck as { country?: string | null })
-      const msg = renderFollowup(followupWords(locale), { rtl: isRtlLocale(locale) })
-      const outcome = await send({ to, ...msg })
+      const stopUrl = demoEmailStopUrl(base, to, locale)
+      const msg = renderFollowup(followupWords(locale), { rtl: isRtlLocale(locale), stopUrl })
+      const outcome = await send({ to, ...msg, ...(stopUrl ? { headers: oneClickHeaders(stopUrl) } : {}) })
       if (outcome === 'sent') {
         run.sent++
         run.sentIds?.push(truckId)

@@ -1,8 +1,7 @@
 {
-  "subject": "Jūsų HatchGrab demonstracija — štai nuoroda",
+  "subject": "Jūsų HatchGrab demonstracijos nuoroda",
   "heading": "Jūsų demonstracija paruošta",
-  "intro": "Štai nuoroda į demonstraciją, kurią sukūrėme pagal jūsų meniu. Užsisakykite joje kaip vienas iš jūsų klientų ir stebėkite, kaip užsakymas atkeliauja į jūsų valdymo skydelį. Prisijungti nereikia — tiesiog bakstelėkite nuorodą.",
+  "intro": "Štai nuoroda į demonstraciją su jūsų meniu. Prisijungti nereikia: tiesiog bakstelėkite ją. Kaskart ją atvėrę rasite naują prekybos dieną, kurią galėsite išbandyti.",
   "button": "Atverti demonstraciją",
-  "deletionOn": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime {date}. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai“, kol ji dar neištrinta.",
-  "deletionWeek": "Tai demonstracija, todėl jos nesaugome: ją ir jūsų įkeltą meniu ištrinsime po 7 dienų. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai“, kol ji dar neištrinta."
+  "keepUntil": "Jūsų demonstraciją saugosime iki {date}, tada ją ištrinsime kartu su jūsų meniu. Norėdami išsaugoti savo meniu, demonstracijoje bakstelėkite „Pradėti nemokamai“: jis bus perkeltas į jūsų paskyrą. Kortelės nereikia."
 }

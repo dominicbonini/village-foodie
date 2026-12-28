@@ -9,7 +9,6 @@
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/emailAccount'
 import '@/lib/i18n/catalog/manageTeam'
-import '@/lib/i18n/catalog/demoSaveEmail'
 import { HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import { emailLogo, withEmailDirection } from '@/lib/email-layout'
 import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
@@ -135,29 +134,8 @@ export function teamInviteEmail(p: { locale: string; truckName: string; name: st
   return { subject: inviteSubject, html: withEmailDirection(p.locale, html) }
 }
 
-/** The demo's "your demo is saved" — /api/demo/save-email. In the language the demo was built in (its truck's). */
-export function demoSaveEmail(p: { locale: string; returnUrl: string; deletionDate: string; daysLeft: number }): AccountEmail {
-  const t = translatorFor(p.locale, 'demoSaveEmail')
-  const { returnUrl, deletionDate, daysLeft } = p
-  const html = `
-            <div style="font-family:Arial,sans-serif;color:#334155;max-width:600px">
-              <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="180" style="margin-bottom:24px;display:block"/>
-              <h2 style="color:#0f172a">${t('heading')}</h2>
-              <p>${t('intro')}</p>
-              <p style="margin:24px 0">
-                <a href="${returnUrl}" style="background:${HATCHGRAB_LOGO_ORANGE_HEX};color:#fff;padding:14px 28px;text-decoration:none;border-radius:8px;font-weight:bold;display:inline-block">${t('button')}</a>
-              </p>
-              <p>${t('freshDay')}</p>
-              <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0"/>
-              <!-- Stating the deletion date is REQUIRED (spec Stage 4) — and it's the same date stored in
-                   demo_sessions.expires_at, so the promise and the data can't drift apart. -->
-              <p style="color:#64748b;font-size:13px">
-                ${t.markup('deletion', { date: deletionDate, days: daysLeft, b: chunks => `<strong>${chunks}</strong>` })}
-              </p>
-              <p style="color:#94a3b8;font-size:12px">HatchGrab · hatchgrab.com</p>
-            </div>`
-  return { subject: t('subject'), html: withEmailDirection(p.locale, html) }
-}
+// demo-emails-dedupe-2 (28 December 2026): demoSaveEmail ("Your demo is saved") is gone — /api/demo/save-email sends the one demo-link
+// email (lib/demo-link-email.ts), as the build and the walkthrough do.
 
 /** The deletion-scheduled email (emailAccount.deletionScheduled), to each owner — /api/account/request-deletion. */
 export function deletionScheduledEmail(p: { locale: string; truckNames: string[]; dueLabel: string; days: number }): AccountEmail {

@@ -1,8 +1,7 @@
 {
-  "subject": "Sua demo do HatchGrab — aqui está o link",
+  "subject": "O link da sua demo da HatchGrab",
   "heading": "Sua demo está pronta",
-  "intro": "Aqui está o link da demo que montamos com o seu cardápio. Faça um pedido como se fosse um cliente e veja o pedido chegar no seu painel. Não precisa de login — é só tocar.",
+  "intro": "Aqui está o link da demo com o seu cardápio. Não precisa fazer login: é só tocar nele. Toda vez que você abrir, vai ter um novo dia de vendas para testar.",
   "button": "Abrir minha demo",
-  "deletionOn": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, em {date}. Para manter seu cardápio, toque em “Começar grátis” na demo antes que ela seja excluída.",
-  "deletionWeek": "Como é uma demo, ela não fica salva: vamos excluí-la, junto com o cardápio que você enviou, depois de 7 dias. Para manter seu cardápio, toque em “Começar grátis” na demo antes que ela seja excluída."
+  "keepUntil": "Vamos guardar sua demo até {date} e depois excluí-la junto com o seu cardápio. Para manter seu cardápio, toque em “Começar grátis” na demo: ele vai para a sua própria conta. Sem precisar de cartão."
 }

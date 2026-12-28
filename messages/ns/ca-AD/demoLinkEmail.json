@@ -1,8 +1,7 @@
 {
-  "subject": "La teva demostració de HatchGrab: aquí tens l’enllaç",
+  "subject": "L’enllaç a la teva demostració d’HatchGrab",
   "heading": "La teva demostració està a punt",
-  "intro": "Aquí tens l’enllaç a la demostració que hem creat a partir de la teva carta. Fes-hi una comanda com si fossis un dels teus clients i mira com arriba al teu tauler. No cal iniciar la sessió: només has de tocar l’enllaç.",
+  "intro": "Aquí tens l’enllaç a la demostració amb la teva carta. No cal iniciar la sessió: només has de tocar-lo. Cada vegada que l’obris, tindràs una jornada nova per provar.",
   "button": "Obre la meva demostració",
-  "deletionOn": "Com que és una demostració, no la conservem: la suprimirem el {date}, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis» a la demostració abans que se suprimeixi.",
-  "deletionWeek": "Com que és una demostració, no la conservem: la suprimirem d’aquí a 7 dies, juntament amb la carta que vas pujar. Per conservar la teva carta, toca «Comença gratis» a la demostració abans que se suprimeixi."
+  "keepUntil": "Conservarem la teva demostració fins al {date} i després la suprimirem juntament amb la teva carta. Per conservar la teva carta, toca «Comença gratis» a la demostració: passarà al teu propi compte. No cal targeta."
 }

@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "HatchGrab-demója — itt a link, amellyel visszatérhet",
-    "heading": "A demója el van mentve",
-    "intro": "Itt a link, amellyel visszatérhet az étlapját tartalmazó demóhoz. Bejelentkezés nem kell — csak koppintson rá.",
-    "button": "Demóm megnyitása",
-    "freshDay": "Minden visszatéréskor egy friss árusítási napot készítünk elő, hogy legyen mit kipróbálnia.",
-    "deletion": "Ez egy demó, ezért nem őrizzük meg örökre — az étlappal együtt töröljük ekkor:\n                <b>{date}</b> ({days, plural, one {# nap múlva} other {# nap múlva}}). Ha előtte\n                regisztrál, az étlapja Önnel tart.",
     "notSent": "Elmentettük, de az e-mailt most nem sikerült elküldeni."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Válasszon…"
   },
   "demoLinkEmail": {
-    "subject": "Az Ön HatchGrab demója — itt a link",
+    "subject": "A HatchGrab-demója linkje",
     "heading": "Elkészült a demója",
-    "intro": "Itt a link a demóhoz, amelyet az Ön étlapjából készítettünk. Rendeljen róla úgy, mint az egyik vásárlója, aztán nézze, ahogy a rendelés megérkezik a vezérlőpultjára. Bejelentkezés nem kell — csak koppintson rá.",
+    "intro": "Itt a link az étlapját tartalmazó demóhoz. Bejelentkezés nem kell: csak koppintson rá. Minden megnyitáskor egy friss árusítási nap várja kipróbálásra.",
     "button": "Demóm megnyitása",
-    "deletionOn": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot.",
-    "deletionWeek": "Ez egy demó, ezért nem őrizzük meg: 7 nap elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot."
+    "keepUntil": "A demóját ezen a napon töröljük: {date}, az étlapjával együtt. Ha meg szeretné tartani az étlapját, nyomja meg a demóban a „Kezdje ingyen” gombot: átkerül a saját fiókjába. Bankkártya nem szükséges."
   },
   "demoFollowup": {
     "subject": "Köszönöm, hogy kipróbálta a HatchGrabet",
@@ -7798,7 +7791,9 @@
     "help": "Ha bármilyen kérdése van, vagy szívesen venne egy kis segítséget a food truckja beállításához, csak válaszoljon erre a levélre. Személyesen válaszolok, és mindig szívesen segítek.",
     "signoff": "Szívélyes üdvözlettel",
     "role": "Alapító, HatchGrab",
-    "stop": "Válaszoljon a „stop” szóval, és többet nem írok Önnek."
+    "stopLink": "Leiratkozás ezekről az e-mailekről",
+    "stopped": "Több e-mailt nem kap a demóval kapcsolatban.",
+    "stopInvalid": "Ez a link nem érvényes."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Bankkártya nem szükséges.",
     "openDemo": "Vagy nyissa meg a demóját",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Leiratkozás ezekről az e-mailekről"
   },
   "locationBanner": {
     "question": "Az Ön országa: {country}?",

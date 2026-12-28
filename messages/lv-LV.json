@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Jūsu HatchGrab demo versija — saite, lai atgrieztos",
-    "heading": "Jūsu demo versija ir saglabāta",
-    "intro": "Šeit ir saite, lai atgrieztos demo versijā ar jūsu ēdienkarti. Pieteikšanās nav vajadzīga — vienkārši pieskarieties tai.",
-    "button": "Atvērt manu demo versiju",
-    "freshDay": "Katru reizi, kad atgriezīsieties, mēs sagatavosim jaunu tirdzniecības dienu, lai būtu ar ko darboties.",
-    "deletion": "Šī ir demo versija, tāpēc mēs to neglabājam mūžīgi — mēs to un ēdienkarti izdzēsīsim\n                <b>{date}</b> ({days, plural, zero {pēc # dienām} one {pēc # dienas} other {pēc # dienām}}). Ja reģistrēsieties pirms\n                tam, jūsu ēdienkarte tiks pārnesta.",
     "notSent": "Saglabāts, taču pašlaik neizdevās nosūtīt e-pastu."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Izvēlieties…"
   },
   "demoLinkEmail": {
-    "subject": "Jūsu HatchGrab demo — lūk, jūsu saite",
+    "subject": "Saite uz jūsu HatchGrab demo",
     "heading": "Jūsu demo versija ir gatava",
-    "intro": "Lūk, saite uz demo, ko izveidojām no jūsu ēdienkartes. Pasūtiet tajā kā viens no jūsu klientiem un vērojiet, kā pasūtījums pienāk jūsu vadības panelī. Pieteikšanās nav vajadzīga — vienkārši pieskarieties saitei.",
+    "intro": "Šeit ir saite uz demo versiju ar jūsu ēdienkarti. Pieteikšanās nav vajadzīga: vienkārši pieskarieties tai. Katru reizi, kad to atvērsiet, jūs gaidīs jauna tirdzniecības diena izmēģināšanai.",
     "button": "Atvērt manu demo",
-    "deletionOn": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti šajā datumā: {date}. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas”, pirms tā tiek dzēsta.",
-    "deletionWeek": "Šī ir demo versija, tāpēc mēs to neglabājam: mēs to dzēsīsim kopā ar jūsu augšupielādēto ēdienkarti pēc 7 dienām. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas”, pirms tā tiek dzēsta."
+    "keepUntil": "Mēs glabāsim jūsu demo versiju līdz šim datumam: {date}, pēc tam to dzēsīsim kopā ar jūsu ēdienkarti. Lai saglabātu savu ēdienkarti, demo versijā pieskarieties “Sākt bez maksas”: tā pāries uz jūsu kontu. Karte nav vajadzīga."
   },
   "demoFollowup": {
     "subject": "Paldies, ka izmēģinājāt HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Ja jums ir kādi jautājumi vai vēlaties palīdzību sava food truck iestatīšanā, vienkārši atbildiet uz šo e-pastu. Es jums atbildēšu personīgi un vienmēr labprāt palīdzēšu.",
     "signoff": "Ar labākajiem novēlējumiem,",
     "role": "Dibinātājs, HatchGrab",
-    "stop": "Atbildiet “stop”, un es jums vairs nerakstīšu."
+    "stopLink": "Pārtraukt šos e-pastus",
+    "stopped": "Jūs vairs nesaņemsiet e-pastus par demo versiju.",
+    "stopInvalid": "Šī saite nav derīga."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Karte nav vajadzīga.",
     "openDemo": "Vai atveriet savu demo versiju",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Pārtraukt šos e-pastus"
   },
   "locationBanner": {
     "question": "Jūsu valsts: {country}?",

@@ -1,8 +1,7 @@
 {
-  "subject": "Your HatchGrab demo — here’s your link",
+  "subject": "Your HatchGrab demo link",
   "heading": "Your demo is ready",
-  "intro": "Here’s the link to the demo we built from your menu. Order from it like one of your customers, then watch the order arrive on your dashboard. No login needed — just tap it.",
+  "intro": "Here’s the link to the demo with your menu in it. No login needed: just tap it. Each time you open it, there’s a fresh day’s trading to try.",
   "button": "Open my demo",
-  "deletionOn": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, on {date}. To keep your menu, tap “Start free” in the demo before it’s deleted.",
-  "deletionWeek": "This is a demo, so we don’t keep it: we’ll delete it, and the menu you uploaded, after 7 days. To keep your menu, tap “Start free” in the demo before it’s deleted."
+  "keepUntil": "We’ll keep your demo until {date}, then delete it and your menu. To keep your menu, tap “Start free” in the demo: it moves into your own account. No card needed."
 }

@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "HatchGrab demongiz — qaytish havolasi",
-    "heading": "Demongiz saqlandi",
-    "intro": "Menyuingiz joylangan demoga qaytish havolasi shu yerda. Tizimga kirish shart emas — shunchaki bosing.",
-    "button": "Demomni ochish",
-    "freshDay": "Har safar qaytganingizda sinab koʻrishingiz uchun yangi savdo kunini tayyorlab qoʻyamiz.",
-    "deletion": "Bu demo, shuning uchun uni abadiy saqlamaymiz — uni menyu bilan birga\n                <b>{date}</b> sanasida oʻchiramiz ({days, plural, one {# kun} other {# kun}}). Agar undan oldin\n                roʻyxatdan oʻtsangiz, menyuingiz siz bilan qoladi.",
     "notSent": "Saqlandi, lekin hozir xatni yuborib boʻlmadi."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "HatchGrab demongiz — mana havolangiz",
+    "subject": "HatchGrab demongiz havolasi",
     "heading": "Demongiz tayyor",
-    "intro": "Mana menyungiz asosida yaratgan demomiz havolasi. Undan mijozlaringizdan biri kabi buyurtma bering, soʻng buyurtma ish panelingizga qanday kelishini kuzating. Hisobga kirish shart emas — shunchaki bosing.",
+    "intro": "Menyuingiz joylangan demo havolasi shu yerda. Tizimga kirish shart emas: shunchaki bosing. Har safar ochganingizda sinab koʻrish uchun yangi savdo kuni tayyor boʻladi.",
     "button": "Demoni ochish",
-    "deletionOn": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: {date} kuni uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing.",
-    "deletionWeek": "Bu demo, shuning uchun biz uni saqlab qolmaymiz: 7 kundan keyin uni ham, siz yuklagan menyuni ham oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun u oʻchirilishidan oldin demoda “Bepul boshlash” tugmasini bosing."
+    "keepUntil": "Demongizni {date} gacha saqlaymiz, soʻng uni menyungiz bilan birga oʻchirib tashlaymiz. Menyungizni saqlab qolish uchun demoda “Bepul boshlash” tugmasini bosing: u oʻzingizning hisobingizga oʻtadi. Karta talab qilinmaydi."
   },
   "demoFollowup": {
     "subject": "HatchGrab xizmatini sinab koʻrganingiz uchun rahmat",
@@ -7798,7 +7791,9 @@
     "help": "Savollaringiz boʻlsa yoki fudtrakingizni sozlashda yordam kerak boʻlsa, shu xatga javob yozing. Sizga shaxsan oʻzim javob beraman — yordam berishdan doim xursandman.",
     "signoff": "Eng yaxshi tilaklar bilan,",
     "role": "HatchGrab asoschisi",
-    "stop": "“stop” deb javob yozsangiz, sizga boshqa xat yubormayman."
+    "stopLink": "Bu xatlarni toʻxtatish",
+    "stopped": "Endi demo haqidagi xatlar kelmaydi.",
+    "stopInvalid": "Bu havola yaroqsiz."
   },
   "demoWalk": {
     "defaultName": "Aziz",
@@ -8980,7 +8975,8 @@
     "noCard": "Karta talab qilinmaydi.",
     "openDemo": "Yoki demongizni oching",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Bu xatlarni toʻxtatish"
   },
   "locationBanner": {
     "question": "Mamlakatingiz: {country}?",

@@ -1,8 +1,4 @@
 {
-  "subject": "Ang HatchGrab demo mo — narito ang link mo",
   "heading": "Ready na ang demo mo",
-  "intro": "Narito ang link sa demo na ginawa namin mula sa menu mo. Mag-order dito na parang isa ka sa mga customer mo, tapos panoorin ang pagdating ng order sa iyong dashboard. Walang login na kailangan — i-tap lang ito.",
-  "button": "Buksan ang demo ko",
-  "deletionOn": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, sa {date}. Para mapanatili ang menu mo, i-tap ang “Simulan nang libre” sa demo bago ito ma-delete.",
-  "deletionWeek": "Demo ito, kaya hindi namin ito itatago: ide-delete namin ito, kasama ang menu na in-upload mo, pagkalipas ng 7 araw. Para mapanatili ang menu mo, i-tap ang “Simulan nang libre” sa demo bago ito ma-delete."
+  "button": "Buksan ang demo ko"
 }

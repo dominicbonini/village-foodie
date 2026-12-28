@@ -4,7 +4,10 @@
 //   → { demos: one row per demo that still exists (its session), funnel: the counts for those dates }
 // GET ?file=<path>[&download=1] → { url }: a signed link to one stored menu file that lasts 60 seconds.
 //
-// ADMIN ONLY (verifyAdmin — the session cookie on the web, the Bearer on the native app); anyone else gets a 404. Read
+// POST { action: 'stop_emails', truckId } — demo-emails-dedupe-2 (28 December 2026): "No more demo emails" for that demo's address (the
+//   same stop list the emails' "Stop these emails" link writes, lib/demo-email-stop.ts) → { ok, emailsStopped }.
+//
+// ADMIN ONLY (verifyAdmin — the session cookie on the web, the Bearer on the native app); anyone else gets a 404. GET is read
 // only. The rows are the LIVING demos — a demo's session, menu files and orders are deleted when it expires — while the
 // funnel reads public.demo_events, which the sweep never deletes, so it can count demos that no longer exist.
 import { NextRequest, NextResponse } from 'next/server'
@@ -13,6 +16,7 @@ import { verifyAdmin } from '@/lib/auth/admin'
 import { listDemoMenuFiles, signedDemoMenuUrl } from '@/lib/demo-menu-files'
 import { demoFunnel, type DemoSource } from '@/lib/demo-events'
 import { isDemoIdentifier } from '@/lib/demo'
+import { demoEmailHash, stoppedHashes, stopDemoEmails } from '@/lib/demo-email-stop'   // demo-emails-dedupe-2
 
 const supabase = createClient(
   (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL)!,
@@ -37,6 +41,8 @@ export interface AdminDemoRow {
   signals: { build: AdminCountrySignals | null; signup: AdminCountrySignals | null }
   files: { path: string; name: string; size: number | null }[]
   ordered: boolean; finishedWalkthrough: boolean; startedSignup: boolean; signedUp: boolean
+  /** demo-emails-dedupe-2: this demo's address is on the stop list (no founder email, no day-11 reminder). False before 20261194. */
+  emailsStopped: boolean
 }
 
 /** country-detection: one row of public.country_signals, as Admin › Demos shows it. */
@@ -120,6 +126,9 @@ export async function GET(req: NextRequest) {
     if (r.event === 'question_sent') questions.set(r.demo_id, (questions.get(r.demo_id) ?? 0) + 1)
   }
   const files = await Promise.all(ids.map(id => listDemoMenuFiles(supabase, id)))
+  // demo-emails-dedupe-2: which addresses are on the stop list (by hash — the list never holds an address).
+  const addressOf = (s: Record<string, unknown>) => (s.visitor_email as string | null) ?? (s.email as string | null) ?? null
+  const stopped = await stoppedHashes(supabase, rows.map(addressOf).filter((e): e is string => !!e).map(demoEmailHash))
 
   const demos: AdminDemoRow[] = rows.map((s, i) => {
     const id = String(s.truck_id)
@@ -130,7 +139,7 @@ export async function GET(req: NextRequest) {
       truckId: id, createdAt: String(s.created_at), expiresAt: (s.expires_at as string | null) ?? null,
       source: s.discovery_truck_id ? 'outreach' : 'landing',
       // `visitor_email` is the email given before the build (demo-2); `email` the "keep my demo" one. Either may be null.
-      email: (s.visitor_email as string | null) ?? (s.email as string | null) ?? null,
+      email: addressOf(s),
       marketingOptIn: 'marketing_opt_in' in s ? !!s.marketing_opt_in : null,
       country: t?.country ?? null,
       truckName: name && !DEFAULT_NAME.test(name) ? name : null,
@@ -145,6 +154,7 @@ export async function GET(req: NextRequest) {
       files: files[i].map(f => ({ path: f.path, name: f.name, size: f.size })),
       ordered: has('order_placed'), finishedWalkthrough: has('ready_pressed'), startedSignup: has('signup_started'),
       signedUp: has('signup_done') || !!s.claimed_by_operator_id,
+      emailsStopped: !!addressOf(s) && stopped.has(demoEmailHash(addressOf(s)!)),
     }
   })
 
@@ -155,6 +165,24 @@ export async function GET(req: NextRequest) {
     // Before 20261052 the table does not exist; the tab says so rather than showing zeros as if they were counts.
     funnelAvailable: !funnelRows.error,
   })
+}
+
+/** demo-emails-dedupe-2: "No more demo emails" — puts the demo's address(es) on the stop list. Admin only; a 404 for anyone else. */
+export async function POST(req: NextRequest) {
+  if (!(await verifyAdmin(req).catch(() => false))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  let body: { action?: unknown; truckId?: unknown } = {}
+  try { body = await req.json() } catch { /* answered below */ }
+  const truckId = typeof body.truckId === 'string' ? body.truckId : ''
+  if (body.action !== 'stop_emails' || !isDemoIdentifier(truckId)) return NextResponse.json({ error: 'Unknown request' }, { status: 400 })
+  const { data, error } = await supabase.from('demo_sessions').select('visitor_email, email').eq('truck_id', truckId).maybeSingle()
+  if (error) return NextResponse.json({ error: `Could not read the demo: ${error.message}` }, { status: 500 })
+  const row = (data ?? null) as { visitor_email?: string | null; email?: string | null } | null
+  // Both addresses a demo can hold: the visitor email the emails go to and the "keep my demo" one (normally the same address).
+  const addresses = [...new Set([row?.visitor_email, row?.email].filter((e): e is string => !!e && !!e.trim()).map(e => e.trim().toLowerCase()))]
+  if (!addresses.length) return NextResponse.json({ error: 'This demo has no email address' }, { status: 404 })
+  const results = await Promise.all(addresses.map(email => stopDemoEmails(supabase, { email }, 'admin')))
+  if (results.some(ok => !ok)) return NextResponse.json({ error: 'Could not record the stop — try again' }, { status: 500 })
+  return NextResponse.json({ ok: true, emailsStopped: true })
 }
 
 /** demo-currency: Admin's short label for a demo whose menu currency did something (none when it was kept as read). */

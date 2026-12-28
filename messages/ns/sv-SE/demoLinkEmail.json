@@ -1,8 +1,7 @@
 {
-  "subject": "Din HatchGrab-demo – här är din länk",
+  "subject": "Länken till din HatchGrab-demo",
   "heading": "Din demo är klar",
-  "intro": "Här är länken till demon vi byggde utifrån din meny. Beställ från den som en av dina kunder och se sedan beställningen komma in i din översikt. Ingen inloggning behövs – tryck bara på den.",
+  "intro": "Här är länken till demon med din meny. Ingen inloggning behövs: tryck bara på den. Varje gång du öppnar den väntar en ny försäljningsdag att testa.",
   "button": "Öppna min demo",
-  "deletionOn": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, den {date}. Vill du behålla din meny trycker du på ”Börja gratis” i demon innan den raderas.",
-  "deletionWeek": "Det här är en demo, så vi sparar den inte: vi raderar den, och menyn du laddade upp, efter 7 dagar. Vill du behålla din meny trycker du på ”Börja gratis” i demon innan den raderas."
+  "keepUntil": "Vi sparar din demo till den {date} och raderar den sedan tillsammans med din meny. Vill du behålla din meny trycker du på ”Börja gratis” i demon: den flyttas till ditt eget konto. Inget kort behövs."
 }

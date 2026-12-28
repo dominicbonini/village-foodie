@@ -5,5 +5,7 @@
   "help": "Kui sul on küsimusi või soovid abi oma toiduauto seadistamisel, vasta lihtsalt sellele e-kirjale. Vastan sulle isiklikult ja aitan alati hea meelega.",
   "signoff": "Parimate soovidega",
   "role": "Asutaja, HatchGrab",
-  "stop": "Vasta „stopp“ ja ma ei saada sulle enam e-kirju."
+  "stopLink": "Lõpeta need e-kirjad",
+  "stopped": "Sa ei saa enam demo kohta e-kirju.",
+  "stopInvalid": "See link ei kehti."
 }

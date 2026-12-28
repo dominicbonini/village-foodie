@@ -28,6 +28,7 @@ interface DemoRow {
   emailGivenAt?: string | null         // demo-v3-1: "Email me the link" (at the end of the demo)
   currency?: { action: 'move' | 'unprice'; label: string; note: string } | null   // demo-currency: the menu currency check
   signals?: { build: Signals | null; signup: Signals | null }   // country-detection: what was seen at the build / the signup
+  emailsStopped?: boolean   // demo-emails-dedupe-2: the address is on the stop list (no founder email, no day-11 reminder)
 }
 /** country-detection (23 December 2026): one row of public.country_signals (app/api/admin/demos AdminCountrySignals). */
 interface Signals {
@@ -112,6 +113,28 @@ export default function DemosTab() {
     else setError(body?.error ?? 'That file could not be opened.')
   }
 
+  // demo-emails-dedupe-2 (28 December 2026): "No more demo emails" — the address goes on the stop list the emails' own "Stop these emails"
+  // link writes; neither the founder email nor the day-11 reminder goes to it again (for any of its demos). Asked once, then a quiet reload.
+  const [stopping, setStopping] = useState<string | null>(null)
+  const stopEmails = async (d: DemoRow) => {
+    if (!d.email || !window.confirm(`No more demo emails to ${d.email}? (No founder email, no "will be deleted" reminder, for any of its demos.)`)) return
+    setStopping(d.truckId)
+    try {
+      const res = await fetch('/api/admin/demos', {
+        method: 'POST', cache: 'no-store',
+        headers: { 'content-type': 'application/json', ...(await nativeAuthHeader()) },
+        body: JSON.stringify({ action: 'stop_emails', truckId: d.truckId }),
+      })
+      const body = await res.json().catch(() => null)
+      if (!res.ok || !body?.ok) setError(body?.error ?? 'Could not stop the emails.')
+      else await load(true)
+    } catch { setError('Could not reach the server.') } finally { setStopping(null) }
+  }
+  const stopControl = (d: DemoRow) => !d.email ? null : d.emailsStopped
+    ? <span className="block text-[11px] text-slate-500 whitespace-nowrap" data-demo-emails-stopped>Demo emails stopped</span>
+    : <button type="button" onClick={() => stopEmails(d)} disabled={stopping === d.truckId} data-demo-stop-emails
+        className="block text-[11px] text-slate-500 underline underline-offset-2 whitespace-nowrap disabled:opacity-50">No more demo emails</button>
+
   const files = (d: DemoRow) => d.files.length === 0 ? <span className="text-slate-400">—</span> : (
     <span className="flex flex-col gap-0.5">
       {d.files.map(f => (
@@ -174,7 +197,7 @@ export default function DemosTab() {
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-country>{countryLabel(d)}{d.country && <span className="ml-1 font-mono text-[11px] text-slate-400">{d.country}</span>}{currencyFlag(d)}</td>
                   <td className="px-2 py-2">{d.source === 'outreach' ? 'Outreach' : 'Landing'}{d.extraction === 'template' && <span className="block text-[11px] text-slate-500">sample</span>}</td>
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-device>{d.device === 'laptop' ? 'Laptop' : d.device === 'phone' ? 'Phone' : <span className="text-slate-400">—</span>}</td>
-                  <td className="px-2 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}</td>
+                  <td className="px-2 py-2 break-all">{d.email ?? <span className="text-slate-400">—</span>}{stopControl(d)}</td>
                   <td className="px-2 py-2 whitespace-nowrap" data-demo-email-given>{d.emailGivenAt ? whenShort(d.emailGivenAt) : <span className="text-slate-400">—</span>}</td>
                   <td className="px-2 py-2">{d.marketingOptIn === null ? '—' : yes(d.marketingOptIn)}</td>
                   <td className="px-2 py-2">{d.truckName ?? <span className="text-slate-400">—</span>}</td>
@@ -205,6 +228,7 @@ export default function DemosTab() {
               </div>
               <p className="font-bold text-slate-900 mt-0.5">{d.truckName ?? (d.source === 'outreach' ? 'Outreach demo' : 'Landing demo')}</p>
               <p className="text-xs text-slate-600 break-all mt-0.5">{d.email ?? 'no email'}{d.emailGivenAt && <span data-demo-email-given> (given {whenShort(d.emailGivenAt)})</span>} · tips {d.marketingOptIn ? 'yes' : 'no'} · {d.itemsFound} items · <span data-demo-device>{d.device === 'laptop' ? 'laptop' : d.device === 'phone' ? 'phone' : 'device —'}</span></p>
+              <div className="mt-1">{stopControl(d)}</div>
               <div className="mt-1.5 text-xs">{files(d)}</div>
               <p className="text-xs mt-1.5">Ordered {yes(d.ordered)} · Walkthrough {yes(d.finishedWalkthrough)} · Signup {yes(d.startedSignup)} · Signed up {yes(d.signedUp)} · Follow-up {yes(!!d.followupSentAt)} · Questions <span data-demo-questions>{d.questions ?? 0}</span></p>
               <p className="text-[11px] text-slate-500 mt-1">Expires {when(d.expiresAt)}</p>

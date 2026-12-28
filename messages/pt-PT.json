@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "A sua demonstração do HatchGrab — eis a ligação para voltar",
-    "heading": "A sua demonstração está guardada",
-    "intro": "Eis a ligação para voltar à demonstração com a sua ementa. Não é preciso iniciar sessão — basta tocar nela.",
-    "button": "Abrir a minha demonstração",
-    "freshDay": "Sempre que voltar, preparamos um novo dia de vendas para ter com que experimentar.",
-    "deletion": "Isto é uma demonstração, por isso não a guardamos para sempre — vamos eliminá-la, e a ementa, em\n                <b>{date}</b> ({days, plural, one {# dia} other {# dias}}). Se se registar antes\n                disso, a sua ementa vem consigo.",
     "notSent": "Guardado, mas não conseguimos enviar o email agora."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Escolher…"
   },
   "demoLinkEmail": {
-    "subject": "A sua demonstração HatchGrab — aqui está o seu link",
+    "subject": "A ligação para a sua demonstração HatchGrab",
     "heading": "A sua demonstração está pronta",
-    "intro": "Aqui está o link para a demonstração que criámos a partir da sua ementa. Encomende como um dos seus clientes e depois veja a encomenda chegar ao painel. Não precisa de iniciar sessão — basta tocar no link.",
+    "intro": "Eis a ligação para a demonstração com a sua ementa. Não é preciso iniciar sessão: basta tocar nela. Sempre que a abrir, terá um novo dia de vendas para experimentar.",
     "button": "Abrir a demonstração",
-    "deletionOn": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, a {date}. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada.",
-    "deletionWeek": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, ao fim de 7 dias. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada."
+    "keepUntil": "Vamos guardar a sua demonstração até {date} e depois eliminá-la juntamente com a sua ementa. Para manter a sua ementa, toque em «Começar grátis» na demonstração: passa para a sua própria conta. Não precisa de cartão."
   },
   "demoFollowup": {
     "subject": "Obrigado por experimentar o HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Se tiver alguma dúvida ou quiser uma ajuda para configurar o seu food truck, basta responder a este email. Respondo-lhe pessoalmente e terei sempre todo o gosto em ajudar.",
     "signoff": "Com os melhores cumprimentos,",
     "role": "Fundador, HatchGrab",
-    "stop": "Responda «stop» e não lhe volto a escrever."
+    "stopLink": "Deixar de receber estes e-mails",
+    "stopped": "Não vai receber mais e-mails sobre a demonstração.",
+    "stopInvalid": "Esta ligação não é válida."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Não precisa de cartão.",
     "openDemo": "Ou abra a sua demonstração",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Deixar de receber estes e-mails"
   },
   "locationBanner": {
     "question": "O seu país: {country}?",

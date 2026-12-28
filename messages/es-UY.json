@@ -754,11 +754,6 @@
       "cannotCancel": "<b>Esto no se puede cancelar desde la app.</b> Si no fuiste vos, o\n    cambiaste de opinión, respondé a este correo lo antes posible."
     }
   },
-  "demoSaveEmail": {
-    "subject": "Tu demo de HatchGrab: aquí tenés tu enlace para volver",
-    "intro": "Aquí tenés tu enlace para volver a la demo con tu menú. No hace falta iniciar sesión: solo tocalo.",
-    "deletion": "Es una demo, así que no la guardamos para siempre: la borraremos junto con el menú el <b>{date}</b> ({days, plural, one {# día} many {# días} other {# días}}). Si te registrás antes de esa fecha, tu menú se va con vos."
-  },
   "demoGetStarted": {
     "upload": {
       "heading": "Configurá tu food truck",
@@ -2234,10 +2229,8 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Tu demo de HatchGrab: aquí tenés tu enlace",
-    "intro": "Aquí tenés el enlace a la demo que creamos con tu menú. Hacé un pedido como uno de tus clientes y mirá cómo llega a tu panel. No hace falta iniciar sesión: solo tenés que tocarlo.",
-    "deletionOn": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, el {date}. Para conservar tu menú, tocá “Empezar gratis” en la demo antes de que se elimine.",
-    "deletionWeek": "Esto es una demo, así que no la guardamos: la eliminaremos, junto con el menú que subiste, en 7 días. Para conservar tu menú, tocá “Empezar gratis” en la demo antes de que se elimine."
+    "intro": "Aquí tenés el enlace a la demo con tu menú. No hace falta iniciar sesión: solo tenés que tocarlo. Cada vez que la abras, vas a tener un nuevo día de venta para probar.",
+    "keepUntil": "Guardaremos tu demo hasta el {date}; después la eliminaremos junto con tu menú. Para conservar tu menú, tocá “Empezar gratis” en la demo: va a pasar a tu propia cuenta. Sin tarjeta."
   },
   "demoWalk": {
     "failed": "Algo salió mal. Probá de nuevo.",

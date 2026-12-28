@@ -5,5 +5,7 @@
   "help": "Jei turite klausimų ar norėtumėte pagalbos nustatant savo food truck, tiesiog atsakykite į šį laišką. Atsakysiu jums asmeniškai ir visada mielai padėsiu.",
   "signoff": "Geriausių linkėjimų,",
   "role": "Įkūrėjas, HatchGrab",
-  "stop": "Atsakykite „stop“ ir daugiau jums nerašysiu."
+  "stopLink": "Nebegauti šių laiškų",
+  "stopped": "Daugiau laiškų apie demonstraciją nebegausite.",
+  "stopInvalid": "Ši nuoroda negalioja."
 }

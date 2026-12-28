@@ -37,10 +37,12 @@ const PATHS = tracked.filter(f => read(f).includes(ENDPOINT))
 const INVENTORY = [
   'app/api/account/request-deletion/route.ts', 'lib/operator-welcome.ts', 'app/api/auth/change-email/route.ts',
   'app/api/auth/forgot-password/route.ts', 'app/api/auth/resend-verification/route.ts', 'app/api/cron/account-deletion-due/route.ts',
-  'app/api/cron/demo-cleanup/route.ts', 'app/api/demo/build-request/route.ts', 'app/api/demo/save-email/route.ts', 'app/api/manage/route.ts',
+  'app/api/cron/demo-cleanup/route.ts', 'app/api/demo/build-request/route.ts', 'app/api/manage/route.ts',
   'lib/contact-server.ts', 'lib/demo-link-email.ts', 'lib/email-signup.ts', 'lib/email.ts', 'lib/paperwork/email.ts', 'lib/reviews/email.ts',
   // ⚠️ RE-PINNED (emails-i18n-1c, 15 December 2026): scripts/run-scraper.js left the list — its one email ("No upcoming events") is now
   // sent by app/api/scraper/empty-schedule-email through lib/email.ts sendConfirmationEmail (sender 'HatchGrab' → hello@, as before).
+  // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 December 2026): app/api/demo/save-email/route.ts left the list — it sends the one demo-link
+  // email through lib/demo-link-email.ts (listed; HATCHGRAB_SENDER, as the save email had).
 ]
 t('§1 the scraper posts to Brevo no more (emails-i18n-1c): it asks the app', !PATHS.includes('scripts/run-scraper.js') && read('scripts/run-scraper.js').includes('/api/scraper/empty-schedule-email'))
 console.log(`\n── §1 the Brevo send paths: ${PATHS.length} files ──`)

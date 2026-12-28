@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Vaša ukážka HatchGrab — tu je odkaz späť",
-    "heading": "Vaša ukážka je uložená",
-    "intro": "Tu je odkaz späť na ukážku s vaším jedálnym lístkom. Nemusíte sa prihlasovať — stačí naň ťuknúť.",
-    "button": "Otvoriť moju ukážku",
-    "freshDay": "Zakaždým, keď sa vrátite, pripravíme nový predajný deň, aby ste si mali čo vyskúšať.",
-    "deletion": "Je to ukážka, takže ju neuchovávame navždy — zmažeme ju aj s jedálnym lístkom\n                <b>{date}</b> (o {days, plural, one {# deň} few {# dni} other {# dní}}). Ak sa zaregistrujete\n                predtým, jedálny lístok si prenesiete so sebou.",
     "notSent": "Uložené, ale e-mail sa momentálne nepodarilo odoslať."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Vyberte…"
   },
   "demoLinkEmail": {
-    "subject": "Vaša ukážka HatchGrab — tu je odkaz",
+    "subject": "Odkaz na vašu ukážku HatchGrab",
     "heading": "Vaša ukážka je pripravená",
-    "intro": "Tu je odkaz na ukážku, ktorú sme vytvorili z vášho jedálneho lístka. Objednajte si z nej ako jeden z vašich zákazníkov a potom sledujte, ako objednávka príde do vášho prehľadu. Netreba sa prihlasovať — stačí ťuknúť.",
+    "intro": "Tu je odkaz na ukážku s vaším jedálnym lístkom. Nemusíte sa prihlasovať: stačí naň ťuknúť. Zakaždým, keď ju otvoríte, čaká vás nový predajný deň na vyskúšanie.",
     "button": "Otvoriť moju ukážku",
-    "deletionOn": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok dňa {date}. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo“ skôr, než ju vymažeme.",
-    "deletionWeek": "Je to len ukážka, takže ju neuchovávame: vymažeme ju aj nahratý jedálny lístok po 7 dňoch. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo“ skôr, než ju vymažeme."
+    "keepUntil": "Vašu ukážku si necháme do {date}, potom ju vymažeme spolu s vaším jedálnym lístkom. Ak si chcete jedálny lístok ponechať, stlačte v ukážke „Začať zadarmo“: presunie sa do vášho vlastného účtu. Karta nie je potrebná."
   },
   "demoFollowup": {
     "subject": "Ďakujem, že ste vyskúšali HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Ak máte akékoľvek otázky alebo by ste chceli pomôcť s nastavením svojho food trucku, stačí odpovedať na tento e-mail. Ozvem sa vám osobne a vždy rád pomôžem.",
     "signoff": "S pozdravom",
     "role": "Zakladateľ, HatchGrab",
-    "stop": "Odpovedzte „stop“ a už vám nebudem písať."
+    "stopLink": "Zrušiť tieto e-maily",
+    "stopped": "Ďalšie e-maily k ukážke už nedostanete.",
+    "stopInvalid": "Tento odkaz nie je platný."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Karta nie je potrebná.",
     "openDemo": "Alebo otvorte svoju ukážku",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Zrušiť tieto e-maily"
   },
   "locationBanner": {
     "question": "Vaša krajina: {country}?",

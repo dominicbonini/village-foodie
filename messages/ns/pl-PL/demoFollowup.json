@@ -5,5 +5,7 @@
   "help": "Jeśli masz jakieś pytania albo potrzebujesz pomocy w skonfigurowaniu swojego food trucka, po prostu odpowiedz na tę wiadomość. Odpiszę osobiście i zawsze chętnie pomogę.",
   "signoff": "Serdecznie pozdrawiam",
   "role": "Założyciel, HatchGrab",
-  "stop": "Odpowiedz „stop”, a nie będę już do ciebie pisać."
+  "stopLink": "Wypisz się z tych e-maili",
+  "stopped": "Nie dostaniesz już więcej e-maili o demo.",
+  "stopInvalid": "Ten link jest nieprawidłowy."
 }

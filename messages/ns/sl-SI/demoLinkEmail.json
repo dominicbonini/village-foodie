@@ -1,8 +1,7 @@
 {
-  "subject": "Vaša predstavitev HatchGrab – tukaj je povezava",
+  "subject": "Povezava do vaše predstavitve HatchGrab",
   "heading": "Vaša predstavitev je nared",
-  "intro": "Tukaj je povezava do predstavitve, ki smo jo pripravili iz vašega jedilnika. Naročite iz nje kot ena od vaših strank, nato pa opazujte, kako naročilo prispe na vašo nadzorno ploščo. Prijava ni potrebna – samo tapnite.",
+  "intro": "Tukaj je povezava do predstavitve z vašim jedilnikom. Prijava ni potrebna: samo tapnite jo. Vsakič, ko jo odprete, vas čaka nov prodajni dan za preizkus.",
   "button": "Odpri predstavitev",
-  "deletionOn": "To je samo predstavitev, zato je ne hranimo: izbrisali jo bomo skupaj z naloženim jedilnikom dne {date}. Če želite obdržati svoj jedilnik, v predstavitvi tapnite »Začnite brezplačno«, preden jo izbrišemo.",
-  "deletionWeek": "To je samo predstavitev, zato je ne hranimo: izbrisali jo bomo skupaj z naloženim jedilnikom po 7 dneh. Če želite obdržati svoj jedilnik, v predstavitvi tapnite »Začnite brezplačno«, preden jo izbrišemo."
+  "keepUntil": "Vašo predstavitev bomo hranili do {date}, nato jo bomo izbrisali skupaj z vašim jedilnikom. Če želite obdržati svoj jedilnik, v predstavitvi tapnite »Začnite brezplačno«: prenese se v vaš lastni račun. Kartica ni potrebna."
 }

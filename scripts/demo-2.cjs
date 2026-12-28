@@ -664,18 +664,23 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     t('the approved English, word for word', enW.subject === 'Thanks for trying HatchGrab' && enW.greeting === 'Hi,'
       && enW.intro === "I'm Dominic, the founder of HatchGrab. Thanks so much for trying the demo with your menu."
       && enW.help === "If you have any questions, or would like a hand setting up your truck, just reply to this email. I'll get back to you personally and I'm always happy to help."
-      && enW.signoff === 'Best wishes,' && enW.role === 'Founder, HatchGrab' && enW.stop === `Reply "stop" and I won't email you again.`, JSON.stringify(enW))
+      // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 Dec 2026): the "Reply stop" line became a "Stop these emails" link (stopLink).
+      && enW.signoff === 'Best wishes,' && enW.role === 'Founder, HatchGrab' && enW.stopLink === 'Stop these emails' && enW.stop === undefined, JSON.stringify(enW))
     t('in the demo\'s language (Dutch for a Dutch demo), in every language base', nlW.subject !== enW.subject && nlW.intro.includes('Dominic') && DK2.followupMissing(kit.REPO).length === 0, JSON.stringify(DK2.followupMissing(kit.REPO)))
-    const r = FU.renderFollowup(enW)
-    t('plain and personal: no banner, no image, no button, no link — the greeting, two paragraphs, the signature (Dominic, Founder, HatchGrab) and the stop line',
-      !/<img|<a |href=|<h\d|background:/.test(r.html) && r.html.includes('Best wishes,<br>Dominic<br>Founder, HatchGrab') && r.text.includes(`Reply "stop"`) && r.html.includes('Reply &quot;stop&quot;'))
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2): one link now — the small grey "Stop these emails" at the foot (no login); still no banner, image
+    // or button. Was: no link at all and the "Reply stop" line. The link itself is scripts/demo-emails-dedupe-2.cjs's.
+    const stopUrl = 'https://www.hatchgrab.com/api/demo/email-stop?h=x&s=y&l=en-GB'
+    const r = FU.renderFollowup(enW, { stopUrl })
+    t('plain and personal: no banner, no image, no button — the greeting, two paragraphs, the signature (Dominic, Founder, HatchGrab) and the "Stop these emails" link (its only link)',
+      !/<img|<h\d|background:/.test(r.html) && (r.html.match(/<a /g) || []).length === 1 && r.html.includes('>Stop these emails</a>') && r.html.includes('Best wishes,<br>Dominic<br>Founder, HatchGrab')
+      && r.text.includes(`Stop these emails: ${stopUrl}`) && !/Reply (&quot;|")stop/.test(r.html + r.text))
     sent.length = 0
     await FU.brevoFollowupSender('k')({ to: 'hello@hatchgrab.com', ...r })
     const m = sent.find(x => x.url.includes('api.brevo.com'))?.body
     t('sent as "Dominic from HatchGrab" from the existing verified address, reply-to hello@hatchgrab.com', m && m.sender.name === 'Dominic from HatchGrab' && m.sender.email === 'hello@hatchgrab.com' && m.replyTo.email === 'hello@hatchgrab.com' && m.textContent && m.htmlContent, JSON.stringify(m && { sender: m.sender, replyTo: m.replyTo }))
     const cron = read('app/api/cron/demo-cleanup/route.ts')
     t('sent by the EXISTING hourly demo sweep (no new cron), after the deletions, in its own try/catch, and logged (followups_sent)',
-      /sendDueFollowups\(supabase, new Date\(\), apiKey \? brevoFollowupSender\(apiKey\) : null\)/.test(cron) && cron.indexOf('sendDueFollowups(') > cron.indexOf('ORPHAN SWEEP') && /followups_sent: followups\?\.sent \?\? 0/.test(cron)
+      /sendDueFollowups\(supabase, new Date\(\), apiKey \? brevoFollowupSender\(apiKey\) : null, process\.env\.NEXT_PUBLIC_HATCHGRAB_URL \|\| HATCHGRAB_ORIGIN\)/.test(cron)   // RE-PINNED (demo-emails-dedupe-2): + the stop link's base && cron.indexOf('sendDueFollowups(') > cron.indexOf('ORPHAN SWEEP') && /followups_sent: followups\?\.sent \?\? 0/.test(cron)
       && JSON.stringify(JSON.parse(read('vercel.json')).crons.filter(c => /demo/.test(c.path))) === JSON.stringify([{ path: '/api/cron/demo-cleanup', schedule: '0 * * * *' }]))
     t('the migration: followup_sent_at, the funnel step and the log column — additive only', /add column if not exists followup_sent_at timestamptz/.test(read('supabase/migrations/20261153_demo_kitchen_2.sql'))
       && /'followup_sent'/.test(read('supabase/migrations/20261153_demo_kitchen_2.sql')) && !/\b(update|delete from|truncate)\b/i.test(read('supabase/migrations/20261153_demo_kitchen_2.sql').replace(/--.*$/gm, '')))
@@ -741,10 +746,13 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
     const miss = DK2.dk3Missing(kit.REPO)
     t('(A, B, E) every language base carries the demo\'s words (the banners, the marker, the end sheet / band, the email box) and the link email\'s instruction with that language\'s own "Start free"', miss.length === 0, JSON.stringify(miss).slice(0, 600))
     // ⚠️ RE-PINNED (demo-v3-1): new keys deletionOn / deletionWeek (live keys are never changed) — 7 days, and the button is "Start free".
-    t('(E) the link email: "To keep your menu, tap “Start free” in the demo before it’s deleted." — the deletion date kept, or "after 7 days"; no "Save my menu", no 14 days, no 24 hours',
-      /on \{date\}\. To keep your menu, tap “Start free” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionOn) && /after 7 days\. To keep your menu, tap “Start free” in the demo before it’s deleted\.$/.test(en.demoLinkEmail.deletionWeek)
-      && !/Save my menu|14 days|24 hours/.test(en.demoLinkEmail.deletionOn + en.demoLinkEmail.deletionWeek) && en.demoLinkEmail.deletion === undefined && en.demoLinkEmail.deletionSoon === undefined
-      && /t\('deletionOn', \{ date/.test(read('lib/demo-link-email.ts')) && /t\('deletionWeek'\)/.test(read('lib/demo-link-email.ts')) && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →')
+    // ⚠️ RE-PINNED AGAIN (demo-emails-dedupe-2, 28 Dec 2026): ONE sentence with the stored date (every sender has it), a new key keepUntil
+    // (`deletion` stays retired): "We’ll keep your demo until {date}, then delete it and your menu. To keep your menu, tap “Start free” …".
+    t('(E) the link email: "…until {date}… To keep your menu, tap “Start free” in the demo: it moves into your own account." — the stored date; no "Save my menu", no 14 days, no 24 hours',
+      /^We’ll keep your demo until \{date\}, then delete it and your menu\. To keep your menu, tap “Start free” in the demo: it moves into your own account\. No card needed\.$/.test(en.demoLinkEmail.keepUntil)
+      && !/Save my menu|14 days|24 hours/.test(en.demoLinkEmail.keepUntil) && en.demoLinkEmail.deletion === undefined && en.demoLinkEmail.deletionSoon === undefined
+      && en.demoLinkEmail.deletionOn === undefined && en.demoLinkEmail.deletionWeek === undefined
+      && /t\('keepUntil', \{ date/.test(read('lib/demo-link-email.ts')) && en.demoGetStarted.saveOnly.bannerButton === 'Save my menu →')
     const tab = read('components/admin/DemosTab.tsx')
     t('(C) Admin › Demos sends the native app\'s sign-in (it was refused in the app, and every tile drew 0) and shows "—", never 0, until real counts arrive',
       (tab.match(/headers: await nativeAuthHeader\(\)/g) || []).length === 2 && /!data \|\| data\.funnelAvailable === false \|\| typeof data\.funnel\?\.\[key\] !== 'number' \? '—' : data\.funnel\[key\]/.test(tab))
@@ -780,7 +788,9 @@ const gb = () => [snake(SEEDS.gbFromSeed())]
       askTitle: 'Ask a question', askPlaceholder: 'Your question', askSend: 'Send', askReply: 'I’ll reply by email.', askSent: 'Sent. I’ll reply by email.' }
     const off = Object.entries(want).filter(([k, v]) => W4[k] !== v).map(([k]) => k)
     t('(A) every English string is Dominic\'s, word for word (the strip\'s "Demo" is demo.marker; "Start free →" is demo.slimStart)', off.length === 0 && en.demo.marker === 'Demo' && en.demo.slimStart === 'Start free →', JSON.stringify(off))
-    t('(A) the link email: "watch the order arrive on your dashboard"', /then watch the order arrive on your dashboard\./.test(en.demoLinkEmail.intro) && !/kitchen/i.test(en.demoLinkEmail.intro))
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 Dec 2026): the one demo-link email's approved intro. Was: "…then watch the order arrive on
+    // your dashboard." Still no "kitchen".
+    t('(A) the link email: "Here’s the link to the demo with your menu in it. … a fresh day’s trading to try."', en.demoLinkEmail.intro === 'Here’s the link to the demo with your menu in it. No login needed: just tap it. Each time you open it, there’s a fresh day’s trading to try.' && !/kitchen/i.test(en.demoLinkEmail.intro))
     const retiredLeft = []
     for (const f of fs.readdirSync(path.join(kit.REPO, 'messages')).filter(f => f.endsWith('.json'))) {
       const m = JSON.parse(read(`messages/${f}`))

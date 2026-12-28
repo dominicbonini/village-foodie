@@ -5,5 +5,7 @@
   "help": "Jika Anda punya pertanyaan, atau ingin dibantu menyiapkan truk Anda, cukup balas email ini. Saya akan membalasnya sendiri dan selalu senang membantu.",
   "signoff": "Salam hangat,",
   "role": "Pendiri, HatchGrab",
-  "stop": "Balas “berhenti” dan saya tidak akan mengirim email lagi kepada Anda."
+  "stopLink": "Berhenti menerima email ini",
+  "stopped": "Anda tidak akan menerima email demo lagi.",
+  "stopInvalid": "Link ini tidak valid."
 }

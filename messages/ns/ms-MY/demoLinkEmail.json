@@ -1,8 +1,7 @@
 {
-  "subject": "Demo HatchGrab anda — ini pautan anda",
+  "subject": "Pautan demo HatchGrab anda",
   "heading": "Demo anda sudah sedia",
-  "intro": "Ini pautan ke demo yang kami bina daripada menu anda. Buat pesanan seperti pelanggan anda, kemudian lihat pesanan itu tiba di papan pemuka anda. Tidak perlu log masuk — ketik sahaja.",
+  "intro": "Ini pautan ke demo yang mengandungi menu anda. Tidak perlu log masuk: ketik sahaja. Setiap kali anda membukanya, ada hari perniagaan baharu untuk dicuba.",
   "button": "Buka demo saya",
-  "deletionOn": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam.",
-  "deletionWeek": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 7 hari. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam."
+  "keepUntil": "Kami akan menyimpan demo anda sehingga {date}, kemudian memadamnya bersama menu anda. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo: ia akan dipindahkan ke akaun anda sendiri. Tidak perlu kad."
 }

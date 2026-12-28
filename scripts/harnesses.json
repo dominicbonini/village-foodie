@@ -280,6 +280,7 @@
     "demo-currency.cjs",
     "demo-email.cjs",
     "demo-emails-dedupe-1.cjs",
+    "demo-emails-dedupe-2.cjs",
     "country-detection.cjs",
     "db-load-fixes.cjs",
     "reviews-1.cjs",

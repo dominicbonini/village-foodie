@@ -22,6 +22,8 @@
 //       – not to an address another of its demos was reminded about in the last REMINDER_BEFORE_HOURS (two demos built the same day
 //         would otherwise remind the same person twice for the same moment) — checked before the claim and again after it, the
 //         earlier claim (then the lower truck id) keeping it.
+//   • demo-emails-dedupe-2 (28 December 2026, docs/demo-emails-dedupe-2-report.md) — "STOP THESE EMAILS": a small footer link (no login)
+//     plus the RFC 8058 one-click headers (lib/demo-email-stop.ts); not to an address on the stop list; an unreadable list holds it.
 // {date} = the deletion date in the demo country's long date format on the demo's clock, as /api/demo/save-email states it.
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
@@ -37,12 +39,15 @@ import { HATCHGRAB_LOGO_URL } from '@/lib/email-config'
 import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'
 import { demoWalkthroughUrl } from '@/lib/demo-link-email'
 import { hasAccountFor, normaliseDemoEmail } from '@/lib/demo-email-once'
+import { demoEmailsStopped, demoEmailStopUrl, oneClickHeaders } from '@/lib/demo-email-stop'   // demo-emails-dedupe-2
 import '@/lib/i18n/catalog/demoExpiryReminder'
 
 export const REMINDER_BEFORE_HOURS = 72
 export const REMINDER_BATCH = 50
 
-export interface ReminderWords { subject: string; heading: string; body: string; button: string; noCard: string; openDemo: string; signoffName: string; signoffTeam: string }
+export interface ReminderWords { subject: string; heading: string; body: string; button: string; noCard: string; openDemo: string; signoffName: string; signoffTeam: string
+  /** demo-emails-dedupe-2: the footer link's words ("Stop these emails"). */
+  stopLink: string }
 
 /** The approved words in a locale, with the date filled in (en-GB fills any gap, as everywhere). */
 export function reminderWords(locale: AppLocale, date: string): ReminderWords {
@@ -50,6 +55,7 @@ export function reminderWords(locale: AppLocale, date: string): ReminderWords {
   return {
     subject: t('subject', { date }), heading: t('heading', { date }), body: t('body'), button: t('button'), noCard: t('noCard'),
     openDemo: t('openDemo'), signoffName: t('signoffName'), signoffTeam: t('signoffTeam'),
+    stopLink: t('stopLink'),
   }
 }
 
@@ -61,8 +67,9 @@ export function reminderLinks(base: string, slug: string): { signup: string; dem
   return { signup: `${demo}?start=1`, demo }
 }
 
-/** The email — the demo link email's shape (logo, heading, one orange button), then the small link and the sign-off. */
-export function renderReminder(w: ReminderWords, links: { signup: string; demo: string }, locale: string): { subject: string; html: string; text: string } {
+/** The email — the demo link email's shape (logo, heading, one orange button), then the small link and the sign-off; `links.stop` (the
+ *  address's "Stop these emails" link) in grey at the foot when there is one. */
+export function renderReminder(w: ReminderWords, links: { signup: string; demo: string; stop?: string | null }, locale: string): { subject: string; html: string; text: string } {
   const html = withEmailDirection(locale, `
 <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#334155;max-width:600px">
   <img src="${HATCHGRAB_LOGO_URL}" alt="HatchGrab" width="180" style="margin-bottom:24px;display:block"/>
@@ -74,8 +81,9 @@ export function renderReminder(w: ReminderWords, links: { signup: string; demo: 
   <p style="margin:0 0 20px;color:#64748b;font-size:13px">${esc(w.noCard)}</p>
   <p style="margin:0 0 24px;font-size:13px"><a href="${esc(links.demo)}" style="color:${HATCHGRAB_LOGO_ORANGE_HEX}">${esc(w.openDemo)}</a></p>
   <p style="margin:0">${esc(w.signoffName)}<br>${esc(w.signoffTeam)}</p>
-</div>`)
-  const text = [w.heading, '', w.body, '', `${w.button}: ${links.signup}`, w.noCard, '', `${w.openDemo}: ${links.demo}`, '', w.signoffName, w.signoffTeam].join('\n')
+${links.stop ? `  <p style="margin:24px 0 0;color:#94a3b8;font-size:12px"><a href="${esc(links.stop)}" style="color:#94a3b8">${esc(w.stopLink)}</a></p>\n` : ''}</div>`)
+  const text = [w.heading, '', w.body, '', `${w.button}: ${links.signup}`, w.noCard, '', `${w.openDemo}: ${links.demo}`, '', w.signoffName, w.signoffTeam,
+    ...(links.stop ? ['', `${w.stopLink}: ${links.stop}`] : [])].join('\n')
   return { subject: w.subject, html, text }
 }
 
@@ -121,6 +129,10 @@ export async function sendDueExpiryReminders(
       if (!count) { run.skipped++; continue }
       const time = timeSettingsOr(await truckTimeSettings(truck as { country?: string | null; timezone?: string | null }).catch(() => null), 'demo expiry reminder')
       if (!inSendWindow(now, time.timeZone)) { run.held++; continue }
+      // demo-emails-dedupe-2: never to an address that pressed "Stop these emails" (or that Admin stopped). Unreadable list → hold.
+      const stopped = await demoEmailsStopped(supabase, to)
+      if (stopped === null) { run.held++; continue }
+      if (stopped) { run.skipped++; continue }
       // demo-emails-dedupe-1: never after sign-up; one reminder at a time per person.
       const account = await hasAccountFor(supabase, to)
       if (account === null) { run.held++; continue }
@@ -141,8 +153,9 @@ export async function sendDueExpiryReminders(
 
       const locale = await localeForTruck(truck as { country?: string | null })
       const date = formatLongDate(localDateOfInstant(row.expires_at, time.timeZone), time)
-      const msg = renderReminder(reminderWords(locale, date), reminderLinks(opts.base, String(truck.slug)), locale)
-      const outcome = await send({ to, ...msg })
+      const stop = demoEmailStopUrl(opts.base, to, locale)
+      const msg = renderReminder(reminderWords(locale, date), { ...reminderLinks(opts.base, String(truck.slug)), stop }, locale)
+      const outcome = await send({ to, ...msg, ...(stop ? { headers: oneClickHeaders(stop) } : {}) })
       if (outcome === 'sent') {
         run.sent++
         run.sentIds.push(truckId)

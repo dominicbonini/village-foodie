@@ -5,5 +5,7 @@
   "help": "Ako imate bilo kakvih pitanja ili vam treba pomoć oko podešavanja food trucka, samo odgovorite na ovu poruku. Javiću vam se lično i uvek rado pomažem.",
   "signoff": "Srdačan pozdrav,",
   "role": "Osnivač, HatchGrab",
-  "stop": "Odgovorite „stop“ i više vam neću slati poruke."
+  "stopLink": "Zaustavi ove imejlove",
+  "stopped": "Više nećete dobijati imejlove o demou.",
+  "stopInvalid": "Ovaj link nije važeći."
 }

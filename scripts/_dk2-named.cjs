@@ -139,7 +139,11 @@ function bannerButtonMismatches(repo) {
   return out
 }
 
-const FOLLOWUP_KEYS = ['subject', 'greeting', 'intro', 'help', 'signoff', 'role', 'stop']
+// ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 Dec 2026 — docs/demo-emails-dedupe-2-report.md): `stop` ("Reply stop") became `stopLink` ("Stop these
+// emails", a link). The five bases no enabled country uses (UNUSED_BASES) were not translated in that round: their stopLink / keepUntil
+// fall back to en-GB, so a missing one there is not a gap.
+const FOLLOWUP_KEYS = ['subject', 'greeting', 'intro', 'help', 'signoff', 'role', 'stopLink']
+const UNUSED_BASES = ['vi-VN', 'hi-IN', 'ur-PK', 'fil-PH', 'ta-LK']
 function followupMissing(repo) {
   const src = fs.readFileSync(path.join(repo, 'lib/i18n/locales.ts'), 'utf8')
   const bases = ['en-GB', ...((/export const LANGUAGE_BASES[^=]*= \[([^\]]*)\]/.exec(src) || [])[1] || '').match(/'[^']+'/g).map(x => x.slice(1, -1))]
@@ -147,7 +151,7 @@ function followupMissing(repo) {
   for (const b of bases) {
     const m = JSON.parse(fs.readFileSync(path.join(repo, 'messages', `${b}.json`), 'utf8'))
     const f = m.demoFollowup || {}
-    const miss = FOLLOWUP_KEYS.filter(k => typeof f[k] !== 'string' || !f[k].trim())
+    const miss = FOLLOWUP_KEYS.filter(k => (typeof f[k] !== 'string' || !f[k].trim()) && !(k === 'stopLink' && UNUSED_BASES.includes(b)))
     if (miss.length || (b !== 'en-GB' && !String(f.intro).includes('Dominic')) || !String(f.role).includes('HatchGrab')) out.push(`${b}: ${miss.join(',') || 'names'}`)
   }
   return out
@@ -213,16 +217,18 @@ function dk3Missing(repo) {
     if (!/=0 \{/.test(m.demoWalk?.startFreeMonths || '') || !/\{months, plural,/.test(m.demoWalk?.startFreeMonths || '')) miss.push('startFreeMonths =0')
     for (const k of [...DK4_RETIRED, ...V31_RETIRED]) if (k.split('.').reduce((o, x) => (o == null ? o : o[x]), m) !== undefined) miss.push(`retired ${k}`)
     if (/kitchen|KDS/i.test(m.demoLinkEmail?.intro || '') && b === 'en-GB') miss.push('demoLinkEmail.intro')
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2): one `keepUntil` sentence (the stored date, always known) in place of deletionOn / deletionWeek —
+    // still with that language's own "Start free", still no 14 days / 24 hours. Not checked in the five unused bases (en-GB fallback).
     const band = startFreeWords(m)
-    for (const k of ['deletionOn', 'deletionWeek']) {
-      const v = m.demoLinkEmail?.[k] || ''
-      if (!band || !v.includes(band) || /14|24/.test(v)) miss.push(`demoLinkEmail.${k}`)
+    if (!UNUSED_BASES.includes(b)) {
+      const v = m.demoLinkEmail?.keepUntil || ''
+      if (!band || !v.includes(band) || /14|24/.test(v)) miss.push('demoLinkEmail.keepUntil')
+      if (!/\{date\}/.test(v)) miss.push('keepUntil {date}')
     }
-    if (!/\{date\}/.test(m.demoLinkEmail?.deletionOn || '')) miss.push('deletionOn {date}')
-    if (!/7/.test(m.demoLinkEmail?.deletionWeek || '') && !/\{/.test(m.demoLinkEmail?.deletionWeek || '')) miss.push('deletionWeek 7')
+    for (const k of ['deletionOn', 'deletionWeek']) if (m.demoLinkEmail?.[k] !== undefined) miss.push(`retired demoLinkEmail.${k}`)
     if (miss.length) out.push(`${b}: ${miss.join(', ')}`)
   }
   return out
 }
 
-module.exports = { START, undoLater, V31_GATE, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, DK4_RETIRED, V31_RETIRED, startFreeWords, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing }
+module.exports = { START, undoLater, V31_GATE, undoAll, undoFile, undoAny, ALL_FILES, atStart, dk3Missing, DK4_RETIRED, V31_RETIRED, startFreeWords, manageAllowlist, TOKEN_ROUTES, GUARD_COUNT, bannerButtonMismatches, followupMissing, UNUSED_BASES }

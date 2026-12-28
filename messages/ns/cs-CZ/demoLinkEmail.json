@@ -1,8 +1,7 @@
 {
-  "subject": "Vaše demo HatchGrab — tady je odkaz",
+  "subject": "Odkaz na vaše demo HatchGrab",
   "heading": "Vaše demo je připravené",
-  "intro": "Tady je odkaz na demo, které jsme vytvořili z vašeho jídelního lístku. Objednejte si z něj jako jeden z vašich zákazníků a pak sledujte, jak objednávka dorazí do vašeho přehledu. Není potřeba se přihlašovat — stačí klepnout.",
+  "intro": "Tady je odkaz na demo s vaším jídelním lístkem. Přihlášení není potřeba: stačí na něj klepnout. Pokaždé, když ho otevřete, čeká vás nový den prodeje na vyzkoušení.",
   "button": "Otevřít moje demo",
-  "deletionOn": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek dne {date}. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme.",
-  "deletionWeek": "Je to jen demo, takže ho neuchováváme: smažeme ho i nahraný jídelní lístek po 7 dnech. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“ dřív, než ho smažeme."
+  "keepUntil": "Vaše demo si necháme do {date}, pak ho i s vaším jídelním lístkem smažeme. Pokud si chcete jídelní lístek ponechat, stiskněte v demu „Začít zdarma“: přesune se do vašeho vlastního účtu. Bez platební karty."
 }

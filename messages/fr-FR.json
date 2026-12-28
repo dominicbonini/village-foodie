@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Votre démo HatchGrab — voici votre lien pour y revenir",
-    "heading": "Votre démo est enregistrée",
-    "intro": "Voici votre lien pour revenir à la démo, avec votre carte. Aucune connexion requise — il suffit de cliquer dessus.",
-    "button": "Ouvrir ma démo",
-    "freshDay": "À chaque retour, nous préparons une nouvelle journée de service pour que vous ayez de quoi tester.",
-    "deletion": "Comme il s’agit d’une démo, nous ne la conservons pas indéfiniment — nous la supprimerons, avec la carte, le\n                <b>{date}</b> (dans {days, plural, one {# jour} other {# jours}}). Si vous vous inscrivez d’ici\n                là, votre carte vous suit.",
     "notSent": "Enregistrée, mais nous n’avons pas pu envoyer l’e-mail pour le moment."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     "regionChoose": "Choisir…"
   },
   "demoLinkEmail": {
-    "subject": "Votre démo HatchGrab — voici votre lien",
+    "subject": "Le lien vers votre démo HatchGrab",
     "heading": "Votre démo est prête",
-    "intro": "Voici le lien vers la démo que nous avons créée à partir de votre carte. Commandez comme l’un de vos clients, puis regardez la commande arriver sur votre tableau de bord. Aucune connexion nécessaire — il suffit de toucher le lien.",
+    "intro": "Voici le lien vers la démo avec votre carte. Aucune connexion requise : il suffit de cliquer dessus. À chaque ouverture, une nouvelle journée de service vous attend pour tester.",
     "button": "Ouvrir ma démo",
-    "deletionOn": "Ceci est une démo, nous ne la conservons donc pas : nous la supprimerons, ainsi que la carte que vous avez importée, le {date}. Pour garder votre carte, appuyez sur « Essai gratuit » dans la démo avant sa suppression.",
-    "deletionWeek": "Ceci est une démo, nous ne la conservons donc pas : nous la supprimerons, ainsi que la carte que vous avez importée, au bout de 7 jours. Pour garder votre carte, appuyez sur « Essai gratuit » dans la démo avant sa suppression."
+    "keepUntil": "Nous conserverons votre démo jusqu’au {date}, puis nous la supprimerons avec votre carte. Pour garder votre carte, appuyez sur « Essai gratuit » dans la démo : elle sera transférée dans votre propre compte. Sans carte bancaire."
   },
   "demoFollowup": {
     "subject": "Merci d’avoir essayé HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Si vous avez des questions, ou si vous souhaitez un coup de main pour configurer votre food truck, répondez simplement à cet e-mail. Je vous répondrai moi-même, et je suis toujours ravi de vous aider.",
     "signoff": "Bien à vous,",
     "role": "Fondateur, HatchGrab",
-    "stop": "Répondez « stop » et je ne vous écrirai plus."
+    "stopLink": "Ne plus recevoir ces e-mails",
+    "stopped": "Vous ne recevrez plus d’e-mails concernant la démo.",
+    "stopInvalid": "Ce lien n’est pas valide."
   },
   "demoWalk": {
     "defaultName": "Alex",
@@ -8980,7 +8975,8 @@
     "noCard": "Sans carte bancaire.",
     "openDemo": "Ou ouvrez votre démo",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Ne plus recevoir ces e-mails"
   },
   "locationBanner": {
     "question": "Votre pays : {country} ?",

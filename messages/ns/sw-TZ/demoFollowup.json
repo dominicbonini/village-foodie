@@ -5,5 +5,7 @@
   "help": "Ukiwa na swali lolote, au ungependa msaada wa kuandaa food truck yako, jibu tu barua pepe hii. Nitakujibu mwenyewe, na huwa nafurahi kusaidia kila wakati.",
   "signoff": "Kila la heri,",
   "role": "Mwanzilishi, HatchGrab",
-  "stop": "Jibu “acha” na sitakutumia barua pepe tena."
+  "stopLink": "Sitisha barua pepe hizi",
+  "stopped": "Hutapokea tena barua pepe za majaribio.",
+  "stopInvalid": "Kiungo hiki si sahihi."
 }

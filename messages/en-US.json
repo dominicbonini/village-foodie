@@ -192,9 +192,6 @@
       "cannotCancel": "<b>This cannot be canceled from inside the app.</b> If this was not you, or you have\n    changed your mind, reply to this email as soon as possible."
     }
   },
-  "demoSaveEmail": {
-    "freshDay": "Each time you come back we’ll set up a fresh day of service so there’s something to play with."
-  },
   "demoGetStarted": {
     "upload": {
       "sub": "Your menu carries right over."
@@ -1221,5 +1218,8 @@
       "look2": "Customers can choose a pickup time",
       "closing": "HatchGrab combines online pre-orders and kitchen management in one system built for food trucks and mobile caterers. Customers choose when to pick up, and your team sees online and walk-up orders on one kitchen screen. Try it free, no card needed."
     }
+  },
+  "demoLinkEmail": {
+    "intro": "Here’s the link to the demo with your menu in it. No login needed: just tap it. Each time you open it, there’s a fresh day of service to try."
   }
 }

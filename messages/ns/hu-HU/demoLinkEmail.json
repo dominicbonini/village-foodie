@@ -1,8 +1,7 @@
 {
-  "subject": "Az Ön HatchGrab demója — itt a link",
+  "subject": "A HatchGrab-demója linkje",
   "heading": "Elkészült a demója",
-  "intro": "Itt a link a demóhoz, amelyet az Ön étlapjából készítettünk. Rendeljen róla úgy, mint az egyik vásárlója, aztán nézze, ahogy a rendelés megérkezik a vezérlőpultjára. Bejelentkezés nem kell — csak koppintson rá.",
+  "intro": "Itt a link az étlapját tartalmazó demóhoz. Bejelentkezés nem kell: csak koppintson rá. Minden megnyitáskor egy friss árusítási nap várja kipróbálásra.",
   "button": "Demóm megnyitása",
-  "deletionOn": "Ez egy demó, ezért nem őrizzük meg: a feltöltött étlappal együtt töröljük, a törlés napja: {date}. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot.",
-  "deletionWeek": "Ez egy demó, ezért nem őrizzük meg: 7 nap elteltével töröljük, a feltöltött étlappal együtt. Ha meg szeretné tartani az étlapját, a törlés előtt nyomja meg a demóban a „Kezdje ingyen” gombot."
+  "keepUntil": "A demóját ezen a napon töröljük: {date}, az étlapjával együtt. Ha meg szeretné tartani az étlapját, nyomja meg a demóban a „Kezdje ingyen” gombot: átkerül a saját fiókjába. Bankkártya nem szükséges."
 }

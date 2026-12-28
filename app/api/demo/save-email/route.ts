@@ -9,11 +9,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { isDemoIdentifier } from '@/lib/demo'
 import { saveDemoEmail, recordDemoVisitorEmail } from '@/lib/demo-session'
-import { claimDemoLinkEmail, releaseDemoLinkEmail } from '@/lib/demo-email-once'   // demo-emails-dedupe-1: one link email per demo and address
+import { claimDemoLinkEmail, releaseDemoLinkEmail, linkSendCertainlyFailed } from '@/lib/demo-email-once'   // demo-emails-dedupe-1: one link email per demo and address
 import { recordDemoEvent } from '@/lib/demo-events'   // demo-email: where a pop-up email came from
 import { isAdminRequest } from '@/lib/demo-guard'
-import { HATCHGRAB_SENDER } from '@/lib/email-config'
-import { demoSaveEmail } from '@/lib/account-emails'   // emails-i18n-1: the email itself (its logo comes from lib/brand there)
+// demo-emails-dedupe-2 (28 December 2026): the email is THE one demo-link email (lib/demo-link-email.ts) — the same template the build
+// and the walkthrough send. The old "Your demo is saved" email (lib/account-emails.ts demoSaveEmail) is gone.
+import { sendDemoLinkEmail } from '@/lib/demo-link-email'
+import { HATCHGRAB_ORIGIN } from '@/lib/marketing-country'
 // Language Phase 1c (docs/language-phase-1c-report.md): a refusal of ours is `{ error, code, params }`
 // (lib/i18n/onboarding-errors.ts) — en-GB until the demo truck is found, then the truck's language, which the email
 // and the "saved, not sent" sentence (messages/en-GB.json `demoSaveEmail`) are written in too.
@@ -108,20 +110,15 @@ export async function POST(req: NextRequest) {
   // A country the loader refuses falls back to the UK's settings (timeSettingsOr logs it), as the words fall back to en-GB.
   const time = timeSettingsOr(await truckTimeSettings(truck).catch(() => null), 'demo save-email')
   const deletionDate = formatDate(saved.expiresAt, time)
-  // expires_at is MONOTONIC (lib/demo-session.ts): an outreach demo on its 30-day tier keeps that date, so
-  // the window stated in the email is derived from the date actually stored, never assumed to be 14 days.
-  const daysLeft = Math.max(1, Math.round((new Date(saved.expiresAt).getTime() - Date.now()) / 86_400_000))
-  const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL ?? ''
+  // expires_at is MONOTONIC (lib/demo-session.ts): an outreach demo on its 30-day tier keeps that date, so the date stated in the email
+  // is the one actually stored (saved.expiresAt), never assumed to be 14 days.
   // 🔴 demo-kitchen-2 (7 December 2026): THE LINK IS THE WALKTHROUGH, NEVER THE DASHBOARD TOKEN. It used to be
   // /api/demo/return?t=<dashboard_token> — and because this route also answers to the public SLUG, anyone holding a demo's
-  // order-page address could type their own email here and be sent the demo's credential. Now the email carries
-  // /try/<slug>, the address the demo link email (lib/demo-link-email.ts) already uses: opening it starts a fresh, empty
-  // service when the old one has ended (the walkthrough's T1), so it never lands on a dead board.
-  // Links already sent (/api/demo/return?t=…) keep working: that route now redirects to /try/<slug> too.
-  const returnUrl = `${base}/try/${encodeURIComponent(truck.slug as string)}`
+  // order-page address could type their own email here and be sent the demo's credential. The email carries /try/<slug>
+  // (lib/demo-link-email.ts demoWalkthroughUrl): opening it starts a fresh, empty service when the old one has ended (the walkthrough's
+  // T1), so it never lands on a dead board. Links already sent (/api/demo/return?t=…) keep working: that route redirects to /try/<slug>.
+  const base = process.env.NEXT_PUBLIC_HATCHGRAB_URL || HATCHGRAB_ORIGIN
   const t = translatorFor(locale, 'demoSaveEmail')
-  // emails-i18n-1: the email is built by lib/account-emails.ts demoSaveEmail (the same HTML, in the demo's language and direction).
-  const mail = demoSaveEmail({ locale, returnUrl, deletionDate, daysLeft })
 
   // demo-emails-dedupe-1: this demo already sent its link to this address — nothing is sent again. The answer is still a success
   // (`alreadySent`): the visitor has the link in their inbox, and every screen treats it as saved.
@@ -133,39 +130,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate, warning: t('notSent') })
   }
 
-  const apiKey = process.env.BREVO_API_KEY
-  if (apiKey) {
-    try {
-      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
-        method: 'POST',
-        headers: { 'accept': 'application/json', 'api-key': apiKey, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          sender: { name: HATCHGRAB_SENDER.name, email: HATCHGRAB_SENDER.email },
-          to: [{ email }],
-          replyTo: { email: HATCHGRAB_SENDER.replyTo },
-          subject: mail.subject,
-          htmlContent: mail.html,
-        }),
-      })
-      // demo-emails-dedupe-1: the claim already stamped email_sent_at. A refusal (4xx) certainly sent nothing: give the claim back and
-      // say so, as for a failed send. A 5xx may have gone — keep the claim (never risk a second copy).
-      if (!res.ok && res.status < 500) {
-        if (claim) await releaseDemoLinkEmail(supabase, truck.id as string, claim)
-        console.error(`[demo/save-email] return-link email refused: Brevo ${res.status}`)
-        return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate, warning: t('notSent') })
-      }
-    } catch (err) {
-      // The email is saved and the demo IS extended, so this is not a total failure — but the visitor was
-      // promised a link. Tell them the truth rather than a bare success.
-      console.error('[demo/save-email] return-link email failed:', err)
-      return NextResponse.json({
-        ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate,
-        warning: t('notSent'),
-      })
-    }
-  } else {
-    console.warn('[demo/save-email] BREVO_API_KEY unset — demo saved but no return link sent')
+  if (!process.env.BREVO_API_KEY) {
+    console.warn('[demo/save-email] BREVO_API_KEY unset — demo saved but no link sent')
     return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate })
+  }
+  const r = await sendDemoLinkEmail({ to: email, slug: truck.slug as string, expiresAt: saved.expiresAt, locale, time, base })
+  if (!r.sent) {
+    // demo-emails-dedupe-1: the claim already stamped email_sent_at. A refusal (4xx) certainly sent nothing: give the claim back. A 5xx
+    // or a dropped connection may have gone — keep the claim (never risk a second copy). Either way the visitor is told the truth: the
+    // demo is saved and extended, but the promised link may not have arrived.
+    if (claim && linkSendCertainlyFailed(r)) await releaseDemoLinkEmail(supabase, truck.id as string, claim)
+    console.error(`[demo/save-email] link email not sent: ${r.reason}`)
+    return NextResponse.json({ ok: true, emailSent: false, expiresAt: saved.expiresAt, deletionDate, warning: t('notSent') })
   }
 
   return NextResponse.json({ ok: true, emailSent: true, expiresAt: saved.expiresAt, deletionDate })

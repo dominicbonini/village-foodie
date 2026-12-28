@@ -215,7 +215,8 @@ async function run(): Promise<NextResponse> {
   let followups: FollowupRun | null = null
   try {
     const apiKey = process.env.BREVO_API_KEY
-    followups = await sendDueFollowups(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null)
+    // demo-emails-dedupe-2: the base the "Stop these emails" link points at (the reminder's base, below).
+    followups = await sendDueFollowups(supabase, new Date(), apiKey ? brevoFollowupSender(apiKey) : null, process.env.NEXT_PUBLIC_HATCHGRAB_URL || HATCHGRAB_ORIGIN)
     if (!apiKey) console.warn('[demo-cleanup] BREVO_API_KEY unset — no follow-up emails sent')
   } catch (err) {
     console.error('[demo-cleanup] follow-ups failed:', err instanceof Error ? err.message : err)

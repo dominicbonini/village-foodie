@@ -1,8 +1,7 @@
 {
-  "subject": "Vaš HatchGrab demo – evo vaše poveznice",
+  "subject": "Poveznica na vaš HatchGrab demo",
   "heading": "Vaš demo je spreman",
-  "intro": "Evo poveznice na demo koji smo izradili od vašeg jelovnika. Naručite iz njega kao jedan od vaših kupaca, a zatim gledajte kako narudžba stiže na vašu nadzornu ploču. Prijava nije potrebna – samo je dodirnite.",
+  "intro": "Evo poveznice na demo s vašim jelovnikom. Prijava nije potrebna: samo je dodirnite. Svaki put kad ga otvorite, čeka vas novi dan prodaje za isprobavanje.",
   "button": "Otvori moj demo",
-  "deletionOn": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, dana {date}. Ako želite zadržati jelovnik, prije brisanja u demo verziji pritisnite „Počnite gratis”.",
-  "deletionWeek": "Ovo je demo pa ga ne čuvamo: izbrisat ćemo ga, zajedno s jelovnikom koji ste učitali, nakon 7 dana. Ako želite zadržati jelovnik, prije brisanja u demo verziji pritisnite „Počnite gratis”."
+  "keepUntil": "Vaš demo čuvat ćemo do {date}, a zatim ćemo ga izbrisati zajedno s vašim jelovnikom. Ako želite zadržati jelovnik, u demo verziji pritisnite „Počnite gratis”: prijeći će na vaš vlastiti račun. Kartica nije potrebna."
 }

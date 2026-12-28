@@ -1,8 +1,7 @@
 {
-  "subject": "Demoja juaj e HatchGrab — ja lidhja juaj",
+  "subject": "Lidhja për demon tuaj HatchGrab",
   "heading": "Demoja juaj është gati",
-  "intro": "Ja lidhja për demon që ndërtuam nga menuja juaj. Porositni prej saj si një nga klientët tuaj, pastaj shikoni si mbërrin porosia në panelin tuaj. Nuk nevojitet hyrje — thjesht prekni lidhjen.",
+  "intro": "Ja lidhja për demon me menunë tuaj. Nuk nevojitet hyrje: thjesht shtypeni. Sa herë që e hapni, ju pret një ditë e re pune për ta provuar.",
   "button": "Hap demon time",
-  "deletionOn": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, më {date}. Për ta mbajtur menunë tuaj, prekni “Fillo falas” në demo para se të fshihet.",
-  "deletionWeek": "Kjo është një demo, ndaj nuk e mbajmë: do ta fshijmë, bashkë me menunë që ngarkuat, pas 7 ditësh. Për ta mbajtur menunë tuaj, prekni “Fillo falas” në demo para se të fshihet."
+  "keepUntil": "Do ta mbajmë demon tuaj deri më {date}, pastaj do ta fshijmë bashkë me menunë tuaj. Për ta mbajtur menunë tuaj, prekni “Fillo falas” në demo: ajo kalon në llogarinë tuaj. Nuk nevojitet kartë."
 }

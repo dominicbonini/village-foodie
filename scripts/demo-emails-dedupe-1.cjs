@@ -265,8 +265,14 @@ const TRUCK = 'demo-t1', SLUG = 'demo-s1', KIM = 'kim@example.com', ALEX = 'alex
       && /enable row level security/.test(mig) && /revoke all on public\.demo_link_emails from anon, authenticated, public/.test(mig))
     const en = JSON.parse(read('messages/en-GB.json'))
     const base = JSON.parse(require('child_process').execSync('git show 80d1978c:messages/en-GB.json', { cwd: REPO, maxBuffer: 1 << 26 }).toString())
-    t('no email wording changed (demoSaveEmail, demoLinkEmail, demoFollowup, demoExpiryReminder as at 80d1978c)',
-      ['demoSaveEmail', 'demoLinkEmail', 'demoFollowup', 'demoExpiryReminder'].every(k => JSON.stringify(en[k]) === JSON.stringify(base[k])))
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 Dec 2026 — docs/demo-emails-dedupe-2-report.md): dedupe-2 changed these on purpose (one
+    // demo-link template, the save email gone, "Stop these emails"); its words are scripts/demo-emails-dedupe-2.cjs's. What stays checked
+    // here: every key dedupe-2 did NOT touch is as at 80d1978c.
+    const touched = { demoSaveEmail: ['subject', 'heading', 'intro', 'button', 'freshDay', 'deletion'], demoLinkEmail: ['subject', 'intro', 'deletionOn', 'deletionWeek', 'keepUntil'],
+      demoFollowup: ['stop', 'stopLink', 'stopped', 'stopInvalid'], demoExpiryReminder: ['stopLink'] }
+    const untouched = (o, ns) => Object.fromEntries(Object.entries(o[ns] || {}).filter(([k]) => !touched[ns].includes(k)))
+    t('no other email wording changed (the keys dedupe-2 did not touch in demoSaveEmail, demoLinkEmail, demoFollowup, demoExpiryReminder are as at 80d1978c)',
+      Object.keys(touched).every(ns => JSON.stringify(untouched(en, ns)) === JSON.stringify(untouched(base, ns))))
   }
 
   out(`\n${pass} passed, ${fail} failed`)

@@ -1,8 +1,7 @@
 {
-  "subject": "Je HatchGrab-demo — hier is je link",
+  "subject": "De link naar je HatchGrab-demo",
   "heading": "Je demo staat klaar",
-  "intro": "Hier is de link naar de demo die we van je menukaart hebben gemaakt. Bestel zoals een van je klanten en kijk dan hoe de bestelling op je dashboard binnenkomt. Inloggen is niet nodig — tik er gewoon op.",
+  "intro": "Hier is de link naar de demo met jouw menukaart erin. Geen login nodig: tik er gewoon op. Elke keer dat je hem opent, staat er een nieuwe verkoopdag klaar om te proberen.",
   "button": "Mijn demo openen",
-  "deletionOn": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, op {date}. Wil je je menukaart houden? Tik dan in de demo op ‘Begin gratis’ voordat hij wordt verwijderd.",
-  "deletionWeek": "Dit is een demo, dus we bewaren hem niet: we verwijderen hem, samen met de menukaart die je hebt geüpload, na 7 dagen. Wil je je menukaart houden? Tik dan in de demo op ‘Begin gratis’ voordat hij wordt verwijderd."
+  "keepUntil": "We bewaren je demo tot {date} en verwijderen hem daarna samen met je menukaart. Wil je je menukaart houden? Tik dan in de demo op ‘Begin gratis’: hij gaat mee naar je eigen account. Geen betaalkaart nodig."
 }

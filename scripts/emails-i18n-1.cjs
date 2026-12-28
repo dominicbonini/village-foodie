@@ -59,7 +59,8 @@ const USER_SENDERS = {
   'app/api/auth/change-email/route.ts': 'verify a new login email (lib/account-emails.ts)',
   'app/api/auth/resend-verification/route.ts': 'the same, resent (lib/account-emails.ts)',
   'app/api/manage/route.ts': 'Manage › Team invite (lib/account-emails.ts)',
-  'app/api/demo/save-email/route.ts': 'the demo\'s "your demo is saved" (lib/account-emails.ts)',
+  // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 December 2026): app/api/demo/save-email/route.ts left this list — it no longer posts itself; it
+  // sends the one demo-link email through lib/demo-link-email.ts (above). Its "your demo is saved" email (account-emails) is gone.
   'app/api/account/request-deletion/route.ts': 'deletion scheduled, to the owners (lib/account-emails.ts) — and an admin copy (SKIP)',
 }
 /** Files whose every email is read only by Dominic / the support inbox: English by design (35.an-20). */
@@ -141,7 +142,7 @@ for (const [f, marks] of Object.entries(SKIP)) {
     "export { withEmailDirection, isRtlEmailLocale, emailOrangeTint } from '@/lib/email-layout'",
     "export { HATCHGRAB_LOGO_ORANGE_HEX, HATCHGRAB_ORANGE_HEX } from '@/lib/brand'",
     "export { composeOperatorWelcome, sendWelcomeEmail, welcomeLoginUrl } from '@/lib/operator-welcome'",
-    "export { passwordResetEmail, changeEmailVerifyEmail, resendVerificationEmail, teamInviteEmail, demoSaveEmail, deletionScheduledEmail } from '@/lib/account-emails'",
+    "export { passwordResetEmail, changeEmailVerifyEmail, resendVerificationEmail, teamInviteEmail, deletionScheduledEmail } from '@/lib/account-emails'",
     "export { sendSignupVerificationEmail, sendOperatorWelcomeEmail } from '@/lib/email-signup'",
     "export { sendDemoLinkEmail } from '@/lib/demo-link-email'",
     "export { renderFollowup, followupWords, isRtlLocale } from '@/lib/demo-followup'",
@@ -179,12 +180,13 @@ for (const [f, marks] of Object.entries(SKIP)) {
     'change-email-verify': async l => E.changeEmailVerifyEmail({ locale: l, verifyUrl: 'https://www.hatchgrab.com/verify-email?token=example' }),
     'resend-verification': async l => E.resendVerificationEmail({ locale: l, verifyUrl: 'https://www.hatchgrab.com/verify-email?token=example' }),
     'team-invite': async l => E.teamInviteEmail({ locale: l, truckName: TRUCK, name: 'Sam Rivera', role: 'manager', inviteUrl: 'https://www.hatchgrab.com/reset-password?token=example&invite=true' }),
-    'demo-saved': async l => E.demoSaveEmail({ locale: l, returnUrl: 'https://www.hatchgrab.com/try/example', deletionDate: '29 December 2026', daysLeft: 14 }),
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2): 'demo-saved' is gone — save-email sends 'demo-link' (below).
     'deletion-scheduled': async l => E.deletionScheduledEmail({ locale: l, truckNames: [TRUCK], dueLabel: '14 January 2027', days: 30 }),
     'signup-verify': async l => { await E.sendSignupVerificationEmail({ to: 'test@example.test', firstName: 'Sam', truckName: TRUCK, verifyUrl: 'https://www.hatchgrab.com/api/auth/verify-signup?token=example', locale: l }); const m = last(); return { subject: m.subject, html: m.htmlContent, text: m.textContent } },
     'signup-welcome': async l => { await E.sendOperatorWelcomeEmail({ to: 'test@example.test', firstName: 'Sam', truckName: TRUCK, manageUrl: 'https://www.hatchgrab.com/manage', locale: l, trialMonths: 3 }); const m = last(); return { subject: m.subject, html: m.htmlContent, text: m.textContent } },
     'demo-link': async l => { await E.sendDemoLinkEmail({ to: 'test@example.test', slug: 'example', expiresAt: '2026-12-22T12:00:00Z', locale: l, time: timeOf(l), base: 'https://www.hatchgrab.com' }); const m = last(); return { subject: m.subject, html: m.htmlContent, text: m.textContent } },
-    'demo-followup': async l => E.renderFollowup(E.followupWords(l), { rtl: E.isRtlLocale(l) }),
+    // RE-PINNED (demo-emails-dedupe-2): with its "Stop these emails" link, as sent
+    'demo-followup': async l => E.renderFollowup(E.followupWords(l), { rtl: E.isRtlLocale(l), stopUrl: 'https://www.hatchgrab.com/api/demo/email-stop?h=example&s=example&l=' + l }),
     'billing-payment-failed': async l => E.composeBillingEmail({ kind: 'payment_failed', ref: 'in_example', params: { amountMinor: 2900, method: 'card', hasPaymentMethod: true, payUrl: null, lastDay: '2026-12-22' } },
       { locale: l, timeZone: ZONE[l], money: moneyOf(l), truckName: TRUCK, firstName: 'Sam', billingUrl: 'https://www.hatchgrab.com/manage?tab=billing', planName: () => 'Pro' }, 'test@example.test'),
     'paperwork-share': async l => { await E.sendShareEmail({ to: 'test@example.test', truckName: TRUCK, replyTo: null, locale: l, time: timeOf(l), docs: [{ name: 'Public liability insurance', expiresOn: '2027-03-12', dateLabel: 'expires' }], message: null, eventName: null, url: 'https://www.hatchgrab.com/docs/example', until: '2027-01-15' }, keep); const m = last(); return { subject: m.subject, html: m.htmlContent, text: m.textContent } },

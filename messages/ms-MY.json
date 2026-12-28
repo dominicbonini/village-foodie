@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Demo HatchGrab anda — ini pautan untuk kembali",
-    "heading": "Demo anda telah disimpan",
-    "intro": "Ini pautan untuk kembali ke demo yang mengandungi menu anda. Tidak perlu log masuk — ketik sahaja.",
-    "button": "Buka demo saya",
-    "freshDay": "Setiap kali anda kembali, kami akan menyediakan hari perniagaan yang baharu supaya ada sesuatu untuk dicuba.",
-    "deletion": "Ini hanya demo, jadi kami tidak menyimpannya selama-lamanya — kami akan memadamnya bersama menu pada <b>{date}</b> ({days, plural, other {# hari}}). Jika anda mendaftar sebelum itu, menu anda akan dibawa bersama.",
     "notSent": "Disimpan, tetapi kami tidak dapat menghantar e-mel sebentar tadi."
   },
   "demoGetStarted": {
@@ -7756,12 +7750,11 @@
     "regionChoose": "Pilih…"
   },
   "demoLinkEmail": {
-    "subject": "Demo HatchGrab anda — ini pautan anda",
+    "subject": "Pautan demo HatchGrab anda",
     "heading": "Demo anda sudah sedia",
-    "intro": "Ini pautan ke demo yang kami bina daripada menu anda. Buat pesanan seperti pelanggan anda, kemudian lihat pesanan itu tiba di papan pemuka anda. Tidak perlu log masuk — ketik sahaja.",
+    "intro": "Ini pautan ke demo yang mengandungi menu anda. Tidak perlu log masuk: ketik sahaja. Setiap kali anda membukanya, ada hari perniagaan baharu untuk dicuba.",
     "button": "Buka demo saya",
-    "deletionOn": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, pada {date}. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam.",
-    "deletionWeek": "Ini hanya demo, jadi kami tidak menyimpannya: kami akan memadamnya, bersama menu yang anda muat naik, selepas 7 hari. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo sebelum ia dipadam."
+    "keepUntil": "Kami akan menyimpan demo anda sehingga {date}, kemudian memadamnya bersama menu anda. Untuk menyimpan menu anda, tekan “Mula percuma” dalam demo: ia akan dipindahkan ke akaun anda sendiri. Tidak perlu kad."
   },
   "demoFollowup": {
     "subject": "Terima kasih kerana mencuba HatchGrab",
@@ -7770,7 +7763,9 @@
     "help": "Jika anda ada sebarang soalan, atau mahu bantuan untuk menyediakan trak anda, balas sahaja e-mel ini. Saya akan membalasnya sendiri dan sentiasa gembira untuk membantu.",
     "signoff": "Salam mesra,",
     "role": "Pengasas, HatchGrab",
-    "stop": "Balas “berhenti” dan saya tidak akan menghantar e-mel kepada anda lagi."
+    "stopLink": "Henti e-mel ini",
+    "stopped": "Anda tidak akan menerima e-mel demo lagi.",
+    "stopInvalid": "Pautan ini tidak sah."
   },
   "demoWalk": {
     "defaultName": "Aisyah",
@@ -8980,7 +8975,8 @@
     "noCard": "Tidak perlu kad.",
     "openDemo": "Atau buka demo anda",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Henti e-mel ini"
   },
   "locationBanner": {
     "question": "Di {country}?",

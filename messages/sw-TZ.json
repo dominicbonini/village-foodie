@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Majaribio yako ya HatchGrab — hiki hapa kiungo cha kurudi",
-    "heading": "Majaribio yako yamehifadhiwa",
-    "intro": "Hiki hapa kiungo cha kurudi kwenye majaribio yenye menyu yako. Hakuna haja ya kuingia — gusa tu.",
-    "button": "Fungua majaribio yangu",
-    "freshDay": "Kila unaporudi tutaandaa siku mpya ya mauzo ili uwe na kitu cha kujaribu.",
-    "deletion": "Haya ni majaribio, kwa hiyo hatuyahifadhi milele — tutayafuta pamoja na menyu\n                tarehe <b>{date}</b> (baada ya {days, plural, one {siku #} other {siku #}}). Ukijisajili kabla ya\n                hapo, menyu yako itahamia nawe.",
     "notSent": "Imehifadhiwa, lakini hatukuweza kutuma barua pepe sasa hivi."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Majaribio yako ya HatchGrab — hiki ndicho kiungo chako",
+    "subject": "Kiungo cha majaribio yako ya HatchGrab",
     "heading": "Majaribio yako yameandaliwa",
-    "intro": "Hiki ndicho kiungo cha majaribio tuliyotengeneza kutoka kwenye menyu yako. Agiza kupitia kiungo hiki kama mmoja wa wateja wako, kisha uone oda ikifika kwenye dashibodi yako. Hakuna haja ya kuingia — kiguse tu.",
+    "intro": "Hiki hapa kiungo cha majaribio yenye menyu yako. Hakuna haja ya kuingia: gusa tu. Kila unapoyafungua, kuna siku mpya ya mauzo ya kujaribu.",
     "button": "Fungua majaribio yangu",
-    "deletionOn": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, tarehe {date}. Ili kuhifadhi menyu yako, gusa “Anza bila malipo” kwenye majaribio kabla hayajafutwa.",
-    "deletionWeek": "Haya ni majaribio, kwa hiyo hatuyahifadhi: tutayafuta, pamoja na menyu uliyopakia, baada ya siku 7. Ili kuhifadhi menyu yako, gusa “Anza bila malipo” kwenye majaribio kabla hayajafutwa."
+    "keepUntil": "Tutahifadhi majaribio yako hadi {date}, kisha tutayafuta pamoja na menyu yako. Ili kuhifadhi menyu yako, gusa “Anza bila malipo” kwenye majaribio: itahamia kwenye akaunti yako mwenyewe. Hakuna kadi inayohitajika."
   },
   "demoFollowup": {
     "subject": "Asante kwa kujaribu HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Ukiwa na swali lolote, au ungependa msaada wa kuandaa food truck yako, jibu tu barua pepe hii. Nitakujibu mwenyewe, na huwa nafurahi kusaidia kila wakati.",
     "signoff": "Kila la heri,",
     "role": "Mwanzilishi, HatchGrab",
-    "stop": "Jibu “acha” na sitakutumia barua pepe tena."
+    "stopLink": "Sitisha barua pepe hizi",
+    "stopped": "Hutapokea tena barua pepe za majaribio.",
+    "stopInvalid": "Kiungo hiki si sahihi."
   },
   "demoWalk": {
     "defaultName": "Neema",
@@ -8980,7 +8975,8 @@
     "noCard": "Hakuna kadi inayohitajika.",
     "openDemo": "Au fungua majaribio yako",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Sitisha barua pepe hizi"
   },
   "locationBanner": {
     "question": "Uko {country}?",

@@ -600,7 +600,12 @@ module.exports = function area({ t, head }) {
     const RS1_REMOVED = require('./_reports-sales-1-keys.cjs').REMOVED
     const gbNowRs1 = Object.fromEntries(W.LP2.leaves(W.LP2.readJson(path.join(REPO, 'messages/en-GB.json'))))
     const isRS1Removed = k => RS1_REMOVED.includes(k) && !(k in gbNowRs1)
-    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && !isRS1Removed(k) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
+    // ⚠️ RE-PINNED (demo-emails-dedupe-2, 28 December 2026, docs/demo-emails-dedupe-2-report.md): the "Your demo is saved" email is gone
+    // (/api/demo/save-email sends the one demo-link email); its six keys were removed from every language file — only notSent stays.
+    // Named here while they are absent from messages/en-GB.json.
+    const DD2_REMOVED = ['subject', 'heading', 'intro', 'button', 'freshDay', 'deletion'].map(k => `demoSaveEmail.${k}`)
+    const isDD2Removed = k => DD2_REMOVED.includes(k) && !(k in gbNowRs1)
+    const unnamed = Object.keys(diff).filter(k => !isStageA(k) && !W.isIE1(diff[k]) && !isRS1Removed(k) && !isDD2Removed(k) && (!named[k] || named[k].before !== diff[k].before || named[k].after !== diff[k].after))
     const ie1 = Object.keys(W.IE1_REWORDED)
     t(`ireland-1's tradeArea rewordings differ exactly as recorded (${ie1.length})`, ie1.every(k => W.isIE1(diff[k])), ie1.filter(k => !W.isIE1(diff[k])).join(', '))
     // ⚠️ RE-PINNED (pricing-pages, Stage B, 20 October 2026): a named key a plan stage REMOVED (W.LP2.stageA().removed — Stage B

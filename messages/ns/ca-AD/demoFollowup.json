@@ -5,5 +5,7 @@
   "help": "Si tens cap pregunta o vols un cop de mà per configurar el teu food truck, només has de respondre aquest correu. Et respondré jo mateix i sempre t’ajudaré de gust.",
   "signoff": "Salutacions cordials,",
   "role": "Fundador, HatchGrab",
-  "stop": "Respon «prou» i no t’enviaré cap més correu."
+  "stopLink": "Atura aquests correus",
+  "stopped": "Ja no rebràs més correus de la demostració.",
+  "stopInvalid": "Aquest enllaç no és vàlid."
 }

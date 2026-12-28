@@ -5,5 +5,7 @@
   "help": "Heb je vragen of wil je hulp bij het instellen van je foodtruck? Beantwoord dan gewoon deze mail. Ik reageer persoonlijk en help je altijd graag.",
   "signoff": "Hartelijke groet,",
   "role": "Oprichter, HatchGrab",
-  "stop": "Antwoord ‘stop’ en ik mail je niet meer."
+  "stopLink": "Stop deze e-mails",
+  "stopped": "Je krijgt geen e-mails meer over de demo.",
+  "stopInvalid": "Deze link is niet geldig."
 }

@@ -2251,12 +2251,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Bản demo HatchGrab của bạn — đây là link để quay lại",
-    "heading": "Bản demo của bạn đã được lưu",
-    "intro": "Đây là link quay lại bản demo có thực đơn của bạn. Không cần đăng nhập — chỉ cần bấm vào.",
-    "button": "Mở bản demo",
-    "freshDay": "Mỗi lần bạn quay lại, chúng tôi sẽ tạo một ngày bán mới để bạn có cái mà thử.",
-    "deletion": "Đây là bản demo nên chúng tôi không giữ mãi — chúng tôi sẽ xóa bản demo và thực đơn vào\n                <b>{date}</b> ({days, plural, one {# ngày} other {# ngày}}). Nếu bạn đăng ký trước\n                ngày đó, thực đơn sẽ được chuyển sang cùng bạn.",
     "notSent": "Đã lưu, nhưng hiện chưa gửi được email."
   },
   "demoGetStarted": {
@@ -7199,12 +7193,8 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Bản demo HatchGrab của bạn — link đây",
     "heading": "Bản demo của bạn đã sẵn sàng",
-    "intro": "Đây là link tới bản demo chúng tôi tạo từ thực đơn của bạn. Hãy đặt món như một khách hàng của bạn, rồi xem đơn hiện lên bảng điều khiển. Không cần đăng nhập — chỉ cần chạm vào link.",
-    "button": "Mở bản demo của tôi",
-    "deletionOn": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa vào ngày {date}. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa.",
-    "deletionWeek": "Đây là bản demo nên chúng tôi không lưu giữ: bản demo và thực đơn bạn đã tải lên sẽ bị xóa sau 7 ngày. Để giữ thực đơn của bạn, hãy nhấn “Bắt đầu miễn phí” trong bản demo trước khi bản demo bị xóa."
+    "button": "Mở bản demo của tôi"
   },
   "demoFollowup": {
     "subject": "Cảm ơn bạn đã dùng thử HatchGrab",
@@ -7212,8 +7202,7 @@
     "intro": "Tôi là Dominic, nhà sáng lập HatchGrab. Cảm ơn bạn rất nhiều vì đã dùng thử bản demo với thực đơn của mình.",
     "help": "Nếu bạn có bất kỳ câu hỏi nào, hoặc cần giúp thiết lập xe food truck của mình, chỉ cần trả lời email này. Tôi sẽ trực tiếp phản hồi bạn và luôn sẵn lòng giúp đỡ.",
     "signoff": "Thân mến,",
-    "role": "Nhà sáng lập HatchGrab",
-    "stop": "Nếu bạn trả lời “dừng”, tôi sẽ không gửi email cho bạn nữa."
+    "role": "Nhà sáng lập HatchGrab"
   },
   "demoWalk": {
     "defaultName": "Minh",

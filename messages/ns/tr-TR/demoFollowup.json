@@ -5,5 +5,7 @@
   "help": "Herhangi bir sorunuz olursa ya da food truck’ınızı kurarken yardım isterseniz bu e-postayı yanıtlamanız yeterli. Size bizzat dönüş yapacağım; yardımcı olmaktan her zaman memnuniyet duyarım.",
   "signoff": "En iyi dileklerimle,",
   "role": "Kurucu, HatchGrab",
-  "stop": "“iptal” yazıp yanıtlarsanız size bir daha e-posta göndermem."
+  "stopLink": "Bu e-postaları durdur",
+  "stopped": "Artık demo e-postaları almayacaksınız.",
+  "stopInvalid": "Bu bağlantı geçerli değil."
 }

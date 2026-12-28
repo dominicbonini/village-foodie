@@ -1,8 +1,7 @@
 {
-  "subject": "A sua demonstração HatchGrab — aqui está o seu link",
+  "subject": "A ligação para a sua demonstração HatchGrab",
   "heading": "A sua demonstração está pronta",
-  "intro": "Aqui está o link para a demonstração que criámos a partir da sua ementa. Encomende como um dos seus clientes e depois veja a encomenda chegar ao painel. Não precisa de iniciar sessão — basta tocar no link.",
+  "intro": "Eis a ligação para a demonstração com a sua ementa. Não é preciso iniciar sessão: basta tocar nela. Sempre que a abrir, terá um novo dia de vendas para experimentar.",
   "button": "Abrir a demonstração",
-  "deletionOn": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, a {date}. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada.",
-  "deletionWeek": "Isto é uma demonstração, por isso não a guardamos: vamos eliminá-la, juntamente com a ementa que carregou, ao fim de 7 dias. Para manter a sua ementa, toque em «Começar grátis» na demonstração antes de ser eliminada."
+  "keepUntil": "Vamos guardar a sua demonstração até {date} e depois eliminá-la juntamente com a sua ementa. Para manter a sua ementa, toque em «Começar grátis» na demonstração: passa para a sua própria conta. Não precisa de cartão."
 }

@@ -2402,12 +2402,6 @@
     }
   },
   "demoSaveEmail": {
-    "subject": "Vaša HatchGrab demo verzija — evo linka za povratak",
-    "heading": "Vaša demo verzija je sačuvana",
-    "intro": "Evo linka za povratak na demo verziju sa vašim menijem. Prijava nije potrebna — samo ga dodirnite.",
-    "button": "Otvori moju demo verziju",
-    "freshDay": "Svaki put kada se vratite, pripremićemo novi radni dan, da biste imali s čim da se igrate.",
-    "deletion": "Ovo je demo verzija, pa je ne čuvamo zauvek — obrisaćemo nju i meni\n                <b>{date}</b> ({days, plural, one {za # dan} few {za # dana} other {za # dana}}). Ako se registrujete pre\n                toga, vaš meni ide sa vama.",
     "notSent": "Sačuvano, ali trenutno nismo uspeli da pošaljemo poruku e-pošte."
   },
   "demoGetStarted": {
@@ -7784,12 +7778,11 @@
     }
   },
   "demoLinkEmail": {
-    "subject": "Vaš HatchGrab demo — evo vašeg linka",
+    "subject": "Link do vašeg HatchGrab demoa",
     "heading": "Vaš demo je spreman",
-    "intro": "Evo linka do demoa koji smo napravili od vašeg menija. Poručite preko njega kao neko od vaših kupaca, pa gledajte kako porudžbina stiže na vašu kontrolnu tablu. Prijava nije potrebna — samo ga dodirnite.",
+    "intro": "Evo linka do demoa sa vašim menijem. Prijava nije potrebna: samo ga dodirnite. Svaki put kada ga otvorite, čeka vas novi radni dan za isprobavanje.",
     "button": "Otvori moj demo",
-    "deletionOn": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, dana {date}. Da biste zadržali meni, pritisnite „Počnite besplatno“ u demou pre nego što bude obrisan.",
-    "deletionWeek": "Ovo je demo, pa ga ne čuvamo: obrisaćemo ga, zajedno sa menijem koji ste otpremili, posle 7 dana. Da biste zadržali meni, pritisnite „Počnite besplatno“ u demou pre nego što bude obrisan."
+    "keepUntil": "Vaš demo čuvaćemo do {date}, a zatim ćemo ga obrisati zajedno sa vašim menijem. Da biste zadržali meni, pritisnite „Počnite besplatno“ u demou: prelazi na vaš sopstveni nalog. Kartica nije potrebna."
   },
   "demoFollowup": {
     "subject": "Hvala što ste isprobali HatchGrab",
@@ -7798,7 +7791,9 @@
     "help": "Ako imate bilo kakvih pitanja ili vam treba pomoć oko podešavanja food trucka, samo odgovorite na ovu poruku. Javiću vam se lično i uvek rado pomažem.",
     "signoff": "Srdačan pozdrav,",
     "role": "Osnivač, HatchGrab",
-    "stop": "Odgovorite „stop“ i više vam neću slati poruke."
+    "stopLink": "Zaustavi ove imejlove",
+    "stopped": "Više nećete dobijati imejlove o demou.",
+    "stopInvalid": "Ovaj link nije važeći."
   },
   "demoWalk": {
     "defaultName": "Marko",
@@ -8980,7 +8975,8 @@
     "noCard": "Kartica nije potrebna.",
     "openDemo": "Ili otvorite svoj demo",
     "signoffName": "Dominic",
-    "signoffTeam": "HatchGrab"
+    "signoffTeam": "HatchGrab",
+    "stopLink": "Zaustavi ove imejlove"
   },
   "locationBanner": {
     "question": "Vaša zemlja: {country}?",

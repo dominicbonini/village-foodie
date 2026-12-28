@@ -5,5 +5,7 @@
   "help": "Ef þú hefur einhverjar spurningar eða vilt fá aðstoð við að setja upp matarvagninn þinn skaltu bara svara þessum pósti. Ég svara þér sjálfur og er alltaf boðinn og búinn að hjálpa.",
   "signoff": "Bestu kveðjur,",
   "role": "Stofnandi HatchGrab",
-  "stop": "Svaraðu „hætta“ og ég sendi þér ekki fleiri pósta."
+  "stopLink": "Hætta að fá þessa pósta",
+  "stopped": "Þú færð ekki fleiri pósta um kynninguna.",
+  "stopInvalid": "Þessi tengill er ekki gildur."
 }

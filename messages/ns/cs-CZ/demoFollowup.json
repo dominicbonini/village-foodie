@@ -5,5 +5,7 @@
   "help": "Pokud máte jakékoli dotazy nebo byste chtěli pomoct s nastavením svého food trucku, stačí odpovědět na tento e-mail. Ozvu se vám osobně a vždy rád pomůžu.",
   "signoff": "S pozdravem",
   "role": "Zakladatel, HatchGrab",
-  "stop": "Odpovězte „stop“ a už vám nebudu psát."
+  "stopLink": "Zrušit tyto e-maily",
+  "stopped": "Další e-maily k demu už nedostanete.",
+  "stopInvalid": "Tento odkaz není platný."
 }
