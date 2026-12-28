@@ -324,12 +324,13 @@
       ]
     },
     "operational_read_only": {
-      "$why": "Talks to live Stripe/Supabase. Read-only today, but it is an operational tool, not a proof, and it must never run unattended. ⚠️ db-load-fixes (24 December 2026): `warm-cache.cjs` GETs every public page of the LIVE site (after a deploy, by hand) — load on production; never run by a sweep — scripts/db-load-fixes.cjs tests it against 127.0.0.1 only.",
+      "$why": "Talks to live Stripe/Supabase. Read-only today, but it is an operational tool, not a proof, and it must never run unattended. ⚠️ db-load-fixes (24 December 2026): `warm-cache.cjs` GETs every public page of the LIVE site (after a deploy, by hand) — load on production; never run by a sweep — scripts/db-load-fixes.cjs tests it against 127.0.0.1 only. ⚠️ followups-28dec (28 December 2026): `google-key-check.cjs` makes the three real Google calls (Geocoding, Places New autocomplete, Places New Text Search) through the app's own functions, with the key the project's env provides — by hand only, from the repo root, as docs/google-key-check-1-report.md says; it prints set/not set, the last 4 characters and OK or Google's error status, never the key; never run by a sweep.",
       "files": [
         "list-stranded-authorisations.cjs",
         "billing-1-stripe-test.cjs",
         "billing-1-db-read.cjs",
-        "warm-cache.cjs"
+        "warm-cache.cjs",
+        "google-key-check.cjs"
       ]
     },
     "server": {
