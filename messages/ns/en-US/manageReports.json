@@ -14,5 +14,10 @@
       "vat": "Tax"
     },
     "noRate": "{n, plural, one {{count} order with no tax rate is not included.} other {{count} orders with no tax rate are not included.}}"
+  },
+  "one": {
+    "byDay": {
+      "trading": "{n, plural, one {# day open} other {# days open}}"
+    }
   }
 }

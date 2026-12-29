@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Dates",
+        "today": "Avui",
+        "yesterday": "Ahir",
         "thisWeek": "Aquesta setmana",
         "lastWeek": "La setmana passada",
         "thisMonth": "Aquest mes",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "No hi ha vendes del {from} al {to}",
         "last": "Les teves últimes vendes van ser el {date}.",
-        "show": "Mostra la setmana del {date}"
+        "show": "Mostra la setmana del {date}",
+        "today": "Avui encara no hi ha vendes",
+        "yesterday": "Ahir no hi va haver vendes"
       },
       "banner": {
         "failed": "Les vendes del {day} no s’han enviat a {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Per a tu",
         "forAccountant": "Per al teu gestor",
+        "uses": "El teu gestor fa servir:",
         "summary": "Resum de vendes (PDF)",
         "orders": "Totes les comandes (CSV)",
         "import": "Fitxer d’importació de {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Què s’ha enviat",
       "drafts": "Desa com a esborranys a {program}",
       "draftsHelp": "Aprova cada dia a {program} abans que sigui definitiu.",
-      "uses": "El teu gestor fa servir",
-      "usesHelp": "Posa el seu fitxer primer a Baixa.",
       "usesOther": "Un altre / no ho sé",
       "settings": "Configuració per al gestor",
       "settingsHelp": "Ja està configurada per a tu. Canvia-la només si el teu gestor t’ho demana.",

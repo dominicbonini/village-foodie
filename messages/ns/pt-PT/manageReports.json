@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Datas",
+      "today": "Hoje",
+      "yesterday": "Ontem",
       "thisWeek": "Esta semana",
       "lastWeek": "Semana passada",
       "thisMonth": "Este mês",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Sem vendas de {from} a {to}",
       "last": "As suas últimas vendas foram em {date}.",
-      "show": "Mostrar a semana de {date}"
+      "show": "Mostrar a semana de {date}",
+      "today": "Ainda sem vendas hoje",
+      "yesterday": "Sem vendas ontem"
     },
     "banner": {
       "failed": "As vendas de {day} não foram enviadas para o {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Para si",
       "forAccountant": "Para o seu contabilista",
+      "uses": "O seu contabilista usa:",
       "summary": "Resumo de vendas (PDF)",
       "orders": "Todas as encomendas (CSV)",
       "import": "Ficheiro de importação do {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "O que foi enviado",
     "drafts": "Guardar como rascunhos no {program}",
     "draftsHelp": "Aprove cada dia no {program} antes de ficar definitivo.",
-    "uses": "O seu contabilista usa",
-    "usesHelp": "Coloca o ficheiro dele em primeiro lugar em Transferir.",
     "usesOther": "Outro / não sei",
     "settings": "Definições para o contabilista",
     "settingsHelp": "Já configuradas para si. Só as altere se o seu contabilista pedir.",

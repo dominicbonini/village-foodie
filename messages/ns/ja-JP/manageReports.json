@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "日付",
+      "today": "今日",
+      "yesterday": "昨日",
       "thisWeek": "今週",
       "lastWeek": "先週",
       "thisMonth": "今月",
@@ -306,7 +308,9 @@
     "none": {
       "title": "{from}〜{to}の売上はありません",
       "last": "最後の売上は{date}でした。",
-      "show": "{date}の週を表示"
+      "show": "{date}の週を表示",
+      "today": "今日はまだ売上がありません",
+      "yesterday": "昨日の売上はありません"
     },
     "banner": {
       "failed": "{day}分を{program}に送信できませんでした。",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "ご自身用",
       "forAccountant": "税理士用",
+      "uses": "税理士が使っているソフト：",
       "summary": "売上サマリー (PDF)",
       "orders": "全注文 (CSV)",
       "import": "{program}インポート用ファイル",
@@ -346,8 +351,6 @@
     "whatsSent": "送信済みの内容",
     "drafts": "{program}に下書きとして保存",
     "draftsHelp": "各日を{program}で承認すると確定します。",
-    "uses": "税理士が使っているソフト",
-    "usesHelp": "そのファイルを「ダウンロード」の先頭に表示します。",
     "usesOther": "その他／わからない",
     "settings": "税理士向けの設定",
     "settingsHelp": "設定済みです。税理士から依頼があった場合のみ変更してください。",

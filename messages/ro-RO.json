@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Perioade",
+        "today": "Azi",
+        "yesterday": "Ieri",
         "thisWeek": "Săptămâna aceasta",
         "lastWeek": "Săptămâna trecută",
         "thisMonth": "Luna aceasta",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Nicio vânzare între {from} și {to}",
         "last": "Ultimele vânzări: {date}.",
-        "show": "Afișați săptămâna din {date}"
+        "show": "Afișați săptămâna din {date}",
+        "today": "Încă nicio vânzare azi",
+        "yesterday": "Nicio vânzare ieri"
       },
       "banner": {
         "failed": "Vânzările din {day} nu au fost trimise în {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Pentru dumneavoastră",
         "forAccountant": "Pentru contabil",
+        "uses": "Contabilul dumneavoastră folosește:",
         "summary": "Rezumat vânzări (PDF)",
         "orders": "Toate comenzile (CSV)",
         "import": "Fișier de import {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Ce s-a trimis",
       "drafts": "Salvați ca ciorne în {program}",
       "draftsHelp": "Aprobați fiecare zi în {program} înainte să devină finală.",
-      "uses": "Contabilul dumneavoastră folosește",
-      "usesHelp": "Pune fișierul contabilului primul în Descărcați.",
       "usesOther": "Altul / nu știu",
       "settings": "Setări pentru contabil",
       "settingsHelp": "Configurate pentru dumneavoastră. Modificați-le doar dacă vă cere contabilul.",

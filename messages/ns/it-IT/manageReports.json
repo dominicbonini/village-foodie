@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Date",
+      "today": "Oggi",
+      "yesterday": "Ieri",
       "thisWeek": "Questa settimana",
       "lastWeek": "Settimana scorsa",
       "thisMonth": "Questo mese",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Nessuna vendita dal {from} al {to}",
       "last": "Le tue ultime vendite sono del {date}.",
-      "show": "Mostra la settimana del {date}"
+      "show": "Mostra la settimana del {date}",
+      "today": "Ancora nessuna vendita oggi",
+      "yesterday": "Nessuna vendita ieri"
     },
     "banner": {
       "failed": "Le vendite del {day} non sono state inviate a {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Per te",
       "forAccountant": "Per il tuo commercialista",
+      "uses": "Il tuo commercialista usa:",
       "summary": "Riepilogo vendite (PDF)",
       "orders": "Tutti gli ordini (CSV)",
       "import": "File di importazione {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Cosa è stato inviato",
     "drafts": "Salva come bozze in {program}",
     "draftsHelp": "Approva ogni giornata in {program} prima che diventi definitiva.",
-    "uses": "Il tuo commercialista usa",
-    "usesHelp": "Mette il suo file per primo in Scarica.",
     "usesOther": "Altro / non so",
     "settings": "Impostazioni per il commercialista",
     "settingsHelp": "Già configurate per te. Modificale solo se te lo chiede il commercialista.",

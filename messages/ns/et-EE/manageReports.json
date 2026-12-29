@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Kuupäevad",
+      "today": "Täna",
+      "yesterday": "Eile",
       "thisWeek": "See nädal",
       "lastWeek": "Eelmine nädal",
       "thisMonth": "See kuu",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Müüki ei olnud {from}–{to}",
       "last": "Sinu viimane müük oli {date}.",
-      "show": "Näita nädalat alates {date}"
+      "show": "Näita nädalat alates {date}",
+      "today": "Täna pole veel müüki olnud",
+      "yesterday": "Eile müüki ei olnud"
     },
     "banner": {
       "failed": "{day} saatmine ebaõnnestus ({program}).",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Sulle",
       "forAccountant": "Sinu raamatupidajale",
+      "uses": "Sinu raamatupidaja kasutab:",
       "summary": "Müügi kokkuvõte (PDF)",
       "orders": "Kõik tellimused (CSV)",
       "import": "{program} importfail",
@@ -346,8 +351,6 @@
     "whatsSent": "Mis on saadetud",
     "drafts": "Salvesta mustanditena programmi {program}",
     "draftsHelp": "Kinnita iga päev programmis {program}, enne kui see on lõplik.",
-    "uses": "Sinu raamatupidaja kasutab",
-    "usesHelp": "Tõstab tema faili menüüs Laadi alla esimeseks.",
     "usesOther": "Muu / ei tea",
     "settings": "Raamatupidaja seaded",
     "settingsHelp": "Sinu eest seadistatud. Muuda ainult siis, kui raamatupidaja palub.",

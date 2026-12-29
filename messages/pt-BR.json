@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datas",
+        "today": "Hoje",
+        "yesterday": "Ontem",
         "thisWeek": "Esta semana",
         "lastWeek": "Semana passada",
         "thisMonth": "Este mês",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Nenhuma venda de {from} a {to}",
         "last": "Suas últimas vendas foram em {date}.",
-        "show": "Mostrar a semana de {date}"
+        "show": "Mostrar a semana de {date}",
+        "today": "Nenhuma venda hoje ainda",
+        "yesterday": "Nenhuma venda ontem"
       },
       "banner": {
         "failed": "As vendas de {day} não foram enviadas para o {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Para você",
         "forAccountant": "Para o seu contador",
+        "uses": "Seu contador usa:",
         "summary": "Resumo de vendas (PDF)",
         "orders": "Todos os pedidos (CSV)",
         "import": "Arquivo de importação do {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "O que foi enviado",
       "drafts": "Salvar como rascunhos no {program}",
       "draftsHelp": "Aprove cada dia no {program} antes de ficar definitivo.",
-      "uses": "Seu contador usa",
-      "usesHelp": "Coloca o arquivo dele em primeiro lugar em Baixar.",
       "usesOther": "Outro / não sei",
       "settings": "Configurações para o contador",
       "settingsHelp": "Já configuradas para você. Só altere se o seu contador pedir.",

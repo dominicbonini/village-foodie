@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datat",
+        "today": "Sot",
+        "yesterday": "Dje",
         "thisWeek": "Këtë javë",
         "lastWeek": "Javën e kaluar",
         "thisMonth": "Këtë muaj",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Asnjë shitje nga {from} deri {to}",
         "last": "Shitjet tuaja të fundit ishin më {date}.",
-        "show": "Shfaq javën e {date}"
+        "show": "Shfaq javën e {date}",
+        "today": "Ende asnjë shitje sot",
+        "yesterday": "Asnjë shitje dje"
       },
       "banner": {
         "failed": "{day} nuk u dërgua në {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Për ju",
         "forAccountant": "Për kontabilistin tuaj",
+        "uses": "Kontabilisti juaj përdor:",
         "summary": "Përmbledhje e shitjeve (PDF)",
         "orders": "Të gjitha porositë (CSV)",
         "import": "Skedar importi për {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Çfarë është dërguar",
       "drafts": "Ruaji si draft në {program}",
       "draftsHelp": "Miratoni çdo ditë në {program} para se të bëhet përfundimtare.",
-      "uses": "Kontabilisti juaj përdor",
-      "usesHelp": "Skedari i tij del i pari te Shkarko.",
       "usesOther": "Tjetër / nuk e di",
       "settings": "Cilësimet për kontabilistin",
       "settingsHelp": "Të konfiguruara për ju. Ndryshojini vetëm nëse jua kërkon kontabilisti.",

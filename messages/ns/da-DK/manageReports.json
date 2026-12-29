@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Datoer",
+      "today": "I dag",
+      "yesterday": "I går",
       "thisWeek": "Denne uge",
       "lastWeek": "Sidste uge",
       "thisMonth": "Denne måned",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Intet salg fra {from} til {to}",
       "last": "Dit seneste salg var {date}.",
-      "show": "Vis ugen fra {date}"
+      "show": "Vis ugen fra {date}",
+      "today": "Intet salg i dag endnu",
+      "yesterday": "Intet salg i går"
     },
     "banner": {
       "failed": "{day} blev ikke sendt til {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Til dig",
       "forAccountant": "Til din revisor",
+      "uses": "Din revisor bruger:",
       "summary": "Salgsoversigt (PDF)",
       "orders": "Alle bestillinger (CSV)",
       "import": "Importfil til {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Hvad der er sendt",
     "drafts": "Gem som kladder i {program}",
     "draftsHelp": "Godkend hver dag i {program}, før den er endelig.",
-    "uses": "Din revisor bruger",
-    "usesHelp": "Sætter revisorens fil øverst under Download.",
     "usesOther": "Andet / ved ikke",
     "settings": "Revisorindstillinger",
     "settingsHelp": "Sat op for dig. Ændr dem kun, hvis din revisor beder om det.",

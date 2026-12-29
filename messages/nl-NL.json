@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datums",
+        "today": "Vandaag",
+        "yesterday": "Gisteren",
         "thisWeek": "Deze week",
         "lastWeek": "Vorige week",
         "thisMonth": "Deze maand",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Geen verkoop van {from} t/m {to}",
         "last": "Je laatste verkoop was op {date}.",
-        "show": "Toon de week van {date}"
+        "show": "Toon de week van {date}",
+        "today": "Vandaag nog geen verkoop",
+        "yesterday": "Gisteren geen verkoop"
       },
       "banner": {
         "failed": "De verkoop van {day} is niet naar {program} verstuurd.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Voor jou",
         "forAccountant": "Voor je boekhouder",
+        "uses": "Je boekhouder gebruikt:",
         "summary": "Verkoopoverzicht (PDF)",
         "orders": "Alle bestellingen (CSV)",
         "import": "{program}-importbestand",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Wat er verstuurd is",
       "drafts": "Opslaan als concept in {program}",
       "draftsHelp": "Keur elke dag goed in {program} voordat hij definitief is.",
-      "uses": "Je boekhouder gebruikt",
-      "usesHelp": "Zet hun bestand bovenaan bij Downloaden.",
       "usesOther": "Anders / weet niet",
       "settings": "Instellingen voor de boekhouder",
       "settingsHelp": "Al voor je ingesteld. Wijzig deze alleen als je boekhouder erom vraagt.",

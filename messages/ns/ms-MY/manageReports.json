@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Tarikh",
+      "today": "Hari ini",
+      "yesterday": "Semalam",
       "thisWeek": "Minggu ini",
       "lastWeek": "Minggu lepas",
       "thisMonth": "Bulan ini",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Tiada jualan dari {from} hingga {to}",
       "last": "Jualan terakhir anda pada {date}.",
-      "show": "Tunjukkan minggu {date}"
+      "show": "Tunjukkan minggu {date}",
+      "today": "Belum ada jualan hari ini",
+      "yesterday": "Tiada jualan semalam"
     },
     "banner": {
       "failed": "{day} tidak dihantar ke {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Untuk anda",
       "forAccountant": "Untuk akauntan anda",
+      "uses": "Akauntan anda menggunakan:",
       "summary": "Ringkasan jualan (PDF)",
       "orders": "Semua pesanan (CSV)",
       "import": "Fail import {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Apa yang telah dihantar",
     "drafts": "Simpan sebagai draf dalam {program}",
     "draftsHelp": "Luluskan setiap hari dalam {program} sebelum ia muktamad.",
-    "uses": "Akauntan anda menggunakan",
-    "usesHelp": "Meletakkan fail mereka di atas sekali dalam Muat turun.",
     "usesOther": "Lain / tidak pasti",
     "settings": "Tetapan akauntan",
     "settingsHelp": "Sudah disediakan untuk anda. Ubah hanya jika akauntan anda meminta.",

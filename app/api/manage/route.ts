@@ -293,6 +293,8 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   'get_forecast_review', 'get_accounting_history',
   // reports-one-1: the Accounting panel's "Your accountant uses" — refusals are existing `errorsManage` codes (settings_save_failed).
   'set_accountant_software',
+  // reports-one-2: the apps' Sales summary PDF, sent for a 15-minute link — refusals are existing `errorsManage` codes (settings_save_failed).
+  'summary_pdf_link',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -684,6 +686,8 @@ export async function POST(req: NextRequest) {
     'get_forecast_review', 'get_accounting_history',
     // reports-one-1: the Accounting panel's "Your accountant uses".
     'set_accountant_software',
+    // reports-one-2: the apps' Sales summary PDF (Reports is an owner / manager tab).
+    'summary_pdf_link',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -726,6 +730,7 @@ export async function POST(req: NextRequest) {
     // accounting-1: never connect, send or close days from a demo identity.
     'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',
     'set_accountant_software',   // reports-one-1
+    'summary_pdf_link',          // reports-one-2: no file is stored for a demo identity
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
@@ -4489,6 +4494,18 @@ export async function POST(req: NextRequest) {
     if (v !== null && !(ACCOUNTANT_SOFTWARE as readonly string[]).includes(v)) return refuse('settings_save_failed', 400)
     try { await saveAccountantSoftware(supabase, truck.id, v as AccountantSoftware | null); return NextResponse.json({ ok: true, accountantUses: v }) } catch (e) {
       console.error('[accounting] accountant software save failed:', e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+  // reports-one-2: Download › "Sales summary (PDF)" in the iOS / Android apps, where the share sheet can't take the file (Android): the phone's
+  // PDF is kept in the private bucket report-pdfs for an hour at most and the answer is its 15-minute link, which the app opens in the
+  // phone's browser (lib/reports/summary-pdf-store.ts). Only a PDF of 3 MB or less; every plan (it is the screen's own summary).
+  if (action === 'summary_pdf_link') {
+    const { summaryPdfBytes, storeSummaryPdf } = await import('@/lib/reports/summary-pdf-store')
+    const bytes = summaryPdfBytes(body.pdf)
+    if (!bytes) return refuse('settings_save_failed', 400)
+    try { return NextResponse.json({ ok: true, url: await storeSummaryPdf(supabase, truck.id, bytes, String(body.name ?? '')) }) } catch (e) {
+      console.error('[summary-pdf] store failed:', e instanceof Error ? e.message : e)
       return refuse('settings_save_failed', 500)
     }
   }

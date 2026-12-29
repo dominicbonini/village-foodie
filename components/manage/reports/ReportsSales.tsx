@@ -2,9 +2,12 @@
 // components/manage/reports/ReportsSales.tsx — reports-one-1 (29 December 2026, docs/reports-one-1-report.md): MANAGE › REPORTS › SALES AS
 // ONE REPORT (design boards 5e–5h). Layout, wording and where things live only: what goes to Xero / QuickBooks and how (one invoice per
 // trading day, the 04:00 cut-off, credit notes, drafts), the files' contents and the plan rules are unchanged.
-//   1 · TOP BAR — the chips This week · Last week · This month · Last month · Choose dates, "All markets ▾", one orange "Download ▾", and the
-//       dates in words under the chips. Everything updates as it is picked (no "View report"). The last choice is remembered per truck
-//       (this device's localStorage, `hg-reports-dates:<truck>`); the default is This week.
+//   1 · TOP BAR — the chips Today · Yesterday · This week · Last week · This month · Last month · Choose dates (reports-one-2), "All markets ▾",
+//       one orange "Download ▾", and the dates in words under the chips. Everything updates as it is picked (no "View report"). The last
+//       choice is remembered per truck (this device's localStorage, `hg-reports-dates:<truck>`); the default is Today (reports-one-2; was
+//       This week). Today and Yesterday are TRADING days (the accounting send's 04:00 cut-off: at 01:30 "Today" is still last night's
+//       market). EXACTLY ONE chip is selected: Choose dates selects itself only; typed dates select Choose dates, or the preset they match
+//       exactly. Today and Yesterday show no "▲ x% on the … before" line; with no sales they say "No sales yet today" / "No sales yesterday".
 //   2 · BANNER, only when needed — amber "Sat 19 Dec didn't send to Xero." (Try again · See why); red "Xero is disconnected. Sales aren't
 //       being sent." (Reconnect).
 //   3 · FOUR TILES — Sales · Profit on items · Orders · Average order; the change on the period before under Sales and Orders; "Also: £64.00
@@ -15,8 +18,11 @@
 //   5 · WHAT SOLD (top 6; "All 34 items ›") beside HOW CUSTOMERS PAID (Card online · Card at the truck · Cash · Not recorded).
 //   6 · "See all 196 orders ›" — the existing orders list (the page's, `renderOrders`).
 //   7 · NO SALES — "No sales from 21 to 27 Dec", "Your last sales were on Sun 20 Dec.", "Show the week of 14 Dec"; Download greyed out.
-//   8 · DOWNLOAD MENU — For you: Sales summary (PDF), All orders (CSV); For your accountant: the import files, Accountant report (CSV), Daily
-//       VAT totals (CSV) (whole periods); the accountant's software first ("· your software"); "All files use the dates and market above."
+//   8 · DOWNLOAD MENU — For you: Sales summary (PDF), All orders (CSV); For your accountant: FIRST "Your accountant uses: Xero ▾" (Xero ·
+//       QuickBooks · Sage where its file is offered · FreeAgent in GB · Other / not sure — reports-one-2, moved here from the Accounting panel
+//       so it works with or without the Xero / Intuit keys; changing it saves at once and reorders the files under it), then the import files,
+//       Accountant report (CSV), Daily VAT totals (CSV) (whole periods); the accountant's software first ("· your software"); "All files use
+//       the dates and market above."
 //   9 · the ACCOUNTING PANEL (AccountingPanel.tsx).
 // Phone (375): chips scroll sideways → dates + market + Download → banner → 2×2 tiles → How customers paid → By day as a list → What sold
 // (top 4) → "See all … orders ›" and "✓ Accounting ›".
@@ -30,18 +36,21 @@ import { useTruckTime } from '@/components/TruckTimeContext'
 import { useCountrySettings } from '@/components/CountrySettingsProvider'
 import { moneyFormatOf } from '@/lib/country-settings-types'
 import { formatMinor, minorDigits, type MoneyFormat } from '@/lib/money-format'
-import { getLocalDateInTz, formatYmdShortMonth, formatTime, clockOfInstantInTz, intlDateLocale } from '@/lib/time-utils'
+import { formatYmdShortMonth, formatTime, clockOfInstantInTz, intlDateLocale } from '@/lib/time-utils'
 import { summarise, type AccountRow, type Channel, type PaymentMethod, type TaxBasis } from '@/lib/accounts/ledger'
 import { ordersCsv, type CsvWords } from '@/lib/accounts/csv'
 import { formatRateMilli } from '@/lib/order-charge-lines'
 import { VanFilter, VAN_FILTER_ALL, matchesVanFilter, vanFilterFilenameSuffix, type VanFilterValue } from '@/components/manage/VanFilter'
 import { useDailyTotals, type DailyTotalsTruck } from '@/components/manage/DailyTotalsCsv'
 import {
-  CHIP_KEYS, chipRange, chipOf, comparisonRange, changeOf, weekStartDay, weekOf, byDay, closedDays, paidTotals, itemsSold, dayBadge, dailyTotalsSpan, marketOf, isCancelled,
+  CHIP_KEYS, chipRange, chipOf, comparisonRange, isDayChip, changeOf, weekStartDay, weekOf, byDay, closedDays, paidTotals, itemsSold, dayBadge, dailyTotalsSpan, marketOf, isCancelled,
   type ChipKey, type Range, type ReportOrder, type DayRow, type DayBadge, type HistStatus,
 } from '@/lib/reports/sales-view'
-import { summaryHtml } from '@/lib/reports/summary-print'
+import { summaryHtml, type SummaryWords } from '@/lib/reports/summary-print'
+import { tradingDayOf } from '@/lib/accounting/model'
 import { AccountingPanel, type AccountingPage, type AccountantUses } from '@/components/manage/reports/AccountingPanel'
+import { salesSummaryPdf } from '@/lib/reports/summary-pdf-canvas'
+import { isNativeApp, deliverPdf } from '@/lib/reports/summary-pdf-deliver'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape
 type Api = (action: string, extra?: Record<string, unknown>) => Promise<any>
@@ -85,17 +94,19 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
   const cs = useCountrySettings()
   const truckFmt = moneyFormatOf(cs)
   const locale = ts.locale
-  const today = getLocalDateInTz(ts.timeZone)
+  // reports-one-2: the TRADING day (04:00 cut-off, as the accounting send), so Today / Yesterday and every chip's end follow the market,
+  // not the calendar: an order at 00:40 at a market that started yesterday is yesterday's (the report reads orders by their event date).
+  const today = tradingDayOf(new Date().toISOString(), ts.timeZone) ?? new Date().toISOString().slice(0, 10)
   const firstDay = useMemo(() => weekStartDay(intlDateLocale(locale)), [locale])
 
-  // ── the dates: remembered per truck, This week by default ──
+  // ── the dates: remembered per truck, Today by default (reports-one-2) ──
   const [saved] = useState<{ chip: ChipKey; range: Range }>(() => {
     try {
       const v = typeof window === 'undefined' ? null : JSON.parse(localStorage.getItem(storeKey(truck.id)) || 'null') as { key?: ChipKey; from?: string; to?: string } | null
       if (v?.key && v.key !== 'custom' && (CHIP_KEYS as readonly string[]).includes(v.key)) return { chip: v.key, range: chipRange(v.key, today, firstDay) }
       if (v?.key === 'custom' && v.from && v.to && v.from <= v.to) return { chip: 'custom', range: { from: v.from, to: v.to > today ? today : v.to } }
     } catch { /* nothing saved */ }
-    return { chip: 'thisWeek', range: chipRange('thisWeek', today, firstDay) }
+    return { chip: 'today', range: chipRange('today', today, firstDay) }
   })
   const [chip, setChip] = useState<ChipKey>(saved.chip)
   const [range, setRange] = useState<Range>(saved.range)
@@ -105,6 +116,8 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
     setChip(key); setRange(next)
     try { localStorage.setItem(storeKey(truck.id), JSON.stringify(key === 'custom' ? { key, from: next.from, to: next.to } : { key })) } catch { /* private mode */ }
   }
+  /** Typed dates: Choose dates — or the preset they are exactly (this week's dates select This week). */
+  const pickTyped = (r: Range) => pick(chipOf(r, today, firstDay), r)
 
   const [marketPick, setMarket] = useState('')
   const [vans, setVans] = useState<{ id: string; name: string }[]>([])
@@ -221,7 +234,7 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
   }, [range, locale])
   const pct = (x: number) => new Intl.NumberFormat(intlDateLocale(locale), { style: 'percent', maximumFractionDigits: 0 }).format(Math.abs(x))
   const changeLine = (now: number, before: number | undefined) => {
-    if (before === undefined) return null
+    if (before === undefined || isDayChip(chip)) return null   // reports-one-2: one day isn't compared with the day before
     const c = changeOf(now, before)
     if (c === null) return null
     const up = c >= 0
@@ -304,8 +317,10 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
   const ordersFile = () => { if (rows && rows.length) save(ordersCsv(rows, csvWords), `orders-${fileScope}.csv`) }
   const taxWord = page?.taxWord || accounts?.taxLabel || report?.charges?.taxLabel || 'VAT'
 
+  // reports-one-2: in the iOS / Android apps a real PDF file (the web views ignore window.print()) — drawn on the phone with its own fonts
+  // and handed to the share sheet, or opened in the phone's browser (lib/reports/summary-pdf-deliver.ts); in a browser, print as before.
   const printSummary = () => {
-    const html = summaryHtml({
+    const words: SummaryWords = {
       title: t('one.print.title'), dates: datesWords, market: market || null, truckName: truck.name ?? '', lang: locale, dir: /^(ar|he|fa|ur)\b/.test(locale) ? 'rtl' : 'ltr',
       tiles: [
         { label: t('one.tile.sales'), value: money(salesMinor) },
@@ -320,7 +335,14 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
       soldTitle: t('sales.whatSold'), sold: items.slice(0, 10).map(i => ({ name: i.name, qty: String(i.qty), sales: formatMinor(Math.round(i.revenue * 10 ** digits), accFmt) })),
       paidTitle: t('one.paid.title'), paid: paidRows.map(p => ({ label: p.label, pct: p.pct, amount: p.amount, bold: p.key === 'cash' })),
       footer: t('one.print.footer', { date: formatYmdShortMonth(today, ts, { day: 'numeric', month: 'short', year: 'numeric' }) }),
-    })
+    }
+    if (isNativeApp()) {
+      let bytes: Uint8Array
+      try { bytes = salesSummaryPdf(words) } catch { showToast(t('accounting.err.failed'), 'error'); return }
+      deliverPdf(bytes, `sales-summary-${fileScope}.pdf`, { api, title: `${words.title} · ${words.dates}`, onFailed: () => showToast(t('accounting.err.failed'), 'error') })
+      return
+    }
+    const html = summaryHtml(words)
     const frame = document.createElement('iframe')
     frame.setAttribute('aria-hidden', 'true'); frame.setAttribute('data-sales-summary', ''); frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'
     frame.srcdoc = html
@@ -352,6 +374,16 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
     { key: 'daily', label: t('one.dl.daily', { tax: taxWord }), run: () => { void dailyFile() },
       note: span.widened ? t(daily.kind === 'month' ? (span.periods > 1 ? 'one.dl.wholeMonths' : 'one.dl.wholeMonth') : 'one.dl.wholePeriod', { period: periodWords(span.from, span.to) }) : null },
   ] : []
+  // ── "Your accountant uses" (reports-one-2: here, not in the panel) — saved at once, the files under it reorder straight away ──
+  const [usesBusy, setUsesBusy] = useState(false)
+  const usesChoices: AccountantUses[] = ['xero', 'quickbooks', ...(offer?.sage ? ['sage' as const] : []), ...(truck.country === 'GB' ? ['freeagent' as const] : []), 'other']
+  const usesWord = (v: AccountantUses) => v === 'other' ? t('panel.usesOther') : v === 'freeagent' ? 'FreeAgent' : v === 'sage' ? 'Sage' : v === 'quickbooks' ? 'QuickBooks' : 'Xero'
+  const saveUses = async (v: AccountantUses) => {
+    const before = accountantUses
+    setAccountantUses(v); setUsesBusy(true)
+    try { await api('set_accountant_software', { software: v }); showToast(tS('accounting.saved'), 'success') }
+    catch { setAccountantUses(before); showToast(tS('accounting.saveFailed'), 'error') } finally { setUsesBusy(false) }
+  }
   const firstKey = accountantUses === 'freeagent' ? 'accountant' : accountantUses && accountantUses !== 'other' ? accountantUses : null
   const ordered = firstKey && accountantItems.some(i => i.key === firstKey) ? [accountantItems.find(i => i.key === firstKey)!, ...accountantItems.filter(i => i.key !== firstKey)] : accountantItems
   function periodWords(from: string, to: string) {
@@ -383,6 +415,14 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
           {menuRow({ key: 'orders', label: t('one.dl.orders'), run: ordersFile, off: !rows || rows.length === 0 })}
           {ordered.length > 0 && <>
             <p className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-slate-500 border-t border-slate-100 mt-1">{t('one.dl.forAccountant')}</p>
+            <div className="px-3 py-2 flex items-center justify-between gap-2" data-download-uses={accountantUses ?? ''}>
+              <label htmlFor={`hg-uses-${where}`} className="text-sm text-slate-700 min-w-0">{t('one.dl.uses')}</label>
+              <select id={`hg-uses-${where}`} value={accountantUses ?? ''} disabled={usesBusy} onChange={e => { if (e.target.value) void saveUses(e.target.value as AccountantUses) }}
+                className="shrink-0 max-w-[10rem] text-sm font-semibold text-slate-900 border border-slate-200 rounded-lg bg-white px-2 py-1 disabled:opacity-60" data-download-uses-select="">
+                {!accountantUses && <option value="">{tS('accounting.choose')}</option>}
+                {usesChoices.map(v => <option key={v} value={v}>{usesWord(v)}</option>)}
+              </select>
+            </div>
             {ordered.map((i, n) => menuRow(i, n === 0 && i.key === firstKey))}
           </>}
           {available && !planAllows && (
@@ -430,7 +470,8 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
         <div className="flex items-center gap-2">
           <div className="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5" role="group" aria-label={t('one.chips.label')} data-reports-chips="">
             {CHIP_KEYS.map(k => <button key={k} type="button" aria-pressed={chip === k} onClick={() => { setChoosing(false); pick(k) }} className={chipCls(chip === k)} data-chip={k}>{t(`one.chips.${k}`)}</button>)}
-            <button type="button" aria-pressed={chip === 'custom'} onClick={() => setChoosing(c => !c)} className={chipCls(chip === 'custom' || choosing)} data-chip="custom">{t('one.chips.choose')}</button>
+            {/* reports-one-2: exactly one chip — Choose dates selects itself (the dates stay as they are until typed) */}
+            <button type="button" aria-pressed={chip === 'custom'} aria-expanded={choosing} onClick={() => { if (chip === 'custom') setChoosing(c => !c); else { setChoosing(true); pick('custom', range) } }} className={chipCls(chip === 'custom')} data-chip="custom">{t('one.chips.choose')}</button>
           </div>
           <div className="hidden md:flex items-center gap-2 shrink-0">
             <VanFilter vans={vans} value={vanFilter} onChange={setVanFilter} showUnassigned={Object.values(eventsMap).some(e => !e.van_id)} />
@@ -441,9 +482,9 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
         {choosing && (
           <div className="flex flex-wrap items-center gap-2" data-reports-custom="">
             {t.rich('filter.range', {
-              from: () => <input key="from" type="date" value={range.from} max={today} onChange={e => { const v = e.target.value; if (v && v <= range.to) pick('custom', { from: v, to: range.to }) }} className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" data-custom-from="" />,
+              from: () => <input key="from" type="date" value={range.from} max={today} onChange={e => { const v = e.target.value; if (v && v <= range.to) pickTyped({ from: v, to: range.to }) }} className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" data-custom-from="" />,
               sep: chunks => <span key="sep" className="text-sm text-slate-400">{chunks}</span>,
-              until: () => <input key="until" type="date" value={range.to} max={today} onChange={e => { const v = e.target.value > today ? today : e.target.value; if (v && v >= range.from) pick('custom', { from: range.from, to: v }) }} className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" data-custom-to="" />,
+              until: () => <input key="until" type="date" value={range.to} max={today} onChange={e => { const v = e.target.value > today ? today : e.target.value; if (v && v >= range.from) pickTyped({ from: range.from, to: v }) }} className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" data-custom-to="" />,
             })}
           </div>
         )}
@@ -480,7 +521,7 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
       {/* ── 7 · NO SALES (once) ── */}
       {noSales && (
         <div className={`${CARD} px-4 py-8 text-center space-y-2`} data-reports-no-sales="">
-          <p className="text-base font-bold text-slate-900">{t('one.none.title', noSalesWords(range))}</p>
+          <p className="text-base font-bold text-slate-900" data-no-sales-title="">{chip === 'today' ? t('one.none.today') : chip === 'yesterday' ? t('one.none.yesterday') : t('one.none.title', noSalesWords(range))}</p>
           {lastSale && <p className="text-sm text-slate-600" data-no-sales-last="">{t('one.none.last', { date: dayShort(lastSale) })}</p>}
           {lastSale && (() => { const w = weekOf(lastSale, firstDay); return (
             <button type="button" onClick={() => { setChoosing(false); const k = chipOf(w, today, firstDay); pick(k, w) }} className="mt-1 inline-flex px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-50" data-no-sales-show="">
@@ -659,8 +700,7 @@ export function ReportsSales({ truck, api, showToast, hasAdvanced, panelSignal =
       {panel && page && (
         <AccountingPanel api={api} page={page} reload={async () => { await Promise.all([loadPage(), loadHist()]) }} onClose={() => setPanel(false)} showToast={showToast} connectHref={connectHref}
           onWhatsSent={() => { setPanel(false); setTimeout(() => byDayRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }}
-          timeZone={ts.timeZone} locale={intlDateLocale(locale)} trouble={failedDay ? { failedDay: dayShort(failedDay.day) } : null} sageOffered={!!offer?.sage} country={truck.country ?? null}
-          accountantUses={accountantUses} onAccountantUses={setAccountantUses} />
+          timeZone={ts.timeZone} locale={intlDateLocale(locale)} trouble={failedDay ? { failedDay: dayShort(failedDay.day) } : null} />
       )}
     </div>
   )

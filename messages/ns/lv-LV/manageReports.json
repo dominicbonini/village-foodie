@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Datumi",
+      "today": "Šodien",
+      "yesterday": "Vakar",
       "thisWeek": "Šī nedēļa",
       "lastWeek": "Pagājušā nedēļa",
       "thisMonth": "Šis mēnesis",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Nav pārdošanas no {from} līdz {to}",
       "last": "Jūsu pēdējā pārdošana bija {date}.",
-      "show": "Rādīt nedēļu no {date}"
+      "show": "Rādīt nedēļu no {date}",
+      "today": "Šodien vēl nav pārdošanas",
+      "yesterday": "Vakar nebija pārdošanas"
     },
     "banner": {
       "failed": "{day} netika nosūtīts uz {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Jums",
       "forAccountant": "Jūsu grāmatvedim",
+      "uses": "Jūsu grāmatvedis izmanto:",
       "summary": "Pārdošanas kopsavilkums (PDF)",
       "orders": "Visi pasūtījumi (CSV)",
       "import": "{program} importa datne",
@@ -346,8 +351,6 @@
     "whatsSent": "Kas ir nosūtīts",
     "drafts": "Saglabāt kā melnrakstus programmā {program}",
     "draftsHelp": "Apstipriniet katru dienu programmā {program}, pirms tā kļūst galīga.",
-    "uses": "Jūsu grāmatvedis izmanto",
-    "usesHelp": "Viņa datne būs pirmā izvēlnē Lejupielādēt.",
     "usesOther": "Cits / nezinu",
     "settings": "Grāmatveža iestatījumi",
     "settingsHelp": "Iestatīts jūsu vietā. Mainiet tikai tad, ja to lūdz grāmatvedis.",

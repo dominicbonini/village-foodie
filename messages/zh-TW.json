@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "日期",
+        "today": "今天",
+        "yesterday": "昨天",
         "thisWeek": "本週",
         "lastWeek": "上週",
         "thisMonth": "本月",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "{from} 至 {to} 沒有銷售",
         "last": "你最近一次有銷售是 {date}。",
-        "show": "顯示 {date} 那一週"
+        "show": "顯示 {date} 那一週",
+        "today": "今天還沒有銷售",
+        "yesterday": "昨天沒有銷售"
       },
       "banner": {
         "failed": "{day} 的資料未能傳送到 {program}。",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "給你",
         "forAccountant": "給你的會計師",
+        "uses": "你的會計師使用：",
         "summary": "銷售摘要 (PDF)",
         "orders": "所有訂單 (CSV)",
         "import": "{program} 匯入檔",
@@ -4916,8 +4921,6 @@
       "whatsSent": "已傳送的內容",
       "drafts": "在 {program} 中儲存為草稿",
       "draftsHelp": "每一天都需在 {program} 核准後才會定案。",
-      "uses": "你的會計師使用",
-      "usesHelp": "會將他們的檔案排在「下載」的第一個。",
       "usesOther": "其他 / 不確定",
       "settings": "會計師設定",
       "settingsHelp": "已為你設定好。除非會計師要求，否則不需要更改。",

@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Fechas",
+      "today": "Hoy",
+      "yesterday": "Ayer",
       "thisWeek": "Esta semana",
       "lastWeek": "La semana pasada",
       "thisMonth": "Este mes",
@@ -306,7 +308,9 @@
     "none": {
       "title": "No hay ventas del {from} al {to}",
       "last": "Tus últimas ventas fueron el {date}.",
-      "show": "Mostrar la semana del {date}"
+      "show": "Mostrar la semana del {date}",
+      "today": "Aún no hay ventas hoy",
+      "yesterday": "Ayer no hubo ventas"
     },
     "banner": {
       "failed": "Las ventas del {day} no se han enviado a {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Para ti",
       "forAccountant": "Para tu gestor",
+      "uses": "Tu gestor usa:",
       "summary": "Resumen de ventas (PDF)",
       "orders": "Todos los pedidos (CSV)",
       "import": "Archivo de importación para {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Lo que se ha enviado",
     "drafts": "Guardar como borradores en {program}",
     "draftsHelp": "Aprueba cada día en {program} antes de que sea definitivo.",
-    "uses": "Tu gestor usa",
-    "usesHelp": "Pone su archivo el primero en Descargar.",
     "usesOther": "Otro / no lo sé",
     "settings": "Ajustes para el gestor",
     "settingsHelp": "Ya configurados para ti. Cámbialos solo si tu gestor te lo pide.",

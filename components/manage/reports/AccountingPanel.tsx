@@ -7,8 +7,8 @@
 //     truck.", "Last sent: today 05:04 (Sat 19 Dec) · Next: tomorrow 05:00", Send now · What's been sent · Disconnect. Not connected: the
 //     Connect buttons (on the dev server without keys: disabled, "Needs the … app keys");
 //   • "Save as drafts in Xero" — "Approve each day in Xero before it's final." (Xero only);
-//   • NEW "Your accountant uses" — Xero · QuickBooks · Sage (GB/IE) · FreeAgent (GB) · Other / not sure — "Puts their file first in Download."
-//     (set_accountant_software; truck_accounting_prefs);
+//   • ("Your accountant uses" was here; reports-one-2 moved it to the Download menu's "For your accountant", ReportsSales.tsx, so it works
+//     with or without the Xero / Intuit keys — production without keys has no panel);
 //   • "Accountant settings — Set up for you. Only change these if your accountant asks." (closed unless something needs a pick): WHERE SALES
 //     AND PAYMENTS GO (seven rows), the "{tax} rates" rows with stamps-colour-1's help line, and the Stripe note. Something the connection
 //     couldn't set up opens it at that row with one amber line, and "Set up the missing accounts" while accounts are missing.
@@ -41,7 +41,7 @@ const ROWS: Row[] = ['sales', 'delivery', 'tips', 'online', 'card', 'cash', 'unm
 const selectCls = 'w-full sm:w-56 text-sm rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-800 disabled:opacity-50'
 const linkCls = 'text-sm font-semibold text-orange-600 hover:text-orange-700 disabled:opacity-50'
 
-export function AccountingPanel({ api, page, reload, onClose, showToast, connectHref, onWhatsSent, timeZone, locale, trouble, sageOffered, country, accountantUses, onAccountantUses }: {
+export function AccountingPanel({ api, page, reload, onClose, showToast, connectHref, onWhatsSent, timeZone, locale, trouble }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the manage page's api() answers any action's shape
   api: (action: string, extra?: Record<string, unknown>) => Promise<any>
   page: AccountingPage
@@ -55,10 +55,6 @@ export function AccountingPanel({ api, page, reload, onClose, showToast, connect
   locale: string
   /** The report's banner: a day that didn't send (its label), so the panel says so too. */
   trouble: { failedDay: string | null } | null
-  sageOffered: boolean
-  country: string | null
-  accountantUses: AccountantUses | null
-  onAccountantUses: (v: AccountantUses | null) => void
 }) {
   const t = useT('manageReports')
   const tS = useT('manageSettings')
@@ -145,15 +141,6 @@ export function AccountingPanel({ api, page, reload, onClose, showToast, connect
     </div>
   )
 
-  const usesChoices: AccountantUses[] = ['xero', 'quickbooks', ...(sageOffered ? ['sage' as const] : []), ...(country === 'GB' ? ['freeagent' as const] : []), 'other']
-  const usesWord = (v: AccountantUses) => v === 'other' ? t('panel.usesOther') : v === 'freeagent' ? 'FreeAgent' : v === 'sage' ? 'Sage' : PROGRAM[v]
-  const saveUses = async (v: AccountantUses) => {
-    const next = accountantUses === v ? null : v
-    setBusy('uses')
-    try { await api('set_accountant_software', { software: next }); onAccountantUses(next); showToast(tS('accounting.saved'), 'success') }
-    catch { showToast(tS('accounting.saveFailed'), 'error') } finally { setBusy(null) }
-  }
-
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={tS('accounting.title')} data-accounting-panel="">
       <button type="button" aria-label={t('panel.close')} className="absolute inset-0 bg-black/30 cursor-default" onClick={onClose} />
@@ -207,20 +194,6 @@ export function AccountingPanel({ api, page, reload, onClose, showToast, connect
                 onToggle={() => { void run('drafts', 'update_accounting_settings', { drafts: !c.drafts }, () => tS('accounting.saved')) }} />
             </div>
           )}
-
-          {/* your accountant uses */}
-          <div className="space-y-2" data-panel-uses={accountantUses ?? ''}>
-            <div>
-              <p className="text-sm font-semibold text-slate-800">{t('panel.uses')}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{t('panel.usesHelp')}</p>
-            </div>
-            <div role="radiogroup" aria-label={t('panel.uses')} className="flex flex-wrap gap-2">
-              {usesChoices.map(v => (
-                <button key={v} type="button" role="radio" aria-checked={accountantUses === v} disabled={busy === 'uses'} onClick={() => { void saveUses(v) }} data-panel-uses-choice={v}
-                  className={`px-3 py-1.5 rounded-full text-sm font-semibold border transition-colors disabled:opacity-60 ${accountantUses === v ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>{usesWord(v)}</button>
-              ))}
-            </div>
-          </div>
 
           {/* accountant settings (connected only) */}
           {c && c.status !== 'revoked' && (

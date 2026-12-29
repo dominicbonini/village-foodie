@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Tanggal",
+      "today": "Hari ini",
+      "yesterday": "Kemarin",
       "thisWeek": "Minggu ini",
       "lastWeek": "Minggu lalu",
       "thisMonth": "Bulan ini",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Tidak ada penjualan dari {from} sampai {to}",
       "last": "Penjualan terakhir Anda pada {date}.",
-      "show": "Tampilkan minggu {date}"
+      "show": "Tampilkan minggu {date}",
+      "today": "Belum ada penjualan hari ini",
+      "yesterday": "Tidak ada penjualan kemarin"
     },
     "banner": {
       "failed": "{day} tidak terkirim ke {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Untuk Anda",
       "forAccountant": "Untuk akuntan Anda",
+      "uses": "Akuntan Anda memakai:",
       "summary": "Ringkasan penjualan (PDF)",
       "orders": "Semua pesanan (CSV)",
       "import": "File impor {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Apa saja yang sudah dikirim",
     "drafts": "Simpan sebagai draf di {program}",
     "draftsHelp": "Setujui setiap hari di {program} sebelum menjadi final.",
-    "uses": "Akuntan Anda memakai",
-    "usesHelp": "Menaruh file mereka paling atas di Unduh.",
     "usesOther": "Lainnya / tidak yakin",
     "settings": "Pengaturan akuntan",
     "settingsHelp": "Sudah diatur untuk Anda. Ubah hanya jika akuntan Anda meminta.",

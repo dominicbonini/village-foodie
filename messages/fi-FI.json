@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Päivät",
+        "today": "Tänään",
+        "yesterday": "Eilen",
         "thisWeek": "Tämä viikko",
         "lastWeek": "Viime viikko",
         "thisMonth": "Tämä kuukausi",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Ei myyntiä {from}–{to}",
         "last": "Viimeisin myyntisi oli {date}.",
-        "show": "Näytä viikko alkaen {date}"
+        "show": "Näytä viikko alkaen {date}",
+        "today": "Tänään ei vielä myyntiä",
+        "yesterday": "Eilen ei myyntiä"
       },
       "banner": {
         "failed": "{day}: lähetys ohjelmaan {program} epäonnistui.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Sinulle",
         "forAccountant": "Kirjanpitäjällesi",
+        "uses": "Kirjanpitäjäsi käyttää:",
         "summary": "Myyntiyhteenveto (PDF)",
         "orders": "Kaikki tilaukset (CSV)",
         "import": "{program}-tuontitiedosto",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Mitä on lähetetty",
       "drafts": "Tallenna luonnoksina ohjelmaan {program}",
       "draftsHelp": "Hyväksy jokainen päivä ohjelmassa {program} ennen kuin se on lopullinen.",
-      "uses": "Kirjanpitäjäsi käyttää",
-      "usesHelp": "Nostaa hänen tiedostonsa ensimmäiseksi Lataa-valikossa.",
       "usesOther": "Muu / en tiedä",
       "settings": "Kirjanpitäjän asetukset",
       "settingsHelp": "Valmiiksi asetettu puolestasi. Muuta vain, jos kirjanpitäjäsi pyytää.",

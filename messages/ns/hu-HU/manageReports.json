@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Dátumok",
+      "today": "Ma",
+      "yesterday": "Tegnap",
       "thisWeek": "Ez a hét",
       "lastWeek": "Múlt hét",
       "thisMonth": "Ez a hónap",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Nincs értékesítés: {from} – {to}",
       "last": "Az utolsó értékesítés: {date}.",
-      "show": "Hét mutatása: {date}"
+      "show": "Hét mutatása: {date}",
+      "today": "Ma még nincs értékesítés",
+      "yesterday": "Tegnap nem volt értékesítés"
     },
     "banner": {
       "failed": "Nem sikerült elküldeni a {program} programba ezt a napot: {day}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Önnek",
       "forAccountant": "A könyvelőjének",
+      "uses": "A könyvelője ezt használja:",
       "summary": "Értékesítési összesítő (PDF)",
       "orders": "Összes rendelés (CSV)",
       "import": "{program} importfájl",
@@ -346,8 +351,6 @@
     "whatsSent": "Mi lett elküldve",
     "drafts": "Mentés piszkozatként a {program} programban",
     "draftsHelp": "Minden napot hagyjon jóvá a {program} programban, mielőtt véglegessé válik.",
-    "uses": "A könyvelője ezt használja",
-    "usesHelp": "Az ő fájlját teszi előre a Letöltés menüben.",
     "usesOther": "Egyéb / nem tudom",
     "settings": "Könyvelői beállítások",
     "settingsHelp": "Önnek beállítva. Csak akkor módosítsa, ha a könyvelője kéri.",

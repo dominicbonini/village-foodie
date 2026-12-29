@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Datumi",
+      "today": "Danas",
+      "yesterday": "Juče",
       "thisWeek": "Ove nedelje",
       "lastWeek": "Prošle nedelje",
       "thisMonth": "Ovog meseca",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Nema prodaje od {from} do {to}",
       "last": "Poslednja prodaja bila je {date}.",
-      "show": "Prikaži nedelju od {date}"
+      "show": "Prikaži nedelju od {date}",
+      "today": "Danas još nema prodaje",
+      "yesterday": "Juče nije bilo prodaje"
     },
     "banner": {
       "failed": "Dan {day} nije poslat u program {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Za vas",
       "forAccountant": "Za vašeg knjigovođu",
+      "uses": "Vaš knjigovođa koristi:",
       "summary": "Pregled prodaje (PDF)",
       "orders": "Sve porudžbine (CSV)",
       "import": "Datoteka za uvoz u {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Šta je poslato",
     "drafts": "Sačuvaj kao nacrte u programu {program}",
     "draftsHelp": "Odobrite svaki dan u programu {program} pre nego što postane konačan.",
-    "uses": "Vaš knjigovođa koristi",
-    "usesHelp": "Njegova datoteka biće prva pod Preuzmi.",
     "usesOther": "Drugo / ne znam",
     "settings": "Podešavanja za knjigovođu",
     "settingsHelp": "Već podešeno za vas. Menjajte samo ako to traži vaš knjigovođa.",

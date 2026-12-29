@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Dates",
+        "today": "Aujourd’hui",
+        "yesterday": "Hier",
         "thisWeek": "Cette semaine",
         "lastWeek": "La semaine dernière",
         "thisMonth": "Ce mois-ci",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Aucune vente du {from} au {to}",
         "last": "Vos dernières ventes datent du {date}.",
-        "show": "Afficher la semaine du {date}"
+        "show": "Afficher la semaine du {date}",
+        "today": "Pas encore de vente aujourd’hui",
+        "yesterday": "Aucune vente hier"
       },
       "banner": {
         "failed": "Les ventes du {day} n’ont pas été envoyées à {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Pour vous",
         "forAccountant": "Pour votre comptable",
+        "uses": "Votre comptable utilise :",
         "summary": "Récapitulatif des ventes (PDF)",
         "orders": "Toutes les commandes (CSV)",
         "import": "Fichier d’import {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Ce qui a été envoyé",
       "drafts": "Enregistrer en brouillon dans {program}",
       "draftsHelp": "Validez chaque journée dans {program} avant qu’elle soit définitive.",
-      "uses": "Votre comptable utilise",
-      "usesHelp": "Place son fichier en premier dans Télécharger.",
       "usesOther": "Autre / je ne sais pas",
       "settings": "Paramètres pour le comptable",
       "settingsHelp": "Déjà configurés pour vous. Ne les modifiez que si votre comptable vous le demande.",

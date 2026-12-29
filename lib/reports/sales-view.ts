@@ -1,6 +1,8 @@
 // lib/reports/sales-view.ts — reports-one-1 (29 December 2026, docs/reports-one-1-report.md): REPORTS › SALES AS ONE REPORT — the pure
 // pieces, so scripts/reports-one-1.cjs can drive them. PURE AND CLIENT-SAFE: no React, no clock (today is passed in), no database.
-//   • the date chips: This week · Last week · This month · Last month (weeks start on the locale's first day — Monday in GB);
+//   • the date chips: Today · Yesterday · This week · Last week · This month · Last month (weeks start on the locale's first day — Monday in
+//     GB). reports-one-2: Today and Yesterday are TRADING days — the screen passes the trading day (lib/accounting/model.ts tradingDayOf,
+//     the accounting send's 04:00 cut-off) as `today`, so a market running past midnight is one day;
 //   • the period before, for "▲ 12% on the week before" / "on the month before" / "on the previous 7 days";
 //   • By day: one row per trading day (the order's event date — the report reads orders by event date, as the import files do), its markets,
 //     orders, sales, profit on items and the accounting status; and how many days in the dates were closed;
@@ -9,8 +11,10 @@
 import type { AccountRow, PaidSplit } from '@/lib/accounts/ledger'
 import { periodContaining, type PeriodKind } from '@/lib/accounts/periods'
 
-export type ChipKey = 'thisWeek' | 'lastWeek' | 'thisMonth' | 'lastMonth' | 'custom'
-export const CHIP_KEYS: readonly Exclude<ChipKey, 'custom'>[] = ['thisWeek', 'lastWeek', 'thisMonth', 'lastMonth']
+export type ChipKey = 'today' | 'yesterday' | 'thisWeek' | 'lastWeek' | 'thisMonth' | 'lastMonth' | 'custom'
+export const CHIP_KEYS: readonly Exclude<ChipKey, 'custom'>[] = ['today', 'yesterday', 'thisWeek', 'lastWeek', 'thisMonth', 'lastMonth']
+/** reports-one-2: one day on its own — no "▲ x% on the … before" (one market isn't comparable with the day before). */
+export const isDayChip = (k: ChipKey): boolean => k === 'today' || k === 'yesterday'
 export interface Range { from: string; to: string }
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -39,23 +43,26 @@ export function weekOf(day: string, firstDay: number): Range {
 /** A chip's dates; never past today (This week / This month end today). */
 export function chipRange(key: Exclude<ChipKey, 'custom'>, today: string, firstDay: number): Range {
   const [y, m] = today.split('-').map(Number)
+  if (key === 'today') return { from: today, to: today }
+  if (key === 'yesterday') { const d = addDays(today, -1); return { from: d, to: d } }
   if (key === 'thisWeek') return { from: weekOf(today, firstDay).from, to: today }
   if (key === 'lastWeek') return weekOf(addDays(weekOf(today, firstDay).from, -1), firstDay)
   if (key === 'thisMonth') return { from: `${y}-${pad(m)}-01`, to: today }
   const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1
   return { from: `${py}-${pad(pm)}-01`, to: `${py}-${pad(pm)}-${pad(daysInMonth(py, pm))}` }
 }
-/** Which chip a range is (custom when none). */
+/** Which chip a range is (custom when none). The first match in CHIP_KEYS' order wins (on a Monday, Today before This week). */
 export function chipOf(r: Range, today: string, firstDay: number): ChipKey {
   for (const k of CHIP_KEYS) { const c = chipRange(k, today, firstDay); if (c.from === r.from && c.to === r.to) return k }
   return 'custom'
 }
 
-export type CompareBasis = 'week' | 'month' | 'days'
+export type CompareBasis = 'day' | 'week' | 'month' | 'days'
 /** The period before, to compare with: the same days of the week before (This week, Last week), the same days of the month before (This
  *  month: 1st … today's date, capped at that month's end; Last month: the whole month before), otherwise the n days just before. */
 export function comparisonRange(key: ChipKey, r: Range): Range & { basis: CompareBasis; days: number } {
   const n = daysBetween(r.from, r.to)
+  if (key === 'today' || key === 'yesterday') return { from: addDays(r.from, -1), to: addDays(r.to, -1), basis: 'day', days: n }   // read, never shown
   if (key === 'thisWeek' || key === 'lastWeek') return { from: addDays(r.from, -7), to: addDays(r.to, -7), basis: 'week', days: n }
   if (key === 'thisMonth' || key === 'lastMonth') {
     const [y, m] = r.from.split('-').map(Number)

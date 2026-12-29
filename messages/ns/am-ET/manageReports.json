@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "ቀኖች",
+      "today": "ዛሬ",
+      "yesterday": "ትናንት",
       "thisWeek": "ይህ ሳምንት",
       "lastWeek": "ያለፈው ሳምንት",
       "thisMonth": "ይህ ወር",
@@ -306,7 +308,9 @@
     "none": {
       "title": "ከ{from} እስከ {to} ምንም ሽያጭ የለም",
       "last": "የመጨረሻው ሽያጭዎ {date} ነበር።",
-      "show": "የ{date} ሳምንትን ያሳዩ"
+      "show": "የ{date} ሳምንትን ያሳዩ",
+      "today": "እስካሁን ዛሬ ምንም ሽያጭ የለም",
+      "yesterday": "ትናንት ምንም ሽያጭ አልነበረም"
     },
     "banner": {
       "failed": "የ{day} ሽያጭ ወደ {program} አልተላከም።",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "ለእርስዎ",
       "forAccountant": "ለሂሳብ ባለሙያዎ",
+      "uses": "የሂሳብ ባለሙያዎ የሚጠቀሙት፦",
       "summary": "የሽያጭ ማጠቃለያ (PDF)",
       "orders": "ሁሉም ትዕዛዞች (CSV)",
       "import": "የ{program} ማስገቢያ ፋይል",
@@ -346,8 +351,6 @@
     "whatsSent": "የተላከው",
     "drafts": "በ{program} እንደ ረቂቅ ያስቀምጡ",
     "draftsHelp": "እያንዳንዱ ቀን የመጨረሻ ከመሆኑ በፊት በ{program} ያጽድቁ።",
-    "uses": "የሂሳብ ባለሙያዎ የሚጠቀሙት",
-    "usesHelp": "ፋይላቸውን በ«ያውርዱ» ውስጥ መጀመሪያ ያደርጋል።",
     "usesOther": "ሌላ / እርግጠኛ አይደለሁም",
     "settings": "የሂሳብ ባለሙያ ቅንብሮች",
     "settingsHelp": "ለእርስዎ ተዘጋጅቷል። የሂሳብ ባለሙያዎ ከጠየቁ ብቻ እነዚህን ይቀይሩ።",

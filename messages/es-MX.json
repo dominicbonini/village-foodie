@@ -678,13 +678,13 @@
       },
       "dl": {
         "forAccountant": "Para tu contador",
+        "uses": "Tu contador usa:",
         "accountant": "Reporte para el contador (CSV)"
       }
     },
     "panel": {
       "notSent": "Todavía no se envía nada · Próximo: {next}",
       "whatsSent": "Lo que se envió",
-      "uses": "Tu contador usa",
       "settings": "Configuración para el contador",
       "settingsHelp": "Ya configurados para ti. Cámbialos solo si tu contador te lo pide."
     }

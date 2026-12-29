@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Zeitraum",
+      "today": "Heute",
+      "yesterday": "Gestern",
       "thisWeek": "Diese Woche",
       "lastWeek": "Letzte Woche",
       "thisMonth": "Dieser Monat",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Keine Umsätze vom {from} bis {to}",
       "last": "Ihre letzten Umsätze waren am {date}.",
-      "show": "Woche vom {date} anzeigen"
+      "show": "Woche vom {date} anzeigen",
+      "today": "Heute noch keine Umsätze",
+      "yesterday": "Gestern keine Umsätze"
     },
     "banner": {
       "failed": "Die Umsätze vom {day} wurden nicht an {program} gesendet.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Für Sie",
       "forAccountant": "Für Ihre Steuerberatung",
+      "uses": "Ihre Steuerberatung nutzt:",
       "summary": "Umsatzübersicht (PDF)",
       "orders": "Alle Bestellungen (CSV)",
       "import": "{program}-Importdatei",
@@ -346,8 +351,6 @@
     "whatsSent": "Was gesendet wurde",
     "drafts": "Als Entwürfe in {program} speichern",
     "draftsHelp": "Geben Sie jeden Tag in {program} frei, bevor er endgültig ist.",
-    "uses": "Ihre Steuerberatung nutzt",
-    "usesHelp": "Setzt deren Datei unter „Herunterladen“ an die erste Stelle.",
     "usesOther": "Andere / weiß nicht",
     "settings": "Einstellungen für die Steuerberatung",
     "settingsHelp": "Für Sie eingerichtet. Ändern Sie diese nur, wenn Ihre Steuerberatung darum bittet.",

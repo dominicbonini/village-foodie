@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Tarehe",
+        "today": "Leo",
+        "yesterday": "Jana",
         "thisWeek": "Wiki hii",
         "lastWeek": "Wiki iliyopita",
         "thisMonth": "Mwezi huu",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Hakuna mauzo kuanzia {from} hadi {to}",
         "last": "Mauzo yako ya mwisho yalikuwa {date}.",
-        "show": "Onyesha wiki ya {date}"
+        "show": "Onyesha wiki ya {date}",
+        "today": "Bado hakuna mauzo leo",
+        "yesterday": "Hakukuwa na mauzo jana"
       },
       "banner": {
         "failed": "{day} haikutumwa kwa {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Kwa ajili yako",
         "forAccountant": "Kwa ajili ya mhasibu wako",
+        "uses": "Mhasibu wako anatumia:",
         "summary": "Muhtasari wa mauzo (PDF)",
         "orders": "Oda zote (CSV)",
         "import": "Faili ya kuingiza kwenye {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Kilichotumwa",
       "drafts": "Hifadhi kama rasimu kwenye {program}",
       "draftsHelp": "Idhinisha kila siku kwenye {program} kabla haijakamilika.",
-      "uses": "Mhasibu wako anatumia",
-      "usesHelp": "Huweka faili yake kwanza kwenye Pakua.",
       "usesOther": "Nyingine / sina uhakika",
       "settings": "Mipangilio ya mhasibu",
       "settingsHelp": "Imewekwa tayari kwa ajili yako. Badilisha tu kama mhasibu wako ataomba.",

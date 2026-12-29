@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Dates",
+        "today": "Today",
+        "yesterday": "Yesterday",
         "thisWeek": "This week",
         "lastWeek": "Last week",
         "thisMonth": "This month",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "No sales from {from} to {to}",
         "last": "Your last sales were on {date}.",
-        "show": "Show the week of {date}"
+        "show": "Show the week of {date}",
+        "today": "No sales yet today",
+        "yesterday": "No sales yesterday"
       },
       "banner": {
         "failed": "{day} didn't send to {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "For you",
         "forAccountant": "For your accountant",
+        "uses": "Your accountant uses:",
         "summary": "Sales summary (PDF)",
         "orders": "All orders (CSV)",
         "import": "{program} import file",
@@ -4916,8 +4921,6 @@
       "whatsSent": "What's been sent",
       "drafts": "Save as drafts in {program}",
       "draftsHelp": "Approve each day in {program} before it's final.",
-      "uses": "Your accountant uses",
-      "usesHelp": "Puts their file first in Download.",
       "usesOther": "Other / not sure",
       "settings": "Accountant settings",
       "settingsHelp": "Set up for you. Only change these if your accountant asks.",

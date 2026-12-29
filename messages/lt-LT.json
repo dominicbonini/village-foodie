@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datos",
+        "today": "Šiandien",
+        "yesterday": "Vakar",
         "thisWeek": "Ši savaitė",
         "lastWeek": "Praėjusi savaitė",
         "thisMonth": "Šis mėnuo",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Nėra pardavimų nuo {from} iki {to}",
         "last": "Paskutiniai jūsų pardavimai buvo {date}.",
-        "show": "Rodyti savaitę nuo {date}"
+        "show": "Rodyti savaitę nuo {date}",
+        "today": "Šiandien pardavimų dar nėra",
+        "yesterday": "Vakar pardavimų nebuvo"
       },
       "banner": {
         "failed": "{day} neišsiųsta į {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Jums",
         "forAccountant": "Jūsų buhalteriui",
+        "uses": "Jūsų buhalteris naudoja:",
         "summary": "Pardavimų suvestinė (PDF)",
         "orders": "Visi užsakymai (CSV)",
         "import": "{program} importo failas",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Kas išsiųsta",
       "drafts": "Išsaugoti kaip juodraščius programoje {program}",
       "draftsHelp": "Kiekvieną dieną patvirtinkite programoje {program}, kad ji taptų galutinė.",
-      "uses": "Jūsų buhalteris naudoja",
-      "usesHelp": "Jo failas bus pirmas meniu Atsisiųsti.",
       "usesOther": "Kita / nežinau",
       "settings": "Buhalterio nustatymai",
       "settingsHelp": "Nustatyta už jus. Keiskite tik tada, jei paprašys buhalteris.",

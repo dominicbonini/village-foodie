@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Dagsetningar",
+      "today": "Í dag",
+      "yesterday": "Í gær",
       "thisWeek": "Þessi vika",
       "lastWeek": "Síðasta vika",
       "thisMonth": "Þessi mánuður",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Engin sala frá {from} til {to}",
       "last": "Síðasta salan þín var {date}.",
-      "show": "Sýna vikuna frá {date}"
+      "show": "Sýna vikuna frá {date}",
+      "today": "Engin sala enn í dag",
+      "yesterday": "Engin sala í gær"
     },
     "banner": {
       "failed": "{day} var ekki sent í {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Fyrir þig",
       "forAccountant": "Fyrir bókarann þinn",
+      "uses": "Bókarinn þinn notar:",
       "summary": "Söluyfirlit (PDF)",
       "orders": "Allar pantanir (CSV)",
       "import": "Innflutningsskrá fyrir {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Hvað hefur verið sent",
     "drafts": "Vista sem drög í {program}",
     "draftsHelp": "Samþykktu hvern dag í {program} áður en hann verður endanlegur.",
-    "uses": "Bókarinn þinn notar",
-    "usesHelp": "Setur skrá bókarans efst undir Sækja.",
     "usesOther": "Annað / veit ekki",
     "settings": "Stillingar fyrir bókara",
     "settingsHelp": "Sett upp fyrir þig. Breyttu þessu aðeins ef bókarinn þinn biður um það.",

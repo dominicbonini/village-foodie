@@ -10,6 +10,8 @@ import { verifyAdmin } from '@/lib/auth/admin'
 import { runOrderRetention } from '@/lib/order-retention'
 // paperwork-1 (4 November 2026): the daily Paperwork run — expiry reminders and abandoned uploads — after the retention work.
 import { runPaperworkDaily } from '@/lib/paperwork/reminders'
+// reports-one-2 (29 December 2026): the apps' Sales summary PDFs (bucket report-pdfs) more than an hour old.
+import { sweepSummaryPdfs } from '@/lib/reports/summary-pdf-store'
 
 export const runtime = 'nodejs'
 
@@ -35,6 +37,10 @@ export async function GET(req: NextRequest) {
   let paperwork: Awaited<ReturnType<typeof runPaperworkDaily>> | { failures: string[] }
   try { paperwork = await runPaperworkDaily(supabase) } catch (e) { paperwork = { failures: [e instanceof Error ? e.message : String(e)] } }
   if (paperwork.failures.length) console.error('[cron/order-retention] paperwork failures:', paperwork.failures.slice(0, 20).join(' | '))
-  const failed = result.failures.length > 0 || paperwork.failures.length > 0
-  return NextResponse.json({ ok: !failed, ...result, paperwork }, { status: failed ? 500 : 200 })
+  // reports-one-2: its own step too — never stops or hides the others.
+  let summaryPdfs: Awaited<ReturnType<typeof sweepSummaryPdfs>>
+  try { summaryPdfs = await sweepSummaryPdfs(supabase) } catch (e) { summaryPdfs = { removed: 0, failures: [e instanceof Error ? e.message : String(e)] } }
+  if (summaryPdfs.failures.length) console.error('[cron/order-retention] summary PDF failures:', summaryPdfs.failures.slice(0, 20).join(' | '))
+  const failed = result.failures.length > 0 || paperwork.failures.length > 0 || summaryPdfs.failures.length > 0
+  return NextResponse.json({ ok: !failed, ...result, paperwork, summaryPdfs }, { status: failed ? 500 : 200 })
 }

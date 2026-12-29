@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Daty",
+      "today": "Dziś",
+      "yesterday": "Wczoraj",
       "thisWeek": "Ten tydzień",
       "lastWeek": "Poprzedni tydzień",
       "thisMonth": "Ten miesiąc",
@@ -306,7 +308,9 @@
     "none": {
       "title": "Brak sprzedaży od {from} do {to}",
       "last": "Ostatnia sprzedaż: {date}.",
-      "show": "Pokaż tydzień od {date}"
+      "show": "Pokaż tydzień od {date}",
+      "today": "Dziś jeszcze brak sprzedaży",
+      "yesterday": "Wczoraj brak sprzedaży"
     },
     "banner": {
       "failed": "Sprzedaż z dnia {day} nie trafiła do {program}.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Dla ciebie",
       "forAccountant": "Dla księgowego",
+      "uses": "Twój księgowy używa:",
       "summary": "Podsumowanie sprzedaży (PDF)",
       "orders": "Wszystkie zamówienia (CSV)",
       "import": "Plik importu do {program}",
@@ -346,8 +351,6 @@
     "whatsSent": "Co zostało wysłane",
     "drafts": "Zapisuj jako szkice w {program}",
     "draftsHelp": "Zatwierdzaj każdy dzień w {program}, zanim stanie się ostateczny.",
-    "uses": "Twój księgowy używa",
-    "usesHelp": "Jego plik będzie pierwszy w menu Pobierz.",
     "usesOther": "Inny / nie wiem",
     "settings": "Ustawienia dla księgowego",
     "settingsHelp": "Skonfigurowane za ciebie. Zmieniaj tylko, jeśli poprosi księgowy.",

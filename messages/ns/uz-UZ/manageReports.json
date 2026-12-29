@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Sanalar",
+      "today": "Bugun",
+      "yesterday": "Kecha",
       "thisWeek": "Shu hafta",
       "lastWeek": "Oʻtgan hafta",
       "thisMonth": "Shu oy",
@@ -306,7 +308,9 @@
     "none": {
       "title": "{from} – {to} oraligʻida savdo yoʻq",
       "last": "Oxirgi savdongiz: {date}.",
-      "show": "{date} haftasini koʻrsatish"
+      "show": "{date} haftasini koʻrsatish",
+      "today": "Bugun hali savdo yoʻq",
+      "yesterday": "Kecha savdo boʻlmadi"
     },
     "banner": {
       "failed": "{day} {program}ga yuborilmadi.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Siz uchun",
       "forAccountant": "Buxgalteringiz uchun",
+      "uses": "Buxgalteringiz foydalanadi:",
       "summary": "Savdo xulosasi (PDF)",
       "orders": "Barcha buyurtmalar (CSV)",
       "import": "{program} import fayli",
@@ -346,8 +351,6 @@
     "whatsSent": "Nimalar yuborilgan",
     "drafts": "{program}da qoralama sifatida saqlash",
     "draftsHelp": "Har bir kunni yakuniy boʻlishidan oldin {program}da tasdiqlang.",
-    "uses": "Buxgalteringiz foydalanadi",
-    "usesHelp": "Uning fayli «Yuklab olish» roʻyxatida birinchi turadi.",
     "usesOther": "Boshqa / bilmayman",
     "settings": "Buxgalter uchun sozlamalar",
     "settingsHelp": "Siz uchun sozlab qoʻyilgan. Faqat buxgalteringiz soʻrasa oʻzgartiring.",

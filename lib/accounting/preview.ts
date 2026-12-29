@@ -50,7 +50,7 @@ export function providersNeedingKeys(req: Req): ProviderId[] {
   return PROVIDERS.filter(p => !set.includes(p))
 }
 
-// ── accounting-1's fixture (scripts/accounting-1-screens.cjs, the "connected" state) ─────────────────────────────────────────────
+// ── accounting-1's fixture (scripts/archive/accounting-1-screens.cjs, the "connected" state) ─────────────────────────────────────────────
 const acc = (id: string, code: string, name: string) => ({ id, label: `${code} · ${name}` })
 const SALES = [acc('A200', '200', 'Sales'), acc('A260', '260', 'Other Revenue')]
 const PAYABLE = [acc('ACRD', '612', 'Card reader clearing'), acc('ACSH', '611', 'Cash takings'), acc('ASTR', '610', 'Stripe clearing'), acc('AWLK', '613', 'Walk-up takings'), acc('A090', '090', 'Business Bank Account')]

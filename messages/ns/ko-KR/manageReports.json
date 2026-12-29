@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "날짜",
+      "today": "오늘",
+      "yesterday": "어제",
       "thisWeek": "이번 주",
       "lastWeek": "지난주",
       "thisMonth": "이번 달",
@@ -306,7 +308,9 @@
     "none": {
       "title": "{from}~{to} 매출 없음",
       "last": "마지막 매출은 {date}이었어요.",
-      "show": "{date} 주 보기"
+      "show": "{date} 주 보기",
+      "today": "오늘은 아직 매출 없음",
+      "yesterday": "어제 매출 없음"
     },
     "banner": {
       "failed": "{day} 내역을 {program}로 보내지 못했어요.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "사장님용",
       "forAccountant": "세무사용",
+      "uses": "세무사가 쓰는 프로그램:",
       "summary": "매출 요약 (PDF)",
       "orders": "전체 주문 (CSV)",
       "import": "{program} 가져오기 파일",
@@ -346,8 +351,6 @@
     "whatsSent": "보낸 내역",
     "drafts": "{program}에 초안으로 저장",
     "draftsHelp": "{program}에서 하루씩 승인해야 확정돼요.",
-    "uses": "세무사가 쓰는 프로그램",
-    "usesHelp": "해당 파일을 다운로드 메뉴 맨 위에 보여줘요.",
     "usesOther": "기타 / 잘 모름",
     "settings": "세무사 설정",
     "settingsHelp": "미리 설정되어 있어요. 세무사가 요청할 때만 바꾸세요.",

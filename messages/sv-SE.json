@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datum",
+        "today": "I dag",
+        "yesterday": "I går",
         "thisWeek": "Den här veckan",
         "lastWeek": "Förra veckan",
         "thisMonth": "Den här månaden",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Ingen försäljning från {from} till {to}",
         "last": "Din senaste försäljning var {date}.",
-        "show": "Visa veckan från {date}"
+        "show": "Visa veckan från {date}",
+        "today": "Ingen försäljning i dag ännu",
+        "yesterday": "Ingen försäljning i går"
       },
       "banner": {
         "failed": "{day} skickades inte till {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "För dig",
         "forAccountant": "För din redovisningskonsult",
+        "uses": "Din redovisningskonsult använder:",
         "summary": "Försäljningssammanställning (PDF)",
         "orders": "Alla beställningar (CSV)",
         "import": "Importfil för {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Vad som har skickats",
       "drafts": "Spara som utkast i {program}",
       "draftsHelp": "Godkänn varje dag i {program} innan den blir slutgiltig.",
-      "uses": "Din redovisningskonsult använder",
-      "usesHelp": "Lägger deras fil först under Ladda ner.",
       "usesOther": "Annat / vet inte",
       "settings": "Inställningar för redovisningskonsulten",
       "settingsHelp": "Förinställt åt dig. Ändra bara om din redovisningskonsult ber om det.",

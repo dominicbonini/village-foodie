@@ -232,6 +232,8 @@
   "one": {
     "chips": {
       "label": "Tarixlər",
+      "today": "Bu gün",
+      "yesterday": "Dünən",
       "thisWeek": "Bu həftə",
       "lastWeek": "Keçən həftə",
       "thisMonth": "Bu ay",
@@ -306,7 +308,9 @@
     "none": {
       "title": "{from} – {to} arasında satış yoxdur",
       "last": "Son satışlarınız {date} tarixində olub.",
-      "show": "{date} həftəsini göstər"
+      "show": "{date} həftəsini göstər",
+      "today": "Bu gün hələ satış yoxdur",
+      "yesterday": "Dünən satış olmayıb"
     },
     "banner": {
       "failed": "{day} {program} sisteminə göndərilmədi.",
@@ -318,6 +322,7 @@
     "dl": {
       "forYou": "Sizin üçün",
       "forAccountant": "Mühasibiniz üçün",
+      "uses": "Mühasibiniz istifadə edir:",
       "summary": "Satış xülasəsi (PDF)",
       "orders": "Bütün sifarişlər (CSV)",
       "import": "{program} idxal faylı",
@@ -346,8 +351,6 @@
     "whatsSent": "Nələr göndərilib",
     "drafts": "{program}-da qaralama kimi saxla",
     "draftsHelp": "Hər günü yekunlaşmadan əvvəl {program}-da təsdiqləyin.",
-    "uses": "Mühasibiniz istifadə edir",
-    "usesHelp": "Onun faylı «Yüklə» menyusunda birinci olur.",
     "usesOther": "Digər / bilmirəm",
     "settings": "Mühasib üçün ayarlar",
     "settingsHelp": "Sizin üçün qurulub. Yalnız mühasibiniz istəsə dəyişin.",

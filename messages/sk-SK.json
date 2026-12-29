@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Obdobie",
+        "today": "Dnes",
+        "yesterday": "Včera",
         "thisWeek": "Tento týždeň",
         "lastWeek": "Minulý týždeň",
         "thisMonth": "Tento mesiac",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Žiadny predaj od {from} do {to}",
         "last": "Váš posledný predaj bol {date}.",
-        "show": "Zobraziť týždeň od {date}"
+        "show": "Zobraziť týždeň od {date}",
+        "today": "Dnes zatiaľ žiadny predaj",
+        "yesterday": "Včera žiadny predaj"
       },
       "banner": {
         "failed": "Predaj za {day} sa nepodarilo odoslať do {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "Pre vás",
         "forAccountant": "Pre vášho účtovníka",
+        "uses": "Váš účtovník používa:",
         "summary": "Súhrn predaja (PDF)",
         "orders": "Všetky objednávky (CSV)",
         "import": "Importný súbor pre {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Čo bolo odoslané",
       "drafts": "Ukladať ako koncepty v {program}",
       "draftsHelp": "Každý deň schváľte v {program} skôr, než bude konečný.",
-      "uses": "Váš účtovník používa",
-      "usesHelp": "Jeho súbor bude prvý v ponuke Stiahnuť.",
       "usesOther": "Iný / neviem",
       "settings": "Nastavenia pre účtovníka",
       "settingsHelp": "Nastavené za vás. Meňte len vtedy, keď vás o to požiada účtovník.",

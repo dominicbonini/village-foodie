@@ -4802,6 +4802,8 @@
     "one": {
       "chips": {
         "label": "Datoer",
+        "today": "I dag",
+        "yesterday": "I går",
         "thisWeek": "Denne uken",
         "lastWeek": "Forrige uke",
         "thisMonth": "Denne måneden",
@@ -4876,7 +4878,9 @@
       "none": {
         "title": "Ingen salg fra {from} til {to}",
         "last": "Det siste salget ditt var {date}.",
-        "show": "Vis uken fra {date}"
+        "show": "Vis uken fra {date}",
+        "today": "Ingen salg i dag ennå",
+        "yesterday": "Ingen salg i går"
       },
       "banner": {
         "failed": "{day} ble ikke sendt til {program}.",
@@ -4888,6 +4892,7 @@
       "dl": {
         "forYou": "For deg",
         "forAccountant": "For regnskapsføreren din",
+        "uses": "Regnskapsføreren din bruker:",
         "summary": "Salgsoversikt (PDF)",
         "orders": "Alle bestillinger (CSV)",
         "import": "Importfil for {program}",
@@ -4916,8 +4921,6 @@
       "whatsSent": "Hva som er sendt",
       "drafts": "Lagre som utkast i {program}",
       "draftsHelp": "Godkjenn hver dag i {program} før den blir endelig.",
-      "uses": "Regnskapsføreren din bruker",
-      "usesHelp": "Setter filen deres øverst under Last ned.",
       "usesOther": "Annet / vet ikke",
       "settings": "Innstillinger for regnskapsfører",
       "settingsHelp": "Satt opp for deg. Endre bare hvis regnskapsføreren din ber om det.",
