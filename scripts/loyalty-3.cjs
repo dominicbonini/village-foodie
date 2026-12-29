@@ -22,7 +22,11 @@ const L3 = require('./_loyalty-3-rpc.cjs')
 let pass = 0, fail = 0
 const t = (label, ok, detail) => { if (ok) { pass++; console.log('  ✓ ' + label) } else { fail++; console.log('  🔴 ' + label + (detail !== undefined ? `\n      ${typeof detail === 'string' ? detail.slice(0, 900) : JSON.stringify(detail).slice(0, 900)}` : '')) } }
 const head = s => console.log(`\n── ${s} ${'─'.repeat(Math.max(0, 100 - s.length))}`)
-const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026): AccountingSettings.tsx, AccountingDownloads.tsx and ReportsSent.tsx were removed (Reports ›
+// Sales is one report with an Accounting panel); this round's checks on them read them as they last stood (5d7a66c2) — what this round
+// built. Today's screen is checked by scripts/reports-one-1.cjs and reports-one-1-screens.cjs.
+const RO1_GONE = ['components/manage/AccountingSettings.tsx', 'components/manage/AccountingDownloads.tsx', 'components/manage/reports/ReportsSent.tsx']
+const read = f => (RO1_GONE.includes(f) && !fs.existsSync(path.join(REPO, f)) ? require('child_process').execFileSync('git', ['show', `5d7a66c2:${f}`], { cwd: REPO, encoding: 'utf8' }) : fs.readFileSync(path.join(REPO, f), 'utf8'))
 const J = JSON.stringify
 const D = 86_400_000
 const iso = ms => new Date(ms).toISOString()
@@ -488,7 +492,7 @@ const TRUCK_ROW = { id: TRUCK, name: 'Forno Test', plan: 'pro', country: 'GB', t
     const set = read('components/manage/AccountingSettings.tsx'), rep = read('components/manage/reports/ReportsSent.tsx')
     t('b · "Send now" is gone from Settings › Accounting; "See what\'s been sent ›" stays; Reports › Accounting keeps Send now', !/data-accounting-send-now|accounting_send_now|accounting\.sendNow'/.test(set) && /data-accounting-see-sent/.test(set) && /data-accounting-tab-send/.test(rep))
     const hist = read('lib/accounting/history.ts')
-    t('c · "Sending soon": complete, not sent, connected (active, on or after its start); blank with no connection', /'sending'/.test(hist) && /goesNext = !!c && c\.status === 'active' && day >= c\.start_day/.test(hist) && /sending: 'accountingTab\.status\.sending'/.test(rep) && L.translatorFor('en-GB', 'manageReports')('accountingTab.status.sending') === 'Sending soon')
+    t('c · "Sending soon": complete, not sent, connected (active, on or after its start); blank with no connection', /'sending'/.test(hist) && /goesNext = !!c && c\.status === 'active' && day >= c\.start_day/.test(hist) && /sending: 'accountingTab\.status\.sending'/.test(rep) && JSON.parse(require('child_process').execFileSync('git', ['show', '5d7a66c2:messages/en-GB.json'], { cwd: REPO, encoding: 'utf8' })).manageReports.accountingTab.status.sending === 'Sending soon') // RE-PINNED (reports-one-1): the key was removed with ReportsSent.tsx, so the English is read at 5d7a66c2
     t('a · Pay as you go keeps the prep-only Next market card in Reports › Forecasts (no change)', /forecastOff|prep-only|prepOnly/i.test(read('components/manage/reports/ReportsForecasts.tsx') + read('lib/forecast/week.ts')))
   }
 

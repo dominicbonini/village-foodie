@@ -18,5 +18,7 @@
   "loyalty": "Fidelidade",
   "devPreview": "Prévia dev",
   "devAccounting": "Conexão contábil",
-  "devXeroConnected": "Simular Xero conectado"
+  "devXeroConnected": "Simular Xero conectado",
+  "devDayFailed": "Simular dia não enviado",
+  "devXeroRevoked": "Simular Xero desconectado"
 }

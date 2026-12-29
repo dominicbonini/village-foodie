@@ -1,5 +1,10 @@
 {
   "accounts": {
     "payAtTruck": "Ter plaatse betalen"
+  },
+  "one": {
+    "paid": {
+      "card": "Kaart bij de truck"
+    }
   }
 }

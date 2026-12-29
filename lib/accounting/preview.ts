@@ -9,6 +9,10 @@
 //   • cookie `hg-accounting-preview`: `connected` = the pretend connection; `off` = the real behaviour (no keys → no section, as in
 //     production); anything else or none (incl. reports-sales-1's old `on` and the preview's own Disconnect, `disconnected`) = not connected.
 //   • The preview only stands in while NO program's keys are set; with real keys the real connection is read as usual.
+//   • reports-one-1 (29 December 2026, docs/reports-one-1-report.md): two more Dev preview switches, only while "Pretend Xero is connected"
+//     is on — cookie `hg-accounting-preview-trouble`: `failed` = "Pretend a day didn't send" (the latest finished day with sales shows
+//     "! Needs attention" and the amber banner), `revoked` = "Pretend Xero is disconnected" (the red banner). In the preview the finished
+//     days with sales read as sent as drafts (the fixture has drafts on), so the By day card's status column has something to show.
 //   • 🔴 A production build never honours the cookie: accountingPreviewOn() is false whenever NODE_ENV is not 'development', and it needs
 //     a real request (jobs and crons never see the preview). Checked by scripts/reports-sales-1.cjs (bundled with NODE_ENV=production).
 import 'server-only'
@@ -29,6 +33,15 @@ export function accountingPreviewState(req: Req): null | 'connected' | 'disconne
   return v === PREVIEW_CONNECTED ? 'connected' : 'disconnected'   // stamps-colour-1: not connected unless "Pretend Xero is connected" is on
 }
 export const accountingPreviewOn = (req: Req): boolean => accountingPreviewState(req) !== null
+
+/** reports-one-1: the cookie of the two "Pretend …" trouble switches. */
+export const ACCOUNTING_TROUBLE_COOKIE = 'hg-accounting-preview-trouble'
+/** reports-one-1: the pretend trouble — only with the pretend connection (dev server only, as above). */
+export function accountingPreviewTrouble(req: Req): null | 'failed' | 'revoked' {
+  if (accountingPreviewState(req) !== 'connected') return null
+  const v = cookieOf(req, ACCOUNTING_TROUBLE_COOKIE)
+  return v === 'failed' || v === 'revoked' ? v : null
+}
 
 /** Dev server only: the programs whose keys are missing (their Connect buttons are drawn disabled, "Needs the … app keys"). */
 export function providersNeedingKeys(req: Req): ProviderId[] {
@@ -59,8 +72,21 @@ export const PREVIEW_CONNECTION = {
 }
 /** What get_accounting_history reads as the connection while the preview is on (start_day far back: every day counts). */
 export const PREVIEW_HISTORY_CONN = { provider: 'xero' as const, org_name: 'Pizza Kitchen Ltd', status: 'active' as const, drafts: true, start_day: '2000-01-01' }
+/** reports-one-1: the history's connection with the pretend trouble ("Pretend Xero is disconnected" → revoked). */
+export const previewHistoryConn = (trouble: null | 'failed' | 'revoked') => ({ ...PREVIEW_HISTORY_CONN, status: trouble === 'revoked' ? 'revoked' as const : 'active' as const })
 
 /** Settings › Accounting's page in the preview. */
-export function previewAccountingPage(state: 'connected' | 'disconnected', planAllows: boolean, taxWord: string, needsKeys: ProviderId[]) {
-  return { available: true as const, providers: [...PROVIDERS], planAllows, taxWord, connection: state === 'connected' ? PREVIEW_CONNECTION : null, needsKeys, preview: true }
+export function previewAccountingPage(state: 'connected' | 'disconnected', planAllows: boolean, taxWord: string, needsKeys: ProviderId[], trouble: null | 'failed' | 'revoked' = null) {
+  // reports-one-1: "Last sent" this morning at 05:04 (UTC — the fixture's truck is in London), for yesterday's sales
+  const now = new Date(), y = new Date(now.getTime() - 86_400_000)
+  const sentToday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 5, 4))
+  const sentAt = sentToday <= now ? sentToday : new Date(sentToday.getTime() - 86_400_000)
+  const ymd = (sentToday <= now ? y : new Date(y.getTime() - 86_400_000)).toISOString().slice(0, 10)
+  // The day it sent is worked out from that date, so "today 05:04" never sits next to the fixture's old "Tue 1 Dec" (the preview's words are English, like its £ amount)
+  const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(`${ymd}T12:00:00Z`))
+  const at = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' }).format(sentAt)
+  const lastSent = { ...PREVIEW_CONNECTION.lastSent, at, day, reference: `HG-${ymd.replace(/-/g, '')}-SALES`, iso: sentAt.toISOString(), ymd }
+  const base = { ...PREVIEW_CONNECTION, lastSent }
+  const connection = state !== 'connected' ? null : trouble === 'revoked' ? { ...base, status: 'revoked' as const } : base
+  return { available: true as const, providers: [...PROVIDERS], planAllows, taxWord, connection, needsKeys, preview: true }
 }

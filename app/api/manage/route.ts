@@ -45,6 +45,7 @@ import { readTruckCosts, currentItemCost, setItemCost } from '@/lib/accounts/cos
 import { accountRows, type LedgerOrder, type LedgerPayment } from '@/lib/accounts/ledger'
 import { taxYearStartOf } from '@/lib/accounts/tax-year'
 import { minorDigits } from '@/lib/money-format'
+import { ACCOUNTANT_SOFTWARE, readAccountantSoftware, saveAccountantSoftware, type AccountantSoftware } from '@/lib/accounting/prefs'   // reports-one-1
 import { comparisonFlagsOf } from '@/lib/comparison-flags'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { localizePlans } from '@/lib/plan-names'   // languages-1: plan names in the locale's language
@@ -290,6 +291,8 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // reports-layout-1: Reports › Forecasts (how close the forecasts were) and Reports › Accounting (what's been sent) — read-only; refusals are
   // existing `errorsManage` codes (insufficient_permissions, feature_not_on_plan, settings_save_failed).
   'get_forecast_review', 'get_accounting_history',
+  // reports-one-1: the Accounting panel's "Your accountant uses" — refusals are existing `errorsManage` codes (settings_save_failed).
+  'set_accountant_software',
 ])
 
 // ── GET — fetch all management data ──────────────────────────
@@ -679,6 +682,8 @@ export async function POST(req: NextRequest) {
     'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',
     // reports-layout-1: Reports is an owner / manager tab — its Forecasts and Accounting reads are too.
     'get_forecast_review', 'get_accounting_history',
+    // reports-one-1: the Accounting panel's "Your accountant uses".
+    'set_accountant_software',
   ]
   if (staffBlockedActions.includes(action) && requestingUserRole === 'staff') {
     // languages-1: the plain body's sentence in the truck's language too (en-GB exactly as before; the body's shape unchanged).
@@ -720,6 +725,7 @@ export async function POST(req: NextRequest) {
     'update_loyalty_settings',
     // accounting-1: never connect, send or close days from a demo identity.
     'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file',
+    'set_accountant_software',   // reports-one-1
   ]
   if (demoBlockedActions.includes(action) && access.via === 'demo') {
     return refuse('demo_not_available', 403)   // Language Phase 1d Part 2: a code, in the truck's language
@@ -3599,8 +3605,47 @@ export async function POST(req: NextRequest) {
       misses:  waLogs.filter((w: any) => w.possible_miss).length,
     } : null
 
+    /* reports-one-1 (29 December 2026, docs/reports-one-1-report.md): Reports › Sales' two small extras, read only with a date range.
+     *   • `compare` — the period before (`compareFrom`…`compareTo`, chosen by the screen: the week before, the month before, the previous
+     *     n days): its orders and sales (each order's `total`, cancelled and rejected left out — the same figures the screen adds up for the
+     *     chosen dates), in all and by market (the event's venue), for "▲ 12% on the week before". Nothing else is read for it.
+     *   • `lastSaleDate` — when the dates have no sales: the latest event date before them with an order ("Your last sales were on …"),
+     *     null if the truck has never sold. */
+    const ymdOk = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+    let compare: { orders: number; salesMinor: number; byMarket: Record<string, { orders: number; salesMinor: number }> } | null = null
+    if (!eventId && ymdOk(body.compareFrom) && ymdOk(body.compareTo) && body.compareFrom <= body.compareTo) {
+      try {
+        const prevOrders: { total: number | string | null; event_id: string | null; currency: string | null }[] = []
+        for (let from = 0; ; from += 1000) {
+          const { data, error } = await supabase.from('orders').select('total, event_id, currency').eq('truck_id', truck.id).not('status', 'in', '(cancelled,rejected)')
+            .gte('event_date', body.compareFrom).lte('event_date', body.compareTo).order('created_at', { ascending: true }).order('order_key', { ascending: true }).range(from, from + 999)
+          if (error) throw new Error(error.message)
+          prevOrders.push(...((data ?? []) as typeof prevOrders))
+          if (!data || data.length < 1000) break
+        }
+        const { data: prevEvents } = await supabase.from('truck_events').select('id, venue_name').eq('truck_id', truck.id).gte('event_date', body.compareFrom).lte('event_date', body.compareTo)
+        const venueOf = new Map(((prevEvents ?? []) as { id: string; venue_name: string | null }[]).map(e => [e.id, (e.venue_name ?? '').trim()]))
+        const cs = await countrySettingsForTruck(truck)
+        const digits = minorDigits(cs.menuCurrency ?? cs.currency)
+        compare = { orders: 0, salesMinor: 0, byMarket: {} }
+        for (const o of prevOrders) {
+          const minor = Math.round((Number(o.total) || 0) * 10 ** digits)
+          compare.orders++; compare.salesMinor += minor
+          const m = (o.event_id ? venueOf.get(o.event_id) : '') || ''
+          const b = compare.byMarket[m] ?? (compare.byMarket[m] = { orders: 0, salesMinor: 0 })
+          b.orders++; b.salesMinor += minor
+        }
+      } catch (e) { console.error('[get_report] comparison read failed — the change line is left out:', e instanceof Error ? e.message : e); compare = null }
+    }
+
     if (!orders || orders.length === 0) {
-      return NextResponse.json({ ok: true, report: whatsappStats ? { whatsappStats } : null })
+      let lastSaleDate: string | null = null
+      if (!eventId && ymdOk(dateFrom)) {
+        const { data: last } = await supabase.from('orders').select('event_date').eq('truck_id', truck.id).not('status', 'in', '(cancelled,rejected)')
+          .lt('event_date', dateFrom).not('event_date', 'is', null).order('event_date', { ascending: false }).limit(1).maybeSingle()
+        lastSaleDate = (last as { event_date: string | null } | null)?.event_date ?? null
+      }
+      return NextResponse.json({ ok: true, report: whatsappStats ? { whatsappStats } : null, lastSaleDate, ...(compare ? { compare } : {}) })
     }
 
     // Revenue-by-category: order items jsonb carries NO category, so join the truck's menu here by item
@@ -3678,7 +3723,7 @@ export async function POST(req: NextRequest) {
         const keys = all.map(o => o.order_key)
         const payments: LedgerPayment[] = []
         for (let i = 0; i < keys.length; i += 150) {
-          const { data: pays, error: payErr } = await supabase.from('order_payments').select(`order_key, kind, channel, amount_minor, state, ${NETTING_COLUMNS}`).eq('truck_id', truck.id).in('order_key', keys.slice(i, i + 150))
+          const { data: pays, error: payErr } = await supabase.from('order_payments').select(`order_key, kind, channel, method, amount_minor, state, ${NETTING_COLUMNS}`).eq('truck_id', truck.id).in('order_key', keys.slice(i, i + 150))
           if (payErr) throw new Error(`order_payments read: ${payErr.message}`)
           payments.push(...(netted(pays ?? []) as unknown as LedgerPayment[]))   // till-pack-2: reversal pairs removed, today's columns kept
         }
@@ -3719,6 +3764,7 @@ export async function POST(req: NextRequest) {
         categoryOrder,
         ...(reportCharges ? { charges: reportCharges } : {}),
         ...(accounts ? { accounts } : {}),
+        ...(compare ? { compare } : {}),   // reports-one-1
       },
     })
   }
@@ -4394,7 +4440,8 @@ export async function POST(req: NextRequest) {
     if (format === 'offer') {
       // accounting-1 review: with a range, also whether it has sales ("No sales in these dates." instead of the buttons)
       const from = typeof body.from === 'string' ? body.from : undefined, to = typeof body.to === 'string' ? body.to : undefined
-      try { return NextResponse.json(await accountingOffer(supabase, truck as never, from, to)) } catch (e) {
+      // reports-one-1: + the truck's "Your accountant uses" (null = not chosen) — the Download menu puts their file first
+      try { return NextResponse.json({ ...(await accountingOffer(supabase, truck as never, from, to)), accountantUses: await readAccountantSoftware(supabase, truck.id) }) } catch (e) {
         console.error('[accounting] offer failed:', e instanceof Error ? e.message : e)
         return NextResponse.json({ ok: false, reason: 'failed' }, { status: 500 })
       }
@@ -4418,7 +4465,8 @@ export async function POST(req: NextRequest) {
       if (pstate) {
         const { loadChargeRules } = await import('@/lib/order-charge-rules')
         const taxWord = (await loadChargeRules(truck as never)).taxLabel || 'VAT'
-        return NextResponse.json(pv.previewAccountingPage(pstate, planAllows, taxWord, pv.providersNeedingKeys(req)))
+        return NextResponse.json({ ...pv.previewAccountingPage(pstate, planAllows, taxWord, pv.providersNeedingKeys(req), pv.accountingPreviewTrouble(req)),
+          accountantUses: await readAccountantSoftware(supabase, truck.id) })
       }
       const page = await accountingPage(supabase, truck as never, planAllows)
       // reports-layout-1: "{day} is waiting for {event} to be closed." — the oldest day an event left open holds back (connected trucks).
@@ -4426,11 +4474,21 @@ export async function POST(req: NextRequest) {
         const { waitingDay } = await import('@/lib/accounting/history')
         const { truckBooks } = await import('@/lib/accounting/export')
         const b = await truckBooks(truck as never)
-        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone), needsKeys: pv.providersNeedingKeys(req) })
+        return NextResponse.json({ ...page, waiting: await waitingDay(supabase, truck as never, b.locale, b.timeZone), needsKeys: pv.providersNeedingKeys(req), accountantUses: await readAccountantSoftware(supabase, truck.id) })
       }
-      return NextResponse.json(page.available ? { ...page, needsKeys: pv.providersNeedingKeys(req) } : page)
+      return NextResponse.json(page.available ? { ...page, needsKeys: pv.providersNeedingKeys(req), accountantUses: await readAccountantSoftware(supabase, truck.id) } : page)
     } catch (e) {
       console.error('[accounting] settings read failed:', e instanceof Error ? e.message : e)
+      return refuse('settings_save_failed', 500)
+    }
+  }
+  // reports-one-1: "Your accountant uses" (Reports › Sales › Accounting panel) — xero | quickbooks | sage | freeagent | other, or null to clear.
+  // Every plan (it only orders the Download menu); owner and manager. Saved for real even in the dev preview (it is only this truck's choice).
+  if (action === 'set_accountant_software') {
+    const v = body.software === null ? null : String(body.software ?? '')
+    if (v !== null && !(ACCOUNTANT_SOFTWARE as readonly string[]).includes(v)) return refuse('settings_save_failed', 400)
+    try { await saveAccountantSoftware(supabase, truck.id, v as AccountantSoftware | null); return NextResponse.json({ ok: true, accountantUses: v }) } catch (e) {
+      console.error('[accounting] accountant software save failed:', e instanceof Error ? e.message : e)
       return refuse('settings_save_failed', 500)
     }
   }
@@ -4484,9 +4542,10 @@ export async function POST(req: NextRequest) {
   if (action === 'get_accounting_history') {
     const { accountingHistory } = await import('@/lib/accounting/history')
     try {
-      const { accountingPreviewState, PREVIEW_HISTORY_CONN } = await import('@/lib/accounting/preview')   // reports-sales-1: dev preview
+      const { accountingPreviewState, accountingPreviewTrouble, previewHistoryConn } = await import('@/lib/accounting/preview')   // reports-sales-1: dev preview
+      const trouble = accountingPreviewTrouble(req)   // reports-one-1: "Pretend a day didn't send" / "Pretend Xero is disconnected"
       const r = await accountingHistory(supabase, truck as never, truckCan(truck, await getPlanCatalog(), 'accounting_connection' as Feature), body.from, body.to,
-        undefined, (s => s ? { conn: s === 'connected' ? PREVIEW_HISTORY_CONN : null } : undefined)(accountingPreviewState(req)))
+        undefined, (s => s ? { conn: s === 'connected' ? previewHistoryConn(trouble) : null, trouble } : undefined)(accountingPreviewState(req)))
       return NextResponse.json(r, { status: r.ok ? 200 : 400 })
     } catch (e) {
       console.error('[accounting] history failed:', e instanceof Error ? e.message : e)

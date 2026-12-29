@@ -18,5 +18,7 @@
   "loyalty": "Лоялти",
   "devPreview": "Хөгжүүлэгчийн урьдчилсан харагдац",
   "devAccounting": "Нягтлан бодох холболт",
-  "devXeroConnected": "Xero холбогдсон мэт харуулах"
+  "devXeroConnected": "Xero холбогдсон мэт харуулах",
+  "devDayFailed": "Нэг өдөр илгээгдээгүй мэт харуулах",
+  "devXeroRevoked": "Xero салсан мэт харуулах"
 }

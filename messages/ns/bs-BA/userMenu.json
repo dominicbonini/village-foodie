@@ -18,5 +18,7 @@
   "loyalty": "Program vjernosti",
   "devPreview": "Pregled za razvoj",
   "devAccounting": "Veza s računovodstvom",
-  "devXeroConnected": "Glumi da je Xero povezan"
+  "devXeroConnected": "Glumi da je Xero povezan",
+  "devDayFailed": "Glumi da dan nije poslan",
+  "devXeroRevoked": "Glumi da Xero nije povezan"
 }

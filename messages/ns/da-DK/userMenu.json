@@ -18,5 +18,7 @@
   "loyalty": "Loyalitet",
   "devPreview": "Dev-forhåndsvisning",
   "devAccounting": "Regnskabsforbindelse",
-  "devXeroConnected": "Lad som om Xero er forbundet"
+  "devXeroConnected": "Lad som om Xero er forbundet",
+  "devDayFailed": "Lad som om en dag ikke blev sendt",
+  "devXeroRevoked": "Lad som om Xero er afbrudt"
 }

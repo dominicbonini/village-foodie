@@ -18,5 +18,7 @@
   "loyalty": "Program zvestobe",
   "devPreview": "Predogled za razvoj",
   "devAccounting": "Povezava z računovodstvom",
-  "devXeroConnected": "Pretvarjaj se, da je Xero povezan"
+  "devXeroConnected": "Pretvarjaj se, da je Xero povezan",
+  "devDayFailed": "Pretvarjaj se, da dan ni bil poslan",
+  "devXeroRevoked": "Pretvarjaj se, da Xero ni povezan"
 }

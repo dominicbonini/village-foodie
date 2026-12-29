@@ -18,5 +18,7 @@
   "loyalty": "লয়্যালটি",
   "devPreview": "ডেভ প্রিভিউ",
   "devAccounting": "অ্যাকাউন্টিং সংযোগ",
-  "devXeroConnected": "Xero সংযুক্ত আছে ধরে নিন"
+  "devXeroConnected": "Xero সংযুক্ত আছে ধরে নিন",
+  "devDayFailed": "একটি দিন পাঠানো যায়নি ধরে নিন",
+  "devXeroRevoked": "Xero ডিসকানেক্টেড ধরে নিন"
 }

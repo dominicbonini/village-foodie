@@ -18,5 +18,7 @@
   "loyalty": "Mpango wa uaminifu",
   "devPreview": "Onyesho la dev",
   "devAccounting": "Muunganisho wa uhasibu",
-  "devXeroConnected": "Jifanye Xero imeunganishwa"
+  "devXeroConnected": "Jifanye Xero imeunganishwa",
+  "devDayFailed": "Jifanye siku moja haikutumwa",
+  "devXeroRevoked": "Jifanye Xero imekatika"
 }

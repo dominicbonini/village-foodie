@@ -18,5 +18,7 @@
   "loyalty": "लोयल्टी",
   "devPreview": "डेभ पूर्वावलोकन",
   "devAccounting": "लेखा जडान",
-  "devXeroConnected": "Xero जोडिएको जस्तो देखाउनुहोस्"
+  "devXeroConnected": "Xero जोडिएको जस्तो देखाउनुहोस्",
+  "devDayFailed": "कुनै दिन नपठाइएको जस्तो देखाउनुहोस्",
+  "devXeroRevoked": "Xero विच्छेद भएको जस्तो देखाउनुहोस्"
 }

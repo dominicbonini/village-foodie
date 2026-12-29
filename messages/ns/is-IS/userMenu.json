@@ -18,5 +18,7 @@
   "loyalty": "Vildarkerfi",
   "devPreview": "Forskoðun fyrir þróun",
   "devAccounting": "Bókhaldstenging",
-  "devXeroConnected": "Láta sem Xero sé tengt"
+  "devXeroConnected": "Láta sem Xero sé tengt",
+  "devDayFailed": "Láta sem dagur hafi ekki verið sendur",
+  "devXeroRevoked": "Láta sem Xero sé aftengt"
 }

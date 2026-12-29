@@ -601,7 +601,6 @@
       "noMenu": "Primero agrega platillos a tu menú."
     },
     "accounting": {
-      "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",
       "createFailed": "No se pudieron crear las cuentas. Inténtalo de nuevo.",
       "failure": "No se pudieron enviar las ventas del {day}. Lo seguiremos intentando.",
       "stale": "No pudimos conectar con {program} en este momento, así que estas listas podrían no estar actualizadas.",
@@ -617,23 +616,8 @@
     }
   },
   "manageReports": {
-    "revenue": {
-      "deals": "Ingresos por combos"
-    },
-    "dealsCard": {
-      "title": "Combos"
-    },
     "csv": {
       "deals": "Combos"
-    },
-    "accounts": {
-      "title": "Para tu contador",
-      "profit": "Ganancia",
-      "cost": "Costo de los platillos vendidos",
-      "coverage": "{total, plural, one {Costo indicado en {withCost} de # platillo vendido} many {Costo indicado en {withCost} de # platillos vendidos} other {Costo indicado en {withCost} de # platillos vendidos}}",
-      "partial": "Los platillos sin costo no se incluyen en el costo, así que esta ganancia es mayor de lo que es en realidad. Agrega un costo a cada platillo en la pestaña Menú.",
-      "noCosts": "Todavía ningún platillo tiene costo. Agrega un costo a tus platillos en la pestaña Menú para ver tu ganancia.",
-      "eventNoProfit": "Un guion significa que no todos los platillos vendidos ahí tienen costo."
     },
     "accountsCsv": {
       "header": {
@@ -644,11 +628,6 @@
         "receiptNo": "Núm. de recibo"
       },
       "noRate": "sin tasa"
-    },
-    "daily": {
-      "title": "Totales diarios por tasa de IVA",
-      "help": "Una fila por día y tasa de IVA, para tu plataforma de e-reporting.",
-      "button": "Totales diarios por tasa de IVA (CSV)"
     },
     "dailyCsv": {
       "header": {
@@ -679,8 +658,35 @@
       "weekTitle": "Próximos 7 días — para comprar insumos",
       "colDish": "Platillo"
     },
-    "sales": {
-      "downloadHelp": "Los archivos de Xero, QuickBooks y Sage se importan directamente en ese programa. Las hojas de cálculo se abren en Excel o Numbers. FreeAgent: dale el resumen diario a tu contador."
+    "one": {
+      "tile": {
+        "profit": "Ganancia de productos",
+        "average": "Pedido promedio"
+      },
+      "profitHelp": "Ventas menos el costo de los productos. Sin combustible, ubicaciones ni sueldos.",
+      "profitAdd": "Agrega el costo de los productos para ver la ganancia ›",
+      "profitPartial": "Solo se cuentan los productos con costo.",
+      "byDay": {
+        "profit": "Ganancia de productos"
+      },
+      "paid": {
+        "title": "Cómo pagaron los clientes"
+      },
+      "back": "‹ Volver al reporte",
+      "banner": {
+        "failed": "Las ventas del {day} no se enviaron a {program}."
+      },
+      "dl": {
+        "forAccountant": "Para tu contador",
+        "accountant": "Reporte para el contador (CSV)"
+      }
+    },
+    "panel": {
+      "notSent": "Todavía no se envía nada · Próximo: {next}",
+      "whatsSent": "Lo que se envió",
+      "uses": "Tu contador usa",
+      "settings": "Configuración para el contador",
+      "settingsHelp": "Ya configurados para ti. Cámbialos solo si tu contador te lo pide."
     }
   },
   "socialPosts": {

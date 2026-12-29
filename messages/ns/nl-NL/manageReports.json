@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Periode",
-    "event": "📍 Evenement",
-    "filterBy": "Filteren op",
     "range": "<from></from><sep>t/m</sep><until></until>",
-    "selectEvent": "Kies een evenement…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Evenement",
-    "viewReport": "Rapport bekijken",
     "loading": "Laden…",
     "orders": "📋 Bestellingen",
     "items": "📦 Producten",
     "exportCsv": "⬇ CSV exporteren"
   },
-  "empty": {
-    "noOrders": "Geen bestellingen gevonden in deze periode.",
-    "selectEvent": "Kies hierboven een evenement om het rapport te bekijken."
-  },
-  "revenue": {
-    "title": "Omzet uitgesplitst",
-    "deals": "Omzet combideals",
-    "modifiers": "Toeslagen voor extra’s",
-    "foodSales": "Verkoop eten",
-    "total": "Totaal",
-    "other": "Overig",
-    "tax": "Btw",
-    "tips": "Fooien",
-    "serviceFees": "Servicekosten",
-    "cardFees": "Kaartkosten"
-  },
-  "dealsCard": {
-    "title": "Combideals"
-  },
-  "custom": {
-    "title": "Aanpassingen",
-    "paidModifiers": "Betaalde extra’s",
-    "customerNotes": "Opmerkingen van klanten",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Product",
-    "modifier": "Extra",
     "qty": "Aantal",
     "total": "Totaal",
     "date": "Datum",
@@ -82,37 +49,11 @@
     "customerOnline": "Klant online",
     "placedByTruck": "Ingevoerd door foodtruck"
   },
-  "presets": {
-    "label": "Periode",
-    "custom": "Eigen datums",
-    "thisMonth": "Deze maand",
-    "lastMonth": "Vorige maand",
-    "lastQuarter": "Vorig kwartaal",
-    "lastTaxYear": "Vorig belastingjaar"
-  },
   "accounts": {
-    "title": "Voor je boekhouder",
-    "help": "Verkopen tellen op de dag van het evenement. Bruto is wat klanten hebben betaald. Netto is wat er overblijft na terugbetalingen en btw.",
-    "gross": "Bruto-omzet",
-    "refunds": "Terugbetalingen",
-    "net": "Netto-omzet",
-    "taxEstimated": "geschat op basis van je btw-tarief",
-    "taxNone": "Er is geen btw-tarief ingesteld voor je foodtruck, dus hier wordt geen btw berekend.",
-    "byChannel": "Bruto-omzet per kanaal",
-    "byPayment": "Bruto-omzet per betaalwijze",
     "online": "Online",
     "walkUp": "Aan de truck",
     "cardOnline": "Kaart online",
-    "payAtTruck": "Betaal bij de truck",
-    "cost": "Kosten van verkochte gerechten",
-    "profit": "Winst",
-    "coverage": "{total, plural, one {Kostprijs ingevuld voor {withCost} van # verkocht gerecht} other {Kostprijs ingevuld voor {withCost} van # verkochte gerechten}}",
-    "partial": "Gerechten zonder kostprijs tellen niet mee in de kosten, dus deze winst is hoger dan hij echt is. Vul op het tabblad Menu een kostprijs in voor elk gerecht.",
-    "noCosts": "Nog geen enkel gerecht heeft een kostprijs. Vul op het tabblad Menu een kostprijs in voor je gerechten om je winst te zien.",
-    "byEvent": "Per evenement",
-    "event": "Evenement",
-    "sales": "Netto-omzet",
-    "eventNoProfit": "Een streepje betekent dat niet elk gerecht dat daar is verkocht een kostprijs heeft."
+    "payAtTruck": "Betaal bij de truck"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "geen tarief"
   },
   "daily": {
-    "title": "Dagtotalen per btw-tarief",
-    "help": "Eén regel per dag en btw-tarief, voor je e-reportingplatform.",
-    "period": "Periode",
-    "custom": "Eigen datums",
-    "from": "Van",
-    "to": "Tot",
-    "button": "Dagtotalen per btw-tarief (CSV)",
     "badRange": "Kies een begindatum op of vóór de einddatum.",
     "failed": "Bestand maken mislukt — probeer het opnieuw."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} bestelling zonder btw-tarief is niet meegenomen.} other {{count} bestellingen zonder btw-tarief zijn niet meegenomen.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks kan geen facturen importeren als er omzetbelasting is ingesteld. Gebruik het dagoverzicht, of koppel QuickBooks in Instellingen.",
     "help": {
       "xero": "Ga in Xero naar Sales › Invoices › Import. Creditnota’s staan in hetzelfde bestand.",
       "quickbooks": "Ga in QuickBooks naar Nieuw › Gegevens importeren › Facturen. Het bestand bevat alleen dagfacturen: voer terugbetalingen en wijzigingen met de hand in aan de hand van het dagoverzicht.",
       "sage": "Maak in Sage eerst een klant aan met de naam ‘HatchGrab daily sales’ en de referentie HATCHGRAB. Importeer het bestand daarna via Verkoop › Snelle invoer."
     },
     "downloaded": "{n, plural, one {# dag gedownload} other {# dagen gedownload}}",
-    "noSales": "Geen verkopen in deze periode.",
     "err": {
       "noDays": "Nog geen afgeronde verkoopdagen in deze periode.",
       "tooLong": "Kies maximaal een jaar tegelijk.",
@@ -290,40 +219,141 @@
     "accNote": "Markten die eerder sloten of de bestellingen stopten, worden automatisch weggelaten. Alleen gebaseerd op bestellingen in HatchGrab."
   },
   "accountingTab": {
-    "settings": "Instellingen ›",
     "notConnected": "Koppel Xero of QuickBooks om je verkoop automatisch te versturen.",
-    "summariesTitle": "Dagoverzichten",
-    "colDay": "Dag",
-    "colMarkets": "Markten",
-    "colTotal": "Totaal",
-    "colStatus": "Status",
-    "colReference": "Referentie",
-    "refund": "+ terugbetaling −{amount}",
-    "details": "Details",
-    "download": "⬇ Downloaden",
     "status": {
-      "sent": "Verstuurd",
-      "draft": "Als concept verstuurd",
       "failed": "Versturen mislukt — wordt opnieuw geprobeerd",
       "paused": "Gepauzeerd — kies opnieuw een rekening",
-      "nothing": "Niets te versturen",
-      "notTrading": "Geen verkoopdag",
-      "waiting": "Wacht — sluit {event} om deze dag af te ronden",
-      "sending": "Wordt binnenkort verstuurd"
+      "waiting": "Wacht — sluit {event} om deze dag af te ronden"
     }
   },
   "sales": {
-    "followsDates": "Alles hieronder volgt deze datums",
-    "average": "Gemiddelde bestelling",
-    "whatSold": "Wat er verkocht is",
-    "allItems": "Alle artikelen ›",
-    "money": "Geld",
-    "dlOrders": "⬇ Bestellingen (spreadsheet)",
-    "dlEvents": "⬇ Evenementen (spreadsheet)",
-    "dlDaily": "⬇ Dagoverzicht",
-    "downloadHelp": "Bestanden voor Xero, QuickBooks en Sage importeer je direct in dat programma. De spreadsheets openen in Excel of Numbers. FreeAgent: geef je boekhouder het dagoverzicht.",
-    "sentTo": "Verzonden naar {program}",
-    "draftsOn": "concepten aan",
-    "clamped": "De laatste {n} dagen van deze datums worden getoond."
+    "whatSold": "Wat er verkocht is"
+  },
+  "one": {
+    "chips": {
+      "label": "Datums",
+      "thisWeek": "Deze week",
+      "lastWeek": "Vorige week",
+      "thisMonth": "Deze maand",
+      "lastMonth": "Vorige maand",
+      "choose": "Datums kiezen"
+    },
+    "allMarkets": "Alle markten",
+    "marketLabel": "Markt",
+    "noMarket": "Geen markt",
+    "download": "Downloaden",
+    "change": {
+      "week": "{pct} t.o.v. de week ervoor",
+      "month": "{pct} t.o.v. de maand ervoor",
+      "days": "{pct} t.o.v. de {n} dagen ervoor"
+    },
+    "tile": {
+      "sales": "Verkoop",
+      "profit": "Winst op producten",
+      "orders": "Bestellingen",
+      "average": "Gemiddelde bestelling"
+    },
+    "profitPct": "{pct} van de verkoop",
+    "profitHelp": "Verkoop min productkosten. Geen brandstof, standplaatsen of lonen.",
+    "profitAdd": "Voeg productkosten toe om je winst te zien ›",
+    "profitPartial": "Alleen producten met kosten tellen mee.",
+    "also": "Ook: {list}",
+    "tips": "{amount} fooi",
+    "refunded": "{amount} terugbetaald",
+    "byDay": {
+      "title": "Per dag",
+      "day": "Dag",
+      "market": "Markt",
+      "orders": "Bestellingen",
+      "sales": "Verkoop",
+      "profit": "Winst op producten",
+      "trading": "{n, plural, one {# verkoopdag} other {# verkoopdagen}}",
+      "closed": "{n, plural, one {# dag dicht} other {# dagen dicht}}",
+      "tapHint": "tik op een dag voor details",
+      "ordersN": "{n, plural, one {# bestelling} other {# bestellingen}}",
+      "marketsN": "{n, plural, one {# markt} other {# markten}}"
+    },
+    "status": {
+      "in": "✓ In {program}",
+      "draft": "Concept in {program}",
+      "tomorrow": "Gaat morgen",
+      "attention": "! Actie nodig"
+    },
+    "corner": {
+      "connected": "✓ {program} elke ochtend",
+      "accounting": "Boekhouding ›",
+      "connectLine": "Stuur je verkoop automatisch naar Xero of QuickBooks",
+      "connect": "Koppelen ›"
+    },
+    "day": {
+      "markets": "Markten",
+      "sent": "Verstuurd naar {program}",
+      "orders": "Bestellingen"
+    },
+    "sold": {
+      "all": "Alle {n} producten ›"
+    },
+    "paid": {
+      "title": "Hoe klanten betaalden",
+      "online": "Kaart online",
+      "card": "Pin bij de truck",
+      "cash": "Contant",
+      "unmarked": "Niet geregistreerd"
+    },
+    "seeAll": "Alle {n} bestellingen bekijken ›",
+    "back": "‹ Terug naar het rapport",
+    "accountingLinkOn": "✓ Boekhouding ›",
+    "none": {
+      "title": "Geen verkoop van {from} t/m {to}",
+      "last": "Je laatste verkoop was op {date}.",
+      "show": "Toon de week van {date}"
+    },
+    "banner": {
+      "failed": "De verkoop van {day} is niet naar {program} verstuurd.",
+      "tryAgain": "Opnieuw proberen",
+      "seeWhy": "Bekijk waarom",
+      "revoked": "{program} is ontkoppeld. Verkoop wordt niet verstuurd.",
+      "reconnect": "Opnieuw koppelen"
+    },
+    "dl": {
+      "forYou": "Voor jou",
+      "forAccountant": "Voor je boekhouder",
+      "summary": "Verkoopoverzicht (PDF)",
+      "orders": "Alle bestellingen (CSV)",
+      "import": "{program}-importbestand",
+      "accountant": "Rapport voor de boekhouder (CSV)",
+      "daily": "Dagtotalen {tax} (CSV)",
+      "yours": "· jouw software",
+      "footer": "Alle bestanden gebruiken de datums en markt hierboven.",
+      "wholeMonth": "· {period}, hele maand",
+      "wholeMonths": "· {period}, hele maanden",
+      "wholePeriod": "· {period}, hele periode",
+      "allMarkets": "· alle markten",
+      "upsell": "Stuur je verkoop automatisch naar Xero of QuickBooks",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Verkoopoverzicht",
+      "footer": "Gemaakt met HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Sluiten",
+    "at": "{day} om {time}",
+    "each": "Elke ochtend gaat de verkoop van gisteren naar {program}. Je hoeft bij de truck niets te doen.",
+    "lastSent": "Laatst verstuurd: {when} ({day}) · Volgende: {next}",
+    "notSent": "Nog niets verstuurd · Volgende: {next}",
+    "whatsSent": "Wat er verstuurd is",
+    "drafts": "Opslaan als concept in {program}",
+    "draftsHelp": "Keur elke dag goed in {program} voordat hij definitief is.",
+    "uses": "Je boekhouder gebruikt",
+    "usesHelp": "Zet hun bestand bovenaan bij Downloaden.",
+    "usesOther": "Anders / weet niet",
+    "settings": "Instellingen voor de boekhouder",
+    "settingsHelp": "Al voor je ingesteld. Wijzig deze alleen als je boekhouder erom vraagt.",
+    "where": "Waar verkoop en betalingen heen gaan",
+    "missing": "Deze rekening ontbreekt. Kies er een of maak de ontbrekende rekeningen aan.",
+    "setUp": "Ontbrekende rekeningen aanmaken",
+    "stripe": "Gebruik je ook de eigen {program}-koppeling van Stripe? Koppel Stripe-uitbetalingen aan ‘Tussenrekening Stripe’, niet aan Verkoop, zodat je omzet niet dubbel geteld wordt."
   }
 }

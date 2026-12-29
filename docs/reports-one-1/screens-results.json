@@ -1,0 +1,422 @@
+{
+  "pass": 104,
+  "fail": 0,
+  "results": [
+    {
+      "name": "laptop the report (last week, connected): nothing sticks out, no sideways scroll",
+      "ok": true
+    },
+    {
+      "name": "laptop chips: This week · Last week · This month · Last month · Choose dates; Last week remembered and chosen",
+      "ok": true
+    },
+    {
+      "name": "laptop the dates in words: \"Mon 21 Dec – Sun 27 Dec …\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"All markets ▾\" and one Download",
+      "ok": true
+    },
+    {
+      "name": "laptop no \"View report\", \"FILTER BY\", \"Everything below follows these dates\"",
+      "ok": true
+    },
+    {
+      "name": "laptop four tiles: Sales · Profit on items · Orders · Average order",
+      "ok": true
+    },
+    {
+      "name": "laptop Sales and Orders show the change on the week before",
+      "ok": true
+    },
+    {
+      "name": "laptop Profit: \"% of sales\" and \"Sales minus item costs. Not fuel, pitches or wages.\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"Also: £… tips · £… refunded\"",
+      "ok": true
+    },
+    {
+      "name": "laptop By day: four trading days, \"4 trading days · 3 days closed\"",
+      "ok": true
+    },
+    {
+      "name": "laptop the status: \"Draft in Xero\" (the pretend org saves drafts)",
+      "ok": true
+    },
+    {
+      "name": "laptop the card corner: \"✓ Xero each morning · Accounting ›\"",
+      "ok": true
+    },
+    {
+      "name": "laptop How customers paid: Card online · Card at the truck · Cash · Not recorded",
+      "ok": true
+    },
+    {
+      "name": "laptop Cash in bold",
+      "ok": true
+    },
+    {
+      "name": "laptop What sold: the top 6, then \"All 8 items ›\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"See all … orders ›\"",
+      "ok": true
+    },
+    {
+      "name": "laptop What sold and How customers paid side by side",
+      "ok": true
+    },
+    {
+      "name": "laptop get_report asks for the week before too (compareFrom … compareTo)",
+      "ok": true
+    },
+    {
+      "name": "laptop tapping a day: each market, how customers paid, the sent reference, its orders",
+      "ok": true
+    },
+    {
+      "name": "laptop Download: FOR YOU (Sales summary, All orders) · FOR YOUR ACCOUNTANT (Xero, QuickBooks, Sage, Accountant report, Daily VAT totals)",
+      "ok": true
+    },
+    {
+      "name": "laptop …the words, and the footer \"All files use the dates and market above.\"",
+      "ok": true
+    },
+    {
+      "name": "laptop Daily VAT totals: last week covers the whole month (\"· … whole month\" / \"whole months\")",
+      "ok": true
+    },
+    {
+      "name": "laptop Xero import file: get_accounting_file { format, from, to } with the report's dates; saved byte-for-byte",
+      "ok": true
+    },
+    {
+      "name": "laptop Sales summary: one printable page (the figures, By day, What sold, How customers paid)",
+      "ok": true
+    },
+    {
+      "name": "laptop \"See all orders ›\" opens the existing orders list (with Export CSV); \"‹ Back to the report\"",
+      "ok": true
+    },
+    {
+      "name": "laptop no page errors",
+      "ok": true
+    },
+    {
+      "name": "laptop connected: \"✓ Connected to Xero · Pizza Kitchen Ltd\", \"Each morning…\", \"Last sent: today 05:04 (…) · Next: tomorrow 05:00\"",
+      "ok": true
+    },
+    {
+      "name": "laptop Send now · What's been sent · Disconnect",
+      "ok": true
+    },
+    {
+      "name": "laptop \"Save as drafts in Xero\" — \"Approve each day in Xero before it's final.\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"Your accountant uses\": Xero · QuickBooks · Sage · FreeAgent · Other / not sure — \"Puts their file first in Download.\"",
+      "ok": true
+    },
+    {
+      "name": "laptop Accountant settings collapsed — \"Set up for you. Only change these if your accountant asks.\"",
+      "ok": true
+    },
+    {
+      "name": "laptop Accountant settings open: where sales and payments go (7 rows), VAT rates + help, the Stripe note",
+      "ok": true
+    },
+    {
+      "name": "laptop no \"Create these for me\" button",
+      "ok": true
+    },
+    {
+      "name": "laptop choosing Sage saves it (set_accountant_software { software: \"sage\" })",
+      "ok": true
+    },
+    {
+      "name": "laptop Download: Sage first among the accountant's files, \"· your software\"",
+      "ok": true
+    },
+    {
+      "name": "laptop not connected (Pro): \"Send sales to Xero or QuickBooks automatically · Connect ›\", no status column",
+      "ok": true
+    },
+    {
+      "name": "laptop …no status column, no banner",
+      "ok": true
+    },
+    {
+      "name": "laptop panel, not connected: the Connect buttons (on this dev server without keys: \"Needs the … app keys\")",
+      "ok": true
+    },
+    {
+      "name": "laptop amber: \"Sun 27 Dec didn't send to Xero.\" + Try again + See why",
+      "ok": true
+    },
+    {
+      "name": "laptop …that day \"! Needs attention\"; the others still \"Draft in Xero\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"See why\" opens the panel",
+      "ok": true
+    },
+    {
+      "name": "laptop red: \"Xero is disconnected. Sales aren't being sent.\" + Reconnect",
+      "ok": true
+    },
+    {
+      "name": "laptop …only one banner; \"Sends tomorrow\" never shown for a disconnected day",
+      "ok": true
+    },
+    {
+      "name": "laptop \"No sales from … to …\" + \"Your last sales were on Sun 27 Dec.\" + \"Show the week of …\"",
+      "ok": true
+    },
+    {
+      "name": "laptop \"no sales\" only once; Download greyed out; no tiles",
+      "ok": true
+    },
+    {
+      "name": "laptop \"Show the week of …\" shows that week",
+      "ok": true
+    },
+    {
+      "name": "laptop never any sales: no \"last sales\" line, no button",
+      "ok": true
+    },
+    {
+      "name": "laptop another plan (Pay as you go): no corner, no status column, no banner",
+      "ok": true
+    },
+    {
+      "name": "laptop …Download keeps every file and one quiet row \"Send to Xero or QuickBooks automatically · Pro\"",
+      "ok": true
+    },
+    {
+      "name": "laptop ?tab=settings&section=accounting → Reports › Sales with the Accounting panel open",
+      "ok": true
+    },
+    {
+      "name": "laptop ?tab=reports&panel=accounting → Reports › Sales with the Accounting panel open",
+      "ok": true
+    },
+    {
+      "name": "laptop Settings: no Accounting section any more",
+      "ok": true
+    },
+    {
+      "name": "phone the report (last week, connected): nothing sticks out, no sideways scroll",
+      "ok": true
+    },
+    {
+      "name": "phone chips: This week · Last week · This month · Last month · Choose dates; Last week remembered and chosen",
+      "ok": true
+    },
+    {
+      "name": "phone the dates in words: \"Mon 21 Dec – Sun 27 Dec …\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"All markets ▾\" and one Download",
+      "ok": true
+    },
+    {
+      "name": "phone no \"View report\", \"FILTER BY\", \"Everything below follows these dates\"",
+      "ok": true
+    },
+    {
+      "name": "phone four tiles: Sales · Profit on items · Orders · Average order",
+      "ok": true
+    },
+    {
+      "name": "phone Sales and Orders show the change on the week before",
+      "ok": true
+    },
+    {
+      "name": "phone Profit: \"% of sales\" and \"Sales minus item costs. Not fuel, pitches or wages.\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"Also: £… tips · £… refunded\"",
+      "ok": true
+    },
+    {
+      "name": "phone By day: four trading days, \"4 trading days · 3 days closed\"",
+      "ok": true
+    },
+    {
+      "name": "phone the status: \"Draft in Xero\" (the pretend org saves drafts)",
+      "ok": true
+    },
+    {
+      "name": "phone the card corner: \"✓ Xero each morning · Accounting ›\"",
+      "ok": true
+    },
+    {
+      "name": "phone How customers paid: Card online · Card at the truck · Cash · Not recorded",
+      "ok": true
+    },
+    {
+      "name": "phone Cash in bold",
+      "ok": true
+    },
+    {
+      "name": "phone What sold: the top 4, then \"All 8 items ›\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"See all … orders ›\"",
+      "ok": true
+    },
+    {
+      "name": "phone phone order: tiles → How customers paid → By day → What sold → See all orders",
+      "ok": true
+    },
+    {
+      "name": "phone get_report asks for the week before too (compareFrom … compareTo)",
+      "ok": true
+    },
+    {
+      "name": "phone tapping a day: each market, how customers paid, the sent reference, its orders",
+      "ok": true
+    },
+    {
+      "name": "phone Download: FOR YOU (Sales summary, All orders) · FOR YOUR ACCOUNTANT (Xero, QuickBooks, Sage, Accountant report, Daily VAT totals)",
+      "ok": true
+    },
+    {
+      "name": "phone …the words, and the footer \"All files use the dates and market above.\"",
+      "ok": true
+    },
+    {
+      "name": "phone Daily VAT totals: last week covers the whole month (\"· … whole month\" / \"whole months\")",
+      "ok": true
+    },
+    {
+      "name": "phone Xero import file: get_accounting_file { format, from, to } with the report's dates; saved byte-for-byte",
+      "ok": true
+    },
+    {
+      "name": "phone Sales summary: one printable page (the figures, By day, What sold, How customers paid)",
+      "ok": true
+    },
+    {
+      "name": "phone \"See all orders ›\" opens the existing orders list (with Export CSV); \"‹ Back to the report\"",
+      "ok": true
+    },
+    {
+      "name": "phone no page errors",
+      "ok": true
+    },
+    {
+      "name": "phone connected: \"✓ Connected to Xero · Pizza Kitchen Ltd\", \"Each morning…\", \"Last sent: today 05:04 (…) · Next: tomorrow 05:00\"",
+      "ok": true
+    },
+    {
+      "name": "phone Send now · What's been sent · Disconnect",
+      "ok": true
+    },
+    {
+      "name": "phone \"Save as drafts in Xero\" — \"Approve each day in Xero before it's final.\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"Your accountant uses\": Xero · QuickBooks · Sage · FreeAgent · Other / not sure — \"Puts their file first in Download.\"",
+      "ok": true
+    },
+    {
+      "name": "phone Accountant settings collapsed — \"Set up for you. Only change these if your accountant asks.\"",
+      "ok": true
+    },
+    {
+      "name": "phone Accountant settings open: where sales and payments go (7 rows), VAT rates + help, the Stripe note",
+      "ok": true
+    },
+    {
+      "name": "phone no \"Create these for me\" button",
+      "ok": true
+    },
+    {
+      "name": "phone choosing Sage saves it (set_accountant_software { software: \"sage\" })",
+      "ok": true
+    },
+    {
+      "name": "phone Download: Sage first among the accountant's files, \"· your software\"",
+      "ok": true
+    },
+    {
+      "name": "phone not connected (Pro): \"Send sales to Xero or QuickBooks automatically · Connect ›\", no status column",
+      "ok": true
+    },
+    {
+      "name": "phone …no status column, no banner",
+      "ok": true
+    },
+    {
+      "name": "phone panel, not connected: the Connect buttons (on this dev server without keys: \"Needs the … app keys\")",
+      "ok": true
+    },
+    {
+      "name": "phone amber: \"Sun 27 Dec didn't send to Xero.\" + Try again + See why",
+      "ok": true
+    },
+    {
+      "name": "phone …that day \"! Needs attention\"; the others still \"Draft in Xero\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"See why\" opens the panel",
+      "ok": true
+    },
+    {
+      "name": "phone red: \"Xero is disconnected. Sales aren't being sent.\" + Reconnect",
+      "ok": true
+    },
+    {
+      "name": "phone …only one banner; \"Sends tomorrow\" never shown for a disconnected day",
+      "ok": true
+    },
+    {
+      "name": "phone \"No sales from … to …\" + \"Your last sales were on Sun 27 Dec.\" + \"Show the week of …\"",
+      "ok": true
+    },
+    {
+      "name": "phone \"no sales\" only once; Download greyed out; no tiles",
+      "ok": true
+    },
+    {
+      "name": "phone \"Show the week of …\" shows that week",
+      "ok": true
+    },
+    {
+      "name": "phone never any sales: no \"last sales\" line, no button",
+      "ok": true
+    },
+    {
+      "name": "phone another plan (Pay as you go): no corner, no status column, no banner",
+      "ok": true
+    },
+    {
+      "name": "phone …Download keeps every file and one quiet row \"Send to Xero or QuickBooks automatically · Pro\"",
+      "ok": true
+    },
+    {
+      "name": "phone ?tab=settings&section=accounting → Reports › Sales with the Accounting panel open",
+      "ok": true
+    },
+    {
+      "name": "phone ?tab=reports&panel=accounting → Reports › Sales with the Accounting panel open",
+      "ok": true
+    },
+    {
+      "name": "phone Settings: no Accounting section any more",
+      "ok": true
+    }
+  ]
+}

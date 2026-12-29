@@ -18,5 +18,7 @@
   "loyalty": "מועדון לקוחות",
   "devPreview": "תצוגה מקדימה לפיתוח",
   "devAccounting": "חיבור להנהלת חשבונות",
-  "devXeroConnected": "להעמיד פנים ש־Xero מחובר"
+  "devXeroConnected": "להעמיד פנים ש־Xero מחובר",
+  "devDayFailed": "להעמיד פנים שיום לא נשלח",
+  "devXeroRevoked": "להעמיד פנים ש־Xero מנותק"
 }

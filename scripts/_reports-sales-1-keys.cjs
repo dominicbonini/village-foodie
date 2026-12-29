@@ -16,10 +16,13 @@ const CHANGED = {
   'manageReports.accounting.help.quickbooks': 'In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the daily summary.',
   'manageReports.accounting.err.sageRate': "Sage can't import sales at {rate}. Use the daily summary.",
 }
-/** A round's { key: English } list as it stands after reports-sales-1 Q1 / Q2: removed keys dropped, changed keys at their new English. */
+/** A round's { key: English } list as it stands after reports-sales-1 Q1 / Q2: removed keys dropped, changed keys at their new English.
+ *  ⚠️ RE-PINNED (reports-one-1, 29 December 2026): reports-one-1's removed and renamed keys too (scripts/_reports-one-1-keys.cjs). */
+const RO1 = require('./_reports-one-1-keys.cjs')
 function current(list) {
   const out = {}
-  for (const [k, v] of Object.entries(list)) if (!REMOVED.includes(k)) out[k] = Object.prototype.hasOwnProperty.call(CHANGED, k) ? CHANGED[k] : v
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k)
+  for (const [k, v] of Object.entries(list)) if (!REMOVED.includes(k) && !RO1.REMOVED.includes(k)) out[k] = has(CHANGED, k) ? CHANGED[k] : has(RO1.CHANGED, k) ? RO1.CHANGED[k] : v
   return out
 }
 module.exports = { REMOVED, CHANGED, current }

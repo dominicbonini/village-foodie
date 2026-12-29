@@ -1771,7 +1771,9 @@
     "loyalty": "Kundenbindung",
     "devPreview": "Dev-Vorschau",
     "devAccounting": "Buchhaltungsverbindung",
-    "devXeroConnected": "Xero als verbunden anzeigen"
+    "devXeroConnected": "Xero als verbunden anzeigen",
+    "devDayFailed": "Tag als nicht gesendet anzeigen",
+    "devXeroRevoked": "Xero als getrennt anzeigen"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikel nicht verfügbar} not_collected {Bestellung nicht abgeholt} wrong_or_missing_item {Falscher oder fehlender Artikel} quality_issue {Qualitätsproblem} duplicate_payment {Doppelte Zahlung} customer_cancelled {Vom Kunden storniert} other {Sonstiges}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automatische Antworten",
       "accountDeletion": "Konto löschen",
       "loyalty": "Kundenbindung",
-      "accounting": "Buchhaltung",
       "reviews": "Bewertungen"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Buchhaltung",
-      "badge": "Pro und Unlimited",
-      "subtitle": "Jeden Morgen gehen die Umsätze vom Vortag als eine Tageszusammenfassung an Ihre Buchhaltungssoftware. Am Truck ist nichts zu tun.",
-      "locked": "Verfügbar in Pro und Unlimited",
-      "lockedFiles": "Importdateien für Xero, QuickBooks und Sage können Sie weiterhin unter Berichte herunterladen.",
       "connect": "{program} verbinden",
       "connected": "✓ Verbunden mit {program} · {organisation}",
-      "lastSent": "Zuletzt gesendet: {when} · Umsätze vom {day} · {amount} · {reference}",
-      "notSentYet": "Noch nichts gesendet. Jeder abgeschlossene Verkaufstag geht am nächsten Morgen raus.",
       "disconnect": "Trennen",
       "disconnectConfirm": "{program} trennen? Bereits gesendete Tage bleiben in {program}.",
-      "whereTitle": "WOHIN JEDER TEIL GEHT – für Sie ausgewählt; Ihre Steuerberatung kann das ändern",
       "row": {
         "sales": "Umsätze aus Speisen und Getränken",
         "tax": "{tax}-Sätze",
         "delivery": "Liefergebühren",
         "tips": "Trinkgelder",
-        "online": "Online per Karte bezahlt",
-        "cash": "Vor Ort bezahlt – bar",
-        "card": "Vor Ort bezahlt – Karte",
-        "unmarked": "Vor Ort bezahlt – nicht erfasst"
+        "online": "Karte online",
+        "cash": "Bar",
+        "card": "Karte vor Ort",
+        "unmarked": "Nicht erfasst"
       },
       "taxRatesHelp": "Ordnen Sie jedem Satz, den Sie berechnen, den gleichen Satz in {program} zu.",
       "taxNone": "Keine {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Auswählen …",
-      "createForMe": "Für mich anlegen",
       "created": "Konten angelegt",
       "createFailed": "Die Konten konnten nicht angelegt werden. Bitte versuchen Sie es erneut.",
-      "drafts": "Als Entwürfe senden – prüfen Sie sie zuerst in {program}. Schalten Sie das aus, wenn alles passt.",
       "sendNow": "Jetzt senden",
       "sendNowDone": "{n, plural, one {# Beleg gesendet} other {# Belege gesendet}}",
       "sendNowNothing": "Nichts Neues zu senden",
-      "stripeNote": "Nutzen Sie den Xero- oder QuickBooks-Feed von Stripe? Ordnen Sie Ihre Stripe-Auszahlungen dem Konto „Verrechnungskonto Stripe“ zu, nicht den Umsätzen, sonst werden Ihre Umsätze doppelt gezählt. Die kleine Differenz sind die Stripe-Gebühren.",
       "failure": "Die Umsätze vom {day} konnten nicht gesendet werden. Wir versuchen es weiter.",
       "paused": "Wählen Sie das Konto für {part} erneut",
-      "pausedNote": "Bis dahin ist das Senden pausiert. Es geht nichts ersatzweise an ein anderes Konto.",
       "revoked": "{program} ist nicht mehr verbunden. Verbinden Sie es erneut, damit weiter gesendet wird.",
       "stale": "{program} war gerade nicht erreichbar, daher sind diese Listen eventuell nicht aktuell.",
       "saved": "Gespeichert",
@@ -4569,7 +4559,6 @@
         "unmarked": "Einnahmen vor Ort",
         "tips": "Trinkgelder"
       },
-      "seeSent": "Gesendetes ansehen ›",
       "waiting": "{day} wartet darauf, dass {event} beendet wird.",
       "needsXeroKeys": "Xero-App-Schlüssel fehlen",
       "needsIntuitKeys": "Intuit-App-Schlüssel fehlen"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Zeitraum",
-      "event": "📍 Event",
-      "filterBy": "Filtern nach",
       "range": "<from></from><sep>bis</sep><until></until>",
-      "selectEvent": "Event auswählen…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Event",
-      "viewReport": "Bericht anzeigen",
       "loading": "Wird geladen…",
       "orders": "📋 Bestellungen",
       "items": "📦 Artikel",
       "exportCsv": "⬇ CSV exportieren"
     },
-    "empty": {
-      "noOrders": "Für diesen Zeitraum wurden keine Bestellungen gefunden.",
-      "selectEvent": "Wählen Sie oben ein Event aus, um seinen Bericht zu sehen."
-    },
-    "revenue": {
-      "title": "Umsatzaufschlüsselung",
-      "deals": "Umsatz aus Menüs",
-      "modifiers": "Aufpreise für Optionen",
-      "foodSales": "Speisenverkauf",
-      "total": "Gesamt",
-      "other": "Sonstiges",
-      "tax": "Steuer",
-      "tips": "Trinkgeld",
-      "serviceFees": "Servicegebühren",
-      "cardFees": "Kartengebühren"
-    },
-    "dealsCard": {
-      "title": "Menüs"
-    },
-    "custom": {
-      "title": "Anpassungen",
-      "paidModifiers": "Kostenpflichtige Optionen",
-      "customerNotes": "Kundenhinweise",
-      "note": "„{note}“"
-    },
     "table": {
       "item": "Artikel",
-      "modifier": "Option",
       "qty": "Menge",
       "total": "Gesamt",
       "date": "Datum",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Kunde online",
       "placedByTruck": "Vom Foodtruck aufgegeben"
     },
-    "presets": {
-      "label": "Zeitraum",
-      "custom": "Eigener Zeitraum",
-      "thisMonth": "Dieser Monat",
-      "lastMonth": "Letzter Monat",
-      "lastQuarter": "Letztes Quartal",
-      "lastTaxYear": "Letztes Steuerjahr"
-    },
     "accounts": {
-      "title": "Für Ihre Buchhaltung",
-      "help": "Umsätze zählen am Tag des Events. Brutto ist, was Kunden bezahlt haben. Netto ist, was nach Erstattungen und Steuer übrig bleibt.",
-      "gross": "Bruttoumsatz",
-      "refunds": "Erstattungen",
-      "net": "Nettoumsatz",
-      "taxEstimated": "geschätzt anhand Ihres Steuersatzes",
-      "taxNone": "Für Ihren Foodtruck ist kein Steuersatz hinterlegt, daher wird hier keine Steuer berechnet.",
-      "byChannel": "Bruttoumsatz nach Kanal",
-      "byPayment": "Bruttoumsatz nach Zahlungsart",
       "online": "Online",
       "walkUp": "Vor Ort",
       "cardOnline": "Karte online",
-      "payAtTruck": "Vor Ort bezahlen",
-      "cost": "Kosten der verkauften Gerichte",
-      "profit": "Gewinn",
-      "coverage": "{total, plural, one {Kosten für {withCost} von # verkauften Gericht hinterlegt} other {Kosten für {withCost} von # verkauften Gerichten hinterlegt}}",
-      "partial": "Gerichte ohne Kosten fließen nicht in die Kosten ein, daher ist dieser Gewinn höher als in Wirklichkeit. Hinterlegen Sie für jedes Gericht Kosten im Tab „Speisekarte“.",
-      "noCosts": "Noch kein Gericht hat Kosten hinterlegt. Hinterlegen Sie im Tab „Speisekarte“ Kosten für Ihre Gerichte, um Ihren Gewinn zu sehen.",
-      "byEvent": "Nach Event",
-      "event": "Event",
-      "sales": "Nettoumsatz",
-      "eventNoProfit": "Ein Strich bedeutet, dass nicht für jedes dort verkaufte Gericht Kosten hinterlegt sind."
+      "payAtTruck": "Vor Ort bezahlen"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ohne Steuersatz"
     },
     "daily": {
-      "title": "Tagessummen nach MwSt.-Satz",
-      "help": "Eine Zeile pro Tag und MwSt.-Satz, für Ihre E-Reporting-Plattform.",
-      "period": "Zeitraum",
-      "custom": "Eigener Zeitraum",
-      "from": "Von",
-      "to": "Bis",
-      "button": "Tagessummen nach MwSt.-Satz (CSV)",
       "badRange": "Wählen Sie ein Startdatum am oder vor dem Enddatum.",
       "failed": "Datei konnte nicht erstellt werden – bitte versuchen Sie es erneut."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} Bestellung ohne MwSt.-Satz ist nicht enthalten.} other {{count} Bestellungen ohne MwSt.-Satz sind nicht enthalten.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks kann keine Rechnungen importieren, wenn die Umsatzsteuer eingerichtet ist. Nutzen Sie die Tageszusammenfassung oder verbinden Sie QuickBooks in den Einstellungen.",
       "help": {
         "xero": "Gehen Sie in Xero zu Sales › Invoices › Import. Gutschriften sind in derselben Datei.",
         "quickbooks": "Gehen Sie in QuickBooks zu Neu › Daten importieren › Rechnungen. Die Datei enthält nur Tagesrechnungen: Tragen Sie Erstattungen und Änderungen anhand der Tageszusammenfassung von Hand ein.",
         "sage": "Legen Sie in Sage zuerst einen Kunden „HatchGrab daily sales“ mit der Referenz HATCHGRAB an. Importieren Sie die Datei dann unter Verkauf › Schnellerfassung."
       },
       "downloaded": "{n, plural, one {# Tag heruntergeladen} other {# Tage heruntergeladen}}",
-      "noSales": "Keine Verkäufe in diesem Zeitraum.",
       "err": {
         "noDays": "In diesem Zeitraum gibt es noch keine abgeschlossenen Verkaufstage.",
         "tooLong": "Wählen Sie höchstens ein Jahr auf einmal.",
@@ -4867,41 +4785,142 @@
       "accNote": "Märkte, die früher geschlossen oder Bestellungen gestoppt haben, werden automatisch ausgelassen. Basiert nur auf Bestellungen in HatchGrab."
     },
     "accountingTab": {
-      "settings": "Einstellungen ›",
       "notConnected": "Verbinden Sie Xero oder QuickBooks, um Ihre Umsätze automatisch zu senden.",
-      "summariesTitle": "Tageszusammenfassungen",
-      "colDay": "Tag",
-      "colMarkets": "Märkte",
-      "colTotal": "Gesamt",
-      "colStatus": "Status",
-      "colReference": "Referenz",
-      "refund": "+ Erstattung −{amount}",
-      "details": "Details",
-      "download": "⬇ Herunterladen",
       "status": {
-        "sent": "Gesendet",
-        "draft": "Als Entwurf gesendet",
         "failed": "Senden fehlgeschlagen — neuer Versuch läuft",
         "paused": "Pausiert — Konto erneut wählen",
-        "nothing": "Nichts zu senden",
-        "notTrading": "Kein Verkaufstag",
-        "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen",
-        "sending": "Wird bald gesendet"
+        "waiting": "Wartet — beenden Sie {event}, um diesen Tag abzuschließen"
       }
     },
     "sales": {
-      "followsDates": "Alles darunter folgt diesen Daten",
-      "average": "Durchschnittliche Bestellung",
-      "whatSold": "Was verkauft wurde",
-      "allItems": "Alle Artikel ›",
-      "money": "Geld",
-      "dlOrders": "⬇ Bestellungen (Tabelle)",
-      "dlEvents": "⬇ Events (Tabelle)",
-      "dlDaily": "⬇ Tageszusammenfassung",
-      "downloadHelp": "Xero-, QuickBooks- und Sage-Dateien lassen sich direkt in das jeweilige Programm importieren. Die Tabellen öffnen sich in Excel oder Numbers. FreeAgent: Geben Sie Ihrer Steuerberatung die Tageszusammenfassung.",
-      "sentTo": "Gesendet an {program}",
-      "draftsOn": "Entwürfe an",
-      "clamped": "Es werden die letzten {n} Tage dieses Zeitraums angezeigt."
+      "whatSold": "Was verkauft wurde"
+    },
+    "one": {
+      "chips": {
+        "label": "Zeitraum",
+        "thisWeek": "Diese Woche",
+        "lastWeek": "Letzte Woche",
+        "thisMonth": "Dieser Monat",
+        "lastMonth": "Letzter Monat",
+        "choose": "Zeitraum wählen"
+      },
+      "allMarkets": "Alle Märkte",
+      "marketLabel": "Markt",
+      "noMarket": "Kein Markt",
+      "download": "Herunterladen",
+      "change": {
+        "week": "{pct} gegenüber der Vorwoche",
+        "month": "{pct} gegenüber dem Vormonat",
+        "days": "{pct} gegenüber den {n} Tagen davor"
+      },
+      "tile": {
+        "sales": "Umsatz",
+        "profit": "Artikelgewinn",
+        "orders": "Bestellungen",
+        "average": "Ø Bestellwert"
+      },
+      "profitPct": "{pct} vom Umsatz",
+      "profitHelp": "Umsatz minus Artikelkosten. Ohne Sprit, Standgebühren oder Löhne.",
+      "profitAdd": "Tragen Sie Artikelkosten ein, um den Gewinn zu sehen ›",
+      "profitPartial": "Nur Artikel mit hinterlegten Kosten werden gezählt.",
+      "also": "Außerdem: {list}",
+      "tips": "{amount} Trinkgeld",
+      "refunded": "{amount} erstattet",
+      "byDay": {
+        "title": "Nach Tag",
+        "day": "Tag",
+        "market": "Markt",
+        "orders": "Bestellungen",
+        "sales": "Umsatz",
+        "profit": "Artikelgewinn",
+        "trading": "{n, plural, one {# Verkaufstag} other {# Verkaufstage}}",
+        "closed": "{n, plural, one {# Tag geschlossen} other {# Tage geschlossen}}",
+        "tapHint": "Tag antippen für Details",
+        "ordersN": "{n, plural, one {# Bestellung} other {# Bestellungen}}",
+        "marketsN": "{n, plural, one {# Markt} other {# Märkte}}"
+      },
+      "status": {
+        "in": "✓ In {program}",
+        "draft": "Entwurf in {program}",
+        "tomorrow": "Wird morgen gesendet",
+        "attention": "! Bitte prüfen"
+      },
+      "corner": {
+        "connected": "✓ {program} jeden Morgen",
+        "accounting": "Buchhaltung ›",
+        "connectLine": "Umsätze automatisch an Xero oder QuickBooks senden",
+        "connect": "Verbinden ›"
+      },
+      "day": {
+        "markets": "Märkte",
+        "sent": "An {program} gesendet",
+        "orders": "Bestellungen"
+      },
+      "sold": {
+        "all": "Alle {n} Artikel ›"
+      },
+      "paid": {
+        "title": "So haben Kunden bezahlt",
+        "online": "Karte online",
+        "card": "Karte vor Ort",
+        "cash": "Bar",
+        "unmarked": "Nicht erfasst"
+      },
+      "seeAll": "Alle {n} Bestellungen ansehen ›",
+      "back": "‹ Zurück zum Bericht",
+      "accountingLinkOn": "✓ Buchhaltung ›",
+      "none": {
+        "title": "Keine Umsätze vom {from} bis {to}",
+        "last": "Ihre letzten Umsätze waren am {date}.",
+        "show": "Woche vom {date} anzeigen"
+      },
+      "banner": {
+        "failed": "Die Umsätze vom {day} wurden nicht an {program} gesendet.",
+        "tryAgain": "Erneut versuchen",
+        "seeWhy": "Grund ansehen",
+        "revoked": "{program} ist getrennt. Umsätze werden nicht gesendet.",
+        "reconnect": "Neu verbinden"
+      },
+      "dl": {
+        "forYou": "Für Sie",
+        "forAccountant": "Für Ihre Steuerberatung",
+        "summary": "Umsatzübersicht (PDF)",
+        "orders": "Alle Bestellungen (CSV)",
+        "import": "{program}-Importdatei",
+        "accountant": "Bericht für die Steuerberatung (CSV)",
+        "daily": "Tägliche {tax}-Summen (CSV)",
+        "yours": "· Ihre Software",
+        "footer": "Alle Dateien nutzen den Zeitraum und Markt oben.",
+        "wholeMonth": "· {period}, ganzer Monat",
+        "wholeMonths": "· {period}, ganze Monate",
+        "wholePeriod": "· {period}, ganzer Zeitraum",
+        "allMarkets": "· alle Märkte",
+        "upsell": "Umsätze automatisch an Xero oder QuickBooks senden",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Umsatzübersicht",
+        "footer": "Erstellt mit HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Schließen",
+      "at": "{day} um {time}",
+      "each": "Jeden Morgen gehen die Umsätze vom Vortag an {program}. Vor Ort müssen Sie nichts tun.",
+      "lastSent": "Zuletzt gesendet: {when} ({day}) · Nächstes Mal: {next}",
+      "notSent": "Noch nichts gesendet · Nächstes Mal: {next}",
+      "whatsSent": "Was gesendet wurde",
+      "drafts": "Als Entwürfe in {program} speichern",
+      "draftsHelp": "Geben Sie jeden Tag in {program} frei, bevor er endgültig ist.",
+      "uses": "Ihre Steuerberatung nutzt",
+      "usesHelp": "Setzt deren Datei unter „Herunterladen“ an die erste Stelle.",
+      "usesOther": "Andere / weiß nicht",
+      "settings": "Einstellungen für die Steuerberatung",
+      "settingsHelp": "Für Sie eingerichtet. Ändern Sie diese nur, wenn Ihre Steuerberatung darum bittet.",
+      "where": "Wohin Umsätze und Zahlungen gehen",
+      "missing": "Dieses Konto fehlt. Wählen Sie eines aus oder legen Sie die fehlenden Konten an.",
+      "setUp": "Fehlende Konten anlegen",
+      "stripe": "Nutzen Sie auch die eigene {program}-App von Stripe? Ordnen Sie Stripe-Auszahlungen dem Konto „Verrechnungskonto Stripe“ zu, nicht den Umsätzen, damit Umsätze nicht doppelt gezählt werden."
     }
   },
   "socialPosts": {

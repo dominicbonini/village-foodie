@@ -141,7 +141,10 @@ module.exports = function area({ t, head }) {
   const gb = Object.fromEntries(W.LP2.leaves(A['en-GB']))
   const us0 = Object.fromEntries(W.LP2.leaves(W.LP2.readJson(W.FROZEN_US)))
   const usNew = W.LP2.leaves(A['en-US']).filter(([k, v]) => us0[k] !== v)   // added OR changed since 826471a
-  const orphan = usNew.filter(([k]) => !(k in gb)).map(([k]) => k)
+  // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): a key reports-one-1 removed from every language file (scripts/_reports-one-1-keys.cjs)
+  // can't be an orphan while the as-moved overlay still lists its old US text — excused only while it is absent from en-GB.
+  const RO1_REMOVED = require('./_reports-one-1-keys.cjs').REMOVED
+  const orphan = usNew.filter(([k]) => !(k in gb) && !RO1_REMOVED.includes(k)).map(([k]) => k)
   const copies = usNew.filter(([k, v]) => gb[k] === v).map(([k]) => k)
   t(`en-US: every key added or changed since ${BEFORE_REF} exists in en-GB (${usNew.length})`, orphan.length === 0, orphan.join(', '))
   t('en-US: every key added differs from its en-GB text', copies.length === 0, copies.join(', '))
@@ -171,7 +174,9 @@ module.exports = function area({ t, head }) {
   // lists as removed and only while it is absent from the authored en-GB, is excused.
   const removedA = W.LP2.stageA()['en-GB'].removed || {}
   const gbNow = new Set(W.LP2.leaves(W.LP2.readJson(path.join(REPO, 'messages/en-GB.json'))).map(([k]) => k))
-  const mp = W.movedProblems().filter(p => !Object.keys(removedA).some(k => p === `${k}: in the as-moved list but not in messages/en-GB.json` && !gbNow.has(k)))
+  // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): the same for the strings reports-one-1 removed (scripts/_reports-one-1-keys.cjs).
+  const ro1Removed = require('./_reports-one-1-keys.cjs').REMOVED
+  const mp = W.movedProblems().filter(p => ![...Object.keys(removedA), ...ro1Removed].some(k => p === `${k}: in the as-moved list but not in messages/en-GB.json` && !gbNow.has(k)))
   t('the as-moved list (scripts/fixtures/language-phase-1d2-gb-moved.json) is consistent with the catalogue', mp.length === 0, mp.join(' · '))
 
   // ── 5 · legal wording keeps GB words in the US ──

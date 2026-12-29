@@ -18,5 +18,7 @@
   "loyalty": "ភាពស្មោះត្រង់",
   "devPreview": "ការមើលជាមុនសម្រាប់អ្នកអភិវឌ្ឍ",
   "devAccounting": "ការតភ្ជាប់គណនេយ្យ",
-  "devXeroConnected": "ធ្វើពុតថា Xero បានភ្ជាប់"
+  "devXeroConnected": "ធ្វើពុតថា Xero បានភ្ជាប់",
+  "devDayFailed": "ធ្វើពុតថាថ្ងៃមួយមិនបានផ្ញើ",
+  "devXeroRevoked": "ធ្វើពុតថា Xero ផ្ដាច់ការភ្ជាប់"
 }

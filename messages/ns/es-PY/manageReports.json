@@ -1,20 +1,9 @@
 {
-  "filter": {
-    "selectEvent": "Elegí un evento…"
-  },
-  "empty": {
-    "selectEvent": "Elegí un evento arriba para ver su informe."
-  },
   "csv": {
     "collectionTime": "Horario de retiro"
   },
   "accounts": {
-    "payAtTruck": "Pagá al retirar",
-    "cost": "Costo de los platos vendidos",
-    "coverage": "{total, plural, one {Costo indicado en {withCost} de # plato vendido} many {Costo indicado en {withCost} de # platos vendidos} other {Costo indicado en {withCost} de # platos vendidos}}",
-    "partial": "Los platos sin costo no se incluyen en el costo, así que esta ganancia es mayor de lo que es en realidad. Agregá un costo a cada plato en la pestaña Menú.",
-    "noCosts": "Todavía ningún plato tiene costo. Agregá un costo a tus platos en la pestaña Menú para ver tu ganancia.",
-    "eventNoProfit": "Un guion significa que no todos los platos vendidos ahí tienen costo."
+    "payAtTruck": "Pagá al retirar"
   },
   "accountsCsv": {
     "header": {
@@ -23,7 +12,6 @@
     }
   },
   "accounting": {
-    "qbHidden": "QuickBooks no puede importar facturas si tiene configurado el impuesto sobre ventas. Usá el resumen diario o conectá QuickBooks en Ajustes.",
     "help": {
       "xero": "En Xero, andá a Sales › Invoices › Import. Las notas de crédito van en el mismo archivo.",
       "quickbooks": "En QuickBooks, andá a Nuevo › Importar datos › Facturas. El archivo solo tiene las facturas diarias: cargá los reembolsos y los cambios a mano a partir del resumen diario.",
@@ -44,5 +32,26 @@
       "paused": "En pausa — volvé a elegir una cuenta",
       "waiting": "En espera — terminá {event} para cerrar este día"
     }
+  },
+  "one": {
+    "profitAdd": "Agregá el costo de los productos para ver la ganancia ›",
+    "byDay": {
+      "tapHint": "tocá un día para ver el detalle"
+    },
+    "corner": {
+      "connectLine": "Enviá tus ventas a Xero o QuickBooks automáticamente"
+    },
+    "dl": {
+      "forYou": "Para vos",
+      "wholePeriod": "· {period}, período completo",
+      "upsell": "Enviá tus ventas a Xero o QuickBooks automáticamente"
+    }
+  },
+  "panel": {
+    "each": "Cada mañana, las ventas del día anterior van a {program}. No tenés que hacer nada en el food truck.",
+    "draftsHelp": "Aprobá cada día en {program} antes de que sea definitivo.",
+    "settingsHelp": "Ya configurados para vos. Cambialos solo si tu contador te lo pide.",
+    "missing": "Falta esta cuenta. Elegí una o creá las cuentas que faltan.",
+    "stripe": "¿También usás la app de Stripe para {program}? Conciliá las liquidaciones de Stripe con “Cuenta puente Stripe”, no con Ventas, para que las ventas no se cuenten dos veces."
   }
 }

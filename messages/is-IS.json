@@ -1771,7 +1771,9 @@
     "loyalty": "Vildarkerfi",
     "devPreview": "Forskoðun fyrir þróun",
     "devAccounting": "Bókhaldstenging",
-    "devXeroConnected": "Láta sem Xero sé tengt"
+    "devXeroConnected": "Láta sem Xero sé tengt",
+    "devDayFailed": "Láta sem dagur hafi ekki verið sendur",
+    "devXeroRevoked": "Láta sem Xero sé aftengt"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vara ekki fáanleg} not_collected {Pöntun ekki sótt} wrong_or_missing_item {Röng vara eða vöru vantaði} quality_issue {Gæðavandamál} duplicate_payment {Tvígreitt} customer_cancelled {Viðskiptavinur hætti við} other {Annað}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Sjálfvirk svör",
       "accountDeletion": "Eyðing aðgangs",
       "loyalty": "Vildarkerfi",
-      "accounting": "Bókhald",
       "reviews": "Umsagnir"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Bókhald",
-      "badge": "Pro og Ótakmarkað",
-      "subtitle": "Á hverjum morgni fer sala gærdagsins í bókhaldskerfið þitt sem ein dagleg samantekt. Ekkert að gera á staðnum.",
-      "locked": "Í boði í Pro og Ótakmarkað",
-      "lockedFiles": "Þú getur samt sótt innflutningsskrár fyrir Xero, QuickBooks og Sage undir Skýrslur.",
       "connect": "Tengja {program}",
       "connected": "✓ Tengt við {program} · {organisation}",
-      "lastSent": "Síðast sent: {when} · sala fyrir {day} · {amount} · {reference}",
-      "notSentYet": "Ekkert sent enn. Hver lokaður söludagur fer næsta morgun.",
       "disconnect": "Aftengja",
       "disconnectConfirm": "Aftengja {program}? Dagar sem þegar hafa verið sendir verða áfram í {program}.",
-      "whereTitle": "HVERT HVER HLUTI FER — valið fyrir þig; bókarinn getur breytt því",
       "row": {
         "sales": "Sala á mat og drykk",
         "tax": "{tax}-þrep",
         "delivery": "Heimsendingargjöld",
         "tips": "Þjórfé",
-        "online": "Greitt á netinu með korti",
-        "cash": "Greitt á staðnum — reiðufé",
-        "card": "Greitt á staðnum — kort",
-        "unmarked": "Greitt á staðnum — ómerkt"
+        "online": "Kort á netinu",
+        "cash": "Reiðufé",
+        "card": "Kort á staðnum",
+        "unmarked": "Ekki skráð"
       },
       "taxRatesHelp": "Paraðu hvert þrep sem þú innheimtir við sama þrep í {program}.",
       "taxNone": "Enginn {tax}",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Veldu…",
-      "createForMe": "Stofna þá fyrir mig",
       "created": "Bókhaldslyklar stofnaðir",
       "createFailed": "Ekki tókst að stofna bókhaldslyklana. Reyndu aftur.",
-      "drafts": "Senda sem drög — skoðaðu þau fyrst í {program}. Slökktu á þessu þegar allt lítur vel út.",
       "sendNow": "Senda núna",
       "sendNowDone": "{n, plural, one {# skjal sent} other {# skjöl send}}",
       "sendNowNothing": "Ekkert nýtt að senda",
-      "stripeNote": "Notar þú tengingu Stripe sjálfs við Xero eða QuickBooks? Paraðu útborganir frá Stripe við „Millireikningur Stripe“, ekki við sölu, annars er salan talin tvisvar. Gjöld Stripe eru litli mismunurinn.",
       "failure": "Ekki tókst að senda {day}. Við höldum áfram að reyna.",
       "paused": "Veldu bókhaldslykil fyrir {part} aftur",
-      "pausedNote": "Sendingar eru í bið þangað til. Ekkert fer á annan lykil í staðinn.",
       "revoked": "{program} er ekki lengur tengt. Tengdu aftur til að halda sendingum áfram.",
       "stale": "Ekki náðist í {program} rétt í þessu, svo listarnir gætu verið úreltir.",
       "saved": "Vistað",
@@ -4569,7 +4559,6 @@
         "unmarked": "Sala á staðnum",
         "tips": "Þjórfé"
       },
-      "seeSent": "Sjá hvað hefur verið sent ›",
       "waiting": "{day} bíður eftir að {event} verði lokað.",
       "needsXeroKeys": "Vantar lykla Xero-forritsins",
       "needsIntuitKeys": "Vantar lykla Intuit-forritsins"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Tímabil",
-      "event": "📍 Viðburður",
-      "filterBy": "Sía eftir",
       "range": "<from></from><sep>til</sep><until></until>",
-      "selectEvent": "Veldu viðburð…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Viðburður",
-      "viewReport": "Skoða skýrslu",
       "loading": "Hleður…",
       "orders": "📋 Pantanir",
       "items": "📦 Vörur",
       "exportCsv": "⬇ Flytja út CSV"
     },
-    "empty": {
-      "noOrders": "Engar pantanir fundust á þessu tímabili.",
-      "selectEvent": "Veldu viðburð hér fyrir ofan til að skoða skýrslu hans."
-    },
-    "revenue": {
-      "title": "Sundurliðun tekna",
-      "deals": "Tekjur af tilboðum",
-      "modifiers": "Aukagjöld fyrir viðbætur",
-      "foodSales": "Matarsala",
-      "total": "Samtals",
-      "other": "Annað",
-      "tax": "Skattur",
-      "tips": "Þjórfé",
-      "serviceFees": "Þjónustugjöld",
-      "cardFees": "Kortagjöld"
-    },
-    "dealsCard": {
-      "title": "Tilboð"
-    },
-    "custom": {
-      "title": "Sérsniðið",
-      "paidModifiers": "Greiddar viðbætur",
-      "customerNotes": "Athugasemdir viðskiptavina",
-      "note": "„{note}“"
-    },
     "table": {
       "item": "Vara",
-      "modifier": "Viðbót",
       "qty": "Magn",
       "total": "Samtals",
       "date": "Dagsetning",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Viðskiptavinur á netinu",
       "placedByTruck": "Skráð af matarvagni"
     },
-    "presets": {
-      "label": "Tímabil",
-      "custom": "Valdar dagsetningar",
-      "thisMonth": "Þessi mánuður",
-      "lastMonth": "Síðasti mánuður",
-      "lastQuarter": "Síðasti ársfjórðungur",
-      "lastTaxYear": "Síðasta skattár"
-    },
     "accounts": {
-      "title": "Fyrir bókarann þinn",
-      "help": "Sala telst á viðburðardegi. Brúttó er það sem viðskiptavinir greiddu. Nettó er það sem eftir stendur að frádregnum endurgreiðslum og skatti.",
-      "gross": "Brúttósala",
-      "refunds": "Endurgreiðslur",
-      "net": "Nettósala",
-      "taxEstimated": "áætlað út frá skatthlutfallinu þínu",
-      "taxNone": "Ekkert skatthlutfall er stillt fyrir matarvagninn þinn, svo enginn skattur er reiknaður hér.",
-      "byChannel": "Brúttósala eftir leiðum",
-      "byPayment": "Brúttósala eftir greiðslumáta",
       "online": "Á netinu",
       "walkUp": "Á staðnum",
       "cardOnline": "Kort á netinu",
-      "payAtTruck": "Greiða á staðnum",
-      "cost": "Kostnaður seldra rétta",
-      "profit": "Hagnaður",
-      "coverage": "{total, plural, one {Kostnaður skráður fyrir {withCost} af # seldum rétti} other {Kostnaður skráður fyrir {withCost} af # seldum réttum}}",
-      "partial": "Réttir án kostnaðar eru ekki taldir með í kostnaði, svo hagnaðurinn hér er hærri en hann er í raun. Skráðu kostnað við hvern rétt í Matseðli.",
-      "noCosts": "Enginn réttur er með kostnað enn. Skráðu kostnað við réttina þína í Matseðli til að sjá hagnaðinn.",
-      "byEvent": "Eftir viðburðum",
-      "event": "Viðburður",
-      "sales": "Nettósala",
-      "eventNoProfit": "Strik þýðir að ekki eru allir réttir sem seldust þar með kostnað."
+      "payAtTruck": "Greiða á staðnum"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ekkert hlutfall"
     },
     "daily": {
-      "title": "Daglegar samtölur eftir VSK-hlutfalli",
-      "help": "Ein lína fyrir hvern dag og VSK-hlutfall, fyrir rafræna skilakerfið þitt.",
-      "period": "Tímabil",
-      "custom": "Valdar dagsetningar",
-      "from": "Frá",
-      "to": "Til",
-      "button": "Daglegar samtölur eftir VSK-hlutfalli (CSV)",
       "badRange": "Veldu upphafsdag sem er sami dagur og lokadagur eða fyrr.",
       "failed": "Ekki tókst að búa til skrána — reyndu aftur."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} pöntun án VSK-hlutfalls er ekki með.} other {{count} pantanir án VSK-hlutfalls eru ekki með.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks getur ekki flutt inn reikninga þegar söluskattur er uppsettur. Notaðu daglegu samantektina eða tengdu QuickBooks undir Stillingar.",
       "help": {
         "xero": "Í Xero ferðu í Sales › Invoices › Import. Kreditreikningar eru í sömu skrá.",
         "quickbooks": "Í QuickBooks ferðu í Nýtt › Flytja inn gögn › Reikningar. Skráin inniheldur aðeins daglega reikninga: skráðu endurgreiðslur og breytingar handvirkt eftir daglegu samantektinni.",
         "sage": "Í Sage stofnar þú fyrst viðskiptavin sem heitir „HatchGrab daily sales“ með tilvísuninni HATCHGRAB. Flyttu síðan skrána inn undir Sala › Flýtifærslur."
       },
       "downloaded": "{n, plural, one {# dagur sóttur} other {# dagar sóttir}}",
-      "noSales": "Engin sala á þessu tímabili.",
       "err": {
         "noDays": "Engir lokaðir söludagar á þessu tímabili enn.",
         "tooLong": "Veldu eitt ár eða minna í einu.",
@@ -4867,41 +4785,142 @@
       "accNote": "Markaðir sem lokuðu snemma eða stöðvuðu pantanir eru sjálfkrafa ekki taldir með. Byggt eingöngu á pöntunum sem teknar voru í HatchGrab."
     },
     "accountingTab": {
-      "settings": "Stillingar ›",
       "notConnected": "Tengdu Xero eða QuickBooks til að senda söluna sjálfkrafa.",
-      "summariesTitle": "Daglegar samantektir",
-      "colDay": "Dagur",
-      "colMarkets": "Markaðir",
-      "colTotal": "Samtals",
-      "colStatus": "Staða",
-      "colReference": "Tilvísun",
-      "refund": "+ endurgreiðsla −{amount}",
-      "details": "Nánar",
-      "download": "⬇ Sækja",
       "status": {
-        "sent": "Sent",
-        "draft": "Sent sem drög",
         "failed": "Ekki tókst að senda — reynum aftur",
         "paused": "Í bið — veldu bókhaldslykil aftur",
-        "nothing": "Ekkert að senda",
-        "notTrading": "Ekki söludagur",
-        "waiting": "Í bið — lokaðu {event} til að ljúka deginum",
-        "sending": "Sent bráðlega"
+        "waiting": "Í bið — lokaðu {event} til að ljúka deginum"
       }
     },
     "sales": {
-      "followsDates": "Allt hér fyrir neðan fylgir þessum dagsetningum",
-      "average": "Meðalpöntun",
-      "whatSold": "Hvað seldist",
-      "allItems": "Allar vörur ›",
-      "money": "Peningar",
-      "dlOrders": "⬇ Pantanir (töflureiknir)",
-      "dlEvents": "⬇ Viðburðir (töflureiknir)",
-      "dlDaily": "⬇ Dagleg samantekt",
-      "downloadHelp": "Skrár fyrir Xero, QuickBooks og Sage eru fluttar beint inn í viðkomandi kerfi. Töflureiknisskrárnar opnast í Excel eða Numbers. FreeAgent: láttu bókarann fá daglegu samantektina.",
-      "sentTo": "Sent til {program}",
-      "draftsOn": "drög virk",
-      "clamped": "Sýnir síðustu {n} daga þessara dagsetninga."
+      "whatSold": "Hvað seldist"
+    },
+    "one": {
+      "chips": {
+        "label": "Dagsetningar",
+        "thisWeek": "Þessi vika",
+        "lastWeek": "Síðasta vika",
+        "thisMonth": "Þessi mánuður",
+        "lastMonth": "Síðasti mánuður",
+        "choose": "Velja dagsetningar"
+      },
+      "allMarkets": "Allir markaðir",
+      "marketLabel": "Markaður",
+      "noMarket": "Enginn markaður",
+      "download": "Sækja",
+      "change": {
+        "week": "{pct} miðað við vikuna á undan",
+        "month": "{pct} miðað við mánuðinn á undan",
+        "days": "{pct} miðað við {n} dagana á undan"
+      },
+      "tile": {
+        "sales": "Sala",
+        "profit": "Hagnaður af vörum",
+        "orders": "Pantanir",
+        "average": "Meðalpöntun"
+      },
+      "profitPct": "{pct} af sölu",
+      "profitHelp": "Sala mínus vörukostnaður. Ekki eldsneyti, sölustaðir eða laun.",
+      "profitAdd": "Bættu við vörukostnaði til að sjá hagnað ›",
+      "profitPartial": "Aðeins vörur með kostnað eru taldar með.",
+      "also": "Einnig: {list}",
+      "tips": "{amount} í þjórfé",
+      "refunded": "{amount} endurgreitt",
+      "byDay": {
+        "title": "Eftir dögum",
+        "day": "Dagur",
+        "market": "Markaður",
+        "orders": "Pantanir",
+        "sales": "Sala",
+        "profit": "Hagnaður af vörum",
+        "trading": "{n, plural, one {# söludagur} other {# söludagar}}",
+        "closed": "{n, plural, one {# lokunardagur} other {# lokunardagar}}",
+        "tapHint": "ýttu á dag til að sjá nánar",
+        "ordersN": "{n, plural, one {# pöntun} other {# pantanir}}",
+        "marketsN": "{n, plural, one {# markaður} other {# markaðir}}"
+      },
+      "status": {
+        "in": "✓ Í {program}",
+        "draft": "Drög í {program}",
+        "tomorrow": "Sendist á morgun",
+        "attention": "! Þarfnast athugunar"
+      },
+      "corner": {
+        "connected": "✓ {program} á hverjum morgni",
+        "accounting": "Bókhald ›",
+        "connectLine": "Sendu söluna sjálfkrafa í Xero eða QuickBooks",
+        "connect": "Tengja ›"
+      },
+      "day": {
+        "markets": "Markaðir",
+        "sent": "Sent í {program}",
+        "orders": "Pantanir"
+      },
+      "sold": {
+        "all": "Allar {n} vörur ›"
+      },
+      "paid": {
+        "title": "Hvernig viðskiptavinir greiddu",
+        "online": "Kort á netinu",
+        "card": "Kort á staðnum",
+        "cash": "Reiðufé",
+        "unmarked": "Ekki skráð"
+      },
+      "seeAll": "Sjá allar {n} pantanir ›",
+      "back": "‹ Aftur í skýrsluna",
+      "accountingLinkOn": "✓ Bókhald ›",
+      "none": {
+        "title": "Engin sala frá {from} til {to}",
+        "last": "Síðasta salan þín var {date}.",
+        "show": "Sýna vikuna frá {date}"
+      },
+      "banner": {
+        "failed": "{day} var ekki sent í {program}.",
+        "tryAgain": "Reyna aftur",
+        "seeWhy": "Sjá af hverju",
+        "revoked": "{program} er aftengt. Salan er ekki send.",
+        "reconnect": "Tengja aftur"
+      },
+      "dl": {
+        "forYou": "Fyrir þig",
+        "forAccountant": "Fyrir bókarann þinn",
+        "summary": "Söluyfirlit (PDF)",
+        "orders": "Allar pantanir (CSV)",
+        "import": "Innflutningsskrá fyrir {program}",
+        "accountant": "Skýrsla fyrir bókara (CSV)",
+        "daily": "Daglegar {tax}-samtölur (CSV)",
+        "yours": "· forritið þitt",
+        "footer": "Allar skrár nota dagsetningarnar og markaðinn hér að ofan.",
+        "wholeMonth": "· {period}, allur mánuðurinn",
+        "wholeMonths": "· {period}, heilir mánuðir",
+        "wholePeriod": "· {period}, allt tímabilið",
+        "allMarkets": "· allir markaðir",
+        "upsell": "Sendu sjálfkrafa í Xero eða QuickBooks",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Söluyfirlit",
+        "footer": "Búið til með HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Loka",
+      "at": "{day} kl. {time}",
+      "each": "Á hverjum morgni fer sala gærdagsins í {program}. Ekkert að gera á staðnum.",
+      "lastSent": "Síðast sent: {when} ({day}) · Næst: {next}",
+      "notSent": "Ekkert sent enn · Næst: {next}",
+      "whatsSent": "Hvað hefur verið sent",
+      "drafts": "Vista sem drög í {program}",
+      "draftsHelp": "Samþykktu hvern dag í {program} áður en hann verður endanlegur.",
+      "uses": "Bókarinn þinn notar",
+      "usesHelp": "Setur skrá bókarans efst undir Sækja.",
+      "usesOther": "Annað / veit ekki",
+      "settings": "Stillingar fyrir bókara",
+      "settingsHelp": "Sett upp fyrir þig. Breyttu þessu aðeins ef bókarinn þinn biður um það.",
+      "where": "Hvert sala og greiðslur fara",
+      "missing": "Þennan bókhaldslykil vantar. Veldu einn eða stofnaðu lyklana sem vantar.",
+      "setUp": "Stofna lyklana sem vantar",
+      "stripe": "Notar þú líka eigið {program}-forrit Stripe? Paraðu útborganir frá Stripe við „Millireikningur Stripe“, ekki við sölu, svo salan sé ekki talin tvisvar."
     }
   },
   "socialPosts": {

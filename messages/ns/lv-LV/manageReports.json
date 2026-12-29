@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Datumu diapazons",
-    "event": "📍 Pasākums",
-    "filterBy": "Filtrēt pēc",
     "range": "<from></from><sep>līdz</sep><until></until>",
-    "selectEvent": "Izvēlieties pasākumu…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Pasākums",
-    "viewReport": "Skatīt atskaiti",
     "loading": "Ielādē…",
     "orders": "📋 Pasūtījumi",
     "items": "📦 Pozīcijas",
     "exportCsv": "⬇ Eksportēt CSV"
   },
-  "empty": {
-    "noOrders": "Šajā periodā pasūtījumu nav.",
-    "selectEvent": "Augstāk izvēlieties pasākumu, lai skatītu tā atskaiti."
-  },
-  "revenue": {
-    "title": "Ieņēmumu sadalījums",
-    "deals": "Ieņēmumi no komplektiem",
-    "modifiers": "Piemaksas par piedevām",
-    "foodSales": "Ēdienu pārdošana",
-    "total": "Kopā",
-    "other": "Citi",
-    "tax": "Nodoklis",
-    "tips": "Dzeramnauda",
-    "serviceFees": "Apkalpošanas maksas",
-    "cardFees": "Karšu komisijas"
-  },
-  "dealsCard": {
-    "title": "Komplekti"
-  },
-  "custom": {
-    "title": "Pielāgojumi",
-    "paidModifiers": "Maksas piedevas",
-    "customerNotes": "Klientu piezīmes",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Pozīcija",
-    "modifier": "Piedeva",
     "qty": "Daudz.",
     "total": "Kopā",
     "date": "Datums",
@@ -82,37 +49,11 @@
     "customerOnline": "Klients tiešsaistē",
     "placedByTruck": "Ievadījis food truck"
   },
-  "presets": {
-    "label": "Periods",
-    "custom": "Pielāgoti datumi",
-    "thisMonth": "Šis mēnesis",
-    "lastMonth": "Iepriekšējais mēnesis",
-    "lastQuarter": "Iepriekšējais ceturksnis",
-    "lastTaxYear": "Iepriekšējais taksācijas gads"
-  },
   "accounts": {
-    "title": "Jūsu grāmatvedim",
-    "help": "Pārdošana tiek uzskaitīta pasākuma dienā. Bruto ir tas, ko samaksāja klienti. Neto ir tas, kas paliek pēc atmaksām un nodokļa.",
-    "gross": "Bruto pārdošana",
-    "refunds": "Atmaksas",
-    "net": "Neto pārdošana",
-    "taxEstimated": "aprēķināts pēc jūsu nodokļa likmes",
-    "taxNone": "Jūsu food truck nav iestatīta nodokļa likme, tāpēc nodoklis šeit netiek aprēķināts.",
-    "byChannel": "Bruto pārdošana pa kanāliem",
-    "byPayment": "Bruto pārdošana pa maksājuma veidiem",
     "online": "Tiešsaistē",
     "walkUp": "Uz vietas",
     "cardOnline": "Karte tiešsaistē",
-    "payAtTruck": "Maksājiet saņemot",
-    "cost": "Pārdoto ēdienu izmaksas",
-    "profit": "Peļņa",
-    "coverage": "{total, plural, zero {Izmaksas iestatītas {withCost} no # pārdotajiem ēdieniem} one {Izmaksas iestatītas {withCost} no # pārdotā ēdiena} other {Izmaksas iestatītas {withCost} no # pārdotajiem ēdieniem}}",
-    "partial": "Ēdieni bez izmaksām netiek ieskaitīti izmaksās, tāpēc šī peļņa ir lielāka, nekā ir patiesībā. Pievienojiet izmaksas katram ēdienam sadaļā Ēdienkarte.",
-    "noCosts": "Nevienam ēdienam vēl nav izmaksu. Pievienojiet izmaksas saviem ēdieniem sadaļā Ēdienkarte, lai redzētu savu peļņu.",
-    "byEvent": "Pa pasākumiem",
-    "event": "Pasākums",
-    "sales": "Neto pārdošana",
-    "eventNoProfit": "Svītra nozīmē, ka ne visiem tur pārdotajiem ēdieniem ir izmaksas."
+    "payAtTruck": "Maksājiet saņemot"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "bez likmes"
   },
   "daily": {
-    "title": "Dienas kopsummas pa PVN likmēm",
-    "help": "Viena rinda par katru dienu un PVN likmi — jūsu e-atskaišu platformai.",
-    "period": "Periods",
-    "custom": "Pielāgoti datumi",
-    "from": "No",
-    "to": "Līdz",
-    "button": "Dienas kopsummas pa PVN likmēm (CSV)",
     "badRange": "Izvēlieties sākuma datumu, kas nav vēlāks par beigu datumu.",
     "failed": "Neizdevās izveidot datni — lūdzu, mēģiniet vēlreiz."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, zero {{count} pasūtījumi bez PVN likmes nav iekļauti.} one {{count} pasūtījums bez PVN likmes nav iekļauts.} other {{count} pasūtījumi bez PVN likmes nav iekļauti.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks nevar importēt rēķinus, ja ir iestatīts tirdzniecības nodoklis. Izmantojiet dienas kopsavilkumu vai savienojiet QuickBooks sadaļā Iestatījumi.",
     "help": {
       "xero": "Xero atveriet Sales › Invoices › Import. Kredītrēķini ir tajā pašā failā.",
       "quickbooks": "QuickBooks atveriet Jauns › Importēt datus › Rēķini. Failā ir tikai dienas rēķini: atmaksas un izmaiņas ievadiet manuāli pēc dienas kopsavilkuma.",
       "sage": "Sage vispirms izveidojiet klientu ar nosaukumu “HatchGrab daily sales” un atsauci HATCHGRAB. Pēc tam importējiet failu sadaļā Pārdošana › Ātrie ieraksti."
     },
     "downloaded": "{n, plural, zero {Lejupielādētas # dienas} one {Lejupielādēta # diena} other {Lejupielādētas # dienas}}",
-    "noSales": "Šajos datumos nav pārdošanas.",
     "err": {
       "noDays": "Šajos datumos vēl nav pabeigtu tirdzniecības dienu.",
       "tooLong": "Izvēlieties ne vairāk kā gadu vienlaikus.",
@@ -290,40 +219,141 @@
     "accNote": "Tirgi, kas slēgti agrāk vai kuros pasūtījumi tika apturēti, automātiski netiek ņemti vērā. Balstīts tikai uz HatchGrab pieņemtajiem pasūtījumiem."
   },
   "accountingTab": {
-    "settings": "Iestatījumi ›",
     "notConnected": "Savienojiet Xero vai QuickBooks, lai pārdošanu sūtītu automātiski.",
-    "summariesTitle": "Dienas kopsavilkumi",
-    "colDay": "Diena",
-    "colMarkets": "Tirgi",
-    "colTotal": "Kopā",
-    "colStatus": "Statuss",
-    "colReference": "Atsauce",
-    "refund": "+ atmaksa −{amount}",
-    "details": "Detaļas",
-    "download": "⬇ Lejupielādēt",
     "status": {
-      "sent": "Nosūtīts",
-      "draft": "Nosūtīts kā melnraksts",
       "failed": "Neizdevās nosūtīt — mēģina vēlreiz",
       "paused": "Apturēts — vēlreiz izvēlieties kontu",
-      "nothing": "Nav ko sūtīt",
-      "notTrading": "Netirgoja",
-      "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu",
-      "sending": "Drīz tiks nosūtīts"
+      "waiting": "Gaida — aizveriet {event}, lai pabeigtu šo dienu"
     }
   },
   "sales": {
-    "followsDates": "Viss zemāk atbilst šiem datumiem",
-    "average": "Vidējais pasūtījums",
-    "whatSold": "Kas tika pārdots",
-    "allItems": "Visas preces ›",
-    "money": "Nauda",
-    "dlOrders": "⬇ Pasūtījumi (izklājlapa)",
-    "dlEvents": "⬇ Pasākumi (izklājlapa)",
-    "dlDaily": "⬇ Dienas kopsavilkums",
-    "downloadHelp": "Xero, QuickBooks un Sage datnes importē tieši attiecīgajā programmā. Izklājlapas atveras programmā Excel vai Numbers. FreeAgent: iedodiet grāmatvedim dienas kopsavilkumu.",
-    "sentTo": "Nosūtīts uz {program}",
-    "draftsOn": "melnraksti ieslēgti",
-    "clamped": "Rādītas šo datumu pēdējās dienas: {n}."
+    "whatSold": "Kas tika pārdots"
+  },
+  "one": {
+    "chips": {
+      "label": "Datumi",
+      "thisWeek": "Šī nedēļa",
+      "lastWeek": "Pagājušā nedēļa",
+      "thisMonth": "Šis mēnesis",
+      "lastMonth": "Pagājušais mēnesis",
+      "choose": "Izvēlēties datumus"
+    },
+    "allMarkets": "Visi tirgi",
+    "marketLabel": "Tirgus",
+    "noMarket": "Bez tirgus",
+    "download": "Lejupielādēt",
+    "change": {
+      "week": "{pct} salīdzinot ar iepriekšējo nedēļu",
+      "month": "{pct} salīdzinot ar iepriekšējo mēnesi",
+      "days": "{pct} salīdzinot ar {n, plural, zero {iepriekšējām # dienām} one {iepriekšējo # dienu} other {iepriekšējām # dienām}}"
+    },
+    "tile": {
+      "sales": "Pārdošana",
+      "profit": "Peļņa no pozīcijām",
+      "orders": "Pasūtījumi",
+      "average": "Vidējais pasūtījums"
+    },
+    "profitPct": "{pct} no pārdošanas",
+    "profitHelp": "Pārdošana mīnus pozīciju izmaksas. Bez degvielas, vietas maksas un algām.",
+    "profitAdd": "Pievienojiet pozīciju izmaksas, lai redzētu peļņu ›",
+    "profitPartial": "Tiek skaitītas tikai pozīcijas ar izmaksām.",
+    "also": "Vēl: {list}",
+    "tips": "{amount} dzeramnauda",
+    "refunded": "{amount} atmaksāts",
+    "byDay": {
+      "title": "Pa dienām",
+      "day": "Diena",
+      "market": "Tirgus",
+      "orders": "Pasūtījumi",
+      "sales": "Pārdošana",
+      "profit": "Peļņa no pozīcijām",
+      "trading": "{n, plural, zero {# tirdzniecības dienu} one {# tirdzniecības diena} other {# tirdzniecības dienas}}",
+      "closed": "{n, plural, zero {# slēgtu dienu} one {# slēgta diena} other {# slēgtas dienas}}",
+      "tapHint": "pieskarieties dienai, lai redzētu sīkāk",
+      "ordersN": "{n, plural, zero {# pasūtījumu} one {# pasūtījums} other {# pasūtījumi}}",
+      "marketsN": "{n, plural, zero {# tirgu} one {# tirgus} other {# tirgi}}"
+    },
+    "status": {
+      "in": "✓ Programmā {program}",
+      "draft": "Melnraksts programmā {program}",
+      "tomorrow": "Tiks nosūtīts rīt",
+      "attention": "! Nepieciešama uzmanība"
+    },
+    "corner": {
+      "connected": "✓ {program} katru rītu",
+      "accounting": "Grāmatvedība ›",
+      "connectLine": "Sūtiet pārdošanu uz Xero vai QuickBooks automātiski",
+      "connect": "Savienot ›"
+    },
+    "day": {
+      "markets": "Tirgi",
+      "sent": "Nosūtīts uz {program}",
+      "orders": "Pasūtījumi"
+    },
+    "sold": {
+      "all": "{n, plural, zero {Visas # pozīcijas ›} one {Visa # pozīcija ›} other {Visas # pozīcijas ›}}"
+    },
+    "paid": {
+      "title": "Kā klienti maksāja",
+      "online": "Karte tiešsaistē",
+      "card": "Karte uz vietas",
+      "cash": "Skaidra nauda",
+      "unmarked": "Nav reģistrēts"
+    },
+    "seeAll": "{n, plural, zero {Skatīt visus # pasūtījumus ›} one {Skatīt visu # pasūtījumu ›} other {Skatīt visus # pasūtījumus ›}}",
+    "back": "‹ Atpakaļ uz pārskatu",
+    "accountingLinkOn": "✓ Grāmatvedība ›",
+    "none": {
+      "title": "Nav pārdošanas no {from} līdz {to}",
+      "last": "Jūsu pēdējā pārdošana bija {date}.",
+      "show": "Rādīt nedēļu no {date}"
+    },
+    "banner": {
+      "failed": "{day} netika nosūtīts uz {program}.",
+      "tryAgain": "Mēģināt vēlreiz",
+      "seeWhy": "Skatīt iemeslu",
+      "revoked": "{program} ir atvienots. Pārdošana netiek sūtīta.",
+      "reconnect": "Savienot vēlreiz"
+    },
+    "dl": {
+      "forYou": "Jums",
+      "forAccountant": "Jūsu grāmatvedim",
+      "summary": "Pārdošanas kopsavilkums (PDF)",
+      "orders": "Visi pasūtījumi (CSV)",
+      "import": "{program} importa datne",
+      "accountant": "Grāmatveža pārskats (CSV)",
+      "daily": "Dienas {tax} kopsummas (CSV)",
+      "yours": "· jūsu programma",
+      "footer": "Visās datnēs izmantoti augstāk izvēlētie datumi un tirgus.",
+      "wholeMonth": "· {period}, viss mēnesis",
+      "wholeMonths": "· {period}, pilni mēneši",
+      "wholePeriod": "· {period}, viss periods",
+      "allMarkets": "· visi tirgi",
+      "upsell": "Sūtiet uz Xero vai QuickBooks automātiski",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Pārdošanas kopsavilkums",
+      "footer": "Izveidots ar HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Aizvērt",
+    "at": "{day} plkst. {time}",
+    "each": "Katru rītu vakardienas pārdošana tiek nosūtīta uz {program}. Uz vietas nekas nav jādara.",
+    "lastSent": "Pēdējoreiz nosūtīts: {when} ({day}) · Nākamais: {next}",
+    "notSent": "Vēl nekas nav nosūtīts · Nākamais: {next}",
+    "whatsSent": "Kas ir nosūtīts",
+    "drafts": "Saglabāt kā melnrakstus programmā {program}",
+    "draftsHelp": "Apstipriniet katru dienu programmā {program}, pirms tā kļūst galīga.",
+    "uses": "Jūsu grāmatvedis izmanto",
+    "usesHelp": "Viņa datne būs pirmā izvēlnē Lejupielādēt.",
+    "usesOther": "Cits / nezinu",
+    "settings": "Grāmatveža iestatījumi",
+    "settingsHelp": "Iestatīts jūsu vietā. Mainiet tikai tad, ja to lūdz grāmatvedis.",
+    "where": "Kur nonāk pārdošana un maksājumi",
+    "missing": "Šī konta trūkst. Izvēlieties kontu vai izveidojiet trūkstošos kontus.",
+    "setUp": "Izveidot trūkstošos kontus",
+    "stripe": "Izmantojat arī paša Stripe {program} lietotni? Sasaistiet Stripe izmaksas ar kontu “Stripe starpkonts”, nevis ar pārdošanu, lai pārdošana netiktu ieskaitīta divreiz."
   }
 }

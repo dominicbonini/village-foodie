@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 기간",
-    "event": "📍 영업 일정",
-    "filterBy": "필터",
     "range": "<from></from><sep>~</sep><until></until>",
-    "selectEvent": "영업 일정 선택…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "영업 일정",
-    "viewReport": "보고서 보기",
     "loading": "불러오는 중…",
     "orders": "📋 주문",
     "items": "📦 메뉴",
     "exportCsv": "⬇ CSV 내보내기"
   },
-  "empty": {
-    "noOrders": "이 기간에 주문이 없습니다.",
-    "selectEvent": "보고서를 보려면 위에서 영업 일정을 선택하세요."
-  },
-  "revenue": {
-    "title": "매출 내역",
-    "deals": "세트 메뉴 매출",
-    "modifiers": "옵션 추가 요금",
-    "foodSales": "음식 매출",
-    "total": "합계",
-    "other": "기타",
-    "tax": "세금",
-    "tips": "팁",
-    "serviceFees": "서비스 수수료",
-    "cardFees": "카드 수수료"
-  },
-  "dealsCard": {
-    "title": "세트 메뉴"
-  },
-  "custom": {
-    "title": "맞춤 요청",
-    "paidModifiers": "유료 옵션",
-    "customerNotes": "손님 메모",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "메뉴",
-    "modifier": "옵션",
     "qty": "수량",
     "total": "합계",
     "date": "날짜",
@@ -82,37 +49,11 @@
     "customerOnline": "손님 온라인 주문",
     "placedByTruck": "푸드트럭에서 입력"
   },
-  "presets": {
-    "label": "기간",
-    "custom": "직접 설정",
-    "thisMonth": "이번 달",
-    "lastMonth": "지난달",
-    "lastQuarter": "지난 분기",
-    "lastTaxYear": "지난 과세 연도"
-  },
   "accounts": {
-    "title": "세무사 제출용",
-    "help": "매출은 영업 일정 당일 기준으로 집계됩니다. 총매출은 손님이 결제한 금액이고, 순매출은 환불과 세금을 뺀 금액입니다.",
-    "gross": "총매출",
-    "refunds": "환불",
-    "net": "순매출",
-    "taxEstimated": "설정한 세율로 추정",
-    "taxNone": "푸드트럭에 설정된 세율이 없어 여기에서는 세금을 계산하지 않습니다.",
-    "byChannel": "채널별 총매출",
-    "byPayment": "결제 수단별 총매출",
     "online": "온라인",
     "walkUp": "현장 주문",
     "cardOnline": "온라인 카드 결제",
-    "payAtTruck": "현장에서 결제",
-    "cost": "판매 메뉴 원가",
-    "profit": "이익",
-    "coverage": "{total, plural, one {판매된 메뉴 #개 중 원가 설정: {withCost}개} other {판매된 메뉴 #개 중 원가 설정: {withCost}개}}",
-    "partial": "원가가 없는 메뉴는 원가에서 빠지므로 이익이 실제보다 높게 표시됩니다. 메뉴에서 각 메뉴의 원가를 추가하세요.",
-    "noCosts": "아직 원가가 설정된 메뉴가 없습니다. 이익을 보려면 메뉴에서 원가를 추가하세요.",
-    "byEvent": "영업 일정별",
-    "event": "영업 일정",
-    "sales": "순매출",
-    "eventNoProfit": "대시(–)는 그 영업 일정에서 판매한 메뉴 중 원가가 없는 메뉴가 있다는 뜻입니다."
+    "payAtTruck": "현장에서 결제"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "세율 없음"
   },
   "daily": {
-    "title": "부가세율별 일별 합계",
-    "help": "날짜와 부가세율별로 한 행씩 나옵니다. 전자 보고 플랫폼용입니다.",
-    "period": "기간",
-    "custom": "직접 설정",
-    "from": "시작",
-    "to": "종료",
-    "button": "부가세율별 일별 합계(CSV)",
     "badRange": "시작 날짜는 종료 날짜와 같거나 그 이전으로 선택하세요.",
     "failed": "파일을 만들지 못했어요. 다시 시도해 주세요."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.} other {부가세율이 없는 주문 {count}건은 포함되지 않았습니다.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks에 판매세가 설정되어 있으면 청구서를 가져올 수 없습니다. 일일 요약을 쓰거나 설정에서 QuickBooks를 연결하세요.",
     "help": {
       "xero": "Xero에서 Sales › Invoices › Import로 이동하세요. 크레딧 노트도 같은 파일에 들어 있습니다.",
       "quickbooks": "QuickBooks에서 새로 만들기 › 데이터 가져오기 › 청구서로 이동하세요. 이 파일에는 일별 청구서만 들어 있습니다. 환불과 변경 사항은 일일 요약을 보고 직접 입력하세요.",
       "sage": "Sage에서 먼저 참조 코드 HATCHGRAB으로 “HatchGrab daily sales”라는 고객을 만드세요. 그런 다음 판매 › 빠른 입력에서 파일을 가져오세요."
     },
     "downloaded": "{n, plural, other {#일 치 다운로드함}}",
-    "noSales": "이 기간에는 매출이 없습니다.",
     "err": {
       "noDays": "이 기간에는 아직 마감된 영업일이 없습니다.",
       "tooLong": "한 번에 1년 이내로 선택하세요.",
@@ -290,40 +219,141 @@
     "accNote": "일찍 마감했거나 주문을 일찍 중단한 마켓은 자동으로 제외돼요. HatchGrab에서 받은 주문만 기준으로 해요."
   },
   "accountingTab": {
-    "settings": "설정 ›",
     "notConnected": "Xero 또는 QuickBooks를 연결하여 매출을 자동으로 보내세요.",
-    "summariesTitle": "일일 요약",
-    "colDay": "날짜",
-    "colMarkets": "마켓",
-    "colTotal": "합계",
-    "colStatus": "상태",
-    "colReference": "참조 번호",
-    "refund": "+ 환불 −{amount}",
-    "details": "상세",
-    "download": "⬇ 다운로드",
     "status": {
-      "sent": "전송됨",
-      "draft": "임시 저장으로 전송됨",
       "failed": "보내지 못함 — 다시 시도 중",
       "paused": "일시 중지됨 — 계정을 다시 선택하세요",
-      "nothing": "보낼 내역 없음",
-      "notTrading": "영업 안 함",
-      "waiting": "대기 중 — 이 날을 마치려면 {event}을(를) 마감하세요",
-      "sending": "곧 전송"
+      "waiting": "대기 중 — 이 날을 마치려면 {event}을(를) 마감하세요"
     }
   },
   "sales": {
-    "followsDates": "아래 내용은 모두 이 날짜를 따릅니다",
-    "average": "평균 주문 금액",
-    "whatSold": "판매된 품목",
-    "allItems": "전체 품목 ›",
-    "money": "금액",
-    "dlOrders": "⬇ 주문 (스프레드시트)",
-    "dlEvents": "⬇ 영업 일정 (스프레드시트)",
-    "dlDaily": "⬇ 일일 요약",
-    "downloadHelp": "Xero, QuickBooks, Sage 파일은 해당 프로그램에 바로 가져올 수 있습니다. 스프레드시트는 Excel이나 Numbers에서 열립니다. FreeAgent: 일일 요약을 세무사에게 전달하세요.",
-    "sentTo": "{program}(으)로 전송됨",
-    "draftsOn": "임시 저장 켜짐",
-    "clamped": "이 기간의 최근 {n}일을 표시합니다."
+    "whatSold": "판매된 품목"
+  },
+  "one": {
+    "chips": {
+      "label": "날짜",
+      "thisWeek": "이번 주",
+      "lastWeek": "지난주",
+      "thisMonth": "이번 달",
+      "lastMonth": "지난달",
+      "choose": "날짜 선택"
+    },
+    "allMarkets": "전체 마켓",
+    "marketLabel": "마켓",
+    "noMarket": "마켓 없음",
+    "download": "다운로드",
+    "change": {
+      "week": "지난주 대비 {pct}",
+      "month": "지난달 대비 {pct}",
+      "days": "이전 {n}일 대비 {pct}"
+    },
+    "tile": {
+      "sales": "매출",
+      "profit": "품목 이익",
+      "orders": "주문",
+      "average": "평균 주문 금액"
+    },
+    "profitPct": "매출의 {pct}",
+    "profitHelp": "매출에서 품목 원가를 뺀 금액이에요. 연료비, 자릿세, 인건비는 포함되지 않아요.",
+    "profitAdd": "품목 원가를 입력하면 이익을 볼 수 있어요 ›",
+    "profitPartial": "원가가 입력된 품목만 계산돼요.",
+    "also": "기타: {list}",
+    "tips": "팁 {amount}",
+    "refunded": "환불 {amount}",
+    "byDay": {
+      "title": "일별",
+      "day": "날짜",
+      "market": "마켓",
+      "orders": "주문",
+      "sales": "매출",
+      "profit": "품목 이익",
+      "trading": "{n, plural, other {영업일 #일}}",
+      "closed": "{n, plural, other {휴무일 #일}}",
+      "tapHint": "날짜를 탭하면 자세히 볼 수 있어요",
+      "ordersN": "{n, plural, other {주문 #건}}",
+      "marketsN": "{n, plural, other {마켓 #곳}}"
+    },
+    "status": {
+      "in": "✓ {program}에 반영됨",
+      "draft": "{program}에 초안",
+      "tomorrow": "내일 전송",
+      "attention": "! 확인 필요"
+    },
+    "corner": {
+      "connected": "✓ 매일 아침 {program}로 전송",
+      "accounting": "회계 ›",
+      "connectLine": "매출을 Xero 또는 QuickBooks로 자동 전송",
+      "connect": "연결 ›"
+    },
+    "day": {
+      "markets": "마켓",
+      "sent": "{program}로 보낸 내역",
+      "orders": "주문"
+    },
+    "sold": {
+      "all": "품목 {n}개 모두 ›"
+    },
+    "paid": {
+      "title": "손님 결제 방법",
+      "online": "온라인 카드",
+      "card": "현장 카드",
+      "cash": "현금",
+      "unmarked": "기록 안 됨"
+    },
+    "seeAll": "주문 {n}건 모두 보기 ›",
+    "back": "‹ 보고서로 돌아가기",
+    "accountingLinkOn": "✓ 회계 ›",
+    "none": {
+      "title": "{from}~{to} 매출 없음",
+      "last": "마지막 매출은 {date}이었어요.",
+      "show": "{date} 주 보기"
+    },
+    "banner": {
+      "failed": "{day} 내역을 {program}로 보내지 못했어요.",
+      "tryAgain": "다시 시도",
+      "seeWhy": "이유 보기",
+      "revoked": "{program} 연결이 끊어졌어요. 매출이 전송되지 않고 있어요.",
+      "reconnect": "다시 연결"
+    },
+    "dl": {
+      "forYou": "사장님용",
+      "forAccountant": "세무사용",
+      "summary": "매출 요약 (PDF)",
+      "orders": "전체 주문 (CSV)",
+      "import": "{program} 가져오기 파일",
+      "accountant": "세무사 보고서 (CSV)",
+      "daily": "일별 {tax} 합계 (CSV)",
+      "yours": "· 사용 중인 프로그램",
+      "footer": "모든 파일에 위의 날짜와 마켓이 적용돼요.",
+      "wholeMonth": "· {period}, 한 달 전체",
+      "wholeMonths": "· {period}, 월 단위 전체",
+      "wholePeriod": "· {period}, 기간 전체",
+      "allMarkets": "· 전체 마켓",
+      "upsell": "매출을 Xero 또는 QuickBooks로 자동 전송",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "매출 요약",
+      "footer": "HatchGrab으로 작성 · {date}"
+    }
+  },
+  "panel": {
+    "close": "닫기",
+    "at": "{day} {time}",
+    "each": "매일 아침 전날 매출이 {program}로 전송돼요. 트럭에서 따로 할 일은 없어요.",
+    "lastSent": "마지막 전송: {when} ({day}) · 다음: {next}",
+    "notSent": "아직 보낸 내역 없음 · 다음: {next}",
+    "whatsSent": "보낸 내역",
+    "drafts": "{program}에 초안으로 저장",
+    "draftsHelp": "{program}에서 하루씩 승인해야 확정돼요.",
+    "uses": "세무사가 쓰는 프로그램",
+    "usesHelp": "해당 파일을 다운로드 메뉴 맨 위에 보여줘요.",
+    "usesOther": "기타 / 잘 모름",
+    "settings": "세무사 설정",
+    "settingsHelp": "미리 설정되어 있어요. 세무사가 요청할 때만 바꾸세요.",
+    "where": "매출과 결제가 기록되는 곳",
+    "missing": "이 계정이 없어요. 계정을 선택하거나 없는 계정을 만드세요.",
+    "setUp": "없는 계정 만들기",
+    "stripe": "Stripe 자체의 {program} 앱도 쓰고 계신가요? Stripe 정산금은 매출이 아니라 “Stripe 미정산금”과 대사하세요. 그래야 매출이 두 번 잡히지 않아요."
   }
 }

@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Interval de date",
-    "event": "📍 Eveniment",
-    "filterBy": "Filtrați după",
     "range": "<from></from><sep>până la</sep><until></until>",
-    "selectEvent": "Alegeți un eveniment…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Eveniment",
-    "viewReport": "Vedeți raportul",
     "loading": "Se încarcă…",
     "orders": "📋 Comenzi",
     "items": "📦 Produse",
     "exportCsv": "⬇ Exportați CSV"
   },
-  "empty": {
-    "noOrders": "Nu există comenzi în această perioadă.",
-    "selectEvent": "Alegeți mai sus un eveniment pentru a-i vedea raportul."
-  },
-  "revenue": {
-    "title": "Defalcarea veniturilor",
-    "deals": "Venituri din combo-uri",
-    "modifiers": "Suplimente pentru opțiuni",
-    "foodSales": "Vânzări de mâncare",
-    "total": "Total",
-    "other": "Altele",
-    "tax": "TVA",
-    "tips": "Bacșiș",
-    "serviceFees": "Taxe de serviciu",
-    "cardFees": "Comisioane card"
-  },
-  "dealsCard": {
-    "title": "Combo-uri"
-  },
-  "custom": {
-    "title": "Personalizări",
-    "paidModifiers": "Opțiuni contra cost",
-    "customerNotes": "Note de la clienți",
-    "note": "„{note}”"
-  },
   "table": {
     "item": "Produs",
-    "modifier": "Opțiune",
     "qty": "Cant.",
     "total": "Total",
     "date": "Data",
@@ -82,37 +49,11 @@
     "customerOnline": "Client online",
     "placedByTruck": "Plasată de food truck"
   },
-  "presets": {
-    "label": "Perioadă",
-    "custom": "Date personalizate",
-    "thisMonth": "Luna aceasta",
-    "lastMonth": "Luna trecută",
-    "lastQuarter": "Trimestrul trecut",
-    "lastTaxYear": "Anul fiscal trecut"
-  },
   "accounts": {
-    "title": "Pentru contabil",
-    "help": "Vânzările se socotesc în ziua evenimentului. Brut înseamnă ce au plătit clienții. Net înseamnă ce rămâne după rambursări și TVA.",
-    "gross": "Vânzări brute",
-    "refunds": "Rambursări",
-    "net": "Vânzări nete",
-    "taxEstimated": "estimată după cota dumneavoastră de TVA",
-    "taxNone": "Food truck-ul dumneavoastră nu are setată o cotă de TVA, așa că aici nu se calculează TVA.",
-    "byChannel": "Vânzări brute pe canal",
-    "byPayment": "Vânzări brute pe metodă de plată",
     "online": "Online",
     "walkUp": "La fața locului",
     "cardOnline": "Card online",
-    "payAtTruck": "Plătiți la ridicare",
-    "cost": "Costul preparatelor vândute",
-    "profit": "Profit",
-    "coverage": "{total, plural, one {Cost setat pentru {withCost} din # preparat vândut} few {Cost setat pentru {withCost} din # preparate vândute} other {Cost setat pentru {withCost} din # de preparate vândute}}",
-    "partial": "Preparatele fără cost nu sunt incluse în cost, așa că acest profit este mai mare decât în realitate. Adăugați un cost pentru fiecare preparat în Meniu.",
-    "noCosts": "Niciun preparat nu are încă un cost. Adăugați costuri preparatelor în Meniu pentru a vedea profitul.",
-    "byEvent": "Pe evenimente",
-    "event": "Eveniment",
-    "sales": "Vânzări nete",
-    "eventNoProfit": "O liniuță înseamnă că nu toate preparatele vândute acolo au un cost."
+    "payAtTruck": "Plătiți la ridicare"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "fără cotă"
   },
   "daily": {
-    "title": "Totaluri zilnice pe cote de TVA",
-    "help": "Un rând pentru fiecare zi și cotă de TVA, pentru platforma dumneavoastră de raportare electronică.",
-    "period": "Perioadă",
-    "custom": "Date personalizate",
-    "from": "De la",
-    "to": "Până la",
-    "button": "Totaluri zilnice pe cote de TVA (CSV)",
     "badRange": "Alegeți o dată de început care nu este după data de sfârșit.",
     "failed": "Nu s-a putut crea fișierul — vă rugăm să încercați din nou."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} comandă fără cotă de TVA nu este inclusă.} few {{count} comenzi fără cotă de TVA nu sunt incluse.} other {{count} de comenzi fără cotă de TVA nu sunt incluse.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks nu poate importa facturi când taxa pe vânzări este configurată. Folosiți rezumatul zilnic sau conectați QuickBooks din Setări.",
     "help": {
       "xero": "În Xero, mergeți la Sales › Invoices › Import. Facturile de stornare sunt în același fișier.",
       "quickbooks": "În QuickBooks, mergeți la Nou › Importare date › Facturi. Fișierul conține doar facturile zilnice: introduceți manual rambursările și modificările, pe baza rezumatului zilnic.",
       "sage": "În Sage, creați mai întâi un client numit „HatchGrab daily sales” cu referința HATCHGRAB. Apoi importați fișierul din Vânzări › Înregistrări rapide."
     },
     "downloaded": "{n, plural, one {# zi descărcată} few {# zile descărcate} other {# de zile descărcate}}",
-    "noSales": "Nu există vânzări în această perioadă.",
     "err": {
       "noDays": "Încă nu există zile de vânzare încheiate în acest interval.",
       "tooLong": "Alegeți cel mult un an o dată.",
@@ -290,40 +219,141 @@
     "accNote": "Piețele închise mai devreme sau cu comenzile oprite sunt excluse automat. Se bazează doar pe comenzile primite în HatchGrab."
   },
   "accountingTab": {
-    "settings": "Setări ›",
     "notConnected": "Conectați Xero sau QuickBooks pentru a trimite automat vânzările.",
-    "summariesTitle": "Rezumate zilnice",
-    "colDay": "Zi",
-    "colMarkets": "Piețe",
-    "colTotal": "Total",
-    "colStatus": "Stare",
-    "colReference": "Referință",
-    "refund": "+ rambursare −{amount}",
-    "details": "Detalii",
-    "download": "⬇ Descărcați",
     "status": {
-      "sent": "Trimis",
-      "draft": "Trimis ca ciornă",
       "failed": "Nu s-a putut trimite — se reîncearcă",
       "paused": "Suspendat — alegeți din nou un cont",
-      "nothing": "Nimic de trimis",
-      "notTrading": "Fără activitate",
-      "waiting": "În așteptare — închideți {event} pentru a încheia această zi",
-      "sending": "Se trimite în curând"
+      "waiting": "În așteptare — închideți {event} pentru a încheia această zi"
     }
   },
   "sales": {
-    "followsDates": "Tot ce urmează folosește aceste date",
-    "average": "Comanda medie",
-    "whatSold": "Ce s-a vândut",
-    "allItems": "Toate produsele ›",
-    "money": "Bani",
-    "dlOrders": "⬇ Comenzi (foaie de calcul)",
-    "dlEvents": "⬇ Evenimente (foaie de calcul)",
-    "dlDaily": "⬇ Rezumat zilnic",
-    "downloadHelp": "Fișierele Xero, QuickBooks și Sage se importă direct în programul respectiv. Foile de calcul se deschid în Excel sau Numbers. FreeAgent: dați-i contabilului rezumatul zilnic.",
-    "sentTo": "Trimis către {program}",
-    "draftsOn": "ciorne activate",
-    "clamped": "Se afișează ultimele {n} zile din aceste date."
+    "whatSold": "Ce s-a vândut"
+  },
+  "one": {
+    "chips": {
+      "label": "Perioade",
+      "thisWeek": "Săptămâna aceasta",
+      "lastWeek": "Săptămâna trecută",
+      "thisMonth": "Luna aceasta",
+      "lastMonth": "Luna trecută",
+      "choose": "Alegeți datele"
+    },
+    "allMarkets": "Toate piețele",
+    "marketLabel": "Piață",
+    "noMarket": "Fără piață",
+    "download": "Descărcați",
+    "change": {
+      "week": "{pct} față de săptămâna anterioară",
+      "month": "{pct} față de luna anterioară",
+      "days": "{pct} față de {n, plural, one {# zi anterioară} few {cele # zile anterioare} other {cele # de zile anterioare}}"
+    },
+    "tile": {
+      "sales": "Vânzări",
+      "profit": "Profit pe produse",
+      "orders": "Comenzi",
+      "average": "Comandă medie"
+    },
+    "profitPct": "{pct} din vânzări",
+    "profitHelp": "Vânzările minus costul produselor. Fără combustibil, taxe de amplasament sau salarii.",
+    "profitAdd": "Adăugați costurile produselor pentru a vedea profitul ›",
+    "profitPartial": "Se iau în calcul doar produsele cu cost.",
+    "also": "În plus: {list}",
+    "tips": "{amount} bacșiș",
+    "refunded": "{amount} rambursat",
+    "byDay": {
+      "title": "Pe zile",
+      "day": "Zi",
+      "market": "Piață",
+      "orders": "Comenzi",
+      "sales": "Vânzări",
+      "profit": "Profit pe produse",
+      "trading": "{n, plural, one {# zi de vânzare} few {# zile de vânzare} other {# de zile de vânzare}}",
+      "closed": "{n, plural, one {# zi închis} few {# zile închis} other {# de zile închis}}",
+      "tapHint": "atingeți o zi pentru detalii",
+      "ordersN": "{n, plural, one {# comandă} few {# comenzi} other {# de comenzi}}",
+      "marketsN": "{n, plural, one {# piață} few {# piețe} other {# de piețe}}"
+    },
+    "status": {
+      "in": "✓ În {program}",
+      "draft": "Ciornă în {program}",
+      "tomorrow": "Se trimite mâine",
+      "attention": "! Necesită atenție"
+    },
+    "corner": {
+      "connected": "✓ {program} în fiecare dimineață",
+      "accounting": "Contabilitate ›",
+      "connectLine": "Trimiteți vânzările automat în Xero sau QuickBooks",
+      "connect": "Conectați ›"
+    },
+    "day": {
+      "markets": "Piețe",
+      "sent": "Trimis în {program}",
+      "orders": "Comenzi"
+    },
+    "sold": {
+      "all": "{n, plural, one {# produs ›} few {Toate cele # produse ›} other {Toate cele # de produse ›}}"
+    },
+    "paid": {
+      "title": "Cum au plătit clienții",
+      "online": "Card online",
+      "card": "Card la food truck",
+      "cash": "Numerar",
+      "unmarked": "Neînregistrat"
+    },
+    "seeAll": "{n, plural, one {Vedeți # comandă ›} few {Vedeți toate cele # comenzi ›} other {Vedeți toate cele # de comenzi ›}}",
+    "back": "‹ Înapoi la raport",
+    "accountingLinkOn": "✓ Contabilitate ›",
+    "none": {
+      "title": "Nicio vânzare între {from} și {to}",
+      "last": "Ultimele vânzări: {date}.",
+      "show": "Afișați săptămâna din {date}"
+    },
+    "banner": {
+      "failed": "Vânzările din {day} nu au fost trimise în {program}.",
+      "tryAgain": "Încercați din nou",
+      "seeWhy": "Vedeți motivul",
+      "revoked": "{program} este deconectat. Vânzările nu se trimit.",
+      "reconnect": "Reconectați"
+    },
+    "dl": {
+      "forYou": "Pentru dumneavoastră",
+      "forAccountant": "Pentru contabil",
+      "summary": "Rezumat vânzări (PDF)",
+      "orders": "Toate comenzile (CSV)",
+      "import": "Fișier de import {program}",
+      "accountant": "Raport pentru contabil (CSV)",
+      "daily": "Totaluri zilnice {tax} (CSV)",
+      "yours": "· programul dumneavoastră",
+      "footer": "Toate fișierele folosesc datele și piața de mai sus.",
+      "wholeMonth": "· {period}, luna întreagă",
+      "wholeMonths": "· {period}, luni întregi",
+      "wholePeriod": "· {period}, perioada întreagă",
+      "allMarkets": "· toate piețele",
+      "upsell": "Trimiteți automat în Xero sau QuickBooks",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Rezumat vânzări",
+      "footer": "Realizat cu HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Închideți",
+    "at": "{day} la {time}",
+    "each": "În fiecare dimineață, vânzările de ieri ajung în {program}. Nu aveți nimic de făcut la food truck.",
+    "lastSent": "Ultima trimitere: {when} ({day}) · Următoarea: {next}",
+    "notSent": "Nimic trimis încă · Următoarea: {next}",
+    "whatsSent": "Ce s-a trimis",
+    "drafts": "Salvați ca ciorne în {program}",
+    "draftsHelp": "Aprobați fiecare zi în {program} înainte să devină finală.",
+    "uses": "Contabilul dumneavoastră folosește",
+    "usesHelp": "Pune fișierul contabilului primul în Descărcați.",
+    "usesOther": "Altul / nu știu",
+    "settings": "Setări pentru contabil",
+    "settingsHelp": "Configurate pentru dumneavoastră. Modificați-le doar dacă vă cere contabilul.",
+    "where": "Unde ajung vânzările și plățile",
+    "missing": "Acest cont lipsește. Alegeți unul sau configurați conturile lipsă.",
+    "setUp": "Configurați conturile lipsă",
+    "stripe": "Folosiți și aplicația proprie Stripe pentru {program}? Asociați plățile Stripe cu „Cont de tranzit Stripe”, nu cu Vânzări, ca vânzările să nu fie numărate de două ori."
   }
 }

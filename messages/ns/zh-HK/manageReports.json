@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 日期範圍",
-    "event": "📍 活動",
-    "filterBy": "篩選方式",
     "range": "<from></from><sep>至</sep><until></until>",
-    "selectEvent": "選擇活動…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "活動",
-    "viewReport": "查看報告",
     "loading": "載入中…",
     "orders": "📋 訂單",
     "items": "📦 食品",
     "exportCsv": "⬇ 匯出 CSV"
   },
-  "empty": {
-    "noOrders": "此期間沒有訂單。",
-    "selectEvent": "請在上方選擇活動以查看其報告。"
-  },
-  "revenue": {
-    "title": "收入明細",
-    "deals": "套餐收入",
-    "modifiers": "附加選項加價",
-    "foodSales": "食品銷售",
-    "total": "總計",
-    "other": "其他",
-    "tax": "稅項",
-    "tips": "小費",
-    "serviceFees": "服務費",
-    "cardFees": "刷卡手續費"
-  },
-  "dealsCard": {
-    "title": "套餐優惠"
-  },
-  "custom": {
-    "title": "自訂選項",
-    "paidModifiers": "收費附加選項",
-    "customerNotes": "顧客備註",
-    "note": "「{note}」"
-  },
   "table": {
     "item": "食品",
-    "modifier": "附加選項",
     "qty": "數量",
     "total": "總計",
     "date": "日期",
@@ -82,37 +49,11 @@
     "customerOnline": "顧客網上落單",
     "placedByTruck": "美食車代落單"
   },
-  "presets": {
-    "label": "期間",
-    "custom": "自訂日期",
-    "thisMonth": "本月",
-    "lastMonth": "上月",
-    "lastQuarter": "上季",
-    "lastTaxYear": "上一個課稅年度"
-  },
   "accounts": {
-    "title": "給你的會計師",
-    "help": "銷售按活動當日計算。總額是顧客支付的金額。淨額是扣除退款及稅項後剩下的金額。",
-    "gross": "總銷售額",
-    "refunds": "退款",
-    "net": "淨銷售額",
-    "taxEstimated": "按你的稅率估算",
-    "taxNone": "你的美食車未設定稅率，因此這裏不會計算稅項。",
-    "byChannel": "按渠道劃分的總銷售額",
-    "byPayment": "按付款方式劃分的總銷售額",
     "online": "網上",
     "walkUp": "現場",
     "cardOnline": "網上信用卡",
-    "payAtTruck": "取餐時付款",
-    "cost": "已售菜式成本",
-    "profit": "利潤",
-    "coverage": "{total, plural, other {已售 # 份菜式中，{withCost} 份已設定成本}}",
-    "partial": "未設定成本的菜式不會計入成本，所以這個利潤比實際高。請在「餐牌」為每款菜式加入成本。",
-    "noCosts": "尚未有菜式設定成本。請在「餐牌」為菜式加入成本，以查看利潤。",
-    "byEvent": "按活動",
-    "event": "活動",
-    "sales": "淨銷售額",
-    "eventNoProfit": "顯示「–」代表該活動售出的菜式並非全部已設定成本。"
+    "payAtTruck": "取餐時付款"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "無稅率"
   },
   "daily": {
-    "title": "按增值稅率劃分的每日總額",
-    "help": "每日每個增值稅率一行，供你的電子申報平台使用。",
-    "period": "期間",
-    "custom": "自訂日期",
-    "from": "由",
-    "to": "至",
-    "button": "按增值稅率劃分的每日總額（CSV）",
     "badRange": "請選擇不遲於結束日期的開始日期。",
     "failed": "未能建立檔案，請再試一次。"
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, other {有 {count} 張沒有增值稅率的訂單未計算在內。}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks 設定了銷售稅後便無法匯入發票。請使用每日摘要，或在設定中連接 QuickBooks。",
     "help": {
       "xero": "在 Xero 中，前往 Sales › Invoices › Import。貸項通知單已包含在同一檔案內。",
       "quickbooks": "在 QuickBooks 中，前往 新增 › 匯入資料 › 發票。檔案只包含每日發票：退款及更改請參照每日摘要以人手輸入。",
       "sage": "在 Sage 中，請先建立名為「HatchGrab daily sales」的客戶，參考編號為 HATCHGRAB。然後在 銷售 › 快速輸入 匯入檔案。"
     },
     "downloaded": "{n, plural, other {已下載 # 日}}",
-    "noSales": "這段日期沒有銷售。",
     "err": {
       "noDays": "這段日期內暫時未有已完結的營業日。",
       "tooLong": "每次最多選擇一年。",
@@ -290,40 +219,141 @@
     "accNote": "提早收檔或提早停止接單的市集會自動剔除。只根據經 HatchGrab 收到的訂單計算。"
   },
   "accountingTab": {
-    "settings": "設定 ›",
     "notConnected": "連接 Xero 或 QuickBooks，即可自動傳送你的銷售資料。",
-    "summariesTitle": "每日摘要",
-    "colDay": "日期",
-    "colMarkets": "市集",
-    "colTotal": "總計",
-    "colStatus": "狀態",
-    "colReference": "參考編號",
-    "refund": "+ 退款 −{amount}",
-    "details": "詳情",
-    "download": "⬇ 下載",
     "status": {
-      "sent": "已傳送",
-      "draft": "已以草稿傳送",
       "failed": "未能傳送 — 正在重試",
       "paused": "已暫停 — 請重新選擇賬戶",
-      "nothing": "沒有需要傳送的資料",
-      "notTrading": "沒有營業",
-      "waiting": "等待中 — 請關閉 {event} 以完成這一日",
-      "sending": "即將傳送"
+      "waiting": "等待中 — 請關閉 {event} 以完成這一日"
     }
   },
   "sales": {
-    "followsDates": "以下所有內容按這些日期顯示",
-    "average": "平均訂單",
-    "whatSold": "賣出了甚麼",
-    "allItems": "所有項目 ›",
-    "money": "金錢",
-    "dlOrders": "⬇ 訂單（試算表）",
-    "dlEvents": "⬇ 活動（試算表）",
-    "dlDaily": "⬇ 每日摘要",
-    "downloadHelp": "Xero、QuickBooks 及 Sage 檔案可直接匯入該軟件。試算表可用 Excel 或 Numbers 開啟。FreeAgent：請把每日摘要交給你的會計師。",
-    "sentTo": "已傳送至 {program}",
-    "draftsOn": "草稿已開啟",
-    "clamped": "正顯示這些日期中最近 {n} 日。"
+    "whatSold": "賣出了甚麼"
+  },
+  "one": {
+    "chips": {
+      "label": "日期",
+      "thisWeek": "本星期",
+      "lastWeek": "上星期",
+      "thisMonth": "本月",
+      "lastMonth": "上月",
+      "choose": "選擇日期"
+    },
+    "allMarkets": "所有市集",
+    "marketLabel": "市集",
+    "noMarket": "沒有市集",
+    "download": "下載",
+    "change": {
+      "week": "比上星期 {pct}",
+      "month": "比上月 {pct}",
+      "days": "比之前 {n} 日 {pct}"
+    },
+    "tile": {
+      "sales": "銷售額",
+      "profit": "食品利潤",
+      "orders": "訂單",
+      "average": "平均每張訂單"
+    },
+    "profitPct": "佔銷售額 {pct}",
+    "profitHelp": "銷售額減去食品成本。不包括燃油、場地費或工資。",
+    "profitAdd": "加入食品成本即可查看利潤 ›",
+    "profitPartial": "只計算已設定成本的食品。",
+    "also": "另外：{list}",
+    "tips": "小費 {amount}",
+    "refunded": "已退款 {amount}",
+    "byDay": {
+      "title": "按日",
+      "day": "日期",
+      "market": "市集",
+      "orders": "訂單",
+      "sales": "銷售額",
+      "profit": "食品利潤",
+      "trading": "{n, plural, other {# 個營業日}}",
+      "closed": "{n, plural, other {# 日休息}}",
+      "tapHint": "點按日期查看詳情",
+      "ordersN": "{n, plural, other {# 張訂單}}",
+      "marketsN": "{n, plural, other {# 個市集}}"
+    },
+    "status": {
+      "in": "✓ 已在 {program}",
+      "draft": "{program} 草稿",
+      "tomorrow": "明天傳送",
+      "attention": "! 需要處理"
+    },
+    "corner": {
+      "connected": "✓ 每朝傳送至 {program}",
+      "accounting": "會計 ›",
+      "connectLine": "自動把銷售資料傳送至 Xero 或 QuickBooks",
+      "connect": "連接 ›"
+    },
+    "day": {
+      "markets": "市集",
+      "sent": "已傳送至 {program}",
+      "orders": "訂單"
+    },
+    "sold": {
+      "all": "全部 {n} 款食品 ›"
+    },
+    "paid": {
+      "title": "顧客付款方式",
+      "online": "網上信用卡",
+      "card": "美食車信用卡",
+      "cash": "現金",
+      "unmarked": "未記錄"
+    },
+    "seeAll": "查看全部 {n} 張訂單 ›",
+    "back": "‹ 返回報告",
+    "accountingLinkOn": "✓ 會計 ›",
+    "none": {
+      "title": "{from} 至 {to} 沒有銷售",
+      "last": "你上次有銷售是 {date}。",
+      "show": "顯示 {date} 那星期"
+    },
+    "banner": {
+      "failed": "{day} 的資料未能傳送至 {program}。",
+      "tryAgain": "再試一次",
+      "seeWhy": "查看原因",
+      "revoked": "{program} 已中斷連接。銷售資料沒有傳送。",
+      "reconnect": "重新連接"
+    },
+    "dl": {
+      "forYou": "給你",
+      "forAccountant": "給你的會計師",
+      "summary": "銷售摘要 (PDF)",
+      "orders": "所有訂單 (CSV)",
+      "import": "{program} 匯入檔案",
+      "accountant": "會計師報告 (CSV)",
+      "daily": "每日 {tax} 總額 (CSV)",
+      "yours": "· 你使用的軟件",
+      "footer": "所有檔案均按上方的日期及市集。",
+      "wholeMonth": "· {period}，全月",
+      "wholeMonths": "· {period}，完整月份",
+      "wholePeriod": "· {period}，整段期間",
+      "allMarkets": "· 所有市集",
+      "upsell": "自動把銷售資料傳送至 Xero 或 QuickBooks",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "銷售摘要",
+      "footer": "以 HatchGrab 製作 · {date}"
+    }
+  },
+  "panel": {
+    "close": "關閉",
+    "at": "{day} {time}",
+    "each": "每朝，前一日的銷售資料會傳送至 {program}。在美食車上無須做任何事。",
+    "lastSent": "上次傳送：{when}（{day}）· 下次：{next}",
+    "notSent": "尚未傳送 · 下次：{next}",
+    "whatsSent": "已傳送的內容",
+    "drafts": "在 {program} 儲存為草稿",
+    "draftsHelp": "每一日都要在 {program} 批核後才會落實。",
+    "uses": "你的會計師使用",
+    "usesHelp": "會把他們的檔案放在「下載」的第一位。",
+    "usesOther": "其他 / 不確定",
+    "settings": "會計師設定",
+    "settingsHelp": "已為你設定好。只在會計師要求時才更改。",
+    "where": "銷售及付款去向",
+    "missing": "此賬戶不存在。請選擇一個，或設定缺少的賬戶。",
+    "setUp": "設定缺少的賬戶",
+    "stripe": "同時使用 Stripe 本身的 {program} 應用程式？請把 Stripe 的撥款對應到「Stripe 待結算」，而不是「銷售」，以免銷售被重複計算。"
   }
 }

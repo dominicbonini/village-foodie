@@ -150,7 +150,7 @@ export interface AccountingView {
     provider: ProviderId; program: string; orgName: string | null
     status: 'active' | 'paused' | 'revoked'; pauseReason: string | null; pausePart: string | null; pausePartLabel: string | null
     drafts: boolean; draftsAvailable: boolean
-    lastSent: null | { at: string; day: string; amount: string; reference: string }
+    lastSent: null | { at: string; day: string; amount: string; reference: string; iso?: string; ymd?: string }
     failure: null | { day: string }
     rows: { row: AccountRow; picked: string | null; choices: Choice[] }[]
     taxRows: { key: string; rateMilli: number | null; picked: string | null; choices: Choice[] }[]
@@ -217,7 +217,8 @@ export async function accountingPage(db: SupabaseClient, truck: Truck, planAllow
       provider: after.provider, program: PROGRAM_NAMES[after.provider], orgName: after.org_name, status: after.status, pauseReason: after.pause_reason,
       pausePart: after.pause_part, pausePartLabel: rowLabel(t as unknown as (k: string, p?: Record<string, string>) => string, after.pause_part, taxWord),
       drafts: after.drafts, draftsAvailable: providerOf(after.provider).drafts,
-      lastSent: ls ? { at: atText(ls.at, b.locale, b.timeZone), day: dayText(ls.day, b.locale), amount: formatMinor(ls.amountMinor, { ...b.fmt, currency: ls.currency }), reference: ls.reference } : null,
+      // reports-one-1: + iso and ymd, for the panel's "Last sent: today 05:04 (Sat 19 Dec)"
+      lastSent: ls ? { at: atText(ls.at, b.locale, b.timeZone), day: dayText(ls.day, b.locale), amount: formatMinor(ls.amountMinor, { ...b.fmt, currency: ls.currency }), reference: ls.reference, iso: ls.at, ymd: ls.day } : null,
       failure: failedDoc ? { day: dayText(String(failedDoc.trading_day), b.locale) } : null,
       rows, taxRows, creatable, chartAt: after.chart_at, stale,
     },

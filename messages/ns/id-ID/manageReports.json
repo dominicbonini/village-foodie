@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Rentang tanggal",
-    "event": "📍 Acara",
-    "filterBy": "Saring menurut",
     "range": "<from></from><sep>sampai</sep><until></until>",
-    "selectEvent": "Pilih acara…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Acara",
-    "viewReport": "Lihat laporan",
     "loading": "Memuat…",
     "orders": "📋 Pesanan",
     "items": "📦 Item",
     "exportCsv": "⬇ Ekspor CSV"
   },
-  "empty": {
-    "noOrders": "Tidak ada pesanan untuk periode ini.",
-    "selectEvent": "Pilih acara di atas untuk melihat laporannya."
-  },
-  "revenue": {
-    "title": "Rincian pendapatan",
-    "deals": "Pendapatan promo",
-    "modifiers": "Biaya opsi tambahan",
-    "foodSales": "Penjualan makanan",
-    "total": "Total",
-    "other": "Lainnya",
-    "tax": "Pajak",
-    "tips": "Tip",
-    "serviceFees": "Biaya layanan",
-    "cardFees": "Biaya kartu"
-  },
-  "dealsCard": {
-    "title": "Promo"
-  },
-  "custom": {
-    "title": "Kustomisasi",
-    "paidModifiers": "Opsi tambahan berbayar",
-    "customerNotes": "Catatan pelanggan",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Item",
-    "modifier": "Opsi tambahan",
     "qty": "Jml",
     "total": "Total",
     "date": "Tanggal",
@@ -82,37 +49,11 @@
     "customerOnline": "Pelanggan online",
     "placedByTruck": "Dibuat oleh truk"
   },
-  "presets": {
-    "label": "Periode",
-    "custom": "Tanggal khusus",
-    "thisMonth": "Bulan ini",
-    "lastMonth": "Bulan lalu",
-    "lastQuarter": "Kuartal lalu",
-    "lastTaxYear": "Tahun pajak lalu"
-  },
   "accounts": {
-    "title": "Untuk akuntan Anda",
-    "help": "Penjualan dihitung pada hari acara. Kotor adalah yang dibayar pelanggan. Bersih adalah sisanya setelah pengembalian dana dan pajak.",
-    "gross": "Penjualan kotor",
-    "refunds": "Pengembalian dana",
-    "net": "Penjualan bersih",
-    "taxEstimated": "diperkirakan dari tarif pajak Anda",
-    "taxNone": "Tarif pajak belum diatur untuk truk Anda, jadi pajak tidak dihitung di sini.",
-    "byChannel": "Penjualan kotor per saluran",
-    "byPayment": "Penjualan kotor per pembayaran",
     "online": "Online",
     "walkUp": "Langsung di tempat",
     "cardOnline": "Kartu online",
-    "payAtTruck": "Bayar di truk",
-    "cost": "Modal hidangan terjual",
-    "profit": "Laba",
-    "coverage": "{total, plural, one {Modal diisi untuk {withCost} dari # hidangan terjual} other {Modal diisi untuk {withCost} dari # hidangan terjual}}",
-    "partial": "Hidangan tanpa modal tidak ikut dihitung, jadi laba ini lebih tinggi daripada yang sebenarnya. Isi modal tiap hidangan di Menu.",
-    "noCosts": "Belum ada hidangan yang modalnya diisi. Isi modal hidangan Anda di Menu untuk melihat laba.",
-    "byEvent": "Per acara",
-    "event": "Acara",
-    "sales": "Penjualan bersih",
-    "eventNoProfit": "Tanda pisah berarti tidak semua hidangan yang terjual di sana punya modal."
+    "payAtTruck": "Bayar di truk"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "tanpa tarif"
   },
   "daily": {
-    "title": "Total harian per tarif PPN",
-    "help": "Satu baris per hari dan tarif PPN, untuk platform pelaporan elektronik Anda.",
-    "period": "Periode",
-    "custom": "Tanggal khusus",
-    "from": "Dari",
-    "to": "Sampai",
-    "button": "Total harian per tarif PPN (CSV)",
     "badRange": "Pilih tanggal mulai yang sama dengan atau sebelum tanggal akhir.",
     "failed": "Tidak dapat membuat file — silakan coba lagi."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} pesanan tanpa tarif PPN tidak disertakan.} other {{count} pesanan tanpa tarif PPN tidak disertakan.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks tidak bisa mengimpor faktur jika pajak penjualan sudah diatur. Gunakan ringkasan harian, atau hubungkan QuickBooks di Pengaturan.",
     "help": {
       "xero": "Di Xero, buka Sales › Invoices › Import. Nota kredit ada di file yang sama.",
       "quickbooks": "Di QuickBooks, buka Baru › Impor data › Faktur. File ini hanya berisi faktur harian: masukkan pengembalian dana dan perubahan secara manual dari ringkasan harian.",
       "sage": "Di Sage, buat dulu pelanggan bernama “HatchGrab daily sales” dengan referensi HATCHGRAB. Lalu impor file di Penjualan › Entri cepat."
     },
     "downloaded": "{n, plural, other {# hari diunduh}}",
-    "noSales": "Tidak ada penjualan pada tanggal ini.",
     "err": {
       "noDays": "Belum ada hari berjualan yang selesai pada tanggal ini.",
       "tooLong": "Pilih rentang maksimal satu tahun.",
@@ -290,40 +219,141 @@
     "accNote": "Pasar yang tutup lebih awal atau menghentikan pesanan otomatis tidak dihitung. Hanya berdasarkan pesanan yang diterima di HatchGrab."
   },
   "accountingTab": {
-    "settings": "Pengaturan ›",
     "notConnected": "Hubungkan Xero atau QuickBooks untuk mengirim penjualan Anda secara otomatis.",
-    "summariesTitle": "Ringkasan harian",
-    "colDay": "Hari",
-    "colMarkets": "Pasar",
-    "colTotal": "Total",
-    "colStatus": "Status",
-    "colReference": "Referensi",
-    "refund": "+ pengembalian −{amount}",
-    "details": "Detail",
-    "download": "⬇ Unduh",
     "status": {
-      "sent": "Terkirim",
-      "draft": "Terkirim sebagai draf",
       "failed": "Gagal dikirim — mencoba lagi",
       "paused": "Dijeda — pilih akun lagi",
-      "nothing": "Tidak ada yang perlu dikirim",
-      "notTrading": "Tidak berjualan",
-      "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut",
-      "sending": "Segera dikirim"
+      "waiting": "Menunggu — tutup {event} untuk menyelesaikan hari tersebut"
     }
   },
   "sales": {
-    "followsDates": "Semua di bawah mengikuti tanggal ini",
-    "average": "Rata-rata pesanan",
-    "whatSold": "Yang terjual",
-    "allItems": "Semua item ›",
-    "money": "Uang",
-    "dlOrders": "⬇ Pesanan (spreadsheet)",
-    "dlEvents": "⬇ Acara (spreadsheet)",
-    "dlDaily": "⬇ Ringkasan harian",
-    "downloadHelp": "File Xero, QuickBooks, dan Sage langsung diimpor ke program tersebut. Spreadsheet bisa dibuka di Excel atau Numbers. FreeAgent: berikan ringkasan harian kepada akuntan Anda.",
-    "sentTo": "Dikirim ke {program}",
-    "draftsOn": "draf aktif",
-    "clamped": "Menampilkan {n} hari terakhir dari tanggal ini."
+    "whatSold": "Yang terjual"
+  },
+  "one": {
+    "chips": {
+      "label": "Tanggal",
+      "thisWeek": "Minggu ini",
+      "lastWeek": "Minggu lalu",
+      "thisMonth": "Bulan ini",
+      "lastMonth": "Bulan lalu",
+      "choose": "Pilih tanggal"
+    },
+    "allMarkets": "Semua pasar",
+    "marketLabel": "Pasar",
+    "noMarket": "Tanpa pasar",
+    "download": "Unduh",
+    "change": {
+      "week": "{pct} dibanding minggu sebelumnya",
+      "month": "{pct} dibanding bulan sebelumnya",
+      "days": "{pct} dibanding {n} hari sebelumnya"
+    },
+    "tile": {
+      "sales": "Penjualan",
+      "profit": "Laba item",
+      "orders": "Pesanan",
+      "average": "Rata-rata pesanan"
+    },
+    "profitPct": "{pct} dari penjualan",
+    "profitHelp": "Penjualan dikurangi biaya item. Tidak termasuk bensin, sewa lapak, atau gaji.",
+    "profitAdd": "Tambahkan biaya item untuk melihat laba ›",
+    "profitPartial": "Hanya item yang memiliki biaya yang dihitung.",
+    "also": "Juga: {list}",
+    "tips": "tip {amount}",
+    "refunded": "{amount} dikembalikan",
+    "byDay": {
+      "title": "Per hari",
+      "day": "Hari",
+      "market": "Pasar",
+      "orders": "Pesanan",
+      "sales": "Penjualan",
+      "profit": "Laba item",
+      "trading": "{n, plural, other {# hari berjualan}}",
+      "closed": "{n, plural, other {# hari tutup}}",
+      "tapHint": "ketuk hari untuk melihat detail",
+      "ordersN": "{n, plural, other {# pesanan}}",
+      "marketsN": "{n, plural, other {# pasar}}"
+    },
+    "status": {
+      "in": "✓ Di {program}",
+      "draft": "Draf di {program}",
+      "tomorrow": "Dikirim besok",
+      "attention": "! Perlu dicek"
+    },
+    "corner": {
+      "connected": "✓ {program} setiap pagi",
+      "accounting": "Akuntansi ›",
+      "connectLine": "Kirim penjualan ke Xero atau QuickBooks secara otomatis",
+      "connect": "Hubungkan ›"
+    },
+    "day": {
+      "markets": "Pasar",
+      "sent": "Dikirim ke {program}",
+      "orders": "Pesanan"
+    },
+    "sold": {
+      "all": "Semua {n} item ›"
+    },
+    "paid": {
+      "title": "Cara pelanggan membayar",
+      "online": "Kartu online",
+      "card": "Kartu di truk",
+      "cash": "Tunai",
+      "unmarked": "Tidak dicatat"
+    },
+    "seeAll": "Lihat semua {n} pesanan ›",
+    "back": "‹ Kembali ke laporan",
+    "accountingLinkOn": "✓ Akuntansi ›",
+    "none": {
+      "title": "Tidak ada penjualan dari {from} sampai {to}",
+      "last": "Penjualan terakhir Anda pada {date}.",
+      "show": "Tampilkan minggu {date}"
+    },
+    "banner": {
+      "failed": "{day} tidak terkirim ke {program}.",
+      "tryAgain": "Coba lagi",
+      "seeWhy": "Lihat alasannya",
+      "revoked": "{program} terputus. Penjualan tidak dikirim.",
+      "reconnect": "Hubungkan lagi"
+    },
+    "dl": {
+      "forYou": "Untuk Anda",
+      "forAccountant": "Untuk akuntan Anda",
+      "summary": "Ringkasan penjualan (PDF)",
+      "orders": "Semua pesanan (CSV)",
+      "import": "File impor {program}",
+      "accountant": "Laporan akuntan (CSV)",
+      "daily": "Total {tax} harian (CSV)",
+      "yours": "· software Anda",
+      "footer": "Semua file memakai tanggal dan pasar di atas.",
+      "wholeMonth": "· {period}, sebulan penuh",
+      "wholeMonths": "· {period}, bulan penuh",
+      "wholePeriod": "· {period}, seluruh periode",
+      "allMarkets": "· semua pasar",
+      "upsell": "Kirim penjualan ke Xero atau QuickBooks secara otomatis",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Ringkasan penjualan",
+      "footer": "Dibuat dengan HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Tutup",
+    "at": "{day} {time}",
+    "each": "Setiap pagi, penjualan kemarin dikirim ke {program}. Tidak perlu melakukan apa pun di truk.",
+    "lastSent": "Terakhir dikirim: {when} ({day}) · Berikutnya: {next}",
+    "notSent": "Belum ada yang dikirim · Berikutnya: {next}",
+    "whatsSent": "Apa saja yang sudah dikirim",
+    "drafts": "Simpan sebagai draf di {program}",
+    "draftsHelp": "Setujui setiap hari di {program} sebelum menjadi final.",
+    "uses": "Akuntan Anda memakai",
+    "usesHelp": "Menaruh file mereka paling atas di Unduh.",
+    "usesOther": "Lainnya / tidak yakin",
+    "settings": "Pengaturan akuntan",
+    "settingsHelp": "Sudah diatur untuk Anda. Ubah hanya jika akuntan Anda meminta.",
+    "where": "Ke mana penjualan dan pembayaran dicatat",
+    "missing": "Akun ini tidak ada. Pilih satu, atau buat akun yang belum ada.",
+    "setUp": "Buat akun yang belum ada",
+    "stripe": "Juga memakai aplikasi {program} bawaan Stripe? Cocokkan pencairan Stripe dengan “Kliring Stripe”, bukan dengan Penjualan, agar penjualan tidak terhitung dua kali."
   }
 }

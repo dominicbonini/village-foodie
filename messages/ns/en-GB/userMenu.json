@@ -18,5 +18,7 @@
   "loyalty": "Loyalty",
   "devPreview": "Dev preview",
   "devAccounting": "Accounting connection",
-  "devXeroConnected": "Pretend Xero is connected"
+  "devXeroConnected": "Pretend Xero is connected",
+  "devDayFailed": "Pretend a day didn't send",
+  "devXeroRevoked": "Pretend Xero is disconnected"
 }

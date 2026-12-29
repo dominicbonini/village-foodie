@@ -21,10 +21,20 @@ require('./_harness-tmp.cjs')
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process')
 const REPO = path.resolve(__dirname, '..')
 const kit = require('./_render-kit.cjs')({ cacheTag: 'reports-sales-1' })
-const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026): AccountingSettings.tsx, AccountingDownloads.tsx and ReportsSent.tsx were removed (Reports ›
+// Sales is one report with an Accounting panel); this round's checks on them read them as they last stood (5d7a66c2) — what this round
+// built. Today's screen is checked by scripts/reports-one-1.cjs and reports-one-1-screens.cjs.
+const RO1_GONE = ['components/manage/AccountingSettings.tsx', 'components/manage/AccountingDownloads.tsx', 'components/manage/reports/ReportsSent.tsx']
+const read = f => (RO1_GONE.includes(f) && !fs.existsSync(path.join(REPO, f)) ? require('child_process').execFileSync('git', ['show', `5d7a66c2:${f}`], { cwd: REPO, encoding: 'utf8' }) : fs.readFileSync(path.join(REPO, f), 'utf8'))
 let pass = 0, fail = 0
 const t = (name, ok, detail) => { if (ok) { pass++; console.log(`  ✓ ${name}`) } else { fail++; console.log(`  ✗ ${name}${detail !== undefined ? `\n      ${String(typeof detail === 'string' ? detail : JSON.stringify(detail)).slice(0, 600)}` : ''}`) } }
 const head = s => console.log(`\n── ${s} ${'─'.repeat(Math.max(0, 100 - s.length))}`)
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026, docs/reports-one-1-report.md): Reports › Sales became one report with an Accounting panel
+// and Settings › Accounting went. Sections 3–5 now check reports-sales-1 AS IT LEFT THE TREE — the files at 5d7a66c2, the commit before
+// reports-one-1 (its own record); sections 1–2 (the dev preview, and a production build ignoring it) still check today's code.
+const AT = '5d7a66c2'
+const atRead = f => execFileSync('git', ['show', `${AT}:${f}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 })
+const atHas = f => { try { execFileSync('git', ['cat-file', '-e', `${AT}:${f}`], { cwd: REPO, stdio: 'ignore' }); return true } catch { return false } }
 const req = cookie => ({ headers: { get: k => (k === 'cookie' ? cookie : null) } })
 // a database whose global loyalty switch is OFF (the live value), counting reads
 const dbOff = () => { const d = { reads: 0, from: () => ({ select: () => ({ limit: () => ({ maybeSingle: async () => { d.reads++; return { data: { loyalty_enabled: false }, error: null } } }) }) }) }; return d }
@@ -115,31 +125,31 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
 
   head('3 · THE ROUTES')
   {
-    const route = read('app/api/manage/route.ts')
+    const route = atRead('app/api/manage/route.ts')
     const set = route.slice(route.indexOf("if (action === 'get_accounting_settings')"), route.indexOf("if (action === 'update_accounting_settings'"))
     t('get_accounting_settings: the preview page first (accountingPreviewState(req)), the real accountingPage otherwise, needsKeys added in development', /accountingPreviewState\(req\)/.test(set) && /previewAccountingPage\(pstate, planAllows, taxWord, pv\.providersNeedingKeys\(req\)\)/.test(set) && /accountingPage\(supabase, truck as never, planAllows\)/.test(set))
     const writes = route.slice(route.indexOf("if (action === 'update_accounting_settings' || action === 'accounting_create_accounts'"), route.indexOf('reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md) ─'))
     t('the four writes: the preview answers before any program or row is touched; Disconnect only sets the preview cookie', writes.indexOf('pv.accountingPreviewOn(req)') > 0 && writes.indexOf('pv.accountingPreviewOn(req)') < writes.indexOf("await import('@/lib/accounting/service')")
       && /res\.cookies\.set\(pv\.ACCOUNTING_PREVIEW_COOKIE, 'disconnected'/.test(writes))
     t('get_accounting_history: the preview connection when "connected", none (still available) when "disconnected"', /\{ conn: s === 'connected' \? PREVIEW_HISTORY_CONN : null \}/.test(route))
-    const hist = read('lib/accounting/history.ts')
+    const hist = atRead('lib/accounting/history.ts')
     t('accountingHistory: `preview` stands in for the connection read; available with the preview', /const available = configuredProviders\(\)\.length > 0 \|\| !!preview/.test(hist) && /let conn: ConnRead \| null = preview\?\.conn \?\? null/.test(hist) && /if \(available && !preview\)/.test(hist))
-    const diff = execFileSync('git', ['diff', '1641a646', '--', 'lib/accounting/files.ts', 'lib/accounting/export.ts', 'lib/accounting/close.ts', 'lib/accounting/model.ts', 'lib/accounts/ledger.ts', 'lib/accounts/csv.ts'], { cwd: REPO, encoding: 'utf8' })
+    const diff = execFileSync('git', ['diff', '1641a646', AT, '--', 'lib/accounting/files.ts', 'lib/accounting/export.ts', 'lib/accounting/close.ts', 'lib/accounting/model.ts', 'lib/accounts/ledger.ts', 'lib/accounts/csv.ts'], { cwd: REPO, encoding: 'utf8' })
     t('the file builders are untouched since loyalty-polish-1 (files, export, close, model, ledger, csv)', diff === '', diff.slice(0, 300))
-    const dl = read('components/manage/AccountingDownloads.tsx')
+    const dl = atRead('components/manage/AccountingDownloads.tsx')
     t('the import buttons send accounting-1\'s requests unchanged: get_accounting_file { format, from, to } and the offer { format: "offer", from, to }', /api\('get_accounting_file', \{ format, from, to \}\)/.test(dl) && /api\('get_accounting_file', \{ format: 'offer', from, to \}\)/.test(dl))
     t('and save its csv as it came (no change to the text, its own filename)', /new Blob\(\[r\.csv\], \{ type: 'text\/csv;charset=utf-8' \}\)/.test(dl) && /a\.download = String\(r\.filename\)/.test(dl))
-    const fdiff = execFileSync('git', ['diff', '1641a646', '--', 'components/manage/reports/ReportsForecasts.tsx'], { cwd: REPO, encoding: 'utf8' })
+    const fdiff = execFileSync('git', ['diff', '1641a646', AT, '--', 'components/manage/reports/ReportsForecasts.tsx'], { cwd: REPO, encoding: 'utf8' })
     t('Forecasts is unchanged (ReportsForecasts.tsx untouched)', fdiff === '', fdiff.slice(0, 200))
     const fnOf = src => { const a = src.indexOf('  const downloadAccounts = '); return src.slice(a, src.indexOf('\n  }\n', a)) }
     const base = execFileSync('git', ['show', '1641a646:app/(app)/manage/[token]/page.tsx'], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 })
-    t('⬇ Orders / ⬇ Events (spreadsheet) are today\'s two accountant CSVs: downloadAccounts unchanged, character for character', fnOf(read('app/(app)/manage/[token]/page.tsx')) === fnOf(base) && fnOf(base).length > 200)
-    t('the old Reports › Accounting page is gone (ReportsSent in its place)', !fs.existsSync(path.join(REPO, 'components/manage/reports/ReportsAccounting.tsx')) && fs.existsSync(path.join(REPO, 'components/manage/reports/ReportsSent.tsx')))
+    t('⬇ Orders / ⬇ Events (spreadsheet) are today\'s two accountant CSVs: downloadAccounts unchanged, character for character', fnOf(atRead('app/(app)/manage/[token]/page.tsx')) === fnOf(base) && fnOf(base).length > 200)
+    t('the old Reports › Accounting page is gone (ReportsSent in its place)', !atHas('components/manage/reports/ReportsAccounting.tsx') && atHas('components/manage/reports/ReportsSent.tsx'))
   }
 
   head('4 · THE PAGE')
   {
-    const page = read('app/(app)/manage/[token]/page.tsx')
+    const page = atRead('app/(app)/manage/[token]/page.tsx')
     const s0 = page.indexOf('= [', page.indexOf('const SETTINGS_SECTIONS')); const secs = page.slice(s0, page.indexOf('\n]', s0))
     t('Settings: Reviews between Loyalty and Accounting', secs.indexOf("'loyalty'") < secs.indexOf("{ id: 'reviews', label: 'Reviews' }") && secs.indexOf("{ id: 'reviews'") < secs.indexOf("'accounting'"))
     const cards = [...page.matchAll(/<GoogleReviewsCard truckName=\{truck\.name \?\? ''\} api=\{api\} showToast=\{showToast\} \/>/g)]
@@ -159,18 +169,18 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
       && /setApplied\(ev\?\.event_date \? \{ from: ev\.event_date, to: ev\.event_date \} : null\)/.test(tab))
     t('For your accountant holds the two spreadsheets (renamed) and the daily totals by VAT rate', /spreadsheetBtn\('orders'\)\}\{spreadsheetBtn\('events'\)/.test(acc) && /<DailyTotalsCsv /.test(acc) && /'sales\.dlOrders' : 'sales\.dlEvents'/.test(tab))
     t('Totals: Profit "—" while no dish sold has a cost', /tt && tt\.dishesWithCost > 0 \? accMoney\(tt\.profitMinor\) : '—'/.test(tab))
-    t('the ? menu\'s Dev preview: passed by the dashboard (not a demo) and Manage only', /devPreview=\{!isDemo\}/.test(read('app/(app)/dashboard/[token]/page.tsx')) && /<UserMenu\n\s+devPreview\s/.test(page)
-      && !/devPreview/.test(read('components/admin/DemoAdminMenu.tsx')) && !/devPreview/.test(read('app/(app)/admin/page.tsx').replace(/\/\/.*$/gm, '')))
+    t('the ? menu\'s Dev preview: passed by the dashboard (not a demo) and Manage only', /devPreview=\{!isDemo\}/.test(atRead('app/(app)/dashboard/[token]/page.tsx')) && /<UserMenu\n\s+devPreview\s/.test(page)
+      && !/devPreview/.test(atRead('components/admin/DemoAdminMenu.tsx')) && !/devPreview/.test(atRead('app/(app)/admin/page.tsx').replace(/\/\/.*$/gm, '')))
   }
 
   head('5 · THE WORDS (en-GB, 54 bases, regional files)')
   {
-    const src = read('lib/i18n/locales.ts')
+    const src = atRead('lib/i18n/locales.ts')
     const PARENT = Function('return ' + /LOCALE_PARENT[^=]*=\s*(\{[^}]*\})/.exec(src)[1])()
     const LOCALES = Function('return ' + /export const LOCALES = (\[[^\]]*\])/.exec(src)[1])()
     const chain = l => l === 'en-GB' ? [] : PARENT[l] ? [...chain(PARENT[l]), l] : [l]
     const SKIP = ['fil-PH', 'hi-IN', 'ta-LK', 'ur-PK', 'vi-VN']
-    const msgs = {}; for (const l of LOCALES) if (fs.existsSync(path.join(REPO, `messages/${l}.json`)) && !SKIP.includes(l)) msgs[l] = JSON.parse(read(`messages/${l}.json`))
+    const msgs = {}; for (const l of LOCALES) if (fs.existsSync(path.join(REPO, `messages/${l}.json`)) && !SKIP.includes(l)) msgs[l] = JSON.parse(atRead(`messages/${l}.json`))
     const get = (o, k) => k.split('.').reduce((a, p) => (a && typeof a === 'object' ? a[p] : undefined), o)
     const bases = Object.keys(msgs).filter(l => chain(l).length === 1 && !l.startsWith('en-'))
     const KEYS = ['manageSettings.sections.reviews', 'manageSettings.accounting.needsXeroKeys', 'manageSettings.accounting.needsIntuitKeys', 'userMenu.devPreview', 'userMenu.devAccounting',
@@ -211,12 +221,12 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
       }
     }
     t('Q1: all 54 bases reworded (translated, changed since 32a043fb, placeholders kept)', !q1.length, q1.slice(0, 10))
-    t('Q1: es-AR / es-PY / es-UY keep voseo ("Usá el resumen diario"); es-MX keeps only "captura … resumen diario" (its other two now equal es-ES)', ['es-AR', 'es-PY', 'es-UY'].every(l => /^Usá el resumen diario/.test(get(JSON.parse(read(`messages/${l}.json`)), 'manageReports.accounting.err.sageRate').split('. ')[1]))
+    t('Q1: es-AR / es-PY / es-UY keep voseo ("Usá el resumen diario"); es-MX keeps only "captura … resumen diario" (its other two now equal es-ES)', ['es-AR', 'es-PY', 'es-UY'].every(l => /^Usá el resumen diario/.test(get(JSON.parse(atRead(`messages/${l}.json`)), 'manageReports.accounting.err.sageRate').split('. ')[1]))
       && get(msgs['es-MX'], 'manageReports.accounting.qbHidden') === undefined && get(msgs['es-MX'], 'manageReports.accounting.err.sageRate') === undefined && /captura .* resumen diario/.test(get(msgs['es-MX'], 'manageReports.accounting.help.quickbooks')))
-    const all = fs.readdirSync(path.join(REPO, 'messages')).filter(f => f.endsWith('.json'))
-    const left = all.flatMap(f => { const m = JSON.parse(read(`messages/${f}`)); return RS1.REMOVED.filter(k => get(m, k) !== undefined).map(k => `${f} ${k}`) })
+    const all = execFileSync('git', ['ls-tree', '--name-only', `${AT}:messages`], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.json'))
+    const left = all.flatMap(f => { const m = JSON.parse(atRead(`messages/${f}`)); return RS1.REMOVED.filter(k => get(m, k) !== undefined).map(k => `${f} ${k}`) })
     t(`Q2: the ${RS1.REMOVED.length} unused manageReports keys are gone from all ${all.length} language files`, !left.length && RS1.REMOVED.length === 16, left.slice(0, 10))
-    const code = execFileSync('git', ['ls-files', 'app', 'components', 'lib'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(f => /\.(ts|tsx)$/.test(f)).map(f => read(f)).join('\n')
+    const code = execFileSync('git', ['ls-tree', '-r', '--name-only', AT, 'app', 'components', 'lib'], { cwd: REPO, encoding: 'utf8' }).split('\n').filter(f => /\.(ts|tsx)$/.test(f)).map(f => atRead(f)).join('\n')
     const used = RS1.REMOVED.map(k => k.replace('manageReports.', '')).filter(k => new RegExp(`['"\`]${k.replace(/\./g, '\\.')}['"\`]`).test(code) && !['accounting.title', 'sections.accounting'].includes(k))
     t('Q2: no code asks for them (accounting.title / sections.accounting still exist in manageSettings, a different namespace)', !used.length, used)
     t('the per-namespace catalogue is in step (split-messages --check)', (() => { try { execFileSync('node', ['scripts/split-messages.cjs', '--check'], { cwd: REPO, stdio: 'pipe' }); return true } catch { return false } })())

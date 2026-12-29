@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Plage de dates",
-    "event": "📍 Événement",
-    "filterBy": "Filtrer par",
     "range": "<from></from><sep>au</sep><until></until>",
-    "selectEvent": "Choisissez un événement…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Événement",
-    "viewReport": "Voir le rapport",
     "loading": "Chargement…",
     "orders": "📋 Commandes",
     "items": "📦 Articles",
     "exportCsv": "⬇ Exporter en CSV"
   },
-  "empty": {
-    "noOrders": "Aucune commande sur cette période.",
-    "selectEvent": "Choisissez un événement ci-dessus pour afficher son rapport."
-  },
-  "revenue": {
-    "title": "Détail du chiffre d’affaires",
-    "deals": "CA des formules",
-    "modifiers": "Suppléments sur options",
-    "foodSales": "Ventes de plats",
-    "total": "Total",
-    "other": "Autre",
-    "tax": "Taxes",
-    "tips": "Pourboires",
-    "serviceFees": "Frais de service",
-    "cardFees": "Frais de carte"
-  },
-  "dealsCard": {
-    "title": "Formules"
-  },
-  "custom": {
-    "title": "Personnalisations",
-    "paidModifiers": "Options payantes",
-    "customerNotes": "Remarques des clients",
-    "note": "« {note} »"
-  },
   "table": {
     "item": "Article",
-    "modifier": "Option",
     "qty": "Qté",
     "total": "Total",
     "date": "Date",
@@ -82,37 +49,11 @@
     "customerOnline": "Client en ligne",
     "placedByTruck": "Passée par le food truck"
   },
-  "presets": {
-    "label": "Période",
-    "custom": "Dates personnalisées",
-    "thisMonth": "Ce mois-ci",
-    "lastMonth": "Le mois dernier",
-    "lastQuarter": "Le trimestre dernier",
-    "lastTaxYear": "Le dernier exercice fiscal"
-  },
   "accounts": {
-    "title": "Pour votre comptable",
-    "help": "Les ventes sont comptées le jour de l’événement. Le brut correspond à ce que les clients ont payé. Le net correspond à ce qui reste après les remboursements et les taxes.",
-    "gross": "Ventes brutes",
-    "refunds": "Remboursements",
-    "net": "Ventes nettes",
-    "taxEstimated": "estimation d’après votre taux de taxe",
-    "taxNone": "Aucun taux de taxe n’est défini pour votre food truck, donc aucune taxe n’est calculée ici.",
-    "byChannel": "Ventes brutes par canal",
-    "byPayment": "Ventes brutes par mode de paiement",
     "online": "En ligne",
     "walkUp": "Au comptoir",
     "cardOnline": "Carte en ligne",
-    "payAtTruck": "Payer au retrait",
-    "cost": "Coût des plats vendus",
-    "profit": "Bénéfice",
-    "coverage": "{total, plural, one {Coût renseigné pour {withCost} sur # plat vendu} many {Coût renseigné pour {withCost} sur # plats vendus} other {Coût renseigné pour {withCost} sur # plats vendus}}",
-    "partial": "Les plats sans coût ne sont pas comptés dans le coût, donc ce bénéfice est plus élevé qu’en réalité. Ajoutez un coût à chaque plat dans l’onglet Carte.",
-    "noCosts": "Aucun plat n’a encore de coût. Ajoutez un coût à vos plats dans l’onglet Carte pour voir votre bénéfice.",
-    "byEvent": "Par événement",
-    "event": "Événement",
-    "sales": "Ventes nettes",
-    "eventNoProfit": "Un tiret signifie que certains plats vendus à cet événement n’ont pas de coût."
+    "payAtTruck": "Payer au retrait"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "sans taux"
   },
   "daily": {
-    "title": "Totaux journaliers par taux de TVA",
-    "help": "Une ligne par jour et par taux de TVA, pour votre plateforme d’e-reporting.",
-    "period": "Période",
-    "custom": "Dates personnalisées",
-    "from": "Du",
-    "to": "Au",
-    "button": "Totaux journaliers par taux de TVA (CSV)",
     "badRange": "Choisissez une date de début antérieure ou égale à la date de fin.",
     "failed": "Impossible de créer le fichier — veuillez réessayer."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} commande sans taux de TVA n’est pas incluse.} other {{count} commandes sans taux de TVA ne sont pas incluses.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks ne peut pas importer de factures lorsque la taxe sur les ventes est configurée. Utilisez le récapitulatif journalier, ou connectez QuickBooks dans Paramètres.",
     "help": {
       "xero": "Dans Xero, allez dans Sales › Invoices › Import. Les avoirs sont dans le même fichier.",
       "quickbooks": "Dans QuickBooks, allez dans Nouveau › Importer des données › Factures. Le fichier ne contient que les factures journalières : saisissez les remboursements et les modifications à la main à partir du récapitulatif journalier.",
       "sage": "Dans Sage, créez d’abord un client nommé « HatchGrab daily sales » avec la référence HATCHGRAB. Importez ensuite le fichier dans Ventes › Saisies rapides."
     },
     "downloaded": "{n, plural, one {# jour téléchargé} other {# jours téléchargés}}",
-    "noSales": "Aucune vente sur ces dates.",
     "err": {
       "noDays": "Aucune journée de vente terminée sur ces dates pour l’instant.",
       "tooLong": "Choisissez une période d’un an maximum.",
@@ -290,40 +219,141 @@
     "accNote": "Les marchés fermés plus tôt ou dont les commandes ont été arrêtées sont écartés automatiquement. Basé uniquement sur les commandes prises dans HatchGrab."
   },
   "accountingTab": {
-    "settings": "Paramètres ›",
     "notConnected": "Connectez Xero ou QuickBooks pour envoyer vos ventes automatiquement.",
-    "summariesTitle": "Récapitulatifs journaliers",
-    "colDay": "Jour",
-    "colMarkets": "Marchés",
-    "colTotal": "Total",
-    "colStatus": "Statut",
-    "colReference": "Référence",
-    "refund": "+ remboursement −{amount}",
-    "details": "Détails",
-    "download": "⬇ Télécharger",
     "status": {
-      "sent": "Envoyé",
-      "draft": "Envoyé en brouillon",
       "failed": "Échec de l’envoi — nouvel essai en cours",
       "paused": "En pause — choisissez à nouveau un compte",
-      "nothing": "Rien à envoyer",
-      "notTrading": "Pas d’activité",
-      "waiting": "En attente — terminez {event} pour finaliser cette journée",
-      "sending": "Envoi imminent"
+      "waiting": "En attente — terminez {event} pour finaliser cette journée"
     }
   },
   "sales": {
-    "followsDates": "Tout ce qui suit dépend de ces dates",
-    "average": "Panier moyen",
-    "whatSold": "Ce qui s’est vendu",
-    "allItems": "Tous les articles ›",
-    "money": "Argent",
-    "dlOrders": "⬇ Commandes (tableur)",
-    "dlEvents": "⬇ Événements (tableur)",
-    "dlDaily": "⬇ Récapitulatif journalier",
-    "downloadHelp": "Les fichiers Xero, QuickBooks et Sage s’importent directement dans le logiciel. Les fichiers tableur s’ouvrent dans Excel ou Numbers. FreeAgent : donnez le récapitulatif journalier à votre comptable.",
-    "sentTo": "Envoyé vers {program}",
-    "draftsOn": "brouillons activés",
-    "clamped": "Affichage des {n} derniers jours de ces dates."
+    "whatSold": "Ce qui s’est vendu"
+  },
+  "one": {
+    "chips": {
+      "label": "Dates",
+      "thisWeek": "Cette semaine",
+      "lastWeek": "La semaine dernière",
+      "thisMonth": "Ce mois-ci",
+      "lastMonth": "Le mois dernier",
+      "choose": "Choisir les dates"
+    },
+    "allMarkets": "Tous les marchés",
+    "marketLabel": "Marché",
+    "noMarket": "Sans marché",
+    "download": "Télécharger",
+    "change": {
+      "week": "{pct} par rapport à la semaine précédente",
+      "month": "{pct} par rapport au mois précédent",
+      "days": "{pct} par rapport aux {n} jours précédents"
+    },
+    "tile": {
+      "sales": "Ventes",
+      "profit": "Bénéfice sur les articles",
+      "orders": "Commandes",
+      "average": "Panier moyen"
+    },
+    "profitPct": "{pct} des ventes",
+    "profitHelp": "Ventes moins le coût des articles. Hors carburant, emplacements et salaires.",
+    "profitAdd": "Ajoutez le coût de vos articles pour voir le bénéfice ›",
+    "profitPartial": "Seuls les articles avec un coût sont comptés.",
+    "also": "Également : {list}",
+    "tips": "{amount} de pourboires",
+    "refunded": "{amount} remboursés",
+    "byDay": {
+      "title": "Par jour",
+      "day": "Jour",
+      "market": "Marché",
+      "orders": "Commandes",
+      "sales": "Ventes",
+      "profit": "Bénéfice sur les articles",
+      "trading": "{n, plural, one {# jour d’activité} many {# jours d’activité} other {# jours d’activité}}",
+      "closed": "{n, plural, one {# jour fermé} many {# jours fermés} other {# jours fermés}}",
+      "tapHint": "touchez un jour pour le détail",
+      "ordersN": "{n, plural, one {# commande} many {# commandes} other {# commandes}}",
+      "marketsN": "{n, plural, one {# marché} many {# marchés} other {# marchés}}"
+    },
+    "status": {
+      "in": "✓ Dans {program}",
+      "draft": "Brouillon dans {program}",
+      "tomorrow": "Envoi demain",
+      "attention": "! À vérifier"
+    },
+    "corner": {
+      "connected": "✓ {program} chaque matin",
+      "accounting": "Comptabilité ›",
+      "connectLine": "Envoyez vos ventes à Xero ou QuickBooks automatiquement",
+      "connect": "Connecter ›"
+    },
+    "day": {
+      "markets": "Marchés",
+      "sent": "Envoyé à {program}",
+      "orders": "Commandes"
+    },
+    "sold": {
+      "all": "Les {n} articles ›"
+    },
+    "paid": {
+      "title": "Comment les clients ont payé",
+      "online": "Carte en ligne",
+      "card": "Carte au camion",
+      "cash": "Espèces",
+      "unmarked": "Non renseigné"
+    },
+    "seeAll": "Voir les {n} commandes ›",
+    "back": "‹ Retour au rapport",
+    "accountingLinkOn": "✓ Comptabilité ›",
+    "none": {
+      "title": "Aucune vente du {from} au {to}",
+      "last": "Vos dernières ventes datent du {date}.",
+      "show": "Afficher la semaine du {date}"
+    },
+    "banner": {
+      "failed": "Les ventes du {day} n’ont pas été envoyées à {program}.",
+      "tryAgain": "Réessayer",
+      "seeWhy": "Voir pourquoi",
+      "revoked": "{program} est déconnecté. Les ventes ne sont plus envoyées.",
+      "reconnect": "Reconnecter"
+    },
+    "dl": {
+      "forYou": "Pour vous",
+      "forAccountant": "Pour votre comptable",
+      "summary": "Récapitulatif des ventes (PDF)",
+      "orders": "Toutes les commandes (CSV)",
+      "import": "Fichier d’import {program}",
+      "accountant": "Rapport pour le comptable (CSV)",
+      "daily": "Totaux journaliers de {tax} (CSV)",
+      "yours": "· votre logiciel",
+      "footer": "Tous les fichiers utilisent les dates et le marché ci-dessus.",
+      "wholeMonth": "· {period}, mois entier",
+      "wholeMonths": "· {period}, mois entiers",
+      "wholePeriod": "· {period}, période entière",
+      "allMarkets": "· tous les marchés",
+      "upsell": "Envoyez vos ventes à Xero ou QuickBooks automatiquement",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Récapitulatif des ventes",
+      "footer": "Créé avec HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Fermer",
+    "at": "{day} à {time}",
+    "each": "Chaque matin, les ventes de la veille partent dans {program}. Rien à faire au camion.",
+    "lastSent": "Dernier envoi : {when} ({day}) · Prochain : {next}",
+    "notSent": "Rien d’envoyé pour l’instant · Prochain : {next}",
+    "whatsSent": "Ce qui a été envoyé",
+    "drafts": "Enregistrer en brouillon dans {program}",
+    "draftsHelp": "Validez chaque journée dans {program} avant qu’elle soit définitive.",
+    "uses": "Votre comptable utilise",
+    "usesHelp": "Place son fichier en premier dans Télécharger.",
+    "usesOther": "Autre / je ne sais pas",
+    "settings": "Paramètres pour le comptable",
+    "settingsHelp": "Déjà configurés pour vous. Ne les modifiez que si votre comptable vous le demande.",
+    "where": "Où vont les ventes et les paiements",
+    "missing": "Ce compte est manquant. Choisissez-en un ou créez les comptes manquants.",
+    "setUp": "Créer les comptes manquants",
+    "stripe": "Vous utilisez aussi l’app {program} de Stripe ? Rapprochez vos virements Stripe du compte « Attente Stripe », et non des Ventes, pour que vos ventes ne soient pas comptées deux fois."
   }
 }

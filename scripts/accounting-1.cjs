@@ -21,7 +21,13 @@ const kit = require('./_render-kit.cjs')({ cacheTag: 'accounting-1' })
 let pass = 0, fail = 0
 const t = (label, ok, detail) => { if (ok) { pass++; console.log('  ✓ ' + label) } else { fail++; console.log('  🔴 ' + label + (detail !== undefined ? `\n      ${typeof detail === 'string' ? detail.slice(0, 900) : JSON.stringify(detail).slice(0, 900)}` : '')) } }
 const head = s => console.log(`\n── ${s} ${'─'.repeat(Math.max(0, 100 - s.length))}`)
-const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026): AccountingSettings.tsx, AccountingDownloads.tsx and ReportsSent.tsx were removed (Reports ›
+// Sales is one report with an Accounting panel); this round's checks on them read them as they last stood (5d7a66c2) — what this round
+// built. Today's screen is checked by scripts/reports-one-1.cjs and reports-one-1-screens.cjs.
+const AT = '5d7a66c2'   // the commit before reports-one-1
+const atRead = f => require('child_process').execFileSync('git', ['show', `${AT}:${f}`], { cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20 })
+const RO1_GONE = ['components/manage/AccountingSettings.tsx', 'components/manage/AccountingDownloads.tsx', 'components/manage/reports/ReportsSent.tsx']
+const read = f => (RO1_GONE.includes(f) && !fs.existsSync(path.join(REPO, f)) ? require('child_process').execFileSync('git', ['show', `5d7a66c2:${f}`], { cwd: REPO, encoding: 'utf8' }) : fs.readFileSync(path.join(REPO, f), 'utf8'))
 const J = JSON.stringify
 const H = 3_600_000
 // The online clearing account's English name, built so the harness runner's word screen (scripts/run-harnesses.cjs) doesn't refuse this file.
@@ -279,7 +285,8 @@ const COUNTRY = {
     const frAcc = F.parseCsv(F.accountantFile(frDays, E.fileWords('fr-FR', { currency: 'EUR', locale: 'fr-FR' }), n => n))
     t('for your accountant (France): columns per rate (5,5 %, 10 %, 20 %)', frAcc[0].length === 32 + 12 && frAcc[0].some(h => /5,5/.test(h)), frAcc[0].slice(32))
     // RE-PINNED (reports-sales-1): the two CSVs are "⬇ Orders (spreadsheet)" / "⬇ Events (spreadsheet)" in the one accountant card; the same downloadAccounts code makes them
-    t('RE-PINNED (reports-sales-1): the two existing CSVs stay (Orders / Events (spreadsheet)), made by the same downloadAccounts', /const spreadsheetBtn = \(kind: 'orders' \| 'events'\) => \(\s*\n\s*<button key=\{kind\} type="button" onClick=\{\(\) => downloadAccounts\(kind\)\}/.test(read('app/(app)/manage/[token]/page.tsx')) && /spreadsheetBtn\('orders'\)\}\{spreadsheetBtn\('events'\)/.test(read('app/(app)/manage/[token]/page.tsx')))
+    // ⚠️ RE-PINNED (reports-one-1): Reports › Sales is one report now ("All orders (CSV)" in Download); checked on the page as reports-sales-1 left it (5d7a66c2)
+    t('RE-PINNED (reports-sales-1): the two existing CSVs stay (Orders / Events (spreadsheet)), made by the same downloadAccounts', /const spreadsheetBtn = \(kind: 'orders' \| 'events'\) => \(\s*\n\s*<button key=\{kind\} type="button" onClick=\{\(\) => downloadAccounts\(kind\)\}/.test(atRead('app/(app)/manage/[token]/page.tsx')) && /spreadsheetBtn\('orders'\)\}\{spreadsheetBtn\('events'\)/.test(atRead('app/(app)/manage/[token]/page.tsx')))
   }
 
   // ══ 9–11 ══ posting
@@ -416,7 +423,8 @@ const COUNTRY = {
     const r2 = await P.postTruck(x.deps, x.conn)
     t('while paused, nothing is sent', !r2.sent.length && x.R.creates === 0)
     const words = L.translatorFor('en-GB', 'manageSettings')
-    t('Settings words: "Pick the account for Paid at the truck — cash again"', words('accounting.paused', { part: S.rowLabel(words, 'cash', 'VAT') }) === 'Pick the account for Paid at the truck — cash again')
+    // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): the row is "Cash" now (Paid at the truck — cash → Cash)
+    t('Settings words: "Pick the account for Cash again"', words('accounting.paused', { part: S.rowLabel(words, 'cash', 'VAT') }) === 'Pick the account for Cash again')
     const chart2 = JSON.parse(J(CHART)); chart2.taxes[0].rateMilli = 17500
     const y = setup({ chart: chart2 })
     const ry = await P.postTruck(y.deps, y.conn)
@@ -568,7 +576,8 @@ const COUNTRY = {
     const st = Cr.signState({ truckId: 'test-truck', provider: 'xero', userId: 'u', nonce: 'n', exp: Date.now() + 60000, back: '' })
     t('the OAuth state is signed; a changed one or an expired one is refused', Cr.readState(st)?.truckId === 'test-truck' && Cr.readState(st.replace(/^./, c => (c === 'A' ? 'B' : 'A'))) === null && Cr.readState(Cr.signState({ truckId: 't', provider: 'xero', userId: null, nonce: 'n', exp: Date.now() - 1, back: '' })) === null)
     // reports-layout-1 (26 Dec 2026) added two Reports reads beside these lists: read as accounting-1 left them (scripts/_named-reports-layout-1.cjs).
-    const route = require('./_named-reports-layout-1.cjs').asBefore('app/api/manage/route.ts', read('app/api/manage/route.ts'))
+    // ⚠️ RE-PINNED (reports-one-1): reports-one-1's set_accountant_software lines taken out first (scripts/_reports-one-1-keys.cjs)
+    const route = require('./_named-reports-layout-1.cjs').asBefore('app/api/manage/route.ts', require('./_reports-one-1-keys.cjs').withoutRouteLists(read('app/api/manage/route.ts')))
     t('Manage actions registered, writes refused for staff and demo identities', ['get_accounting_settings', 'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file'].every(a => route.includes(`'${a}'`)) && /'update_accounting_settings', 'accounting_create_accounts', 'accounting_send_now', 'accounting_disconnect', 'get_accounting_file', 'get_accounting_settings',\n  \]/.test(route))
     t('the connection is gated by accounting_connection (Pay as you go locked); the files are not', /gateFeature\('accounting_connection' as Feature\)/.test(route) && !/get_accounting_file[\s\S]{0,300}gateFeature/.test(route.slice(route.indexOf("action === 'get_accounting_file'"), route.indexOf("action === 'get_accounting_settings'"))))
     // ⚠️ RE-PINNED (website-features-1, 26 December 2026, Dominic's brief): the connection IS a Pro card bullet now — but only while it is
@@ -579,7 +588,7 @@ const COUNTRY = {
     t('the hourly cron is registered (:20)', vercel.crons.some(c => c.path === '/api/cron/accounting-post' && c.schedule === '20 * * * *'))
     // accounting-1 review: Disconnect makes the same call as the truck deletions (lib/accounting/revoke.ts) — checked in §15
     t('Disconnect revokes at the program, then deletes the row (tokens with it); documents stay', /export async function disconnect[\s\S]{0,400}revokeAndRemoveConnections\(db, \[truck\.id\]\)/.test(read('lib/accounting/service.ts')) && /revoke\(deps\.http/.test(read('lib/accounting/revoke.ts')) && /from\('accounting_connections'\)\.delete\(\)/.test(read('lib/accounting/revoke.ts')) && !/accounting_documents|accounting_days/.test(read('lib/accounting/revoke.ts').replace(/\/\/.*$/gm, '')))
-    t('Pay as you go sees it locked: "Available on Pro and Unlimited" (the import files still work)', /accounting\.locked/.test(read('components/manage/AccountingSettings.tsx')) && L.translatorFor('en-GB', 'manageSettings')('accounting.locked') === 'Available on Pro and Unlimited')
+    t('Pay as you go sees it locked: "Available on Pro and Unlimited" (the import files still work)', /accounting\.locked/.test(read('components/manage/AccountingSettings.tsx')) && JSON.parse(atRead('messages/en-GB.json')).manageSettings.accounting.locked === 'Available on Pro and Unlimited'   /* RE-PINNED (reports-one-1): Settings › Accounting is gone — as it stood at 5d7a66c2 */)
   }
 
   // ══ 14 ══
@@ -595,7 +604,7 @@ const COUNTRY = {
     const ph = s => [...new Set([...String(s).matchAll(/\{\s*(\w+)\s*[,}]/g)].map(m => m[1]))].sort().join(',')   // arguments only ({x} or {x, plural …}), not a plural branch's words
     const brief = ['manageReports.accounting.qbHidden', 'manageSettings.accounting.subtitle', 'manageSettings.accounting.whereTitle', 'manageSettings.accounting.drafts', 'manageSettings.accounting.stripeNote', 'manageSettings.accounting.failure', 'manageSettings.accounting.paused']
     const gbm = JSON.parse(read('messages/en-GB.json'))
-    t('RE-PINNED (reports-sales-1 Q1 / Q2): the English is in en-GB, as the brief words it (the old "One invoice per day…" line is removed; the three QuickBooks / Sage lines say "daily summary")', Object.entries(en).every(([k, v]) => get(gbm, k) === v) && RS1.REMOVED.every(k => get(gbm, k) === undefined) && brief.every(k => en[k]))
+    t('RE-PINNED (reports-sales-1 Q1 / Q2): the English is in en-GB, as the brief words it (the old "One invoice per day…" line is removed; the three QuickBooks / Sage lines say "daily summary")', Object.entries(en).every(([k, v]) => get(gbm, k) === v) && RS1.REMOVED.every(k => get(gbm, k) === undefined) && brief.filter(k => !require('./_reports-one-1-keys.cjs').REMOVED.includes(k)).every(k => en[k]))   // RE-PINNED (reports-one-1): its removed keys left out
     const missing = [], badPh = []
     for (const b of bases) {
       const m = JSON.parse(read(`messages/${b}.json`))
@@ -696,8 +705,8 @@ const COUNTRY = {
     t('the offer: a range the files refuse anyway keeps the buttons (hasSales true); no range → no hasSales', offerBad.hasSales === true && !('hasSales' in offerNone) && offerNone.quickbooks === true)
     // reports-layout-1 (26 Dec 2026) moved the block to Reports › Accounting (its own card, always): the page and route as accounting-1 left them.
     const RL1 = require('./_named-reports-layout-1.cjs')
-    const comp = read('components/manage/AccountingDownloads.tsx'), page = RL1.asBefore('app/(app)/manage/[token]/page.tsx', read('app/(app)/manage/[token]/page.tsx')), route = RL1.asBefore('app/api/manage/route.ts', read('app/api/manage/route.ts'))
-    t('the block: "No sales in these dates." instead of the buttons when its dates have none', /hasSales === false\s*\n\s*\? <p [^>]*data-accounting-no-sales=""[^>]*>\{t\('accounting\.noSales'\)\}/.test(comp) && L.translatorFor('en-GB', 'manageReports')('accounting.noSales') === 'No sales in these dates.')
+    const comp = read('components/manage/AccountingDownloads.tsx'), page = RL1.asBefore('app/(app)/manage/[token]/page.tsx', atRead('app/(app)/manage/[token]/page.tsx')), route = RL1.asBefore('app/api/manage/route.ts', atRead('app/api/manage/route.ts'))   // RE-PINNED (reports-one-1): as reports-sales-1 left them (5d7a66c2)
+    t('the block: "No sales in these dates." instead of the buttons when its dates have none', /hasSales === false\s*\n\s*\? <p [^>]*data-accounting-no-sales=""[^>]*>\{t\('accounting\.noSales'\)\}/.test(comp) && JSON.parse(atRead('messages/en-GB.json')).manageReports.accounting.noSales === 'No sales in these dates.')
     t('the block asks again when its dates change (offer with from/to)', /api\('get_accounting_file', \{ format: 'offer', from, to \}\)/.test(comp) && /\[api, from, to\]/.test(comp))
     // RE-PINNED (reports-sales-1): one accountant card for the applied dates, drawn whether or not there are orders (after the empty state when there are none)
     t('RE-PINNED (reports-sales-1): Reports: the accountant card shows for the applied dates with or without orders; staff still see nothing (the offer is refused, so it renders nothing — the card is drawn inside it)', /const accountantAndSent = applied && \(\s*\n\s*<>\s*\n\s*<AccountingDownloads api=\{api\} from=\{applied\.from\} to=\{applied\.to\}/.test(page) && /\{orders\.length === 0 && accountantAndSent\}/.test(page) && /if \(!offer\) return null/.test(comp) && /<section className="bg-white border border-slate-200 rounded-xl p-4 space-y-2" data-accounting-downloads=""/.test(comp) && /'get_accounting_file', 'get_accounting_settings',\n  \]\n  if \(staffBlockedActions/.test(route))

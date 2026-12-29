@@ -18,5 +18,7 @@
   "loyalty": "會員獎賞",
   "devPreview": "開發預覽",
   "devAccounting": "會計連接",
-  "devXeroConnected": "模擬已連接 Xero"
+  "devXeroConnected": "模擬已連接 Xero",
+  "devDayFailed": "模擬某日未能傳送",
+  "devXeroRevoked": "模擬 Xero 已中斷連接"
 }

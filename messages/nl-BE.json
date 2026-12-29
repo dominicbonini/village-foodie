@@ -89,6 +89,18 @@
   "manageReports": {
     "accounts": {
       "payAtTruck": "Ter plaatse betalen"
+    },
+    "one": {
+      "paid": {
+        "card": "Kaart bij de truck"
+      }
+    }
+  },
+  "manageSettings": {
+    "accounting": {
+      "row": {
+        "card": "Kaart bij de truck"
+      }
     }
   }
 }

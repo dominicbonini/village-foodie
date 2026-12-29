@@ -18,5 +18,7 @@
   "loyalty": "Loyallıq",
   "devPreview": "Tərtibatçı önizləməsi",
   "devAccounting": "Mühasibat bağlantısı",
-  "devXeroConnected": "Xero qoşulmuş kimi göstər"
+  "devXeroConnected": "Xero qoşulmuş kimi göstər",
+  "devDayFailed": "Gün göndərilməmiş kimi göstər",
+  "devXeroRevoked": "Xero ayrılmış kimi göstər"
 }

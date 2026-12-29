@@ -34,7 +34,6 @@
     "noMenu": "Primero agrega platillos a tu menú."
   },
   "accounting": {
-    "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",
     "createFailed": "No se pudieron crear las cuentas. Inténtalo de nuevo.",
     "failure": "No se pudieron enviar las ventas del {day}. Lo seguiremos intentando.",
     "stale": "No pudimos conectar con {program} en este momento, así que estas listas podrían no estar actualizadas.",

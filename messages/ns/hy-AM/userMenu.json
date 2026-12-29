@@ -18,5 +18,7 @@
   "loyalty": "Հավատարմություն",
   "devPreview": "Մշակման նախադիտում",
   "devAccounting": "Հաշվապահական կապ",
-  "devXeroConnected": "Ձևացնել, որ Xero-ն միացված է"
+  "devXeroConnected": "Ձևացնել, որ Xero-ն միացված է",
+  "devDayFailed": "Ձևացնել, որ օրը չի ուղարկվել",
+  "devXeroRevoked": "Ձևացնել, որ Xero-ն անջատված է"
 }

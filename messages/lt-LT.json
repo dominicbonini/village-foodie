@@ -1771,7 +1771,9 @@
     "loyalty": "Lojalumas",
     "devPreview": "Kūrėjo peržiūra",
     "devAccounting": "Apskaitos ryšys",
-    "devXeroConnected": "Apsimesti, kad Xero prijungtas"
+    "devXeroConnected": "Apsimesti, kad Xero prijungtas",
+    "devDayFailed": "Apsimesti, kad diena neišsiųsta",
+    "devXeroRevoked": "Apsimesti, kad Xero atjungtas"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Patiekalo nėra} not_collected {Užsakymas neatsiimtas} wrong_or_missing_item {Ne tas arba trūkstamas patiekalas} quality_issue {Kokybės problema} duplicate_payment {Dvigubas mokėjimas} customer_cancelled {Klientas atšaukė} other {Kita}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automatiniai atsakymai",
       "accountDeletion": "Paskyros ištrynimas",
       "loyalty": "Lojalumas",
-      "accounting": "Apskaita",
       "reviews": "Atsiliepimai"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Apskaita",
-      "badge": "Pro ir Neribotas",
-      "subtitle": "Kiekvieną rytą vakarykščiai pardavimai siunčiami į jūsų apskaitos programą kaip viena dienos suvestinė. Vietoje nieko daryti nereikia.",
-      "locked": "Prieinama planuose Pro ir Neribotas",
-      "lockedFiles": "Xero, QuickBooks ir Sage importo failus vis tiek galite atsisiųsti skiltyje Ataskaitos.",
       "connect": "Prijungti {program}",
       "connected": "✓ Prijungta prie {program} · {organisation}",
-      "lastSent": "Paskutinį kartą išsiųsta: {when} · pardavimai už {day} · {amount} · {reference}",
-      "notSentYet": "Dar nieko neišsiųsta. Kiekviena baigta prekybos diena išsiunčiama kitą rytą.",
       "disconnect": "Atjungti",
       "disconnectConfirm": "Atjungti {program}? Jau išsiųstos dienos liks programoje {program}.",
-      "whereTitle": "KUR PATENKA KIEKVIENA DALIS — parinkta už jus; buhalteris gali tai pakeisti",
       "row": {
         "sales": "Maisto ir gėrimų pardavimai",
         "tax": "{tax} tarifai",
         "delivery": "Pristatymo mokesčiai",
         "tips": "Arbatpinigiai",
-        "online": "Apmokėta internetu kortele",
-        "cash": "Apmokėta vietoje — grynaisiais",
-        "card": "Apmokėta vietoje — kortele",
-        "unmarked": "Apmokėta vietoje — nepažymėta"
+        "online": "Kortele internetu",
+        "cash": "Grynaisiais",
+        "card": "Kortele vietoje",
+        "unmarked": "Neužfiksuota"
       },
       "taxRatesHelp": "Susiekite kiekvieną taikomą tarifą su tokiu pačiu tarifu programoje {program}.",
       "taxNone": "Be {tax}",
       "taxZero": "{tax} 0 %",
       "taxRate": "{tax} {rate}",
       "choose": "Pasirinkite…",
-      "createForMe": "Sukurti juos už mane",
       "created": "Sąskaitos sukurtos",
       "createFailed": "Nepavyko sukurti sąskaitų. Bandykite dar kartą.",
-      "drafts": "Siųsti kaip juodraščius — pirmiausia patikrinkite juos programoje {program}. Išjunkite, kai viskas bus tvarkoje.",
       "sendNow": "Siųsti dabar",
       "sendNowDone": "{n, plural, one {Išsiųstas # dokumentas} few {Išsiųsti # dokumentai} many {Išsiųsta # dokumento} other {Išsiųsta # dokumentų}}",
       "sendNowNothing": "Nėra nieko naujo siųsti",
-      "stripeNote": "Naudojate paties Stripe sąsają su Xero ar QuickBooks? Stripe išmokas susiekite su sąskaita „Stripe tarpinė sąskaita“, o ne su pardavimais, kitaip pardavimai bus įskaičiuoti du kartus. Stripe mokesčiai ir yra tas nedidelis skirtumas.",
       "failure": "Nepavyko išsiųsti {day}. Bandysime toliau.",
       "paused": "Iš naujo pasirinkite sąskaitą: {part}",
-      "pausedNote": "Iki tol siuntimas pristabdytas. Į kitą sąskaitą vietoj jos nieko nesiunčiama.",
       "revoked": "{program} nebeprijungta. Prijunkite iš naujo, kad siuntimas tęstųsi.",
       "stale": "Šiuo metu nepavyko pasiekti {program}, todėl sąrašai gali būti pasenę.",
       "saved": "Išsaugota",
@@ -4569,7 +4559,6 @@
         "unmarked": "Pajamos vietoje",
         "tips": "Arbatpinigiai"
       },
-      "seeSent": "Žiūrėti, kas išsiųsta ›",
       "waiting": "{day} laukia, kol bus uždaryta: {event}.",
       "needsXeroKeys": "Trūksta Xero programėlės raktų",
       "needsIntuitKeys": "Trūksta Intuit programėlės raktų"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Laikotarpis",
-      "event": "📍 Renginys",
-      "filterBy": "Filtruoti pagal",
       "range": "<from></from><sep>iki</sep><until></until>",
-      "selectEvent": "Pasirinkite renginį…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Renginys",
-      "viewReport": "Rodyti ataskaitą",
       "loading": "Įkeliama…",
       "orders": "📋 Užsakymai",
       "items": "📦 Patiekalai",
       "exportCsv": "⬇ Eksportuoti CSV"
     },
-    "empty": {
-      "noOrders": "Šiuo laikotarpiu užsakymų nerasta.",
-      "selectEvent": "Pasirinkite renginį viršuje, kad pamatytumėte jo ataskaitą."
-    },
-    "revenue": {
-      "title": "Pajamų suskirstymas",
-      "deals": "Pajamos iš rinkinių",
-      "modifiers": "Priemokos už parinktis",
-      "foodSales": "Maisto pardavimai",
-      "total": "Iš viso",
-      "other": "Kita",
-      "tax": "Mokesčiai",
-      "tips": "Arbatpinigiai",
-      "serviceFees": "Aptarnavimo mokesčiai",
-      "cardFees": "Kortelių mokesčiai"
-    },
-    "dealsCard": {
-      "title": "Rinkiniai"
-    },
-    "custom": {
-      "title": "Pritaikymai",
-      "paidModifiers": "Mokamos parinktys",
-      "customerNotes": "Klientų pastabos",
-      "note": "„{note}“"
-    },
     "table": {
       "item": "Patiekalas",
-      "modifier": "Parinktis",
       "qty": "Kiekis",
       "total": "Iš viso",
       "date": "Data",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Klientas internetu",
       "placedByTruck": "Pateikė food truck"
     },
-    "presets": {
-      "label": "Laikotarpis",
-      "custom": "Pasirinktos datos",
-      "thisMonth": "Šis mėnuo",
-      "lastMonth": "Praėjęs mėnuo",
-      "lastQuarter": "Praėjęs ketvirtis",
-      "lastTaxYear": "Praėję mokestiniai metai"
-    },
     "accounts": {
-      "title": "Jūsų buhalteriui",
-      "help": "Pardavimai skaičiuojami renginio dieną. Bruto – tai, ką sumokėjo klientai. Neto – tai, kas lieka atėmus grąžinimus ir mokesčius.",
-      "gross": "Bruto pardavimai",
-      "refunds": "Grąžinimai",
-      "net": "Neto pardavimai",
-      "taxEstimated": "apskaičiuota pagal jūsų mokesčio tarifą",
-      "taxNone": "Jūsų maisto furgonui nenustatytas mokesčio tarifas, todėl mokesčiai čia neskaičiuojami.",
-      "byChannel": "Bruto pardavimai pagal kanalą",
-      "byPayment": "Bruto pardavimai pagal mokėjimo būdą",
       "online": "Internetu",
       "walkUp": "Vietoje",
       "cardOnline": "Kortele internetu",
-      "payAtTruck": "Mokėkite atsiimdami",
-      "cost": "Parduotų patiekalų savikaina",
-      "profit": "Pelnas",
-      "coverage": "{total, plural, one {Savikaina nustatyta {withCost} iš # parduoto patiekalo} few {Savikaina nustatyta {withCost} iš # parduotų patiekalų} many {Savikaina nustatyta {withCost} iš # parduoto patiekalo} other {Savikaina nustatyta {withCost} iš # parduotų patiekalų}}",
-      "partial": "Patiekalai be savikainos neįtraukiami į savikainą, todėl šis pelnas didesnis, nei yra iš tikrųjų. Pridėkite savikainą kiekvienam patiekalui skiltyje Meniu.",
-      "noCosts": "Nė vienas patiekalas dar neturi savikainos. Pridėkite savikainą savo patiekalams skiltyje Meniu, kad matytumėte savo pelną.",
-      "byEvent": "Pagal renginį",
-      "event": "Renginys",
-      "sales": "Neto pardavimai",
-      "eventNoProfit": "Brūkšnys reiškia, kad ne visiems ten parduotiems patiekalams nustatyta savikaina."
+      "payAtTruck": "Mokėkite atsiimdami"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "be tarifo"
     },
     "daily": {
-      "title": "Dienos sumos pagal PVM tarifą",
-      "help": "Viena eilutė kiekvienai dienai ir PVM tarifui, jūsų e. ataskaitų platformai.",
-      "period": "Laikotarpis",
-      "custom": "Pasirinktos datos",
-      "from": "Nuo",
-      "to": "Iki",
-      "button": "Dienos sumos pagal PVM tarifą (CSV)",
       "badRange": "Pasirinkite pradžios datą, kuri nėra vėlesnė už pabaigos datą.",
       "failed": "Nepavyko sukurti failo — bandykite dar kartą."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} užsakymas be PVM tarifo neįtrauktas.} few {{count} užsakymai be PVM tarifo neįtraukti.} many {{count} užsakymų be PVM tarifo neįtraukta.} other {{count} užsakymų be PVM tarifo neįtraukta.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks negali importuoti sąskaitų faktūrų, kai nustatytas pardavimo mokestis. Naudokite dienos suvestinę arba prijunkite QuickBooks skiltyje Nustatymai.",
       "help": {
         "xero": "Xero eikite į Sales › Invoices › Import. Kreditinės sąskaitos yra tame pačiame faile.",
         "quickbooks": "QuickBooks eikite į Nauja › Importuoti duomenis › Sąskaitos faktūros. Faile yra tik dienos sąskaitos: grąžinimus ir pakeitimus įveskite ranka pagal dienos suvestinę.",
         "sage": "Sage pirmiausia sukurkite klientą „HatchGrab daily sales“ su nuoroda HATCHGRAB. Tada importuokite failą skiltyje Pardavimai › Greiti įrašai."
       },
       "downloaded": "{n, plural, one {Atsisiųsta # diena} few {Atsisiųstos # dienos} many {Atsisiųsta # dienos} other {Atsisiųsta # dienų}}",
-      "noSales": "Šiomis dienomis pardavimų nėra.",
       "err": {
         "noDays": "Šiomis datomis dar nėra baigtų prekybos dienų.",
         "tooLong": "Vienu metu pasirinkite ne daugiau kaip metus.",
@@ -4867,41 +4785,142 @@
       "accNote": "Turgūs, kurie užsidarė anksčiau arba sustabdė užsakymus, automatiškai neįtraukiami. Remiamasi tik HatchGrab priimtais užsakymais."
     },
     "accountingTab": {
-      "settings": "Nustatymai ›",
       "notConnected": "Prijunkite Xero arba QuickBooks, kad pardavimai būtų siunčiami automatiškai.",
-      "summariesTitle": "Dienos suvestinės",
-      "colDay": "Diena",
-      "colMarkets": "Turgūs",
-      "colTotal": "Iš viso",
-      "colStatus": "Būsena",
-      "colReference": "Nuoroda",
-      "refund": "+ grąžinimas −{amount}",
-      "details": "Išsamiau",
-      "download": "⬇ Atsisiųsti",
       "status": {
-        "sent": "Išsiųsta",
-        "draft": "Išsiųsta kaip juodraštis",
         "failed": "Nepavyko išsiųsti — bandoma dar kartą",
         "paused": "Sustabdyta — iš naujo pasirinkite sąskaitą",
-        "nothing": "Nėra ką siųsti",
-        "notTrading": "Neprekiauta",
-        "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta",
-        "sending": "Netrukus bus išsiųsta"
+        "waiting": "Laukiama — uždarykite {event}, kad ši diena būtų baigta"
       }
     },
     "sales": {
-      "followsDates": "Viskas žemiau atitinka šias datas",
-      "average": "Vidutinis užsakymas",
-      "whatSold": "Kas pardavė",
-      "allItems": "Visos prekės ›",
-      "money": "Pinigai",
-      "dlOrders": "⬇ Užsakymai (skaičiuoklė)",
-      "dlEvents": "⬇ Renginiai (skaičiuoklė)",
-      "dlDaily": "⬇ Dienos suvestinė",
-      "downloadHelp": "Xero, QuickBooks ir Sage failai importuojami tiesiai į tą programą. Skaičiuoklės atsidaro Excel arba Numbers. FreeAgent: perduokite buhalteriui dienos suvestinę.",
-      "sentTo": "Išsiųsta į {program}",
-      "draftsOn": "juodraščiai įjungti",
-      "clamped": "Rodomos paskutinės šių datų dienos: {n}."
+      "whatSold": "Kas pardavė"
+    },
+    "one": {
+      "chips": {
+        "label": "Datos",
+        "thisWeek": "Ši savaitė",
+        "lastWeek": "Praėjusi savaitė",
+        "thisMonth": "Šis mėnuo",
+        "lastMonth": "Praėjęs mėnuo",
+        "choose": "Pasirinkti datas"
+      },
+      "allMarkets": "Visi turgūs",
+      "marketLabel": "Turgus",
+      "noMarket": "Be turgaus",
+      "download": "Atsisiųsti",
+      "change": {
+        "week": "{pct}, palyginti su ankstesne savaite",
+        "month": "{pct}, palyginti su ankstesniu mėnesiu",
+        "days": "{pct}, palyginti su ankstesniu {n, plural, one {# dienos} few {# dienų} many {# dienos} other {# dienų}} laikotarpiu"
+      },
+      "tile": {
+        "sales": "Pardavimai",
+        "profit": "Pelnas iš patiekalų",
+        "orders": "Užsakymai",
+        "average": "Vidutinis užsakymas"
+      },
+      "profitPct": "{pct} pardavimų",
+      "profitHelp": "Pardavimai atėmus patiekalų savikainą. Neįskaičiuojamas kuras, vietos mokesčiai ar atlyginimai.",
+      "profitAdd": "Pridėkite patiekalų savikainą, kad matytumėte pelną ›",
+      "profitPartial": "Skaičiuojami tik patiekalai su savikaina.",
+      "also": "Taip pat: {list}",
+      "tips": "{amount} arbatpinigių",
+      "refunded": "{amount} grąžinta",
+      "byDay": {
+        "title": "Pagal dienas",
+        "day": "Diena",
+        "market": "Turgus",
+        "orders": "Užsakymai",
+        "sales": "Pardavimai",
+        "profit": "Pelnas iš patiekalų",
+        "trading": "{n, plural, one {# prekybos diena} few {# prekybos dienos} many {# prekybos dienos} other {# prekybos dienų}}",
+        "closed": "{n, plural, one {# nedarbo diena} few {# nedarbo dienos} many {# nedarbo dienos} other {# nedarbo dienų}}",
+        "tapHint": "palieskite dieną, kad pamatytumėte išsamiau",
+        "ordersN": "{n, plural, one {# užsakymas} few {# užsakymai} many {# užsakymo} other {# užsakymų}}",
+        "marketsN": "{n, plural, one {# turgus} few {# turgūs} many {# turgaus} other {# turgų}}"
+      },
+      "status": {
+        "in": "✓ Perduota į {program}",
+        "draft": "Juodraštis programoje {program}",
+        "tomorrow": "Bus išsiųsta rytoj",
+        "attention": "! Reikia dėmesio"
+      },
+      "corner": {
+        "connected": "✓ {program} kas rytą",
+        "accounting": "Apskaita ›",
+        "connectLine": "Siųskite pardavimus į Xero arba QuickBooks automatiškai",
+        "connect": "Prijungti ›"
+      },
+      "day": {
+        "markets": "Turgūs",
+        "sent": "Išsiųsta į {program}",
+        "orders": "Užsakymai"
+      },
+      "sold": {
+        "all": "Visi patiekalai ({n}) ›"
+      },
+      "paid": {
+        "title": "Kaip mokėjo klientai",
+        "online": "Kortele internetu",
+        "card": "Kortele vietoje",
+        "cash": "Grynaisiais",
+        "unmarked": "Neužfiksuota"
+      },
+      "seeAll": "Žiūrėti visus užsakymus ({n}) ›",
+      "back": "‹ Atgal į ataskaitą",
+      "accountingLinkOn": "✓ Apskaita ›",
+      "none": {
+        "title": "Nėra pardavimų nuo {from} iki {to}",
+        "last": "Paskutiniai jūsų pardavimai buvo {date}.",
+        "show": "Rodyti savaitę nuo {date}"
+      },
+      "banner": {
+        "failed": "{day} neišsiųsta į {program}.",
+        "tryAgain": "Bandyti dar kartą",
+        "seeWhy": "Žiūrėti priežastį",
+        "revoked": "{program} atjungta. Pardavimai nesiunčiami.",
+        "reconnect": "Prijungti iš naujo"
+      },
+      "dl": {
+        "forYou": "Jums",
+        "forAccountant": "Jūsų buhalteriui",
+        "summary": "Pardavimų suvestinė (PDF)",
+        "orders": "Visi užsakymai (CSV)",
+        "import": "{program} importo failas",
+        "accountant": "Buhalterio ataskaita (CSV)",
+        "daily": "Dienos {tax} sumos (CSV)",
+        "yours": "· jūsų programa",
+        "footer": "Visi failai naudoja aukščiau pasirinktas datas ir turgų.",
+        "wholeMonth": "· {period}, visas mėnuo",
+        "wholeMonths": "· {period}, visi mėnesiai",
+        "wholePeriod": "· {period}, visas laikotarpis",
+        "allMarkets": "· visi turgūs",
+        "upsell": "Siųskite į Xero arba QuickBooks automatiškai",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Pardavimų suvestinė",
+        "footer": "Sukurta su HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Uždaryti",
+      "at": "{day} {time}",
+      "each": "Kiekvieną rytą vakarykščiai pardavimai siunčiami į {program}. Vietoje nieko daryti nereikia.",
+      "lastSent": "Paskutinį kartą išsiųsta: {when} ({day}) · Kitas: {next}",
+      "notSent": "Dar nieko neišsiųsta · Kitas: {next}",
+      "whatsSent": "Kas išsiųsta",
+      "drafts": "Išsaugoti kaip juodraščius programoje {program}",
+      "draftsHelp": "Kiekvieną dieną patvirtinkite programoje {program}, kad ji taptų galutinė.",
+      "uses": "Jūsų buhalteris naudoja",
+      "usesHelp": "Jo failas bus pirmas meniu Atsisiųsti.",
+      "usesOther": "Kita / nežinau",
+      "settings": "Buhalterio nustatymai",
+      "settingsHelp": "Nustatyta už jus. Keiskite tik tada, jei paprašys buhalteris.",
+      "where": "Kur keliauja pardavimai ir mokėjimai",
+      "missing": "Šios sąskaitos trūksta. Pasirinkite vieną arba sukurkite trūkstamas sąskaitas.",
+      "setUp": "Sukurti trūkstamas sąskaitas",
+      "stripe": "Naudojate ir paties Stripe {program} programėlę? Stripe išmokas susiekite su sąskaita „Stripe tarpinė sąskaita“, o ne su pardavimais, kad pardavimai nebūtų įskaičiuoti du kartus."
     }
   },
   "socialPosts": {

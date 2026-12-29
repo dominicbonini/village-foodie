@@ -1771,7 +1771,9 @@
     "loyalty": "ロイヤルティ",
     "devPreview": "開発プレビュー",
     "devAccounting": "会計ソフト連携",
-    "devXeroConnected": "Xeroに接続済みとして表示"
+    "devXeroConnected": "Xeroに接続済みとして表示",
+    "devDayFailed": "1日分が送信できなかったとして表示",
+    "devXeroRevoked": "Xeroとの接続が切れたとして表示"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {商品の提供不可} not_collected {注文の未受け取り} wrong_or_missing_item {商品の誤り・不足} quality_issue {品質の問題} duplicate_payment {二重支払い} customer_cancelled {お客様によるキャンセル} other {その他}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "自動返信",
       "accountDeletion": "アカウントの削除",
       "loyalty": "ロイヤルティ",
-      "accounting": "会計",
       "reviews": "口コミ"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "会計",
-      "badge": "Proと無制限",
-      "subtitle": "毎朝、前日の売上を1日分のまとめとして会計ソフトに送ります。キッチンカーでの作業は不要です。",
-      "locked": "Proと無制限プランでご利用いただけます",
-      "lockedFiles": "Xero、QuickBooks、Sage用のインポートファイルは、引き続き「レポート」からダウンロードできます。",
       "connect": "{program}と接続",
       "connected": "✓ {program}に接続済み · {organisation}",
-      "lastSent": "前回の送信：{when} · {day}の売上 · {amount} · {reference}",
-      "notSentYet": "まだ何も送信していません。営業日が終わると、翌朝に送信します。",
       "disconnect": "接続を解除",
       "disconnectConfirm": "{program}との接続を解除しますか？送信済みの日の記録は{program}に残ります。",
-      "whereTitle": "各項目の記帳先 — 自動で選んであります。税理士が変更できます",
       "row": {
         "sales": "飲食の売上",
         "tax": "{tax}の税率",
         "delivery": "配達料",
         "tips": "チップ",
-        "online": "オンラインカード決済",
-        "cash": "店頭 — 現金",
-        "card": "店頭 — カード",
-        "unmarked": "店頭 — 未記録"
+        "online": "オンラインでカード",
+        "cash": "現金",
+        "card": "店頭でカード",
+        "unmarked": "未記録"
       },
       "taxRatesHelp": "適用している各税率を、{program}の同じ税率に合わせてください。",
       "taxNone": "{tax}なし",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",
       "choose": "選択…",
-      "createForMe": "これらの勘定科目を作成",
       "created": "勘定科目を作成しました",
       "createFailed": "勘定科目を作成できませんでした。もう一度お試しください。",
-      "drafts": "下書きとして送信 — まず{program}で確認してください。問題なければオフにしてください。",
       "sendNow": "今すぐ送信",
       "sendNowDone": "{n, plural, other {#件の書類を送信しました}}",
       "sendNowNothing": "新たに送信するものはありません",
-      "stripeNote": "StripeのXero連携やQuickBooks連携もお使いですか？Stripeからの入金は「売上」ではなく「Stripe決済仮勘定」と照合してください。そうしないと売上が二重に計上されます。わずかな差額はStripeの手数料です。",
       "failure": "{day}分を送信できませんでした。引き続き再送を試みます。",
       "paused": "{part}の勘定科目をもう一度選んでください",
-      "pausedNote": "それまで送信は一時停止します。別の勘定科目に送られることはありません。",
       "revoked": "{program}との接続が切れています。送信を続けるには、もう一度接続してください。",
       "stale": "{program}に接続できなかったため、一覧が最新でない可能性があります。",
       "saved": "保存しました",
@@ -4569,7 +4559,6 @@
         "unmarked": "店頭売上",
         "tips": "チップ"
       },
-      "seeSent": "送信済みの内容を見る ›",
       "waiting": "{day}は{event}の終了待ちです。",
       "needsXeroKeys": "Xeroアプリのキーが必要です",
       "needsIntuitKeys": "Intuitアプリのキーが必要です"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 期間",
-      "event": "📍 出店",
-      "filterBy": "絞り込み",
       "range": "<from></from><sep>〜</sep><until></until>",
-      "selectEvent": "出店を選択…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "出店",
-      "viewReport": "レポートを表示",
       "loading": "読み込み中…",
       "orders": "📋 注文",
       "items": "📦 商品",
       "exportCsv": "⬇ CSVをエクスポート"
     },
-    "empty": {
-      "noOrders": "この期間の注文はありません。",
-      "selectEvent": "レポートを表示するには、上で出店を選択してください。"
-    },
-    "revenue": {
-      "title": "売上の内訳",
-      "deals": "セットの売上",
-      "modifiers": "オプションの追加料金",
-      "foodSales": "フードの売上",
-      "total": "合計",
-      "other": "その他",
-      "tax": "消費税",
-      "tips": "チップ",
-      "serviceFees": "サービス料",
-      "cardFees": "カード手数料"
-    },
-    "dealsCard": {
-      "title": "セット"
-    },
-    "custom": {
-      "title": "カスタマイズ",
-      "paidModifiers": "有料オプション",
-      "customerNotes": "お客様の備考",
-      "note": "「{note}」"
-    },
     "table": {
       "item": "商品",
-      "modifier": "オプション",
       "qty": "数量",
       "total": "合計",
       "date": "日付",
@@ -4659,37 +4615,11 @@
       "customerOnline": "お客様（オンライン）",
       "placedByTruck": "キッチンカーが入力"
     },
-    "presets": {
-      "label": "期間",
-      "custom": "日付を指定",
-      "thisMonth": "今月",
-      "lastMonth": "先月",
-      "lastQuarter": "前四半期",
-      "lastTaxYear": "前の課税年度"
-    },
     "accounts": {
-      "title": "税理士向けの集計",
-      "help": "売上は出店日に計上されます。総売上はお客様が支払った金額です。純売上は返金と消費税を差し引いた残りです。",
-      "gross": "総売上",
-      "refunds": "返金",
-      "net": "純売上",
-      "taxEstimated": "税率から算出した見込み額",
-      "taxNone": "キッチンカーに税率が設定されていないため、ここでは税額を計算していません。",
-      "byChannel": "チャネル別の総売上",
-      "byPayment": "支払い方法別の総売上",
       "online": "オンライン",
       "walkUp": "店頭",
       "cardOnline": "オンラインカード決済",
-      "payAtTruck": "受け取り時に支払う",
-      "cost": "販売した商品の原価",
-      "profit": "利益",
-      "coverage": "{total, plural, other {販売した#品のうち{withCost}品に原価を設定済み}}",
-      "partial": "原価が未設定の商品は原価に含まれないため、この利益は実際より高くなっています。メニューで各商品に原価を追加してください。",
-      "noCosts": "原価が設定された商品はまだありません。メニューで商品に原価を追加すると、利益が表示されます。",
-      "byEvent": "出店別",
-      "event": "出店",
-      "sales": "純売上",
-      "eventNoProfit": "「–」は、その出店で販売した商品の一部に原価が設定されていないことを表します。"
+      "payAtTruck": "受け取り時に支払う"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "税率なし"
     },
     "daily": {
-      "title": "消費税率別の日次集計",
-      "help": "1日ごと・税率ごとに1行です。eレポーティングのプラットフォーム用です。",
-      "period": "期間",
-      "custom": "日付を指定",
-      "from": "開始日",
-      "to": "終了日",
-      "button": "消費税率別の日次集計（CSV）",
       "badRange": "開始日は終了日以前の日付を選んでください。",
       "failed": "ファイルを作成できませんでした。もう一度お試しください。"
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, other {消費税率のない注文{count}件は含まれていません。}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooksでは、売上税を設定していると請求書をインポートできません。日次まとめを使うか、設定でQuickBooksを接続してください。",
       "help": {
         "xero": "Xeroで Sales › Invoices › Import を開きます。クレジットノートも同じファイルに含まれています。",
         "quickbooks": "QuickBooksで 新規 › データのインポート › 請求書 を開きます。このファイルには日ごとの請求書のみが含まれます。返金や修正は、日次まとめを見ながら手入力してください。",
         "sage": "Sageで、まず「HatchGrab daily sales」という名前の顧客を参照コードHATCHGRABで作成します。次に、販売 › クイック入力 でファイルをインポートします。"
       },
       "downloaded": "{n, plural, other {#日分をダウンロードしました}}",
-      "noSales": "この期間の売上はありません。",
       "err": {
         "noDays": "この期間に終了した営業日はまだありません。",
         "tooLong": "一度に選べる期間は1年以内です。",
@@ -4867,41 +4785,142 @@
       "accNote": "早めに終了した出店や、注文受付を停止した出店は自動的に除外されます。HatchGrabで受けた注文のみに基づいています。"
     },
     "accountingTab": {
-      "settings": "設定 ›",
       "notConnected": "XeroまたはQuickBooksと接続すると、売上を自動で送信できます。",
-      "summariesTitle": "日次まとめ",
-      "colDay": "日付",
-      "colMarkets": "出店",
-      "colTotal": "合計",
-      "colStatus": "状態",
-      "colReference": "参照番号",
-      "refund": "+ 返金 −{amount}",
-      "details": "詳細",
-      "download": "⬇ ダウンロード",
       "status": {
-        "sent": "送信済み",
-        "draft": "下書きとして送信済み",
         "failed": "送信できませんでした — 再試行中",
         "paused": "一時停止中 — 勘定科目を選び直してください",
-        "nothing": "送信するものはありません",
-        "notTrading": "営業なし",
-        "waiting": "待機中 — この日を確定するには{event}を終了してください",
-        "sending": "まもなく送信"
+        "waiting": "待機中 — この日を確定するには{event}を終了してください"
       }
     },
     "sales": {
-      "followsDates": "以下はすべてこの期間に基づきます",
-      "average": "平均注文額",
-      "whatSold": "売れたもの",
-      "allItems": "すべての品目 ›",
-      "money": "お金",
-      "dlOrders": "⬇ 注文（表計算）",
-      "dlEvents": "⬇ 出店（表計算）",
-      "dlDaily": "⬇ 日次まとめ",
-      "downloadHelp": "Xero、QuickBooks、Sage用のファイルはそのソフトに直接インポートできます。表計算ファイルはExcelまたはNumbersで開けます。FreeAgentの場合：日次まとめを税理士にお渡しください。",
-      "sentTo": "{program}に送信済み",
-      "draftsOn": "下書きオン",
-      "clamped": "この期間の直近{n}日を表示しています。"
+      "whatSold": "売れたもの"
+    },
+    "one": {
+      "chips": {
+        "label": "日付",
+        "thisWeek": "今週",
+        "lastWeek": "先週",
+        "thisMonth": "今月",
+        "lastMonth": "先月",
+        "choose": "日付を選択"
+      },
+      "allMarkets": "すべての出店",
+      "marketLabel": "出店",
+      "noMarket": "出店なし",
+      "download": "ダウンロード",
+      "change": {
+        "week": "前週比 {pct}",
+        "month": "前月比 {pct}",
+        "days": "直前{n}日間比 {pct}"
+      },
+      "tile": {
+        "sales": "売上",
+        "profit": "商品の利益",
+        "orders": "注文数",
+        "average": "平均注文額"
+      },
+      "profitPct": "売上の{pct}",
+      "profitHelp": "売上から商品の原価を引いた額です。燃料費、出店料、人件費は含みません。",
+      "profitAdd": "商品の原価を追加すると利益が表示されます ›",
+      "profitPartial": "原価が登録されている商品のみ計算しています。",
+      "also": "その他：{list}",
+      "tips": "チップ {amount}",
+      "refunded": "返金 {amount}",
+      "byDay": {
+        "title": "日別",
+        "day": "日付",
+        "market": "出店",
+        "orders": "注文数",
+        "sales": "売上",
+        "profit": "商品の利益",
+        "trading": "{n, plural, other {営業日 #日}}",
+        "closed": "{n, plural, other {休業日 #日}}",
+        "tapHint": "日付をタップすると詳細を表示",
+        "ordersN": "{n, plural, other {#件の注文}}",
+        "marketsN": "{n, plural, other {#件の出店}}"
+      },
+      "status": {
+        "in": "✓ {program}に送信済み",
+        "draft": "{program}に下書き",
+        "tomorrow": "明日送信",
+        "attention": "! 要確認"
+      },
+      "corner": {
+        "connected": "✓ 毎朝{program}へ送信",
+        "accounting": "会計 ›",
+        "connectLine": "売上をXeroまたはQuickBooksへ自動で送信",
+        "connect": "接続 ›"
+      },
+      "day": {
+        "markets": "出店",
+        "sent": "{program}への送信",
+        "orders": "注文"
+      },
+      "sold": {
+        "all": "全{n}品 ›"
+      },
+      "paid": {
+        "title": "お客様の支払い方法",
+        "online": "オンラインでカード",
+        "card": "店頭でカード",
+        "cash": "現金",
+        "unmarked": "未記録"
+      },
+      "seeAll": "全{n}件の注文を見る ›",
+      "back": "‹ レポートに戻る",
+      "accountingLinkOn": "✓ 会計 ›",
+      "none": {
+        "title": "{from}〜{to}の売上はありません",
+        "last": "最後の売上は{date}でした。",
+        "show": "{date}の週を表示"
+      },
+      "banner": {
+        "failed": "{day}分を{program}に送信できませんでした。",
+        "tryAgain": "再試行",
+        "seeWhy": "理由を見る",
+        "revoked": "{program}との接続が切れています。売上は送信されていません。",
+        "reconnect": "再接続"
+      },
+      "dl": {
+        "forYou": "ご自身用",
+        "forAccountant": "税理士用",
+        "summary": "売上サマリー (PDF)",
+        "orders": "全注文 (CSV)",
+        "import": "{program}インポート用ファイル",
+        "accountant": "税理士向けレポート (CSV)",
+        "daily": "日次{tax}集計 (CSV)",
+        "yours": "· お使いのソフト",
+        "footer": "すべてのファイルに上の日付と出店が適用されます。",
+        "wholeMonth": "· {period}・1か月分",
+        "wholeMonths": "· {period}・各月の全日",
+        "wholePeriod": "· {period}・全期間",
+        "allMarkets": "· すべての出店",
+        "upsell": "売上をXeroまたはQuickBooksへ自動で送信",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "売上サマリー",
+        "footer": "HatchGrabで作成 · {date}"
+      }
+    },
+    "panel": {
+      "close": "閉じる",
+      "at": "{day} {time}",
+      "each": "毎朝、前日の売上が{program}に送信されます。店頭での作業は不要です。",
+      "lastSent": "前回の送信：{when}（{day}） · 次回：{next}",
+      "notSent": "まだ送信していません · 次回：{next}",
+      "whatsSent": "送信済みの内容",
+      "drafts": "{program}に下書きとして保存",
+      "draftsHelp": "各日を{program}で承認すると確定します。",
+      "uses": "税理士が使っているソフト",
+      "usesHelp": "そのファイルを「ダウンロード」の先頭に表示します。",
+      "usesOther": "その他／わからない",
+      "settings": "税理士向けの設定",
+      "settingsHelp": "設定済みです。税理士から依頼があった場合のみ変更してください。",
+      "where": "売上と入金の振り分け先",
+      "missing": "この勘定科目がありません。選択するか、不足している勘定科目を作成してください。",
+      "setUp": "不足している勘定科目を作成",
+      "stripe": "Stripe独自の{program}連携もお使いですか？Stripeからの入金は「売上」ではなく「Stripe決済仮勘定」と照合してください。そうしないと売上が二重に計上されます。"
     }
   },
   "socialPosts": {

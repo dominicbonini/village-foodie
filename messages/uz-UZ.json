@@ -1771,7 +1771,9 @@
     "loyalty": "Sodiqlik",
     "devPreview": "Ishlab chiquvchi koʻrinishi",
     "devAccounting": "Buxgalteriya ulanishi",
-    "devXeroConnected": "Xero ulangandek koʻrsatish"
+    "devXeroConnected": "Xero ulangandek koʻrsatish",
+    "devDayFailed": "Kun yuborilmagandek koʻrsatish",
+    "devXeroRevoked": "Xero uzilgandek koʻrsatish"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Taom mavjud emas} not_collected {Buyurtma olib ketilmadi} wrong_or_missing_item {Notoʻgʻri yoki yetishmayotgan taom} quality_issue {Sifat muammosi} duplicate_payment {Takroriy toʻlov} customer_cancelled {Mijoz bekor qildi} other {Boshqa}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Avtojavoblar",
       "accountDeletion": "Hisobni oʻchirish",
       "loyalty": "Sodiqlik",
-      "accounting": "Buxgalteriya",
       "reviews": "Sharhlar"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Buxgalteriya",
-      "badge": "Pro va Cheksiz",
-      "subtitle": "Har kuni ertalab kechagi savdo buxgalteriya dasturingizga bitta kunlik xulosa sifatida yuboriladi. Joyida hech narsa qilish shart emas.",
-      "locked": "Pro va Cheksiz tariflarida mavjud",
-      "lockedFiles": "Xero, QuickBooks va Sage uchun import fayllarini Hisobotlar boʻlimidan baribir yuklab olishingiz mumkin.",
       "connect": "{program}ni ulash",
       "connected": "✓ {program} ulangan · {organisation}",
-      "lastSent": "Oxirgi yuborilgan: {when} · {day} savdosi · {amount} · {reference}",
-      "notSentYet": "Hali hech narsa yuborilmagan. Har bir yakunlangan savdo kuni ertasi kuni ertalab yuboriladi.",
       "disconnect": "Uzish",
       "disconnectConfirm": "{program} uzilsinmi? Yuborib boʻlingan kunlar {program}da qoladi.",
-      "whereTitle": "HAR BIR QISM QAYERGA BORADI — SIZ UCHUN TANLANGAN; BUXGALTERINGIZ ULARNI OʻZGARTIRISHI MUMKIN",
       "row": {
         "sales": "Taom va ichimlik savdosi",
         "tax": "{tax} stavkalari",
         "delivery": "Yetkazib berish haqi",
         "tips": "Choychaqa",
-        "online": "Onlayn karta bilan toʻlangan",
-        "cash": "Oyna oldida toʻlangan — naqd",
-        "card": "Oyna oldida toʻlangan — karta",
-        "unmarked": "Oyna oldida toʻlangan — belgilanmagan"
+        "online": "Onlayn karta",
+        "cash": "Naqd",
+        "card": "Oyna oldida karta",
+        "unmarked": "Qayd etilmagan"
       },
       "taxRatesHelp": "Siz qoʻllaydigan har bir stavkani {program}dagi xuddi shu stavka bilan moslang.",
       "taxNone": "{tax} yoʻq",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Tanlang…",
-      "createForMe": "Ularni avtomatik yaratish",
       "created": "Hisoblar yaratildi",
       "createFailed": "Hisoblarni yaratib boʻlmadi. Qayta urinib koʻring.",
-      "drafts": "Qoralama sifatida yuborish — avval ularni {program}da tekshiring. Hammasi joyida boʻlsa, oʻchiring.",
       "sendNow": "Hozir yuborish",
       "sendNowDone": "{n, plural, one {# hujjat yuborildi} other {# hujjat yuborildi}}",
       "sendNowNothing": "Yuboriladigan yangi narsa yoʻq",
-      "stripeNote": "Stripe’ning Xero yoki QuickBooks bilan oʻz integratsiyasidan foydalanasizmi? Stripe toʻlovlarini Savdo bilan emas, “Stripe tranzit hisobi” bilan solishtiring, aks holda savdongiz ikki marta hisoblanadi. Kichik farq — Stripe komissiyalari.",
       "failure": "{day} savdosini yuborib boʻlmadi. Urinishda davom etamiz.",
       "paused": "Ushbu qism uchun hisobni qayta tanlang: {part}",
-      "pausedNote": "Shungacha yuborish toʻxtatilgan. Uning oʻrniga boshqa hisobga hech narsa yuborilmaydi.",
       "revoked": "{program} endi ulanmagan. Yuborishni davom ettirish uchun qayta ulang.",
       "stale": "Hozir {program} bilan bogʻlanib boʻlmadi, shuning uchun bu roʻyxatlar eskirgan boʻlishi mumkin.",
       "saved": "Saqlandi",
@@ -4569,7 +4559,6 @@
         "unmarked": "Oyna oldidagi tushum",
         "tips": "Choychaqa"
       },
-      "seeSent": "Nima yuborilganini koʻring ›",
       "waiting": "{day} {event} tadbiri yopilishini kutmoqda.",
       "needsXeroKeys": "Xero ilovasi kalitlari kerak",
       "needsIntuitKeys": "Intuit ilovasi kalitlari kerak"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Sana oraligʻi",
-      "event": "📍 Tadbir",
-      "filterBy": "Filtr",
       "range": "<from></from><sep>—</sep><until></until>",
-      "selectEvent": "Tadbirni tanlang…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Tadbir",
-      "viewReport": "Hisobotni koʻrish",
       "loading": "Yuklanmoqda…",
       "orders": "📋 Buyurtmalar",
       "items": "📦 Mahsulotlar",
       "exportCsv": "⬇ CSV eksport"
     },
-    "empty": {
-      "noOrders": "Bu davr uchun buyurtmalar topilmadi.",
-      "selectEvent": "Hisobotni koʻrish uchun yuqorida tadbirni tanlang."
-    },
-    "revenue": {
-      "title": "Tushum tarkibi",
-      "deals": "Kombolardan tushum",
-      "modifiers": "Qoʻshimchalar uchun ustama",
-      "foodSales": "Taom savdosi",
-      "total": "Jami",
-      "other": "Boshqa",
-      "tax": "Soliq",
-      "tips": "Choychaqa",
-      "serviceFees": "Xizmat yigʻimlari",
-      "cardFees": "Karta komissiyalari"
-    },
-    "dealsCard": {
-      "title": "Kombolar"
-    },
-    "custom": {
-      "title": "Moslashtirishlar",
-      "paidModifiers": "Pullik qoʻshimchalar",
-      "customerNotes": "Mijoz izohlari",
-      "note": "“{note}”"
-    },
     "table": {
       "item": "Mahsulot",
-      "modifier": "Qoʻshimcha",
       "qty": "Soni",
       "total": "Jami",
       "date": "Sana",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Mijoz (onlayn)",
       "placedByTruck": "Fudtrak tomonidan berilgan"
     },
-    "presets": {
-      "label": "Davr",
-      "custom": "Boshqa sanalar",
-      "thisMonth": "Shu oy",
-      "lastMonth": "Oʻtgan oy",
-      "lastQuarter": "Oʻtgan chorak",
-      "lastTaxYear": "Oʻtgan soliq yili"
-    },
     "accounts": {
-      "title": "Buxgalteringiz uchun",
-      "help": "Savdo tadbir kuni boʻyicha hisoblanadi. Yalpi — mijozlar toʻlagan summa. Sof — qaytarishlar va soliqdan keyin qolgan summa.",
-      "gross": "Yalpi savdo",
-      "refunds": "Qaytarishlar",
-      "net": "Sof savdo",
-      "taxEstimated": "soliq stavkangiz asosida hisoblangan",
-      "taxNone": "Fudtrakingiz uchun soliq stavkasi belgilanmagan, shuning uchun bu yerda soliq hisoblanmaydi.",
-      "byChannel": "Kanallar boʻyicha yalpi savdo",
-      "byPayment": "Toʻlov usullari boʻyicha yalpi savdo",
       "online": "Onlayn",
       "walkUp": "Oyna oldida",
       "cardOnline": "Onlayn karta",
-      "payAtTruck": "Olib ketishda toʻlash",
-      "cost": "Sotilgan taomlar tannarxi",
-      "profit": "Foyda",
-      "coverage": "{total, plural, one {# ta sotilgan taomdan {withCost} tasi uchun tannarx belgilangan} other {# ta sotilgan taomdan {withCost} tasi uchun tannarx belgilangan}}",
-      "partial": "Tannarxi yoʻq taomlar hisobga olinmagan, shuning uchun bu foyda haqiqatdagidan yuqori. Menyuda har bir taomga tannarx qoʻshing.",
-      "noCosts": "Hali hech bir taomga tannarx belgilanmagan. Foydangizni koʻrish uchun Menyuda taomlaringizga tannarx qoʻshing.",
-      "byEvent": "Tadbirlar boʻyicha",
-      "event": "Tadbir",
-      "sales": "Sof savdo",
-      "eventNoProfit": "Chiziqcha u yerda sotilgan har bir taomga tannarx belgilanmaganini bildiradi."
+      "payAtTruck": "Olib ketishda toʻlash"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "stavkasiz"
     },
     "daily": {
-      "title": "QQS stavkasi boʻyicha kunlik jamlar",
-      "help": "Har bir kun va QQS stavkasi uchun bitta qator — elektron hisobot platformangiz uchun.",
-      "period": "Davr",
-      "custom": "Boshqa sanalar",
-      "from": "Boshlanish",
-      "to": "Tugash",
-      "button": "QQS stavkasi boʻyicha kunlik jamlar (CSV)",
       "badRange": "Tugash sanasidan kech boʻlmagan boshlanish sanasini tanlang.",
       "failed": "Faylni yaratib boʻlmadi — qaytadan urinib koʻring."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.} other {QQS stavkasi boʻlmagan {count} ta buyurtma kiritilmagan.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "Savdo soligʻi sozlangan boʻlsa, QuickBooks hisob-fakturalarni import qila olmaydi. Kunlik xulosadan foydalaning yoki QuickBooks’ni Sozlamalarda ulang.",
       "help": {
         "xero": "Xero’da Sales › Invoices › Import boʻlimiga oʻting. Kredit notalar ham shu faylda.",
         "quickbooks": "QuickBooks’da Yangi › Maʼlumotlarni import qilish › Hisob-fakturalar boʻlimiga oʻting. Faylda faqat kunlik hisob-fakturalar bor: qaytarishlar va oʻzgarishlarni kunlik xulosadan qoʻlda kiriting.",
         "sage": "Sage’da avval “HatchGrab daily sales” nomli mijoz yarating va unga HATCHGRAB havolasini bering. Soʻng faylni Savdo › Tezkor yozuvlar boʻlimida import qiling."
       },
       "downloaded": "{n, plural, one {# kun yuklab olindi} other {# kun yuklab olindi}}",
-      "noSales": "Bu sanalarda sotuv yoʻq.",
       "err": {
         "noDays": "Bu sanalarda hali yakunlangan savdo kuni yoʻq.",
         "tooLong": "Bir martada koʻpi bilan bir yillik davrni tanlang.",
@@ -4867,41 +4785,142 @@
       "accNote": "Erta yopilgan yoki buyurtmalar erta toʻxtatilgan bozorlar avtomatik ravishda hisobga olinmaydi. Faqat HatchGrab orqali qabul qilingan buyurtmalarga asoslanadi."
     },
     "accountingTab": {
-      "settings": "Sozlamalar ›",
       "notConnected": "Savdoni avtomatik yuborish uchun Xero yoki QuickBooks dasturini ulang.",
-      "summariesTitle": "Kunlik xulosalar",
-      "colDay": "Kun",
-      "colMarkets": "Bozorlar",
-      "colTotal": "Jami",
-      "colStatus": "Holat",
-      "colReference": "Hujjat raqami",
-      "refund": "+ qaytarish −{amount}",
-      "details": "Batafsil",
-      "download": "⬇ Yuklab olish",
       "status": {
-        "sent": "Yuborildi",
-        "draft": "Qoralama sifatida yuborildi",
         "failed": "Yuborib boʻlmadi — qayta urinilmoqda",
         "paused": "Toʻxtatildi — hisobni qayta tanlang",
-        "nothing": "Yuboriladigan narsa yoʻq",
-        "notTrading": "Savdo boʻlmagan",
-        "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping",
-        "sending": "Tez orada yuboriladi"
+        "waiting": "Kutilmoqda — bu kunni yakunlash uchun {event} tadbirini yoping"
       }
     },
     "sales": {
-      "followsDates": "Pastdagi hammasi shu sanalar boʻyicha",
-      "average": "Oʻrtacha buyurtma",
-      "whatSold": "Nima sotildi",
-      "allItems": "Barcha mahsulotlar ›",
-      "money": "Pul",
-      "dlOrders": "⬇ Buyurtmalar (jadval)",
-      "dlEvents": "⬇ Tadbirlar (jadval)",
-      "dlDaily": "⬇ Kunlik xulosa",
-      "downloadHelp": "Xero, QuickBooks va Sage fayllari toʻgʻridan-toʻgʻri oʻsha dasturga import qilinadi. Jadvallar Excel yoki Numbers’da ochiladi. FreeAgent: buxgalteringizga kunlik xulosani bering.",
-      "sentTo": "{program} ga yuborildi",
-      "draftsOn": "qoralamalar yoqilgan",
-      "clamped": "Shu sanalarning oxirgi {n} kuni koʻrsatilmoqda."
+      "whatSold": "Nima sotildi"
+    },
+    "one": {
+      "chips": {
+        "label": "Sanalar",
+        "thisWeek": "Shu hafta",
+        "lastWeek": "Oʻtgan hafta",
+        "thisMonth": "Shu oy",
+        "lastMonth": "Oʻtgan oy",
+        "choose": "Sanalarni tanlash"
+      },
+      "allMarkets": "Barcha bozorlar",
+      "marketLabel": "Bozor",
+      "noMarket": "Bozorsiz",
+      "download": "Yuklab olish",
+      "change": {
+        "week": "oldingi haftaga nisbatan {pct}",
+        "month": "oldingi oyga nisbatan {pct}",
+        "days": "oldingi {n} kunga nisbatan {pct}"
+      },
+      "tile": {
+        "sales": "Savdo",
+        "profit": "Mahsulotlardan foyda",
+        "orders": "Buyurtmalar",
+        "average": "Oʻrtacha buyurtma"
+      },
+      "profitPct": "savdoning {pct}",
+      "profitHelp": "Savdodan mahsulotlar tannarxi ayirilgan. Yoqilgʻi, joy ijarasi va ish haqi kirmaydi.",
+      "profitAdd": "Foydani koʻrish uchun mahsulotlar tannarxini kiriting ›",
+      "profitPartial": "Faqat tannarxi kiritilgan mahsulotlar hisoblanadi.",
+      "also": "Shuningdek: {list}",
+      "tips": "{amount} choychaqa",
+      "refunded": "{amount} qaytarildi",
+      "byDay": {
+        "title": "Kunlar boʻyicha",
+        "day": "Kun",
+        "market": "Bozor",
+        "orders": "Buyurtmalar",
+        "sales": "Savdo",
+        "profit": "Mahsulotlardan foyda",
+        "trading": "{n, plural, one {# savdo kuni} other {# savdo kuni}}",
+        "closed": "{n, plural, one {# kun yopiq} other {# kun yopiq}}",
+        "tapHint": "tafsilotlar uchun kunni bosing",
+        "ordersN": "{n, plural, one {# ta buyurtma} other {# ta buyurtma}}",
+        "marketsN": "{n, plural, one {# ta bozor} other {# ta bozor}}"
+      },
+      "status": {
+        "in": "✓ {program}da",
+        "draft": "{program}da qoralama",
+        "tomorrow": "Ertaga yuboriladi",
+        "attention": "! Eʼtibor talab qiladi"
+      },
+      "corner": {
+        "connected": "✓ Har tong {program}ga",
+        "accounting": "Buxgalteriya ›",
+        "connectLine": "Savdoni Xero yoki QuickBooksga avtomatik yuboring",
+        "connect": "Ulash ›"
+      },
+      "day": {
+        "markets": "Bozorlar",
+        "sent": "{program}ga yuborilgan",
+        "orders": "Buyurtmalar"
+      },
+      "sold": {
+        "all": "Barcha mahsulotlar ({n}) ›"
+      },
+      "paid": {
+        "title": "Mijozlar qanday toʻladi",
+        "online": "Onlayn karta",
+        "card": "Oyna oldida karta",
+        "cash": "Naqd",
+        "unmarked": "Qayd etilmagan"
+      },
+      "seeAll": "Barcha buyurtmalar ({n}) ›",
+      "back": "‹ Hisobotga qaytish",
+      "accountingLinkOn": "✓ Buxgalteriya ›",
+      "none": {
+        "title": "{from} – {to} oraligʻida savdo yoʻq",
+        "last": "Oxirgi savdongiz: {date}.",
+        "show": "{date} haftasini koʻrsatish"
+      },
+      "banner": {
+        "failed": "{day} {program}ga yuborilmadi.",
+        "tryAgain": "Qayta urinish",
+        "seeWhy": "Sababini koʻrish",
+        "revoked": "{program} uzilgan. Savdo yuborilmayapti.",
+        "reconnect": "Qayta ulash"
+      },
+      "dl": {
+        "forYou": "Siz uchun",
+        "forAccountant": "Buxgalteringiz uchun",
+        "summary": "Savdo xulosasi (PDF)",
+        "orders": "Barcha buyurtmalar (CSV)",
+        "import": "{program} import fayli",
+        "accountant": "Buxgalter hisoboti (CSV)",
+        "daily": "Kunlar boʻyicha {tax} (CSV)",
+        "yours": "· sizning dasturingiz",
+        "footer": "Barcha fayllar yuqorida tanlangan sanalar va bozor boʻyicha.",
+        "wholeMonth": "· {period}, butun oy",
+        "wholeMonths": "· {period}, toʻliq oylar",
+        "wholePeriod": "· {period}, butun davr",
+        "allMarkets": "· barcha bozorlar",
+        "upsell": "Xero yoki QuickBooksga avtomatik yuborish",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Savdo xulosasi",
+        "footer": "HatchGrab yordamida tayyorlandi · {date}"
+      }
+    },
+    "panel": {
+      "close": "Yopish",
+      "at": "{day} {time}",
+      "each": "Har tong kechagi savdo {program}ga yuboriladi. Oyna oldida hech narsa qilish shart emas.",
+      "lastSent": "Oxirgi yuborilgan: {when} ({day}) · Keyingisi: {next}",
+      "notSent": "Hali hech narsa yuborilmagan · Keyingisi: {next}",
+      "whatsSent": "Nimalar yuborilgan",
+      "drafts": "{program}da qoralama sifatida saqlash",
+      "draftsHelp": "Har bir kunni yakuniy boʻlishidan oldin {program}da tasdiqlang.",
+      "uses": "Buxgalteringiz foydalanadi",
+      "usesHelp": "Uning fayli «Yuklab olish» roʻyxatida birinchi turadi.",
+      "usesOther": "Boshqa / bilmayman",
+      "settings": "Buxgalter uchun sozlamalar",
+      "settingsHelp": "Siz uchun sozlab qoʻyilgan. Faqat buxgalteringiz soʻrasa oʻzgartiring.",
+      "where": "Savdo va toʻlovlar qayerga tushadi",
+      "missing": "Bu hisob yoʻq. Hisobni tanlang yoki yetishmayotgan hisoblarni yarating.",
+      "setUp": "Yetishmayotgan hisoblarni yaratish",
+      "stripe": "Stripe’ning {program} uchun oʻz ilovasidan ham foydalanasizmi? Savdo ikki marta hisoblanmasligi uchun Stripe toʻlovlarini Savdo bilan emas, “Stripe tranzit hisobi” bilan solishtiring."
     }
   },
   "socialPosts": {

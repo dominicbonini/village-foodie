@@ -1771,7 +1771,9 @@
     "loyalty": "Lojalitet",
     "devPreview": "Dev-förhandsvisning",
     "devAccounting": "Bokföringskoppling",
-    "devXeroConnected": "Låtsas att Xero är anslutet"
+    "devXeroConnected": "Låtsas att Xero är anslutet",
+    "devDayFailed": "Låtsas att en dag inte skickades",
+    "devXeroRevoked": "Låtsas att Xero är frånkopplat"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Varan finns inte} not_collected {Beställningen hämtades inte} wrong_or_missing_item {Fel eller saknad vara} quality_issue {Kvalitetsproblem} duplicate_payment {Dubbel betalning} customer_cancelled {Kunden avbokade} other {Annat}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automatiska svar",
       "accountDeletion": "Radera konto",
       "loyalty": "Lojalitet",
-      "accounting": "Bokföring",
       "reviews": "Recensioner"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Bokföring",
-      "badge": "Pro och Obegränsad",
-      "subtitle": "Varje morgon skickas gårdagens försäljning till ditt bokföringsprogram som en daglig sammanställning. Inget att göra på plats.",
-      "locked": "Ingår i abonnemangen Pro och Obegränsad",
-      "lockedFiles": "Du kan fortfarande ladda ner importfiler för Xero, QuickBooks och Sage under Rapporter.",
       "connect": "Anslut {program}",
       "connected": "✓ Ansluten till {program} · {organisation}",
-      "lastSent": "Senast skickat: {when} · försäljning för {day} · {amount} · {reference}",
-      "notSentYet": "Inget skickat än. Varje avslutad försäljningsdag skickas nästa morgon.",
       "disconnect": "Koppla från",
       "disconnectConfirm": "Koppla från {program}? Dagar som redan har skickats ligger kvar i {program}.",
-      "whereTitle": "VART VARJE DEL GÅR — valt åt dig; din redovisningskonsult kan ändra dem",
       "row": {
         "sales": "Försäljning av mat och dryck",
         "tax": "{tax}satser",
         "delivery": "Leveransavgifter",
         "tips": "Dricks",
-        "online": "Betalt online med kort",
-        "cash": "Betalt på plats — kontant",
-        "card": "Betalt på plats — kort",
-        "unmarked": "Betalt på plats — ej markerat"
+        "online": "Kort online",
+        "cash": "Kontant",
+        "card": "Kort på plats",
+        "unmarked": "Ej registrerat"
       },
       "taxRatesHelp": "Koppla varje sats du tar ut till samma sats i {program}.",
       "taxNone": "Ingen {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Välj…",
-      "createForMe": "Skapa dem åt mig",
       "created": "Konton skapade",
       "createFailed": "Det gick inte att skapa kontona. Försök igen.",
-      "drafts": "Skicka som utkast — granska dem i {program} först. Stäng av när du är nöjd.",
       "sendNow": "Skicka nu",
       "sendNowDone": "{n, plural, one {# dokument skickat} other {# dokument skickade}}",
       "sendNowNothing": "Inget nytt att skicka",
-      "stripeNote": "Använder du Stripes egen koppling till Xero eller QuickBooks? Matcha dina Stripe-utbetalningar mot ”Stripe-avräkning”, inte mot Försäljning, annars räknas försäljningen två gånger. Stripes avgifter är den lilla skillnaden.",
       "failure": "Det gick inte att skicka {day}. Vi fortsätter att försöka.",
       "paused": "Välj konto för {part} igen",
-      "pausedNote": "Skickandet är pausat tills dess. Inget skickas till ett annat konto i stället.",
       "revoked": "{program} är inte längre anslutet. Anslut igen för att fortsätta skicka.",
       "stale": "Det gick inte att nå {program} just nu, så listorna kan vara inaktuella.",
       "saved": "Sparat",
@@ -4569,7 +4559,6 @@
         "unmarked": "Försäljning på plats",
         "tips": "Dricks"
       },
-      "seeSent": "Se vad som har skickats ›",
       "waiting": "{day} väntar på att {event} stängs.",
       "needsXeroKeys": "Saknar Xero-appens nycklar",
       "needsIntuitKeys": "Saknar Intuit-appens nycklar"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Datumintervall",
-      "event": "📍 Evenemang",
-      "filterBy": "Filtrera efter",
       "range": "<from></from><sep>till</sep><until></until>",
-      "selectEvent": "Välj ett evenemang …",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Evenemang",
-      "viewReport": "Visa rapport",
       "loading": "Laddar …",
       "orders": "📋 Beställningar",
       "items": "📦 Artiklar",
       "exportCsv": "⬇ Exportera CSV"
     },
-    "empty": {
-      "noOrders": "Inga beställningar under den här perioden.",
-      "selectEvent": "Välj ett evenemang ovan för att se dess rapport."
-    },
-    "revenue": {
-      "title": "Intäkter i detalj",
-      "deals": "Intäkter från måltider",
-      "modifiers": "Pristillägg för tillval",
-      "foodSales": "Matförsäljning",
-      "total": "Totalt",
-      "other": "Övrigt",
-      "tax": "Moms",
-      "tips": "Dricks",
-      "serviceFees": "Serviceavgifter",
-      "cardFees": "Kortavgifter"
-    },
-    "dealsCard": {
-      "title": "Måltider"
-    },
-    "custom": {
-      "title": "Anpassningar",
-      "paidModifiers": "Betalda tillval",
-      "customerNotes": "Kundkommentarer",
-      "note": "”{note}”"
-    },
     "table": {
       "item": "Artikel",
-      "modifier": "Tillval",
       "qty": "Antal",
       "total": "Totalt",
       "date": "Datum",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Kund online",
       "placedByTruck": "Lagd av foodtrucken"
     },
-    "presets": {
-      "label": "Period",
-      "custom": "Egna datum",
-      "thisMonth": "Den här månaden",
-      "lastMonth": "Förra månaden",
-      "lastQuarter": "Förra kvartalet",
-      "lastTaxYear": "Förra beskattningsåret"
-    },
     "accounts": {
-      "title": "Till din redovisningskonsult",
-      "help": "Försäljningen räknas på evenemangsdagen. Brutto är vad kunderna betalade. Netto är det som blir kvar efter återbetalningar och moms.",
-      "gross": "Bruttoförsäljning",
-      "refunds": "Återbetalningar",
-      "net": "Nettoförsäljning",
-      "taxEstimated": "uppskattad utifrån din momssats",
-      "taxNone": "Ingen momssats är inställd för din foodtruck, så ingen moms räknas ut här.",
-      "byChannel": "Bruttoförsäljning per kanal",
-      "byPayment": "Bruttoförsäljning per betalsätt",
       "online": "Online",
       "walkUp": "På plats",
       "cardOnline": "Kort online",
-      "payAtTruck": "Betala på plats",
-      "cost": "Kostnad för sålda rätter",
-      "profit": "Vinst",
-      "coverage": "{total, plural, one {Kostnad angiven för {withCost} av # såld rätt} other {Kostnad angiven för {withCost} av # sålda rätter}}",
-      "partial": "Rätter utan kostnad räknas inte med i kostnaden, så vinsten är högre än den egentligen är. Lägg till en kostnad för varje rätt på fliken Meny.",
-      "noCosts": "Ingen rätt har någon kostnad än. Lägg till en kostnad för dina rätter på fliken Meny för att se din vinst.",
-      "byEvent": "Per evenemang",
-      "event": "Evenemang",
-      "sales": "Nettoförsäljning",
-      "eventNoProfit": "Ett streck betyder att inte alla rätter som såldes där har en kostnad."
+      "payAtTruck": "Betala på plats"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ingen sats"
     },
     "daily": {
-      "title": "Dagssummor per momssats",
-      "help": "En rad per dag och momssats, för din plattform för e-rapportering.",
-      "period": "Period",
-      "custom": "Egna datum",
-      "from": "Från",
-      "to": "Till",
-      "button": "Dagssummor per momssats (CSV)",
       "badRange": "Välj ett startdatum som är samma som eller före slutdatumet.",
       "failed": "Kunde inte skapa filen – försök igen."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} beställning utan momssats ingår inte.} other {{count} beställningar utan momssats ingår inte.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks kan inte importera fakturor när försäljningsskatt är inställd. Använd den dagliga sammanställningen, eller anslut QuickBooks under Inställningar.",
       "help": {
         "xero": "I Xero går du till Sales › Invoices › Import. Kreditnotorna finns i samma fil.",
         "quickbooks": "I QuickBooks går du till Ny › Importera data › Fakturor. Filen innehåller bara dagliga fakturor: för in återbetalningar och ändringar för hand utifrån den dagliga sammanställningen.",
         "sage": "I Sage skapar du först en kund som heter ”HatchGrab daily sales” med referensen HATCHGRAB. Importera sedan filen under Försäljning › Snabbregistrering."
       },
       "downloaded": "{n, plural, one {# dag nedladdad} other {# dagar nedladdade}}",
-      "noSales": "Ingen försäljning under perioden.",
       "err": {
         "noDays": "Inga avslutade försäljningsdagar under de här datumen än.",
         "tooLong": "Välj högst ett år åt gången.",
@@ -4867,41 +4785,142 @@
       "accNote": "Marknader som stängde tidigt eller där beställningarna stoppades tidigt räknas automatiskt bort. Bygger bara på beställningar som tagits i HatchGrab."
     },
     "accountingTab": {
-      "settings": "Inställningar ›",
       "notConnected": "Anslut Xero eller QuickBooks för att skicka din försäljning automatiskt.",
-      "summariesTitle": "Dagliga sammanställningar",
-      "colDay": "Dag",
-      "colMarkets": "Marknader",
-      "colTotal": "Totalt",
-      "colStatus": "Status",
-      "colReference": "Referens",
-      "refund": "+ återbetalning −{amount}",
-      "details": "Detaljer",
-      "download": "⬇ Ladda ner",
       "status": {
-        "sent": "Skickat",
-        "draft": "Skickat som utkast",
         "failed": "Kunde inte skicka — försöker igen",
         "paused": "Pausat — välj ett konto igen",
-        "nothing": "Inget att skicka",
-        "notTrading": "Stängt",
-        "waiting": "Väntar — stäng {event} för att slutföra dagen",
-        "sending": "Skickas snart"
+        "waiting": "Väntar — stäng {event} för att slutföra dagen"
       }
     },
     "sales": {
-      "followsDates": "Allt nedan följer dessa datum",
-      "average": "Genomsnittlig beställning",
-      "whatSold": "Vad som sålde",
-      "allItems": "Alla artiklar ›",
-      "money": "Pengar",
-      "dlOrders": "⬇ Beställningar (kalkylblad)",
-      "dlEvents": "⬇ Evenemang (kalkylblad)",
-      "dlDaily": "⬇ Daglig sammanställning",
-      "downloadHelp": "Filerna för Xero, QuickBooks och Sage importeras direkt i programmet. Kalkylbladen öppnas i Excel eller Numbers. FreeAgent: ge din redovisningskonsult den dagliga sammanställningen.",
-      "sentTo": "Skickat till {program}",
-      "draftsOn": "utkast på",
-      "clamped": "Visar de senaste {n} dagarna av dessa datum."
+      "whatSold": "Vad som sålde"
+    },
+    "one": {
+      "chips": {
+        "label": "Datum",
+        "thisWeek": "Den här veckan",
+        "lastWeek": "Förra veckan",
+        "thisMonth": "Den här månaden",
+        "lastMonth": "Förra månaden",
+        "choose": "Välj datum"
+      },
+      "allMarkets": "Alla marknader",
+      "marketLabel": "Marknad",
+      "noMarket": "Ingen marknad",
+      "download": "Ladda ner",
+      "change": {
+        "week": "{pct} jämfört med veckan innan",
+        "month": "{pct} jämfört med månaden innan",
+        "days": "{pct} jämfört med de {n} dagarna innan"
+      },
+      "tile": {
+        "sales": "Försäljning",
+        "profit": "Vinst på artiklar",
+        "orders": "Beställningar",
+        "average": "Snittbeställning"
+      },
+      "profitPct": "{pct} av försäljningen",
+      "profitHelp": "Försäljning minus artikelkostnader. Inte bränsle, platshyror eller löner.",
+      "profitAdd": "Lägg till artikelkostnader för att se vinsten ›",
+      "profitPartial": "Bara artiklar med en kostnad räknas.",
+      "also": "Dessutom: {list}",
+      "tips": "{amount} i dricks",
+      "refunded": "{amount} återbetalat",
+      "byDay": {
+        "title": "Per dag",
+        "day": "Dag",
+        "market": "Marknad",
+        "orders": "Beställningar",
+        "sales": "Försäljning",
+        "profit": "Vinst på artiklar",
+        "trading": "{n, plural, one {# försäljningsdag} other {# försäljningsdagar}}",
+        "closed": "{n, plural, one {# dag stängt} other {# dagar stängt}}",
+        "tapHint": "tryck på en dag för detaljer",
+        "ordersN": "{n, plural, one {# beställning} other {# beställningar}}",
+        "marketsN": "{n, plural, one {# marknad} other {# marknader}}"
+      },
+      "status": {
+        "in": "✓ I {program}",
+        "draft": "Utkast i {program}",
+        "tomorrow": "Skickas i morgon",
+        "attention": "! Behöver åtgärdas"
+      },
+      "corner": {
+        "connected": "✓ {program} varje morgon",
+        "accounting": "Bokföring ›",
+        "connectLine": "Skicka försäljningen till Xero eller QuickBooks automatiskt",
+        "connect": "Anslut ›"
+      },
+      "day": {
+        "markets": "Marknader",
+        "sent": "Skickat till {program}",
+        "orders": "Beställningar"
+      },
+      "sold": {
+        "all": "Alla {n} artiklar ›"
+      },
+      "paid": {
+        "title": "Så betalade kunderna",
+        "online": "Kort online",
+        "card": "Kort på plats",
+        "cash": "Kontant",
+        "unmarked": "Ej registrerat"
+      },
+      "seeAll": "Se alla {n} beställningar ›",
+      "back": "‹ Tillbaka till rapporten",
+      "accountingLinkOn": "✓ Bokföring ›",
+      "none": {
+        "title": "Ingen försäljning från {from} till {to}",
+        "last": "Din senaste försäljning var {date}.",
+        "show": "Visa veckan från {date}"
+      },
+      "banner": {
+        "failed": "{day} skickades inte till {program}.",
+        "tryAgain": "Försök igen",
+        "seeWhy": "Se varför",
+        "revoked": "{program} är frånkopplat. Försäljningen skickas inte.",
+        "reconnect": "Anslut igen"
+      },
+      "dl": {
+        "forYou": "För dig",
+        "forAccountant": "För din redovisningskonsult",
+        "summary": "Försäljningssammanställning (PDF)",
+        "orders": "Alla beställningar (CSV)",
+        "import": "Importfil för {program}",
+        "accountant": "Rapport för redovisningskonsult (CSV)",
+        "daily": "Dagliga {tax}summor (CSV)",
+        "yours": "· ditt program",
+        "footer": "Alla filer använder datumen och marknaden ovan.",
+        "wholeMonth": "· {period}, hela månaden",
+        "wholeMonths": "· {period}, hela månader",
+        "wholePeriod": "· {period}, hela perioden",
+        "allMarkets": "· alla marknader",
+        "upsell": "Skicka till Xero eller QuickBooks automatiskt",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Försäljningssammanställning",
+        "footer": "Gjord med HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Stäng",
+      "at": "{day} kl. {time}",
+      "each": "Varje morgon skickas gårdagens försäljning till {program}. Du behöver inte göra något på plats.",
+      "lastSent": "Senast skickat: {when} ({day}) · Nästa: {next}",
+      "notSent": "Inget skickat än · Nästa: {next}",
+      "whatsSent": "Vad som har skickats",
+      "drafts": "Spara som utkast i {program}",
+      "draftsHelp": "Godkänn varje dag i {program} innan den blir slutgiltig.",
+      "uses": "Din redovisningskonsult använder",
+      "usesHelp": "Lägger deras fil först under Ladda ner.",
+      "usesOther": "Annat / vet inte",
+      "settings": "Inställningar för redovisningskonsulten",
+      "settingsHelp": "Förinställt åt dig. Ändra bara om din redovisningskonsult ber om det.",
+      "where": "Vart försäljning och betalningar går",
+      "missing": "Det här kontot saknas. Välj ett, eller skapa de konton som saknas.",
+      "setUp": "Skapa de konton som saknas",
+      "stripe": "Använder du också Stripes egen {program}-app? Matcha Stripe-utbetalningar mot ”Stripe-avräkning”, inte mot Försäljning, så att försäljningen inte räknas två gånger."
     }
   },
   "socialPosts": {

@@ -18,5 +18,7 @@
   "loyalty": "Kundenbindung",
   "devPreview": "Dev-Vorschau",
   "devAccounting": "Buchhaltungsverbindung",
-  "devXeroConnected": "Xero als verbunden anzeigen"
+  "devXeroConnected": "Xero als verbunden anzeigen",
+  "devDayFailed": "Tag als nicht gesendet anzeigen",
+  "devXeroRevoked": "Xero als getrennt anzeigen"
 }

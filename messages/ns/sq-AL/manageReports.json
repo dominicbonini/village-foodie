@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Periudha",
-    "event": "📍 Eventi",
-    "filterBy": "Filtro sipas",
     "range": "<from></from><sep>deri</sep><until></until>",
-    "selectEvent": "Zgjidhni një event…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Event",
-    "viewReport": "Shiko raportin",
     "loading": "Po ngarkohet…",
     "orders": "📋 Porositë",
     "items": "📦 Artikujt",
     "exportCsv": "⬇ Eksporto CSV"
   },
-  "empty": {
-    "noOrders": "Nuk u gjet asnjë porosi për këtë periudhë.",
-    "selectEvent": "Zgjidhni një event më sipër për të parë raportin e tij."
-  },
-  "revenue": {
-    "title": "Ndarja e të ardhurave",
-    "deals": "Të ardhurat nga menutë kombo",
-    "modifiers": "Të ardhurat nga shtesat",
-    "foodSales": "Shitjet e ushqimit",
-    "total": "Totali",
-    "other": "Të tjera",
-    "tax": "Taksa",
-    "tips": "Bakshishet",
-    "serviceFees": "Tarifat e shërbimit",
-    "cardFees": "Tarifat e kartës"
-  },
-  "dealsCard": {
-    "title": "Menutë kombo"
-  },
-  "custom": {
-    "title": "Personalizimet",
-    "paidModifiers": "Shtesat me pagesë",
-    "customerNotes": "Shënimet e klientëve",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Artikulli",
-    "modifier": "Shtesa",
     "qty": "Sasia",
     "total": "Totali",
     "date": "Data",
@@ -82,37 +49,11 @@
     "customerOnline": "Klient online",
     "placedByTruck": "Regjistruar nga food truck-u"
   },
-  "presets": {
-    "label": "Periudha",
-    "custom": "Data të zgjedhura",
-    "thisMonth": "Këtë muaj",
-    "lastMonth": "Muajin e kaluar",
-    "lastQuarter": "Tremujorin e kaluar",
-    "lastTaxYear": "Vitin e kaluar fiskal"
-  },
   "accounts": {
-    "title": "Për kontabilistin tuaj",
-    "help": "Shitjet llogariten në ditën e eventit. Bruto është ajo që paguan klientët. Neto është ajo që mbetet pas rimbursimeve dhe taksës.",
-    "gross": "Shitjet bruto",
-    "refunds": "Rimbursimet",
-    "net": "Shitjet neto",
-    "taxEstimated": "vlerësuar nga norma juaj e taksës",
-    "taxNone": "Për food truck-un tuaj nuk është caktuar normë takse, ndaj këtu nuk llogaritet taksa.",
-    "byChannel": "Shitjet bruto sipas kanalit",
-    "byPayment": "Shitjet bruto sipas pagesës",
     "online": "Online",
     "walkUp": "Në vend",
     "cardOnline": "Kartë online",
-    "payAtTruck": "Paguaj në marrje",
-    "cost": "Kostoja e pjatave të shitura",
-    "profit": "Fitimi",
-    "coverage": "{total, plural, one {Kosto e caktuar për {withCost} nga # pjatë e shitur} other {Kosto e caktuar për {withCost} nga # pjata të shitura}}",
-    "partial": "Pjatat pa kosto nuk përfshihen në kosto, ndaj ky fitim është më i lartë se në realitet. Shtoni koston e çdo pjate te Menu.",
-    "noCosts": "Ende asnjë pjatë nuk ka kosto. Shtoni koston e pjatave tuaja te Menu për të parë fitimin.",
-    "byEvent": "Sipas eventit",
-    "event": "Eventi",
-    "sales": "Shitjet neto",
-    "eventNoProfit": "Viza do të thotë që jo çdo pjatë e shitur atje ka kosto."
+    "payAtTruck": "Paguaj në marrje"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "pa normë"
   },
   "daily": {
-    "title": "Totalet ditore sipas normës së TVSH-së",
-    "help": "Një rresht për çdo ditë dhe normë TVSH-je, për platformën tuaj të raportimit elektronik.",
-    "period": "Periudha",
-    "custom": "Data të zgjedhura",
-    "from": "Nga",
-    "to": "Deri",
-    "button": "Totalet ditore sipas normës së TVSH-së (CSV)",
     "badRange": "Zgjidhni një datë fillimi jo më vonë se data e mbarimit.",
     "failed": "Skedari nuk u krijua dot — ju lutemi provoni përsëri."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} porosi pa normë TVSH-je nuk është përfshirë.} other {{count} porosi pa normë TVSH-je nuk janë përfshirë.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks nuk mund të importojë fatura kur është konfiguruar taksa e shitjes. Përdorni përmbledhjen ditore ose lidhni QuickBooks te Cilësimet.",
     "help": {
       "xero": "Në Xero, shkoni te Sales › Invoices › Import. Notat e kreditit janë në të njëjtin skedar.",
       "quickbooks": "Në QuickBooks, shkoni te I ri › Importo të dhëna › Faturat. Skedari ka vetëm faturat ditore: rimbursimet dhe ndryshimet futini me dorë sipas përmbledhjes ditore.",
       "sage": "Në Sage, fillimisht krijoni një klient me emrin “HatchGrab daily sales” me referencën HATCHGRAB. Pastaj importoni skedarin te Shitjet › Regjistrime të shpejta."
     },
     "downloaded": "{n, plural, one {U shkarkua # ditë} other {U shkarkuan # ditë}}",
-    "noSales": "Nuk ka shitje në këto data.",
     "err": {
       "noDays": "Ende nuk ka ditë shitjesh të përfunduara në këto data.",
       "tooLong": "Zgjidhni deri në një vit njëherësh.",
@@ -290,40 +219,141 @@
     "accNote": "Tregjet që u mbyllën herët ose ndalën porositë përjashtohen automatikisht. Bazuar vetëm në porositë e marra në HatchGrab."
   },
   "accountingTab": {
-    "settings": "Cilësimet ›",
     "notConnected": "Lidhni Xero ose QuickBooks për t’i dërguar shitjet automatikisht.",
-    "summariesTitle": "Përmbledhjet ditore",
-    "colDay": "Dita",
-    "colMarkets": "Tregjet",
-    "colTotal": "Totali",
-    "colStatus": "Statusi",
-    "colReference": "Referenca",
-    "refund": "+ rimbursim −{amount}",
-    "details": "Detaje",
-    "download": "⬇ Shkarko",
     "status": {
-      "sent": "U dërgua",
-      "draft": "U dërgua si draft",
       "failed": "Nuk u dërgua — po provojmë sërish",
       "paused": "Në pauzë — zgjidhni sërish një llogari",
-      "nothing": "Asgjë për të dërguar",
-      "notTrading": "Pa aktivitet",
-      "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë",
-      "sending": "Dërgohet së shpejti"
+      "waiting": "Në pritje — mbyllni {event} për ta përfunduar këtë ditë"
     }
   },
   "sales": {
-    "followsDates": "Gjithçka më poshtë ndjek këto data",
-    "average": "Porosia mesatare",
-    "whatSold": "Çfarë u shit",
-    "allItems": "Të gjithë artikujt ›",
-    "money": "Paratë",
-    "dlOrders": "⬇ Porositë (tabelë)",
-    "dlEvents": "⬇ Eventet (tabelë)",
-    "dlDaily": "⬇ Përmbledhja ditore",
-    "downloadHelp": "Skedarët për Xero, QuickBooks dhe Sage importohen drejtpërdrejt në atë program. Tabelat hapen në Excel ose Numbers. FreeAgent: jepini kontabilistit përmbledhjen ditore.",
-    "sentTo": "U dërgua te {program}",
-    "draftsOn": "draftet aktive",
-    "clamped": "Po shfaqen {n} ditët e fundit të këtyre datave."
+    "whatSold": "Çfarë u shit"
+  },
+  "one": {
+    "chips": {
+      "label": "Datat",
+      "thisWeek": "Këtë javë",
+      "lastWeek": "Javën e kaluar",
+      "thisMonth": "Këtë muaj",
+      "lastMonth": "Muajin e kaluar",
+      "choose": "Zgjidh datat"
+    },
+    "allMarkets": "Të gjitha tregjet",
+    "marketLabel": "Tregu",
+    "noMarket": "Pa treg",
+    "download": "Shkarko",
+    "change": {
+      "week": "{pct} krahasuar me javën e mëparshme",
+      "month": "{pct} krahasuar me muajin e mëparshëm",
+      "days": "{pct} krahasuar me {n, plural, one {# ditën e mëparshme} other {# ditët e mëparshme}}"
+    },
+    "tile": {
+      "sales": "Shitjet",
+      "profit": "Fitimi nga artikujt",
+      "orders": "Porositë",
+      "average": "Porosia mesatare"
+    },
+    "profitPct": "{pct} e shitjeve",
+    "profitHelp": "Shitjet minus kostot e artikujve. Pa karburant, qira vendi apo paga.",
+    "profitAdd": "Shtoni kostot e artikujve për të parë fitimin ›",
+    "profitPartial": "Llogariten vetëm artikujt me kosto të shënuar.",
+    "also": "Gjithashtu: {list}",
+    "tips": "{amount} bakshishe",
+    "refunded": "{amount} të rimbursuara",
+    "byDay": {
+      "title": "Sipas ditës",
+      "day": "Dita",
+      "market": "Tregu",
+      "orders": "Porositë",
+      "sales": "Shitjet",
+      "profit": "Fitimi nga artikujt",
+      "trading": "{n, plural, one {# ditë pune} other {# ditë pune}}",
+      "closed": "{n, plural, one {# ditë e mbyllur} other {# ditë të mbyllura}}",
+      "tapHint": "prekni një ditë për detaje",
+      "ordersN": "{n, plural, one {# porosi} other {# porosi}}",
+      "marketsN": "{n, plural, one {# treg} other {# tregje}}"
+    },
+    "status": {
+      "in": "✓ Në {program}",
+      "draft": "Draft në {program}",
+      "tomorrow": "Dërgohet nesër",
+      "attention": "! Kërkon vëmendje"
+    },
+    "corner": {
+      "connected": "✓ {program} çdo mëngjes",
+      "accounting": "Kontabiliteti ›",
+      "connectLine": "Dërgoni shitjet në Xero ose QuickBooks automatikisht",
+      "connect": "Lidh ›"
+    },
+    "day": {
+      "markets": "Tregjet",
+      "sent": "Dërguar në {program}",
+      "orders": "Porositë"
+    },
+    "sold": {
+      "all": "Të gjithë artikujt ({n}) ›"
+    },
+    "paid": {
+      "title": "Si paguan klientët",
+      "online": "Kartë online",
+      "card": "Kartë te food truck-u",
+      "cash": "Kesh",
+      "unmarked": "Pa u regjistruar"
+    },
+    "seeAll": "Shiko të gjitha porositë ({n}) ›",
+    "back": "‹ Kthehu te raporti",
+    "accountingLinkOn": "✓ Kontabiliteti ›",
+    "none": {
+      "title": "Asnjë shitje nga {from} deri {to}",
+      "last": "Shitjet tuaja të fundit ishin më {date}.",
+      "show": "Shfaq javën e {date}"
+    },
+    "banner": {
+      "failed": "{day} nuk u dërgua në {program}.",
+      "tryAgain": "Provo sërish",
+      "seeWhy": "Shiko pse",
+      "revoked": "{program} është shkëputur. Shitjet nuk po dërgohen.",
+      "reconnect": "Rilidhu"
+    },
+    "dl": {
+      "forYou": "Për ju",
+      "forAccountant": "Për kontabilistin tuaj",
+      "summary": "Përmbledhje e shitjeve (PDF)",
+      "orders": "Të gjitha porositë (CSV)",
+      "import": "Skedar importi për {program}",
+      "accountant": "Raport për kontabilistin (CSV)",
+      "daily": "{tax} sipas ditës (CSV)",
+      "yours": "· programi juaj",
+      "footer": "Të gjithë skedarët përdorin datat dhe tregun e zgjedhur më lart.",
+      "wholeMonth": "· {period}, i gjithë muaji",
+      "wholeMonths": "· {period}, muaj të plotë",
+      "wholePeriod": "· {period}, e gjithë periudha",
+      "allMarkets": "· të gjitha tregjet",
+      "upsell": "Dërgoni në Xero ose QuickBooks automatikisht",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Përmbledhje e shitjeve",
+      "footer": "Krijuar me HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Mbyll",
+    "at": "{day} në {time}",
+    "each": "Çdo mëngjes, shitjet e djeshme shkojnë në {program}. Te food truck-u nuk keni për të bërë asgjë.",
+    "lastSent": "Dërgimi i fundit: {when} ({day}) · I radhës: {next}",
+    "notSent": "Asgjë e dërguar ende · I radhës: {next}",
+    "whatsSent": "Çfarë është dërguar",
+    "drafts": "Ruaji si draft në {program}",
+    "draftsHelp": "Miratoni çdo ditë në {program} para se të bëhet përfundimtare.",
+    "uses": "Kontabilisti juaj përdor",
+    "usesHelp": "Skedari i tij del i pari te Shkarko.",
+    "usesOther": "Tjetër / nuk e di",
+    "settings": "Cilësimet për kontabilistin",
+    "settingsHelp": "Të konfiguruara për ju. Ndryshojini vetëm nëse jua kërkon kontabilisti.",
+    "where": "Ku shkojnë shitjet dhe pagesat",
+    "missing": "Kjo llogari mungon. Zgjidhni një, ose krijoni llogaritë që mungojnë.",
+    "setUp": "Krijo llogaritë që mungojnë",
+    "stripe": "Përdorni edhe aplikacionin e vetë Stripe për {program}? Përputhni pagesat nga Stripe me “Llogari kalimtare Stripe”, jo me Shitjet, që shitjet të mos numërohen dy herë."
   }
 }

@@ -18,5 +18,7 @@
   "loyalty": "ロイヤルティ",
   "devPreview": "開発プレビュー",
   "devAccounting": "会計ソフト連携",
-  "devXeroConnected": "Xeroに接続済みとして表示"
+  "devXeroConnected": "Xeroに接続済みとして表示",
+  "devDayFailed": "1日分が送信できなかったとして表示",
+  "devXeroRevoked": "Xeroとの接続が切れたとして表示"
 }

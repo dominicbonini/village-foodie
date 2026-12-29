@@ -18,5 +18,7 @@
   "loyalty": "Kanta-asiakkaat",
   "devPreview": "Kehittäjän esikatselu",
   "devAccounting": "Kirjanpitoyhteys",
-  "devXeroConnected": "Näytä Xero yhdistettynä"
+  "devXeroConnected": "Näytä Xero yhdistettynä",
+  "devDayFailed": "Näytä päivän lähetys epäonnistuneena",
+  "devXeroRevoked": "Näytä Xero-yhteys katkaistuna"
 }

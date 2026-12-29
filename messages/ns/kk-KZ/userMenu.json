@@ -18,5 +18,7 @@
   "loyalty": "Адалдық бағдарламасы",
   "devPreview": "Әзірлеу алдын ала көрінісі",
   "devAccounting": "Бухгалтериямен байланыс",
-  "devXeroConnected": "Xero қосулы деп көрсету"
+  "devXeroConnected": "Xero қосулы деп көрсету",
+  "devDayFailed": "Күн жіберілмеді деп көрсету",
+  "devXeroRevoked": "Xero ажыратылған деп көрсету"
 }

@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Kipindi cha tarehe",
-    "event": "📍 Tukio",
-    "filterBy": "Chuja kwa",
     "range": "<from></from><sep>hadi</sep><until></until>",
-    "selectEvent": "Chagua tukio…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Tukio",
-    "viewReport": "Tazama ripoti",
     "loading": "Inapakia…",
     "orders": "📋 Oda",
     "items": "📦 Bidhaa",
     "exportCsv": "⬇ Hamisha CSV"
   },
-  "empty": {
-    "noOrders": "Hakuna oda zilizopatikana kwa kipindi hiki.",
-    "selectEvent": "Chagua tukio hapo juu ili kutazama ripoti yake."
-  },
-  "revenue": {
-    "title": "Mchanganuo wa mapato",
-    "deals": "Mapato ya ofa za mlo",
-    "modifiers": "Malipo ya ziada ya machaguo",
-    "foodSales": "Mauzo ya chakula",
-    "total": "Jumla",
-    "other": "Mengineyo",
-    "tax": "Kodi",
-    "tips": "Bakshishi",
-    "serviceFees": "Ada za huduma",
-    "cardFees": "Ada za kadi"
-  },
-  "dealsCard": {
-    "title": "Ofa za mlo"
-  },
-  "custom": {
-    "title": "Machaguo maalum",
-    "paidModifiers": "Machaguo ya kulipia",
-    "customerNotes": "Maelezo ya wateja",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Bidhaa",
-    "modifier": "Chaguo",
     "qty": "Idadi",
     "total": "Jumla",
     "date": "Tarehe",
@@ -82,37 +49,11 @@
     "customerOnline": "Mteja mtandaoni",
     "placedByTruck": "Imewekwa na food truck"
   },
-  "presets": {
-    "label": "Kipindi",
-    "custom": "Tarehe maalum",
-    "thisMonth": "Mwezi huu",
-    "lastMonth": "Mwezi uliopita",
-    "lastQuarter": "Robo mwaka iliyopita",
-    "lastTaxYear": "Mwaka wa kodi uliopita"
-  },
   "accounts": {
-    "title": "Kwa ajili ya mhasibu wako",
-    "help": "Mauzo yanahesabiwa siku ya tukio. Mauzo ghafi ni kile wateja walicholipa. Mauzo halisi ni kinachobaki baada ya marejesho ya pesa na kodi.",
-    "gross": "Mauzo ghafi",
-    "refunds": "Marejesho ya pesa",
-    "net": "Mauzo halisi",
-    "taxEstimated": "imekadiriwa kutokana na kiwango chako cha kodi",
-    "taxNone": "Hakuna kiwango cha kodi kilichowekwa kwa food truck yako, kwa hiyo kodi haikokotolewi hapa.",
-    "byChannel": "Mauzo ghafi kwa njia ya oda",
-    "byPayment": "Mauzo ghafi kwa njia ya malipo",
     "online": "Mtandaoni",
     "walkUp": "Papo hapo",
     "cardOnline": "Kadi mtandaoni",
-    "payAtTruck": "Lipa ukichukua",
-    "cost": "Gharama ya vyakula vilivyouzwa",
-    "profit": "Faida",
-    "coverage": "{total, plural, one {Gharama imewekwa kwa {withCost} kati ya chakula # kilichouzwa} other {Gharama imewekwa kwa {withCost} kati ya vyakula # vilivyouzwa}}",
-    "partial": "Vyakula visivyo na gharama haviingizwi kwenye gharama, kwa hiyo faida hii ni kubwa kuliko ilivyo kweli. Ongeza gharama kwa kila chakula kwenye Menyu.",
-    "noCosts": "Bado hakuna chakula chenye gharama. Ongeza gharama kwa vyakula vyako kwenye Menyu ili kuona faida yako.",
-    "byEvent": "Kwa tukio",
-    "event": "Tukio",
-    "sales": "Mauzo halisi",
-    "eventNoProfit": "Kistari kinamaanisha kwamba si kila chakula kilichouzwa hapo kina gharama."
+    "payAtTruck": "Lipa ukichukua"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "hakuna kiwango"
   },
   "daily": {
-    "title": "Jumla za kila siku kwa kiwango cha VAT",
-    "help": "Mstari mmoja kwa kila siku na kiwango cha VAT, kwa jukwaa lako la kuripoti kielektroniki.",
-    "period": "Kipindi",
-    "custom": "Tarehe maalum",
-    "from": "Kuanzia",
-    "to": "Hadi",
-    "button": "Jumla za kila siku kwa kiwango cha VAT (CSV)",
     "badRange": "Chagua tarehe ya kuanza iliyo sawa na au kabla ya tarehe ya mwisho.",
     "failed": "Imeshindikana kutengeneza faili — tafadhali jaribu tena."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {Oda {count} isiyo na kiwango cha VAT haijajumuishwa.} other {Oda {count} zisizo na kiwango cha VAT hazijajumuishwa.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks haiwezi kuingiza ankara ikiwa kodi ya mauzo imewekwa. Tumia muhtasari wa kila siku, au unganisha QuickBooks kwenye Mipangilio.",
     "help": {
       "xero": "Kwenye Xero, nenda Sales › Invoices › Import. Hati za marejesho ziko kwenye faili hilo hilo.",
       "quickbooks": "Kwenye QuickBooks, nenda New › Import data › Invoices. Faili lina ankara za kila siku pekee: weka marejesho ya pesa na mabadiliko kwa mkono kutoka kwenye muhtasari wa kila siku.",
       "sage": "Kwenye Sage, kwanza unda mteja anayeitwa “HatchGrab daily sales” mwenye kumbukumbu HATCHGRAB. Kisha ingiza faili chini ya Sales › Quick entries."
     },
     "downloaded": "{n, plural, one {Siku # imepakuliwa} other {Siku # zimepakuliwa}}",
-    "noSales": "Hakuna mauzo katika tarehe hizi.",
     "err": {
       "noDays": "Bado hakuna siku za biashara zilizokamilika katika tarehe hizi.",
       "tooLong": "Chagua mwaka mmoja au chini kwa wakati mmoja.",
@@ -290,40 +219,141 @@
     "accNote": "Masoko yaliyofungwa mapema au yaliyosimamisha oda mapema huachwa nje kiotomatiki. Inategemea tu oda zilizopokelewa kupitia HatchGrab."
   },
   "accountingTab": {
-    "settings": "Mipangilio ›",
     "notConnected": "Unganisha Xero au QuickBooks ili kutuma mauzo yako kiotomatiki.",
-    "summariesTitle": "Muhtasari wa kila siku",
-    "colDay": "Siku",
-    "colMarkets": "Masoko",
-    "colTotal": "Jumla",
-    "colStatus": "Hali",
-    "colReference": "Kumbukumbu",
-    "refund": "+ marejesho −{amount}",
-    "details": "Maelezo",
-    "download": "⬇ Pakua",
     "status": {
-      "sent": "Imetumwa",
-      "draft": "Imetumwa kama rasimu",
       "failed": "Imeshindwa kutuma — inajaribu tena",
       "paused": "Imesitishwa — chagua akaunti tena",
-      "nothing": "Hakuna cha kutuma",
-      "notTrading": "Hakukuwa na biashara",
-      "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii",
-      "sending": "Itatumwa hivi karibuni"
+      "waiting": "Inasubiri — funga {event} ili kukamilisha siku hii"
     }
   },
   "sales": {
-    "followsDates": "Kila kitu hapa chini kinafuata tarehe hizi",
-    "average": "Wastani wa oda",
-    "whatSold": "Kilichouzwa",
-    "allItems": "Bidhaa zote ›",
-    "money": "Pesa",
-    "dlOrders": "⬇ Oda (lahajedwali)",
-    "dlEvents": "⬇ Matukio (lahajedwali)",
-    "dlDaily": "⬇ Muhtasari wa kila siku",
-    "downloadHelp": "Mafaili ya Xero, QuickBooks na Sage huingizwa moja kwa moja kwenye programu hiyo. Lahajedwali hufunguka kwenye Excel au Numbers. FreeAgent: mpe mhasibu wako muhtasari wa kila siku.",
-    "sentTo": "Imetumwa kwa {program}",
-    "draftsOn": "rasimu zimewashwa",
-    "clamped": "Inaonyesha siku {n} za mwisho za tarehe hizi."
+    "whatSold": "Kilichouzwa"
+  },
+  "one": {
+    "chips": {
+      "label": "Tarehe",
+      "thisWeek": "Wiki hii",
+      "lastWeek": "Wiki iliyopita",
+      "thisMonth": "Mwezi huu",
+      "lastMonth": "Mwezi uliopita",
+      "choose": "Chagua tarehe"
+    },
+    "allMarkets": "Masoko yote",
+    "marketLabel": "Soko",
+    "noMarket": "Hakuna soko",
+    "download": "Pakua",
+    "change": {
+      "week": "{pct} ukilinganisha na wiki iliyotangulia",
+      "month": "{pct} ukilinganisha na mwezi uliotangulia",
+      "days": "{pct} ukilinganisha na siku {n} zilizotangulia"
+    },
+    "tile": {
+      "sales": "Mauzo",
+      "profit": "Faida ya bidhaa",
+      "orders": "Oda",
+      "average": "Wastani wa oda"
+    },
+    "profitPct": "{pct} ya mauzo",
+    "profitHelp": "Mauzo ukiondoa gharama za bidhaa. Haijumuishi mafuta, ada za eneo wala mishahara.",
+    "profitAdd": "Ongeza gharama za bidhaa ili kuona faida ›",
+    "profitPartial": "Bidhaa zenye gharama pekee ndizo zinazohesabiwa.",
+    "also": "Pia: {list}",
+    "tips": "bakshishi {amount}",
+    "refunded": "{amount} zimerejeshwa",
+    "byDay": {
+      "title": "Kwa siku",
+      "day": "Siku",
+      "market": "Soko",
+      "orders": "Oda",
+      "sales": "Mauzo",
+      "profit": "Faida ya bidhaa",
+      "trading": "{n, plural, one {siku # ya biashara} other {siku # za biashara}}",
+      "closed": "{n, plural, one {siku # imefungwa} other {siku # zimefungwa}}",
+      "tapHint": "gusa siku kuona maelezo",
+      "ordersN": "{n, plural, one {oda #} other {oda #}}",
+      "marketsN": "{n, plural, one {soko #} other {masoko #}}"
+    },
+    "status": {
+      "in": "✓ Imo kwenye {program}",
+      "draft": "Rasimu kwenye {program}",
+      "tomorrow": "Itatumwa kesho",
+      "attention": "! Inahitaji uangalizi"
+    },
+    "corner": {
+      "connected": "✓ {program} kila asubuhi",
+      "accounting": "Uhasibu ›",
+      "connectLine": "Tuma mauzo kwa Xero au QuickBooks kiotomatiki",
+      "connect": "Unganisha ›"
+    },
+    "day": {
+      "markets": "Masoko",
+      "sent": "Imetumwa kwa {program}",
+      "orders": "Oda"
+    },
+    "sold": {
+      "all": "Bidhaa zote {n} ›"
+    },
+    "paid": {
+      "title": "Jinsi wateja walivyolipa",
+      "online": "Kadi mtandaoni",
+      "card": "Kadi papo hapo",
+      "cash": "Taslimu",
+      "unmarked": "Haijarekodiwa"
+    },
+    "seeAll": "Tazama oda zote {n} ›",
+    "back": "‹ Rudi kwenye ripoti",
+    "accountingLinkOn": "✓ Uhasibu ›",
+    "none": {
+      "title": "Hakuna mauzo kuanzia {from} hadi {to}",
+      "last": "Mauzo yako ya mwisho yalikuwa {date}.",
+      "show": "Onyesha wiki ya {date}"
+    },
+    "banner": {
+      "failed": "{day} haikutumwa kwa {program}.",
+      "tryAgain": "Jaribu tena",
+      "seeWhy": "Tazama sababu",
+      "revoked": "{program} haijaunganishwa. Mauzo hayatumwi.",
+      "reconnect": "Unganisha tena"
+    },
+    "dl": {
+      "forYou": "Kwa ajili yako",
+      "forAccountant": "Kwa ajili ya mhasibu wako",
+      "summary": "Muhtasari wa mauzo (PDF)",
+      "orders": "Oda zote (CSV)",
+      "import": "Faili ya kuingiza kwenye {program}",
+      "accountant": "Ripoti ya mhasibu (CSV)",
+      "daily": "Jumla za {tax} za kila siku (CSV)",
+      "yours": "· programu yako",
+      "footer": "Faili zote zinatumia tarehe na soko lililo juu.",
+      "wholeMonth": "· {period}, mwezi mzima",
+      "wholeMonths": "· {period}, miezi mizima",
+      "wholePeriod": "· {period}, kipindi chote",
+      "allMarkets": "· masoko yote",
+      "upsell": "Tuma mauzo kwa Xero au QuickBooks kiotomatiki",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Muhtasari wa mauzo",
+      "footer": "Imetengenezwa na HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Funga",
+    "at": "{day} {time}",
+    "each": "Kila asubuhi, mauzo ya jana yanatumwa kwa {program}. Hakuna cha kufanya kwenye gari.",
+    "lastSent": "Ilitumwa mwisho: {when} ({day}) · Inayofuata: {next}",
+    "notSent": "Bado hakuna kilichotumwa · Inayofuata: {next}",
+    "whatsSent": "Kilichotumwa",
+    "drafts": "Hifadhi kama rasimu kwenye {program}",
+    "draftsHelp": "Idhinisha kila siku kwenye {program} kabla haijakamilika.",
+    "uses": "Mhasibu wako anatumia",
+    "usesHelp": "Huweka faili yake kwanza kwenye Pakua.",
+    "usesOther": "Nyingine / sina uhakika",
+    "settings": "Mipangilio ya mhasibu",
+    "settingsHelp": "Imewekwa tayari kwa ajili yako. Badilisha tu kama mhasibu wako ataomba.",
+    "where": "Mauzo na malipo yanakwenda wapi",
+    "missing": "Akaunti hii haipo. Chagua moja, au weka akaunti zinazokosekana.",
+    "setUp": "Weka akaunti zinazokosekana",
+    "stripe": "Unatumia pia programu ya {program} ya Stripe yenyewe? Linganisha malipo kutoka Stripe na “Akaunti ya kati ya Stripe”, si na Mauzo, ili mauzo yasihesabiwe mara mbili."
   }
 }

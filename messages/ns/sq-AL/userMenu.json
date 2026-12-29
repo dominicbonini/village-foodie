@@ -18,5 +18,7 @@
   "loyalty": "Besnikëria",
   "devPreview": "Pamje paraprake dev",
   "devAccounting": "Lidhja me kontabilitetin",
-  "devXeroConnected": "Shtiru sikur Xero është i lidhur"
+  "devXeroConnected": "Shtiru sikur Xero është i lidhur",
+  "devDayFailed": "Shtiru sikur një ditë nuk u dërgua",
+  "devXeroRevoked": "Shtiru sikur Xero është shkëputur"
 }

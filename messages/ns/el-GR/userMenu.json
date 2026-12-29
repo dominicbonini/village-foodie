@@ -18,5 +18,7 @@
   "loyalty": "Πιστότητα πελατών",
   "devPreview": "Προεπισκόπηση dev",
   "devAccounting": "Σύνδεση λογιστικής",
-  "devXeroConnected": "Προσομοίωση σύνδεσης με Xero"
+  "devXeroConnected": "Προσομοίωση σύνδεσης με Xero",
+  "devDayFailed": "Προσομοίωση ημέρας που δεν στάλθηκε",
+  "devXeroRevoked": "Προσομοίωση αποσύνδεσης Xero"
 }

@@ -18,5 +18,7 @@
   "loyalty": "Fidelitate",
   "devPreview": "Previzualizare dev",
   "devAccounting": "Conexiune contabilă",
-  "devXeroConnected": "Simulează conectarea la Xero"
+  "devXeroConnected": "Simulează conectarea la Xero",
+  "devDayFailed": "Simulează o zi netrimisă",
+  "devXeroRevoked": "Simulează deconectarea Xero"
 }

@@ -20,7 +20,11 @@ const kit = require('./_render-kit.cjs')({ cacheTag: 'reports-layout-1' })
 let pass = 0, fail = 0
 const t = (label, ok, detail) => { if (ok) { pass++; console.log('  ✓ ' + label) } else { fail++; console.log('  🔴 ' + label + (detail !== undefined ? `\n      ${typeof detail === 'string' ? detail.slice(0, 900) : JSON.stringify(detail).slice(0, 900)}` : '')) } }
 const head = s => console.log(`\n── ${s} ${'─'.repeat(Math.max(0, 100 - s.length))}`)
-const read = f => fs.readFileSync(path.join(REPO, f), 'utf8')
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026): AccountingSettings.tsx, AccountingDownloads.tsx and ReportsSent.tsx were removed (Reports ›
+// Sales is one report with an Accounting panel); this round's checks on them read them as they last stood (5d7a66c2) — what this round
+// built. Today's screen is checked by scripts/reports-one-1.cjs and reports-one-1-screens.cjs.
+const RO1_GONE = ['components/manage/AccountingSettings.tsx', 'components/manage/AccountingDownloads.tsx', 'components/manage/reports/ReportsSent.tsx']
+const read = f => (RO1_GONE.includes(f) && !fs.existsSync(path.join(REPO, f)) ? require('child_process').execFileSync('git', ['show', `5d7a66c2:${f}`], { cwd: REPO, encoding: 'utf8' }) : fs.readFileSync(path.join(REPO, f), 'utf8'))
 const git = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
 
 const COUNTRY = { GB: { countryCode: 'GB', locale: 'en-GB', currency: 'GBP', defaultTimezone: 'Europe/London', dateOrder: 'dmy', timeFormat: '24h', weekStart: 'monday', taxLabel: 'VAT' } }
@@ -280,7 +284,9 @@ function memDb(seed) {
   // ══ 8 ══
   head('8 · the Manage page: the pills, the URL, the moved block, Settings › Accounting (RE-PINNED reports-sales-1: two pills, Sales + Forecasts)')
   {
-    const page = read('app/(app)/manage/[token]/page.tsx')
+    // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): Reports › Sales became one report (ReportsSales.tsx) and Settings › Accounting went;
+    // this section now checks the page as reports-sales-1 left it (5d7a66c2, before reports-one-1). Today's: scripts/reports-one-1.cjs.
+    const page = git('show', '5d7a66c2:app/(app)/manage/[token]/page.tsx')
     t('RE-PINNED (reports-sales-1): Reports has the shared pill bar (SubTabBar + subtabBtn, as Settings / Menu): Sales, Forecasts — Sales first (default)', /const REPORTS_SECTIONS: ReportsSection\[\] = \['sales', 'forecasts'\]/.test(page)
       && /useState<ReportsSection>\('sales'\)/.test(page) && /<SubTabBar label=\{t\('sections\.label'\)\} className="mb-4">\s*\n\s*\{REPORTS_SECTIONS\.map\(id => \(\s*\n\s*<button key=\{id\} role="tab" aria-selected=\{section === id\} onClick=\{\(\) => onSection\(id\)\} className=\{subtabBtn\(section === id\)\}/.test(page))
     t('the bar pins flush: reports is in TABS_WITH_SUBTABS; the notices render under the bar', /const TABS_WITH_SUBTABS: Tab\[\] = \['menu', 'schedule', 'social', 'settings', 'reports'\]/.test(page) && /<\/SubTabBar>\s*\n\s*\{notices\}/.test(page))
@@ -309,7 +315,9 @@ function memDb(seed) {
     const same = ['lib/accounting/files.ts', 'lib/accounting/export.ts', 'lib/accounting/close.ts', 'lib/accounting/model.ts', 'lib/accounting/store.ts', 'lib/accounting/coding.ts', 'lib/accounting/offer.ts']
     const changed = same.filter(f => read(f) !== git('show', `6774c813:${f}`))
     t('every file that makes or downloads an import file is unchanged since accounting-1 (6774c813)', !changed.length, changed)
-    t('the route\'s get_accounting_file branch is unchanged', (() => { const a = read('app/api/manage/route.ts'), b = git('show', '6774c813:app/api/manage/route.ts'); const cut = s => s.slice(s.indexOf("if (action === 'get_accounting_file') {"), s.indexOf('// Settings › Accounting: shown only')); return cut(a) === cut(b) && cut(a).length > 100 })())
+    t('the route\'s get_accounting_file branch is unchanged', (() => { const a = read('app/api/manage/route.ts'), b = git('show', '6774c813:app/api/manage/route.ts'); const cut = s => s.slice(s.indexOf("if (action === 'get_accounting_file') {"), s.indexOf('// Settings › Accounting: shown only'))
+      // ⚠️ RE-PINNED (reports-one-1): the offer also answers "Your accountant uses" (accountantUses) — that one addition taken back; every file request is unchanged
+      .replace(/\n *\/\/ reports-one-1: \+ the truck's "Your accountant uses"[^\n]*/, '').replace('NextResponse.json({ ...(await accountingOffer(supabase, truck as never, from, to)), accountantUses: await readAccountantSoftware(supabase, truck.id) })', 'NextResponse.json(await accountingOffer(supabase, truck as never, from, to))'); return cut(a) === cut(b) && cut(a).length > 100 })())
   }
 
   // ══ 10 ══

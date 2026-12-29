@@ -1771,7 +1771,9 @@
     "loyalty": "Törzsvásárlók",
     "devPreview": "Fejlesztői előnézet",
     "devAccounting": "Könyvelési kapcsolat",
-    "devXeroConnected": "Xero csatlakoztatva (szimuláció)"
+    "devXeroConnected": "Xero csatlakoztatva (szimuláció)",
+    "devDayFailed": "Sikertelen napi küldés (szimuláció)",
+    "devXeroRevoked": "Xero leválasztva (szimuláció)"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {A termék nem elérhető} not_collected {A rendelést nem vették át} wrong_or_missing_item {Hibás vagy hiányzó tétel} quality_issue {Minőségi probléma} duplicate_payment {Kétszeres fizetés} customer_cancelled {A vásárló lemondta} other {Egyéb}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automatikus válaszok",
       "accountDeletion": "Fiók törlése",
       "loyalty": "Törzsvásárlók",
-      "accounting": "Könyvelés",
       "reviews": "Értékelések"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Könyvelés",
-      "badge": "Pro és Korlátlan",
-      "subtitle": "Minden reggel a tegnapi értékesítés egyetlen napi összesítőként kerül a könyvelőprogramjába. A food trucknál nincs vele teendője.",
-      "locked": "A Pro és a Korlátlan csomagban érhető el",
-      "lockedFiles": "A Xero, QuickBooks és Sage importfájlok továbbra is letölthetők a Kimutatásokban.",
       "connect": "{program} csatlakoztatása",
       "connected": "✓ Csatlakoztatva: {program} · {organisation}",
-      "lastSent": "Utoljára elküldve: {when} · értékesítés napja: {day} · {amount} · {reference}",
-      "notSentYet": "Még nem ment el semmi. Minden lezárt értékesítési nap a következő reggel megy el.",
       "disconnect": "Leválasztás",
       "disconnectConfirm": "Leválasztja a következőt: {program}? A már elküldött napok megmaradnak itt: {program}.",
-      "whereTitle": "MI HOVA KERÜL — ELŐRE KIVÁLASZTOTTUK; A KÖNYVELŐJE MÓDOSÍTHATJA",
       "row": {
         "sales": "Étel- és italértékesítés",
         "tax": "{tax}-kulcsok",
         "delivery": "Kiszállítási díjak",
         "tips": "Borravalók",
-        "online": "Online kártyás fizetés",
-        "cash": "Fizetés a food trucknál — készpénz",
-        "card": "Fizetés a food trucknál — kártya",
-        "unmarked": "Fizetés a food trucknál — jelöletlen"
+        "online": "Kártya online",
+        "cash": "Készpénz",
+        "card": "Kártya a food trucknál",
+        "unmarked": "Nincs rögzítve"
       },
       "taxRatesHelp": "Rendelje hozzá minden felszámított kulcsát a {program} azonos kulcsához.",
       "taxNone": "{tax} nélkül",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Válasszon…",
-      "createForMe": "Hozza létre helyettem",
       "created": "Főkönyvi számlák létrehozva",
       "createFailed": "Nem sikerült létrehozni a főkönyvi számlákat. Próbálja újra.",
-      "drafts": "Küldés piszkozatként — előbb ellenőrizze őket itt: {program}. Kapcsolja ki, ha minden rendben van.",
       "sendNow": "Küldés most",
       "sendNowDone": "{n, plural, one {# bizonylat elküldve} other {# bizonylat elküldve}}",
       "sendNowNothing": "Nincs új küldenivaló",
-      "stripeNote": "A Stripe saját Xero- vagy QuickBooks-kapcsolatát használja? A Stripe-kifizetéseket a „Stripe átvezetési számla” számlával párosítsa, ne az Értékesítéssel, különben az értékesítés kétszer számít bele. A kis különbség a Stripe díja.",
       "failure": "Nem sikerült elküldeni ezt a napot: {day}. Tovább próbálkozunk.",
       "paused": "Válassza ki újra a főkönyvi számlát ehhez: {part}",
-      "pausedNote": "Addig a küldés szünetel. Semmi sem kerül helyette másik számlára.",
       "revoked": "Megszakadt a kapcsolat: {program}. Csatlakoztassa újra, hogy a küldés folytatódjon.",
       "stale": "Most nem sikerült elérni ezt: {program}, ezért ezek a listák elavultak lehetnek.",
       "saved": "Mentve",
@@ -4569,7 +4559,6 @@
         "unmarked": "Helyszíni bevétel",
         "tips": "Borravalók"
       },
-      "seeSent": "Elküldött tételek megtekintése ›",
       "waiting": "{day}: várakozás, amíg {event} befejeződik.",
       "needsXeroKeys": "Hiányoznak a Xero-alkalmazás kulcsai",
       "needsIntuitKeys": "Hiányoznak az Intuit-alkalmazás kulcsai"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Időszak",
-      "event": "📍 Esemény",
-      "filterBy": "Szűrés",
       "range": "<from></from><sep>–</sep><until></until>",
-      "selectEvent": "Válasszon eseményt…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Esemény",
-      "viewReport": "Kimutatás megtekintése",
       "loading": "Betöltés…",
       "orders": "📋 Rendelések",
       "items": "📦 Tételek",
       "exportCsv": "⬇ CSV exportálása"
     },
-    "empty": {
-      "noOrders": "Ebben az időszakban nincs rendelés.",
-      "selectEvent": "Válasszon fent egy eseményt a kimutatás megtekintéséhez."
-    },
-    "revenue": {
-      "title": "Bevétel részletezése",
-      "deals": "Menük bevétele",
-      "modifiers": "Felárak a módosítókért",
-      "foodSales": "Ételeladás",
-      "total": "Összesen",
-      "other": "Egyéb",
-      "tax": "Adó",
-      "tips": "Borravaló",
-      "serviceFees": "Szolgáltatási díjak",
-      "cardFees": "Kártyadíjak"
-    },
-    "dealsCard": {
-      "title": "Menük"
-    },
-    "custom": {
-      "title": "Egyedi kérések",
-      "paidModifiers": "Fizetős módosítók",
-      "customerNotes": "Vásárlói megjegyzések",
-      "note": "„{note}”"
-    },
     "table": {
       "item": "Tétel",
-      "modifier": "Módosító",
       "qty": "Db",
       "total": "Összesen",
       "date": "Dátum",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Vásárló, online",
       "placedByTruck": "A food truck rögzítette"
     },
-    "presets": {
-      "label": "Időszak",
-      "custom": "Egyéni dátumok",
-      "thisMonth": "Ez a hónap",
-      "lastMonth": "Előző hónap",
-      "lastQuarter": "Előző negyedév",
-      "lastTaxYear": "Előző adóév"
-    },
     "accounts": {
-      "title": "A könyvelőjének",
-      "help": "Az eladások az esemény napjához számítanak. A bruttó az, amit a vásárlók fizettek. A nettó az, ami a visszatérítések és az adó levonása után marad.",
-      "gross": "Bruttó forgalom",
-      "refunds": "Visszatérítések",
-      "net": "Nettó forgalom",
-      "taxEstimated": "az Ön adókulcsa alapján becsülve",
-      "taxNone": "A food truckjához nincs beállítva adókulcs, ezért itt nem számolunk adót.",
-      "byChannel": "Bruttó forgalom csatornánként",
-      "byPayment": "Bruttó forgalom fizetési mód szerint",
       "online": "Online",
       "walkUp": "Helyszíni",
       "cardOnline": "Online kártyás",
-      "payAtTruck": "Fizetés átvételkor",
-      "cost": "Az eladott ételek költsége",
-      "profit": "Nyereség",
-      "coverage": "{total, plural, one {Költség megadva: {withCost} / # eladott étel} other {Költség megadva: {withCost} / # eladott étel}}",
-      "partial": "A költség nélküli ételek kimaradnak a költségből, így ez a nyereség magasabb a valósnál. Adjon meg költséget minden ételhez az Étlapon.",
-      "noCosts": "Még egyik ételnél sincs megadva költség. Adjon meg költséget az ételeihez az Étlapon, hogy lássa a nyereségét.",
-      "byEvent": "Eseményenként",
-      "event": "Esemény",
-      "sales": "Nettó forgalom",
-      "eventNoProfit": "A „–” jel azt jelenti, hogy nem minden ott eladott ételnek van megadva költsége."
+      "payAtTruck": "Fizetés átvételkor"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "nincs adókulcs"
     },
     "daily": {
-      "title": "Napi összesítők áfakulcsonként",
-      "help": "Naponta és áfakulcsonként egy sor, az e-adatszolgáltatási platformjához.",
-      "period": "Időszak",
-      "custom": "Egyéni dátumok",
-      "from": "Ettől",
-      "to": "Eddig",
-      "button": "Napi összesítők áfakulcsonként (CSV)",
       "badRange": "A kezdő dátum ne legyen későbbi a záró dátumnál.",
       "failed": "Nem sikerült elkészíteni a fájlt — kérjük, próbálja újra."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} áfakulcs nélküli rendelés nem szerepel benne.} other {{count} áfakulcs nélküli rendelés nem szerepel benne.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "A QuickBooks nem tud számlákat importálni, ha forgalmi adó van beállítva. Használja a napi összesítőt, vagy csatlakoztassa a QuickBookst a Beállításokban.",
       "help": {
         "xero": "A Xeróban nyissa meg ezt: Sales › Invoices › Import. A jóváíró számlák ugyanebben a fájlban vannak.",
         "quickbooks": "A QuickBooksban nyissa meg ezt: Új › Adatok importálása › Számlák. A fájl csak a napi számlákat tartalmazza: a visszatérítéseket és a módosításokat a napi összesítő alapján kézzel rögzítse.",
         "sage": "A Sage-ben először hozzon létre egy „HatchGrab daily sales” nevű vevőt HATCHGRAB hivatkozással. Ezután importálja a fájlt itt: Értékesítés › Gyors bejegyzések."
       },
       "downloaded": "{n, plural, one {# nap letöltve} other {# nap letöltve}}",
-      "noSales": "Ebben az időszakban nincs eladás.",
       "err": {
         "noDays": "Ebben az időszakban még nincs lezárt értékesítési nap.",
         "tooLong": "Egyszerre legfeljebb egy évet válasszon.",
@@ -4867,41 +4785,142 @@
       "accNote": "A korán zárt vagy a rendeléseket korán leállító piacok automatikusan kimaradnak. Csak a HatchGrabben felvett rendelések alapján."
     },
     "accountingTab": {
-      "settings": "Beállítások ›",
       "notConnected": "Csatlakoztassa a Xero vagy a QuickBooks programot, hogy az értékesítés automatikusan elmenjen.",
-      "summariesTitle": "Napi összesítők",
-      "colDay": "Nap",
-      "colMarkets": "Piacok",
-      "colTotal": "Összesen",
-      "colStatus": "Állapot",
-      "colReference": "Hivatkozás",
-      "refund": "+ visszatérítés −{amount}",
-      "details": "Részletek",
-      "download": "⬇ Letöltés",
       "status": {
-        "sent": "Elküldve",
-        "draft": "Piszkozatként elküldve",
         "failed": "Nem sikerült elküldeni — újrapróbálkozás",
         "paused": "Szünetel — válasszon újra számlát",
-        "nothing": "Nincs mit küldeni",
-        "notTrading": "Nem volt árusítás",
-        "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson",
-        "sending": "Hamarosan küldjük"
+        "waiting": "Várakozik — fejezze be ezt: {event}, hogy a nap lezárulhasson"
       }
     },
     "sales": {
-      "followsDates": "Minden lent ezeket a dátumokat követi",
-      "average": "Átlagos rendelés",
-      "whatSold": "Mi fogyott",
-      "allItems": "Összes tétel ›",
-      "money": "Pénz",
-      "dlOrders": "⬇ Rendelések (táblázat)",
-      "dlEvents": "⬇ Események (táblázat)",
-      "dlDaily": "⬇ Napi összesítő",
-      "downloadHelp": "A Xero-, QuickBooks- és Sage-fájlok közvetlenül az adott programba importálhatók. A táblázatok Excelben vagy Numbersben nyílnak meg. FreeAgent: adja át a könyvelőjének a napi összesítőt.",
-      "sentTo": "Elküldve ide: {program}",
-      "draftsOn": "piszkozatok bekapcsolva",
-      "clamped": "E dátumok utolsó {n} napja látható."
+      "whatSold": "Mi fogyott"
+    },
+    "one": {
+      "chips": {
+        "label": "Dátumok",
+        "thisWeek": "Ez a hét",
+        "lastWeek": "Múlt hét",
+        "thisMonth": "Ez a hónap",
+        "lastMonth": "Múlt hónap",
+        "choose": "Dátumok kiválasztása"
+      },
+      "allMarkets": "Minden piac",
+      "marketLabel": "Piac",
+      "noMarket": "Piac nélkül",
+      "download": "Letöltés",
+      "change": {
+        "week": "{pct} az előző héthez képest",
+        "month": "{pct} az előző hónaphoz képest",
+        "days": "{pct} az előző {n} naphoz képest"
+      },
+      "tile": {
+        "sales": "Értékesítés",
+        "profit": "Tételek nyeresége",
+        "orders": "Rendelések",
+        "average": "Átlagos rendelés"
+      },
+      "profitPct": "{pct} az értékesítésből",
+      "profitHelp": "Értékesítés mínusz a tételek költsége. Üzemanyag, helydíj és bérek nélkül.",
+      "profitAdd": "Adja meg a tételek költségét a nyereség megtekintéséhez ›",
+      "profitPartial": "Csak a költséggel rendelkező tételek számítanak bele.",
+      "also": "Továbbá: {list}",
+      "tips": "{amount} borravaló",
+      "refunded": "{amount} visszatérítve",
+      "byDay": {
+        "title": "Naponként",
+        "day": "Nap",
+        "market": "Piac",
+        "orders": "Rendelések",
+        "sales": "Értékesítés",
+        "profit": "Tételek nyeresége",
+        "trading": "{n, plural, one {# árusítási nap} other {# árusítási nap}}",
+        "closed": "{n, plural, one {# nap zárva} other {# nap zárva}}",
+        "tapHint": "koppintson egy napra a részletekért",
+        "ordersN": "{n, plural, one {# rendelés} other {# rendelés}}",
+        "marketsN": "{n, plural, one {# piac} other {# piac}}"
+      },
+      "status": {
+        "in": "✓ Rögzítve: {program}",
+        "draft": "Piszkozat: {program}",
+        "tomorrow": "Holnap megy el",
+        "attention": "! Figyelmet igényel"
+      },
+      "corner": {
+        "connected": "✓ {program} minden reggel",
+        "accounting": "Könyvelés ›",
+        "connectLine": "Küldje az értékesítést automatikusan a Xero vagy a QuickBooks programba",
+        "connect": "Csatlakoztatás ›"
+      },
+      "day": {
+        "markets": "Piacok",
+        "sent": "Elküldve: {program}",
+        "orders": "Rendelések"
+      },
+      "sold": {
+        "all": "Összes tétel ({n}) ›"
+      },
+      "paid": {
+        "title": "Hogyan fizettek a vásárlók",
+        "online": "Kártya online",
+        "card": "Kártya a food trucknál",
+        "cash": "Készpénz",
+        "unmarked": "Nincs rögzítve"
+      },
+      "seeAll": "Összes rendelés ({n}) ›",
+      "back": "‹ Vissza a kimutatáshoz",
+      "accountingLinkOn": "✓ Könyvelés ›",
+      "none": {
+        "title": "Nincs értékesítés: {from} – {to}",
+        "last": "Az utolsó értékesítés: {date}.",
+        "show": "Hét mutatása: {date}"
+      },
+      "banner": {
+        "failed": "Nem sikerült elküldeni a {program} programba ezt a napot: {day}.",
+        "tryAgain": "Próbálja újra",
+        "seeWhy": "Ok megtekintése",
+        "revoked": "A {program}-kapcsolat megszakadt. Az értékesítés küldése szünetel.",
+        "reconnect": "Újracsatlakoztatás"
+      },
+      "dl": {
+        "forYou": "Önnek",
+        "forAccountant": "A könyvelőjének",
+        "summary": "Értékesítési összesítő (PDF)",
+        "orders": "Összes rendelés (CSV)",
+        "import": "{program} importfájl",
+        "accountant": "Könyvelői kimutatás (CSV)",
+        "daily": "Napi {tax}-összesítők (CSV)",
+        "yours": "· az Ön programja",
+        "footer": "Minden fájl a fent kiválasztott dátumokat és piacot használja.",
+        "wholeMonth": "· {period}, teljes hónap",
+        "wholeMonths": "· {period}, teljes hónapok",
+        "wholePeriod": "· {period}, teljes időszak",
+        "allMarkets": "· minden piac",
+        "upsell": "Küldés automatikusan a Xero vagy a QuickBooks programba",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Értékesítési összesítő",
+        "footer": "Készült a HatchGrab segítségével · {date}"
+      }
+    },
+    "panel": {
+      "close": "Bezárás",
+      "at": "{day} {time}",
+      "each": "Minden reggel a tegnapi értékesítés átkerül a {program} programba. A food trucknál nincs teendő.",
+      "lastSent": "Utoljára elküldve: {when} ({day}) · Következő: {next}",
+      "notSent": "Még semmi sincs elküldve · Következő: {next}",
+      "whatsSent": "Mi lett elküldve",
+      "drafts": "Mentés piszkozatként a {program} programban",
+      "draftsHelp": "Minden napot hagyjon jóvá a {program} programban, mielőtt véglegessé válik.",
+      "uses": "A könyvelője ezt használja",
+      "usesHelp": "Az ő fájlját teszi előre a Letöltés menüben.",
+      "usesOther": "Egyéb / nem tudom",
+      "settings": "Könyvelői beállítások",
+      "settingsHelp": "Önnek beállítva. Csak akkor módosítsa, ha a könyvelője kéri.",
+      "where": "Hová kerül az értékesítés és a fizetések",
+      "missing": "Ez a számla hiányzik. Válasszon egyet, vagy hozza létre a hiányzó számlákat.",
+      "setUp": "Hiányzó számlák létrehozása",
+      "stripe": "A Stripe saját {program}-alkalmazását is használja? A Stripe-kifizetéseket a „Stripe átvezetési számla” számlával párosítsa, ne az Értékesítéssel, hogy az értékesítés ne számítson bele kétszer."
     }
   },
   "socialPosts": {

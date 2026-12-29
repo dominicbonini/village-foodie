@@ -1771,7 +1771,9 @@
     "loyalty": "Kesetiaan",
     "devPreview": "Pratonton dev",
     "devAccounting": "Sambungan perakaunan",
-    "devXeroConnected": "Anggap Xero disambungkan"
+    "devXeroConnected": "Anggap Xero disambungkan",
+    "devDayFailed": "Anggap satu hari tidak dihantar",
+    "devXeroRevoked": "Anggap Xero diputuskan"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item tidak tersedia} not_collected {Pesanan tidak diambil} wrong_or_missing_item {Item salah atau tiada} quality_issue {Masalah kualiti} duplicate_payment {Bayaran berganda} customer_cancelled {Pelanggan membatalkan} other {Lain-lain}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Balasan automatik",
       "accountDeletion": "Pemadaman akaun",
       "loyalty": "Kesetiaan",
-      "accounting": "Perakaunan",
       "reviews": "Ulasan"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Perakaunan",
-      "badge": "Pro dan Tanpa had",
-      "subtitle": "Setiap pagi, jualan semalam dihantar ke perisian perakaunan anda sebagai satu ringkasan harian. Tiada apa-apa yang perlu dibuat di trak.",
-      "locked": "Tersedia dalam pelan Pro dan Tanpa had",
-      "lockedFiles": "Anda masih boleh memuat turun fail import untuk Xero, QuickBooks dan Sage dalam Laporan.",
       "connect": "Sambungkan {program}",
       "connected": "✓ Disambungkan ke {program} · {organisation}",
-      "lastSent": "Terakhir dihantar: {when} · jualan bagi {day} · {amount} · {reference}",
-      "notSentYet": "Belum ada apa-apa dihantar. Setiap hari berniaga yang selesai dihantar pada pagi berikutnya.",
       "disconnect": "Putuskan sambungan",
       "disconnectConfirm": "Putuskan sambungan {program}? Hari yang sudah dihantar kekal dalam {program}.",
-      "whereTitle": "KE MANA SETIAP BAHAGIAN DIREKODKAN — DIPILIH UNTUK ANDA; AKAUNTAN ANDA BOLEH MENUKARNYA",
       "row": {
         "sales": "Jualan makanan dan minuman",
         "tax": "Kadar {tax}",
         "delivery": "Caj penghantaran",
         "tips": "Tip",
-        "online": "Dibayar dengan kad dalam talian",
-        "cash": "Dibayar di trak — tunai",
-        "card": "Dibayar di trak — kad",
-        "unmarked": "Dibayar di trak — tidak ditanda"
+        "online": "Kad dalam talian",
+        "cash": "Tunai",
+        "card": "Kad di trak",
+        "unmarked": "Tidak direkod"
       },
       "taxRatesHelp": "Padankan setiap kadar yang anda kenakan dengan kadar yang sama dalam {program}.",
       "taxNone": "Tiada {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",
       "choose": "Pilih…",
-      "createForMe": "Ciptakan akaun ini untuk saya",
       "created": "Akaun dicipta",
       "createFailed": "Akaun tidak dapat dicipta. Cuba lagi.",
-      "drafts": "Hantar sebagai draf — semak dahulu dalam {program}. Matikan apabila anda berpuas hati.",
       "sendNow": "Hantar sekarang",
       "sendNowDone": "{n, plural, other {# dokumen dihantar}}",
       "sendNowNothing": "Tiada yang baharu untuk dihantar",
-      "stripeNote": "Menggunakan suapan Xero atau QuickBooks Stripe sendiri? Padankan pembayaran keluar Stripe anda dengan “Penjelasan Stripe”, bukan dengan Jualan, atau jualan anda dikira dua kali. Perbezaan kecil itu ialah yuran Stripe.",
       "failure": "Tidak dapat menghantar {day}. Kami akan terus mencuba.",
       "paused": "Pilih semula akaun untuk {part}",
-      "pausedNote": "Penghantaran dijeda sehingga itu. Tiada apa-apa dihantar ke akaun lain sebagai ganti.",
       "revoked": "{program} tidak lagi disambungkan. Sambung semula untuk terus menghantar.",
       "stale": "Tidak dapat menghubungi {program} sebentar tadi, jadi senarai ini mungkin tidak terkini.",
       "saved": "Disimpan",
@@ -4569,7 +4559,6 @@
         "unmarked": "Terimaan walk-in",
         "tips": "Tip"
       },
-      "seeSent": "Lihat apa yang telah dihantar ›",
       "waiting": "{day} sedang menunggu {event} ditutup.",
       "needsXeroKeys": "Perlu kunci apl Xero",
       "needsIntuitKeys": "Perlu kunci apl Intuit"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Julat tarikh",
-      "event": "📍 Acara",
-      "filterBy": "Tapis mengikut",
       "range": "<from></from><sep>hingga</sep><until></until>",
-      "selectEvent": "Pilih acara…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Acara",
-      "viewReport": "Lihat laporan",
       "loading": "Memuatkan…",
       "orders": "📋 Pesanan",
       "items": "📦 Item",
       "exportCsv": "⬇ Eksport CSV"
     },
-    "empty": {
-      "noOrders": "Tiada pesanan ditemui untuk tempoh ini.",
-      "selectEvent": "Pilih acara di atas untuk melihat laporannya."
-    },
-    "revenue": {
-      "title": "Pecahan hasil",
-      "deals": "Hasil set kombo",
-      "modifiers": "Caj pilihan tambahan",
-      "foodSales": "Jualan makanan",
-      "total": "Jumlah",
-      "other": "Lain-lain",
-      "tax": "Cukai",
-      "tips": "Tip",
-      "serviceFees": "Yuran perkhidmatan",
-      "cardFees": "Yuran kad"
-    },
-    "dealsCard": {
-      "title": "Set kombo"
-    },
-    "custom": {
-      "title": "Penyesuaian",
-      "paidModifiers": "Pilihan tambahan berbayar",
-      "customerNotes": "Nota pelanggan",
-      "note": "“{note}”"
-    },
     "table": {
       "item": "Item",
-      "modifier": "Pilihan tambahan",
       "qty": "Kuantiti",
       "total": "Jumlah",
       "date": "Tarikh",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Pelanggan dalam talian",
       "placedByTruck": "Dibuat oleh trak"
     },
-    "presets": {
-      "label": "Tempoh",
-      "custom": "Tarikh pilihan sendiri",
-      "thisMonth": "Bulan ini",
-      "lastMonth": "Bulan lepas",
-      "lastQuarter": "Suku tahun lepas",
-      "lastTaxYear": "Tahun cukai lepas"
-    },
     "accounts": {
-      "title": "Untuk akauntan anda",
-      "help": "Jualan dikira pada hari acara. Kasar ialah apa yang dibayar pelanggan. Bersih ialah baki selepas bayaran balik dan cukai.",
-      "gross": "Jualan kasar",
-      "refunds": "Bayaran balik",
-      "net": "Jualan bersih",
-      "taxEstimated": "dianggarkan daripada kadar cukai anda",
-      "taxNone": "Tiada kadar cukai ditetapkan untuk food truck anda, jadi cukai tidak dikira di sini.",
-      "byChannel": "Jualan kasar mengikut saluran",
-      "byPayment": "Jualan kasar mengikut kaedah pembayaran",
       "online": "Dalam talian",
       "walkUp": "Walk-in",
       "cardOnline": "Kad dalam talian",
-      "payAtTruck": "Bayar semasa ambil",
-      "cost": "Kos hidangan terjual",
-      "profit": "Untung",
-      "coverage": "{total, plural, other {Kos ditetapkan untuk {withCost} daripada # hidangan terjual}}",
-      "partial": "Hidangan tanpa kos tidak dikira dalam kos, jadi untung ini lebih tinggi daripada yang sebenarnya. Tambah kos pada setiap hidangan di Menu.",
-      "noCosts": "Belum ada hidangan yang mempunyai kos. Tambah kos pada hidangan anda di Menu untuk melihat untung anda.",
-      "byEvent": "Mengikut acara",
-      "event": "Acara",
-      "sales": "Jualan bersih",
-      "eventNoProfit": "Tanda sengkang bermaksud bukan semua hidangan yang dijual di situ mempunyai kos."
+      "payAtTruck": "Bayar semasa ambil"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "tiada kadar"
     },
     "daily": {
-      "title": "Jumlah harian mengikut kadar cukai",
-      "help": "Satu baris bagi setiap hari dan kadar cukai, untuk platform e-pelaporan anda.",
-      "period": "Tempoh",
-      "custom": "Tarikh pilihan sendiri",
-      "from": "Dari",
-      "to": "Hingga",
-      "button": "Jumlah harian mengikut kadar cukai (CSV)",
       "badRange": "Pilih tarikh mula yang sama dengan atau sebelum tarikh akhir.",
       "failed": "Tidak dapat menjana fail — sila cuba lagi."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, other {{count} pesanan tanpa kadar cukai tidak dimasukkan.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks tidak boleh mengimport invois apabila cukai jualan telah ditetapkan. Gunakan ringkasan harian, atau sambungkan QuickBooks dalam Tetapan.",
       "help": {
         "xero": "Dalam Xero, pergi ke Sales › Invoices › Import. Nota kredit ada dalam fail yang sama.",
         "quickbooks": "Dalam QuickBooks, pergi ke Baharu › Import data › Invois. Fail ini mengandungi invois harian sahaja: masukkan bayaran balik dan perubahan secara manual berdasarkan ringkasan harian.",
         "sage": "Dalam Sage, cipta dahulu pelanggan bernama “HatchGrab daily sales” dengan rujukan HATCHGRAB. Kemudian import fail di bawah Jualan › Entri pantas."
       },
       "downloaded": "{n, plural, other {# hari dimuat turun}}",
-      "noSales": "Tiada jualan pada tarikh ini.",
       "err": {
         "noDays": "Belum ada hari berniaga yang selesai dalam tarikh ini.",
         "tooLong": "Pilih tempoh setahun atau kurang pada satu masa.",
@@ -4867,41 +4785,142 @@
       "accNote": "Pasar yang tutup awal atau menghentikan pesanan dikecualikan secara automatik. Berdasarkan pesanan yang diambil dalam HatchGrab sahaja."
     },
     "accountingTab": {
-      "settings": "Tetapan ›",
       "notConnected": "Sambungkan Xero atau QuickBooks untuk menghantar jualan anda secara automatik.",
-      "summariesTitle": "Ringkasan harian",
-      "colDay": "Hari",
-      "colMarkets": "Pasar",
-      "colTotal": "Jumlah",
-      "colStatus": "Status",
-      "colReference": "Rujukan",
-      "refund": "+ bayaran balik −{amount}",
-      "details": "Butiran",
-      "download": "⬇ Muat turun",
       "status": {
-        "sent": "Dihantar",
-        "draft": "Dihantar sebagai draf",
         "failed": "Tidak dapat dihantar — mencuba semula",
         "paused": "Dijeda — pilih akaun semula",
-        "nothing": "Tiada apa-apa untuk dihantar",
-        "notTrading": "Tidak berniaga",
-        "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut",
-        "sending": "Akan dihantar tidak lama lagi"
+        "waiting": "Menunggu — tutup {event} untuk melengkapkan hari tersebut"
       }
     },
     "sales": {
-      "followsDates": "Semua di bawah mengikut tarikh ini",
-      "average": "Purata pesanan",
-      "whatSold": "Apa yang terjual",
-      "allItems": "Semua item ›",
-      "money": "Wang",
-      "dlOrders": "⬇ Pesanan (hamparan)",
-      "dlEvents": "⬇ Acara (hamparan)",
-      "dlDaily": "⬇ Ringkasan harian",
-      "downloadHelp": "Fail Xero, QuickBooks dan Sage diimport terus ke dalam program itu. Hamparan dibuka dalam Excel atau Numbers. FreeAgent: berikan ringkasan harian kepada akauntan anda.",
-      "sentTo": "Dihantar ke {program}",
-      "draftsOn": "draf dihidupkan",
-      "clamped": "Menunjukkan {n} hari terakhir bagi tarikh ini."
+      "whatSold": "Apa yang terjual"
+    },
+    "one": {
+      "chips": {
+        "label": "Tarikh",
+        "thisWeek": "Minggu ini",
+        "lastWeek": "Minggu lepas",
+        "thisMonth": "Bulan ini",
+        "lastMonth": "Bulan lepas",
+        "choose": "Pilih tarikh"
+      },
+      "allMarkets": "Semua pasar",
+      "marketLabel": "Pasar",
+      "noMarket": "Tiada pasar",
+      "download": "Muat turun",
+      "change": {
+        "week": "{pct} berbanding minggu sebelumnya",
+        "month": "{pct} berbanding bulan sebelumnya",
+        "days": "{pct} berbanding {n} hari sebelumnya"
+      },
+      "tile": {
+        "sales": "Jualan",
+        "profit": "Untung item",
+        "orders": "Pesanan",
+        "average": "Purata pesanan"
+      },
+      "profitPct": "{pct} daripada jualan",
+      "profitHelp": "Jualan tolak kos item. Tidak termasuk minyak, tapak atau gaji.",
+      "profitAdd": "Tambah kos item untuk melihat untung ›",
+      "profitPartial": "Hanya item yang ada kos dikira.",
+      "also": "Juga: {list}",
+      "tips": "{amount} tip",
+      "refunded": "{amount} dibayar balik",
+      "byDay": {
+        "title": "Mengikut hari",
+        "day": "Hari",
+        "market": "Pasar",
+        "orders": "Pesanan",
+        "sales": "Jualan",
+        "profit": "Untung item",
+        "trading": "{n, plural, other {# hari berniaga}}",
+        "closed": "{n, plural, other {# hari tutup}}",
+        "tapHint": "ketik hari untuk butiran",
+        "ordersN": "{n, plural, other {# pesanan}}",
+        "marketsN": "{n, plural, other {# pasar}}"
+      },
+      "status": {
+        "in": "✓ Dalam {program}",
+        "draft": "Draf dalam {program}",
+        "tomorrow": "Dihantar esok",
+        "attention": "! Perlu perhatian"
+      },
+      "corner": {
+        "connected": "✓ {program} setiap pagi",
+        "accounting": "Perakaunan ›",
+        "connectLine": "Hantar jualan ke Xero atau QuickBooks secara automatik",
+        "connect": "Sambung ›"
+      },
+      "day": {
+        "markets": "Pasar",
+        "sent": "Dihantar ke {program}",
+        "orders": "Pesanan"
+      },
+      "sold": {
+        "all": "Semua {n} item ›"
+      },
+      "paid": {
+        "title": "Cara pelanggan membayar",
+        "online": "Kad dalam talian",
+        "card": "Kad di trak",
+        "cash": "Tunai",
+        "unmarked": "Tidak direkod"
+      },
+      "seeAll": "Lihat semua {n} pesanan ›",
+      "back": "‹ Kembali ke laporan",
+      "accountingLinkOn": "✓ Perakaunan ›",
+      "none": {
+        "title": "Tiada jualan dari {from} hingga {to}",
+        "last": "Jualan terakhir anda pada {date}.",
+        "show": "Tunjukkan minggu {date}"
+      },
+      "banner": {
+        "failed": "{day} tidak dihantar ke {program}.",
+        "tryAgain": "Cuba lagi",
+        "seeWhy": "Lihat sebab",
+        "revoked": "{program} tidak disambungkan. Jualan tidak dihantar.",
+        "reconnect": "Sambung semula"
+      },
+      "dl": {
+        "forYou": "Untuk anda",
+        "forAccountant": "Untuk akauntan anda",
+        "summary": "Ringkasan jualan (PDF)",
+        "orders": "Semua pesanan (CSV)",
+        "import": "Fail import {program}",
+        "accountant": "Laporan akauntan (CSV)",
+        "daily": "Jumlah {tax} harian (CSV)",
+        "yours": "· perisian anda",
+        "footer": "Semua fail menggunakan tarikh dan pasar di atas.",
+        "wholeMonth": "· {period}, sebulan penuh",
+        "wholeMonths": "· {period}, bulan penuh",
+        "wholePeriod": "· {period}, tempoh penuh",
+        "allMarkets": "· semua pasar",
+        "upsell": "Hantar jualan ke Xero atau QuickBooks secara automatik",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Ringkasan jualan",
+        "footer": "Dibuat dengan HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Tutup",
+      "at": "{day} {time}",
+      "each": "Setiap pagi, jualan semalam dihantar ke {program}. Tiada apa-apa perlu dibuat di trak.",
+      "lastSent": "Terakhir dihantar: {when} ({day}) · Seterusnya: {next}",
+      "notSent": "Belum ada yang dihantar · Seterusnya: {next}",
+      "whatsSent": "Apa yang telah dihantar",
+      "drafts": "Simpan sebagai draf dalam {program}",
+      "draftsHelp": "Luluskan setiap hari dalam {program} sebelum ia muktamad.",
+      "uses": "Akauntan anda menggunakan",
+      "usesHelp": "Meletakkan fail mereka di atas sekali dalam Muat turun.",
+      "usesOther": "Lain / tidak pasti",
+      "settings": "Tetapan akauntan",
+      "settingsHelp": "Sudah disediakan untuk anda. Ubah hanya jika akauntan anda meminta.",
+      "where": "Ke mana jualan dan bayaran pergi",
+      "missing": "Akaun ini tiada. Pilih satu, atau sediakan akaun yang tiada.",
+      "setUp": "Sediakan akaun yang tiada",
+      "stripe": "Turut menggunakan aplikasi {program} Stripe sendiri? Padankan pembayaran keluar Stripe dengan “Penjelasan Stripe”, bukan dengan Jualan, supaya jualan tidak dikira dua kali."
     }
   },
   "socialPosts": {

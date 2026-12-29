@@ -18,5 +18,7 @@
   "loyalty": "Лояльність",
   "devPreview": "Попередній перегляд для розробки",
   "devAccounting": "Зв’язок із бухгалтерією",
-  "devXeroConnected": "Імітувати підключення до Xero"
+  "devXeroConnected": "Імітувати підключення до Xero",
+  "devDayFailed": "Імітувати ненадісланий день",
+  "devXeroRevoked": "Імітувати відключення Xero"
 }

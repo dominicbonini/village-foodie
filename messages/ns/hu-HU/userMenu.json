@@ -18,5 +18,7 @@
   "loyalty": "Törzsvásárlók",
   "devPreview": "Fejlesztői előnézet",
   "devAccounting": "Könyvelési kapcsolat",
-  "devXeroConnected": "Xero csatlakoztatva (szimuláció)"
+  "devXeroConnected": "Xero csatlakoztatva (szimuláció)",
+  "devDayFailed": "Sikertelen napi küldés (szimuláció)",
+  "devXeroRevoked": "Xero leválasztva (szimuláció)"
 }

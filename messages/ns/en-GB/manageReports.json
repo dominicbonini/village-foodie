@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Date range",
-    "event": "📍 Event",
-    "filterBy": "Filter by",
     "range": "<from></from><sep>to</sep><until></until>",
-    "selectEvent": "Select an event…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Event",
-    "viewReport": "View report",
     "loading": "Loading…",
     "orders": "📋 Orders",
     "items": "📦 Items",
     "exportCsv": "⬇ Export CSV"
   },
-  "empty": {
-    "noOrders": "No orders found for this period.",
-    "selectEvent": "Select an event above to view its report."
-  },
-  "revenue": {
-    "title": "Revenue breakdown",
-    "deals": "Deal revenue",
-    "modifiers": "Modifier upcharges",
-    "foodSales": "Food sales",
-    "total": "Total",
-    "other": "Other",
-    "tax": "Tax",
-    "tips": "Tips",
-    "serviceFees": "Service fees",
-    "cardFees": "Card fees"
-  },
-  "dealsCard": {
-    "title": "Deals"
-  },
-  "custom": {
-    "title": "Customisations",
-    "paidModifiers": "Paid modifiers",
-    "customerNotes": "Customer notes",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "Item",
-    "modifier": "Modifier",
     "qty": "Qty",
     "total": "Total",
     "date": "Date",
@@ -82,37 +49,11 @@
     "customerOnline": "Customer online",
     "placedByTruck": "Placed by truck"
   },
-  "presets": {
-    "label": "Period",
-    "custom": "Custom dates",
-    "thisMonth": "This month",
-    "lastMonth": "Last month",
-    "lastQuarter": "Last quarter",
-    "lastTaxYear": "Last tax year"
-  },
   "accounts": {
-    "title": "For your accountant",
-    "help": "Sales count on the day of the event. Gross is what customers paid. Net is what is left after refunds and tax.",
-    "gross": "Gross sales",
-    "refunds": "Refunds",
-    "net": "Net sales",
-    "taxEstimated": "estimated from your tax rate",
-    "taxNone": "No tax rate is set for your truck, so no tax is worked out here.",
-    "byChannel": "Gross sales by channel",
-    "byPayment": "Gross sales by payment",
     "online": "Online",
     "walkUp": "Walk-up",
     "cardOnline": "Card online",
-    "payAtTruck": "Pay at the truck",
-    "cost": "Cost of dishes sold",
-    "profit": "Profit",
-    "coverage": "{total, plural, one {Cost set for {withCost} of # dish sold} other {Cost set for {withCost} of # dishes sold}}",
-    "partial": "Dishes without a cost are left out of the cost, so this profit is higher than it really is. Add a cost to each dish in Menu.",
-    "noCosts": "No dish has a cost yet. Add a cost to your dishes in Menu to see your profit.",
-    "byEvent": "By event",
-    "event": "Event",
-    "sales": "Net sales",
-    "eventNoProfit": "A dash means not every dish sold there has a cost."
+    "payAtTruck": "Pay at the truck"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "no rate"
   },
   "daily": {
-    "title": "Daily totals by VAT rate",
-    "help": "One row per day and VAT rate, for your e-reporting platform.",
-    "period": "Period",
-    "custom": "Custom dates",
-    "from": "From",
-    "to": "To",
-    "button": "Daily totals by VAT rate (CSV)",
     "badRange": "Choose a start date on or before the end date.",
     "failed": "Couldn’t build the file — please try again."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} order with no VAT rate is not included.} other {{count} orders with no VAT rate are not included.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks can't import invoices when sales tax is set up. Use the daily summary, or connect QuickBooks in Settings.",
     "help": {
       "xero": "In Xero, go to Sales › Invoices › Import. Credit notes are in the same file.",
       "quickbooks": "In QuickBooks, go to New › Import data › Invoices. The file has daily invoices only: enter refunds and changes by hand from the daily summary.",
       "sage": "In Sage, first create a customer called “HatchGrab daily sales” with the reference HATCHGRAB. Then import the file under Sales › Quick entries."
     },
     "downloaded": "{n, plural, one {Downloaded # day} other {Downloaded # days}}",
-    "noSales": "No sales in these dates.",
     "err": {
       "noDays": "No finished trading days in these dates yet.",
       "tooLong": "Choose a year or less at a time.",
@@ -290,40 +219,141 @@
     "accNote": "Markets that closed early or stopped orders are left out automatically. Based only on orders taken in HatchGrab."
   },
   "accountingTab": {
-    "settings": "Settings ›",
     "notConnected": "Connect Xero or QuickBooks to send your sales automatically.",
-    "summariesTitle": "Daily summaries",
-    "colDay": "Day",
-    "colMarkets": "Markets",
-    "colTotal": "Total",
-    "colStatus": "Status",
-    "colReference": "Reference",
-    "refund": "+ refund −{amount}",
-    "details": "Details",
-    "download": "⬇ Download",
     "status": {
-      "sent": "Sent",
-      "draft": "Sent as draft",
       "failed": "Couldn't send — retrying",
       "paused": "Paused — pick an account again",
-      "nothing": "Nothing to send",
-      "notTrading": "Not trading",
-      "waiting": "Waiting — close {event} to finish this day",
-      "sending": "Sending soon"
+      "waiting": "Waiting — close {event} to finish this day"
     }
   },
   "sales": {
-    "followsDates": "Everything below follows these dates",
-    "average": "Average order",
-    "whatSold": "What sold",
-    "allItems": "All items ›",
-    "money": "Money",
-    "dlOrders": "⬇ Orders (spreadsheet)",
-    "dlEvents": "⬇ Events (spreadsheet)",
-    "dlDaily": "⬇ Daily summary",
-    "downloadHelp": "Xero, QuickBooks and Sage files import straight into that program. The spreadsheets open in Excel or Numbers. FreeAgent: give your accountant the daily summary.",
-    "sentTo": "Sent to {program}",
-    "draftsOn": "drafts on",
-    "clamped": "Showing the last {n} days of these dates."
+    "whatSold": "What sold"
+  },
+  "one": {
+    "chips": {
+      "label": "Dates",
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "choose": "Choose dates"
+    },
+    "allMarkets": "All markets",
+    "marketLabel": "Market",
+    "noMarket": "No market",
+    "download": "Download",
+    "change": {
+      "week": "{pct} on the week before",
+      "month": "{pct} on the month before",
+      "days": "{pct} on the previous {n} days"
+    },
+    "tile": {
+      "sales": "Sales",
+      "profit": "Profit on items",
+      "orders": "Orders",
+      "average": "Average order"
+    },
+    "profitPct": "{pct} of sales",
+    "profitHelp": "Sales minus item costs. Not fuel, pitches or wages.",
+    "profitAdd": "Add item costs to see profit ›",
+    "profitPartial": "Only items with a cost are counted.",
+    "also": "Also: {list}",
+    "tips": "{amount} tips",
+    "refunded": "{amount} refunded",
+    "byDay": {
+      "title": "By day",
+      "day": "Day",
+      "market": "Market",
+      "orders": "Orders",
+      "sales": "Sales",
+      "profit": "Profit on items",
+      "trading": "{n, plural, one {# trading day} other {# trading days}}",
+      "closed": "{n, plural, one {# day closed} other {# days closed}}",
+      "tapHint": "tap a day for details",
+      "ordersN": "{n, plural, one {# order} other {# orders}}",
+      "marketsN": "{n, plural, one {# market} other {# markets}}"
+    },
+    "status": {
+      "in": "✓ In {program}",
+      "draft": "Draft in {program}",
+      "tomorrow": "Sends tomorrow",
+      "attention": "! Needs attention"
+    },
+    "corner": {
+      "connected": "✓ {program} each morning",
+      "accounting": "Accounting ›",
+      "connectLine": "Send sales to Xero or QuickBooks automatically",
+      "connect": "Connect ›"
+    },
+    "day": {
+      "markets": "Markets",
+      "sent": "Sent to {program}",
+      "orders": "Orders"
+    },
+    "sold": {
+      "all": "All {n} items ›"
+    },
+    "paid": {
+      "title": "How customers paid",
+      "online": "Card online",
+      "card": "Card at the truck",
+      "cash": "Cash",
+      "unmarked": "Not recorded"
+    },
+    "seeAll": "See all {n} orders ›",
+    "back": "‹ Back to the report",
+    "accountingLinkOn": "✓ Accounting ›",
+    "none": {
+      "title": "No sales from {from} to {to}",
+      "last": "Your last sales were on {date}.",
+      "show": "Show the week of {date}"
+    },
+    "banner": {
+      "failed": "{day} didn't send to {program}.",
+      "tryAgain": "Try again",
+      "seeWhy": "See why",
+      "revoked": "{program} is disconnected. Sales aren't being sent.",
+      "reconnect": "Reconnect"
+    },
+    "dl": {
+      "forYou": "For you",
+      "forAccountant": "For your accountant",
+      "summary": "Sales summary (PDF)",
+      "orders": "All orders (CSV)",
+      "import": "{program} import file",
+      "accountant": "Accountant report (CSV)",
+      "daily": "Daily {tax} totals (CSV)",
+      "yours": "· your software",
+      "footer": "All files use the dates and market above.",
+      "wholeMonth": "· {period}, whole month",
+      "wholeMonths": "· {period}, whole months",
+      "wholePeriod": "· {period}, whole period",
+      "allMarkets": "· all markets",
+      "upsell": "Send to Xero or QuickBooks automatically",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Sales summary",
+      "footer": "Made with HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Close",
+    "at": "{day} {time}",
+    "each": "Each morning, yesterday's sales go to {program}. Nothing to do at the truck.",
+    "lastSent": "Last sent: {when} ({day}) · Next: {next}",
+    "notSent": "Nothing sent yet · Next: {next}",
+    "whatsSent": "What's been sent",
+    "drafts": "Save as drafts in {program}",
+    "draftsHelp": "Approve each day in {program} before it's final.",
+    "uses": "Your accountant uses",
+    "usesHelp": "Puts their file first in Download.",
+    "usesOther": "Other / not sure",
+    "settings": "Accountant settings",
+    "settingsHelp": "Set up for you. Only change these if your accountant asks.",
+    "where": "Where sales and payments go",
+    "missing": "This account is missing. Choose one, or set up the missing accounts.",
+    "setUp": "Set up the missing accounts",
+    "stripe": "Using Stripe's own {program} app too? Match Stripe payouts to \"Stripe clearing\", not Sales, so sales aren't counted twice."
   }
 }

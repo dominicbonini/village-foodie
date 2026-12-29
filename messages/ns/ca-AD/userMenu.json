@@ -18,5 +18,7 @@
   "loyalty": "Fidelitat",
   "devPreview": "Previsualització dev",
   "devAccounting": "Connexió comptable",
-  "devXeroConnected": "Simula que Xero està connectat"
+  "devXeroConnected": "Simula que Xero està connectat",
+  "devDayFailed": "Simula que un dia no s’ha enviat",
+  "devXeroRevoked": "Simula que Xero està desconnectat"
 }

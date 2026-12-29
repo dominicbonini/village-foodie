@@ -506,6 +506,14 @@ const LEGAL_RE = /\bUK law\b|\blaw requires\b|\bby law\b|\blegally\b|\blegal(ly)
   const why = 'reports-sales-1: Reports › Sales, Settings › Reviews, dev preview (new or changed keys)'
   for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/reports-sales-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
 }
+// ⚠️ RE-PINNED (reports-one-1, 29 December 2026, docs/reports-one-1-report.md): Reports › Sales as one report and its Accounting panel —
+// Dominic's exact English from the reports-one-1 brief, the four renamed payment rows (Card online · Card at the truck · Cash · Not
+// recorded) and two Dev preview switches. 4 changed and 105 new keys; the list is docs/reports-one-1/strings-en.json, and
+// scripts/reports-one-1.cjs holds every key in every used base.
+{
+  const why = 'reports-one-1: Reports › Sales as one report, the Accounting panel, dev preview (new or changed keys)'
+  for (const k of Object.keys(JSON.parse(fs.readFileSync(path.join(REPO, 'docs/reports-one-1/strings-en.json'), 'utf8')))) NEW_WORDING[k] = why
+}
 
 module.exports = function area({ t, head }) {
   head(`Phase 1e · the HatchGrab marketing words that moved into messages/ — BEFORE (${BEFORE_REF}) against AFTER`)

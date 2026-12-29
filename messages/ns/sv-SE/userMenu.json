@@ -18,5 +18,7 @@
   "loyalty": "Lojalitet",
   "devPreview": "Dev-förhandsvisning",
   "devAccounting": "Bokföringskoppling",
-  "devXeroConnected": "Låtsas att Xero är anslutet"
+  "devXeroConnected": "Låtsas att Xero är anslutet",
+  "devDayFailed": "Låtsas att en dag inte skickades",
+  "devXeroRevoked": "Låtsas att Xero är frånkopplat"
 }

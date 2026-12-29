@@ -18,5 +18,7 @@
   "loyalty": "Sadakat",
   "devPreview": "Geliştirici önizlemesi",
   "devAccounting": "Muhasebe bağlantısı",
-  "devXeroConnected": "Xero bağlıymış gibi göster"
+  "devXeroConnected": "Xero bağlıymış gibi göster",
+  "devDayFailed": "Bir gün gönderilmemiş gibi göster",
+  "devXeroRevoked": "Xero bağlantısı kesilmiş gibi göster"
 }

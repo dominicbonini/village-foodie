@@ -114,8 +114,21 @@ export type HistoryAnswer = {
 
 /** reports-sales-1: `preview` (dev server only, lib/accounting/preview.ts) stands in for the connection while no program's keys are set:
  *  the days are still worked out read-only from the truck's own orders and events; only the connection is the fixture's. */
+/** reports-one-1 (dev preview only, lib/accounting/preview.ts): the finished days with sales read as sent as drafts (nothing was really sent);
+ *  "Pretend a day didn't send" makes the latest of them `failed`; "Pretend Xero is disconnected" leaves the latest unsent (null). Pure. */
+export function previewStatuses(rows: HistDay[], status: ConnLite['status'], trouble: null | 'failed' | 'revoked'): HistDay[] {
+  const finished = rows.filter(r => r.summary && (r.totalMinor ?? 0) > 0 && (r.status === 'sending' || r.status === null))
+  const latest = finished[0]?.day ?? null                                         // rows are newest first
+  return rows.map(r => {
+    if (!finished.includes(r)) return r
+    if (r.day === latest && trouble === 'failed') return { ...r, status: 'failed' as DayStatus }
+    if (r.day === latest && (trouble === 'revoked' || status === 'revoked')) return { ...r, status: null }
+    return { ...r, status: 'draft' as DayStatus }
+  })
+}
+
 export async function accountingHistory(db: SupabaseClient, truck: Truck, planAllows: boolean, from?: unknown, to?: unknown, now = new Date(),
-  preview?: { conn: (ConnLite & { org_name: string | null; drafts: boolean }) | null }): Promise<HistoryAnswer> {
+  preview?: { conn: (ConnLite & { org_name: string | null; drafts: boolean }) | null; trouble?: null | 'failed' | 'revoked' }): Promise<HistoryAnswer> {
   const b = await truckBooks(truck)
   const last = lastPossibleDay(now, b.timeZone)
   const t2 = typeof to === 'string' && to ? to : last
@@ -142,7 +155,8 @@ export async function accountingHistory(db: SupabaseClient, truck: Truck, planAl
   }
   const days: string[] = []
   for (let d = t2; d >= f2; d = addDays(d, -1)) days.push(d)          // newest first
-  const rows = historyDays({ days, summaries, events: ((evData ?? []) as EventRow[]).map(toEvent), docs: (docData ?? []) as DocLite[], conn })
+  let rows = historyDays({ days, summaries, events: ((evData ?? []) as EventRow[]).map(toEvent), docs: (docData ?? []) as DocLite[], conn })
+  if (preview?.conn) rows = previewStatuses(rows, preview.conn.status, preview.trouble ?? null)   // reports-one-1: dev preview only
   const money = (n: number) => formatMinor(n, b.fmt)
   return {
     ok: true, available, planAllows,

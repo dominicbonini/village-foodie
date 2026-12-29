@@ -1771,7 +1771,9 @@
     "loyalty": "Lojalitet",
     "devPreview": "Dev-forhåndsvisning",
     "devAccounting": "Regnskapstilkobling",
-    "devXeroConnected": "Lat som Xero er tilkoblet"
+    "devXeroConnected": "Lat som Xero er tilkoblet",
+    "devDayFailed": "Lat som en dag ikke ble sendt",
+    "devXeroRevoked": "Lat som Xero er frakoblet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vare ikke tilgjengelig} not_collected {Bestillingen ble ikke hentet} wrong_or_missing_item {Feil eller manglende vare} quality_issue {Kvalitetsproblem} duplicate_payment {Dobbel betaling} customer_cancelled {Kunden avbestilte} other {Annet}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automatiske svar",
       "accountDeletion": "Slett konto",
       "loyalty": "Lojalitet",
-      "accounting": "Regnskap",
       "reviews": "Anmeldelser"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Regnskap",
-      "badge": "Pro og Ubegrenset",
-      "subtitle": "Hver morgen sendes gårsdagens salg til regnskapsprogrammet ditt som én daglig oppsummering. Ingenting å gjøre ved bilen.",
-      "locked": "Tilgjengelig i abonnementene Pro og Ubegrenset",
-      "lockedFiles": "Du kan fortsatt laste ned importfiler for Xero, QuickBooks og Sage under Rapporter.",
       "connect": "Koble til {program}",
       "connected": "✓ Koblet til {program} · {organisation}",
-      "lastSent": "Sist sendt: {when} · salg for {day} · {amount} · {reference}",
-      "notSentYet": "Ingenting sendt ennå. Hver avsluttede salgsdag sendes neste morgen.",
       "disconnect": "Koble fra",
       "disconnectConfirm": "Koble fra {program}? Dager som allerede er sendt, blir liggende i {program}.",
-      "whereTitle": "HVOR HVER DEL HAVNER — valgt for deg; regnskapsføreren din kan endre dem",
       "row": {
         "sales": "Salg av mat og drikke",
         "tax": "{tax}-satser",
         "delivery": "Leveringsgebyrer",
         "tips": "Tips",
-        "online": "Betalt på nett med kort",
-        "cash": "Betalt ved bilen — kontant",
-        "card": "Betalt ved bilen — kort",
-        "unmarked": "Betalt ved bilen — ikke merket"
+        "online": "Kort på nett",
+        "cash": "Kontant",
+        "card": "Kort ved bilen",
+        "unmarked": "Ikke registrert"
       },
       "taxRatesHelp": "Koble hver sats du tar, til samme sats i {program}.",
       "taxNone": "Ingen {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Velg…",
-      "createForMe": "Opprett dem for meg",
       "created": "Kontoer opprettet",
       "createFailed": "Kunne ikke opprette kontoene. Prøv igjen.",
-      "drafts": "Send som utkast — sjekk dem i {program} først. Slå av når du er fornøyd.",
       "sendNow": "Send nå",
       "sendNowDone": "{n, plural, one {# dokument sendt} other {# dokumenter sendt}}",
       "sendNowNothing": "Ingenting nytt å sende",
-      "stripeNote": "Bruker du Stripes egen integrasjon med Xero eller QuickBooks? Avstem Stripe-utbetalingene mot «Mellomregning Stripe», ikke mot Salg, ellers telles salget to ganger. Stripes gebyrer er den lille differansen.",
       "failure": "Kunne ikke sende {day}. Vi fortsetter å prøve.",
       "paused": "Velg kontoen for {part} på nytt",
-      "pausedNote": "Sendingen er satt på pause til da. Ingenting sendes til en annen konto i stedet.",
       "revoked": "{program} er ikke lenger koblet til. Koble til igjen for å fortsette sendingen.",
       "stale": "Fikk ikke kontakt med {program} akkurat nå, så listene kan være utdaterte.",
       "saved": "Lagret",
@@ -4569,7 +4559,6 @@
         "unmarked": "Salg ved bilen",
         "tips": "Tips"
       },
-      "seeSent": "Se hva som er sendt ›",
       "waiting": "{day} venter på at {event} blir avsluttet.",
       "needsXeroKeys": "Mangler Xero-appens nøkler",
       "needsIntuitKeys": "Mangler Intuit-appens nøkler"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Periode",
-      "event": "📍 Arrangement",
-      "filterBy": "Filtrer etter",
       "range": "<from></from><sep>til</sep><until></until>",
-      "selectEvent": "Velg et arrangement …",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Arrangement",
-      "viewReport": "Vis rapport",
       "loading": "Laster …",
       "orders": "📋 Bestillinger",
       "items": "📦 Varer",
       "exportCsv": "⬇ Eksporter CSV"
     },
-    "empty": {
-      "noOrders": "Fant ingen bestillinger i denne perioden.",
-      "selectEvent": "Velg et arrangement over for å se rapporten."
-    },
-    "revenue": {
-      "title": "Inntekter fordelt",
-      "deals": "Måltidsinntekter",
-      "modifiers": "Pristillegg for valg",
-      "foodSales": "Matsalg",
-      "total": "Totalt",
-      "other": "Annet",
-      "tax": "Mva.",
-      "tips": "Tips",
-      "serviceFees": "Servicegebyrer",
-      "cardFees": "Kortgebyrer"
-    },
-    "dealsCard": {
-      "title": "Måltider"
-    },
-    "custom": {
-      "title": "Tilpasninger",
-      "paidModifiers": "Valg med pristillegg",
-      "customerNotes": "Kommentarer fra kunder",
-      "note": "«{note}»"
-    },
     "table": {
       "item": "Vare",
-      "modifier": "Valg",
       "qty": "Ant.",
       "total": "Totalt",
       "date": "Dato",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Kunde på nett",
       "placedByTruck": "Lagt inn av matbilen"
     },
-    "presets": {
-      "label": "Periode",
-      "custom": "Velg datoer",
-      "thisMonth": "Denne måneden",
-      "lastMonth": "Forrige måned",
-      "lastQuarter": "Forrige kvartal",
-      "lastTaxYear": "Forrige skatteår"
-    },
     "accounts": {
-      "title": "Til regnskapsføreren din",
-      "help": "Salg regnes på dagen for arrangementet. Brutto er det kundene betalte. Netto er det som er igjen etter refusjoner og mva.",
-      "gross": "Bruttosalg",
-      "refunds": "Refusjoner",
-      "net": "Nettosalg",
-      "taxEstimated": "anslått ut fra mva.-satsen din",
-      "taxNone": "Det er ikke satt noen mva.-sats for matbilen din, så ingen mva. beregnes her.",
-      "byChannel": "Bruttosalg per kanal",
-      "byPayment": "Bruttosalg per betalingsmåte",
       "online": "På nett",
       "walkUp": "Ved bilen",
       "cardOnline": "Kort på nett",
-      "payAtTruck": "Betal ved henting",
-      "cost": "Kostpris for solgte retter",
-      "profit": "Fortjeneste",
-      "coverage": "{total, plural, one {Kostpris satt for {withCost} av # solgt rett} other {Kostpris satt for {withCost} av # solgte retter}}",
-      "partial": "Retter uten kostpris er ikke med i kostnaden, så fortjenesten her er høyere enn den egentlig er. Legg inn en kostpris for hver rett i Meny.",
-      "noCosts": "Ingen retter har kostpris ennå. Legg inn kostpris for rettene dine i Meny for å se fortjenesten.",
-      "byEvent": "Per arrangement",
-      "event": "Arrangement",
-      "sales": "Nettosalg",
-      "eventNoProfit": "En strek betyr at ikke alle rettene som ble solgt der, har kostpris."
+      "payAtTruck": "Betal ved henting"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ingen sats"
     },
     "daily": {
-      "title": "Dagstotaler per mva.-sats",
-      "help": "Én rad per dag og mva.-sats, til plattformen din for e-rapportering.",
-      "period": "Periode",
-      "custom": "Velg datoer",
-      "from": "Fra",
-      "to": "Til",
-      "button": "Dagstotaler per mva.-sats (CSV)",
       "badRange": "Velg en startdato som er samme dag som eller før sluttdatoen.",
       "failed": "Kunne ikke lage filen – prøv igjen."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} bestilling uten mva.-sats er ikke tatt med.} other {{count} bestillinger uten mva.-sats er ikke tatt med.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks kan ikke importere fakturaer når salgsskatt er satt opp. Bruk den daglige oppsummeringen, eller koble til QuickBooks under Innstillinger.",
       "help": {
         "xero": "I Xero går du til Sales › Invoices › Import. Kreditnotaene ligger i samme fil.",
         "quickbooks": "I QuickBooks går du til Ny › Importer data › Fakturaer. Filen inneholder bare daglige fakturaer: før refusjoner og endringer manuelt ut fra den daglige oppsummeringen.",
         "sage": "I Sage oppretter du først en kunde som heter «HatchGrab daily sales», med referansen HATCHGRAB. Importer deretter filen under Salg › Hurtigregistrering."
       },
       "downloaded": "{n, plural, one {# dag lastet ned} other {# dager lastet ned}}",
-      "noSales": "Ingen salg i denne perioden.",
       "err": {
         "noDays": "Ingen avsluttede salgsdager i denne perioden ennå.",
         "tooLong": "Velg maks ett år om gangen.",
@@ -4867,41 +4785,142 @@
       "accNote": "Markeder som stengte tidlig eller stoppet bestillinger, utelates automatisk. Basert bare på bestillinger tatt i HatchGrab."
     },
     "accountingTab": {
-      "settings": "Innstillinger ›",
       "notConnected": "Koble til Xero eller QuickBooks for å sende salget ditt automatisk.",
-      "summariesTitle": "Daglige oppsummeringer",
-      "colDay": "Dag",
-      "colMarkets": "Markeder",
-      "colTotal": "Totalt",
-      "colStatus": "Status",
-      "colReference": "Referanse",
-      "refund": "+ refusjon −{amount}",
-      "details": "Detaljer",
-      "download": "⬇ Last ned",
       "status": {
-        "sent": "Sendt",
-        "draft": "Sendt som utkast",
         "failed": "Kunne ikke sende — prøver igjen",
         "paused": "På pause — velg en konto på nytt",
-        "nothing": "Ingenting å sende",
-        "notTrading": "Ikke salgsdag",
-        "waiting": "Venter — avslutt {event} for å fullføre denne dagen",
-        "sending": "Sendes snart"
+        "waiting": "Venter — avslutt {event} for å fullføre denne dagen"
       }
     },
     "sales": {
-      "followsDates": "Alt nedenfor følger disse datoene",
-      "average": "Gjennomsnittlig bestilling",
-      "whatSold": "Hva som ble solgt",
-      "allItems": "Alle varer ›",
-      "money": "Penger",
-      "dlOrders": "⬇ Bestillinger (regneark)",
-      "dlEvents": "⬇ Arrangementer (regneark)",
-      "dlDaily": "⬇ Daglig oppsummering",
-      "downloadHelp": "Filene for Xero, QuickBooks og Sage importeres rett inn i programmet. Regnearkene åpnes i Excel eller Numbers. FreeAgent: gi regnskapsføreren din den daglige oppsummeringen.",
-      "sentTo": "Sendt til {program}",
-      "draftsOn": "utkast på",
-      "clamped": "Viser de siste {n} dagene av disse datoene."
+      "whatSold": "Hva som ble solgt"
+    },
+    "one": {
+      "chips": {
+        "label": "Datoer",
+        "thisWeek": "Denne uken",
+        "lastWeek": "Forrige uke",
+        "thisMonth": "Denne måneden",
+        "lastMonth": "Forrige måned",
+        "choose": "Velg datoer"
+      },
+      "allMarkets": "Alle markeder",
+      "marketLabel": "Marked",
+      "noMarket": "Uten marked",
+      "download": "Last ned",
+      "change": {
+        "week": "{pct} mot uken før",
+        "month": "{pct} mot måneden før",
+        "days": "{pct} mot de {n} foregående dagene"
+      },
+      "tile": {
+        "sales": "Salg",
+        "profit": "Fortjeneste på varer",
+        "orders": "Bestillinger",
+        "average": "Snitt per bestilling"
+      },
+      "profitPct": "{pct} av salget",
+      "profitHelp": "Salg minus varekostnader. Ikke drivstoff, standplasser eller lønn.",
+      "profitAdd": "Legg inn varekostnader for å se fortjenesten ›",
+      "profitPartial": "Bare varer med kostpris telles med.",
+      "also": "I tillegg: {list}",
+      "tips": "{amount} i tips",
+      "refunded": "{amount} refundert",
+      "byDay": {
+        "title": "Per dag",
+        "day": "Dag",
+        "market": "Marked",
+        "orders": "Bestillinger",
+        "sales": "Salg",
+        "profit": "Fortjeneste på varer",
+        "trading": "{n, plural, one {# salgsdag} other {# salgsdager}}",
+        "closed": "{n, plural, one {# dag stengt} other {# dager stengt}}",
+        "tapHint": "trykk på en dag for detaljer",
+        "ordersN": "{n, plural, one {# bestilling} other {# bestillinger}}",
+        "marketsN": "{n, plural, one {# marked} other {# markeder}}"
+      },
+      "status": {
+        "in": "✓ I {program}",
+        "draft": "Utkast i {program}",
+        "tomorrow": "Sendes i morgen",
+        "attention": "! Må sjekkes"
+      },
+      "corner": {
+        "connected": "✓ {program} hver morgen",
+        "accounting": "Regnskap ›",
+        "connectLine": "Send salget til Xero eller QuickBooks automatisk",
+        "connect": "Koble til ›"
+      },
+      "day": {
+        "markets": "Markeder",
+        "sent": "Sendt til {program}",
+        "orders": "Bestillinger"
+      },
+      "sold": {
+        "all": "Alle {n} varer ›"
+      },
+      "paid": {
+        "title": "Slik betalte kundene",
+        "online": "Kort på nett",
+        "card": "Kort ved bilen",
+        "cash": "Kontant",
+        "unmarked": "Ikke registrert"
+      },
+      "seeAll": "Se alle {n} bestillinger ›",
+      "back": "‹ Tilbake til rapporten",
+      "accountingLinkOn": "✓ Regnskap ›",
+      "none": {
+        "title": "Ingen salg fra {from} til {to}",
+        "last": "Det siste salget ditt var {date}.",
+        "show": "Vis uken fra {date}"
+      },
+      "banner": {
+        "failed": "{day} ble ikke sendt til {program}.",
+        "tryAgain": "Prøv igjen",
+        "seeWhy": "Se hvorfor",
+        "revoked": "{program} er frakoblet. Salget blir ikke sendt.",
+        "reconnect": "Koble til igjen"
+      },
+      "dl": {
+        "forYou": "For deg",
+        "forAccountant": "For regnskapsføreren din",
+        "summary": "Salgsoversikt (PDF)",
+        "orders": "Alle bestillinger (CSV)",
+        "import": "Importfil for {program}",
+        "accountant": "Rapport for regnskapsfører (CSV)",
+        "daily": "Daglige {tax}-totaler (CSV)",
+        "yours": "· programmet ditt",
+        "footer": "Alle filer bruker datoene og markedet ovenfor.",
+        "wholeMonth": "· {period}, hele måneden",
+        "wholeMonths": "· {period}, hele måneder",
+        "wholePeriod": "· {period}, hele perioden",
+        "allMarkets": "· alle markeder",
+        "upsell": "Send til Xero eller QuickBooks automatisk",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Salgsoversikt",
+        "footer": "Laget med HatchGrab · {date}"
+      }
+    },
+    "panel": {
+      "close": "Lukk",
+      "at": "{day} kl. {time}",
+      "each": "Hver morgen sendes gårsdagens salg til {program}. Du trenger ikke gjøre noe ved bilen.",
+      "lastSent": "Sist sendt: {when} ({day}) · Neste: {next}",
+      "notSent": "Ingenting sendt ennå · Neste: {next}",
+      "whatsSent": "Hva som er sendt",
+      "drafts": "Lagre som utkast i {program}",
+      "draftsHelp": "Godkjenn hver dag i {program} før den blir endelig.",
+      "uses": "Regnskapsføreren din bruker",
+      "usesHelp": "Setter filen deres øverst under Last ned.",
+      "usesOther": "Annet / vet ikke",
+      "settings": "Innstillinger for regnskapsfører",
+      "settingsHelp": "Satt opp for deg. Endre bare hvis regnskapsføreren din ber om det.",
+      "where": "Hvor salg og betalinger føres",
+      "missing": "Denne kontoen mangler. Velg en, eller opprett kontoene som mangler.",
+      "setUp": "Opprett kontoene som mangler",
+      "stripe": "Bruker du også Stripes egen {program}-app? Avstem Stripe-utbetalinger mot «Mellomregning Stripe», ikke mot Salg, så salget ikke telles to ganger."
     }
   },
   "socialPosts": {

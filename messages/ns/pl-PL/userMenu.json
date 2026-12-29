@@ -18,5 +18,7 @@
   "loyalty": "Program lojalnościowy",
   "devPreview": "Podgląd dev",
   "devAccounting": "Połączenie z księgowością",
-  "devXeroConnected": "Udawaj, że Xero jest połączone"
+  "devXeroConnected": "Udawaj, że Xero jest połączone",
+  "devDayFailed": "Udawaj, że dzień się nie wysłał",
+  "devXeroRevoked": "Udawaj, że Xero jest rozłączone"
 }

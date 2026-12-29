@@ -1,14 +1,6 @@
 {
-  "custom": {
-    "title": "Customizations"
-  },
   "csv": {
     "collectionTime": "Pickup time"
-  },
-  "daily": {
-    "title": "Daily totals by tax rate",
-    "button": "Daily totals by tax rate (CSV)",
-    "help": "One row per day and tax rate, for your e-reporting platform."
   },
   "dailyCsv": {
     "meta": {

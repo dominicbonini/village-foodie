@@ -15,5 +15,10 @@
   },
   "qr": {
     "printHelp": "Imprime o muestra este código para que los clientes lo escaneen y hagan su pedido anticipado. Ponlo en la ventanilla, en tu food truck o compártelo en línea."
+  },
+  "accounting": {
+    "row": {
+      "online": "Tarjeta en línea"
+    }
   }
 }

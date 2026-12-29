@@ -1771,7 +1771,9 @@
     "loyalty": "Sadakat",
     "devPreview": "Geliştirici önizlemesi",
     "devAccounting": "Muhasebe bağlantısı",
-    "devXeroConnected": "Xero bağlıymış gibi göster"
+    "devXeroConnected": "Xero bağlıymış gibi göster",
+    "devDayFailed": "Bir gün gönderilmemiş gibi göster",
+    "devXeroRevoked": "Xero bağlantısı kesilmiş gibi göster"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Ürün mevcut değil} not_collected {Sipariş teslim alınmadı} wrong_or_missing_item {Yanlış veya eksik ürün} quality_issue {Kalite sorunu} duplicate_payment {Mükerrer ödeme} customer_cancelled {Müşteri iptal etti} other {Diğer}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Otomatik yanıtlar",
       "accountDeletion": "Hesap silme",
       "loyalty": "Sadakat",
-      "accounting": "Muhasebe",
       "reviews": "Yorumlar"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Muhasebe",
-      "badge": "Pro ve Sınırsız",
-      "subtitle": "Her sabah dünkü satışlar, tek bir günlük özet olarak muhasebe yazılımınıza gönderilir. Satış noktasında yapmanız gereken bir şey yok.",
-      "locked": "Pro ve Sınırsız paketlerinde kullanılabilir",
-      "lockedFiles": "Xero, QuickBooks ve Sage için içe aktarma dosyalarını Raporlar bölümünden yine de indirebilirsiniz.",
       "connect": "{program} ile bağlan",
       "connected": "✓ {program} ile bağlı · {organisation}",
-      "lastSent": "Son gönderim: {when} · satış günü {day} · {amount} · {reference}",
-      "notSentYet": "Henüz bir şey gönderilmedi. Tamamlanan her satış günü ertesi sabah gönderilir.",
       "disconnect": "Bağlantıyı kes",
       "disconnectConfirm": "{program} bağlantısı kesilsin mi? Önceden gönderilen günler {program} hesabınızda kalır.",
-      "whereTitle": "HER KALEM NEREYE GİDER — sizin için seçildi; muhasebeciniz değiştirebilir",
       "row": {
         "sales": "Yiyecek ve içecek satışları",
         "tax": "{tax} oranları",
         "delivery": "Teslimat ücretleri",
         "tips": "Bahşişler",
-        "online": "Online kartla ödenen",
-        "cash": "Yerinde ödenen — nakit",
-        "card": "Yerinde ödenen — kart",
-        "unmarked": "Yerinde ödenen — işaretlenmemiş"
+        "online": "Online kart",
+        "cash": "Nakit",
+        "card": "Yerinde kart",
+        "unmarked": "Kaydedilmedi"
       },
       "taxRatesHelp": "Uyguladığınız her oranı {program} içindeki aynı oranla eşleştirin.",
       "taxNone": "{tax} yok",
       "taxZero": "%0 {tax}",
       "taxRate": "{rate} {tax}",
       "choose": "Seçin…",
-      "createForMe": "Bunları benim için oluştur",
       "created": "Hesaplar oluşturuldu",
       "createFailed": "Hesaplar oluşturulamadı. Tekrar deneyin.",
-      "drafts": "Taslak olarak gönder — önce {program} içinde kontrol edin. Memnun kaldığınızda kapatın.",
       "sendNow": "Şimdi gönder",
       "sendNowDone": "{n, plural, one {# belge gönderildi} other {# belge gönderildi}}",
       "sendNowNothing": "Gönderilecek yeni bir şey yok",
-      "stripeNote": "Stripe’ın kendi Xero veya QuickBooks akışını mı kullanıyorsunuz? Stripe aktarımlarınızı Satışlar ile değil, “Stripe ara hesabı” ile eşleştirin; aksi halde satışlarınız iki kez sayılır. Aradaki küçük fark Stripe’ın komisyonlarıdır.",
       "failure": "{day} gönderilemedi. Denemeye devam edeceğiz.",
       "paused": "{part} için hesabı yeniden seçin",
-      "pausedNote": "O zamana kadar gönderim duraklatıldı. Bunun yerine başka bir hesaba hiçbir şey gönderilmez.",
       "revoked": "{program} bağlantısı artık yok. Göndermeye devam etmek için yeniden bağlanın.",
       "stale": "Şu anda {program} sistemine ulaşılamadı, bu yüzden bu listeler güncel olmayabilir.",
       "saved": "Kaydedildi",
@@ -4569,7 +4559,6 @@
         "unmarked": "Yerinde tahsilatlar",
         "tips": "Bahşişler"
       },
-      "seeSent": "Gönderilenleri görün ›",
       "waiting": "{day}, {event} etkinliğinin kapatılmasını bekliyor.",
       "needsXeroKeys": "Xero uygulama anahtarları gerekli",
       "needsIntuitKeys": "Intuit uygulama anahtarları gerekli"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Tarih aralığı",
-      "event": "📍 Etkinlik",
-      "filterBy": "Filtrele",
       "range": "<from></from><sep>–</sep><until></until>",
-      "selectEvent": "Bir etkinlik seçin…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Etkinlik",
-      "viewReport": "Raporu görüntüle",
       "loading": "Yükleniyor…",
       "orders": "📋 Siparişler",
       "items": "📦 Ürünler",
       "exportCsv": "⬇ CSV indir"
     },
-    "empty": {
-      "noOrders": "Bu dönem için sipariş bulunamadı.",
-      "selectEvent": "Raporunu görmek için yukarıdan bir etkinlik seçin."
-    },
-    "revenue": {
-      "title": "Gelir dökümü",
-      "deals": "Kampanya geliri",
-      "modifiers": "Ekstra ücretleri",
-      "foodSales": "Yemek satışları",
-      "total": "Toplam",
-      "other": "Diğer",
-      "tax": "Vergi",
-      "tips": "Bahşişler",
-      "serviceFees": "Hizmet bedelleri",
-      "cardFees": "Kart komisyonları"
-    },
-    "dealsCard": {
-      "title": "Kampanyalar"
-    },
-    "custom": {
-      "title": "Özelleştirmeler",
-      "paidModifiers": "Ücretli ekstralar",
-      "customerNotes": "Müşteri notları",
-      "note": "“{note}”"
-    },
     "table": {
       "item": "Ürün",
-      "modifier": "Ekstra",
       "qty": "Adet",
       "total": "Toplam",
       "date": "Tarih",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Müşteri (online)",
       "placedByTruck": "Food truck tarafından girildi"
     },
-    "presets": {
-      "label": "Dönem",
-      "custom": "Özel tarihler",
-      "thisMonth": "Bu ay",
-      "lastMonth": "Geçen ay",
-      "lastQuarter": "Geçen çeyrek",
-      "lastTaxYear": "Geçen vergi yılı"
-    },
     "accounts": {
-      "title": "Muhasebeciniz için",
-      "help": "Satışlar etkinlik gününe yazılır. Brüt, müşterilerin ödediği tutardır. Net, iadeler ve vergi düşüldükten sonra kalandır.",
-      "gross": "Brüt satış",
-      "refunds": "İadeler",
-      "net": "Net satış",
-      "taxEstimated": "vergi oranınıza göre tahmini",
-      "taxNone": "Food truck’ınız için vergi oranı ayarlanmadığından burada vergi hesaplanmıyor.",
-      "byChannel": "Kanala göre brüt satış",
-      "byPayment": "Ödeme yöntemine göre brüt satış",
       "online": "Online",
       "walkUp": "Yerinde",
       "cardOnline": "Online kart",
-      "payAtTruck": "Teslim alırken öde",
-      "cost": "Satılan ürünlerin maliyeti",
-      "profit": "Kâr",
-      "coverage": "{total, plural, one {Satılan # ürünün {withCost} tanesi için maliyet girildi} other {Satılan # ürünün {withCost} tanesi için maliyet girildi}}",
-      "partial": "Maliyeti olmayan ürünler maliyete dahil edilmez; bu yüzden bu kâr gerçekte olduğundan yüksek görünür. Menü’de her ürüne bir maliyet ekleyin.",
-      "noCosts": "Henüz hiçbir ürünün maliyeti yok. Kârınızı görmek için Menü’de ürünlerinize maliyet ekleyin.",
-      "byEvent": "Etkinliğe göre",
-      "event": "Etkinlik",
-      "sales": "Net satış",
-      "eventNoProfit": "Tire, orada satılan her ürünün maliyeti olmadığı anlamına gelir."
+      "payAtTruck": "Teslim alırken öde"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "oran yok"
     },
     "daily": {
-      "title": "KDV oranına göre günlük toplamlar",
-      "help": "Her gün ve KDV oranı için bir satır; e-raporlama platformunuz için.",
-      "period": "Dönem",
-      "custom": "Özel tarihler",
-      "from": "Başlangıç",
-      "to": "Bitiş",
-      "button": "KDV oranına göre günlük toplamlar (CSV)",
       "badRange": "Bitiş tarihiyle aynı gün veya daha önce olan bir başlangıç tarihi seçin.",
       "failed": "Dosya oluşturulamadı — lütfen tekrar deneyin."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {KDV oranı olmayan {count} sipariş dahil edilmedi.} other {KDV oranı olmayan {count} sipariş dahil edilmedi.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "Satış vergisi ayarlıyken QuickBooks fatura içe aktaramaz. Günlük özeti kullanın veya QuickBooks bağlantısını Ayarlar bölümünden kurun.",
       "help": {
         "xero": "Xero’da Sales › Invoices › Import bölümüne gidin. İade faturaları aynı dosyadadır.",
         "quickbooks": "QuickBooks’ta Yeni › Verileri içe aktar › Faturalar bölümüne gidin. Dosyada yalnızca günlük faturalar bulunur: iadeleri ve değişiklikleri günlük özete bakarak elle girin.",
         "sage": "Sage’de önce HATCHGRAB referanslı “HatchGrab daily sales” adlı bir müşteri oluşturun. Ardından dosyayı Satışlar › Hızlı girişler bölümünden içe aktarın."
       },
       "downloaded": "{n, plural, one {# gün indirildi} other {# gün indirildi}}",
-      "noSales": "Bu tarihlerde satış yok.",
       "err": {
         "noDays": "Bu tarihlerde henüz tamamlanmış satış günü yok.",
         "tooLong": "Bir seferde en fazla bir yıl seçin.",
@@ -4867,41 +4785,142 @@
       "accNote": "Erken kapanan veya siparişleri erken durdurulan pazarlar otomatik olarak hesaba katılmaz. Yalnızca HatchGrab üzerinden alınan siparişlere dayanır."
     },
     "accountingTab": {
-      "settings": "Ayarlar ›",
       "notConnected": "Satışlarınızı otomatik olarak göndermek için Xero veya QuickBooks hesabınızı bağlayın.",
-      "summariesTitle": "Günlük özetler",
-      "colDay": "Gün",
-      "colMarkets": "Pazarlar",
-      "colTotal": "Toplam",
-      "colStatus": "Durum",
-      "colReference": "Referans",
-      "refund": "+ iade −{amount}",
-      "details": "Ayrıntılar",
-      "download": "⬇ İndir",
       "status": {
-        "sent": "Gönderildi",
-        "draft": "Taslak olarak gönderildi",
         "failed": "Gönderilemedi — yeniden deneniyor",
         "paused": "Duraklatıldı — hesabı yeniden seçin",
-        "nothing": "Gönderilecek bir şey yok",
-        "notTrading": "Satış yapılmadı",
-        "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın",
-        "sending": "Yakında gönderilecek"
+        "waiting": "Bekliyor — bu günü tamamlamak için {event} etkinliğini kapatın"
       }
     },
     "sales": {
-      "followsDates": "Aşağıdaki her şey bu tarihlere göre",
-      "average": "Ortalama sipariş",
-      "whatSold": "Neler satıldı",
-      "allItems": "Tüm ürünler ›",
-      "money": "Para",
-      "dlOrders": "⬇ Siparişler (tablo)",
-      "dlEvents": "⬇ Etkinlikler (tablo)",
-      "dlDaily": "⬇ Günlük özet",
-      "downloadHelp": "Xero, QuickBooks ve Sage dosyaları doğrudan o programa aktarılır. Tablolar Excel veya Numbers’ta açılır. FreeAgent: günlük özeti muhasebecinize verin.",
-      "sentTo": "{program} hesabına gönderildi",
-      "draftsOn": "taslaklar açık",
-      "clamped": "Bu tarihlerin son {n} günü gösteriliyor."
+      "whatSold": "Neler satıldı"
+    },
+    "one": {
+      "chips": {
+        "label": "Tarihler",
+        "thisWeek": "Bu hafta",
+        "lastWeek": "Geçen hafta",
+        "thisMonth": "Bu ay",
+        "lastMonth": "Geçen ay",
+        "choose": "Tarih seçin"
+      },
+      "allMarkets": "Tüm pazarlar",
+      "marketLabel": "Pazar",
+      "noMarket": "Pazar yok",
+      "download": "İndir",
+      "change": {
+        "week": "önceki haftaya göre {pct}",
+        "month": "önceki aya göre {pct}",
+        "days": "önceki {n} güne göre {pct}"
+      },
+      "tile": {
+        "sales": "Satışlar",
+        "profit": "Ürün kârı",
+        "orders": "Siparişler",
+        "average": "Ortalama sipariş"
+      },
+      "profitPct": "Satışa oranı: {pct}",
+      "profitHelp": "Satışlardan ürün maliyetleri düşülür. Yakıt, yer kirası ve maaşlar dahil değildir.",
+      "profitAdd": "Kârı görmek için ürün maliyetlerini ekleyin ›",
+      "profitPartial": "Yalnızca maliyeti girilmiş ürünler hesaba katılır.",
+      "also": "Ayrıca: {list}",
+      "tips": "{amount} bahşiş",
+      "refunded": "{amount} iade edildi",
+      "byDay": {
+        "title": "Güne göre",
+        "day": "Gün",
+        "market": "Pazar",
+        "orders": "Siparişler",
+        "sales": "Satışlar",
+        "profit": "Ürün kârı",
+        "trading": "{n, plural, one {# satış günü} other {# satış günü}}",
+        "closed": "{n, plural, one {# gün kapalı} other {# gün kapalı}}",
+        "tapHint": "ayrıntılar için bir güne dokunun",
+        "ordersN": "{n, plural, one {# sipariş} other {# sipariş}}",
+        "marketsN": "{n, plural, one {# pazar} other {# pazar}}"
+      },
+      "status": {
+        "in": "✓ {program} içinde",
+        "draft": "{program} içinde taslak",
+        "tomorrow": "Yarın gönderilecek",
+        "attention": "! İlgilenmeniz gerekiyor"
+      },
+      "corner": {
+        "connected": "✓ Her sabah {program}",
+        "accounting": "Muhasebe ›",
+        "connectLine": "Satışları Xero veya QuickBooks'a otomatik gönderin",
+        "connect": "Bağla ›"
+      },
+      "day": {
+        "markets": "Pazarlar",
+        "sent": "{program} hesabına gönderildi",
+        "orders": "Siparişler"
+      },
+      "sold": {
+        "all": "Tüm ürünler ({n}) ›"
+      },
+      "paid": {
+        "title": "Müşteriler nasıl ödedi",
+        "online": "Online kart",
+        "card": "Yerinde kart",
+        "cash": "Nakit",
+        "unmarked": "Kaydedilmedi"
+      },
+      "seeAll": "Tüm siparişleri gör ({n}) ›",
+      "back": "‹ Rapora dön",
+      "accountingLinkOn": "✓ Muhasebe ›",
+      "none": {
+        "title": "{from} – {to} arasında satış yok",
+        "last": "Son satışlarınız {date} tarihindeydi.",
+        "show": "{date} haftasını göster"
+      },
+      "banner": {
+        "failed": "{day} {program} hesabına gönderilemedi.",
+        "tryAgain": "Tekrar dene",
+        "seeWhy": "Nedenini gör",
+        "revoked": "{program} bağlantısı kesildi. Satışlar gönderilmiyor.",
+        "reconnect": "Yeniden bağla"
+      },
+      "dl": {
+        "forYou": "Sizin için",
+        "forAccountant": "Muhasebeciniz için",
+        "summary": "Satış özeti (PDF)",
+        "orders": "Tüm siparişler (CSV)",
+        "import": "{program} içe aktarma dosyası",
+        "accountant": "Muhasebeci raporu (CSV)",
+        "daily": "Günlük {tax} toplamları (CSV)",
+        "yours": "· sizin yazılımınız",
+        "footer": "Tüm dosyalar yukarıda seçilen tarihleri ve pazarı kullanır.",
+        "wholeMonth": "· {period}, tüm ay",
+        "wholeMonths": "· {period}, tam aylar",
+        "wholePeriod": "· {period}, tüm dönem",
+        "allMarkets": "· tüm pazarlar",
+        "upsell": "Xero veya QuickBooks'a otomatik gönderin",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Satış özeti",
+        "footer": "HatchGrab ile oluşturuldu · {date}"
+      }
+    },
+    "panel": {
+      "close": "Kapat",
+      "at": "{day} {time}",
+      "each": "Her sabah dünkü satışlar {program} hesabına gider. Yerinde yapmanız gereken bir şey yok.",
+      "lastSent": "Son gönderim: {when} ({day}) · Sonraki: {next}",
+      "notSent": "Henüz bir şey gönderilmedi · Sonraki: {next}",
+      "whatsSent": "Neler gönderildi",
+      "drafts": "{program} içinde taslak olarak kaydet",
+      "draftsHelp": "Her günü kesinleşmeden önce {program} içinde onaylayın.",
+      "uses": "Muhasebecinizin kullandığı",
+      "usesHelp": "Onun dosyası İndir menüsünde ilk sırada çıkar.",
+      "usesOther": "Diğer / emin değilim",
+      "settings": "Muhasebeci ayarları",
+      "settingsHelp": "Sizin için ayarlandı. Yalnızca muhasebeciniz isterse değiştirin.",
+      "where": "Satışlar ve ödemeler nereye gider",
+      "missing": "Bu hesap eksik. Bir hesap seçin veya eksik hesapları oluşturun.",
+      "setUp": "Eksik hesapları oluştur",
+      "stripe": "Stripe’ın kendi {program} uygulamasını da mı kullanıyorsunuz? Satışlarınızın iki kez sayılmaması için Stripe aktarımlarınızı Satışlar ile değil, “Stripe ara hesabı” ile eşleştirin."
     }
   },
   "socialPosts": {

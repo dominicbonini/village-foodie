@@ -87,17 +87,11 @@
     "noMenu": "Primero agregá platos a tu carta."
   },
   "accounting": {
-    "subtitle": "Cada mañana, las ventas de ayer llegan a tu programa de contabilidad como un único resumen diario. No tenés que hacer nada en el food truck.",
-    "lockedFiles": "Podés seguir descargando archivos de importación para Xero, QuickBooks y Sage en Informes.",
-    "notSentYet": "Todavía no se envió nada. Cada día de venta terminado se envía a la mañana siguiente.",
-    "whereTitle": "DÓNDE VA CADA PARTE — elegido por vos; tu contador puede cambiarlo",
     "row": {
       "tax": "Tasas de {tax}"
     },
     "taxRatesHelp": "Asociá cada tasa que cobrás con la misma tasa en {program}.",
     "createFailed": "No se pudieron crear las cuentas. Intentá de nuevo.",
-    "drafts": "Enviar como borradores — revisalos primero en {program}. Desactivalo cuando todo esté bien.",
-    "stripeNote": "¿Usás la conexión de Stripe con Xero o QuickBooks? Conciliá tus liquidaciones de Stripe con “Cuenta puente Stripe”, no con Ventas, o tus ventas se van a contar dos veces. La pequeña diferencia son las comisiones de Stripe.",
     "failure": "No se pudieron enviar las ventas del {day}. Lo vamos a seguir intentando.",
     "paused": "Volvé a elegir la cuenta para {part}",
     "revoked": "{program} ya no está conectado. Volvé a conectarlo para seguir enviando.",

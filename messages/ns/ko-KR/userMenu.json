@@ -18,5 +18,7 @@
   "loyalty": "단골 혜택",
   "devPreview": "개발 미리보기",
   "devAccounting": "회계 연결",
-  "devXeroConnected": "Xero 연결된 것처럼 보기"
+  "devXeroConnected": "Xero 연결된 것처럼 보기",
+  "devDayFailed": "하루가 전송되지 않은 것처럼 보기",
+  "devXeroRevoked": "Xero 연결이 끊긴 것처럼 보기"
 }

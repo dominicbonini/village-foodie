@@ -18,5 +18,7 @@
   "loyalty": "Lojalumas",
   "devPreview": "Kūrėjo peržiūra",
   "devAccounting": "Apskaitos ryšys",
-  "devXeroConnected": "Apsimesti, kad Xero prijungtas"
+  "devXeroConnected": "Apsimesti, kad Xero prijungtas",
+  "devDayFailed": "Apsimesti, kad diena neišsiųsta",
+  "devXeroRevoked": "Apsimesti, kad Xero atjungtas"
 }

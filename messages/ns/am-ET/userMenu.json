@@ -18,5 +18,7 @@
   "loyalty": "ታማኝነት",
   "devPreview": "የገንቢ ቅድመ እይታ",
   "devAccounting": "የሂሳብ ግንኙነት",
-  "devXeroConnected": "Xero እንደተገናኘ አስመስል"
+  "devXeroConnected": "Xero እንደተገናኘ አስመስል",
+  "devDayFailed": "አንድ ቀን እንዳልተላከ አስመስል",
+  "devXeroRevoked": "Xero እንደተቋረጠ አስመስል"
 }

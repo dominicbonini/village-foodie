@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 טווח תאריכים",
-    "event": "📍 אירוע",
-    "filterBy": "סינון לפי",
     "range": "<from></from><sep>עד</sep><until></until>",
-    "selectEvent": "בחרו אירוע…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "אירוע",
-    "viewReport": "הצגת הדוח",
     "loading": "בטעינה…",
     "orders": "📋 הזמנות",
     "items": "📦 פריטים",
     "exportCsv": "⬇ ייצוא CSV"
   },
-  "empty": {
-    "noOrders": "לא נמצאו הזמנות בתקופה הזו.",
-    "selectEvent": "בחרו אירוע למעלה כדי לראות את הדוח שלו."
-  },
-  "revenue": {
-    "title": "פירוט ההכנסות",
-    "deals": "הכנסות ממבצעים",
-    "modifiers": "תוספות בתשלום",
-    "foodSales": "מכירות אוכל",
-    "total": "סה״כ",
-    "other": "אחר",
-    "tax": "מס",
-    "tips": "טיפים",
-    "serviceFees": "דמי שירות",
-    "cardFees": "עמלות אשראי"
-  },
-  "dealsCard": {
-    "title": "מבצעים"
-  },
-  "custom": {
-    "title": "התאמות אישיות",
-    "paidModifiers": "תוספות בתשלום",
-    "customerNotes": "הערות של לקוחות",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "פריט",
-    "modifier": "תוספת",
     "qty": "כמות",
     "total": "סה״כ",
     "date": "תאריך",
@@ -82,37 +49,11 @@
     "customerOnline": "לקוח אונליין",
     "placedByTruck": "בוצעה על ידי הפודטראק"
   },
-  "presets": {
-    "label": "תקופה",
-    "custom": "תאריכים לבחירה",
-    "thisMonth": "החודש",
-    "lastMonth": "החודש הקודם",
-    "lastQuarter": "הרבעון הקודם",
-    "lastTaxYear": "שנת המס הקודמת"
-  },
   "accounts": {
-    "title": "לרואה החשבון",
-    "help": "מכירות נספרות ביום האירוע. ברוטו הוא מה שהלקוחות שילמו. נטו הוא מה שנשאר אחרי החזרים ומס.",
-    "gross": "מכירות ברוטו",
-    "refunds": "החזרים",
-    "net": "מכירות נטו",
-    "taxEstimated": "הערכה לפי שיעור המס שלכם",
-    "taxNone": "לא הוגדר שיעור מס לפודטראק שלכם, ולכן לא מחושב כאן מס.",
-    "byChannel": "מכירות ברוטו לפי ערוץ",
-    "byPayment": "מכירות ברוטו לפי אמצעי תשלום",
     "online": "אונליין",
     "walkUp": "הזמנה במקום",
     "cardOnline": "כרטיס אונליין",
-    "payAtTruck": "תשלום במקום",
-    "cost": "עלות המנות שנמכרו",
-    "profit": "רווח",
-    "coverage": "{total, plural, one {עלות מוגדרת: {withCost} מתוך מנה אחת שנמכרה} two {עלות מוגדרת: {withCost} מתוך שתי מנות שנמכרו} other {עלות מוגדרת: {withCost} מתוך # מנות שנמכרו}}",
-    "partial": "מנות בלי עלות לא נכללות בחישוב העלות, ולכן הרווח כאן גבוה מהרווח האמיתי. הוסיפו עלות לכל מנה בתפריט.",
-    "noCosts": "עדיין אין עלות לאף מנה. הוסיפו עלות למנות בתפריט כדי לראות את הרווח.",
-    "byEvent": "לפי אירוע",
-    "event": "אירוע",
-    "sales": "מכירות נטו",
-    "eventNoProfit": "מקף אומר שלא לכל המנות שנמכרו שם יש עלות."
+    "payAtTruck": "תשלום במקום"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "ללא שיעור"
   },
   "daily": {
-    "title": "סיכומים יומיים לפי שיעור מע״מ",
-    "help": "שורה אחת לכל יום ולכל שיעור מע״מ, עבור פלטפורמת הדיווח האלקטרוני שלכם.",
-    "period": "תקופה",
-    "custom": "תאריכים לבחירה",
-    "from": "מתאריך",
-    "to": "עד תאריך",
-    "button": "סיכומים יומיים לפי שיעור מע״מ (CSV)",
     "badRange": "בחרו תאריך התחלה שאינו מאוחר מתאריך הסיום.",
     "failed": "לא הצלחנו ליצור את הקובץ — נסו שוב."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} הזמנה ללא שיעור מע״מ לא נכללה.} two {{count} הזמנות ללא שיעור מע״מ לא נכללו.} other {{count} הזמנות ללא שיעור מע״מ לא נכללו.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks לא יכולה לייבא חשבוניות כשמוגדר מס מכירה. השתמשו בסיכום היומי, או חברו את QuickBooks בהגדרות.",
     "help": {
       "xero": "ב־Xero, עברו אל Sales › Invoices › Import. הודעות הזיכוי נמצאות באותו קובץ.",
       "quickbooks": "ב־QuickBooks, עברו אל חדש › ייבוא נתונים › חשבוניות. הקובץ כולל חשבוניות יומיות בלבד: הזינו החזרים ושינויים ידנית לפי הסיכום היומי.",
       "sage": "ב־Sage, צרו קודם לקוח בשם “HatchGrab daily sales” עם האסמכתה HATCHGRAB. לאחר מכן ייבאו את הקובץ תחת מכירות › רישומים מהירים."
     },
     "downloaded": "{n, plural, one {הורד יום אחד} two {הורדו יומיים} other {הורדו # ימים}}",
-    "noSales": "אין מכירות בתאריכים אלה.",
     "err": {
       "noDays": "אין עדיין ימי מכירה שהסתיימו בתאריכים האלה.",
       "tooLong": "בחרו עד שנה אחת בכל פעם.",
@@ -290,40 +219,141 @@
     "accNote": "שווקים שנסגרו מוקדם או שההזמנות בהם הופסקו מוקדם לא נכללים אוטומטית. מבוסס רק על הזמנות שהתקבלו ב-HatchGrab."
   },
   "accountingTab": {
-    "settings": "הגדרות ›",
     "notConnected": "חברו את Xero או QuickBooks כדי לשלוח את המכירות אוטומטית.",
-    "summariesTitle": "סיכומים יומיים",
-    "colDay": "יום",
-    "colMarkets": "שווקים",
-    "colTotal": "סה״כ",
-    "colStatus": "סטטוס",
-    "colReference": "אסמכתה",
-    "refund": "+ החזר −{amount}",
-    "details": "פרטים",
-    "download": "⬇ הורדה",
     "status": {
-      "sent": "נשלח",
-      "draft": "נשלח כטיוטה",
       "failed": "השליחה נכשלה — מנסים שוב",
       "paused": "מושהה — בחרו חשבון שוב",
-      "nothing": "אין מה לשלוח",
-      "notTrading": "ללא פעילות",
-      "waiting": "ממתין — סיימו את {event} כדי להשלים את היום",
-      "sending": "יישלח בקרוב"
+      "waiting": "ממתין — סיימו את {event} כדי להשלים את היום"
     }
   },
   "sales": {
-    "followsDates": "כל מה שמתחת לפי התאריכים האלה",
-    "average": "הזמנה ממוצעת",
-    "whatSold": "מה נמכר",
-    "allItems": "כל הפריטים ›",
-    "money": "כסף",
-    "dlOrders": "⬇ הזמנות (גיליון אלקטרוני)",
-    "dlEvents": "⬇ אירועים (גיליון אלקטרוני)",
-    "dlDaily": "⬇ סיכום יומי",
-    "downloadHelp": "קובצי Xero, QuickBooks ו-Sage מיובאים ישירות לתוכנה. הגיליונות נפתחים ב-Excel או ב-Numbers. FreeAgent: תנו לרואה החשבון את הסיכום היומי.",
-    "sentTo": "נשלח אל {program}",
-    "draftsOn": "טיוטות מופעלות",
-    "clamped": "מוצגים {n} הימים האחרונים בתאריכים האלה."
+    "whatSold": "מה נמכר"
+  },
+  "one": {
+    "chips": {
+      "label": "תאריכים",
+      "thisWeek": "השבוע",
+      "lastWeek": "השבוע שעבר",
+      "thisMonth": "החודש",
+      "lastMonth": "החודש שעבר",
+      "choose": "בחירת תאריכים"
+    },
+    "allMarkets": "כל השווקים",
+    "marketLabel": "שוק",
+    "noMarket": "ללא שוק",
+    "download": "הורדה",
+    "change": {
+      "week": "{pct} לעומת השבוע הקודם",
+      "month": "{pct} לעומת החודש הקודם",
+      "days": "{pct} לעומת {n, plural, one {היום הקודם} two {היומיים הקודמים} other {# הימים הקודמים}}"
+    },
+    "tile": {
+      "sales": "מכירות",
+      "profit": "רווח מפריטים",
+      "orders": "הזמנות",
+      "average": "הזמנה ממוצעת"
+    },
+    "profitPct": "{pct} מהמכירות",
+    "profitHelp": "מכירות פחות עלות הפריטים. לא כולל דלק, דמי מקום ושכר.",
+    "profitAdd": "הוסיפו עלויות לפריטים כדי לראות רווח ›",
+    "profitPartial": "נספרים רק פריטים שהוזנה להם עלות.",
+    "also": "וגם: {list}",
+    "tips": "{amount} טיפים",
+    "refunded": "{amount} הוחזרו",
+    "byDay": {
+      "title": "לפי יום",
+      "day": "יום",
+      "market": "שוק",
+      "orders": "הזמנות",
+      "sales": "מכירות",
+      "profit": "רווח מפריטים",
+      "trading": "{n, plural, one {יום פעילות אחד} two {יומיים של פעילות} other {# ימי פעילות}}",
+      "closed": "{n, plural, one {יום סגור אחד} two {יומיים סגורים} other {# ימים סגורים}}",
+      "tapHint": "הקישו על יום לפרטים",
+      "ordersN": "{n, plural, one {הזמנה אחת} two {שתי הזמנות} other {# הזמנות}}",
+      "marketsN": "{n, plural, one {שוק אחד} two {שני שווקים} other {# שווקים}}"
+    },
+    "status": {
+      "in": "✓ ב־{program}",
+      "draft": "טיוטה ב־{program}",
+      "tomorrow": "יישלח מחר",
+      "attention": "! דורש טיפול"
+    },
+    "corner": {
+      "connected": "✓ ל־{program} בכל בוקר",
+      "accounting": "הנהלת חשבונות ›",
+      "connectLine": "שליחת המכירות ל־Xero או ל־QuickBooks באופן אוטומטי",
+      "connect": "חיבור ›"
+    },
+    "day": {
+      "markets": "שווקים",
+      "sent": "נשלח ל־{program}",
+      "orders": "הזמנות"
+    },
+    "sold": {
+      "all": "כל הפריטים ({n}) ›"
+    },
+    "paid": {
+      "title": "איך הלקוחות שילמו",
+      "online": "כרטיס אונליין",
+      "card": "כרטיס במקום",
+      "cash": "מזומן",
+      "unmarked": "לא נרשם"
+    },
+    "seeAll": "כל ההזמנות ({n}) ›",
+    "back": "‹ חזרה לדוח",
+    "accountingLinkOn": "✓ הנהלת חשבונות ›",
+    "none": {
+      "title": "אין מכירות בין {from} ל־{to}",
+      "last": "המכירות האחרונות שלכם היו ב־{date}.",
+      "show": "הצגת השבוע של {date}"
+    },
+    "banner": {
+      "failed": "{day} לא נשלח ל־{program}.",
+      "tryAgain": "נסו שוב",
+      "seeWhy": "למה?",
+      "revoked": "{program} מנותק. המכירות לא נשלחות.",
+      "reconnect": "חיבור מחדש"
+    },
+    "dl": {
+      "forYou": "בשבילכם",
+      "forAccountant": "בשביל רואה החשבון",
+      "summary": "סיכום מכירות (PDF)",
+      "orders": "כל ההזמנות (CSV)",
+      "import": "קובץ ייבוא ל־{program}",
+      "accountant": "דוח לרואה החשבון (CSV)",
+      "daily": "{tax} לפי יום (CSV)",
+      "yours": "· התוכנה שלכם",
+      "footer": "כל הקבצים לפי התאריכים והשוק שנבחרו למעלה.",
+      "wholeMonth": "· {period}, חודש שלם",
+      "wholeMonths": "· {period}, חודשים שלמים",
+      "wholePeriod": "· {period}, כל התקופה",
+      "allMarkets": "· כל השווקים",
+      "upsell": "שליחה ל־Xero או ל־QuickBooks באופן אוטומטי",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "סיכום מכירות",
+      "footer": "נוצר ב־HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "סגירה",
+    "at": "{day} ב־{time}",
+    "each": "בכל בוקר, המכירות של אתמול נשלחות ל־{program}. אין צורך לעשות דבר במקום.",
+    "lastSent": "שליחה אחרונה: {when} ({day}) · הבאה: {next}",
+    "notSent": "עדיין לא נשלח דבר · הבאה: {next}",
+    "whatsSent": "מה נשלח",
+    "drafts": "שמירה כטיוטות ב־{program}",
+    "draftsHelp": "אשרו כל יום ב־{program} לפני שהוא נעשה סופי.",
+    "uses": "רואה החשבון שלכם עובד עם",
+    "usesHelp": "הקובץ שלו יופיע ראשון בהורדה.",
+    "usesOther": "אחר / לא ידוע",
+    "settings": "הגדרות לרואה החשבון",
+    "settingsHelp": "כבר הוגדר בשבילכם. שנו רק אם רואה החשבון מבקש.",
+    "where": "לאן הולכים המכירות והתשלומים",
+    "missing": "החשבון הזה חסר. בחרו חשבון, או הקימו את החשבונות החסרים.",
+    "setUp": "הקמת החשבונות החסרים",
+    "stripe": "משתמשים גם באפליקציה של Stripe עצמה ל־{program}? התאימו את ההעברות מ־Stripe ל“חשבון מעבר Stripe”, ולא למכירות, כדי שהמכירות לא ייספרו פעמיים."
   }
 }

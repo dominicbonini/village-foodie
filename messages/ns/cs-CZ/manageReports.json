@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Období",
-    "event": "📍 Akce",
-    "filterBy": "Filtrovat podle",
     "range": "<from></from><sep>až</sep><until></until>",
-    "selectEvent": "Vyberte akci…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Akce",
-    "viewReport": "Zobrazit statistiky",
     "loading": "Načítání…",
     "orders": "📋 Objednávky",
     "items": "📦 Položky",
     "exportCsv": "⬇ Exportovat CSV"
   },
-  "empty": {
-    "noOrders": "Za toto období nebyly nalezeny žádné objednávky.",
-    "selectEvent": "Výše vyberte akci a zobrazte její statistiky."
-  },
-  "revenue": {
-    "title": "Rozpis tržeb",
-    "deals": "Tržby z menu",
-    "modifiers": "Příplatky za volby",
-    "foodSales": "Prodej jídel",
-    "total": "Celkem",
-    "other": "Ostatní",
-    "tax": "Daň",
-    "tips": "Spropitné",
-    "serviceFees": "Servisní poplatky",
-    "cardFees": "Poplatky za karty"
-  },
-  "dealsCard": {
-    "title": "Menu"
-  },
-  "custom": {
-    "title": "Úpravy",
-    "paidModifiers": "Placené volby",
-    "customerNotes": "Poznámky zákazníků",
-    "note": "„{note}“"
-  },
   "table": {
     "item": "Položka",
-    "modifier": "Volba",
     "qty": "Ks",
     "total": "Celkem",
     "date": "Datum",
@@ -82,37 +49,11 @@
     "customerOnline": "Zákazník online",
     "placedByTruck": "Zadal food truck"
   },
-  "presets": {
-    "label": "Období",
-    "custom": "Vlastní data",
-    "thisMonth": "Tento měsíc",
-    "lastMonth": "Minulý měsíc",
-    "lastQuarter": "Minulé čtvrtletí",
-    "lastTaxYear": "Minulý daňový rok"
-  },
   "accounts": {
-    "title": "Pro účetní",
-    "help": "Prodeje se počítají ke dni akce. Hrubé tržby jsou to, co zaplatili zákazníci. Čisté tržby jsou to, co zbude po odečtení vrácených peněz a daně.",
-    "gross": "Hrubé tržby",
-    "refunds": "Vrácené peníze",
-    "net": "Čisté tržby",
-    "taxEstimated": "odhad podle vaší sazby daně",
-    "taxNone": "Váš food truck nemá nastavenou sazbu daně, takže se tu daň nepočítá.",
-    "byChannel": "Hrubé tržby podle kanálu",
-    "byPayment": "Hrubé tržby podle platby",
     "online": "Online",
     "walkUp": "Na místě",
     "cardOnline": "Kartou online",
-    "payAtTruck": "Zaplatit při vyzvednutí",
-    "cost": "Náklady na prodaná jídla",
-    "profit": "Zisk",
-    "coverage": "{total, plural, one {Náklady zadané u {withCost} z # prodaného jídla} few {Náklady zadané u {withCost} z # prodaných jídel} many {Náklady zadané u {withCost} z # prodaného jídla} other {Náklady zadané u {withCost} z # prodaných jídel}}",
-    "partial": "Jídla bez zadaných nákladů se do nákladů nezapočítávají, takže tento zisk vychází vyšší, než ve skutečnosti je. Doplňte náklady ke každému jídlu v Jídelním lístku.",
-    "noCosts": "Zatím žádné jídlo nemá zadané náklady. Doplňte náklady k jídlům v Jídelním lístku a uvidíte svůj zisk.",
-    "byEvent": "Podle akcí",
-    "event": "Akce",
-    "sales": "Čisté tržby",
-    "eventNoProfit": "Pomlčka znamená, že ne všechna jídla prodaná na akci mají zadané náklady."
+    "payAtTruck": "Zaplatit při vyzvednutí"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "bez sazby"
   },
   "daily": {
-    "title": "Denní součty podle sazeb DPH",
-    "help": "Jeden řádek za každý den a sazbu DPH, pro vaši platformu e-reportingu.",
-    "period": "Období",
-    "custom": "Vlastní data",
-    "from": "Od",
-    "to": "Do",
-    "button": "Denní součty podle sazeb DPH (CSV)",
     "badRange": "Zvolte počáteční datum, které není po koncovém datu.",
     "failed": "Soubor se nepodařilo vytvořit — zkuste to prosím znovu."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} objednávka bez sazby DPH není zahrnuta.} few {{count} objednávky bez sazby DPH nejsou zahrnuty.} other {{count} objednávek bez sazby DPH není zahrnuto.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks neumí importovat faktury, když je nastavená daň z prodeje. Použijte denní souhrn, nebo QuickBooks propojte v Nastavení.",
     "help": {
       "xero": "V Xero přejděte do Sales › Invoices › Import. Dobropisy jsou ve stejném souboru.",
       "quickbooks": "V QuickBooks přejděte do Nový › Importovat data › Faktury. Soubor obsahuje jen denní faktury: vratky a změny zadejte ručně podle denního souhrnu.",
       "sage": "V Sage nejprve vytvořte zákazníka „HatchGrab daily sales“ s referencí HATCHGRAB. Pak soubor importujte v Prodej › Rychlé záznamy."
     },
     "downloaded": "{n, plural, one {Stažen # den} few {Staženy # dny} many {Staženo # dne} other {Staženo # dní}}",
-    "noSales": "V tomto období nejsou žádné prodeje.",
     "err": {
       "noDays": "V tomto období zatím nejsou žádné uzavřené prodejní dny.",
       "tooLong": "Vyberte najednou nejvýše jeden rok.",
@@ -290,40 +219,141 @@
     "accNote": "Trhy, které zavřely dřív nebo dřív zastavily objednávky, se automaticky vynechávají. Vychází jen z objednávek přijatých v HatchGrab."
   },
   "accountingTab": {
-    "settings": "Nastavení ›",
     "notConnected": "Propojte Xero nebo QuickBooks a prodeje se budou odesílat automaticky.",
-    "summariesTitle": "Denní souhrny",
-    "colDay": "Den",
-    "colMarkets": "Trhy",
-    "colTotal": "Celkem",
-    "colStatus": "Stav",
-    "colReference": "Číslo dokladu",
-    "refund": "+ vrácení −{amount}",
-    "details": "Podrobnosti",
-    "download": "⬇ Stáhnout",
     "status": {
-      "sent": "Odesláno",
-      "draft": "Odesláno jako koncept",
       "failed": "Nepodařilo se odeslat — zkoušíme znovu",
       "paused": "Pozastaveno — znovu vyberte účet",
-      "nothing": "Nic k odeslání",
-      "notTrading": "Neprodávalo se",
-      "waiting": "Čeká — uzavřete {event}, aby se den dokončil",
-      "sending": "Brzy se odešle"
+      "waiting": "Čeká — uzavřete {event}, aby se den dokončil"
     }
   },
   "sales": {
-    "followsDates": "Vše níže se řídí těmito daty",
-    "average": "Průměrná objednávka",
-    "whatSold": "Co se prodalo",
-    "allItems": "Všechny položky ›",
-    "money": "Peníze",
-    "dlOrders": "⬇ Objednávky (tabulka)",
-    "dlEvents": "⬇ Akce (tabulka)",
-    "dlDaily": "⬇ Denní souhrn",
-    "downloadHelp": "Soubory pro Xero, QuickBooks a Sage se importují přímo do daného programu. Tabulky otevřete v Excelu nebo Numbers. FreeAgent: předejte účetnímu denní souhrn.",
-    "sentTo": "Odesláno do {program}",
-    "draftsOn": "koncepty zapnuty",
-    "clamped": "Zobrazeno posledních dní z těchto dat: {n}."
+    "whatSold": "Co se prodalo"
+  },
+  "one": {
+    "chips": {
+      "label": "Období",
+      "thisWeek": "Tento týden",
+      "lastWeek": "Minulý týden",
+      "thisMonth": "Tento měsíc",
+      "lastMonth": "Minulý měsíc",
+      "choose": "Vybrat data"
+    },
+    "allMarkets": "Všechny trhy",
+    "marketLabel": "Trh",
+    "noMarket": "Bez trhu",
+    "download": "Stáhnout",
+    "change": {
+      "week": "{pct} oproti předchozímu týdnu",
+      "month": "{pct} oproti předchozímu měsíci",
+      "days": "{pct} oproti {n, plural, one {předchozímu # dni} few {předchozím # dnům} many {předchozím # dne} other {předchozím # dnům}}"
+    },
+    "tile": {
+      "sales": "Prodeje",
+      "profit": "Zisk z položek",
+      "orders": "Objednávky",
+      "average": "Průměrná objednávka"
+    },
+    "profitPct": "{pct} z prodejů",
+    "profitHelp": "Prodeje minus náklady na položky. Bez paliva, poplatků za místa a mezd.",
+    "profitAdd": "Přidejte náklady na položky a uvidíte zisk ›",
+    "profitPartial": "Počítají se jen položky s náklady.",
+    "also": "Dále: {list}",
+    "tips": "{amount} spropitné",
+    "refunded": "{amount} vráceno",
+    "byDay": {
+      "title": "Po dnech",
+      "day": "Den",
+      "market": "Trh",
+      "orders": "Objednávky",
+      "sales": "Prodeje",
+      "profit": "Zisk z položek",
+      "trading": "{n, plural, one {# prodejní den} few {# prodejní dny} many {# prodejního dne} other {# prodejních dnů}}",
+      "closed": "{n, plural, one {# den zavřeno} few {# dny zavřeno} many {# dne zavřeno} other {# dnů zavřeno}}",
+      "tapHint": "klepněte na den pro podrobnosti",
+      "ordersN": "{n, plural, one {# objednávka} few {# objednávky} many {# objednávky} other {# objednávek}}",
+      "marketsN": "{n, plural, one {# trh} few {# trhy} many {# trhu} other {# trhů}}"
+    },
+    "status": {
+      "in": "✓ V {program}",
+      "draft": "Koncept v {program}",
+      "tomorrow": "Odešle se zítra",
+      "attention": "! Vyžaduje pozornost"
+    },
+    "corner": {
+      "connected": "✓ {program} každé ráno",
+      "accounting": "Účetnictví ›",
+      "connectLine": "Odesílejte prodeje do Xero nebo QuickBooks automaticky",
+      "connect": "Propojit ›"
+    },
+    "day": {
+      "markets": "Trhy",
+      "sent": "Odesláno do {program}",
+      "orders": "Objednávky"
+    },
+    "sold": {
+      "all": "{n, plural, one {# položka ›} few {Všechny # položky ›} many {Všech # položky ›} other {Všech # položek ›}}"
+    },
+    "paid": {
+      "title": "Jak zákazníci platili",
+      "online": "Kartou online",
+      "card": "Kartou u food trucku",
+      "cash": "Hotově",
+      "unmarked": "Nezaznamenáno"
+    },
+    "seeAll": "{n, plural, one {Zobrazit # objednávku ›} few {Zobrazit všechny # objednávky ›} many {Zobrazit všech # objednávky ›} other {Zobrazit všech # objednávek ›}}",
+    "back": "‹ Zpět na přehled",
+    "accountingLinkOn": "✓ Účetnictví ›",
+    "none": {
+      "title": "Žádné prodeje od {from} do {to}",
+      "last": "Vaše poslední prodeje byly {date}.",
+      "show": "Zobrazit týden od {date}"
+    },
+    "banner": {
+      "failed": "Prodeje za {day} se nepodařilo odeslat do {program}.",
+      "tryAgain": "Zkusit znovu",
+      "seeWhy": "Zjistit proč",
+      "revoked": "Propojení s {program} je zrušeno. Prodeje se neodesílají.",
+      "reconnect": "Znovu propojit"
+    },
+    "dl": {
+      "forYou": "Pro vás",
+      "forAccountant": "Pro účetní",
+      "summary": "Souhrn prodejů (PDF)",
+      "orders": "Všechny objednávky (CSV)",
+      "import": "Importní soubor pro {program}",
+      "accountant": "Přehled pro účetní (CSV)",
+      "daily": "Denní součty {tax} (CSV)",
+      "yours": "· váš program",
+      "footer": "Všechny soubory používají data a trh vybrané výše.",
+      "wholeMonth": "· {period}, celý měsíc",
+      "wholeMonths": "· {period}, celé měsíce",
+      "wholePeriod": "· {period}, celé období",
+      "allMarkets": "· všechny trhy",
+      "upsell": "Odesílejte do Xero nebo QuickBooks automaticky",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Souhrn prodejů",
+      "footer": "Vytvořeno v HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Zavřít",
+    "at": "{day} v {time}",
+    "each": "Každé ráno se včerejší prodeje odešlou do {program}. U food trucku nemusíte nic dělat.",
+    "lastSent": "Naposledy odesláno: {when} ({day}) · Další: {next}",
+    "notSent": "Zatím nic neodesláno · Další: {next}",
+    "whatsSent": "Co bylo odesláno",
+    "drafts": "Ukládat jako koncepty v {program}",
+    "draftsHelp": "Každý den schvalte v {program}, než bude konečný.",
+    "uses": "Účetní používá",
+    "usesHelp": "Dá soubor pro účetní na první místo v nabídce Stáhnout.",
+    "usesOther": "Jiný / nevím",
+    "settings": "Nastavení pro účetní",
+    "settingsHelp": "Nastaveno za vás. Měňte jen tehdy, když vás o to účetní požádá.",
+    "where": "Kam jdou prodeje a platby",
+    "missing": "Tento účet chybí. Vyberte jeden, nebo založte chybějící účty.",
+    "setUp": "Založit chybějící účty",
+    "stripe": "Používáte také vlastní aplikaci Stripe pro {program}? Výplaty ze Stripe párujte na „Průběžný účet Stripe“, ne na Tržby, aby se prodeje nezapočítaly dvakrát."
   }
 }

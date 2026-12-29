@@ -18,5 +18,7 @@
   "loyalty": "ລາງວັນລູກຄ້າປະຈຳ",
   "devPreview": "ຕົວຢ່າງສຳລັບນັກພັດທະນາ",
   "devAccounting": "ການເຊື່ອມຕໍ່ບັນຊີ",
-  "devXeroConnected": "ສົມມຸດວ່າ Xero ເຊື່ອມຕໍ່ແລ້ວ"
+  "devXeroConnected": "ສົມມຸດວ່າ Xero ເຊື່ອມຕໍ່ແລ້ວ",
+  "devDayFailed": "ສົມມຸດວ່າມີມື້ທີ່ສົ່ງບໍ່ໄດ້",
+  "devXeroRevoked": "ສົມມຸດວ່າ Xero ບໍ່ໄດ້ເຊື່ອມຕໍ່"
 }

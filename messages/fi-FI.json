@@ -1771,7 +1771,9 @@
     "loyalty": "Kanta-asiakkaat",
     "devPreview": "Kehittäjän esikatselu",
     "devAccounting": "Kirjanpitoyhteys",
-    "devXeroConnected": "Näytä Xero yhdistettynä"
+    "devXeroConnected": "Näytä Xero yhdistettynä",
+    "devDayFailed": "Näytä päivän lähetys epäonnistuneena",
+    "devXeroRevoked": "Näytä Xero-yhteys katkaistuna"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Tuote ei saatavilla} not_collected {Tilausta ei noudettu} wrong_or_missing_item {Väärä tai puuttuva tuote} quality_issue {Laatuongelma} duplicate_payment {Kaksinkertainen maksu} customer_cancelled {Asiakas perui} other {Muu}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automaattiset vastaukset",
       "accountDeletion": "Tilin poistaminen",
       "loyalty": "Kanta-asiakkaat",
-      "accounting": "Kirjanpito",
       "reviews": "Arvostelut"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Kirjanpito",
-      "badge": "Pro ja Rajaton",
-      "subtitle": "Joka aamu eilinen myynti lähtee kirjanpito-ohjelmaasi yhtenä päiväkoosteena. Paikan päällä ei tarvitse tehdä mitään.",
-      "locked": "Saatavilla Pro- ja Rajaton-paketeissa",
-      "lockedFiles": "Voit silti ladata Xeron, QuickBooksin ja Sagen tuontitiedostot kohdassa Raportit.",
       "connect": "Yhdistä {program}",
       "connected": "✓ Yhdistetty: {program} · {organisation}",
-      "lastSent": "Viimeksi lähetetty: {when} · myynti {day} · {amount} · {reference}",
-      "notSentYet": "Mitään ei ole vielä lähetetty. Jokainen päättynyt myyntipäivä lähtee seuraavana aamuna.",
       "disconnect": "Katkaise yhteys",
       "disconnectConfirm": "Katkaistaanko yhteys: {program}? Jo lähetetyt päivät jäävät ohjelmaan {program}.",
-      "whereTitle": "MIHIN KUKIN OSA MENEE — valittu puolestasi; kirjanpitäjäsi voi muuttaa niitä",
       "row": {
         "sales": "Ruoan ja juoman myynti",
         "tax": "{tax}-kannat",
         "delivery": "Kotiinkuljetusmaksut",
         "tips": "Juomarahat",
-        "online": "Maksettu verkossa kortilla",
-        "cash": "Maksettu paikan päällä — käteinen",
-        "card": "Maksettu paikan päällä — kortti",
-        "unmarked": "Maksettu paikan päällä — ei merkitty"
+        "online": "Kortti verkossa",
+        "cash": "Käteinen",
+        "card": "Kortti paikan päällä",
+        "unmarked": "Ei kirjattu"
       },
       "taxRatesHelp": "Yhdistä jokainen perimäsi verokanta samaan verokantaan ohjelmassa {program}.",
       "taxNone": "Ei {tax}",
       "taxZero": "{tax} 0 %",
       "taxRate": "{tax} {rate}",
       "choose": "Valitse…",
-      "createForMe": "Luo nämä puolestani",
       "created": "Tilit luotu",
       "createFailed": "Tilien luonti epäonnistui. Yritä uudelleen.",
-      "drafts": "Lähetä luonnoksina — tarkista ne ensin ohjelmassa {program}. Poista käytöstä, kun olet tyytyväinen.",
       "sendNow": "Lähetä nyt",
       "sendNowDone": "{n, plural, one {# asiakirja lähetetty} other {# asiakirjaa lähetetty}}",
       "sendNowNothing": "Ei mitään uutta lähetettävää",
-      "stripeNote": "Käytätkö Stripen omaa Xero- tai QuickBooks-integraatiota? Täsmäytä Stripen tilitykset tiliin ”Stripe-selvittelytili”, ei myyntiin, muuten myynti lasketaan kahteen kertaan. Stripen maksut ovat pieni erotus.",
       "failure": "Päivän {day} lähetys epäonnistui. Yritämme edelleen.",
       "paused": "Valitse tili uudelleen: {part}",
-      "pausedNote": "Lähetys on keskeytetty siihen asti. Mitään ei lähetetä sen sijaan muulle tilille.",
       "revoked": "{program} ei ole enää yhdistettynä. Yhdistä uudelleen, jotta lähetys jatkuu.",
       "stale": "Ohjelmaan {program} ei juuri nyt saatu yhteyttä, joten luettelot voivat olla vanhentuneita.",
       "saved": "Tallennettu",
@@ -4569,7 +4559,6 @@
         "unmarked": "Myynti paikan päällä",
         "tips": "Juomarahat"
       },
-      "seeSent": "Katso, mitä on lähetetty ›",
       "waiting": "{day} odottaa, että {event} päätetään.",
       "needsXeroKeys": "Xero-sovelluksen avaimet puuttuvat",
       "needsIntuitKeys": "Intuit-sovelluksen avaimet puuttuvat"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Aikaväli",
-      "event": "📍 Tapahtuma",
-      "filterBy": "Suodata",
       "range": "<from></from><sep>–</sep><until></until>",
-      "selectEvent": "Valitse tapahtuma…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Tapahtuma",
-      "viewReport": "Näytä raportti",
       "loading": "Ladataan…",
       "orders": "📋 Tilaukset",
       "items": "📦 Tuotteet",
       "exportCsv": "⬇ Vie CSV"
     },
-    "empty": {
-      "noOrders": "Tältä ajalta ei löytynyt tilauksia.",
-      "selectEvent": "Valitse tapahtuma yltä nähdäksesi sen raportin."
-    },
-    "revenue": {
-      "title": "Myynnin erittely",
-      "deals": "Aterioiden myynti",
-      "modifiers": "Lisävalintojen lisähinnat",
-      "foodSales": "Ruokamyynti",
-      "total": "Yhteensä",
-      "other": "Muut",
-      "tax": "ALV",
-      "tips": "Juomarahat",
-      "serviceFees": "Palvelumaksut",
-      "cardFees": "Korttikulut"
-    },
-    "dealsCard": {
-      "title": "Ateriat"
-    },
-    "custom": {
-      "title": "Muokkaukset",
-      "paidModifiers": "Maksulliset lisävalinnat",
-      "customerNotes": "Asiakkaiden lisätiedot",
-      "note": "”{note}”"
-    },
     "table": {
       "item": "Tuote",
-      "modifier": "Lisävalinta",
       "qty": "Määrä",
       "total": "Yhteensä",
       "date": "Päivä",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Asiakas verkossa",
       "placedByTruck": "Ruokarekan kirjaama"
     },
-    "presets": {
-      "label": "Ajanjakso",
-      "custom": "Omat päivämäärät",
-      "thisMonth": "Tämä kuukausi",
-      "lastMonth": "Viime kuukausi",
-      "lastQuarter": "Viime vuosineljännes",
-      "lastTaxYear": "Viime verovuosi"
-    },
     "accounts": {
-      "title": "Kirjanpitäjällesi",
-      "help": "Myynti lasketaan tapahtumapäivälle. Brutto on se, mitä asiakkaat maksoivat. Netto on se, mitä jää jäljelle palautusten ja ALV:n jälkeen.",
-      "gross": "Bruttomyynti",
-      "refunds": "Palautukset",
-      "net": "Nettomyynti",
-      "taxEstimated": "arvioitu ALV-kantasi perusteella",
-      "taxNone": "Ruokarekallesi ei ole asetettu ALV-kantaa, joten ALV:tä ei lasketa tässä.",
-      "byChannel": "Bruttomyynti kanavittain",
-      "byPayment": "Bruttomyynti maksutavoittain",
       "online": "Verkossa",
       "walkUp": "Paikan päällä",
       "cardOnline": "Kortti verkossa",
-      "payAtTruck": "Maksa noudettaessa",
-      "cost": "Myytyjen annosten kustannus",
-      "profit": "Voitto",
-      "coverage": "{total, plural, one {Kustannus asetettu {withCost} annokselle # myydystä annoksesta} other {Kustannus asetettu {withCost} annokselle # myydystä annoksesta}}",
-      "partial": "Annokset ilman kustannusta jäävät pois kustannuksista, joten tämä voitto on todellista suurempi. Lisää kustannus jokaiselle annokselle kohdassa Ruokalista.",
-      "noCosts": "Yhdellekään annokselle ei ole vielä asetettu kustannusta. Lisää annoksillesi kustannukset kohdassa Ruokalista, niin näet voittosi.",
-      "byEvent": "Tapahtumittain",
-      "event": "Tapahtuma",
-      "sales": "Nettomyynti",
-      "eventNoProfit": "Viiva tarkoittaa, että kaikille siellä myydyille annoksille ei ole asetettu kustannusta."
+      "payAtTruck": "Maksa noudettaessa"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ei kantaa"
     },
     "daily": {
-      "title": "Päiväsummat ALV-kannoittain",
-      "help": "Yksi rivi päivää ja ALV-kantaa kohden, e-raportointialustaasi varten.",
-      "period": "Ajanjakso",
-      "custom": "Omat päivämäärät",
-      "from": "Alkupäivä",
-      "to": "Loppupäivä",
-      "button": "Päiväsummat ALV-kannoittain (CSV)",
       "badRange": "Valitse alkupäivä, joka on sama tai aiempi kuin loppupäivä.",
       "failed": "Tiedoston luonti epäonnistui — yritä uudelleen."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} tilaus ilman ALV-kantaa ei ole mukana.} other {{count} tilausta ilman ALV-kantaa ei ole mukana.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks ei voi tuoda laskuja, kun myyntivero on otettu käyttöön. Käytä päiväkoostetta tai yhdistä QuickBooks kohdassa Asetukset.",
       "help": {
         "xero": "Siirry Xerossa kohtaan Sales › Invoices › Import. Hyvityslaskut ovat samassa tiedostossa.",
         "quickbooks": "Siirry QuickBooksissa kohtaan Uusi › Tuo tiedot › Laskut. Tiedostossa on vain päivittäiset laskut: kirjaa palautukset ja muutokset käsin päiväkoosteen perusteella.",
         "sage": "Luo Sagessa ensin asiakas nimeltä ”HatchGrab daily sales”, viitteenä HATCHGRAB. Tuo sitten tiedosto kohdassa Myynti › Pikakirjaukset."
       },
       "downloaded": "{n, plural, one {Ladattu # päivä} other {Ladattu # päivää}}",
-      "noSales": "Ei myyntiä näinä päivinä.",
       "err": {
         "noDays": "Näillä päivämäärillä ei ole vielä päättyneitä myyntipäiviä.",
         "tooLong": "Valitse enintään vuosi kerrallaan.",
@@ -4867,41 +4785,142 @@
       "accNote": "Torit, jotka suljettiin aikaisin tai joilla tilaukset pysäytettiin, jätetään automaattisesti pois. Perustuu vain HatchGrabissa tehtyihin tilauksiin."
     },
     "accountingTab": {
-      "settings": "Asetukset ›",
       "notConnected": "Yhdistä Xero tai QuickBooks, niin myyntisi lähtee automaattisesti.",
-      "summariesTitle": "Päiväkoosteet",
-      "colDay": "Päivä",
-      "colMarkets": "Torit",
-      "colTotal": "Yhteensä",
-      "colStatus": "Tila",
-      "colReference": "Viite",
-      "refund": "+ hyvitys −{amount}",
-      "details": "Tiedot",
-      "download": "⬇ Lataa",
       "status": {
-        "sent": "Lähetetty",
-        "draft": "Lähetetty luonnoksena",
         "failed": "Lähetys epäonnistui — yritetään uudelleen",
         "paused": "Keskeytetty — valitse tili uudelleen",
-        "nothing": "Ei lähetettävää",
-        "notTrading": "Ei myyntipäivä",
-        "waiting": "Odottaa — päätä {event}, niin päivä valmistuu",
-        "sending": "Lähetetään pian"
+        "waiting": "Odottaa — päätä {event}, niin päivä valmistuu"
       }
     },
     "sales": {
-      "followsDates": "Kaikki alla noudattaa näitä päivämääriä",
-      "average": "Keskiostos",
-      "whatSold": "Mitä myytiin",
-      "allItems": "Kaikki tuotteet ›",
-      "money": "Raha",
-      "dlOrders": "⬇ Tilaukset (taulukko)",
-      "dlEvents": "⬇ Tapahtumat (taulukko)",
-      "dlDaily": "⬇ Päiväkooste",
-      "downloadHelp": "Xero-, QuickBooks- ja Sage-tiedostot tuodaan suoraan kyseiseen ohjelmaan. Taulukot aukeavat Excelissä tai Numbersissa. FreeAgent: anna kirjanpitäjällesi päiväkooste.",
-      "sentTo": "Lähetetty: {program}",
-      "draftsOn": "luonnokset päällä",
-      "clamped": "Näytetään näiden päivien viimeiset {n} päivää."
+      "whatSold": "Mitä myytiin"
+    },
+    "one": {
+      "chips": {
+        "label": "Päivät",
+        "thisWeek": "Tämä viikko",
+        "lastWeek": "Viime viikko",
+        "thisMonth": "Tämä kuukausi",
+        "lastMonth": "Viime kuukausi",
+        "choose": "Valitse päivät"
+      },
+      "allMarkets": "Kaikki torit",
+      "marketLabel": "Tori",
+      "noMarket": "Ei toria",
+      "download": "Lataa",
+      "change": {
+        "week": "{pct} edelliseen viikkoon verrattuna",
+        "month": "{pct} edelliseen kuukauteen verrattuna",
+        "days": "{pct} edellisiin {n} päivään verrattuna"
+      },
+      "tile": {
+        "sales": "Myynti",
+        "profit": "Tuotteiden kate",
+        "orders": "Tilaukset",
+        "average": "Keskiostos"
+      },
+      "profitPct": "{pct} myynnistä",
+      "profitHelp": "Myynti miinus tuotekustannukset. Ei polttoainetta, paikkamaksuja eikä palkkoja.",
+      "profitAdd": "Lisää tuotteiden kustannukset nähdäksesi katteen ›",
+      "profitPartial": "Vain tuotteet, joille on kustannus, lasketaan mukaan.",
+      "also": "Lisäksi: {list}",
+      "tips": "{amount} juomarahaa",
+      "refunded": "{amount} hyvitetty",
+      "byDay": {
+        "title": "Päivittäin",
+        "day": "Päivä",
+        "market": "Tori",
+        "orders": "Tilaukset",
+        "sales": "Myynti",
+        "profit": "Tuotteiden kate",
+        "trading": "{n, plural, one {# myyntipäivä} other {# myyntipäivää}}",
+        "closed": "{n, plural, one {# päivä suljettu} other {# päivää suljettu}}",
+        "tapHint": "napauta päivää nähdäksesi tiedot",
+        "ordersN": "{n, plural, one {# tilaus} other {# tilausta}}",
+        "marketsN": "{n, plural, one {# tori} other {# toria}}"
+      },
+      "status": {
+        "in": "✓ Viety: {program}",
+        "draft": "Luonnos: {program}",
+        "tomorrow": "Lähtee huomenna",
+        "attention": "! Vaatii huomiota"
+      },
+      "corner": {
+        "connected": "✓ {program} joka aamu",
+        "accounting": "Kirjanpito ›",
+        "connectLine": "Lähetä myynti automaattisesti Xeroon tai QuickBooksiin",
+        "connect": "Yhdistä ›"
+      },
+      "day": {
+        "markets": "Torit",
+        "sent": "Lähetetty: {program}",
+        "orders": "Tilaukset"
+      },
+      "sold": {
+        "all": "Kaikki {n} tuotetta ›"
+      },
+      "paid": {
+        "title": "Miten asiakkaat maksoivat",
+        "online": "Kortti verkossa",
+        "card": "Kortti paikan päällä",
+        "cash": "Käteinen",
+        "unmarked": "Ei kirjattu"
+      },
+      "seeAll": "Näytä kaikki {n} tilausta ›",
+      "back": "‹ Takaisin raporttiin",
+      "accountingLinkOn": "✓ Kirjanpito ›",
+      "none": {
+        "title": "Ei myyntiä {from}–{to}",
+        "last": "Viimeisin myyntisi oli {date}.",
+        "show": "Näytä viikko alkaen {date}"
+      },
+      "banner": {
+        "failed": "{day}: lähetys ohjelmaan {program} epäonnistui.",
+        "tryAgain": "Yritä uudelleen",
+        "seeWhy": "Katso syy",
+        "revoked": "{program}-yhteys on katkaistu. Myyntiä ei lähetetä.",
+        "reconnect": "Yhdistä uudelleen"
+      },
+      "dl": {
+        "forYou": "Sinulle",
+        "forAccountant": "Kirjanpitäjällesi",
+        "summary": "Myyntiyhteenveto (PDF)",
+        "orders": "Kaikki tilaukset (CSV)",
+        "import": "{program}-tuontitiedosto",
+        "accountant": "Kirjanpitäjän raportti (CSV)",
+        "daily": "Päivittäiset {tax}-summat (CSV)",
+        "yours": "· sinun ohjelmasi",
+        "footer": "Kaikki tiedostot käyttävät yllä valittuja päiviä ja toria.",
+        "wholeMonth": "· {period}, koko kuukausi",
+        "wholeMonths": "· {period}, kokonaiset kuukaudet",
+        "wholePeriod": "· {period}, koko jakso",
+        "allMarkets": "· kaikki torit",
+        "upsell": "Lähetä automaattisesti Xeroon tai QuickBooksiin",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Myyntiyhteenveto",
+        "footer": "Tehty HatchGrabilla · {date}"
+      }
+    },
+    "panel": {
+      "close": "Sulje",
+      "at": "{day} klo {time}",
+      "each": "Joka aamu eilisen myynti lähtee ohjelmaan {program}. Paikan päällä ei tarvitse tehdä mitään.",
+      "lastSent": "Viimeksi lähetetty: {when} ({day}) · Seuraava: {next}",
+      "notSent": "Mitään ei ole vielä lähetetty · Seuraava: {next}",
+      "whatsSent": "Mitä on lähetetty",
+      "drafts": "Tallenna luonnoksina ohjelmaan {program}",
+      "draftsHelp": "Hyväksy jokainen päivä ohjelmassa {program} ennen kuin se on lopullinen.",
+      "uses": "Kirjanpitäjäsi käyttää",
+      "usesHelp": "Nostaa hänen tiedostonsa ensimmäiseksi Lataa-valikossa.",
+      "usesOther": "Muu / en tiedä",
+      "settings": "Kirjanpitäjän asetukset",
+      "settingsHelp": "Valmiiksi asetettu puolestasi. Muuta vain, jos kirjanpitäjäsi pyytää.",
+      "where": "Minne myynti ja maksut kirjataan",
+      "missing": "Tämä tili puuttuu. Valitse tili tai luo puuttuvat tilit.",
+      "setUp": "Luo puuttuvat tilit",
+      "stripe": "Käytätkö myös Stripen omaa {program}-sovellusta? Täsmäytä Stripen tilitykset tiliin ”Stripe-selvittelytili”, ei myyntiin, jotta myyntiä ei lasketa kahteen kertaan."
     }
   },
   "socialPosts": {

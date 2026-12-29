@@ -24,11 +24,8 @@ import { EventAddressFields, RegionInput, placeSubline, postalCodeForSave, useAd
 import { TruckTimeContext, useTruckTime } from '@/components/TruckTimeContext'
 import { moneyFormatOf, planMoneyFormatOf, currencyLineOf, offersOnlineCardPayments, type CountrySettings } from '@/lib/country-settings-types'
 import { maskPriceFor } from '@/lib/pricing'
-import { formatMajor, formatWholeAmount, formatAmount, currencySymbol, minorDigits, formatMinor, type MoneyFormat } from '@/lib/money-format'
+import { formatMajor, formatWholeAmount, formatAmount, currencySymbol, minorDigits, type MoneyFormat } from '@/lib/money-format'
 // costs-accounts-1: Reports' date presets (the tax year is the country's data), the accounts' totals and the accountant's two CSVs.
-import { datePresets, presetOf, PRESET_KEYS, type PresetKey, type TaxYearStart } from '@/lib/accounts/tax-year'
-import { summarise, taxBasisOf, type AccountRow, type Channel, type PaymentMethod, type TaxBasis } from '@/lib/accounts/ledger'
-import { ordersCsv, eventsCsv, type CsvWords } from '@/lib/accounts/csv'
 import { purchaseCtaAllowed } from '@/lib/commerce-policy'
 // billing-2: Manage › Billing when billing is on (or for a billing_test truck), and its one notice — invisible to every other truck.
 import { BillingScreen, useBillingScreen, useBillingNotice, BillingNoticeStrip } from '@/components/manage/BillingScreen'
@@ -47,17 +44,13 @@ import { STOPPED_AFTER_MS } from '@/lib/custom-domain/cadence'
 // definition, in the file that draws the poster.
 import { QR_POSTER, posterLogoRect } from '@/lib/generateQRCode'
 import { ChargesCard } from '@/components/manage/ChargesCard'
-import { formatRateMilli } from '@/lib/order-charge-lines'   // france-vat-1: the per-rate CSV headers
 import { BusinessDetailsCard } from '@/components/manage/BusinessDetailsCard'   // france-records-1
 import { DeliverySettingsCard } from '@/components/manage/DeliverySettingsCard'   // delivery-1
 import { GoogleReviewsCard } from '@/components/manage/GoogleReviewsCard'   // reviews-1
 import { LoyaltySettings } from '@/components/manage/LoyaltySettings'   // loyalty-2
-import { AccountingSettings } from '@/components/manage/AccountingSettings'   // accounting-1
 import { ReportsForecasts } from '@/components/manage/reports/ReportsForecasts'   // reports-layout-1: Reports › Forecasts
-import { ReportsSent } from '@/components/manage/reports/ReportsSent'   // reports-sales-1: Reports › Sales' "Sent to {program}" (was Reports › Accounting)
-import { AccountingDownloads } from '@/components/manage/AccountingDownloads'   // reports-sales-1: Reports › Sales' one "For your accountant" card
+import { ReportsSales, type SalesTruck } from '@/components/manage/reports/ReportsSales'   // reports-one-1: Reports › Sales as one report (+ the Accounting panel)
 import '@/lib/i18n/catalog/delivery'
-import { DailyTotalsCsv } from '@/components/manage/DailyTotalsCsv'   // france-records-1
 import { TakingPaymentPanel } from '@/components/manage/TakingPaymentPanel'
 import { PaymentsTab } from '@/components/manage/PaymentsTab'
 import PaperworkTab from '@/components/manage/PaperworkTab'
@@ -170,7 +163,7 @@ import { WALKTHROUGH_STOPS, readWalkthroughState, writeWalkthroughState, type Wa
 // repeat-events (22 December 2026): regular pitches — the Repeat part of Add event, the pill, the date question and notice, the list's tags.
 import { RepeatSection, RegularPitchesPanel, PitchTag, WebsiteTimeLine, PitchScopeQuestion, PitchNotice, usePitches, blankRepeat, repeatPayload, SHOW_WEEKS_DAYS, type RepeatState, type PitchNoticeData } from '@/components/manage/RegularPitches'
 import { pitchLabel, type LabelT } from '@/lib/regular-pitches/label'
-import { VanFilter, matchesVanFilter, vanFilterLabel, vanFilterFilenameSuffix, VAN_FILTER_ALL, type VanFilterValue } from '@/components/manage/VanFilter'
+import { VanFilter, matchesVanFilter, VAN_FILTER_ALL, type VanFilterValue } from '@/components/manage/VanFilter'
 import { isNativeApp } from '@/lib/native/device'
 // Both store badges, from one component — the order and the colour are vendor rules. See the card below.
 import { StoreBadges } from '@/components/StoreBadges'   // native-only hide: Auto-replies (see SettingsTab)
@@ -474,8 +467,7 @@ const SETTINGS_SECTIONS: { id: string; label: string }[] = [
   // reports-sales-1 (27 December 2026): Reviews — the Google reviews card, moved out of Order settings unchanged. After Loyalty, before
   // Accounting. Every plan, always drawn (the card itself decides what it shows).
   { id: 'reviews', label: 'Reviews' },
-  // accounting-1: drawn only while a Xero / QuickBooks app is set up (env vars) — the section asks the server. After Reviews.
-  { id: 'accounting', label: 'Accounting' },
+  // reports-one-1 (29 December 2026): Accounting moved to Reports › Sales' Accounting panel — old links open it there.
   { id: 'truck-settings', label: 'Truck settings' },
   { id: 'schedule', label: 'Schedule' },
   { id: 'qr-code', label: 'QR code' },
@@ -665,7 +657,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
   const [socialOpenEvent, setSocialOpenEvent] = useState<string | null>(null)
   const [menuSection, setMenuSection] = useState<MenuSection>('items')
   const [reportsSection, setReportsSection] = useState<ReportsSection>('sales')   // reports-layout-1
-  const [sentFocus, setSentFocus] = useState(0)   // reports-sales-1: bumped to open Reports › Sales at its "Sent to …" section
+  const [accountingPanel, setAccountingPanel] = useState(0)   // reports-one-1: bumped to open Reports › Sales with the Accounting panel open
   const [allergenWizardOpen, setAllergenWizardOpen] = useState(false)   // Slice-3 allergen wizard overlay (lives in MenuTab)
   const [pendingVerifyEvents, setPendingVerifyEvents] = useState<any[] | null>(null)
   // ── T1: ONE TRIGGER, TWO CALLERS, AND A COMPLETION CALLBACK ONLY THE WIZARD SUPPLIES ─────────────
@@ -1036,10 +1028,19 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
     } else if (isReportsSection(sectionParam)) {
       setReportsSection(sectionParam)   // reports-layout-1
       if (!tabParam) setActiveTab('reports')
-    } else if (sectionParam === 'accounting') {
-      // reports-sales-1: the old Accounting pill's link — Sales, at its "Sent to …" section
-      setReportsSection('sales'); setSentFocus(n => n + 1)
-      if (!tabParam) setActiveTab('reports')
+    }
+    /* reports-one-1 (29 December 2026): Manage › Settings › Accounting is gone. Every old way in — the old Accounting pill
+     * (`?section=accounting`), a Settings › Accounting link (`?tab=settings#accounting`) and the program's sign-in coming back
+     * (`?tab=reports&panel=accounting`) — opens Reports › Sales with the Accounting panel open. */
+    const toPanel = sectionParam === 'accounting' || qs.get('panel') === 'accounting' || (tabParam === 'settings' && window.location.hash === '#accounting')
+    if (toPanel) {
+      setActiveTab('reports'); setReportsSection('sales'); setAccountingPanel(n => n + 1)
+      try {
+        const u = new URL(window.location.href)
+        u.searchParams.delete('panel'); if (u.searchParams.get('tab') === 'settings') u.searchParams.set('tab', 'reports')
+        if (u.hash === '#accounting') u.hash = ''
+        window.history.replaceState(window.history.state, '', u.toString())
+      } catch { /* no URL */ }
     }
     /* 🔴 RECORDED AFTER ALL FOUR BRANCHES, so it is true whenever the URL named a tab OR a section
      * that implies one — which is exactly the set of cases where the trial default must stand aside.
@@ -1047,7 +1048,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
      * nothing for the default to override. */
     urlAskedForTab.current =
       !!(tabParam && (allTabIds.includes(tabParam as Tab) || LEGACY_TAB_TO_MENU_SECTION[tabParam]))
-      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam) || sectionParam === 'accounting'
+      || isScheduleSection(sectionParam) || isSocialSection(sectionParam) || isMenuSection(sectionParam) || isReportsSection(sectionParam) || toPanel
   }, [])
 
   /* ── 🔴 THE SECTION, WRITTEN BACK INTO THE URL ───────────────────────────────────────────────────
@@ -1652,12 +1653,8 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
         {activeTab === 'menu' && menuSection === 'capacity' && <KitchenCapacitySection categories={categories} api={api} showToast={showToast} onFirstVanCategoryChange={(id, next) => setCategories(prev => prev.map(c => c.id === id ? { ...c, prep_secs: next.prep_secs ?? 0, batch_size: next.batch_size ?? 0, counts_toward_capacity: next.counts_toward_capacity } : c))} />}
         {/* reports-sales-1: two pills — Sales (Sales & profit and Accounting merged) and Forecasts. */}
         {activeTab === 'reports' && (
-          <ReportsArea truck={truck} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast} sentFocus={sentFocus}
-            onOpenSettings={() => {
-              // Settings › Accounting: the tab reads `#accounting` when it mounts and jumps there.
-              try { const u = new URL(window.location.href); u.hash = 'accounting'; window.history.replaceState(window.history.state, '', u.toString()) } catch { /* no URL */ }
-              setActiveTab('settings')
-            }} />
+          <ReportsArea truck={truck} token={token} api={api} notices={notices} section={reportsSection} onSection={setReportsSection} showToast={showToast} panelSignal={accountingPanel}
+            onOpenMenu={() => setActiveTab('menu')} onOpenBilling={() => setActiveTab('billing')} />
         )}
         <ScheduleTab isActive={activeTab === 'schedule'} section={scheduleSection} onSectionChange={setScheduleSection} truck={truck} token={token} bundles={bundles} categories={categories} api={api} showToast={showToast} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab}
           /* 🔴 ONE HANDOFF INTO THE SOCIAL TAB. `eventId` is optional: "Make post" passes one so the
@@ -1699,11 +1696,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             setCurrentUserPhone(phone)
           }}
         />}
-        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} onOpenReportsAccounting={() => {
-            // reports-layout-1: drop the #accounting that "Settings ›" left, so a later visit to Settings opens at the top again
-            try { const u = new URL(window.location.href); if (u.hash) { u.hash = ''; window.history.replaceState(window.history.state, '', u.toString()) } } catch { /* no URL */ }
-            setReportsSection('sales'); setSentFocus(n => n + 1); setActiveTab('reports')   // reports-sales-1: Reports › Sales, at "Sent to …"
-          }} />}
+        {activeTab === 'settings'  && <SettingsTab  userRole={userRole} isAdmin={isAdmin} truck={truck} whatsappConnection={whatsappConnection} whatsappUsage={whatsappUsage} onConnectionUpdate={setWhatsappConnection} token={token} api={api} showToast={showToast} onVerifySuccess={handleVerifiedEvents} onSwitchTab={setActiveTab} categories={categories} items={items} subcategories={subcategories} onTruckUpdate={partial => setTruck(prev => prev ? { ...prev, ...partial } : prev)} onItemsPatch={(ids, patch) => setItems(prev => prev.map(i => ids.includes(i.id) ? { ...i, ...patch } : i))} onCategoriesPatch={(ids, patch) => setCategories(prev => prev.map(c => ids.includes(c.id) ? { ...c, ...patch } : c))} onOpenWalkthrough={openWalkthrough} notices={notices} appsAvailable={appsAvailable} />}
         {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast} ownerEmail={ownerEmail}
           /* Phase 3 screens: after the online payments section and before "Walk-up payments" — the new
            * "Tax, tips and fees" card (only where tax is added at checkout), then "Taking payment", moved
@@ -11708,7 +11701,7 @@ function useSettingsJumpBar(active: boolean) {
 /** store-badges-1: no app in the truck's country's stores — the default until /api/manage says otherwise. */
 const NO_APPS = { ios: false, android: false } as const
 
-function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices, onOpenReportsAccounting }: {
+function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, whatsappUsage, onConnectionUpdate, token, api, showToast, onVerifySuccess, onSwitchTab, categories, items, subcategories, onTruckUpdate, onItemsPatch, onCategoriesPatch, appsAvailable = NO_APPS, onOpenWalkthrough, notices }: {
   /** store-badges-1: the truck's country's app flags — the app-download card shows only where at least one app is available.
    *  Absent → none (no card). */
   appsAvailable?: { ios: boolean; android: boolean }
@@ -11747,7 +11740,6 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   /** K4: the re-open entry point. Opens the page-level walkthrough; stores nothing itself. */
   onOpenWalkthrough: () => void
   /** reports-layout-1: Settings › Accounting's "See what's been sent ›" — opens Reports › Accounting. */
-  onOpenReportsAccounting?: () => void
   /** Opens Schedule › Events with the Schedule settings modal already up — one press. */
 }) {
   // Stage A2: override → the truck's EFFECTIVE plan's switch → allowed (lib/useFeatures.ts, the plan catalogue).
@@ -12605,15 +12597,13 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
   const SETTINGS_SECTION_KEYS = {
     'truck-details': 'truckDetails', contact: 'contact', 'order-settings': 'orderSettings', 'truck-settings': 'truckSettings',
     schedule: 'schedule', 'qr-code': 'qrCode', 'auto-replies': 'autoReplies', 'account-deletion': 'accountDeletion',
-    loyalty: 'loyalty', reviews: 'reviews', accounting: 'accounting',
+    loyalty: 'loyalty', reviews: 'reviews',
   } as const
   const { barRef, sectionEls, pinnedTop, activeId, jumpTo, lastSectionMinHeight } = jump
   // delivery-1: Settings › Delivery only where the truck's country offers it (country_settings.delivery_available).
   const deliveryShown = deliveryCountry.deliveryAvailable === true
   // loyalty-2: Settings › Loyalty only while loyalty is on platform-wide (the card asks get_loyalty_settings once and says).
   const [loyaltyShown, setLoyaltyShown] = useState(false)
-  // accounting-1: Settings › Accounting only while a Xero / QuickBooks app is set up (the card asks get_accounting_settings once and says).
-  const [accountingShown, setAccountingShown] = useState(false)
 
   return (
     <div className="space-y-6">
@@ -12645,7 +12635,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
           page, which is this screen's own behaviour and not something the shared bar knows about.
           The shared bar's own scroll-into-view runs once, when the node mounts. */}
       <SubTabBar label={t('sections.barLabel')} barRef={barRef}>
-          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown) && (sec.id !== 'accounting' || accountingShown)).map(sec => (
+          {SETTINGS_SECTIONS.filter(sec => (sec.id !== 'delivery' || deliveryShown) && (sec.id !== 'loyalty' || loyaltyShown)).map(sec => (
             <button
               key={sec.id}
               role="tab"
@@ -13351,18 +13341,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
         <h2 className="text-lg font-black text-slate-900">{t('sections.reviews')}</h2>
         <GoogleReviewsCard truckName={truck.name ?? ''} api={api} showToast={showToast} />
       </section>
-      {/* ══ SECTION: Accounting — Xero / QuickBooks (accounting-1, 25 December 2026) — mounted always so it can ask; shown only when set up ══ */}
-      <section
-        id="accounting"
-        ref={el => { if (el && accountingShown) sectionEls.current.set('accounting', el); else sectionEls.current.delete('accounting') }}
-        style={{ scrollMarginTop: pinnedTop }}
-        className={`scroll-mt-0 space-y-6 ${accountingShown ? '' : 'hidden'}`}
-        data-settings-accounting=""
-      >
-        <h2 className="text-lg font-black text-slate-900">{t('sections.accounting')}</h2>
-        <AccountingSettings api={api} showToast={showToast} onAvailable={a => { setAccountingShown(a); if (a) jump.retryHash() }}
-          connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`} onSeeSent={onOpenReportsAccounting} />
-      </section>
+      {/* reports-one-1: the Accounting section moved to Reports › Sales' Accounting panel (components/manage/reports/AccountingPanel.tsx). */}
       {/* ══ SECTION: Truck settings ══ */}
       <section
         id="truck-settings"
@@ -15345,30 +15324,7 @@ function BillingTab({ truck, token }: { truck: Truck | null; token: string }) {
   )
 }
 
-// ── ReportsTab ──────────────────────────────────────────────────
-interface ReportData {
-  totalOrders?: number
-  totalRevenue?: number
-  /** Phase 3 screens: food, tax, tips and fees separately — present only when the truck's country adds tax at
-   *  checkout or the range has a tip or fee (see get_report). Never for a UK truck. */
-  charges?: { taxAtCheckout: boolean; taxLabel: string; foodMinor: number; discount: number; taxMinor: number; tipsMinor: number; serviceFeesMinor: number; cardSurchargesMinor: number }
-  avgOrder?: number
-  topItems?: Array<{ name: string; qty: number; revenue: number }>
-  dealsRedeemed?: number
-  dealSavings?: number
-  upsellRevenue?: number
-  whatsappStats?: { total: number; handled: number; misses: number } | null
-  orders?: Array<any>
-  /** Keyed by EVENT ID (V9.6, was event_date). Carries van_id so the van filter can select events. */
-  eventsMap?: Record<string, { venue_name: string | null; town: string | null; van_id: string | null }>
-  /** Date-keyed fallback, first-wins — labels orders whose event_id is NULL exactly as before. */
-  eventsByDate?: Record<string, { venue_name: string | null; town: string | null }>
-  itemCategories?: Record<string, string>
-  categoryOrder?: string[]
-  /** costs-accounts-1: one row per order (lib/accounts/ledger.ts accountRows), minor units — absent for staff, or if it failed. */
-  accounts?: { rows: AccountRow[]; currency: string; taxLabel: string; taxInclusive: boolean }
-}
-interface RecentEvent { id: string; venue_name: string | null; event_date: string; status: string }
+// ── ReportsTab ── reports-one-1: Reports › Sales is components/manage/reports/ReportsSales.tsx; what stays here is its orders list (ReportsOrdersView)
 
 // 🔴 EVERY REPORT FIGURE IN ITS OWN CURRENCY (Phase 2A): an order's in orders.currency, totals across
 // orders in the truck's — both laid out in the truck's locale (the manage page's country settings). On screen with
@@ -15436,290 +15392,29 @@ function explodeOrderItems(
   return rows
 }
 
-/* 🔴 THE REVENUE BREAKDOWN'S CATCH-ALL LINE (Language Phase 0, 14 October 2026). It is a KEY in the per-category
- * sums — and it deliberately MERGES with a truck's own category called "Other" and sorts among the categories by
- * that name, exactly as before. Language Phase 1d Part 2: the KEY stays this constant (so the merge and the sort
- * never move with the language) and only the line's LABEL is a message, `manageReports.revenue.other` — "Other"
- * in en-GB and en-US. A line keyed by it shows that label; every other line shows the truck's own category name. */
-const OTHER_REVENUE_BUCKET = 'Other'
 
-/* reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): REPORTS › SALES — Sales & profit and Accounting in one page. ONE filter at the
- * top (Date range with its presets, or Event; "Everything below follows these dates") drives every section, in this order:
- *   Totals (Sales · Orders · Profit · Average order) → What sold (top items, "All items ›", the revenue by category; Deals and Customisations
- *   after it, as before) → Money (the accountant totals) → For your accountant (every download: AccountingDownloads) → Sent to {program}
- *   (ReportsSent; connected only) → Orders (the breakdown, with its Orders / Items switch and Export CSV).
- * The dates are the ones APPLIED (View report, a preset, or an event picked); with the Event filter the accounting files and the sent list use
- * that event's trading day. */
-function ReportsTab({ truck, api, showToast, onOpenSettings, sentFocus = 0 }: { truck: Truck | null; api: (a: string, e?: any) => Promise<any>
-  showToast?: ShowToast; onOpenSettings?: () => void; sentFocus?: number }) {
-  // Stage A2: override → the truck's EFFECTIVE plan's switch → allowed (lib/useFeatures.ts, the plan catalogue).
-  const features = useFeatures(truck)
-  const hasAdvanced = truck ? features.can('advanced_reporting') : false
-  // 🔴 THE TRUCK'S CLOCK AND STYLE (Phase 2B). Its zone is the one rule's (trucks.timezone, else its
-  // country's default) — this read `trucks.timezone ?? 'Europe/London'` before.
+/* ══ reports-one-1 (29 December 2026, docs/reports-one-1-report.md): Reports › Sales is components/manage/reports/ReportsSales.tsx now. What stays
+ * here is the EXISTING ORDERS LIST, unchanged (the Orders / Items switch, Export CSV, the tap-to-expand rows), opened by the report's
+ * "See all … orders ›" for the report's dates and market. ══ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- get_report's rows are the page's loose order rows, as before
+function ReportsOrdersView({ orders, reportData, from, to, onBack }: { orders: any[]; reportData: any; from: string; to: string; onBack: () => void }) {
   const ts = useTruckTime()
-  // The default range counts the TRUCK's days. It was the device's date written out as a UTC date, which
-  // from 00:00 to 01:00 BST started the range a day early.
-  const isoDate = (offset: number) => addDaysYmd(getLocalDateInTz(ts.timeZone), offset)
-  // Reports are past/present only — cap the date pickers at TRUCK-LOCAL today (not device-local, so a
-  // near-midnight viewer in another tz can't pick the truck's "tomorrow"). max= blocks the picker UI; the
-  // onChange clamp blocks keyboard-typed dates too.
-  const todayLocal = getLocalDateInTz(ts.timeZone)
-  const clampPast = (v: string) => (v && v > todayLocal ? todayLocal : v)
-  const [filterMode, setFilterMode] = useState<'date' | 'event'>(hasAdvanced ? 'date' : 'event')
-  const [itemView, setItemView] = useState<'orders' | 'items'>('orders')
-  // Language Phase 1d Part 2: every word on this tab and in its two CSVs, in the truck's locale.
   const t = useT('manageReports')
-  // The truck's money format (the manage page's country settings) and each order's own.
   const reportCountry = useCountrySettings()
   const truckFmt = moneyFormatOf(reportCountry)
-  const money = (n: number) => fmtMoney(n, truckFmt)
   const orderMoney = (o: { currency?: string | null } | null | undefined, n: number) => fmtMoney(n, orderFormat(o, truckFmt))
-  // Mobile order-history: which order rows are tap-expanded (desktop shows the full table, no expand).
+  const [itemView, setItemView] = useState<'orders' | 'items'>('orders')
   const [expandedOrders, setExpandedOrders] = useState<Set<string | number>>(new Set())
   const toggleOrderExpand = (id: string | number) => setExpandedOrders(prev => {
     const next = new Set(prev)
     next.has(id) ? next.delete(id) : next.add(id)
     return next
   })
-  const [dateFrom, setDateFrom] = useState(() => isoDate(-7))
-  const [dateTo, setDateTo]     = useState(() => isoDate(-1))
-  const [reportEventId, setReportEventId] = useState('')
-  const [reportData, setReportData] = useState<ReportData | null | undefined>(undefined)
-  const [reportLoaded, setReportLoaded] = useState(false)
-  const [recentEvents, setRecentEvents] = useState<RecentEvent[]>([])
-  const [loading, setLoading] = useState(false)
-  // Same shape as ScheduleTab: vans for the filter, and TRANSIENT filter state — per-surface, reset on
-  // remount, never written to the DB, localStorage or the URL. A filter is a view, not a setting.
-  const [vans, setVans] = useState<{ id: string; name: string }[]>([])
-  const [vanFilter, setVanFilter] = useState<VanFilterValue>(VAN_FILTER_ALL)
-
-  // costs-accounts-1: where the country's tax year starts (data; null = 1 January), for the "Last tax year" preset.
-  const [taxYearStart, setTaxYearStart] = useState<TaxYearStart | null>(null)
-
-  useEffect(() => {
-    api('get_vans').then(r => setVans((r.vans || []).map((v: any) => ({ id: v.id, name: v.name })))).catch(() => {})
-    api('get_recent_events').then(r => setRecentEvents(r.events || [])).catch(() => {})
-    api('get_accounts_settings').then(r => setTaxYearStart(r?.taxYearStart ?? null)).catch(() => {})
-    if (hasAdvanced) loadReport()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-
-
-  // reports-sales-1: the dates every section follows — set when a report is loaded (event: that event's trading day).
-  const [applied, setApplied] = useState<{ from: string; to: string } | null>(null)
-  const [showAllItems, setShowAllItems] = useState(false)
-  const loadReport = async (from = dateFrom, to = dateTo, eventId = reportEventId, mode = filterMode) => {
-    if (mode === 'date') setApplied(from && to && from <= to ? { from, to } : null)
-    else { const ev = recentEvents.find(e => e.id === eventId); setApplied(ev?.event_date ? { from: ev.event_date, to: ev.event_date } : null) }
-    setShowAllItems(false)
-    setLoading(true)
-    try {
-      const r = await api('get_report', {
-        dateFrom: mode === 'date' ? from : undefined,
-        dateTo:   mode === 'date' ? to   : undefined,
-        eventId:  mode === 'event' && eventId ? eventId : undefined,
-      })
-      setReportData(r.report ?? null)
-    } catch { setReportData(null) }
-    finally { setLoading(false); setReportLoaded(true) }
-  }
-
-  /* costs-accounts-1: THE PERIOD PRESETS, beside the existing range pickers. Picking one fills both dates and loads the report;
-   * editing a date by hand makes it "Custom dates" (the picker shows whichever preset the two dates are, else custom). */
-  const presets = datePresets(todayLocal, taxYearStart)
-  const presetNow: PresetKey | 'custom' = presetOf({ from: dateFrom, to: dateTo }, todayLocal, taxYearStart) ?? 'custom'
-  const choosePreset = (k: string) => {
-    if (!(PRESET_KEYS as readonly string[]).includes(k)) return
-    const r = presets[k as PresetKey]
-    setDateFrom(r.from); setDateTo(r.to)
-    loadReport(r.from, r.to, undefined, 'date')
-  }
-  const presetSelect = (cls: string) => (
-    <select aria-label={t('presets.label')} value={presetNow} onChange={e => choosePreset(e.target.value)} data-report-preset
-      className={`border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white ${cls}`}>
-      <option value="custom">{t('presets.custom')}</option>
-      {PRESET_KEYS.map(k => <option key={k} value={k}>{t(`presets.${k}`)}</option>)}
-    </select>
-  )
-
-  // ── Client-side derived breakdowns ─────────────────────────────
-  const eventsMap: Record<string, { venue_name: string | null; town: string | null; van_id: string | null }> = reportData?.eventsMap ?? {}
+  const eventsMap: Record<string, { venue_name: string | null; town: string | null }> = reportData?.eventsMap ?? {}
   const eventsByDate: Record<string, { venue_name: string | null; town: string | null }> = reportData?.eventsByDate ?? {}
-  // ONE venue resolver for all three label sites. Event ID first (correct on multi-event dates), falling
-  // back to the date map so an order with a NULL event_id labels exactly as it did before V9.6.
   const resolveEvent = (o: any) => eventsMap[o?.event_id] ?? eventsByDate[o?.event_date] ?? null
-
-  // ── 🔴 THE VAN FILTER SELECTS EVENTS, NOT ORDERS (V9.6) ──────────────────────────────────────────
-  // An order is in scope IFF ITS EVENT IS. Every order of a selected event is included WHOLE — nothing is
-  // apportioned, nothing is split.
-  // 🔴 orders.van_id IS NOT USED HERE AND MUST NOT BE. It is a KDS ROUTING field with no accounting
-  // meaning: NULL on ~78% of live orders, because the walk-up path never stamps it while the customer
-  // path does. Filtering money by it would drop three quarters of the revenue out of every van's total.
-  // (That NULL rate is a real data-quality issue — for a different pass. It is not the report's business.)
-  //
-  // ⚠️ AN ORDER WITH NO event_id IS IN NO VAN'S REPORT — NOT EVEN "Unassigned". "Unassigned" means an
-  // EVENT that has no van; an order with no EVENT is a different thing, and folding the two together
-  // would invent a bucket that misrepresents both. Such orders appear under "All vans" ONLY, which is
-  // the default, so they are never hidden from an unfiltered report — but they ARE unreachable while a
-  // van filter is active. That is stated, not silent.
-  const orderInScope = (o: any) => {
-    if (vanFilter === VAN_FILTER_ALL) return true
-    const ev = eventsMap[o?.event_id]
-    if (!ev) return false
-    return matchesVanFilter(ev.van_id, vanFilter)
-  }
-  const allOrders: any[] = reportData?.orders ?? []
-  // Filtered ONCE, here. Every breakdown below (revenue, top items, deals, item view, both CSVs, the
-  // order history table) derives from `orders`, so they all narrow together and none can disagree.
-  const orders: any[] = allOrders.filter(orderInScope)
-  const hasUnassignedEvents = Object.values(eventsMap).some(e => !e.van_id)
-
-  /* ── costs-accounts-1: THE ACCOUNTS, OVER THE SAME ORDERS AS THE SCREEN ─────────────────────────────────────────────────────
-   * The server sends one row per order (lib/accounts/ledger.ts has every rule); the van filter keeps the rows whose EVENT it
-   * keeps — `orderInScope`, the one rule above — and summarise() adds them up. The two CSVs are built from these same rows. */
-  const accounts = reportData?.accounts ?? null
-  const accountRowsInScope = useMemo(() => (accounts?.rows ?? []).filter(r => orderInScope({ event_id: r.eventId })),
-    [accounts, vanFilter, eventsMap]) // eslint-disable-line react-hooks/exhaustive-deps
-  const accountSummary = useMemo(() => summarise(accountRowsInScope), [accountRowsInScope])
-  const accFmt: MoneyFormat = { currency: accounts?.currency ?? truckFmt.currency, locale: truckFmt.locale }
-  const accMoney = (minor: number) => formatMinor(minor, accFmt)
-  /** A deduction (refunds, tax, cost): "−£12.00" — the figure with a minus before the symbol; nothing to take off reads "£0.00". */
-  const accLess = (minor: number) => (minor > 0 ? `\u2212${accMoney(minor)}` : accMoney(0))
-  const eventLabelOf = (eventId: string | null, eventDate: string | null) => {
-    const ev = (eventId ? eventsMap[eventId] : null) ?? (eventDate ? eventsByDate[eventDate] : null)
-    return ev ? ([ev.venue_name, ev.town].filter(Boolean).join(', ') || t('csv.unknownEvent')) : t('csv.unknownEvent')
-  }
-  const paymentWord = (p: PaymentMethod) => t(p === 'card_online' ? 'accounts.cardOnline' : p === 'pay_at_truck' ? 'accounts.payAtTruck' : 'accounts.walkUp')
-  const csvWords: CsvWords = {
-    header: k => t(`accountsCsv.header.${k}`),
-    channel: (c: Channel) => t(c === 'online' ? 'accounts.online' : 'accounts.walkUp'),
-    payment: paymentWord,
-    taxBasis: (b: TaxBasis) => t(`accountsCsv.taxBasis.${b}`),
-    event: eventLabelOf,
-    // france-vat-1: the per-rate columns' headers ("Net 10%", "Tax 10%"; no rate: "Net no rate"), shown only for a file with 2+ rates.
-    rateHeader: (kind: 'net' | 'tax', rateMilli: number | null) => t(kind === 'net' ? 'accountsCsv.header.netAtRate' : 'accountsCsv.header.taxAtRate',
-      { rate: rateMilli === null ? t('accountsCsv.noRate') : `${formatRateMilli(rateMilli)}%` }),
-  }
-  const downloadAccounts = (kind: 'orders' | 'events') => {
-    if (!accounts || accountRowsInScope.length === 0) return
-    const csv = kind === 'orders' ? ordersCsv(accountRowsInScope, csvWords) : eventsCsv(accountSummary.events, accounts.currency, csvWords)
-    const scope = filterMode === 'date' ? `${dateFrom}-to-${dateTo}` : `event-${reportEventId}`
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a'); a.href = url; a.download = `accounts-${kind}-${scope}${vanFilterFilenameSuffix(vans, vanFilter)}.csv`
-    a.click(); URL.revokeObjectURL(url)
-  }
-
-  const revenueBreakdown = useMemo(() => {
-    // Only count revenue from orders that weren't cancelled/rejected
-    const revenueOrders = orders.filter((o: any) => !['cancelled', 'rejected'].includes(o.status))
-    const itemCategories = reportData?.itemCategories ?? {}
-    const categoryOrder = reportData?.categoryOrder ?? []
-    let dealRev = 0, mods = 0
-    const catBase: Record<string, number> = {}   // non-deal menu-item base revenue, grouped by category
-    for (const o of revenueOrders) {
-      const dealItemNames = new Set<string>()
-      for (const d of (Array.isArray(o.deals) ? o.deals : [])) {
-        dealRev += d.price || 0
-        for (const itemName of Object.values(d.slots || {})) if (itemName) dealItemNames.add(itemName as string)
-      }
-      for (const item of (Array.isArray(o.items) ? o.items : [])) {
-        const qty = item.quantity || 1
-        // unit_price = base_menu_price + sum(mod.price); upcharges = sum(mod.price × qty).
-        const modSum = (item.modifiers || []).reduce((s: number, m: any) => s + (m.price || 0), 0)
-        mods += modSum * qty
-        if (dealItemNames.has(item.name)) continue   // deal member → its value is in the deal price
-        const cat = itemCategories[item.name] || OTHER_REVENUE_BUCKET
-        catBase[cat] = (catBase[cat] || 0) + ((item.unit_price || 0) - modSum) * qty
-      }
-    }
-    /* ── 🔴 PHASE 3 SCREENS — FOOD, NOT THE GRAND TOTAL ────────────────────────────────────────────────
-     * An order's `total` includes any tax, tip and service fee, so summing it as revenue would push them
-     * into the categories' "Other" line. `food_minor` is the order's food; an order without it (every UK
-     * order in a range with nothing else to report — get_report strips the columns — and every order
-     * from before Phase 3) has no tax, tip or fee, so its total IS its food and the sum is unchanged. */
-    const foodOf = (o: { food_minor?: unknown; total?: unknown }) => (o.food_minor != null ? Number(o.food_minor) / 100 : (Number(o.total) || 0))
-    const total = revenueOrders.reduce((s: number, o: any) => s + foodOf(o), 0)
-    const extraMinor = (k: string) => (revenueOrders as Record<string, unknown>[]).reduce((s: number, o) => s + (Number(o[k]) || 0), 0)
-    const extras = [
-      { key: 'tax', label: reportData?.charges?.taxLabel ?? t('revenue.tax'), minor: extraMinor('tax_minor') },
-      { key: 'tips', label: t('revenue.tips'), minor: extraMinor('tip_minor') },
-      { key: 'fees', label: t('revenue.serviceFees'), minor: extraMinor('service_fee_minor') },
-      { key: 'cards', label: t('revenue.cardFees'), minor: extraMinor('card_surcharge_minor') },
-    ].filter(x => x.minor > 0)
-    const base = total - dealRev - mods   // authoritative menu-items residual
-    // Reconcile: categories MUST sum to `base` (so categories + dealRev + mods === total). Any drift
-    // (e.g. deal-member modifiers, which `mods` counts but the category loop skips) is absorbed into 'Other'.
-    const drift = base - Object.values(catBase).reduce((s, v) => s + v, 0)
-    if (Math.abs(drift) > 0.005) catBase[OTHER_REVENUE_BUCKET] = (catBase[OTHER_REVENUE_BUCKET] || 0) + drift
-    const ordered = [
-      ...categoryOrder.filter((c: string) => catBase[c] !== undefined),
-      ...Object.keys(catBase).filter((c: string) => !categoryOrder.includes(c)).sort(),
-    ]
-    const categories = ordered.map((name) => ({ name, revenue: catBase[name] })).filter((c) => Math.abs(c.revenue) > 0.005)
-    return { categories, base, dealRev, mods, total, extras }
-  }, [orders, reportData, t]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const dealBreakdown = useMemo(() => {
-    const map: Record<string, { count: number; revenue: number }> = {}
-    for (const o of orders)
-      for (const d of (Array.isArray(o.deals) ? o.deals : [])) {
-        if (!d.name) continue
-        if (!map[d.name]) map[d.name] = { count: 0, revenue: 0 }
-        map[d.name].count += 1; map[d.name].revenue += d.price || 0
-      }
-    return Object.entries(map).map(([name, v]) => ({ name, ...v })).sort((a, b) => b.count - a.count)
-  }, [orders]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const modifierBreakdown = useMemo(() => {
-    const map: Record<string, { count: number; revenue: number }> = {}
-    for (const o of orders)
-      for (const item of (Array.isArray(o.items) ? o.items : []))
-        for (const m of (item.modifiers || [])) {
-          if (!m.name) continue
-          if (!map[m.name]) map[m.name] = { count: 0, revenue: 0 }
-          map[m.name].count += item.quantity || 1
-          map[m.name].revenue += (m.price || 0) * (item.quantity || 1)
-        }
-    return Object.entries(map).map(([name, v]) => ({ name, ...v })).sort((a, b) => b.revenue - a.revenue)
-  }, [orders]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const customerNotes = useMemo(() => {
-    const map: Record<string, number> = {}
-    for (const o of orders)
-      for (const item of (Array.isArray(o.items) ? o.items : [])) {
-        const note = (item.specialInstructions || '').trim()
-        if (note) map[note] = (map[note] || 0) + 1
-      }
-    return Object.entries(map).map(([note, count]) => ({ note, count })).sort((a, b) => b.count - a.count)
-  }, [orders]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // ── Report header context ────────────────────────────────────────
-  const reportHeader = useMemo(() => {
-    if (!orders.length || filterMode !== 'event' || !reportEventId) return null
-    const ev = recentEvents.find(e => e.id === reportEventId)
-    const dateStr = ev?.event_date
-      ? formatYmdShortMonth(ev.event_date, ts, { weekday: 'short', day: 'numeric', month: 'short' })
-      : ''
-    return [ev?.venue_name, dateStr].filter(Boolean).join(' · ')
-  }, [orders, filterMode, reportEventId, recentEvents, ts]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // ── VAN SCOPE IN THE FILENAME (V9.6) ─────────────────────────────────────────────────────────────
-  // The on-screen chip states the scope, but a CSV outlives the session and gets emailed on, so the scope
-  // has to travel WITH the file. FILENAME ONLY, deliberately — a scope row inside the CSV would break
-  // every parser that expects the header on line 1 (Excel, Sheets, and any script an operator's
-  // accountant has). The filename carries the same information and costs nothing to read.
-  // '' for "All trucks" AND for any single-van truck, so an unfiltered export keeps today's filename
-  // exactly and nothing changes for Gusto.
-  const vanSuffix = vanFilterFilenameSuffix(vans, vanFilter)
-  const csvFilename = filterMode === 'date'
-    ? `orders-${dateFrom}-to-${dateTo}${vanSuffix}.csv`
-    : `orders-event-${reportEventId}${vanSuffix}.csv`
-  const itemsCsvFilename = filterMode === 'date'
-    ? `items-${dateFrom}-to-${dateTo}${vanSuffix}.csv`
-    : `items-event-${reportEventId}${vanSuffix}.csv`
+  const csvFilename = `orders-${from}-to-${to}.csv`
+  const itemsCsvFilename = `items-${from}-to-${to}.csv`
 
   const exportCSV = () => {
     if (!orders.length) return
@@ -15777,415 +15472,9 @@ function ReportsTab({ truck, api, showToast, onOpenSettings, sentFocus = 0 }: { 
     const a = document.createElement('a'); a.href = url; a.download = itemsCsvFilename
     a.click(); URL.revokeObjectURL(url)
   }
-
-  // Shared column cell classes — used by both Orders and Items views. Lower-priority columns are
-  // hidden on mobile (hidden sm:block) so the Items view fits without the total being cut off; the
-  // Orders desktop row is itself hidden sm:flex (mobile uses the compact card), so this only affects
-  // the Items view on mobile. Desktop (sm:) unchanged.
-  const colId    = 'font-mono text-slate-400 flex-shrink-0 w-10'
-  const colDate  = 'text-slate-400 flex-shrink-0 w-10 hidden sm:block'
-  const colVenue = 'text-slate-500 flex-shrink-0 w-24 truncate hidden sm:block'
-  const colTime  = 'text-slate-400 flex-shrink-0 w-10 hidden sm:block'
-  const colType  = (online: boolean) => `flex-shrink-0 w-14 font-medium hidden sm:block ${online ? 'text-blue-600' : 'text-slate-500'}`
-  const colCust  = 'text-slate-600 flex-shrink-0 w-16 truncate'
-  const colTotal = 'font-medium text-slate-900 flex-shrink-0'
-  const colMuted = 'text-slate-400 flex-shrink-0'
-
-  /* reports-sales-1: FOR YOUR ACCOUNTANT (every download, for the applied dates) and SENT TO {PROGRAM} — drawn whether or not the dates have
-   * orders ("No sales in these dates." then), and not before a report is loaded. */
-  const spreadsheetsOff = !accounts || accountRowsInScope.length === 0
-  const spreadsheetBtn = (kind: 'orders' | 'events') => (
-    <button key={kind} type="button" onClick={() => downloadAccounts(kind)} disabled={spreadsheetsOff} data-accounts-download={kind}
-      className="px-4 py-2 border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-colors disabled:opacity-50">
-      {t(kind === 'orders' ? 'sales.dlOrders' : 'sales.dlEvents')}</button>
-  )
-  const accountantAndSent = applied && (
-    <>
-      <AccountingDownloads api={api} from={applied.from} to={applied.to} spreadsheets={<>{spreadsheetBtn('orders')}{spreadsheetBtn('events')}</>}>
-        {/* france-records-1: daily totals by VAT rate, for the truck's e-reporting platform — its own month picker, unchanged. */}
-        {truck && <DailyTotalsCsv truck={truck as unknown as import('@/components/manage/DailyTotalsCsv').DailyTotalsTruck} api={api} currency={accounts?.currency ?? truckFmt.currency} />}
-      </AccountingDownloads>
-      <ReportsSent api={api} fmt={truckFmt} from={applied.from} to={applied.to} focus={sentFocus}
-        showToast={(m, k) => showToast?.(m, k === 'error' ? 'error' : 'success')} onOpenSettings={() => onOpenSettings?.()} />
-    </>
-  )
-
   return (
-    <div className="flex flex-col gap-5">
-      {/* ── Filter bar ── */}
-      {/* Mobile toolbar — three rows */}
-      <div className="sm:hidden space-y-2">
-        {/* Row 1: filter toggles (Pro/Max) + View report */}
-        <div className="flex items-center gap-2">
-          {hasAdvanced && (
-            <>
-              <button onClick={() => setFilterMode('date')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${filterMode === 'date' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-                {t('filter.dateRange')}
-              </button>
-              <button onClick={() => setFilterMode('event')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${filterMode === 'event' ? 'bg-slate-800 text-white' : 'border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
-                {t('filter.event')}
-              </button>
-            </>
-          )}
-          <button onClick={() => loadReport()} disabled={loading || (filterMode === 'event' && !reportEventId)}
-            className="ml-auto px-3 py-1.5 bg-orange-600 text-white text-sm font-medium rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50 whitespace-nowrap">
-            {loading ? t('filter.loading') : t('filter.viewReport')}
-          </button>
-        </div>
-        {/* Row 2: filter inputs */}
-        {filterMode === 'date' && presetSelect('w-full')}
-        {filterMode === 'date' ? (
-          <div className="flex items-center gap-2">
-            {/* Language Phase 1d Part 2: ONE message with both pickers inside it (`filter.range`), not a bare "to". */}
-            {t.rich('filter.range', {
-              from: () => <input key="from" type="date" value={dateFrom} max={todayLocal} onChange={e => setDateFrom(clampPast(e.target.value))}
-                className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" />,
-              sep: chunks => <span key="sep" className="text-sm text-slate-400 flex-shrink-0">{chunks}</span>,
-              until: () => <input key="until" type="date" value={dateTo} max={todayLocal} onChange={e => setDateTo(clampPast(e.target.value))}
-                className="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white" />,
-            })}
-          </div>
-        ) : (
-          <select value={reportEventId}
-            onChange={e => { const id = e.target.value; setReportEventId(id); if (id) loadReport(undefined, undefined, id, 'event') }}
-            className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white">
-            <option value="">{t('filter.selectEvent')}</option>
-            {recentEvents.map(ev => {
-              const evDate = formatYmdShortMonth(ev.event_date, ts, { weekday: 'short', day: 'numeric', month: 'short' })
-              return <option key={ev.id} value={ev.id}>{t('filter.eventOption', { venue: ev.venue_name || t('filter.unnamedEvent'), date: evDate })}</option>
-            })}
-          </select>
-        )}
-      </div>
-      {/* Desktop toolbar — rearranged (CSS/layout only; same handlers + button styles). Row 1 = filter
-          group (left: mode toggle over a FIXED-HEIGHT input area) | stacked actions (right: View report
-          over Export CSV). Row 2 = a hairline divider + the Orders/Items view toggle on its own row. */}
-      <div className="hidden sm:flex flex-col gap-3">
-        {/* Single row: filter group (left) | Show toggle (centered middle) | stacked actions (right).
-            justify-between distributes the free space so the toggle sits centered between the two. */}
-        <div className="flex items-start justify-between gap-4">
-          {/* LEFT: filter-mode toggle on top, then the FIXED-HEIGHT input area below */}
-          <div className="flex flex-col gap-2">
-            {/* Filter mode toggle — Pro/Max only */}
-            {hasAdvanced && (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-500 uppercase tracking-wide">{t('filter.filterBy')}</span>
-                <div className="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
-                  <button onClick={() => setFilterMode('date')}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${filterMode === 'date' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-700'}`}>
-                    {t('filter.dateRange')}
-                  </button>
-                  <button onClick={() => setFilterMode('event')}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${filterMode === 'event' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500 hover:text-slate-700'}`}>
-                    {t('filter.event')}
-                  </button>
-                </div>
-              </div>
-            )}
-            {/* FIXED-HEIGHT input area — the Date-range inputs OR the Event dropdown occupy the SAME
-                reserved height (min-height), so switching mode never shifts anything below it. */}
-            <div className="flex items-center gap-2" style={{ minHeight: '44px' }}>
-              {filterMode === 'date' ? (
-                <>
-                  {presetSelect('flex-shrink-0')}
-                  {t.rich('filter.range', {
-                    from: () => <input key="from" type="date" value={dateFrom} max={todayLocal} onChange={e => setDateFrom(clampPast(e.target.value))}
-                      className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white flex-shrink-0" />,
-                    sep: chunks => <span key="sep" className="text-sm text-slate-400 flex-shrink-0">{chunks}</span>,
-                    until: () => <input key="until" type="date" value={dateTo} max={todayLocal} onChange={e => setDateTo(clampPast(e.target.value))}
-                      className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white flex-shrink-0" />,
-                  })}
-                </>
-              ) : (
-                <select value={reportEventId}
-                  onChange={e => { const id = e.target.value; setReportEventId(id); if (id) loadReport(undefined, undefined, id, 'event') }}
-                  className="border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white w-[320px]">
-                  <option value="">{t('filter.selectEvent')}</option>
-                  {recentEvents.map(ev => {
-                    const evDate = formatYmdShortMonth(ev.event_date, ts, { weekday: 'short', day: 'numeric', month: 'short' })
-                    return <option key={ev.id} value={ev.id}>{t('filter.eventOption', { venue: ev.venue_name || t('filter.unnamedEvent'), date: evDate })}</option>
-                  })}
-                </select>
-              )}
-            </div>
-          </div>
-          {/* VAN FILTER — renders NOTHING for a single-van truck (gate is inside VanFilter), so this row
-              is unchanged for Gusto and every other one-van operator. Sits with the other view controls
-              because it IS one: it narrows which events the report covers, client-side. */}
-          <div className="flex-shrink-0 self-start flex items-center gap-2 h-10">
-            <VanFilter vans={vans} value={vanFilter} onChange={setVanFilter} showUnassigned={hasUnassignedEvents} />
-          </div>
-          {/* RIGHT: View report. reports-sales-1: Export CSV and the Orders / Items switch moved into the Orders card. */}
-          <div className="flex-shrink-0 flex flex-col gap-2 w-[150px]">
-            <button onClick={() => loadReport()} disabled={loading || (filterMode === 'event' && !reportEventId)}
-              className="h-10 w-full px-4 bg-orange-600 text-white text-sm font-medium rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50">
-              {loading ? t('filter.loading') : t('filter.viewReport')}
-            </button>
-          </div>
-        </div>
-      </div>
-      {/* reports-sales-1: the one filter drives the whole page */}
-      <p className="-mt-2 text-xs text-slate-500" data-reports-follows="">{t('sales.followsDates')}</p>
-
-      {/* ── No data states ── */}
-      {reportData === null && reportLoaded && (
-        <p className="text-sm text-slate-400 text-center py-10">{t('empty.noOrders')}</p>
-      )}
-      {filterMode === 'event' && !reportEventId && !reportLoaded && (
-        <p className="text-sm text-slate-400 text-center py-10">{t('empty.selectEvent')}</p>
-      )}
-      {orders.length === 0 && accountantAndSent}
-      {orders.length > 0 && (
-        <>
-          {/* ── reports-sales-1: TOTALS — Sales · Orders · Profit · Average order (the accounts' figures; Profit "—" while no dish sold has a cost,
-              the warning is in Money). Staff get no accounts: then the screen's own orders and food total. ── */}
-          {(() => {
-            const tt = accounts ? accountSummary.totals : null
-            const salesMinor = tt ? tt.grossMinor : Math.round(revenueBreakdown.total * 100)
-            const n = tt ? tt.orders : orders.length
-            const fmtM = (minor: number) => (tt ? accMoney(minor) : money(minor / 100))
-            const stat = (key: string, label: string, value: string) => (
-              <div key={key} className="min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2.5" data-reports-total={key}>
-                <p className="text-xs font-medium text-slate-500 truncate">{label}</p>
-                <p className="text-lg font-black text-slate-900 tabular-nums truncate">{value}</p>
-              </div>
-            )
-            return (
-              <div className="space-y-2" data-reports-totals="">
-                {(reportHeader || vans.length > 1) && (
-                  <p className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    {reportHeader && <span>{reportHeader}</span>}
-                    {/* 🔴 THE ACTIVE SCOPE TRAVELS WITH THE NUMBERS — a filtered report must never read as a whole-truck total. */}
-                    {vans.length > 1 && (
-                      <span className="inline-block text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg px-2 py-0.5">
-                        {vanFilterLabel(vans, vanFilter, reportCountry.locale)}
-                      </span>
-                    )}
-                  </p>
-                )}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
-                  {stat('sales', t('sections.sales'), fmtM(salesMinor))}
-                  {stat('orders', t('accounting.col.orders'), String(n))}
-                  {stat('profit', t('accounts.profit'), tt && tt.dishesWithCost > 0 ? accMoney(tt.profitMinor) : '—')}
-                  {stat('average', t('sales.average'), n > 0 ? fmtM(Math.round(salesMinor / n)) : '—')}
-                </div>
-              </div>
-            )
-          })()}
-
-          {/* ── Advanced analytics (Pro/Max only) ── */}
-          {hasAdvanced && (
-            <>
-              {/* reports-sales-1: WHAT SOLD — the top items (qty and total), "All items ›" for the full table, then the revenue by category. */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4" data-reports-what-sold="">
-                <p className="text-sm font-semibold text-slate-900 mb-3">{t('sales.whatSold')}</p>
-                {reportData?.topItems && reportData.topItems.length > 0 && (
-                  <>
-                    <table className="w-full table-fixed text-sm" data-reports-items={showAllItems ? 'all' : 'top'}>
-                      <colgroup><col className="w-8" /><col /><col className="w-12" /><col className="w-20" /></colgroup>
-                      <thead>
-                        <tr className="text-xs text-slate-400 border-b border-slate-100">
-                          <th className="font-medium text-left py-1">#</th>
-                          <th className="font-medium text-left py-1">{t('table.item')}</th>
-                          <th className="font-medium text-right py-1">{t('table.qty')}</th>
-                          <th className="font-medium text-right py-1">{t('table.total')}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {(showAllItems ? reportData.topItems : reportData.topItems.slice(0, 5)).map((item, i) => (
-                          <tr key={i} className="border-b border-slate-50 last:border-0">
-                            <td className="py-1.5 text-xs text-slate-300">{i + 1}</td>
-                            <td className="py-1.5 text-slate-700 truncate">{item.name}</td>
-                            <td className="py-1.5 text-right text-slate-400 tabular-nums">{item.qty}</td>
-                            <td className="py-1.5 text-right font-medium text-slate-900 tabular-nums">{money(item.revenue)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    {!showAllItems && reportData.topItems.length > 5 && (
-                      <button type="button" onClick={() => setShowAllItems(true)} className="mt-2 text-sm font-semibold text-orange-600 hover:text-orange-700" data-reports-all-items="">{t('sales.allItems')}</button>
-                    )}
-                  </>
-                )}
-                <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mt-4 mb-2">{t('revenue.title')}</p>
-                <div className="space-y-2">
-                  {/* Menu-item revenue SPLIT per category (sums to the old "Menu items" total). */}
-                  {revenueBreakdown.categories.map((c) => (
-                    <div key={c.name} className="flex justify-between text-sm">
-                      <span className="text-slate-600">{c.name === OTHER_REVENUE_BUCKET ? t('revenue.other') : c.name}</span>
-                      <span className="font-medium text-slate-900">{money(c.revenue)}</span>
-                    </div>
-                  ))}
-                  {revenueBreakdown.dealRev > 0 && (
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-600">{t('revenue.deals')}</span>
-                      <span className="font-medium text-slate-900">{money(revenueBreakdown.dealRev)}</span>
-                    </div>
-                  )}
-                  {revenueBreakdown.mods > 0 && (
-                    <div className="flex justify-between text-sm">
-                      <span className="text-slate-600">{t('revenue.modifiers')}</span>
-                      <span className="font-medium text-slate-900">{money(revenueBreakdown.mods)}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between text-sm font-semibold border-t border-slate-100 pt-2 mt-1">
-                    {/* Phase 3 screens: with tax, tips or fees in the range, this line is FOOD SALES and
-                        they follow as their own lines — never folded into "Other". With none (every UK
-                        range) it reads "Total", exactly as before. */}
-                    <span className="text-slate-900">{revenueBreakdown.extras.length ? t('revenue.foodSales') : t('revenue.total')}</span>
-                    <span className="text-slate-900">{money(revenueBreakdown.total)}</span>
-                  </div>
-                  {revenueBreakdown.extras.map(x => (
-                    <div key={x.key} className="flex justify-between text-sm" data-report-extra={x.key}>
-                      <span className="text-slate-600">{x.label}</span>
-                      <span className="font-medium text-slate-900">{money(x.minor / 100)}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Deals */}
-              {dealBreakdown.length > 0 && (
-                <div className="bg-white border border-slate-200 rounded-xl p-4">
-                  <p className="text-sm font-semibold text-slate-900 mb-3">{t('dealsCard.title')}</p>
-                  <div className="space-y-1">
-                    {dealBreakdown.map((d, i) => (
-                      <div key={i} className="flex items-center justify-between py-1.5 border-b border-slate-50 last:border-0">
-                        <div className="flex items-center gap-3">
-                          <span className="text-sm text-slate-700">{d.name}</span>
-                          <span className="text-xs text-slate-400">{d.count}×</span>
-                        </div>
-                        <span className="text-sm font-medium text-slate-900">{money(d.revenue)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Customisations */}
-              {(modifierBreakdown.length > 0 || customerNotes.length > 0) && (
-                <div className="bg-white border border-slate-200 rounded-xl p-4">
-                  <p className="text-sm font-semibold text-slate-900 mb-3">{t('custom.title')}</p>
-                  {modifierBreakdown.length > 0 && (
-                    <>
-                      <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mb-2">{t('custom.paidModifiers')}</p>
-                      <table className="w-full table-fixed text-sm mb-4">
-                        <colgroup><col className="w-8" /><col /><col className="w-12" /><col className="w-20" /></colgroup>
-                        <thead>
-                          <tr className="text-xs text-slate-400 border-b border-slate-100">
-                            <th className="font-medium text-left py-1">#</th>
-                            <th className="font-medium text-left py-1">{t('table.modifier')}</th>
-                            <th className="font-medium text-right py-1">{t('table.qty')}</th>
-                            <th className="font-medium text-right py-1">{t('table.total')}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {modifierBreakdown.map((m, i) => (
-                            <tr key={i} className="border-b border-slate-50 last:border-0">
-                              <td className="py-1.5 text-xs text-slate-300">{i + 1}</td>
-                              <td className="py-1.5 text-slate-700 truncate">{m.name}</td>
-                              <td className="py-1.5 text-right text-slate-400 tabular-nums">{m.count}</td>
-                              <td className="py-1.5 text-right font-medium text-slate-900 tabular-nums">{money(m.revenue)}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </>
-                  )}
-                  {customerNotes.length > 0 && (
-                    <>
-                      <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mb-2">{t('custom.customerNotes')}</p>
-                      <div className="space-y-1">
-                        {customerNotes.map((n, i) => (
-                          <div key={i} className="flex items-center justify-between py-1">
-                            <span className="text-sm text-slate-600 italic">{t('custom.note', { note: n.note })}</span>
-                            {n.count > 1 && <span className="text-xs text-slate-400">{n.count}×</span>}
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </div>
-              )}
-            </>
-          )}
-
-          {/* ── costs-accounts-1: FOR YOUR ACCOUNTANT — the period's (or the event's) gross, refunds, tax and net, the split by
-              channel and by payment, the cost of the dishes sold and the profit, and the two accountant CSVs. The same card style
-              and rows as the revenue breakdown. Absent for staff (the server sends no accounts). */}
-          {accounts && accountRowsInScope.length > 0 && (() => {
-            const tt = accountSummary.totals
-            const basis = taxBasisOf(tt.taxBases)
-            const row = (label: React.ReactNode, value: string, opts: { bold?: boolean; key?: string } = {}) => (
-              <div key={opts.key} className={`flex justify-between text-sm ${opts.bold ? 'font-semibold border-t border-slate-100 pt-2 mt-1' : ''}`} data-accounts-row={opts.key}>
-                <span className={opts.bold ? 'text-slate-900' : 'text-slate-600'}>{label}</span>
-                <span className={opts.bold ? 'text-slate-900' : 'font-medium text-slate-900'}>{value}</span>
-              </div>
-            )
-            const sub = (label: string) => <p className="text-xs font-medium text-slate-400 uppercase tracking-wide mt-4 mb-2">{label}</p>
-            const anyCost = tt.dishesWithCost > 0
-            return (
-              <div className="bg-white border border-slate-200 rounded-xl p-4" data-accounts data-reports-money="">
-                <p className="text-sm font-semibold text-slate-900">{t('sales.money')}</p>
-                <p className="text-xs text-slate-400 mt-0.5 mb-3">{t('accounts.help')}</p>
-                <div className="space-y-2">
-                  {row(t('accounts.gross'), accMoney(tt.grossMinor), { key: 'gross' })}
-                  {row(t('accounts.refunds'), accLess(tt.refundedMinor), { key: 'refunds' })}
-                  {row(<>{accounts.taxLabel || t('revenue.tax')}{basis === 'estimated' && <span className="text-xs text-slate-400"> · {t('accounts.taxEstimated')}</span>}</>, accLess(tt.taxMinor), { key: 'tax' })}
-                  {row(t('accounts.net'), accMoney(tt.netMinor), { bold: true, key: 'net' })}
-                  {basis === 'none' && <p className="text-xs text-slate-400" data-accounts-tax-none>{t('accounts.taxNone')}</p>}
-                </div>
-                {sub(t('accounts.byChannel'))}
-                <div className="space-y-2">
-                  {row(t('accounts.online'), accMoney(tt.channel.online), { key: 'ch-online' })}
-                  {row(t('accounts.walkUp'), accMoney(tt.channel.walkup), { key: 'ch-walkup' })}
-                </div>
-                {sub(t('accounts.byPayment'))}
-                <div className="space-y-2">
-                  {(['card_online', 'pay_at_truck', 'walkup'] as PaymentMethod[]).map(p => row(paymentWord(p), accMoney(tt.payment[p]), { key: `pay-${p}` }))}
-                </div>
-                <div className="space-y-2 border-t border-slate-100 mt-4 pt-3">
-                  {row(t('accounts.cost'), accLess(tt.costMinor), { key: 'cost' })}
-                  {row(t('accounts.profit'), anyCost ? accMoney(tt.profitMinor) : '—', { bold: true, key: 'profit' })}
-                  <p className="text-xs text-slate-500" data-accounts-coverage>{t('accounts.coverage', { total: tt.dishes, withCost: String(tt.dishesWithCost) })}</p>
-                  {!anyCost
-                    ? <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5" data-accounts-partial="none">{t('accounts.noCosts')}</p>
-                    : tt.dishesWithCost < tt.dishes && <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5" data-accounts-partial="some">{t('accounts.partial')}</p>}
-                </div>
-                {accountSummary.events.length > 1 && (
-                  <>
-                    {sub(t('accounts.byEvent'))}
-                    <table className="w-full table-fixed text-sm" data-accounts-events>
-                      <colgroup><col /><col className="w-20" /><col className="w-20" /><col className="w-20" /></colgroup>
-                      <thead>
-                        <tr className="text-xs text-slate-400 border-b border-slate-100">
-                          <th className="font-medium text-left py-1">{t('accounts.event')}</th>
-                          <th className="font-medium text-right py-1">{t('accounts.sales')}</th>
-                          <th className="font-medium text-right py-1">{t('accountsCsv.header.cost')}</th>
-                          <th className="font-medium text-right py-1">{t('accounts.profit')}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {accountSummary.events.map(e => (
-                          <tr key={e.key} className="border-b border-slate-50 last:border-0">
-                            <td className="py-1.5 text-slate-700 truncate">{e.eventDate ? `${formatNumericDayMonth(e.eventDate, ts)} · ` : ''}{eventLabelOf(e.eventId, e.eventDate)}</td>
-                            <td className="py-1.5 text-right text-slate-900 tabular-nums">{accMoney(e.netMinor)}</td>
-                            <td className="py-1.5 text-right text-slate-400 tabular-nums">{accMoney(e.costMinor)}</td>
-                            <td className="py-1.5 text-right font-medium text-slate-900 tabular-nums">{e.profitMinor != null ? accMoney(e.profitMinor) : '—'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    {accountSummary.events.some(e => e.profitMinor == null) && <p className="text-xs text-slate-400 mt-1">{t('accounts.eventNoProfit')}</p>}
-                  </>
-                )}
-              </div>
-            )
-          })()}
-
-          {accountantAndSent}
+    <div className="flex flex-col gap-4" data-reports-orders-view="">
+      <button type="button" onClick={onBack} className="self-start text-sm font-semibold text-orange-600 hover:text-orange-700" data-reports-back="">{t('one.back')}</button>
 
           {/* ── Results table ── desktop = fixed-column grid (# | Date | Time | Channel | Item | Qty |
               Total), no overlap; venue+customer dropped on-screen (still in the CSV). Date = dd/mm/yy,
@@ -16348,11 +15637,6 @@ function ReportsTab({ truck, api, showToast, onOpenSettings, sentFocus = 0 }: { 
               )
             })()}
           </div>
-
-          {/* The "Pro feature" placeholder that stood here was a plan upsell; plans-data-model (Stage A) removed it.
-              With `advanced_reporting` switched off by an override the tab shows the per-event view only. */}
-        </>
-      )}
     </div>
   )
 }
@@ -16363,12 +15647,16 @@ type PendingEmailChange = { id: string; new_email: string; requested_at: string;
 
 /* ══ reports-layout-1 (26 December 2026, docs/reports-layout-1-report.md); reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md):
  * MANAGE › REPORTS' TWO PILLS. The bar is the first thing in the scroller (so it pins flush, like Menu's), the notices under it, then the page:
- *   • Sales — ReportsTab: one filter, then Totals, What sold, Money, For your accountant (every download), Sent to {program}, Orders;
+ *   • Sales — components/manage/reports/ReportsSales.tsx (reports-one-1): one report — top bar, banner, tiles, By day, What sold, How customers paid, the Accounting panel;
  *   • Forecasts — components/manage/reports/ReportsForecasts.tsx (unchanged); Pro and Unlimited ('forecasting'), Pay as you go sees it locked. */
-function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpenSettings, sentFocus }: {
+function ReportsArea({ truck, token, api, notices, section, onSection, showToast, panelSignal, onOpenMenu, onOpenBilling }: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the page's api() answers any action's shape (as ReportsTab's)
-  truck: Truck | null; api: (a: string, e?: any) => Promise<any>; notices: React.ReactNode
-  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast; onOpenSettings: () => void; sentFocus: number
+  truck: Truck | null; token: string; api: (a: string, e?: any) => Promise<any>; notices: React.ReactNode
+  section: ReportsSection; onSection: (s: ReportsSection) => void; showToast: ShowToast
+  /** reports-one-1: bumped to open the Accounting panel (old Settings › Accounting links, the program's sign-in coming back). */
+  panelSignal: number
+  onOpenMenu: () => void
+  onOpenBilling: () => void
 }) {
   const t = useT('manageReports')
   const features = useFeatures(truck)
@@ -16383,7 +15671,11 @@ function ReportsArea({ truck, api, notices, section, onSection, showToast, onOpe
         ))}
       </SubTabBar>
       {notices}
-      {section === 'sales' && <ReportsTab truck={truck} api={api} showToast={showToast} onOpenSettings={onOpenSettings} sentFocus={sentFocus} />}
+      {/* reports-one-1: Sales as one report (components/manage/reports/ReportsSales.tsx); "See all … orders ›" opens the existing list */}
+      {section === 'sales' && truck && <ReportsSales truck={truck as unknown as SalesTruck} api={api} hasAdvanced={features.can('advanced_reporting')} panelSignal={panelSignal}
+        showToast={(m, k) => showToast(m, k === 'error' ? 'error' : 'success')} onOpenMenu={onOpenMenu} onOpenBilling={onOpenBilling}
+        connectHref={p => `/api/accounting/connect/${p}?token=${encodeURIComponent(token)}`}
+        renderOrders={p => <ReportsOrdersView orders={p.orders} reportData={p.report} from={p.from} to={p.to} onBack={p.onBack} />} />}
       {section === 'forecasts' && <ReportsForecasts api={api} time={ts} country={truck?.country} allowed={truck ? features.can('forecasting') : false} />}
     </>
   )

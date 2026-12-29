@@ -18,5 +18,7 @@
   "loyalty": "Лојалност",
   "devPreview": "Преглед за развој",
   "devAccounting": "Сметководствена врска",
-  "devXeroConnected": "Симулирај поврзан Xero"
+  "devXeroConnected": "Симулирај поврзан Xero",
+  "devDayFailed": "Симулирај неиспратен ден",
+  "devXeroRevoked": "Симулирај исклучен Xero"
 }

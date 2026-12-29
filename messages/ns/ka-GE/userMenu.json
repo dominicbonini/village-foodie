@@ -18,5 +18,7 @@
   "loyalty": "ლოიალობა",
   "devPreview": "დეველოპერის გადახედვა",
   "devAccounting": "ბუღალტრული კავშირი",
-  "devXeroConnected": "Xero დაკავშირებულად ჩვენება"
+  "devXeroConnected": "Xero დაკავშირებულად ჩვენება",
+  "devDayFailed": "დღე გაუგზავნელად ჩვენება",
+  "devXeroRevoked": "Xero გათიშულად ჩვენება"
 }

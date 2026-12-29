@@ -277,7 +277,9 @@ async function run(ctx) {
     if (deleted.length) console.log(`  ${deleted.length} ${W.BEFORE_REF} en-GB key(s) deleted (named in the list; their words live under a new key): ${deleted.join(', ')}`)
     const km = W.keyMoveProblems()
     t(`every key MOVED between namespaces keeps its words, GB and US (${Object.keys(W.part2Moves ? W.part2Moves() : W.LP2.keyMoves()).length} moves)`, km.length === 0, km.join(' · '))
-    const mp = W.movedProblems()
+    // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): a key reports-one-1 removed from every language file is not a broken overlay (scripts/_reports-one-1-keys.cjs)
+    const ro1Removed = require('./_reports-one-1-keys.cjs').REMOVED
+    const mp = W.movedProblems().filter(p => !ro1Removed.some(k => p === `${k}: in the as-moved list but not in messages/en-GB.json`))
     t(`the as-moved overlay is consistent (${Object.keys(W.moved()).length} GB fixes)`, mp.length === 0, mp.join(' · '))
   }
 

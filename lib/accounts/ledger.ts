@@ -58,7 +58,9 @@ export interface LedgerOrder {
   /** france-records-1: the truck's gap-free receipt number (NULL on orders before it). */
   receipt_no?: number | string | null
 }
-export interface LedgerPayment { order_key: string; kind: string; channel: string | null; amount_minor: number; state: string | null }
+export interface LedgerPayment { order_key: string; kind: string; channel: string | null; amount_minor: number; state: string | null
+  /** reports-one-1: how a payment at the truck was taken ('cash' | 'card'), for "How customers paid"; absent on old reads. */
+  method?: string | null }
 export interface CostRow { item_id: string; cost_minor: number | null; currency: string; effective_from: string }
 /** The truck's tax rule today: the country's included-or-added rule and the truck's one rate (thousandths of a percent). */
 export interface TaxRule { inclusive: boolean; rateMilli: number | null }
@@ -90,6 +92,31 @@ export interface AccountRow {
   profitMinor: number | null
   /** france-vat-1: Net and Tax split by rate (ascending, no rate first), adding up to netMinor and taxMinor. */
   rates: RateShare[]
+  /** reports-one-1: what was kept (gross − refunded), by how it was paid — Reports › Sales' "How customers paid". Adds up to kept. */
+  paid: PaidSplit
+}
+/** reports-one-1: card online · card at the truck · cash · not recorded (minor units). */
+export interface PaidSplit { online: number; card: number; cash: number; unmarked: number }
+
+/** reports-one-1: an order's money by how it was paid — accounting-1's payment rule (lib/accounting/model.ts payTypeOf): online card;
+ *  a card at the truck (the card reader, or the card button); cash; and "not recorded" for whatever no payment covers. Refunds come off
+ *  the type they were paid by (a type taken below zero is netted against "not recorded"); anything paid beyond what was kept comes off the
+ *  last types first, so the split always adds up to `keptMinor`. Reports only: the import files and the posting keep their own rule. */
+export function paidSplit(pays: readonly LedgerPayment[], keptMinor: number): PaidSplit {
+  const out: PaidSplit = { online: 0, card: 0, cash: 0, unmarked: 0 }
+  const typeOf = (p: LedgerPayment): keyof PaidSplit => p.channel === 'online' ? 'online' : p.channel === 'in_person_stripe' ? 'card' : p.method === 'cash' ? 'cash' : p.method === 'card' ? 'card' : 'unmarked'
+  for (const p of pays) { if (p.state !== 'succeeded') continue; const v = int(p.amount_minor); if (p.kind === 'charge') out[typeOf(p)] += v; else if (p.kind === 'refund') out[typeOf(p)] -= v }
+  for (const k of ['online', 'card', 'cash'] as const) if (out[k] < 0) { out.unmarked += out[k]; out[k] = 0 }
+  const kept = Math.max(0, keptMinor)
+  let paid = out.online + out.card + out.cash + Math.max(0, out.unmarked)
+  if (out.unmarked < 0) out.unmarked = 0
+  if (paid > kept) {
+    let over = paid - kept
+    for (const k of ['unmarked', 'cash', 'card', 'online'] as const) { const take = Math.min(over, out[k]); out[k] -= take; over -= take; if (!over) break }
+    paid = kept
+  }
+  out.unmarked += kept - paid
+  return out
 }
 /** One rate's share of an order row. `rate` null = no rate. */
 export interface RateShare { rate: number | null; netMinor: number; taxMinor: number }
@@ -212,6 +239,7 @@ export function accountRows(input: AccountRowsInput): AccountRow[] {
       currency, cancelled, grossMinor, refundedMinor, taxMinor, taxBasis: tax.basis, netMinor,
       dishes, dishesWithCost, costMinor, profitMinor: dishesWithCost === dishes ? netMinor - costMinor : null,
       rates,
+      paid: paidSplit(pays, kept),
     })
   }
   return rows

@@ -1771,7 +1771,9 @@
     "loyalty": "Püsikliendid",
     "devPreview": "Arenduse eelvaade",
     "devAccounting": "Raamatupidamise ühendus",
-    "devXeroConnected": "Teeskle, et Xero on ühendatud"
+    "devXeroConnected": "Teeskle, et Xero on ühendatud",
+    "devDayFailed": "Teeskle, et üks päev jäi saatmata",
+    "devXeroRevoked": "Teeskle, et Xero ühendus on katkenud"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Toode pole saadaval} not_collected {Tellimus jäi välja võtmata} wrong_or_missing_item {Vale või puuduv toode} quality_issue {Kvaliteediprobleem} duplicate_payment {Topeltmakse} customer_cancelled {Klient tühistas} other {Muu}}",
@@ -4184,7 +4186,6 @@
       "autoReplies": "Automaatvastused",
       "accountDeletion": "Konto kustutamine",
       "loyalty": "Püsikliendid",
-      "accounting": "Raamatupidamine",
       "reviews": "Arvustused"
     },
     "walkthrough": {
@@ -4519,43 +4520,32 @@
     },
     "accounting": {
       "title": "Raamatupidamine",
-      "badge": "Pro ja Piiramatu",
-      "subtitle": "Igal hommikul läheb eilne müük sinu raamatupidamistarkvarasse ühe päevakokkuvõttena. Kohapeal pole midagi vaja teha.",
-      "locked": "Saadaval paketis Pro ja Piiramatu",
-      "lockedFiles": "Xero, QuickBooksi ja Sage’i impordifaile saad endiselt alla laadida jaotises Aruanded.",
       "connect": "Ühenda {program}",
       "connected": "✓ Ühendatud: {program} · {organisation}",
-      "lastSent": "Viimati saadetud: {when} · müük {day} · {amount} · {reference}",
-      "notSentYet": "Veel pole midagi saadetud. Iga lõpetatud müügipäev läheb teele järgmisel hommikul.",
       "disconnect": "Katkesta ühendus",
       "disconnectConfirm": "Kas katkestada ühendus: {program}? Juba saadetud päevad jäävad programmi {program}.",
-      "whereTitle": "KUHU IGA OSA LÄHEB — valitud sinu eest; raamatupidaja saab neid muuta",
       "row": {
         "sales": "Toidu ja joogi müük",
         "tax": "{tax}-määrad",
         "delivery": "Kojuveotasud",
         "tips": "Jootraha",
-        "online": "Makstud veebis kaardiga",
-        "cash": "Makstud kohapeal — sularaha",
-        "card": "Makstud kohapeal — kaart",
-        "unmarked": "Makstud kohapeal — märkimata"
+        "online": "Kaart veebis",
+        "cash": "Sularaha",
+        "card": "Kaart kohapeal",
+        "unmarked": "Pole märgitud"
       },
       "taxRatesHelp": "Seo iga sinu kasutatav määr sama määraga programmis {program}.",
       "taxNone": "{tax} puudub",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",
       "choose": "Vali…",
-      "createForMe": "Loo need minu eest",
       "created": "Kontod loodud",
       "createFailed": "Kontode loomine ebaõnnestus. Proovi uuesti.",
-      "drafts": "Saada mustanditena — kontrolli neid esmalt programmis {program}. Lülita välja, kui oled rahul.",
       "sendNow": "Saada kohe",
       "sendNowDone": "{n, plural, one {# dokument saadetud} other {# dokumenti saadetud}}",
       "sendNowNothing": "Pole midagi uut saata",
-      "stripeNote": "Kas kasutad Stripe’i enda Xero või QuickBooksi liidest? Seo Stripe’i väljamaksed kontoga „Stripe’i vahekonto“, mitte müügiga, muidu loetakse müük kaks korda. Stripe’i tasud on see väike vahe.",
       "failure": "{day} saatmine ebaõnnestus. Proovime edasi.",
       "paused": "Vali konto uuesti: {part}",
-      "pausedNote": "Saatmine on seni peatatud. Midagi ei saadeta selle asemel teisele kontole.",
       "revoked": "{program} pole enam ühendatud. Saatmise jätkamiseks ühenda uuesti.",
       "stale": "{program} polnud praegu kättesaadav, seega võivad loendid olla aegunud.",
       "saved": "Salvestatud",
@@ -4569,7 +4559,6 @@
         "unmarked": "Kohapealne müük",
         "tips": "Jootraha"
       },
-      "seeSent": "Vaata, mis on saadetud ›",
       "waiting": "{day} ootab, kuni {event} lõpetatakse.",
       "needsXeroKeys": "Xero rakenduse võtmed puuduvad",
       "needsIntuitKeys": "Intuiti rakenduse võtmed puuduvad"
@@ -4577,47 +4566,14 @@
   },
   "manageReports": {
     "filter": {
-      "dateRange": "📅 Ajavahemik",
-      "event": "📍 Üritus",
-      "filterBy": "Filtreeri",
       "range": "<from></from><sep>kuni</sep><until></until>",
-      "selectEvent": "Vali üritus…",
-      "eventOption": "{venue} · {date}",
-      "unnamedEvent": "Üritus",
-      "viewReport": "Vaata aruannet",
       "loading": "Laadimine…",
       "orders": "📋 Tellimused",
       "items": "📦 Tooted",
       "exportCsv": "⬇ Ekspordi CSV"
     },
-    "empty": {
-      "noOrders": "Selle perioodi kohta tellimusi ei leitud.",
-      "selectEvent": "Vali ülal üritus, et selle aruannet näha."
-    },
-    "revenue": {
-      "title": "Tulude jaotus",
-      "deals": "Pakkumiste tulu",
-      "modifiers": "Lisavalikute juurdehindlus",
-      "foodSales": "Toidumüük",
-      "total": "Kokku",
-      "other": "Muu",
-      "tax": "Maks",
-      "tips": "Jootraha",
-      "serviceFees": "Teenustasud",
-      "cardFees": "Kaarditasud"
-    },
-    "dealsCard": {
-      "title": "Pakkumised"
-    },
-    "custom": {
-      "title": "Kohandused",
-      "paidModifiers": "Tasulised lisavalikud",
-      "customerNotes": "Kliendi märkused",
-      "note": "„{note}“"
-    },
     "table": {
       "item": "Toode",
-      "modifier": "Lisavalik",
       "qty": "Kogus",
       "total": "Kokku",
       "date": "Kuupäev",
@@ -4659,37 +4615,11 @@
       "customerOnline": "Klient veebis",
       "placedByTruck": "Lisas toiduauto"
     },
-    "presets": {
-      "label": "Periood",
-      "custom": "Valitud kuupäevad",
-      "thisMonth": "See kuu",
-      "lastMonth": "Eelmine kuu",
-      "lastQuarter": "Eelmine kvartal",
-      "lastTaxYear": "Eelmine maksuaasta"
-    },
     "accounts": {
-      "title": "Sinu raamatupidajale",
-      "help": "Müük arvestatakse ürituse päevale. Bruto on see, mida kliendid maksid. Neto on see, mis jääb alles pärast tagastusi ja maksu.",
-      "gross": "Brutomüük",
-      "refunds": "Tagastused",
-      "net": "Netomüük",
-      "taxEstimated": "hinnatud sinu maksumäära põhjal",
-      "taxNone": "Sinu toiduautole pole maksumäära määratud, seega maksu siin ei arvutata.",
-      "byChannel": "Brutomüük kanalite kaupa",
-      "byPayment": "Brutomüük makseviiside kaupa",
       "online": "Veebis",
       "walkUp": "Kohapeal",
       "cardOnline": "Kaart veebis",
-      "payAtTruck": "Maksa kättesaamisel",
-      "cost": "Müüdud roogade kulu",
-      "profit": "Kasum",
-      "coverage": "{total, plural, one {Kulu on määratud {withCost} roale # müüdud roast} other {Kulu on määratud {withCost} roale # müüdud roast}}",
-      "partial": "Kuluta road jäetakse kulust välja, seega on see kasum tegelikust suurem. Lisa igale roale kulu vahekaardil Menüü.",
-      "noCosts": "Ühelgi roal pole veel kulu. Lisa oma roogadele kulu vahekaardil Menüü, et näha oma kasumit.",
-      "byEvent": "Ürituste kaupa",
-      "event": "Üritus",
-      "sales": "Netomüük",
-      "eventNoProfit": "Kriips tähendab, et kõigil seal müüdud roogadel pole kulu määratud."
+      "payAtTruck": "Maksa kättesaamisel"
     },
     "accountsCsv": {
       "header": {
@@ -4723,13 +4653,6 @@
       "noRate": "ilma määrata"
     },
     "daily": {
-      "title": "Päevasummad käibemaksumäärade kaupa",
-      "help": "Üks rida päeva ja käibemaksumäära kohta, sinu e-aruandluse platvormi jaoks.",
-      "period": "Periood",
-      "custom": "Valitud kuupäevad",
-      "from": "Alates",
-      "to": "Kuni",
-      "button": "Päevasummad käibemaksumäärade kaupa (CSV)",
       "badRange": "Vali alguskuupäev, mis on lõppkuupäevaga sama või varasem.",
       "failed": "Faili loomine ebaõnnestus — proovi uuesti."
     },
@@ -4756,17 +4679,12 @@
       "noRate": "{n, plural, one {{count} tellimus ilma käibemaksumäärata ei ole arvestatud.} other {{count} tellimust ilma käibemaksumäärata ei ole arvestatud.}}"
     },
     "accounting": {
-      "xero": "⬇ Xero",
-      "quickbooks": "⬇ QuickBooks",
-      "sage": "⬇ Sage",
-      "qbHidden": "QuickBooks ei saa arveid importida, kui müügimaks on seadistatud. Kasuta päevakokkuvõtet või ühenda QuickBooks jaotises Seaded.",
       "help": {
         "xero": "Ava Xeros Sales › Invoices › Import. Kreeditarved on samas failis.",
         "quickbooks": "Ava QuickBooksis Uus › Impordi andmed › Arved. Failis on ainult päevaarved: sisesta tagastused ja muudatused käsitsi päevakokkuvõtte põhjal.",
         "sage": "Loo Sage’is esmalt klient nimega „HatchGrab daily sales“ viitega HATCHGRAB. Seejärel impordi fail jaotises Müük › Kiirkanded."
       },
       "downloaded": "{n, plural, one {Alla laaditud # päev} other {Alla laaditud # päeva}}",
-      "noSales": "Selles perioodis müüki pole.",
       "err": {
         "noDays": "Nendel kuupäevadel pole veel lõpetatud müügipäevi.",
         "tooLong": "Vali korraga kuni üks aasta.",
@@ -4867,41 +4785,142 @@
       "accNote": "Turud, mis suleti varem või kus tellimused peatati, jäetakse automaatselt välja. Põhineb ainult HatchGrabis tehtud tellimustel."
     },
     "accountingTab": {
-      "settings": "Seaded ›",
       "notConnected": "Ühenda Xero või QuickBooks, et müük läheks automaatselt teele.",
-      "summariesTitle": "Päevakokkuvõtted",
-      "colDay": "Päev",
-      "colMarkets": "Turud",
-      "colTotal": "Kokku",
-      "colStatus": "Olek",
-      "colReference": "Viide",
-      "refund": "+ tagastus −{amount}",
-      "details": "Üksikasjad",
-      "download": "⬇ Laadi alla",
       "status": {
-        "sent": "Saadetud",
-        "draft": "Saadetud mustandina",
         "failed": "Saatmine ebaõnnestus — proovime uuesti",
         "paused": "Peatatud — vali konto uuesti",
-        "nothing": "Pole midagi saata",
-        "notTrading": "Ei kauplenud",
-        "waiting": "Ootel — lõpeta {event}, et päev valmis saaks",
-        "sending": "Saadetakse peagi"
+        "waiting": "Ootel — lõpeta {event}, et päev valmis saaks"
       }
     },
     "sales": {
-      "followsDates": "Kõik allpool järgib neid kuupäevi",
-      "average": "Keskmine tellimus",
-      "whatSold": "Mis müüs",
-      "allItems": "Kõik tooted ›",
-      "money": "Raha",
-      "dlOrders": "⬇ Tellimused (tabel)",
-      "dlEvents": "⬇ Üritused (tabel)",
-      "dlDaily": "⬇ Päevakokkuvõte",
-      "downloadHelp": "Xero, QuickBooksi ja Sage’i failid imporditakse otse sellesse programmi. Tabelid avanevad Excelis või Numbersis. FreeAgent: anna raamatupidajale päevakokkuvõte.",
-      "sentTo": "Saadetud: {program}",
-      "draftsOn": "mustandid sees",
-      "clamped": "Näidatakse nende kuupäevade viimast {n} päeva."
+      "whatSold": "Mis müüs"
+    },
+    "one": {
+      "chips": {
+        "label": "Kuupäevad",
+        "thisWeek": "See nädal",
+        "lastWeek": "Eelmine nädal",
+        "thisMonth": "See kuu",
+        "lastMonth": "Eelmine kuu",
+        "choose": "Vali kuupäevad"
+      },
+      "allMarkets": "Kõik turud",
+      "marketLabel": "Turg",
+      "noMarket": "Turuta",
+      "download": "Laadi alla",
+      "change": {
+        "week": "{pct} võrreldes eelmise nädalaga",
+        "month": "{pct} võrreldes eelmise kuuga",
+        "days": "{pct} võrreldes eelmise {n} päevaga"
+      },
+      "tile": {
+        "sales": "Müük",
+        "profit": "Kasum toodetelt",
+        "orders": "Tellimused",
+        "average": "Keskmine tellimus"
+      },
+      "profitPct": "{pct} müügist",
+      "profitHelp": "Müük miinus toodete kulu. Mitte kütus, kohatasud ega palgad.",
+      "profitAdd": "Lisa toodete kulud, et näha kasumit ›",
+      "profitPartial": "Arvesse lähevad ainult kuluga tooted.",
+      "also": "Lisaks: {list}",
+      "tips": "{amount} jootraha",
+      "refunded": "{amount} tagastatud",
+      "byDay": {
+        "title": "Päevade kaupa",
+        "day": "Päev",
+        "market": "Turg",
+        "orders": "Tellimused",
+        "sales": "Müük",
+        "profit": "Kasum toodetelt",
+        "trading": "{n, plural, one {# müügipäev} other {# müügipäeva}}",
+        "closed": "{n, plural, one {# päev suletud} other {# päeva suletud}}",
+        "tapHint": "puuduta päeva, et näha üksikasju",
+        "ordersN": "{n, plural, one {# tellimus} other {# tellimust}}",
+        "marketsN": "{n, plural, one {# turg} other {# turgu}}"
+      },
+      "status": {
+        "in": "✓ Saadetud: {program}",
+        "draft": "Mustand: {program}",
+        "tomorrow": "Saadetakse homme",
+        "attention": "! Vajab tähelepanu"
+      },
+      "corner": {
+        "connected": "✓ {program} igal hommikul",
+        "accounting": "Raamatupidamine ›",
+        "connectLine": "Saada müük automaatselt Xerosse või QuickBooksi",
+        "connect": "Ühenda ›"
+      },
+      "day": {
+        "markets": "Turud",
+        "sent": "Saadetud: {program}",
+        "orders": "Tellimused"
+      },
+      "sold": {
+        "all": "Kõik {n} toodet ›"
+      },
+      "paid": {
+        "title": "Kuidas kliendid maksid",
+        "online": "Kaart veebis",
+        "card": "Kaart kohapeal",
+        "cash": "Sularaha",
+        "unmarked": "Pole märgitud"
+      },
+      "seeAll": "Vaata kõiki {n} tellimust ›",
+      "back": "‹ Tagasi aruande juurde",
+      "accountingLinkOn": "✓ Raamatupidamine ›",
+      "none": {
+        "title": "Müüki ei olnud {from}–{to}",
+        "last": "Sinu viimane müük oli {date}.",
+        "show": "Näita nädalat alates {date}"
+      },
+      "banner": {
+        "failed": "{day} saatmine ebaõnnestus ({program}).",
+        "tryAgain": "Proovi uuesti",
+        "seeWhy": "Vaata põhjust",
+        "revoked": "{program} pole enam ühendatud. Müüki ei saadeta.",
+        "reconnect": "Ühenda uuesti"
+      },
+      "dl": {
+        "forYou": "Sulle",
+        "forAccountant": "Sinu raamatupidajale",
+        "summary": "Müügi kokkuvõte (PDF)",
+        "orders": "Kõik tellimused (CSV)",
+        "import": "{program} importfail",
+        "accountant": "Raamatupidaja aruanne (CSV)",
+        "daily": "Päevased {tax}-summad (CSV)",
+        "yours": "· sinu tarkvara",
+        "footer": "Kõik failid kasutavad ülal valitud kuupäevi ja turgu.",
+        "wholeMonth": "· {period}, terve kuu",
+        "wholeMonths": "· {period}, terved kuud",
+        "wholePeriod": "· {period}, terve periood",
+        "allMarkets": "· kõik turud",
+        "upsell": "Saada automaatselt Xerosse või QuickBooksi",
+        "pro": "Pro"
+      },
+      "print": {
+        "title": "Müügi kokkuvõte",
+        "footer": "Tehtud HatchGrabiga · {date}"
+      }
+    },
+    "panel": {
+      "close": "Sulge",
+      "at": "{day} kell {time}",
+      "each": "Igal hommikul saadetakse eilne müük programmi {program}. Kohapeal pole midagi vaja teha.",
+      "lastSent": "Viimati saadetud: {when} ({day}) · Järgmine: {next}",
+      "notSent": "Veel pole midagi saadetud · Järgmine: {next}",
+      "whatsSent": "Mis on saadetud",
+      "drafts": "Salvesta mustanditena programmi {program}",
+      "draftsHelp": "Kinnita iga päev programmis {program}, enne kui see on lõplik.",
+      "uses": "Sinu raamatupidaja kasutab",
+      "usesHelp": "Tõstab tema faili menüüs Laadi alla esimeseks.",
+      "usesOther": "Muu / ei tea",
+      "settings": "Raamatupidaja seaded",
+      "settingsHelp": "Sinu eest seadistatud. Muuda ainult siis, kui raamatupidaja palub.",
+      "where": "Kuhu müük ja maksed lähevad",
+      "missing": "See konto puudub. Vali konto või loo puuduvad kontod.",
+      "setUp": "Loo puuduvad kontod",
+      "stripe": "Kas kasutad ka Stripe’i enda {program}-rakendust? Seo Stripe’i väljamaksed kontoga „Stripe’i vahekonto“, mitte müügiga, et müüki ei loetaks kaks korda."
     }
   },
   "socialPosts": {

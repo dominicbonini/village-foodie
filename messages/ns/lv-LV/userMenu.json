@@ -18,5 +18,7 @@
   "loyalty": "Lojalitāte",
   "devPreview": "Izstrādes priekšskatījums",
   "devAccounting": "Grāmatvedības savienojums",
-  "devXeroConnected": "Izlikties, ka Xero ir pievienots"
+  "devXeroConnected": "Izlikties, ka Xero ir pievienots",
+  "devDayFailed": "Izlikties, ka diena netika nosūtīta",
+  "devXeroRevoked": "Izlikties, ka Xero ir atvienots"
 }

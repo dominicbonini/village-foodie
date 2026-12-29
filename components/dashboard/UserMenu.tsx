@@ -60,10 +60,12 @@ interface UserMenuProps {
 
 /* reports-sales-1: DEV PREVIEW (dev server only). Switches that write this browser's cookies and reload:
  *   Loyalty                    → hg-loyalty-local=on|off            (lib/loyalty/gate.ts) — on by default
- *   Accounting connection      → hg-accounting-preview=on|off       (lib/accounting/preview.ts — Settings › Accounting, Reports › Sales' "Sent to …")
+ *   Accounting connection      → hg-accounting-preview=on|off       (lib/accounting/preview.ts — Reports › Sales and its Accounting panel)
  *                                hg-accounting-connection=on|off    (lib/accounting/connection-shown.ts — the website's wording) — on by default
  *   Pretend Xero is connected  → hg-accounting-preview=connected    stamps-colour-1 (29 Dec 2026): OFF by default — without it the preview
  *                                                                   shows the real not-connected state (Connect buttons needing keys)
+ *   Pretend a day didn't send  → hg-accounting-preview-trouble=failed   reports-one-1 (29 Dec 2026): only while "Pretend Xero is connected"
+ *   Pretend Xero is disconnected → hg-accounting-preview-trouble=revoked  is on — Reports › Sales' amber / red banner, statuses and panel
  * A production build never reads any of them (scripts/reports-sales-1.cjs proves it). */
 const DEV_COOKIE_AGE = 60 * 60 * 24 * 365
 function readCookie(name: string): string | null {
@@ -71,11 +73,12 @@ function readCookie(name: string): string | null {
   return null
 }
 function writeCookie(name: string, value: string) { document.cookie = `${name}=${value}; path=/; max-age=${DEV_COOKIE_AGE}; samesite=lax` }
-type DevLabel = 'devPreview' | 'loyalty' | 'devAccounting' | 'devXeroConnected'
+type DevLabel = 'devPreview' | 'loyalty' | 'devAccounting' | 'devXeroConnected' | 'devDayFailed' | 'devXeroRevoked'
 function DevPreviewSection({ label }: { label: (k: DevLabel) => string }) {
   const loyaltyOn = readCookie('hg-loyalty-local') !== 'off'
   const accountingOn = readCookie('hg-accounting-preview') !== 'off'
   const xeroOn = accountingOn && readCookie('hg-accounting-preview') === 'connected'
+  const trouble = xeroOn ? readCookie('hg-accounting-preview-trouble') : null
   const set = (pairs: [string, string][]) => { pairs.forEach(([n, v]) => writeCookie(n, v)); window.location.reload() }
   const row = (k: DevLabel, on: boolean, flip: () => void, attr: Record<string, string>, disabled = false) => (
     <div className="flex items-center justify-between py-1" {...attr}>
@@ -91,6 +94,10 @@ function DevPreviewSection({ label }: { label: (k: DevLabel) => string }) {
         { 'data-dev-preview-accounting': accountingOn ? 'on' : 'off' })}
       {row('devXeroConnected', xeroOn, () => set([['hg-accounting-preview', xeroOn ? 'on' : 'connected'], ['hg-accounting-connection', 'on']]),
         { 'data-dev-preview-xero': xeroOn ? 'on' : 'off' }, !accountingOn)}
+      {row('devDayFailed', trouble === 'failed', () => set([['hg-accounting-preview-trouble', trouble === 'failed' ? 'none' : 'failed']]),
+        { 'data-dev-preview-day-failed': trouble === 'failed' ? 'on' : 'off' }, !xeroOn)}
+      {row('devXeroRevoked', trouble === 'revoked', () => set([['hg-accounting-preview-trouble', trouble === 'revoked' ? 'none' : 'revoked']]),
+        { 'data-dev-preview-xero-revoked': trouble === 'revoked' ? 'on' : 'off' }, !xeroOn)}
     </div>
   )
 }

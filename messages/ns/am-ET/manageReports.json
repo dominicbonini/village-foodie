@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 የቀን ክልል",
-    "event": "📍 ዝግጅት",
-    "filterBy": "በዚህ ያጣሩ",
     "range": "<from></from><sep>እስከ</sep><until></until>",
-    "selectEvent": "ዝግጅት ይምረጡ…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "ዝግጅት",
-    "viewReport": "ሪፖርቱን ይመልከቱ",
     "loading": "በመጫን ላይ…",
     "orders": "📋 ትዕዛዞች",
     "items": "📦 ንጥሎች",
     "exportCsv": "⬇ CSV ያውርዱ"
   },
-  "empty": {
-    "noOrders": "ለዚህ ጊዜ ምንም ትዕዛዝ አልተገኘም።",
-    "selectEvent": "ሪፖርቱን ለማየት ከላይ ዝግጅት ይምረጡ።"
-  },
-  "revenue": {
-    "title": "የገቢ ዝርዝር",
-    "deals": "የጥምር ምግብ (ኮምቦ) ገቢ",
-    "modifiers": "የአማራጮች ተጨማሪ ክፍያ",
-    "foodSales": "የምግብ ሽያጭ",
-    "total": "ጠቅላላ ድምር",
-    "other": "ሌላ",
-    "tax": "ታክስ",
-    "tips": "ጉርሻዎች",
-    "serviceFees": "የአገልግሎት ክፍያዎች",
-    "cardFees": "የካርድ አገልግሎት ክፍያዎች"
-  },
-  "dealsCard": {
-    "title": "ጥምር ምግቦች (ኮምቦ)"
-  },
-  "custom": {
-    "title": "ብጁ አማራጮች",
-    "paidModifiers": "የሚከፈልባቸው አማራጮች",
-    "customerNotes": "የደንበኞች ማስታወሻዎች",
-    "note": "“{note}”"
-  },
   "table": {
     "item": "ንጥል",
-    "modifier": "አማራጭ",
     "qty": "ብዛት",
     "total": "ጠቅላላ ድምር",
     "date": "ቀን",
@@ -82,37 +49,11 @@
     "customerOnline": "ደንበኛ በኦንላይን",
     "placedByTruck": "በምግብ መኪናው የገባ"
   },
-  "presets": {
-    "label": "ጊዜ",
-    "custom": "የራስዎ ቀኖች",
-    "thisMonth": "በዚህ ወር",
-    "lastMonth": "ባለፈው ወር",
-    "lastQuarter": "ባለፈው ሩብ ዓመት",
-    "lastTaxYear": "ባለፈው የግብር ዓመት"
-  },
   "accounts": {
-    "title": "ለሂሳብ ባለሙያዎ",
-    "help": "ሽያጮች የሚቆጠሩት በዝግጅቱ ቀን ነው። ጠቅላላ ማለት ደንበኞች የከፈሉት ነው። የተጣራ ማለት ተመላሽ ገንዘብና ታክስ ከተቀነሰ በኋላ የሚቀረው ነው።",
-    "gross": "ጠቅላላ ሽያጭ",
-    "refunds": "ተመላሽ ገንዘብ",
-    "net": "የተጣራ ሽያጭ",
-    "taxEstimated": "ከታክስ መጠንዎ የተገመተ",
-    "taxNone": "ለምግብ መኪናዎ ምንም የታክስ መጠን አልተቀመጠም፤ ስለዚህ እዚህ ምንም ታክስ አይሰላም።",
-    "byChannel": "ጠቅላላ ሽያጭ በሽያጭ መንገድ",
-    "byPayment": "ጠቅላላ ሽያጭ በክፍያ ዓይነት",
     "online": "ኦንላይን",
     "walkUp": "በቦታው የሚሰጥ ትዕዛዝ",
     "cardOnline": "በኦንላይን በካርድ",
-    "payAtTruck": "ሲወስዱ ይክፈሉ",
-    "cost": "የተሸጡ ምግቦች ወጪ",
-    "profit": "ትርፍ",
-    "coverage": "{total, plural, one {ከተሸጠው # ምግብ ውስጥ ወጪ የተቀመጠላቸው፦ {withCost}} other {ከተሸጡት # ምግቦች ውስጥ ወጪ የተቀመጠላቸው፦ {withCost}}}",
-    "partial": "ወጪ ያልተቀመጠላቸው ምግቦች ከወጪው ውስጥ አልተካተቱም፤ ስለዚህ ይህ ትርፍ ከእውነተኛው ከፍ ያለ ነው። በሜኑ ውስጥ ለእያንዳንዱ ምግብ ወጪ ያክሉ።",
-    "noCosts": "እስካሁን ምንም ምግብ ወጪ የለውም። ትርፍዎን ለማየት በሜኑ ውስጥ ለምግቦችዎ ወጪ ያክሉ።",
-    "byEvent": "በዝግጅት",
-    "event": "ዝግጅት",
-    "sales": "የተጣራ ሽያጭ",
-    "eventNoProfit": "ሰረዝ (—) ማለት እዚያ የተሸጡት ሁሉም ምግቦች ወጪ የላቸውም ማለት ነው።"
+    "payAtTruck": "ሲወስዱ ይክፈሉ"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "ያለ መጠን"
   },
   "daily": {
-    "title": "ዕለታዊ ድምሮች በVAT መጠን",
-    "help": "ለእያንዳንዱ ቀንና የVAT መጠን አንድ ረድፍ — ለኤሌክትሮኒክ ሪፖርት ማቅረቢያ መድረክዎ።",
-    "period": "ጊዜ",
-    "custom": "የራስዎ ቀኖች",
-    "from": "ከ",
-    "to": "እስከ",
-    "button": "ዕለታዊ ድምሮች በVAT መጠን (CSV)",
     "badRange": "ከማብቂያው ቀን ያልዘገየ የመጀመሪያ ቀን ይምረጡ።",
     "failed": "ፋይሉን መፍጠር አልተቻለም — እባክዎ እንደገና ይሞክሩ።"
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {VAT መጠን የሌለው {count} ትዕዛዝ አልተካተተም።} other {VAT መጠን የሌላቸው {count} ትዕዛዞች አልተካተቱም።}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "የሽያጭ ታክስ ሲዋቀር QuickBooks ኢንቮይሶችን ማስመጣት አይችልም። ዕለታዊ ማጠቃለያውን ይጠቀሙ፣ ወይም QuickBooksን በቅንብሮች ውስጥ ያገናኙ።",
     "help": {
       "xero": "በXero ውስጥ ወደ Sales › Invoices › Import ይሂዱ። የክሬዲት ማስታወሻዎችም በዚያው ፋይል ውስጥ ናቸው።",
       "quickbooks": "በQuickBooks ውስጥ ወደ New › Import data › Invoices ይሂዱ። ፋይሉ ዕለታዊ ኢንቮይሶችን ብቻ ይዟል፦ ተመላሽ ገንዘቦችንና ለውጦችን ከዕለታዊ ማጠቃለያው በእጅ ያስገቡ።",
       "sage": "በSage ውስጥ መጀመሪያ «HatchGrab daily sales» የሚባል ደንበኛ በHATCHGRAB ማጣቀሻ ይፍጠሩ። ከዚያ ፋይሉን በSales › Quick entries ስር ያስመጡ።"
     },
     "downloaded": "{n, plural, one {# ቀን ወርዷል} other {# ቀናት ወርደዋል}}",
-    "noSales": "በእነዚህ ቀናት ምንም ሽያጭ የለም።",
     "err": {
       "noDays": "በእነዚህ ቀናት ውስጥ እስካሁን የተጠናቀቀ የሽያጭ ቀን የለም።",
       "tooLong": "በአንድ ጊዜ አንድ ዓመት ወይም ከዚያ ያነሰ ይምረጡ።",
@@ -290,40 +219,141 @@
     "accNote": "ቀደም ብለው የተዘጉ ወይም ትዕዛዞችን ቀደም ብለው ያቆሙ ገበያዎች በራስ-ሰር አይቆጠሩም። በHatchGrab በተወሰዱ ትዕዛዞች ላይ ብቻ የተመሠረተ።"
   },
   "accountingTab": {
-    "settings": "ቅንብሮች ›",
     "notConnected": "ሽያጭዎን በራስ-ሰር ለመላክ Xeroን ወይም QuickBooksን ያገናኙ።",
-    "summariesTitle": "ዕለታዊ ማጠቃለያዎች",
-    "colDay": "ቀን",
-    "colMarkets": "ገበያዎች",
-    "colTotal": "ጠቅላላ ድምር",
-    "colStatus": "ሁኔታ",
-    "colReference": "ማጣቀሻ",
-    "refund": "+ ተመላሽ −{amount}",
-    "details": "ዝርዝሮች",
-    "download": "⬇ ያውርዱ",
     "status": {
-      "sent": "ተልኳል",
-      "draft": "እንደ ረቂቅ ተልኳል",
       "failed": "መላክ አልተቻለም — እንደገና በመሞከር ላይ",
       "paused": "ቆሟል — ሂሳቡን እንደገና ይምረጡ",
-      "nothing": "የሚላክ ነገር የለም",
-      "notTrading": "የሽያጭ ቀን አልነበረም",
-      "waiting": "በመጠባበቅ ላይ — ይህን ቀን ለመጨረስ {event} የሚለውን ዝግጅት ይዝጉ",
-      "sending": "በቅርቡ ይላካል"
+      "waiting": "በመጠባበቅ ላይ — ይህን ቀን ለመጨረስ {event} የሚለውን ዝግጅት ይዝጉ"
     }
   },
   "sales": {
-    "followsDates": "ከታች ያለው ሁሉ በእነዚህ ቀኖች ነው",
-    "average": "አማካይ ትዕዛዝ",
-    "whatSold": "የተሸጠው",
-    "allItems": "ሁሉም ዕቃዎች ›",
-    "money": "ገንዘብ",
-    "dlOrders": "⬇ ትዕዛዞች (የተመን ሉህ)",
-    "dlEvents": "⬇ ዝግጅቶች (የተመን ሉህ)",
-    "dlDaily": "⬇ ዕለታዊ ማጠቃለያ",
-    "downloadHelp": "የXero፣ የQuickBooks እና የSage ፋይሎች በቀጥታ ወደዚያ ፕሮግራም ይገባሉ። የተመን ሉሆቹ በExcel ወይም በNumbers ይከፈታሉ። FreeAgent፦ ዕለታዊ ማጠቃለያውን ለሂሳብ ባለሙያዎ ይስጡ።",
-    "sentTo": "ወደ {program} ተልኳል",
-    "draftsOn": "ረቂቆች በርተዋል",
-    "clamped": "የእነዚህ ቀኖች የመጨረሻ {n} ቀናት እየታዩ ነው።"
+    "whatSold": "የተሸጠው"
+  },
+  "one": {
+    "chips": {
+      "label": "ቀኖች",
+      "thisWeek": "ይህ ሳምንት",
+      "lastWeek": "ያለፈው ሳምንት",
+      "thisMonth": "ይህ ወር",
+      "lastMonth": "ያለፈው ወር",
+      "choose": "ቀኖችን ይምረጡ"
+    },
+    "allMarkets": "ሁሉም ገበያዎች",
+    "marketLabel": "ገበያ",
+    "noMarket": "ገበያ የለም",
+    "download": "ያውርዱ",
+    "change": {
+      "week": "ካለፈው ሳምንት አንጻር {pct}",
+      "month": "ካለፈው ወር አንጻር {pct}",
+      "days": "ካለፉት {n} ቀናት አንጻር {pct}"
+    },
+    "tile": {
+      "sales": "ሽያጭ",
+      "profit": "የንጥሎች ትርፍ",
+      "orders": "ትዕዛዞች",
+      "average": "አማካይ ትዕዛዝ"
+    },
+    "profitPct": "ከሽያጭ {pct}",
+    "profitHelp": "ሽያጭ ሲቀነስ የንጥሎች ወጪ። ነዳጅ፣ የቦታ ክፍያ ወይም ደመወዝ አይጨምርም።",
+    "profitAdd": "ትርፍን ለማየት የንጥሎች ወጪ ያክሉ ›",
+    "profitPartial": "የሚቆጠሩት ወጪ ያላቸው ንጥሎች ብቻ ናቸው።",
+    "also": "በተጨማሪ፦ {list}",
+    "tips": "{amount} ጉርሻ",
+    "refunded": "{amount} ተመላሽ",
+    "byDay": {
+      "title": "በቀን",
+      "day": "ቀን",
+      "market": "ገበያ",
+      "orders": "ትዕዛዞች",
+      "sales": "ሽያጭ",
+      "profit": "የንጥሎች ትርፍ",
+      "trading": "{n, plural, one {# የሥራ ቀን} other {# የሥራ ቀናት}}",
+      "closed": "{n, plural, one {# የተዘጋ ቀን} other {# የተዘጉ ቀናት}}",
+      "tapHint": "ዝርዝሩን ለማየት ቀን ይንኩ",
+      "ordersN": "{n, plural, one {# ትዕዛዝ} other {# ትዕዛዞች}}",
+      "marketsN": "{n, plural, one {# ገበያ} other {# ገበያዎች}}"
+    },
+    "status": {
+      "in": "✓ በ{program} ውስጥ",
+      "draft": "በ{program} ረቂቅ",
+      "tomorrow": "ነገ ይላካል",
+      "attention": "! ትኩረት ያስፈልገዋል"
+    },
+    "corner": {
+      "connected": "✓ በየማለዳው ወደ {program}",
+      "accounting": "ሂሳብ አያያዝ ›",
+      "connectLine": "ሽያጭን ወደ Xero ወይም QuickBooks በራስ-ሰር ይላኩ",
+      "connect": "ያገናኙ ›"
+    },
+    "day": {
+      "markets": "ገበያዎች",
+      "sent": "ወደ {program} የተላከ",
+      "orders": "ትዕዛዞች"
+    },
+    "sold": {
+      "all": "ሁሉም {n} ንጥሎች ›"
+    },
+    "paid": {
+      "title": "ደንበኞች እንዴት እንደከፈሉ",
+      "online": "በኦንላይን በካርድ",
+      "card": "ሲወስዱ በካርድ",
+      "cash": "ጥሬ ገንዘብ",
+      "unmarked": "ያልተመዘገበ"
+    },
+    "seeAll": "ሁሉንም {n} ትዕዛዞች ይመልከቱ ›",
+    "back": "‹ ወደ ሪፖርቱ ይመለሱ",
+    "accountingLinkOn": "✓ ሂሳብ አያያዝ ›",
+    "none": {
+      "title": "ከ{from} እስከ {to} ምንም ሽያጭ የለም",
+      "last": "የመጨረሻው ሽያጭዎ {date} ነበር።",
+      "show": "የ{date} ሳምንትን ያሳዩ"
+    },
+    "banner": {
+      "failed": "የ{day} ሽያጭ ወደ {program} አልተላከም።",
+      "tryAgain": "እንደገና ይሞክሩ",
+      "seeWhy": "ምክንያቱን ይመልከቱ",
+      "revoked": "{program} ተቋርጧል። ሽያጮች እየተላኩ አይደሉም።",
+      "reconnect": "እንደገና ያገናኙ"
+    },
+    "dl": {
+      "forYou": "ለእርስዎ",
+      "forAccountant": "ለሂሳብ ባለሙያዎ",
+      "summary": "የሽያጭ ማጠቃለያ (PDF)",
+      "orders": "ሁሉም ትዕዛዞች (CSV)",
+      "import": "የ{program} ማስገቢያ ፋይል",
+      "accountant": "የሂሳብ ባለሙያ ሪፖርት (CSV)",
+      "daily": "ዕለታዊ የ{tax} ድምሮች (CSV)",
+      "yours": "· የእርስዎ ሶፍትዌር",
+      "footer": "ሁሉም ፋይሎች ከላይ ያሉትን ቀኖችና ገበያ ይጠቀማሉ።",
+      "wholeMonth": "· {period}፣ ሙሉ ወር",
+      "wholeMonths": "· {period}፣ ሙሉ ወራት",
+      "wholePeriod": "· {period}፣ ሙሉ ጊዜ",
+      "allMarkets": "· ሁሉም ገበያዎች",
+      "upsell": "ሽያጭን ወደ Xero ወይም QuickBooks በራስ-ሰር ይላኩ",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "የሽያጭ ማጠቃለያ",
+      "footer": "በHatchGrab የተዘጋጀ · {date}"
+    }
+  },
+  "panel": {
+    "close": "ይዝጉ",
+    "at": "{day} {time}",
+    "each": "በየማለዳው የትናንቱ ሽያጭ ወደ {program} ይሄዳል። በመኪናው ላይ ምንም ማድረግ አያስፈልግም።",
+    "lastSent": "መጨረሻ የተላከው፦ {when} ({day}) · ቀጣይ፦ {next}",
+    "notSent": "እስካሁን ምንም አልተላከም · ቀጣይ፦ {next}",
+    "whatsSent": "የተላከው",
+    "drafts": "በ{program} እንደ ረቂቅ ያስቀምጡ",
+    "draftsHelp": "እያንዳንዱ ቀን የመጨረሻ ከመሆኑ በፊት በ{program} ያጽድቁ።",
+    "uses": "የሂሳብ ባለሙያዎ የሚጠቀሙት",
+    "usesHelp": "ፋይላቸውን በ«ያውርዱ» ውስጥ መጀመሪያ ያደርጋል።",
+    "usesOther": "ሌላ / እርግጠኛ አይደለሁም",
+    "settings": "የሂሳብ ባለሙያ ቅንብሮች",
+    "settingsHelp": "ለእርስዎ ተዘጋጅቷል። የሂሳብ ባለሙያዎ ከጠየቁ ብቻ እነዚህን ይቀይሩ።",
+    "where": "ሽያጭና ክፍያዎች የሚሄዱበት",
+    "missing": "ይህ ሂሳብ የለም። አንዱን ይምረጡ ወይም የጎደሉትን ሂሳቦች ያዘጋጁ።",
+    "setUp": "የጎደሉትን ሂሳቦች ያዘጋጁ",
+    "stripe": "የStripeን የራሱን የ{program} መተግበሪያ ደግሞ ይጠቀማሉ? ሽያጮች ሁለት ጊዜ እንዳይቆጠሩ የStripe ክፍያ ዝውውሮችን ከሽያጭ ጋር ሳይሆን ከ«የStripe ማስተላለፊያ ሂሳብ» ጋር ያዛምዱ።"
   }
 }

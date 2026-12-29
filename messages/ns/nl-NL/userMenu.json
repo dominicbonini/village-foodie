@@ -18,5 +18,7 @@
   "loyalty": "Klantbinding",
   "devPreview": "Dev-voorbeeld",
   "devAccounting": "Boekhoudkoppeling",
-  "devXeroConnected": "Doen alsof Xero gekoppeld is"
+  "devXeroConnected": "Doen alsof Xero gekoppeld is",
+  "devDayFailed": "Doen alsof een dag niet verstuurd is",
+  "devXeroRevoked": "Doen alsof Xero ontkoppeld is"
 }

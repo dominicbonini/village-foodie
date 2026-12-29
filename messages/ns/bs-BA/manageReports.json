@@ -1,46 +1,13 @@
 {
   "filter": {
-    "dateRange": "📅 Raspon datuma",
-    "event": "📍 Događaj",
-    "filterBy": "Filtriraj po",
     "range": "<from></from><sep>do</sep><until></until>",
-    "selectEvent": "Odaberite događaj…",
-    "eventOption": "{venue} · {date}",
-    "unnamedEvent": "Događaj",
-    "viewReport": "Prikaži izvještaj",
     "loading": "Učitavanje…",
     "orders": "📋 Narudžbe",
     "items": "📦 Artikli",
     "exportCsv": "⬇ Izvezi CSV"
   },
-  "empty": {
-    "noOrders": "Za ovaj period nema narudžbi.",
-    "selectEvent": "Odaberite događaj iznad da vidite njegov izvještaj."
-  },
-  "revenue": {
-    "title": "Pregled prihoda",
-    "deals": "Prihod od kombo menija",
-    "modifiers": "Doplate za dodatke",
-    "foodSales": "Prodaja hrane",
-    "total": "Ukupno",
-    "other": "Ostalo",
-    "tax": "Porez",
-    "tips": "Napojnice",
-    "serviceFees": "Naknade za uslugu",
-    "cardFees": "Naknade za karticu"
-  },
-  "dealsCard": {
-    "title": "Kombo meniji"
-  },
-  "custom": {
-    "title": "Prilagođavanja",
-    "paidModifiers": "Plaćeni dodaci",
-    "customerNotes": "Napomene kupaca",
-    "note": "„{note}“"
-  },
   "table": {
     "item": "Artikal",
-    "modifier": "Dodatak",
     "qty": "Kol.",
     "total": "Ukupno",
     "date": "Datum",
@@ -82,37 +49,11 @@
     "customerOnline": "Kupac online",
     "placedByTruck": "Dodao food truck"
   },
-  "presets": {
-    "label": "Period",
-    "custom": "Prilagođeni datumi",
-    "thisMonth": "Ovaj mjesec",
-    "lastMonth": "Prošli mjesec",
-    "lastQuarter": "Prošli kvartal",
-    "lastTaxYear": "Prošla poreska godina"
-  },
   "accounts": {
-    "title": "Za vašeg računovođu",
-    "help": "Prodaja se računa na dan događaja. Bruto je ono što su kupci platili. Neto je ono što ostane nakon povrata novca i poreza.",
-    "gross": "Bruto prodaja",
-    "refunds": "Povrati novca",
-    "net": "Neto prodaja",
-    "taxEstimated": "procijenjeno na osnovu vaše poreske stope",
-    "taxNone": "Za vaš food truck nije postavljena poreska stopa, pa se porez ovdje ne izračunava.",
-    "byChannel": "Bruto prodaja po kanalu",
-    "byPayment": "Bruto prodaja po načinu plaćanja",
     "online": "Online",
     "walkUp": "Na licu mjesta",
     "cardOnline": "Kartica online",
-    "payAtTruck": "Platite pri preuzimanju",
-    "cost": "Trošak prodanih jela",
-    "profit": "Dobit",
-    "coverage": "{total, plural, one {Trošak je postavljen za {withCost} od # prodanog jela} few {Trošak je postavljen za {withCost} od # prodana jela} other {Trošak je postavljen za {withCost} od # prodanih jela}}",
-    "partial": "Jela bez troška nisu uračunata u trošak, pa je ova dobit veća nego što stvarno jeste. Dodajte trošak svakom jelu u Meniju.",
-    "noCosts": "Nijedno jelo još nema trošak. Dodajte trošak svojim jelima u Meniju da vidite svoju dobit.",
-    "byEvent": "Po događaju",
-    "event": "Događaj",
-    "sales": "Neto prodaja",
-    "eventNoProfit": "Crtica znači da nema svako jelo prodano tamo postavljen trošak."
+    "payAtTruck": "Platite pri preuzimanju"
   },
   "accountsCsv": {
     "header": {
@@ -146,13 +87,6 @@
     "noRate": "bez stope"
   },
   "daily": {
-    "title": "Dnevni zbirovi po stopama PDV-a",
-    "help": "Jedan red po danu i stopi PDV-a, za vašu platformu za e-izvještavanje.",
-    "period": "Period",
-    "custom": "Prilagođeni datumi",
-    "from": "Od",
-    "to": "Do",
-    "button": "Dnevni zbirovi po stopama PDV-a (CSV)",
     "badRange": "Odaberite početni datum koji nije nakon krajnjeg.",
     "failed": "Pravljenje datoteke nije uspjelo — pokušajte ponovo."
   },
@@ -179,17 +113,12 @@
     "noRate": "{n, plural, one {{count} narudžba bez stope PDV-a nije uključena.} few {{count} narudžbe bez stope PDV-a nisu uključene.} other {{count} narudžbi bez stope PDV-a nije uključeno.}}"
   },
   "accounting": {
-    "xero": "⬇ Xero",
-    "quickbooks": "⬇ QuickBooks",
-    "sage": "⬇ Sage",
-    "qbHidden": "QuickBooks ne može uvesti fakture kada je postavljen porez na promet. Koristite dnevni sažetak ili povežite QuickBooks u Postavkama.",
     "help": {
       "xero": "U programu Xero idite na Sales › Invoices › Import. Knjižna odobrenja su u istoj datoteci.",
       "quickbooks": "U programu QuickBooks idite na Novo › Uvoz podataka › Fakture. Datoteka sadrži samo dnevne fakture: povrate i izmjene unesite ručno prema dnevnom sažetku.",
       "sage": "U programu Sage prvo kreirajte kupca „HatchGrab daily sales“ s referencom HATCHGRAB. Zatim uvezite datoteku u Prodaja › Brzi unosi."
     },
     "downloaded": "{n, plural, one {Preuzet # dan} few {Preuzeta # dana} other {Preuzeto # dana}}",
-    "noSales": "Nema prodaje u ovom periodu.",
     "err": {
       "noDays": "U ovom periodu još nema završenih prodajnih dana.",
       "tooLong": "Odaberite najviše godinu dana odjednom.",
@@ -290,40 +219,141 @@
     "accNote": "Pijace koje su ranije zatvorene ili su ranije zaustavile narudžbe automatski se izostavljaju. Zasnovano samo na narudžbama primljenim u aplikaciji HatchGrab."
   },
   "accountingTab": {
-    "settings": "Postavke ›",
     "notConnected": "Povežite Xero ili QuickBooks da biste prodaju slali automatski.",
-    "summariesTitle": "Dnevni sažeci",
-    "colDay": "Dan",
-    "colMarkets": "Pijace",
-    "colTotal": "Ukupno",
-    "colStatus": "Status",
-    "colReference": "Referenca",
-    "refund": "+ povrat −{amount}",
-    "details": "Detalji",
-    "download": "⬇ Preuzmi",
     "status": {
-      "sent": "Poslano",
-      "draft": "Poslano kao nacrt",
       "failed": "Slanje nije uspjelo — ponovni pokušaj",
       "paused": "Pauzirano — ponovo odaberite konto",
-      "nothing": "Nema ništa za slanje",
-      "notTrading": "Neradni dan",
-      "waiting": "Čeka — zatvorite {event} da završite ovaj dan",
-      "sending": "Uskoro se šalje"
+      "waiting": "Čeka — zatvorite {event} da završite ovaj dan"
     }
   },
   "sales": {
-    "followsDates": "Sve ispod prati ove datume",
-    "average": "Prosječna narudžba",
-    "whatSold": "Šta se prodalo",
-    "allItems": "Sve stavke ›",
-    "money": "Novac",
-    "dlOrders": "⬇ Narudžbe (tabela)",
-    "dlEvents": "⬇ Događaji (tabela)",
-    "dlDaily": "⬇ Dnevni sažetak",
-    "downloadHelp": "Datoteke za Xero, QuickBooks i Sage uvoze se direktno u taj program. Tabele se otvaraju u Excelu ili Numbersu. FreeAgent: računovođi dajte dnevni sažetak.",
-    "sentTo": "Poslano u {program}",
-    "draftsOn": "nacrti uključeni",
-    "clamped": "Prikazani su posljednji dani ovih datuma: {n}."
+    "whatSold": "Šta se prodalo"
+  },
+  "one": {
+    "chips": {
+      "label": "Datumi",
+      "thisWeek": "Ova sedmica",
+      "lastWeek": "Prošla sedmica",
+      "thisMonth": "Ovaj mjesec",
+      "lastMonth": "Prošli mjesec",
+      "choose": "Odaberi datume"
+    },
+    "allMarkets": "Sve pijace",
+    "marketLabel": "Pijaca",
+    "noMarket": "Bez pijace",
+    "download": "Preuzmi",
+    "change": {
+      "week": "{pct} u odnosu na prethodnu sedmicu",
+      "month": "{pct} u odnosu na prethodni mjesec",
+      "days": "{pct} u odnosu na {n, plural, one {prethodni # dan} few {prethodna # dana} other {prethodnih # dana}}"
+    },
+    "tile": {
+      "sales": "Prodaja",
+      "profit": "Dobit na artiklima",
+      "orders": "Narudžbe",
+      "average": "Prosječna narudžba"
+    },
+    "profitPct": "{pct} prodaje",
+    "profitHelp": "Prodaja umanjena za troškove artikala. Bez goriva, zakupa mjesta i plata.",
+    "profitAdd": "Dodajte troškove artikala da vidite dobit ›",
+    "profitPartial": "Računaju se samo artikli s unesenim troškom.",
+    "also": "Također: {list}",
+    "tips": "{amount} napojnica",
+    "refunded": "{amount} vraćeno",
+    "byDay": {
+      "title": "Po danima",
+      "day": "Dan",
+      "market": "Pijaca",
+      "orders": "Narudžbe",
+      "sales": "Prodaja",
+      "profit": "Dobit na artiklima",
+      "trading": "{n, plural, one {# radni dan} few {# radna dana} other {# radnih dana}}",
+      "closed": "{n, plural, one {# dan zatvoreno} few {# dana zatvoreno} other {# dana zatvoreno}}",
+      "tapHint": "dodirnite dan za detalje",
+      "ordersN": "{n, plural, one {# narudžba} few {# narudžbe} other {# narudžbi}}",
+      "marketsN": "{n, plural, one {# pijaca} few {# pijace} other {# pijaca}}"
+    },
+    "status": {
+      "in": "✓ U programu {program}",
+      "draft": "Nacrt u programu {program}",
+      "tomorrow": "Šalje se sutra",
+      "attention": "! Treba provjeriti"
+    },
+    "corner": {
+      "connected": "✓ {program} svako jutro",
+      "accounting": "Računovodstvo ›",
+      "connectLine": "Šaljite prodaju u Xero ili QuickBooks automatski",
+      "connect": "Poveži ›"
+    },
+    "day": {
+      "markets": "Pijace",
+      "sent": "Poslano u program {program}",
+      "orders": "Narudžbe"
+    },
+    "sold": {
+      "all": "Svi artikli ({n}) ›"
+    },
+    "paid": {
+      "title": "Kako su kupci platili",
+      "online": "Kartica online",
+      "card": "Kartica kod food trucka",
+      "cash": "Gotovina",
+      "unmarked": "Nije zabilježeno"
+    },
+    "seeAll": "Prikaži sve narudžbe ({n}) ›",
+    "back": "‹ Nazad na izvještaj",
+    "accountingLinkOn": "✓ Računovodstvo ›",
+    "none": {
+      "title": "Nema prodaje od {from} do {to}",
+      "last": "Posljednja prodaja bila je {date}.",
+      "show": "Prikaži sedmicu od {date}"
+    },
+    "banner": {
+      "failed": "Dan {day} nije poslan u program {program}.",
+      "tryAgain": "Pokušaj ponovo",
+      "seeWhy": "Pogledaj zašto",
+      "revoked": "Program {program} nije povezan. Prodaja se ne šalje.",
+      "reconnect": "Ponovo poveži"
+    },
+    "dl": {
+      "forYou": "Za vas",
+      "forAccountant": "Za vašeg računovođu",
+      "summary": "Sažetak prodaje (PDF)",
+      "orders": "Sve narudžbe (CSV)",
+      "import": "Datoteka za uvoz u {program}",
+      "accountant": "Izvještaj za računovođu (CSV)",
+      "daily": "{tax} po danima (CSV)",
+      "yours": "· vaš program",
+      "footer": "Sve datoteke koriste gore odabrane datume i pijacu.",
+      "wholeMonth": "· {period}, cijeli mjesec",
+      "wholeMonths": "· {period}, cijeli mjeseci",
+      "wholePeriod": "· {period}, cijeli period",
+      "allMarkets": "· sve pijace",
+      "upsell": "Šaljite u Xero ili QuickBooks automatski",
+      "pro": "Pro"
+    },
+    "print": {
+      "title": "Sažetak prodaje",
+      "footer": "Napravljeno u aplikaciji HatchGrab · {date}"
+    }
+  },
+  "panel": {
+    "close": "Zatvori",
+    "at": "{day} u {time}",
+    "each": "Svakog jutra jučerašnja prodaja ide u program {program}. Kod food trucka ne morate ništa raditi.",
+    "lastSent": "Zadnje slanje: {when} ({day}) · Sljedeće: {next}",
+    "notSent": "Još ništa nije poslano · Sljedeće: {next}",
+    "whatsSent": "Šta je poslano",
+    "drafts": "Sačuvaj kao nacrte u programu {program}",
+    "draftsHelp": "Odobrite svaki dan u programu {program} prije nego što postane konačan.",
+    "uses": "Vaš računovođa koristi",
+    "usesHelp": "Njegova datoteka bit će prva pod Preuzmi.",
+    "usesOther": "Drugo / ne znam",
+    "settings": "Postavke za računovođu",
+    "settingsHelp": "Već postavljeno za vas. Mijenjajte samo ako to traži vaš računovođa.",
+    "where": "Gdje idu prodaja i plaćanja",
+    "missing": "Ovaj konto nedostaje. Odaberite konto ili postavite konta koja nedostaju.",
+    "setUp": "Postavi konta koja nedostaju",
+    "stripe": "Koristite li i Stripeovu vlastitu aplikaciju za {program}? Isplate iz Stripea povežite s kontom „Prijelazni konto Stripe“, a ne s Prodajom, da se prodaja ne bi računala dvaput."
   }
 }

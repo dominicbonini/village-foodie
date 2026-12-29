@@ -18,5 +18,7 @@
   "loyalty": "Loyalitas",
   "devPreview": "Pratinjau dev",
   "devAccounting": "Koneksi akuntansi",
-  "devXeroConnected": "Anggap Xero terhubung"
+  "devXeroConnected": "Anggap Xero terhubung",
+  "devDayFailed": "Anggap satu hari gagal dikirim",
+  "devXeroRevoked": "Anggap Xero terputus"
 }

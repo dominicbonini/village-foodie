@@ -18,5 +18,7 @@
   "loyalty": "Věrnostní program",
   "devPreview": "Náhled pro vývoj",
   "devAccounting": "Propojení s účetnictvím",
-  "devXeroConnected": "Předstírat připojení k Xero"
+  "devXeroConnected": "Předstírat připojení k Xero",
+  "devDayFailed": "Předstírat neodeslaný den",
+  "devXeroRevoked": "Předstírat odpojení Xero"
 }
