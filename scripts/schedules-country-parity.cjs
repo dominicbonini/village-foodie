@@ -91,7 +91,11 @@ async function mods() {
     ingest: await kit.bundle('ingest', `export { POST } from '@/app/api/discovery/ingest/route'` + clear, { stubs: STUBS }),
     feed: await kit.bundle('feed', `export { GET } from '@/app/api/discovery/events/route'` + clear, { stubs: STUBS }),
     shots: await kit.bundle('shots', `export { POST, GET } from '@/app/api/admin/screenshot-events/route'` + clear, { stubs: STUBS }),
-    geocode: await kit.bundle('geocode', `export { POST } from '@/app/api/manage/geocode/route'`, { stubs: STUBS }),
+    // ⚠️ RE-PINNED (security-tidy-1, 29 December 2026): the route now needs a valid Manage link and has a daily limit and a cache
+    // (Upstash) — both stubbed open here (no cache, never over the limit), so the prompt is still the one thing compared.
+    geocode: await kit.bundle('geocode', `export { POST } from '@/app/api/manage/geocode/route'`, { stubs: { ...STUBS,
+      '@/lib/ratelimit': 'export const GEOCODE_DAILY_LIMIT = 300\nexport const geocodeRatelimit = { async limit() { return { success: true } } }',
+      '@upstash/redis': 'export class Redis { static fromEnv() { return new Redis() } async get() { return null } async set() {} }' } }),
     lib: await kit.bundle('sc-lib', `export * as SE from '@/lib/admin/screenshot-events'\nexport * as TD from '@/lib/admin/truck-details'\nexport * as SX from '@/lib/schedule-extract'\nexport { truckTimeSettings } from '@/lib/truck-time'` + clear, { stubs: STUBS }),
   }
   return M
@@ -171,7 +175,8 @@ async function gbViews({ after }) {
   v.importerPromptImage = SX.buildScheduleExtractionPrompt('', ts)
   v.scraper = after ? null : scraperPromptsFromSource()
   installFetch({ geocode: { lat: 52.27, lng: 0.32, confidence: 'high' } })
-  await M.geocode.POST(json('http://127.0.0.1:3999/api/manage/geocode', { venueName: 'The Fox', town: 'Burwell', postcode: 'CB25 0BA' }))
+  // ⚠️ RE-PINNED (security-tidy-1, 29 December 2026): the call carries the fixture truck's Manage link (the route refuses one without).
+  await M.geocode.POST(json('http://127.0.0.1:3999/api/manage/geocode', { token: 'tok-gusto', venueName: 'The Fox', town: 'Burwell', postcode: 'CB25 0BA' }))
   v.geocodePrompt = globalThis.__prompts[0]
 
   // 2. the gate, alone
@@ -289,7 +294,7 @@ async function compare() {
   ok(!sc.includes('You are a Data Extraction Bot.') && !sc.includes('You are extracting food truck events for:') && !sc.includes('TOWN RULES (IMPORTANT)'), 'run-scraper.js carries no second copy of the prompts (they live in scripts/scraper-prompts.js)')
   ok(A.geocodePrompt === B.geocodePrompt, 'geocoder prompt identical (no country sent)')
   installFetch({ geocode: { lat: 52.27, lng: 0.32, confidence: 'high' } })
-  await M.geocode.POST(json('http://127.0.0.1:3999/api/manage/geocode', { venueName: 'The Fox', town: 'Burwell', postcode: 'CB25 0BA', country: 'UK' }))
+  await M.geocode.POST(json('http://127.0.0.1:3999/api/manage/geocode', { token: 'tok-gusto', venueName: 'The Fox', town: 'Burwell', postcode: 'CB25 0BA', country: 'UK' }))
   ok(globalThis.__prompts[0] === B.geocodePrompt, 'geocoder: a UK truck now sends "UK" — its prompt is byte-identical', firstDiff(globalThis.__prompts[0], B.geocodePrompt))
   const page = read('app/(app)/manage/[token]/page.tsx')
   // ⚠️ RE-PINNED (address-formats-2, 21 October 2026): the client also sends the truck's ADDRESS FORMAT (and a region or

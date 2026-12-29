@@ -1,4 +1,4 @@
-# Language Phase 1d Part 1 — every in-scope US view that differs from BEFORE (503 US views; 362 changed). Written by scripts/language-phase-1d.cjs.
+# Language Phase 1d Part 1 — every in-scope US view that differs from BEFORE (503 US views; 364 changed). Written by scripts/language-phase-1d.cjs.
 # view id	why (code: named difference 1 / a named code change; words: the en-US words and moved messages)
 menu/US|menuTab|list	code: allergen-kitchen-1-manage
 menu/US|menuTab|list|open	code: allergen-kitchen-1-manage
@@ -343,22 +343,24 @@ api/US|events|ok	code: address-formats-1-events-format-us
 api/US|eventsManage|noToken	code: named difference 1 (token_required)
 api/US|eventsManage|badToken	code: named difference 1 (truck_not_found)
 api/US|affected|missing	code: named difference 1 (missing_params)
-api/US|affected|badToken	code: named difference 1 (unauthorised)
-api/US|commitMenu|badToken	code: named difference 1 (unauthorised)
+api/US|affected|badToken	code: named difference 1 (link_invalid)
+api/US|commitMenu|badToken	code: named difference 1 (link_invalid)
 api/US|commitMenu|clearFirstLive	code: named difference 1 (clear_first_setup_only)
 api/US|commitMenu|clearFails	code: named difference 1 (clear_failed)
-api/US|allergens|noToken	code: named difference 1 (unauthorised)
-api/US|allergens|badToken	code: named difference 1 (unauthorised)
+api/US|allergens|noToken	code: named difference 1 (link_invalid)
+api/US|allergens|badToken	code: named difference 1 (link_invalid)
 api/US|allergens|aiFailed	code: named difference 1 (ai_failed)
 api/US|allergens|parseFailed	code: named difference 1 (allergens_parse_failed)
-api/US|menu|noToken	code: named difference 1 (unauthorised)
-api/US|menu|badToken	code: named difference 1 (unauthorised)
+api/US|menu|noToken	code: named difference 1 (link_invalid)
+api/US|menu|badToken	code: named difference 1 (link_invalid)
 api/US|menu|aiFailed	code: named difference 1 (ai_failed)
 api/US|menu|parseFailed	code: named difference 1 (menu_failed)
-api/US|schedule|noToken	code: named difference 1 (token_required)
-api/US|schedule|badToken	code: named difference 1 (unauthorised)
+api/US|schedule|noToken	code: named difference 1 (link_invalid)
+api/US|schedule|badToken	code: named difference 1 (link_invalid)
 api/US|schedule|extractFailed	code: named difference 1 (events_extract_failed)
 api/US|verify|noToken	code: named difference 1 (token_required)
 api/US|verify|badUrl	code: named difference 1 (invalid_url)
 api/US|verify|badToken	code: named difference 1 (invalid_token)
 api/US|manage|ok.upsertEvent	code: UNNAMED
+api/US|geocode|empty	code: security-tidy-1-geocode-link
+api/US|geocode|failed	code: security-tidy-1-geocode-link

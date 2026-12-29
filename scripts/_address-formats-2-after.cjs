@@ -166,12 +166,17 @@ module.exports = async function after({ kit, t, head, read, REPO, snapshot, SNAP
     JSON.stringify(F.splitRegionCodeWrite({ base_region_code: 'NSW' })) === JSON.stringify({ main: { base_region_code: null }, after: 'NSW' }) && F.splitRegionCodeWrite({ base_region_code: 'NJ' }).after === null)
 
   head('4 · the geocoder')
-  const G = await kit.bundle('af2-geocode-after', "export { POST } from '@/app/api/manage/geocode/route'")
+  // ⚠️ RE-PINNED (security-tidy-1, 29 December 2026): the route needs a valid Manage link (an in-memory test truck) and has a daily
+  // limit and a cache — stubbed open here, so the query is still the thing compared.
+  const G = await kit.bundle('af2-geocode-after', "export { POST } from '@/app/api/manage/geocode/route'", { stubs: {
+    '@/lib/ratelimit': 'export const GEOCODE_DAILY_LIMIT = 300\nexport const geocodeRatelimit = { async limit() { return { success: true } } }',
+    '@upstash/redis': 'export class Redis { static fromEnv() { return new Redis() } async get() { return null } async set() {} }' } })
   const { NextRequest } = require(path.join(REPO, 'node_modules/next/server'))
   const geo = async body => {
     const sent = []
     globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body).contents[0].parts[0].text); return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"lat":1,"lng":2,"confidence":"high"}' }] } }] }), { status: 200 }) }
-    try { await G.POST(new NextRequest('http://127.0.0.1/api/manage/geocode', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })) } finally { globalThis.fetch = realFetch }
+    globalThis.__harnessDb = require('./_fake-pg.cjs').makeFakePg({ trucks: [{ id: 'test-truck', dashboard_token: 'tok-af2', country: 'GB', operator_id: null }], truck_users: [], action_audit_log: [] }, {})
+    try { await G.POST(new NextRequest('http://127.0.0.1/api/manage/geocode', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: 'tok-af2', ...body }) })) } finally { globalThis.fetch = realFetch }
     return (sent[0] || '').match(/Location: "([^"]*)"/)?.[1]
   }
   const qAu = await geo({ venueName: 'Bondi Pavilion', town: 'Bondi Beach', postcode: '2026', country: 'Australia', addressFormat: 'au', region: 'nsw' })

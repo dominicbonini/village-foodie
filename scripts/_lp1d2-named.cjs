@@ -606,6 +606,10 @@ const NAMED = [
     what: '⚠️ RE-PINNED (france-vat-1, 24 November 2026): the Payments card in every country — US + the Item rates row (PRECISE); GB the No VAT form where there was nothing (STRUCTURAL); a GB rate and a 20.5 % rate are now saved (the limit is 30 %).',
     views: id => /^api\/(GB|US)\|manage\|charges\.(rateRange|rateNotHere)$/.test(id) || /^payments\/(GB|US)\|(copy\|checkCharge\|(rateRange|rateNotHere)|chargeErr\|rateRange|charges\|.+)$/.test(id) || id === 'payments/GB|page|ready',
     proveWith: (exp, f, id) => require('./_named-france-vat-1.cjs').proveLp1d2(id, exp, f) },
+  // ── ⚠️ RE-PINNED (security-tidy-1, 29 December 2026, docs/security-tidy-1-report.md) ──────────────────────────────────────────
+  //    A missing or bad Manage link reads "This link is no longer valid. Open Manage from your latest link." (link_invalid); geocode
+  //    needs the link. PRECISE (scripts/_named-security-tidy-1.cjs entries1d2).
+  ...require('./_named-security-tidy-1.cjs').entries1d2(),
   // ── ⚠️ RE-PINNED (mondo-payments-1, 29 December 2026, docs/mondo-payments-1-report.md) ─────────────────────────────────────────
   //    Manage hands PaymentsTab the owner's email it already has (`ownerEmail`, after `showToast`) so a refusal can name the owner
   //    shortened. The shell fixture has no owner email: it records as null. PRECISE.

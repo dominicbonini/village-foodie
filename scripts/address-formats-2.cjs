@@ -104,13 +104,18 @@ async function snapshot() {
   const place = { id: 'p1', name: 'The Bell, Castle Hedingham', short_name: 'The Bell', address: '12 High St', area: 'Castle Hedingham', postcode: 'CO9 3EJ', is_favourite: false, is_hidden: false }
   for (const C of [ctx.GB, ctx.US]) out[`placeDetail.${C.cc}`] = ctx.html({}, ctx.inManage(PD, C, kit.h(PD.PlaceDetail, { place, api: async () => ({}), showToast: () => {}, onChanged: () => {} })))
   // The geocoder: the prompt it sends (Gemini is a recorder).
-  const G = await kit.bundle('af2-geocode', "export { POST } from '@/app/api/manage/geocode/route'")
+  // ⚠️ RE-PINNED (security-tidy-1, 29 December 2026): the route needs a valid Manage link (an in-memory test truck, tok-af2) and has a
+  // daily limit and a cache — stubbed open here, so the prompt and the answer are still what is compared. The old code ignores the link.
+  const G = await kit.bundle('af2-geocode', "export { POST } from '@/app/api/manage/geocode/route'", { stubs: {
+    '@/lib/ratelimit': 'export const GEOCODE_DAILY_LIMIT = 300\nexport const geocodeRatelimit = { async limit() { return { success: true } } }',
+    '@upstash/redis': 'export class Redis { static fromEnv() { return new Redis() } async get() { return null } async set() {} }' } })
   const { NextRequest } = require(path.join(REPO, 'node_modules/next/server'))
   for (const [k, body] of Object.entries(GEO)) {
     const sent = []
     globalThis.fetch = async (url, init) => { sent.push(JSON.parse(init.body).contents[0].parts[0].text); return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"lat":52.1,"lng":0.5,"confidence":"high"}' }] } }] }), { status: 200 }) }
     try {
-      const res = await G.POST(new NextRequest('http://127.0.0.1/api/manage/geocode', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, ...(CAPTURE ? {} : { addressFormat: k.startsWith('us') ? 'us' : 'gb' }) }) }))
+      globalThis.__harnessDb = require('./_fake-pg.cjs').makeFakePg({ trucks: [{ id: 'test-truck', dashboard_token: 'tok-af2', country: 'GB', operator_id: null }], truck_users: [], action_audit_log: [] }, {})
+      const res = await G.POST(new NextRequest('http://127.0.0.1/api/manage/geocode', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: 'tok-af2', ...body, ...(CAPTURE ? {} : { addressFormat: k.startsWith('us') ? 'us' : 'gb' }) }) }))
       out[`geocode.${k}`] = JSON.stringify({ prompt: sent[0] ?? null, answer: await res.json() })
     } finally { globalThis.fetch = realFetch }
   }

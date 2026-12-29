@@ -292,8 +292,11 @@ const J = x => JSON.stringify(x)
     }
     const usChanges = Object.entries(reach).flatMap(([where, [ns, codes]]) => [...new Set(codes)].filter(c => overrides.includes(`${ns}.${c}`)).map(c => `${where}: ${ns}.${c} "${MSG[ns][c]}" → "${US_MSG[ns][c]}"`))
     console.log('    named US wording changes on switched screens:\n      ' + (usChanges.join('\n      ') || '(none)'))
-    t('the ONLY US wording change the switch makes: "Unauthorised" → "Unauthorized", when /api/dashboard/action refuses a session (401, worded in en-GB) on a US kitchen screen',
-      usChanges.length === 1 && /\/api\/dashboard\/action.*errorsKitchen\.unauthorised "Unauthorised" → "Unauthorized"/.test(usChanges[0]), usChanges)
+    // ⚠️ RE-PINNED (security-tidy-1, 29 December 2026): that one change was /api/dashboard/action's bad-link "Unauthorised", which is now
+    // link_invalid ("This link is no longer valid. Open Manage from your latest link.") in the page's language — no en-US override, so
+    // the switch now makes NO US wording change on these screens.
+    t('the switch makes no US wording change on a switched screen (the one it made — dashboard/action\'s bad-link "Unauthorised" — is now link_invalid, which has no en-US override)',
+      usChanges.length === 0 && !defaults('app/api/dashboard/action/route.ts').includes('unauthorised'), usChanges)
     t('a code the namespace does not have (a database error code on a last-resort body) falls back to the `error` — and with none, to the screen\'s own fallback', E.errorText(E.translatorFor('en-GB', 'errorsKitchen'), { error: 'duplicate key', code: '23505' }, 'X') === 'duplicate key' && E.errorText(E.translatorFor('en-GB', 'errorsKitchen'), {}, 'X') === 'X')
     t('/api/setup: errorTextIn reads errorsOnboarding, then tradeArea', (() => { const tE = E.translatorFor('en-US', 'errorsOnboarding'), tT = E.translatorFor('en-US', 'tradeArea'); const k = leaves(MSG.tradeArea)[0][0]; const b = E.errorBody('tradeArea', 'en-GB', k, sample(MSG.tradeArea[k])); return E.errorTextIn([tE, tT], b, 'X') === b.error && E.errorTextIn([tE, tT], E.errorBody('errorsOnboarding', 'en-GB', 'truck_name_missing', {}), 'X') === MSG.errorsOnboarding.truck_name_missing })())
     // every switched site, by source

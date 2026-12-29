@@ -14,6 +14,13 @@
 //       the same way), /api/native/bind-device (the single-van staff hint), /api/manage/commit-menu (who imported the menu).
 //   C · the audit, re-run from the source: every call Manage, the dashboard and the kitchen screen make to our own API carries
 //       the app's sign-in, apart from a named list that needs none.
+// security-tidy-1 (29 December 2026; docs/security-tidy-1-report.md) adds:
+//   D · /api/manage/geocode (Gemini on our key): refused with no link and with a bad link, whatever the sign-in; allowed with a
+//       valid link (cookie, app Bearer); a repeat address is answered from the cache (no Gemini call, no count); past the
+//       truck's daily limit a polite 429 with no pin; Redis or the limiter down → fails OPEN. Gemini is a stub — never called.
+//   E · a missing or no-longer-valid link reads "This link is no longer valid. Open Manage from your latest link." (code
+//       link_invalid) in the page's language (X-HG-Locale, lib/i18n/caller-locale.ts), with the status it always had; staffFetch
+//       sends the header once a truck page set it; Manage's geocode calls send the link through staffFetch.
 require('./_harness-tmp.cjs')
 const fs = require('fs')
 const path = require('path')
@@ -148,7 +155,6 @@ const CREDS = { cookie: { cookie: 'u-owner' }, bearer: { bearer: 'jwt-owner' }, 
     // Calls that need no sign-in, each for a reason (docs/app-token-gap-1-report.md §1):
     const NO_SIGN_IN = {
       '/api/heartbeat': 'the link only, by design — refusing a heartbeat would pause online ordering (lib/auth/require-member.ts)',
-      '/api/manage/geocode': 'no sign-in at all (flagged in the report)',
       '/api/menu/': 'public menu read', '/api/slots/': 'public slot read', '/api/places/': 'public place search',
       '/api/setup/countries': 'the country list; the sign-in is a soft guess used only on /setup',
     }
@@ -171,6 +177,178 @@ const CREDS = { cookie: { cookie: 'u-owner' }, bearer: { bearer: 'jwt-owner' }, 
       }
     }
     t(`all ${checked} calls to routes that read a sign-in carry the app's Bearer (staffFetch / nativeAuthHeader)`, missing.length === 0 && checked > 50, missing)
+  }
+
+  // ── D · /api/manage/geocode ──────────────────────────────────────────────────────────────────────────────────────
+  head('D · /api/manage/geocode: a valid Manage link is a hard check; cache; per-truck daily limit; Gemini stubbed')
+  {
+    let geo
+    try {
+      geo = await kit.bundle('app-token-gap-geocode', "export { POST as handler } from '@/app/api/manage/geocode/route'\nexport { flushAuthShadow, __resetAuthShadowThrottle } from '@/lib/auth/require-member'\nexport { NextRequest } from 'next/server'\nexport { geocodeCacheKey } from '@/lib/geocode-cache'", {
+        stubs: {
+          ...STUBS,
+          // The daily limit, in memory: globalThis.__rlUsed[key] counts; 'throw' = the limiter is down.
+          '@/lib/ratelimit': "export const GEOCODE_DAILY_LIMIT = 300\nexport const geocodeRatelimit = { async limit(k) { if (globalThis.__rlMode === 'throw') throw new Error('limiter down'); const u = globalThis.__rlUsed; u[k] = (u[k] || 0) + 1; return { success: u[k] <= 300, remaining: Math.max(0, 300 - u[k]) } } }",
+          // Upstash Redis, in memory: globalThis.__redis (a Map); 'throw' = Redis is down.
+          '@upstash/redis': "export class Redis { static fromEnv() { return new Redis() }\n  async get(k) { if (globalThis.__redisMode === 'throw') throw new Error('redis down'); return globalThis.__redis.has(k) ? globalThis.__redis.get(k) : null }\n  async set(k, v, o) { if (globalThis.__redisMode === 'throw') throw new Error('redis down'); globalThis.__redis.set(k, v); (globalThis.__redisTtl ||= {})[k] = o && o.ex } }",
+        },
+      })
+    } catch (e) { geo = { error: String(e && e.message || e).slice(0, 400) } }
+    if (geo.error) t('/api/manage/geocode bundled', false, geo.error)
+    else {
+      // Gemini, stubbed: the harness's fetch answers the Gemini host only, counts the calls and never prints the URL (it carries the key).
+      let gemini = 0
+      globalThis.fetch = async (url) => {
+        if (!String(url).startsWith('https://generativelanguage.googleapis.com/')) throw new Error('no network in this harness')
+        gemini++
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ lat: 52.2, lng: 0.12, confidence: 'high' }) }] } }] }), { status: 200 })
+      }
+      const fresh = () => { globalThis.__rlUsed = {}; globalThis.__rlMode = null; globalThis.__redis = new Map(); globalThis.__redisMode = null; globalThis.__redisTtl = {}; gemini = 0 }
+      const g = async (body, { cookie = null, bearer = null, ua, locale } = {}) => {
+        const pg = db(); geo.__resetAuthShadowThrottle?.(); globalThis.__cookieUser = cookie
+        const headers = { 'content-type': 'application/json', ...(bearer ? { authorization: `Bearer ${bearer}` } : {}), ...(ua ? { 'user-agent': ua } : {}), ...(locale ? { 'x-hg-locale': locale } : {}) }
+        const r = await kit.quietAsync(() => geo.handler(new geo.NextRequest('http://localhost:3000/api/manage/geocode', { method: 'POST', headers, body: JSON.stringify(body) })))
+        await geo.flushAuthShadow?.()
+        const shadow = pg.tables.action_audit_log.filter(x => String(x.action).startsWith('auth_shadow:')).map(x => x.after_state?.caller_kind)
+        return { status: r.status, body: await r.json().catch(() => ({})), shadow }
+      }
+      const PLACE = { venueName: 'The Green', town: 'Cambridge', postcode: 'CB1 1AA', country: 'UK', addressFormat: 'gb' }
+      const LINK_EN = 'This link is no longer valid. Open Manage from your latest link.'
+      fresh()
+      for (const [label, body, cred] of [
+        ['no link, nobody signed in', PLACE, {}], ['no link, the owner signed in (cookie)', PLACE, CREDS.cookie], ['no link, the owner in the app (Bearer)', PLACE, CREDS.bearer],
+        ['a bad link, nobody signed in', { ...PLACE, token: 'tok-wrong' }, {}], ['a bad link, the owner signed in (cookie)', { ...PLACE, token: 'tok-wrong' }, CREDS.cookie],
+        ['a bad link, the owner in the app (Bearer)', { ...PLACE, token: 'tok-wrong' }, CREDS.bearer], ['a link that is not a string', { ...PLACE, token: { $ne: null } }, {}],
+      ]) {
+        const r = await g(body, cred)
+        t(`refused — ${label}: 401, code link_invalid, "${r.body.error}", no Gemini call`, r.status === 401 && r.body.code === 'link_invalid' && r.body.error === LINK_EN && gemini === 0, r)
+      }
+      const de = await g({ ...PLACE, token: 'tok-wrong' }, { locale: 'de-DE' })
+      t(`refused — a bad link from a German page: the sentence in German ("${de.body.error}")`, de.status === 401 && de.body.code === 'link_invalid' && de.body.error === 'Dieser Link ist nicht mehr gültig. Öffnen Sie die Verwaltung über Ihren neuesten Link.', de)
+      const junk = await g({ ...PLACE, token: 'tok-wrong' }, { locale: 'xx-<script>' })
+      t('refused — an unknown X-HG-Locale is en-GB (the header picks words only)', junk.status === 401 && junk.body.error === LINK_EN, junk)
+      const empty = await g({}, {})
+      t('refused — an empty body (no link): 401 link_invalid (was a free { lat: null } to anyone)', empty.status === 401 && empty.body.code === 'link_invalid', empty)
+
+      fresh()
+      const a = await g({ ...PLACE, token: TOKEN }, CREDS.cookie)
+      t(`allowed — a valid link + the owner's cookie: 200 with the pin, one Gemini call, not logged as a caller the rule would refuse`, a.status === 200 && a.body.lat === 52.2 && a.body.lng === 0.12 && gemini === 1 && a.shadow.length === 0, a)
+      const used1 = globalThis.__rlUsed['geocode:test-truck']
+      t(`…the lookup counted once against the truck's day (geocode:test-truck = ${used1})`, used1 === 1)
+      t('…the pin is cached, under a hash (no address in the key), for 30 days', globalThis.__redis.size === 1 && [...globalThis.__redis.keys()].every(k => /^hg_geo:[0-9a-f]{40}$/.test(k)) && Object.values(globalThis.__redisTtl).every(x => x === 30 * 24 * 3600), [...globalThis.__redis.keys()])
+      const b = await g({ ...PLACE, token: TOKEN }, { ...CREDS.bearer, ua: APP })
+      t('allowed — the same address from the app (Bearer): 200 from the CACHE — no Gemini call, not counted; recognised as a member', b.status === 200 && b.body.lat === 52.2 && gemini === 1 && globalThis.__rlUsed['geocode:test-truck'] === 1 && b.shadow.length === 0, { b, gemini, used: globalThis.__rlUsed })
+      const b2 = await g({ ...PLACE, venueName: 'Market Square', token: TOKEN }, { ...CREDS.bearer, ua: APP })
+      t('allowed — a new address from the app (Bearer): 200, a Gemini call, counted', b2.status === 200 && gemini === 2 && globalThis.__rlUsed['geocode:test-truck'] === 2, b2)
+      const c = await g({ ...PLACE, venueName: 'Mill Road', token: TOKEN }, { ua: APP })
+      t('the link with nobody signed in: answered (the member rule is log-only, AUTH_MODE), logged as token_only', c.status === 200 && c.shadow.includes('token_only'), c)
+      const nt = await g({ token: TOKEN, venueName: 'x' }, CREDS.cookie)
+      t('a valid link but no town or postcode: { lat: null, lng: null } as before, no Gemini call', nt.status === 200 && nt.body.lat === null && nt.body.lng === null && gemini === 3, { nt, gemini })
+
+      fresh()
+      globalThis.__rlUsed['geocode:test-truck'] = 300
+      const over = await g({ ...PLACE, token: TOKEN }, CREDS.cookie)
+      // ⚠️ A message WITH VALUES renders as its key inside a kit bundle (raw JSON words + next-intl's precompiled-format runtime: the
+      // known kit limit scripts/delivery-6.cjs proves). So the words are checked through next-intl itself, as the client's errorText reads them.
+      const { createTranslator } = require(path.join(REPO, 'node_modules/next-intl'))
+      const words = l => createTranslator({ locale: l, messages: require(path.join(REPO, `messages/${l}.json`)), namespace: 'errorsManage' })('geocode_limit', { limit: 300 })
+      t(`past the daily limit (300 used): a polite 429 with no pin and no Gemini call (code geocode_limit, limit 300)`, over.status === 429 && over.body.code === 'geocode_limit' && over.body.lat === null && over.body.lng === null && gemini === 0
+        && over.body.params?.limit === 300 && (over.body.error === words('en-GB') || over.body.error === 'errorsManage.geocode_limit'), over)
+      t(`…its words: "${words('en-GB')}"`, words('en-GB') === 'You’ve reached today’s limit of 300 address lookups. Events still save without a map pin — try again tomorrow.')
+      t(`…and in French: "${words('fr-FR')}"`, /300/.test(words('fr-FR')) && words('fr-FR') !== words('en-GB'))
+      globalThis.__redis.set(geo.geocodeCacheKey('The Green, Cambridge, CB1 1AA, UK'), { lat: 51.5, lng: -0.1, confidence: 'high' })
+      const cachedOver = await g({ ...PLACE, token: TOKEN }, CREDS.cookie)
+      t('…but an address already cached is still answered past the limit (the cache costs nothing)', cachedOver.status === 200 && cachedOver.body.lat === 51.5 && gemini === 0, cachedOver)
+      t('…the limit is counted per truck (the only key is geocode:test-truck)', JSON.stringify(Object.keys(globalThis.__rlUsed)) === '["geocode:test-truck"]', globalThis.__rlUsed)
+      let n200 = 0, n429 = 0; fresh()
+      for (let i = 0; i < 302; i++) { const r = await g({ ...PLACE, venueName: `Stop ${i}`, token: TOKEN }, CREDS.cookie); if (r.status === 200) n200++; else if (r.status === 429) n429++ }
+      t(`302 different addresses in a day: 300 looked up, then 429 (got ${n200} × 200, ${n429} × 429, ${gemini} Gemini calls)`, n200 === 300 && n429 === 2 && gemini === 300)
+
+      fresh(); globalThis.__rlMode = 'throw'; globalThis.__redisMode = 'throw'
+      const down = await g({ ...PLACE, token: TOKEN }, CREDS.cookie)
+      t('Redis and the limiter both down: fails OPEN — 200 with the pin (an outage never stops a save)', down.status === 200 && down.body.lat === 52.2 && gemini === 1, down)
+      globalThis.fetch = async () => { throw new Error('no network in this harness') }
+    }
+  }
+
+  // ── E · "This link is no longer valid…" in the page's language ───────────────────────────────────────────────────
+  head('E · a missing or no-longer-valid link: "This link is no longer valid. Open Manage from your latest link." in the page\'s language, status unchanged')
+  {
+    const MSG = l => require(path.join(REPO, `messages/${l}.json`))
+    const EN = MSG('en-GB').errorsManage.link_invalid, FR = MSG('fr-FR').errorsManage.link_invalid, FRK = MSG('fr-FR').errorsKitchen.link_invalid
+    t(`en-GB: errorsManage and errorsKitchen link_invalid are the sentence ("${EN}")`, EN === 'This link is no longer valid. Open Manage from your latest link.' && MSG('en-GB').errorsKitchen.link_invalid === EN)
+    const R = {}
+    for (const [k, r, m] of [['commitBad', 'manage/commit-menu', 'POST'], ['menu', 'manage/process-menu', 'POST'], ['allergens', 'manage/process-allergens', 'POST'], ['schedule', 'manage/process-schedule', 'POST'],
+      ['affected', 'events/affected-orders', 'GET'], ['bindGet', 'native/bind-device', 'GET'], ['bindPost', 'native/bind-device', 'POST'], ['waPreview', 'manage/whatsapp-preview', 'POST'], ['waSignup', 'manage/whatsapp-signup', 'POST'],
+      ['printGet', 'printing', 'GET'], ['printPost', 'printing', 'POST'], ['action', 'dashboard/action', 'POST'], ['archive', 'till/archive', 'POST']]) {
+      try { R[k] = await kit.bundle(`app-token-gap-link-${k}`, `export { ${m} as handler } from '@/app/api/${r}/route'\nexport { NextRequest } from 'next/server'`, { stubs: STUBS, patches: [{ file: 'lib/email.ts', from: 'export async function sendConfirmationEmail(params: {', to: 'export async function sendConfirmationEmail(params: any) { return true }\nasync function __real(params: {', optional: true }] }) }
+      catch (e) { R[k] = { error: String(e && e.message || e).slice(0, 300) } }
+    }
+    const form = o => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.append(k, v); return f }
+    const send = async (k, { method = 'POST', url, json, formData, locale }) => {
+      const m = R[k]; if (!m || m.error) return { status: -1, body: { bundleError: m && m.error } }
+      db(); globalThis.__cookieUser = null
+      const headers = locale ? { 'x-hg-locale': locale } : {}
+      const init = method === 'GET' ? { method, headers } : formData ? { method, headers, body: formData } : { method, headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(json ?? {}) }
+      const r = await kit.quietAsync(() => m.handler(new m.NextRequest(`http://localhost:3000${url}`, init)))
+      return { status: r.status, body: await r.json().catch(() => ({})) }
+    }
+    // [label, route key, request, the status it always had, namespace, extra fields that must stay]
+    const CASES = [
+      ['commit-menu — bad link', 'commitBad', { url: '/api/manage/commit-menu', json: { token: 'tok-wrong', categories: [], items: [] } }, 401, 'm'],
+      ['process-menu — no link', 'menu', { url: '/api/manage/process-menu', formData: form({ text: 'Pizza 10' }) }, 401, 'm'],
+      ['process-menu — bad link', 'menu', { url: '/api/manage/process-menu', formData: form({ token: 'tok-wrong', text: 'Pizza 10' }) }, 401, 'm'],
+      ['process-allergens — no link', 'allergens', { url: '/api/manage/process-allergens', formData: form({ text: 'x' }) }, 401, 'm'],
+      ['process-allergens — bad link', 'allergens', { url: '/api/manage/process-allergens', formData: form({ token: 'tok-wrong', text: 'x' }) }, 401, 'm'],
+      ['process-schedule — no link (400, as before)', 'schedule', { url: '/api/manage/process-schedule', formData: form({ text: 'x' }) }, 400, 'm'],
+      ['process-schedule — bad link', 'schedule', { url: '/api/manage/process-schedule', formData: form({ token: 'tok-wrong', text: 'x' }) }, 401, 'm'],
+      ['events/affected-orders — bad link', 'affected', { method: 'GET', url: '/api/events/affected-orders?eventId=ev-1&token=tok-wrong' }, 401, 'm'],
+      ['bind-device GET — bad link', 'bindGet', { method: 'GET', url: '/api/native/bind-device?token=tok-wrong&device_id=dev-1' }, 401, 'k'],
+      ['bind-device POST — bad link (reason kept)', 'bindPost', { url: '/api/native/bind-device', json: { token: 'tok-wrong', device_id: 'dev-1' } }, 401, 'k', { reason: 'unauthorised' }],
+      ['whatsapp-preview — no link (kind kept)', 'waPreview', { url: '/api/manage/whatsapp-preview', json: { message: 'hi' } }, 401, 'm', { ok: false, kind: 'unauthorised' }],
+      ['whatsapp-preview — bad link (kind kept)', 'waPreview', { url: '/api/manage/whatsapp-preview', json: { token: 'tok-wrong', message: 'hi' } }, 401, 'm', { ok: false, kind: 'unauthorised' }],
+      ['whatsapp-signup — no link (kind kept)', 'waSignup', { url: '/api/manage/whatsapp-signup', json: {} }, 401, 'm', { ok: false, kind: 'unauthorised' }],
+      ['whatsapp-signup — bad link (kind kept)', 'waSignup', { url: '/api/manage/whatsapp-signup', json: { token: 'tok-wrong' } }, 401, 'm', { ok: false, kind: 'unauthorised' }],
+      ['printing GET — no link', 'printGet', { method: 'GET', url: '/api/printing' }, 401, 'k'],
+      ['printing GET — bad link (requiresPin false kept)', 'printGet', { method: 'GET', url: '/api/printing?token=tok-wrong' }, 401, 'k', { requiresPin: false }],
+      ['printing POST — no link', 'printPost', { url: '/api/printing', json: {} }, 401, 'k'],
+      ['dashboard/action — bad link', 'action', { url: '/api/dashboard/action', json: { token: 'tok-wrong', action: 'noop' } }, 401, 'k'],
+      ['till/archive — bad link', 'archive', { url: '/api/till/archive', json: { token: 'tok-wrong', from: '2026-12-01', to: '2026-12-02' } }, 401, 'm'],
+    ]
+    for (const [label, k, req, status, ns, keep = {}] of CASES) {
+      const en = await send(k, req), fr = await send(k, { ...req, locale: 'fr-FR', formData: req.formData ? (() => { const f = new FormData(); for (const [a, v] of req.formData.entries()) f.append(a, v); return f })() : undefined })
+      if (en.status === -1) { t(`${label}: bundled`, false, en.body); continue }
+      const kept = Object.entries(keep).every(([f, v]) => JSON.stringify(en.body[f]) === JSON.stringify(v) && JSON.stringify(fr.body[f]) === JSON.stringify(v))
+      t(`${label}: ${status} (unchanged), code link_invalid, English with no page language${Object.keys(keep).length ? ', ' + Object.keys(keep).join('/') + ' kept' : ''}`, en.status === status && en.body.code === 'link_invalid' && en.body.error === EN && kept, en)
+      t(`${label}: from a French page, in French`, fr.status === status && fr.body.error === (ns === 'k' ? FRK : FR), fr.body.error)
+    }
+    // Unchanged on purpose: a wrong PIN is not a bad link.
+    const pinTruck = async () => { const pg = db(); pg.tables.trucks[0].dashboard_pin = '1234'; return pg }
+    {
+      const m = R.printGet
+      if (m && !m.error) { await pinTruck(); const r = await kit.quietAsync(() => m.handler(new m.NextRequest(`http://localhost:3000/api/printing?token=${TOKEN}&pin=9999`, { method: 'GET', headers: { 'x-hg-pin': '9999' } }))); const b = await r.json().catch(() => ({}))
+        t(`printing — a wrong PIN is unchanged (401, "Unauthorised", requiresPin) (${r.status} ${b.code})`, r.status === 401 && b.code === 'unauthorised' && b.requiresPin === true, b) }
+    }
+    // staffFetch sends the page's language once a truck page set it (useTruckLocale), and nothing before.
+    try {
+      const W = await kit.bundle('app-token-gap-stafffetch', "export * from '@/lib/native/staffFetch'\nexport { setCallerLocale } from '@/lib/i18n/caller-locale'", { stubs: { '@/lib/native/session': 'export async function nativeAuthHeader() { return {} }' } })
+      const sent = []; const real = globalThis.fetch
+      globalThis.fetch = async (url, init) => { sent.push(Object.fromEntries(new Headers(init?.headers).entries())); return new Response('{}') }
+      await W.staffFetch('/api/manage', {}); W.setCallerLocale('fr-FR'); await W.staffFetch('/api/manage', {}); await W.staffFetch('/api/manage', { headers: { 'X-HG-Locale': 'de-DE' } })
+      globalThis.fetch = real
+      t('staffFetch: no X-HG-Locale before a truck page set one; fr-FR after; never overrides one the caller set', !('x-hg-locale' in sent[0]) && sent[1]['x-hg-locale'] === 'fr-FR' && sent[2]['x-hg-locale'] === 'de-DE', sent)
+    } catch (e) { t('staffFetch bundled', false, String(e && e.message || e).slice(0, 300)) }
+    const strip = src => src.split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n')
+    const useT = strip(fs.readFileSync(path.join(REPO, 'lib/i18n/use-t.ts'), 'utf8'))
+    t('useTruckLocale records the truck\'s locale for staffFetch (setCallerLocale)', /export function useTruckLocale[\s\S]{0,400}setCallerLocale\(resolveLocale\(tag\)\)/.test(useT))
+    const manage = strip(fs.readFileSync(path.join(REPO, 'app/(app)/manage/[token]/page.tsx'), 'utf8'))
+    const fnAt = manage.indexOf('async function geocodeLocation(')
+    const fnSrc = manage.slice(fnAt, fnAt + 1500)
+    t("Manage's geocodeLocation takes the link first and sends it through staffFetch", fnAt > 0 && /geocodeLocation\(\s*(\/\*\*[\s\S]*?\*\/\s*)?token: string,/.test(fnSrc) && /staffFetch\('\/api\/manage\/geocode'/.test(fnSrc) && /JSON\.stringify\(\{ token, venueName/.test(fnSrc))
+    const calls = [...manage.matchAll(/(?<!function )geocodeLocation\(\s*([^,\s)]+)/g)].map(m => m[1])
+    t(`every call of geocodeLocation passes the link first (${calls.length} calls)`, calls.length === 4 && calls.every(x => x === 'token'), calls)
+    const others = [...strip(fs.readFileSync(path.join(REPO, 'components/manage/RegularPitches.tsx'), 'utf8')).matchAll(/\/api\/manage\/geocode/g)].length
+    t('no other screen calls /api/manage/geocode directly (RegularPitches uses the prop Manage hands it)', others === 0)
   }
 
   out(`\n${fail ? '🔴 ' : ''}app-token-gap: ${pass} passed, ${fail} failed`)

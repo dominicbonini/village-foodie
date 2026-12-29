@@ -534,6 +534,10 @@ const NAMED = [
       what: '⚠️ RE-PINNED (france-records-1, 24 November 2026): Manage › Settings — one "Business details" card (legal name, registered address, registration and VAT numbers; France: the VAT regime) after "Where you trade". STRUCTURAL: with exactly that card taken out, F equals the expected view byte for byte.',
       views: id => new RegExp(`^settings/${cc}\\|[^|]+\\|page$`).test(id),
       proveWith: (exp, f) => require('./_named-france-records-1.cjs').proveSettingsCard(exp, f) })) : []),
+  // ── ⚠️ RE-PINNED (security-tidy-1, 29 December 2026, docs/security-tidy-1-report.md) ──────────────────────────────────────────────
+  //    A bad or missing Manage link reads "This link is no longer valid. Open Manage from your latest link." (link_invalid); geocode
+  //    needs the link. PRECISE (scripts/_named-security-tidy-1.cjs).
+  ...require('./_named-security-tidy-1.cjs').entries(),
   // ── TODO: the agents' named code changes land here as they report them (SCHED-A: 12-hour hour pickers and US ZIP
   //    codes; SETTINGS / SCHED-B / MENU-A / MENU-B / API: any GB code change they list). Each one PRECISE where a
   //    transform can say it, LISTED (US only) where it cannot.
