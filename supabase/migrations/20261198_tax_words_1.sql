@@ -1,4 +1,5 @@
--- stamps-colour-1 (29 December 2026) — PROPOSED, NOT RUN. Waits on Dominic's answer (docs/stamps-colour-1-report.md §6).
+-- stamps-colour-1 (29 December 2026), proposed; APPROVED with additions in reports-one-2 (29 December 2026): KE, GH, RW, ET, PH, TH, VN
+-- → 'VAT' and MY → 'SST' (docs/reports-one-2-report.md §1). Run with scripts/db-migrate.cjs.
 --
 -- country_settings.tax_label is the word every truck in that country sees for its tax: on the receipt, at checkout,
 -- in Settings › Accounting ("{tax} rates") and in the accounting files. 162 enabled countries still carry the generic
@@ -27,6 +28,9 @@ update public.country_settings c
     -- Africa
     ('ZA', 'VAT'), ('EG', 'VAT'), ('NG', 'VAT'), ('TZ', 'VAT'), ('UG', 'VAT'), ('ZM', 'VAT'), ('ZW', 'VAT'),
     ('NA', 'VAT'), ('BW', 'VAT'), ('MU', 'VAT'), ('MA', 'TVA'), ('DZ', 'TVA'), ('TN', 'TVA'), ('SN', 'TVA'),
+    -- reports-one-2 additions (Dominic, 29 December 2026). On the day: KE, GH, RW, PH and VN have no country_settings row and MY/TH
+    -- already say SST/VAT, so of these only ET changes; the rule is the same (a row still saying exactly 'Tax').
+    ('KE', 'VAT'), ('GH', 'VAT'), ('RW', 'VAT'), ('ET', 'VAT'), ('PH', 'VAT'), ('TH', 'VAT'), ('VN', 'VAT'), ('MY', 'SST'),
     -- Caribbean and Oceania
     ('JM', 'GCT'), ('TT', 'VAT'), ('BS', 'VAT'), ('FJ', 'VAT'), ('PG', 'GST')
   ) as w(code, word)
@@ -36,6 +40,8 @@ update public.country_settings c
 do $$ declare n int; begin
   select count(*) into n from public.country_settings where country_code in ('ZA', 'IN', 'TR', 'AR') and tax_label = 'Tax';
   if n > 0 then raise exception 'tax-words-1 self-check: % of ZA/IN/TR/AR still say Tax', n; end if;
+  select count(*) into n from public.country_settings where country_code in ('KE', 'GH', 'RW', 'ET', 'PH', 'TH', 'VN', 'MY') and tax_label = 'Tax';
+  if n > 0 then raise exception 'tax-words-1 self-check: % of KE/GH/RW/ET/PH/TH/VN/MY still say Tax', n; end if;
 end $$;
 
 commit;
