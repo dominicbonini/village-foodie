@@ -652,7 +652,10 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   // ══ 18 ══
   head('18 · translations: every new string in all 54 used bases; the 5 unused bases untouched')
   {
-    const src = JSON.parse(read('docs/loyalty-2/strings-en.json'))
+    // ⚠️ RE-PINNED (loyalty-rewards-2, 29 December 2026): errorsManage.loyalty_reward_dish was removed on purpose (the brief's tidy-up —
+    // nothing sent it after loyalty-rewards-1 removed the menu's delete block), so it is left out of the strings and the overrides checked here.
+    const GONE = new Set(['errorsManage.loyalty_reward_dish'])
+    const src = Object.fromEntries(Object.entries(JSON.parse(read('docs/loyalty-2/strings-en.json'))).filter(([k]) => !GONE.has(k)))
     // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): 15 of these keys were reworded by loyalty-3 ("loyalty card", "{dish} (loyalty reward)")
     // — their English, and so their placeholders, are now docs/loyalty-3/strings-en.json's, and loyalty-3 re-translated them (its own §8
     // holds them); the loyalty-2 regional words for those keys are superseded.
@@ -679,7 +682,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     t('every translation (bases and regional files) parses and uses exactly the English placeholders', !badArgs.length, badArgs.slice(0, 12))
     // the regional overrides recorded in docs/loyalty-2/regional-overrides.json are the words in messages/<regional>.json
     const regMiss = []
-    for (const [r, keys] of Object.entries(regional)) { const [lang, ...rest] = r.split('-'); for (const c of rest.join('-').split('/')) { const d = JSON.parse(read(`messages/${lang}-${c}.json`)); for (const [k, v] of Object.entries(keys)) if (!(k in L3S) && get(d, k) !== v) regMiss.push(`${lang}-${c}:${k}`) } }
+    for (const [r, keys] of Object.entries(regional)) { const [lang, ...rest] = r.split('-'); for (const c of rest.join('-').split('/')) { const d = JSON.parse(read(`messages/${lang}-${c}.json`)); for (const [k, v] of Object.entries(keys)) if (!(k in L3S) && !GONE.has(k) && get(d, k) !== v) regMiss.push(`${lang}-${c}:${k}`) } }
     t(`the regional overrides are in place (${Object.keys(regional).join(', ')})`, !regMiss.length, regMiss.slice(0, 12))
   }
 
