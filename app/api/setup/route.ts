@@ -4,7 +4,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { resolveCallerId } from '@/lib/truck-access'   // app-token-gap-1: cookie, then the app's Bearer
 import { provisionTruck } from '@/lib/provision-truck'
 import { createSlug } from '@/lib/utils'
 import { DEMO_PREFIX } from '@/lib/demo'
@@ -63,9 +63,11 @@ function safeSlug(name: string): string {
 }
 
 export async function POST(req: NextRequest) {
-  const supabaseAuth = await createSupabaseServerClient()
-  const { data: { user } } = await supabaseAuth.auth.getUser()
-  if (!user) return refuse(DEFAULT_LOCALE, 'not_signed_in', 401)
+  // app-token-gap-1 (29 December 2026): the caller is found as Manage finds it — the cookie, then the native app's Bearer
+  // (lib/truck-access resolveCallerId). Cookie only, Manage's "?import=demo" read was refused inside the app.
+  const userId = await resolveCallerId(supabase, req)
+  if (!userId) return refuse(DEFAULT_LOCALE, 'not_signed_in', 401)
+  const user = { id: userId }
 
   const { data: operator } = await supabase
     .from('operators').select('id, email').eq('auth_user_id', user.id).maybeSingle()
@@ -259,9 +261,11 @@ export async function POST(req: NextRequest) {
 // AUTH: session (this is a real operator now). Scoped to a demo THEY claimed at signup
 // (demo_sessions.claimed_by_operator_id) — so one operator can't pull another's extraction.
 export async function GET(req: NextRequest) {
-  const supabaseAuth = await createSupabaseServerClient()
-  const { data: { user } } = await supabaseAuth.auth.getUser()
-  if (!user) return refuse(DEFAULT_LOCALE, 'not_signed_in', 401)
+  // app-token-gap-1 (29 December 2026): the caller is found as Manage finds it — the cookie, then the native app's Bearer
+  // (lib/truck-access resolveCallerId). Cookie only, Manage's "?import=demo" read was refused inside the app.
+  const userId = await resolveCallerId(supabase, req)
+  if (!userId) return refuse(DEFAULT_LOCALE, 'not_signed_in', 401)
+  const user = { id: userId }
 
   const { data: operator } = await supabase
     .from('operators').select('id').eq('auth_user_id', user.id).maybeSingle()

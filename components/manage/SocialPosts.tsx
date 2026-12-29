@@ -82,6 +82,7 @@ import type { PlanKey } from '@/lib/plans'
  * and return the same en-GB words, for the harnesses and the record. */
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/socialPosts'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 /** The `socialPosts` translator, for the helpers below that take one. */
 type SocialT = ReturnType<typeof useT<'socialPosts'>>
@@ -690,7 +691,7 @@ function SocialPosts({ truck, token, area, onArea, openEventId, onOpenedEvent, o
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch('/api/weekly-post', {
+      const r = await staffFetch('/api/weekly-post', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, action: 'social_overview' }),
       })
@@ -763,7 +764,7 @@ function SocialPosts({ truck, token, area, onArea, openEventId, onOpenedEvent, o
    * would close the panel over a caption that was never written.
    */
   const saveCaption = useCallback(async (kind: 'week' | 'event', template: string) => {
-    const r = await fetch('/api/weekly-post', {
+    const r = await staffFetch('/api/weekly-post', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token, action: 'caption_save', kind, template }),
     })
@@ -2134,7 +2135,7 @@ function LocationsArea({
   }, [])
 
   const api = async (action: string, extra: Record<string, unknown>) => {
-    const r = await fetch('/api/weekly-post', {
+    const r = await staffFetch('/api/weekly-post', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token, action, ...extra }),
     })

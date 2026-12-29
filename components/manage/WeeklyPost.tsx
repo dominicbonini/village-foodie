@@ -41,6 +41,7 @@ import { PostShareBar } from './PostShareBar'
 /* 🔴 LANGUAGE PHASE 1d PART 2: this screen's words are messages (`weeklyPost`), read in the truck's locale. */
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/weeklyPost'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 type WeeklyPostT = ReturnType<typeof useT<'weeklyPost'>>
 /** An error the route did not word: the screen words it from this code (`weeklyPost.error.<code>`). */
@@ -78,7 +79,7 @@ interface WeekDayView {
 }
 
 const api = async (token: string, body: Record<string, unknown>) => {
-  const r = await fetch('/api/weekly-post', {
+  const r = await staffFetch('/api/weekly-post', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, ...body }),
   })
@@ -93,7 +94,7 @@ const api = async (token: string, body: Record<string, unknown>) => {
  * BEFORE the operator taps Share — see that file's header — and the blob is already in hand here, so
  * handing it over costs nothing and removes the `fetch(png)` that used to happen inside the tap. */
 async function renderPng(token: string, body: Record<string, unknown>): Promise<{ url: string; blob: Blob; warnings: { where: string; message: string }[]; ms: number }> {
-  const r = await fetch('/api/weekly-post', {
+  const r = await staffFetch('/api/weekly-post', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, action: 'render', ...body }),
   })

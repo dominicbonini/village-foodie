@@ -261,6 +261,7 @@ import '@/lib/i18n/catalog/demoUpload'
 import '@/lib/i18n/catalog/errorsManage'
 // demo-claim-2: the review's pure passes, shared with the server carry-over
 import '@/lib/i18n/catalog/errorsOnboarding'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 // ── Types ─────────────────────────────────────────────────────
 interface Truck { /** allergen-kitchen-1: the allergens the truck ADDED to its kitchen list, and when the owner confirmed. */ allergen_kitchen_extra?: string[] | null; allergens_confirmed_at?: string | null; custom_domain?: string | null; custom_domain_verified_at?: string | null; custom_domain_setup_started_at?: string | null; custom_domain_setup_state?: 'choosing' | 'registered' | 'awaiting_dns' | null; custom_domain_last_ok_at?: string | null; custom_domain_confirmed_at?: string | null; embed_enabled?: boolean; id: string; name: string; slug: string | null; description: string | null; cuisine_type: string | null; logo_storage_path: string | null; logo: string | null; contact_email: string | null; contact_phone: string | null; social_instagram: string | null; social_facebook: string | null; website: string | null; whatsapp: string | null; phone_is_whatsapp: boolean; auto_accept: boolean; truck_order_email_enabled: boolean; dashboard_token: string; crew_mode: 'solo' | 'full'; kds_mode: boolean; keep_screen_on: boolean; plan: PlanKey; feature_overrides: Record<string, boolean> | null; trial_expires_at: string | null; hide_pricing?: boolean; whatsapp_sender: string | null; whatsapp_monthly_reply_limit?: number | null; allergen_info_url: string | null; allergen_info_text: string | null; allergen_display_mode?: 'per_dish' | 'card' | 'both' | null; preferred_contact_method: string | null; allow_customer_cancellation: boolean; cancellation_cutoff_mins: number; default_auto_open: boolean; default_auto_close: boolean; qr_code_style?: 'standard' | 'branded'; truck_emoji?: string; scraper_preference?: 'auto' | 'manual' | 'both'; schedule_url?: string | null; preorders_enabled?: boolean; preorder_deadline_type?: 'hours_before' | 'daily_cutoff' | null; preorder_deadline_value?: number | null; preorder_past_action?: 'sold_out' | 'force_pending' | null; preorder_open_rule?: string | null; setup_step?: string | null; show_paid_step?: boolean; takes_cash?: boolean; completion_presses?: 'one' | 'two' | null; add_order_layout?: 'tabs' | 'scroll'; event_post_wording?: string | null; timezone?: string | null; country?: string | null; /** Where the truck trades (Phase 2D-1) — Settings › Where you trade. */ base_place_id?: string | null; base_place_name?: string | null; base_region?: string | null; base_lat?: number | string | null; base_lng?: number | string | null; /** 🔴 The truck's zone and display settings (Phase 2B), from /api/manage. */ time?: TimeSettings | null; /** Phase 3 screens: Manage › Payments › Tax, tips and fees (20261010_17/_18). */ tax_rate_milli?: number | null; tipping_enabled?: boolean | null; service_fee_enabled?: boolean | null; service_fee_bps?: number | null; service_fee_fixed_minor?: number | null; /** delivery-1 (20261163): Settings › Delivery. */ delivery_on?: boolean | null; delivery_radius_m?: number | null; delivery_fee_minor?: number | null; delivery_free_from_minor?: number | null; delivery_min_order_minor?: number | null; delivery_mins?: number | null; delivery_max_per_30?: number | null }
@@ -985,7 +986,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
     // On the TRUCK's clock (Phase 2B) — so it waits for the truck, which carries the zone.
     if (!mgTz) return
     let cancelled = false
-    fetch(`/api/events/manage?token=${token}`)
+    staffFetch(`/api/events/manage?token=${token}`)
       .then(r => (r.ok ? r.json() : null))
       .then(d => {
         if (cancelled || !Array.isArray(d?.events)) return
@@ -3451,7 +3452,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
       for (const f of importFiles) fd.append('file', f)
       if (importText) fd.append('text', importText)
       let res: Response
-      try { res = await fetch('/api/manage/process-menu', { method: 'POST', body: fd }) }
+      try { res = await staffFetch('/api/manage/process-menu', { method: 'POST', body: fd }) }
       catch { setImportError(tUpload('error.serverUnreachable')); setImportStep('upload'); return }
       // A refusal Vercel writes itself (413 over 4.5 MB, a 504) is not JSON — read it as "too big" / "failed", never as a crash.
       const data = await res.json().catch(() => null)
@@ -3806,7 +3807,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
         // 11-item import, allergens confirmed dish by dish, one "Use this menu" from gone). The offer is for an EMPTY
         // truck; one that has a menu has had its import. Otherwise unchanged.
         if (items.length > 0) { stripImportParam(); return }
-        const res = await fetch('/api/setup')            // GET → the operator's claimed demo extraction
+        const res = await staffFetch('/api/setup')            // GET → the operator's claimed demo extraction
         const data = await res.json()
         if (!data?.ok || !data.extraction) {
           // Distinguish the null cases the GET reports:
@@ -4266,7 +4267,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     setSchedUrl(url)
     setSchedVerifying(true); setSchedVerifyError(null); setSchedVerifiedEvents(null)
     try {
-      const res = await fetch('/api/manage/verify-schedule-url', {
+      const res = await staffFetch('/api/manage/verify-schedule-url', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, url }),
       })
@@ -4317,7 +4318,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
       if (schedFile) fd.append('file', schedFile)
       if (schedText) fd.append('text', schedText)
       fd.append('token', token)
-      const res = await fetch('/api/manage/process-schedule', { method: 'POST', body: fd })
+      const res = await staffFetch('/api/manage/process-schedule', { method: 'POST', body: fd })
       const data = await res.json().catch(() => ({} as any))
       setSchedExtracted(data.events || [])
     } catch {
@@ -4376,7 +4377,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
       fd.append('token', token)
       if (file) fd.append('file', file)
       else fd.append('text', text)
-      const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+      const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
       const data = await res.json()
       if (!data.ok) { showToast(ti('toast.cardReadFailed'), 'error'); return }
       const parsed = data.allergens || {}
@@ -4397,7 +4398,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     setImportCardOnlyTranscribing(true)
     try {
       const fd = new FormData(); fd.append('token', token); fd.append('mode', 'transcribe'); fd.append('file', file)
-      const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+      const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
       const data = await res.json()
       if (data.ok && typeof data.text === 'string') setImportCardOnlyText(data.text)
       else showToast(ti('toast.imageReadFailed'), 'error')
@@ -4468,7 +4469,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     // ⛔ allergen-kitchen-1 (13 November 2026): a card's blanket "may be present in all dishes" is NEVER merged into any dish's
     // allergens any more (it used to be, as if contained, behind an opt-in box). It goes to the kitchen list — below, after commit.
     try {
-      const res = await fetch('/api/manage/commit-menu', {
+      const res = await staffFetch('/api/manage/commit-menu', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // clearFirst only in the demo→real migration — makes a retry after a partial commit repair rather
@@ -4628,7 +4629,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     fd.append('token', token)
     fd.append('file', file)
     try {
-      const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+      const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
       const data = await res.json()
       if (data.ok) { setAllergenExtracted(data.allergens); setAllergenStep('review') }
       else { setAllergenStep('idle'); showToast(t('toast.aiProcessingFailed'), 'error') }
@@ -4641,7 +4642,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
     fd.append('token', token)
     fd.append('text', text)
     try {
-      const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+      const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
       const data = await res.json()
       if (data.ok) { setAllergenExtracted(data.allergens); setAllergenStep('review') }
       else { setAllergenStep('idle'); showToast(t('toast.aiProcessingFailed'), 'error') }
@@ -5366,7 +5367,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
           onSetDisplayMode={async (m) => { await api('update_settings', { allergen_display_mode: m }) }}
           onProcessCard={async (file, text) => {
             const fd = new FormData(); fd.append('token', token); if (file) fd.append('file', file); else fd.append('text', text)
-            const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+            const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
             const data = await res.json()
             return data.ok ? (data.allergens as CardParse) : null
           }}
@@ -5378,7 +5379,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
           onSaveCard={async (t) => { await api('update_settings', { allergen_info_text: t }); setAllergenInfoText(t) }}
           onTranscribeCard={async (file) => {
             const fd = new FormData(); fd.append('token', token); fd.append('mode', 'transcribe'); fd.append('file', file)
-            const res = await fetch('/api/manage/process-allergens', { method: 'POST', body: fd })
+            const res = await staffFetch('/api/manage/process-allergens', { method: 'POST', body: fd })
             const data = await res.json()
             return data.ok ? (data.text as string) : null
           }}
@@ -8157,7 +8158,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     let live = true
     ;(async () => {
       try {
-        const r = await fetch('/api/event-types', {
+        const r = await staffFetch('/api/event-types', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token, action: 'load' }),
         })
@@ -8236,7 +8237,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   const loadEvents = useCallback(async (quiet = false) => {
     if (!quiet) setLoadingEvents(true)
     try {
-      const res = await fetch(`/api/events/manage?token=${token}`)
+      const res = await staffFetch(`/api/events/manage?token=${token}`)
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
       setEvents(data.events)
@@ -8822,7 +8823,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     if (uploadFile) fd.append('file', uploadFile)
     if (uploadText) fd.append('text', uploadText)
     fd.append('token', token)
-    const res = await fetch('/api/manage/process-schedule', { method: 'POST', body: fd })
+    const res = await staffFetch('/api/manage/process-schedule', { method: 'POST', body: fd })
     const data = await res.json()
     const raw = data.events || []
     const _seedToday = getLocalDateInTz(tz) // the truck's today, not UTC's (Phase 2B)
@@ -8953,7 +8954,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     }
     setSaving(true)
     try {
-      const res = await fetch('/api/events/action', {
+      const res = await staffFetch('/api/events/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -8993,7 +8994,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   const doRejectEvent = async (event: TruckEvent) => {
     setSaving(true)
     try {
-      const res = await fetch('/api/events/action', {
+      const res = await staffFetch('/api/events/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // suppress: true → server stores the event's scraped signature so it won't re-surface (Stage 3).
@@ -9014,7 +9015,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
   // (the render re-sorts by date); a NULL signature would otherwise re-suppress it on the next scrape.
   const undoRejectEvent = async (event: TruckEvent) => {
     try {
-      const res = await fetch('/api/events/action', {
+      const res = await staffFetch('/api/events/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, action: 'restore_rejected', eventId: event.id }),
@@ -9031,7 +9032,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     setAffectedOrderCount(0)
     setShowEventCancelModal(true)
     try {
-      const res = await fetch(`/api/events/affected-orders?eventId=${event.id}&token=${token}`)
+      const res = await staffFetch(`/api/events/affected-orders?eventId=${event.id}&token=${token}`)
       const data = await res.json()
       if (res.ok) setAffectedOrderCount(data.count ?? 0)
     } catch { /* silently fail — modal still works, count just shows 0 */ }
@@ -9043,7 +9044,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     if (!cancellingEvent) return
     setShowEventCancelModal(false)
     try {
-      const res = await fetch('/api/events/action', {
+      const res = await staffFetch('/api/events/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -11146,7 +11147,7 @@ function WhatsAppReplyPreview({ token }: { token: string }) {
     if (!trimmed || loading) return
     setLoading(true); setError(null); setResult(null); setAsked(trimmed)
     try {
-      const res = await fetch('/api/manage/whatsapp-preview', {
+      const res = await staffFetch('/api/manage/whatsapp-preview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, message: trimmed }),
@@ -11464,7 +11465,7 @@ function WhatsAppSetupControl({ token, offerReauthorise, showButton, onNotice, o
   const submit = async (outcome: EmbeddedSignupOutcome, attempt: number) => {
     dispatch({ type: 'succeeded', attempt })
     try {
-      const res = await fetch('/api/manage/whatsapp-signup', {
+      const res = await staffFetch('/api/manage/whatsapp-signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, ...outcome, kind: outcome.kind }),
@@ -11981,7 +11982,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
     setVerifying(true)
     setVerifyError(null)
     try {
-      const res = await fetch('/api/manage/verify-schedule-url', {
+      const res = await staffFetch('/api/manage/verify-schedule-url', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, url }),

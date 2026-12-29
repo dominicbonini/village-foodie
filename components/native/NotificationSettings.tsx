@@ -14,6 +14,7 @@ import { Toggle } from '@/components/dashboard/OrderCard'
 import { requestNotificationPermission, NOTIFY_KEYS } from '@/lib/native/notifications'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/nativeShell'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 export function NotificationSettings({ token }: { token: string }) {
   const [ready, setReady] = useState(false)
@@ -59,7 +60,7 @@ export function NotificationSettings({ token }: { token: string }) {
     setNewOrder(v); await Preferences.set({ key: NOTIFY_KEYS.neworder, value: String(v) })
     // Server-push opt-in: van_devices.notify_enabled (keyed on device_id). Best-effort; delivery is deferred
     // (needs APNs config + hardware). A failed write leaves the local UI state; re-toggling retries.
-    try { await fetch('/api/native/bind-device', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, device_id: getDeviceId(), notify_enabled: v }) }) } catch { /* offline / transient — retries on next toggle */ }
+    try { await staffFetch('/api/native/bind-device', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, device_id: getDeviceId(), notify_enabled: v }) }) } catch { /* offline / transient — retries on next toggle */ }
   }
 
   return (

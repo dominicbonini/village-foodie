@@ -31,6 +31,7 @@
 import { useEffect, useState } from 'react'
 import { makeFontBundle, satoriFamily, type FontBundle, type FontFile } from './font-bundle'
 import { FALLBACK_FONT_ID } from './font-refs'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 /**
  * The CSS family name the browser is given for one of our families.
@@ -70,7 +71,7 @@ async function fetchFace(token: string, id: string, bold: boolean): Promise<Font
   if (hit) return hit
   const run = (async (): Promise<FontFile | null> => {
     const qs = new URLSearchParams({ token, font: id, w: bold ? '700' : '400', s: 'normal' })
-    const res = await fetch(`/api/weekly-post?${qs.toString()}`)
+    const res = await staffFetch(`/api/weekly-post?${qs.toString()}`)
     /* ⚠️ A REFUSAL IS NOT AN ERROR HERE. 403 is an uploaded family — the expected answer, not a
      * failure — and 404 is a family the server could not load. Either way there is no file, the
      * caller records the id, and `FontBundle.resolve` falls back exactly as the renderer would. */

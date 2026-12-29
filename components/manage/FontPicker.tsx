@@ -43,6 +43,7 @@ import { DEFAULT_COUNTRY, dateTextFor, type CountryCode } from '@/lib/weekly-pos
 import { useAppLocale, useT } from '@/lib/i18n/use-t'
 import { FONT_LOAD_FAILED } from './useFontLibrary'
 import '@/lib/i18n/catalog/fontPicker'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 /** The three faces a family may have, by the key the route sends (`faceKey` in lib/weekly-post/font-refs.ts). */
 const FACE_WORD = { '400': 'regular', '700': 'bold', '400i': 'italic' } as const
@@ -170,7 +171,7 @@ function OwnSample({ token, family, sample }: { token: string; family: string; s
     let made: string | null = null
     ;(async () => {
       try {
-        const r = await fetch('/api/weekly-post', {
+        const r = await staffFetch('/api/weekly-post', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token, action: 'font_sample', family, text: sample }),
         })
@@ -279,7 +280,7 @@ export function FontPicker(props: FontPickerProps) {
     if (font.id === value) { setOpen(false); return }
     setChoosing(font.id)
     try {
-      const r = await fetch('/api/weekly-post', {
+      const r = await staffFetch('/api/weekly-post', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, action: 'font_choose', fontId: font.id }),
       })
@@ -561,7 +562,7 @@ function UploadCard({ token, file, onDone, onCancel, onMessage }: {
 
 /* ⚠️ THE FALLBACK SENTENCE IS PASSED IN (the caller's `t('somethingWrong')`) — this helper has no translator. */
 const api = async (token: string, body: Record<string, unknown>, fallback: string) => {
-  const r = await fetch('/api/weekly-post', {
+  const r = await staffFetch('/api/weekly-post', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, ...body }),
   })

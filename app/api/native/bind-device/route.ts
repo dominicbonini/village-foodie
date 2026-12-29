@@ -7,7 +7,7 @@
 // resolved from the token. Multiple device_ids per token is expected/allowed.
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { resolveCallerId } from '@/lib/truck-access'   // app-token-gap-1: cookie, then the app's Bearer
 import { kitchenErrorBody } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
@@ -29,13 +29,14 @@ async function truckFromToken(token: string | null) {
 
 // Optional pre-fill hint: if the cookie session resolves to a STAFF member of this truck who is scoped to
 // exactly ONE van, suggest it. Soft hint only — NOT a security boundary (van-scoping is not enforced).
-async function singleVanStaffHint(truckId: string): Promise<string | null> {
+// app-token-gap-1 (29 December 2026): the caller is read as Manage reads it — cookie, then the native app's Bearer
+// (lib/truck-access resolveCallerId). Cookie only, the hint never fired in the app, the one place this route is used.
+async function singleVanStaffHint(req: NextRequest, truckId: string): Promise<string | null> {
   try {
-    const supabaseAuth = await createSupabaseServerClient()
-    const { data: { user } } = await supabaseAuth.auth.getUser()
-    if (!user) return null
+    const userId = await resolveCallerId(supabaseAdmin, req)
+    if (!userId) return null
     const { data: member } = await supabaseAdmin
-      .from('truck_users').select('id, role').eq('auth_user_id', user.id).eq('truck_id', truckId).maybeSingle()
+      .from('truck_users').select('id, role').eq('auth_user_id', userId).eq('truck_id', truckId).maybeSingle()
     if (!member || member.role !== 'staff') return null
     const { data: vans } = await supabaseAdmin
       .from('truck_user_vans').select('van_id').eq('truck_user_id', member.id)
@@ -64,7 +65,7 @@ export async function GET(req: NextRequest) {
       ? supabaseAdmin.from('van_devices').select('*').eq('device_id', deviceId).eq('truck_id', truck.id).maybeSingle()
       : Promise.resolve({ data: null }),
     supabaseAdmin.from('truck_vans').select('id, name').eq('truck_id', truck.id).eq('active', true),
-    singleVanStaffHint(truck.id),
+    singleVanStaffHint(req, truck.id),
   ])
   // truck = the CURRENT bound truck (from the token) — for the "You're viewing: <truck> — <van>" display.
   return NextResponse.json({ device: device ?? null, vans: vans ?? [], vanHint, truck: { id: truck.id, name: (truck as any).name ?? null } })

@@ -78,6 +78,7 @@ import '@/lib/i18n/catalog/privateEvents'
 import '@/lib/i18n/catalog/serviceSettings'
 import '@/lib/i18n/catalog/offlineProtection'
 import '@/lib/i18n/catalog/settingsCopy'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 type EventTypesT = ReturnType<typeof useT<'eventTypes'>>
 /** `summariseType`'s words, from this screen's translator. */
@@ -143,7 +144,7 @@ const failure = (e: unknown, fallback: EventTypesErrorCode): Msg =>
     : { code: fallback, bad: true }
 
 const api = async (token: string, body: Record<string, unknown>) => {
-  const r = await fetch('/api/event-types', {
+  const r = await staffFetch('/api/event-types', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, ...body }),
   })

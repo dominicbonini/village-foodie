@@ -16,6 +16,7 @@ import { generateQRWithLogo } from '@/lib/generateQRCode'
  * confirm's and the printed cards'. The US says "right away". */
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/privateEvents'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 export interface PrivateLinkData {
   eventId: string
@@ -150,7 +151,7 @@ export function PrivateLinkPanel({
     setBusy(true); setErr(null)
     try {
       const token = window.location.pathname.split('/')[2] || ''
-      const r = await fetch('/api/manage', {
+      const r = await staffFetch('/api/manage', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, action: 'private_new_link', id: data.eventId }),
       })

@@ -5,7 +5,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { resolveCallerId } from '@/lib/truck-access'   // app-token-gap-1: cookie, then the app's Bearer
 import { commitMenu, clearMenu } from '@/lib/menu-commit'
 import { readMenuReview, closeMenuReview } from '@/lib/demo-menu-carry'   // demo-claim-2
 import type { Actor } from '@/lib/allergen-audit'
@@ -69,9 +69,11 @@ export async function POST(req: NextRequest) {
   // verified=false — hidden from customers; the visibility-creating CONFIRM is gated in the manage
   // route), but it IS logged. Best-effort actor resolution mirrors the manage route.
   let importActor: Actor = { actor_user_id: null, actor_role: null, auth_method: 'token' }
+  // app-token-gap-1 (29 December 2026): cookie, then the native app's Bearer (lib/truck-access resolveCallerId) — cookie only,
+  // an import from the app was logged as token-only. What is recorded is unchanged.
   try {
-    const { data: { user } } = await (await createSupabaseServerClient()).auth.getUser()
-    if (user) importActor = { actor_user_id: user.id, actor_role: 'owner', auth_method: 'authenticated' }
+    const userId = await resolveCallerId(supabase, req)
+    if (userId) importActor = { actor_user_id: userId, actor_role: 'owner', auth_method: 'authenticated' }
   } catch { /* token-only import */ }
 
   const result = await commitMenu(supabase, truck, { categories, items, categoryPrep }, importActor)

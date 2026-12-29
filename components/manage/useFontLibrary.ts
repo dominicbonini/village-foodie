@@ -22,6 +22,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { FALLBACK_FONT_ID } from '@/lib/weekly-post/font-refs'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 export type FontGroupKey = 'bold' | 'hand' | 'classic' | 'clean'
 
@@ -72,7 +73,7 @@ const fetchPayload = (token: string): Promise<Payload> => {
   const hit = cache.get(token)
   if (hit) return hit
   const p = (async () => {
-    const r = await fetch('/api/weekly-post', {
+    const r = await staffFetch('/api/weekly-post', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token, action: 'font_catalogue' }),
     })

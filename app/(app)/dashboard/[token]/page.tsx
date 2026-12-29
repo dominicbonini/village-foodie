@@ -1151,7 +1151,8 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
     if(!editProfileName.trim())return
     setSavingProfile(true)
     try{
-      const res=await fetch('/api/auth/update-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:editProfileName})})
+      // app-token-gap-1 (29 December 2026): the app's Bearer — the route reads cookie or Bearer, and without it the app's save was refused.
+      const res=await fetch('/api/auth/update-profile',{method:'POST',headers:{'Content-Type':'application/json',...await nativeAuthHeader()},body:JSON.stringify({name:editProfileName})})
       const data=await res.json()
       if(!res.ok)throw new Error(data.error)
       setCurrentUserName(data.name)

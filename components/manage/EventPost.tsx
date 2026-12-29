@@ -37,6 +37,7 @@ import type { DayEntry } from '@/lib/weekly-post/week-data'
 import { useT } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/eventPost'
 import '@/lib/i18n/catalog/socialPosts'
+import { staffFetch } from '@/lib/native/staffFetch'   // app-token-gap-1: the app's Bearer on every call (web: unchanged)
 
 /** A sentence of ours that a module function could not word (it has no translator): a key the screen words. */
 type SaidKey = 'error.somethingWrong' | 'error.previewFailed' | 'error.imageTooBig' | 'error.pngOrJpg'
@@ -102,7 +103,7 @@ interface EventDesign {
 }
 
 const api = async (token: string, body: Record<string, unknown>) => {
-  const r = await fetch('/api/weekly-post', {
+  const r = await staffFetch('/api/weekly-post', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, ...body }),
   })
@@ -118,7 +119,7 @@ const api = async (token: string, body: Record<string, unknown>) => {
  * it is drawn on — see `EventPostTile` in SocialPosts.tsx. ⛔ ONE RENDER HELPER, NOT A SECOND COPY:
  * the tile and the modal must not be able to disagree about what the post looks like. */
 export async function renderPng(token: string, body: Record<string, unknown>) {
-  const r = await fetch('/api/weekly-post', {
+  const r = await staffFetch('/api/weekly-post', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ token, ...body }),
   })
