@@ -26,7 +26,8 @@
       "chooseDish": "Elige cualquier platillo de hasta {price}",
       "addApple": "Agregar a Apple Wallet",
       "addGoogle": "Agregar a Google Wallet",
-      "added": "✓ Agregado: {reward}"
+      "added": "✓ Agregado: {reward}",
+      "addToUse": "🎁 {reward}: agrega uno para usarlo"
     }
   },
   "dashboard": {
@@ -85,7 +86,8 @@
       "addStamp": "+ Agregar sello",
       "confirmAdd": "¿Agregar un sello a esta tarjeta?",
       "hAdded": "Sello agregado · por {name}",
-      "summaryAdded": "🎁 Agregado: {reward}"
+      "summaryAdded": "🎁 Agregado: {reward}",
+      "lineAddToUse": "🎁 {reward}: agrega uno para usarlo"
     }
   },
   "phone": {
@@ -599,7 +601,8 @@
       "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
       "icon": {
         "cake": "Pastel"
-      }
+      },
+      "noMenu": "Primero agrega platillos a tu menú."
     },
     "accounting": {
       "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",

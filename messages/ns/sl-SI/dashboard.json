@@ -470,6 +470,10 @@
     "openCustomer": "Odpri kartico zvestobe te stranke",
     "summaryFound": "✓ Kartica zvestobe {n} od {target}",
     "summaryNew": "✓ Nova kartica zvestobe",
-    "summaryAdded": "🎁 Dodano: {reward}"
+    "summaryAdded": "🎁 Dodano: {reward}",
+    "lineAddToUse": "🎁 {reward}: dodajte enega, da jo izkoristite",
+    "lineFree": "✓ Brezplačno: {item}",
+    "lineCapOff": "✓ {amount} popusta: {item}",
+    "free": "Brezplačno"
   }
 }

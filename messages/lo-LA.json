@@ -197,7 +197,10 @@
       "added": "✓ ເພີ່ມ {reward} ແລ້ວ",
       "undo": "ຍ້ອນກັບ",
       "free": "ຟຣີ",
-      "nextReward": "ລາງວັນຕໍ່ໄປ: ອີກ {n, plural, other {# ສະແຕມ}}"
+      "nextReward": "ລາງວັນຕໍ່ໄປ: ອີກ {n, plural, other {# ສະແຕມ}}",
+      "addToUse": "🎁 {reward}: ເພີ່ມໜຶ່ງລາຍການເພື່ອໃຊ້",
+      "usedFree": "ຟຣີ: {item}",
+      "usedCapped": "ຫຼຸດ {amount}: {item}"
     },
     "emailNoteLoyalty": "ສຳລັບການຢືນຢັນ ແລະ ບັດລູກຄ້າປະຈຳຂອງທ່ານ"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "ເປີດບັດລູກຄ້າປະຈຳຂອງລູກຄ້າຄົນນີ້",
       "summaryFound": "✓ ບັດລູກຄ້າປະຈຳ {n} ຈາກ {target}",
       "summaryNew": "✓ ບັດລູກຄ້າປະຈຳໃໝ່",
-      "summaryAdded": "🎁 ເພີ່ມ {reward} ແລ້ວ"
+      "summaryAdded": "🎁 ເພີ່ມ {reward} ແລ້ວ",
+      "lineAddToUse": "🎁 {reward}: ເພີ່ມໜຶ່ງລາຍການເພື່ອໃຊ້",
+      "lineFree": "✓ ຟຣີ: {item}",
+      "lineCapOff": "✓ ຫຼຸດ {amount}: {item}",
+      "free": "ຟຣີ"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "ອີກ {left} ສະແຕມ · ລາງວັນ: {reward}",
       "stampAlt": "ສະແຕມ",
       "stampEmptyAlt": "ສະແຕມທີ່ຍັງບໍ່ໄດ້",
-      "saveFailed": "ບໍ່ສາມາດບັນທຶກບັດລູກຄ້າປະຈຳໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ."
+      "saveFailed": "ບໍ່ສາມາດບັນທຶກບັດລູກຄ້າປະຈຳໄດ້. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.",
+      "whichItems": "ລາຍການໃດແດ່ທີ່ນັບ?",
+      "chooseItems": "ເລືອກລາຍການ ›",
+      "partCount": "{n} ຈາກ {total}",
+      "capLabel": "ມູນຄ່າສູງສຸດ (ບໍ່ບັງຄັບ)",
+      "capHelp": "ຫວ່າງ = ລາຄາໃດກໍໄດ້. ສ່ວນເພີ່ມເຕີມຄິດເງິນຕາມປົກກະຕິ.",
+      "customersSee": "ສິ່ງທີ່ລູກຄ້າເຫັນ",
+      "autoFreeList": "{items} ຟຣີ",
+      "needItems": "ກະລຸນາເລືອກຢ່າງໜ້ອຍໜຶ່ງໝວດ ຫຼື ໜຶ່ງລາຍການ.",
+      "noMenu": "ກະລຸນາເພີ່ມອາຫານໃສ່ເມນູກ່ອນ."
     },
     "accounting": {
       "title": "ການບັນຊີ",

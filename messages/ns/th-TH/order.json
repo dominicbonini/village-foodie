@@ -196,7 +196,10 @@
     "added": "✓ เพิ่ม {reward} แล้ว",
     "undo": "เลิกทำ",
     "free": "ฟรี",
-    "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}"
+    "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}",
+    "addToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
+    "usedFree": "ฟรี: {item}",
+    "usedCapped": "ลด {amount}: {item}"
   },
   "emailNoteLoyalty": "สำหรับอีเมลยืนยันและบัตรสะสมแต้ม"
 }

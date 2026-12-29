@@ -196,7 +196,10 @@
     "added": "✓ Bætt við: {reward}",
     "undo": "Afturkalla",
     "free": "Ókeypis",
-    "nextReward": "Næstu verðlaun: {n, plural, one {# stimpill} other {# stimplar}} eftir"
+    "nextReward": "Næstu verðlaun: {n, plural, one {# stimpill} other {# stimplar}} eftir",
+    "addToUse": "🎁 {reward}: bættu einni við til að nota hana",
+    "usedFree": "Ókeypis: {item}",
+    "usedCapped": "{amount} afsláttur: {item}"
   },
   "emailNoteLoyalty": "fyrir staðfestingu og vildarkortið þitt"
 }

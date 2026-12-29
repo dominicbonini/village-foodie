@@ -470,6 +470,10 @@
     "openCustomer": "Mijozning sodiqlik kartasini ochish",
     "summaryFound": "✓ Sodiqlik {n} / {target}",
     "summaryNew": "✓ Yangi sodiqlik kartasi",
-    "summaryAdded": "🎁 Qoʻshildi: {reward}"
+    "summaryAdded": "🎁 Qoʻshildi: {reward}",
+    "lineAddToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
+    "lineFree": "✓ Bepul: {item}",
+    "lineCapOff": "✓ {amount} chegirma: {item}",
+    "free": "Bepul"
   }
 }

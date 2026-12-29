@@ -470,6 +470,10 @@
     "openCustomer": "Åpne lojalitetskortet til denne kunden",
     "summaryFound": "✓ Lojalitet {n} av {target}",
     "summaryNew": "✓ Nytt lojalitetskort",
-    "summaryAdded": "🎁 {reward} lagt til"
+    "summaryAdded": "🎁 {reward} lagt til",
+    "lineAddToUse": "🎁 {reward}: legg til én for å bruke den",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ {amount} i rabatt: {item}",
+    "free": "Gratis"
   }
 }

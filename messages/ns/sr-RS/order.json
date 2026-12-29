@@ -196,7 +196,10 @@
     "added": "✓ Dodato: {reward}",
     "undo": "Poništi",
     "free": "Besplatno",
-    "nextReward": "Do sledeće nagrade: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}"
+    "nextReward": "Do sledeće nagrade: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}",
+    "addToUse": "🎁 {reward}: dodajte jednu da je iskoristite",
+    "usedFree": "Besplatno: {item}",
+    "usedCapped": "{amount} popusta: {item}"
   },
   "emailNoteLoyalty": "za potvrdu i karticu lojalnosti"
 }

@@ -48,8 +48,10 @@ export async function cardLook(db: SupabaseClient, truck: Truck, settings: Pick<
 export async function rewardWords(db: SupabaseClient, s: LoyaltySettings): Promise<RewardWords | null> {
   if (!s.rewardType || !s.rewardLabel) return null
   let dish: string | null = null
-  if (s.rewardType === 'free_item' && s.rewardMenuItemId) {
-    const { data } = await db.from('menu_items_db').select('name').eq('id', s.rewardMenuItemId).maybeSingle()
+  // loyalty-rewards-1: a dish's name only when the reward covers ONE ticked item (no category) — else the words alone ("{left} more · Reward: …")
+  const oneItem = !(s.rewardCategoryIds ?? []).length && (s.rewardItemIds ?? []).length === 1 ? s.rewardItemIds[0] : (!(s.rewardItemIds ?? []).length && !(s.rewardCategoryIds ?? []).length ? s.rewardMenuItemId : null)
+  if (s.rewardType === 'free_item' && oneItem) {
+    const { data } = await db.from('menu_items_db').select('name').eq('id', oneItem).maybeSingle()
     dish = (data as { name?: string } | null)?.name ?? null
   }
   return { type: s.rewardType, label: s.rewardLabel, dish, amountMinor: s.rewardAmountMinor }

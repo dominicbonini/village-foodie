@@ -196,7 +196,10 @@
     "added": "✓ Qoʻshildi: {reward}",
     "undo": "Qaytarish",
     "free": "Bepul",
-    "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}"
+    "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}",
+    "addToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
+    "usedFree": "Bepul: {item}",
+    "usedCapped": "{amount} chegirma: {item}"
   },
   "emailNoteLoyalty": "tasdiq va sodiqlik kartangiz uchun"
 }

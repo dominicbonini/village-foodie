@@ -25,6 +25,7 @@
     "chooseDish": "Elige cualquier platillo de hasta {price}",
     "addApple": "Agregar a Apple Wallet",
     "addGoogle": "Agregar a Google Wallet",
-    "added": "✓ Agregado: {reward}"
+    "added": "✓ Agregado: {reward}",
+    "addToUse": "🎁 {reward}: agrega uno para usarlo"
   }
 }

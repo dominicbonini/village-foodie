@@ -470,6 +470,10 @@
     "openCustomer": "Avaa asiakkaan kanta-asiakaskortti",
     "summaryFound": "✓ Kanta-asiakaskortti {n}/{target}",
     "summaryNew": "✓ Uusi kanta-asiakaskortti",
-    "summaryAdded": "🎁 {reward} lisätty"
+    "summaryAdded": "🎁 {reward} lisätty",
+    "lineAddToUse": "🎁 {reward}: lisää yksi käyttääksesi sen",
+    "lineFree": "✓ Ilmainen: {item}",
+    "lineCapOff": "✓ {amount} alennusta: {item}",
+    "free": "Ilmainen"
   }
 }

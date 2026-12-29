@@ -340,7 +340,16 @@
     "previewOther": "Te faltan {left} · Premio: {reward}",
     "stampAlt": "Sello",
     "stampEmptyAlt": "Sello pendiente",
-    "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo."
+    "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
+    "whichItems": "¿Qué productos cuentan?",
+    "chooseItems": "Elegir productos ›",
+    "partCount": "{n} de {total}",
+    "capLabel": "Valor máximo (opcional)",
+    "capHelp": "Vacío = cualquier precio. Los extras se cobran como siempre.",
+    "customersSee": "Lo que ven los clientes",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Marca al menos una categoría o un producto.",
+    "noMenu": "Primero añade platos a tu carta."
   },
   "accounting": {
     "title": "Contabilidad",

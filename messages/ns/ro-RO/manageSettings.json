@@ -340,7 +340,16 @@
     "previewOther": "Încă {left} · Recompensă: {reward}",
     "stampAlt": "Ștampilă",
     "stampEmptyAlt": "Ștampilă lipsă",
-    "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou."
+    "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou.",
+    "whichItems": "Ce produse se iau în calcul?",
+    "chooseItems": "Alegeți produse ›",
+    "partCount": "{n} din {total}",
+    "capLabel": "Valoare de până la (opțional)",
+    "capHelp": "Gol = orice preț. Extra-opțiunile se plătesc ca de obicei.",
+    "customersSee": "Ce văd clienții",
+    "autoFreeList": "{items} gratuit",
+    "needItems": "Bifați cel puțin o categorie sau un produs.",
+    "noMenu": "Mai întâi adăugați preparate în meniu."
   },
   "accounting": {
     "title": "Contabilitate",

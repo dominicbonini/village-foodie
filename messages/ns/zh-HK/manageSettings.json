@@ -340,7 +340,16 @@
     "previewOther": "再集 {left} 個 · 獎賞：{reward}",
     "stampAlt": "印花",
     "stampEmptyAlt": "未集印花",
-    "saveFailed": "未能儲存獎賞卡，請再試一次。"
+    "saveFailed": "未能儲存獎賞卡，請再試一次。",
+    "whichItems": "哪些項目適用？",
+    "chooseItems": "選擇項目 ›",
+    "partCount": "{n}/{total}",
+    "capLabel": "價值上限（選填）",
+    "capHelp": "留空＝不限價錢。額外配料照常收費。",
+    "customersSee": "顧客看到的內容",
+    "autoFreeList": "免費 {items}",
+    "needItems": "請至少勾選一個類別或項目。",
+    "noMenu": "請先在餐牌加入菜式。"
   },
   "accounting": {
     "title": "會計",

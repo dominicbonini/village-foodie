@@ -340,7 +340,16 @@
     "previewOther": "{left} damga daha · Ödül: {reward}",
     "stampAlt": "Damga",
     "stampEmptyAlt": "Kalan damga",
-    "saveFailed": "Sadakat kartı kaydedilemedi. Lütfen tekrar deneyin."
+    "saveFailed": "Sadakat kartı kaydedilemedi. Lütfen tekrar deneyin.",
+    "whichItems": "Hangi ürünler geçerli?",
+    "chooseItems": "Ürün seçin ›",
+    "partCount": "{n}/{total}",
+    "capLabel": "En fazla değer (isteğe bağlı)",
+    "capHelp": "Boş = her fiyat. Ekstralar her zamanki gibi ücretlendirilir.",
+    "customersSee": "Müşterilerin gördüğü",
+    "autoFreeList": "Ücretsiz {items}",
+    "needItems": "En az bir kategori veya ürün seçin.",
+    "noMenu": "Önce menünüze yemek ekleyin."
   },
   "accounting": {
     "title": "Muhasebe",

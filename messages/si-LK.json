@@ -197,7 +197,10 @@
       "added": "✓ {reward} එක් කරන ලදී",
       "undo": "අහෝසි කරන්න",
       "free": "නොමිලේ",
-      "nextReward": "ඊළඟ ත්‍යාගයට තව {n, plural, one {ස්ටෑම්ප් #ක්} other {ස්ටෑම්ප් #ක්}}"
+      "nextReward": "ඊළඟ ත්‍යාගයට තව {n, plural, one {ස්ටෑම්ප් #ක්} other {ස්ටෑම්ප් #ක්}}",
+      "addToUse": "🎁 {reward}: භාවිත කිරීමට එකක් එක් කරන්න",
+      "usedFree": "නොමිලේ: {item}",
+      "usedCapped": "{amount} වට්ටම: {item}"
     },
     "emailNoteLoyalty": "තහවුරු කිරීම සහ ලෝයල්ටි කාඩ්පත සඳහා"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "මෙම පාරිභෝගිකයාගේ ලෝයල්ටි කාඩ්පත විවෘත කරන්න",
       "summaryFound": "✓ ලෝයල්ටි {target}න් {n}",
       "summaryNew": "✓ නව ලෝයල්ටි කාඩ්පතක්",
-      "summaryAdded": "🎁 {reward} එක් කරන ලදී"
+      "summaryAdded": "🎁 {reward} එක් කරන ලදී",
+      "lineAddToUse": "🎁 {reward}: භාවිත කිරීමට එකක් එක් කරන්න",
+      "lineFree": "✓ නොමිලේ: {item}",
+      "lineCapOff": "✓ {amount} වට්ටම: {item}",
+      "free": "නොමිලේ"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "තව {left}ක් · ත්‍යාගය: {reward}",
       "stampAlt": "ස්ටෑම්ප්",
       "stampEmptyAlt": "තව ලැබිය යුතු ස්ටෑම්ප්",
-      "saveFailed": "ලෝයල්ටි කාඩ්පත සුරැකිය නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න."
+      "saveFailed": "ලෝයල්ටි කාඩ්පත සුරැකිය නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.",
+      "whichItems": "ගණන් ගන්නේ කුමන අයිතම ද?",
+      "chooseItems": "අයිතම තෝරන්න ›",
+      "partCount": "{total}න් {n}",
+      "capLabel": "උපරිම වටිනාකම (අත්‍යවශ්‍ය නැත)",
+      "capHelp": "හිස් = ඕනෑම මිලක්. අමතර දේවල් සඳහා සුපුරුදු පරිදි මුදල් අය කෙරේ.",
+      "customersSee": "පාරිභෝගිකයින් දකින දේ",
+      "autoFreeList": "නොමිලේ {items}",
+      "needItems": "අවම වශයෙන් එක් කාණ්ඩයක් හෝ අයිතමයක් තෝරන්න.",
+      "noMenu": "පළමුව ඔබේ මෙනුවට කෑම එක් කරන්න."
     },
     "accounting": {
       "title": "ගිණුම්කරණය",

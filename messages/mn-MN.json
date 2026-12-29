@@ -197,7 +197,10 @@
       "added": "✓ {reward} нэмэгдлээ",
       "undo": "Буцаах",
       "free": "Үнэгүй",
-      "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}"
+      "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}",
+      "addToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
+      "usedFree": "Үнэгүй: {item}",
+      "usedCapped": "{amount} хөнгөлөлт: {item}"
     },
     "emailNoteLoyalty": "баталгаажуулалт болон лоялти картад зориулж"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Энэ үйлчлүүлэгчийн лоялти картыг нээх",
       "summaryFound": "✓ Лоялти {n} / {target}",
       "summaryNew": "✓ Шинэ лоялти карт",
-      "summaryAdded": "🎁 {reward} нэмэгдлээ"
+      "summaryAdded": "🎁 {reward} нэмэгдлээ",
+      "lineAddToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
+      "lineFree": "✓ Үнэгүй: {item}",
+      "lineCapOff": "✓ {amount} хөнгөлөлт: {item}",
+      "free": "Үнэгүй"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Дахиад {left} тамга · Урамшуулал: {reward}",
       "stampAlt": "Тамга",
       "stampEmptyAlt": "Цуглуулах тамга",
-      "saveFailed": "Лоялти картыг хадгалж чадсангүй. Дахин оролдоно уу."
+      "saveFailed": "Лоялти картыг хадгалж чадсангүй. Дахин оролдоно уу.",
+      "whichItems": "Ямар бүтээгдэхүүн хамаарах вэ?",
+      "chooseItems": "Бүтээгдэхүүн сонгох ›",
+      "partCount": "{n} / {total}",
+      "capLabel": "Дээд үнэ (заавал биш)",
+      "capHelp": "Хоосон = ямар ч үнэ. Нэмэлтүүдийг ердийнхөөрөө төлнө.",
+      "customersSee": "Үйлчлүүлэгчдэд харагдах байдал",
+      "autoFreeList": "{items} үнэгүй",
+      "needItems": "Дор хаяж нэг ангилал эсвэл бүтээгдэхүүн сонгоно уу.",
+      "noMenu": "Эхлээд цэсэндээ хоол нэмнэ үү."
     },
     "accounting": {
       "title": "Нягтлан бодох бүртгэл",

@@ -25,6 +25,7 @@ import { truckTimeZone } from '@/lib/truck-time'
 import { phoneDisplay } from '@/lib/phone'
 import { isDemoIdentifier } from '@/lib/demo'
 import { cardLook, type StampLook } from './view'
+import { offerFor, readMenuDishes } from './offer'
 
 type Row = Record<string, unknown>
 type Req = { headers: { get(name: string): string | null } } | null
@@ -119,12 +120,14 @@ async function cardsOf(db: SupabaseClient, truckId: string, ids: string[]): Prom
   }
   return out
 }
-const REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, redeemed_order_key, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label, earned_from_stamp_id'
+const REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, redeemed_order_key, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label, earned_from_stamp_id, reward_category_ids, reward_item_ids, reward_cap_minor'
+const idList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x) : [])
 const rewardOfRow = (r: Row): Reward & { redeemedOrderKey: string | null; earnedFromStampId: string | null } => ({
   id: String(r.id), cardId: String(r.card_id), earnedAt: String(r.earned_at), expiresAt: str(r.expires_at), redeemedAt: str(r.redeemed_at), voidedAt: str(r.voided_at),
   claimedAt: str(r.claimed_at), claimRef: str(r.claim_ref), redeemedOrderKey: str(r.redeemed_order_key), earnedFromStampId: str(r.earned_from_stamp_id),
   terms: r.reward_type === 'free_item' || r.reward_type === 'amount_off'
-    ? { type: r.reward_type, menuItemId: str(r.reward_menu_item_id), itemName: str(r.reward_item_name), amountMinor: r.reward_amount_minor == null ? null : Number(r.reward_amount_minor), valueMinor: r.reward_value_minor == null ? null : Number(r.reward_value_minor), label: str(r.reward_label) ?? '' }
+    ? { type: r.reward_type, menuItemId: str(r.reward_menu_item_id), itemName: str(r.reward_item_name), amountMinor: r.reward_amount_minor == null ? null : Number(r.reward_amount_minor), valueMinor: r.reward_value_minor == null ? null : Number(r.reward_value_minor), label: str(r.reward_label) ?? '',
+        categoryIds: idList(r.reward_category_ids), itemIds: idList(r.reward_item_ids), capMinor: r.reward_cap_minor == null ? null : Number(r.reward_cap_minor) }
     : null,
 })
 async function openRewardsOf(db: SupabaseClient, truckId: string): Promise<Map<string, number>> {
@@ -286,10 +289,12 @@ export async function panelOp(db: SupabaseClient, truck: Truck, a: { cardId?: un
   const lt = await supabaseLoyaltyStore(db).loyaltyTruck(truck.id)
   if (!lt) return 'not_found'
   const t = lt.terms
-  const { data, error } = await db.rpc('loyalty_manual_stamp', { p_card_id: cardId, p_truck_id: truck.id, p_delta: a.op === 'add' ? 1 : -1, p_actor: actor,
+  // loyalty-rewards-1: _2 also copies the free item's categories, items and cap onto a reward this stamp earns (migration 20261195)
+  const { data, error } = await db.rpc('loyalty_manual_stamp_2', { p_card_id: cardId, p_truck_id: truck.id, p_delta: a.op === 'add' ? 1 : -1, p_actor: actor,
     p_stamps_required: lt.settings.stampsRequired, p_expiry: lt.settings.rewardExpiry,
     p_reward_type: t?.type ?? null, p_reward_item: t?.menuItemId ?? null, p_reward_item_name: t?.itemName ?? null, p_reward_amount: t?.amountMinor ?? null,
-    p_reward_value: t?.valueMinor ?? null, p_reward_label: t?.label ?? null, p_now: now })
+    p_reward_value: t?.valueMinor ?? null, p_reward_label: t?.label ?? null,
+    p_reward_categories: t?.categoryIds ?? null, p_reward_items: t?.itemIds ?? null, p_reward_cap: t?.capMinor ?? null, p_now: now })
   if (error) throw new Error(`[loyalty panel] stamp: ${error.message}`)
   const row = (Array.isArray(data) ? data[0] : data) as Row | null
   return String(row?.out_result ?? 'not_found') as PanelOpResult
@@ -299,7 +304,9 @@ export async function panelOp(db: SupabaseClient, truck: Truck, a: { cardId?: un
 export type LookupAnswer =
   | { state: 'new' }
   | { state: 'found'; cardId: string; stamps: number; target: number; alreadyThisVisit: boolean
-      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; dish: string | null; dishVisible: boolean } | null }
+      /** loyalty-rewards-1: the reward's offer against today's menu (lib/loyalty/offer.ts) — the covered dishes, the one dish when it covers
+       *  one, the cap; or money off (`fallback`: nothing it covers is left on the menu). */
+      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; covered: string[]; single: string | null; capMinor: number | null; amountMinor: number | null; fallback: boolean } | null }
 /** The card for what was typed (email or phone), for the line under the fields. Never creates anything. */
 export async function addOrderLookup(db: SupabaseClient, truck: Truck, state: LoyaltyDashboardState, a: { email?: unknown; phone?: unknown; eventId?: unknown }): Promise<LookupAnswer | null> {
   const country = truck.country ?? 'GB'
@@ -318,16 +325,14 @@ export async function addOrderLookup(db: SupabaseClient, truck: Truck, state: Lo
     .sort((x, y) => (x.expiresAt ?? '9999').localeCompare(y.expiresAt ?? '9999') || x.earnedAt.localeCompare(y.earnedAt))
   const settings = usable.some(r => !r.terms) ? await store.settings(truck.id) : null
   let ready: Extract<LookupAnswer, { state: 'found' }>['ready'] = null
+  let dishes: Awaited<ReturnType<typeof readMenuDishes>> | null = null
   for (const r of usable) {
     const t = termsFor(r, settings)
     if (!t) continue
-    let dish: string | null = null, dishVisible = false
-    if (t.type === 'free_item' && t.menuItemId) {
-      const { data: m } = await db.from('menu_items_db').select('name, is_available, is_active').eq('id', t.menuItemId).eq('truck_id', truck.id).maybeSingle()
-      dish = str((m as Row | null)?.name) ?? t.itemName
-      dishVisible = !!m && (m as Row).is_active !== false && (m as Row).is_available !== false
-    }
-    ready = { rewardId: r.id, label: t.label, type: t.type, dish, dishVisible }
+    if (t.type === 'free_item' && !dishes) dishes = await readMenuDishes(db, truck.id, truck.currency ?? 'GBP')
+    const o = offerFor(t, dishes ?? [])
+    if (!o) continue
+    ready = { rewardId: r.id, label: o.label, type: o.type, covered: o.covered, single: o.single, capMinor: o.capMinor, amountMinor: o.amountMinor, fallback: o.fallback }
     break
   }
   const p = progressOf(card.stamps, card.target ?? null, state.target)

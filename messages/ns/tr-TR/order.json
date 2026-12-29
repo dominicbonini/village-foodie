@@ -196,7 +196,10 @@
     "added": "✓ {reward} eklendi",
     "undo": "Geri al",
     "free": "Ücretsiz",
-    "nextReward": "Sonraki ödüle {n, plural, one {# damga} other {# damga}} kaldı"
+    "nextReward": "Sonraki ödüle {n, plural, one {# damga} other {# damga}} kaldı",
+    "addToUse": "🎁 {reward}: kullanmak için bir tane ekleyin",
+    "usedFree": "Ücretsiz: {item}",
+    "usedCapped": "{amount} indirim: {item}"
   },
   "emailNoteLoyalty": "onay ve sadakat kartınız için"
 }

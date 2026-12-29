@@ -282,7 +282,7 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // domain_too_many_checks for too many Find my business searches).
   'get_review_settings', 'update_review_settings', 'find_google_business',
   // loyalty-2: Settings › Loyalty (the stamp card) — refusals are existing `errorsManage` codes (settings_save_failed,
-  // feature_not_on_plan / feature_switched_off) plus loyalty_reward_dish on delete_item / bulk_delete_items.
+  // feature_not_on_plan / feature_switched_off) (loyalty_reward_dish is no longer sent: loyalty-rewards-1 removed the delete block).
   'get_loyalty_settings', 'update_loyalty_settings',
   // accounting-1: Settings › Accounting (the Xero / QuickBooks connection) and Reports' "Download for your accounting software" —
   // refusals are existing `errorsManage` codes (settings_save_failed, feature_not_on_plan, insufficient_permissions, business_owner_only).
@@ -603,19 +603,6 @@ export async function POST(req: NextRequest) {
     const r = clashRefusal(check, await truckTimeSettings(truck as { timezone?: string | null; country?: string | null }))
     return refuse(r.code, 409, r.params, { clash_dates: clashDates(check) })
   }
-  /** loyalty-2: how many unexpired earned rewards (unused) refer to these dishes — a delete is refused while any do. Fails open (0)
-   *  when the read fails, so the menu never gets stuck; loyalty-1 rewards without a dish reference never block. */
-  const loyaltyRewardsHolding = async (itemIds: string[]): Promise<number> => {
-    if (!itemIds.length) return 0
-    try {
-      const { supabaseLoyaltyStore } = await import('@/lib/loyalty/store')
-      const { openRewardsForItem } = await import('@/lib/loyalty/service')
-      const store = supabaseLoyaltyStore(supabase)
-      let n = 0
-      for (const id of itemIds) n += await openRewardsForItem(store, truck.id, id)
-      return n
-    } catch (e) { console.error('[loyalty] the reward-dish check failed (delete allowed):', e instanceof Error ? e.message : e); return 0 }
-  }
   const refusePitch = async (r: PitchRefusal) => r.code === 'van_clash' && r.clash ? refuseClash(r.clash) : refuse(r.code, 400, r.params ?? {})
   /** The truck's today in its own zone (Phase 2B) — regular pitches never touch a date before it. */
   const truckToday = async () => getLocalDateInTz(await truckTimeZone(truck))
@@ -868,12 +855,8 @@ export async function POST(req: NextRequest) {
 
   if (action === 'bulk_delete_items') {
     const { category_id } = body
-    // loyalty-2: a dish that customers have as an earned (unexpired) reward can't be deleted — hide it instead.
-    {
-      const { data: inCat } = await supabase.from('menu_items_db').select('id').eq('category_id', category_id).eq('truck_id', truck.id).eq('is_active', true)
-      const n = await loyaltyRewardsHolding((inCat ?? []).map((r: { id: string }) => r.id))
-      if (n > 0) return refuse('loyalty_reward_dish', 409, { n })
-    }
+    // loyalty-rewards-1: no loyalty block any more — an earned reward never stops working (nothing it covers left → money off, up to the
+    // highest price copied when it was earned), so a dish can always be deleted.
     await supabase
       .from('menu_items_db')
       .update({ is_active: false })
@@ -944,7 +927,7 @@ export async function POST(req: NextRequest) {
 
   if (action === 'delete_item') {
     const { id } = body
-    { const n = await loyaltyRewardsHolding([String(id ?? '')]); if (n > 0) return refuse('loyalty_reward_dish', 409, { n }) }   // loyalty-2
+    // loyalty-rewards-1: the loyalty-2 "customers have this as a reward" block is gone — the reward gives money off instead (see above).
     await supabase.from('menu_items_db').update({ is_active: false }).eq('id', id).eq('truck_id', truck.id)
     return NextResponse.json({ success: true })
   }

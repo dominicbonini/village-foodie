@@ -470,6 +470,10 @@
     "openCustomer": "මෙම පාරිභෝගිකයාගේ ලෝයල්ටි කාඩ්පත විවෘත කරන්න",
     "summaryFound": "✓ ලෝයල්ටි {target}න් {n}",
     "summaryNew": "✓ නව ලෝයල්ටි කාඩ්පතක්",
-    "summaryAdded": "🎁 {reward} එක් කරන ලදී"
+    "summaryAdded": "🎁 {reward} එක් කරන ලදී",
+    "lineAddToUse": "🎁 {reward}: භාවිත කිරීමට එකක් එක් කරන්න",
+    "lineFree": "✓ නොමිලේ: {item}",
+    "lineCapOff": "✓ {amount} වට්ටම: {item}",
+    "free": "නොමිලේ"
   }
 }

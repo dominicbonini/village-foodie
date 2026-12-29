@@ -340,7 +340,16 @@
     "previewOther": "あと{left}個 · 特典：{reward}",
     "stampAlt": "スタンプ",
     "stampEmptyAlt": "未獲得のスタンプ",
-    "saveFailed": "ポイントカードを保存できませんでした。もう一度お試しください。"
+    "saveFailed": "ポイントカードを保存できませんでした。もう一度お試しください。",
+    "whichItems": "対象の商品",
+    "chooseItems": "商品を選ぶ ›",
+    "partCount": "{total}個中{n}個",
+    "capLabel": "上限金額（任意）",
+    "capHelp": "空欄＝金額の上限なし。トッピングや追加分は通常どおり料金がかかります。",
+    "customersSee": "お客様に表示される内容",
+    "autoFreeList": "{items}無料",
+    "needItems": "カテゴリまたは商品を1つ以上選んでください。",
+    "noMenu": "先にメニューに商品を追加してください。"
   },
   "accounting": {
     "title": "会計",

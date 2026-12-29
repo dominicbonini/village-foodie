@@ -197,7 +197,10 @@
       "added": "✓ Dodano: {reward}",
       "undo": "Razveljavi",
       "free": "Brezplačno",
-      "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}"
+      "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}",
+      "addToUse": "🎁 {reward}: dodajte enega, da jo izkoristite",
+      "usedFree": "Brezplačno: {item}",
+      "usedCapped": "{amount} popusta: {item}"
     },
     "emailNoteLoyalty": "za potrditev in kartico zvestobe"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Odpri kartico zvestobe te stranke",
       "summaryFound": "✓ Kartica zvestobe {n} od {target}",
       "summaryNew": "✓ Nova kartica zvestobe",
-      "summaryAdded": "🎁 Dodano: {reward}"
+      "summaryAdded": "🎁 Dodano: {reward}",
+      "lineAddToUse": "🎁 {reward}: dodajte enega, da jo izkoristite",
+      "lineFree": "✓ Brezplačno: {item}",
+      "lineCapOff": "✓ {amount} popusta: {item}",
+      "free": "Brezplačno"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Še {left} · Nagrada: {reward}",
       "stampAlt": "Žig",
       "stampEmptyAlt": "Manjkajoči žig",
-      "saveFailed": "Kartice zvestobe ni bilo mogoče shraniti. Poskusite znova."
+      "saveFailed": "Kartice zvestobe ni bilo mogoče shraniti. Poskusite znova.",
+      "whichItems": "Kateri artikli štejejo?",
+      "chooseItems": "Izberite artikle ›",
+      "partCount": "{n} od {total}",
+      "capLabel": "Vrednost do (neobvezno)",
+      "capHelp": "Prazno = katera koli cena. Dodatki se zaračunajo kot običajno.",
+      "customersSee": "Kaj vidijo stranke",
+      "autoFreeList": "{items} brezplačno",
+      "needItems": "Označite vsaj eno kategorijo ali artikel.",
+      "noMenu": "Najprej dodajte jedi na meni."
     },
     "accounting": {
       "title": "Računovodstvo",

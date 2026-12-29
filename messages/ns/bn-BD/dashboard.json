@@ -470,6 +470,10 @@
     "openCustomer": "এই গ্রাহকের লয়্যালটি কার্ড খুলুন",
     "summaryFound": "✓ লয়্যালটি {target}-এর মধ্যে {n}",
     "summaryNew": "✓ নতুন লয়্যালটি কার্ড",
-    "summaryAdded": "🎁 {reward} যোগ হয়েছে"
+    "summaryAdded": "🎁 {reward} যোগ হয়েছে",
+    "lineAddToUse": "🎁 {reward}: ব্যবহার করতে একটি যোগ করুন",
+    "lineFree": "✓ ফ্রি: {item}",
+    "lineCapOff": "✓ {amount} ছাড়: {item}",
+    "free": "ফ্রি"
   }
 }

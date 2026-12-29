@@ -197,6 +197,9 @@
     "added": "✓ {reward} added",
     "undo": "Undo",
     "free": "Free",
-    "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go"
+    "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go",
+    "addToUse": "🎁 {reward}: add one to use it",
+    "usedFree": "Free: {item}",
+    "usedCapped": "{amount} off: {item}"
   }
 }

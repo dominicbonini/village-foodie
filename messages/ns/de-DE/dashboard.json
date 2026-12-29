@@ -470,6 +470,10 @@
     "openCustomer": "Treuekarte dieses Kunden öffnen",
     "summaryFound": "✓ Treuekarte {n} von {target}",
     "summaryNew": "✓ Neue Treuekarte",
-    "summaryAdded": "🎁 {reward} hinzugefügt"
+    "summaryAdded": "🎁 {reward} hinzugefügt",
+    "lineAddToUse": "🎁 {reward}: einen Artikel hinzufügen, um ihn einzulösen",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ {amount} Rabatt: {item}",
+    "free": "Gratis"
   }
 }

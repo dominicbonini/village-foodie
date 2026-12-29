@@ -340,7 +340,16 @@
     "previewOther": "Još {left} · Nagrada: {reward}",
     "stampAlt": "Pečat",
     "stampEmptyAlt": "Nedostajući pečat",
-    "saveFailed": "Spremanje kartice vjernosti nije uspjelo. Pokušajte ponovno."
+    "saveFailed": "Spremanje kartice vjernosti nije uspjelo. Pokušajte ponovno.",
+    "whichItems": "Koji se artikli računaju?",
+    "chooseItems": "Odaberite artikle ›",
+    "partCount": "{n} od {total}",
+    "capLabel": "Vrijednost do (neobavezno)",
+    "capHelp": "Prazno = bilo koja cijena. Dodaci se naplaćuju kao i obično.",
+    "customersSee": "Što kupci vide",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Označite barem jednu kategoriju ili artikl.",
+    "noMenu": "Najprije dodajte jela na jelovnik."
   },
   "accounting": {
     "title": "Računovodstvo",

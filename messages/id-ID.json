@@ -197,7 +197,10 @@
       "added": "✓ {reward} ditambahkan",
       "undo": "Urungkan",
       "free": "Gratis",
-      "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi"
+      "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi",
+      "addToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "Potongan {amount}: {item}"
     },
     "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Buka kartu loyalitas pelanggan ini",
       "summaryFound": "✓ Loyalitas {n} dari {target}",
       "summaryNew": "✓ Kartu loyalitas baru",
-      "summaryAdded": "🎁 {reward} ditambahkan"
+      "summaryAdded": "🎁 {reward} ditambahkan",
+      "lineAddToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ Potongan {amount}: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} lagi · Hadiah: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Stempel kosong",
-      "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi."
+      "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi.",
+      "whichItems": "Item apa saja yang berlaku?",
+      "chooseItems": "Pilih item ›",
+      "partCount": "{n} dari {total}",
+      "capLabel": "Nilai hingga (opsional)",
+      "capHelp": "Kosong = harga berapa pun. Tambahan dan topping tetap dibayar seperti biasa.",
+      "customersSee": "Yang dilihat pelanggan",
+      "autoFreeList": "{items} gratis",
+      "needItems": "Centang minimal satu kategori atau item.",
+      "noMenu": "Tambahkan menu terlebih dahulu."
     },
     "accounting": {
       "title": "Akuntansi",

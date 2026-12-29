@@ -196,7 +196,10 @@
     "added": "✓ ເພີ່ມ {reward} ແລ້ວ",
     "undo": "ຍ້ອນກັບ",
     "free": "ຟຣີ",
-    "nextReward": "ລາງວັນຕໍ່ໄປ: ອີກ {n, plural, other {# ສະແຕມ}}"
+    "nextReward": "ລາງວັນຕໍ່ໄປ: ອີກ {n, plural, other {# ສະແຕມ}}",
+    "addToUse": "🎁 {reward}: ເພີ່ມໜຶ່ງລາຍການເພື່ອໃຊ້",
+    "usedFree": "ຟຣີ: {item}",
+    "usedCapped": "ຫຼຸດ {amount}: {item}"
   },
   "emailNoteLoyalty": "ສຳລັບການຢືນຢັນ ແລະ ບັດລູກຄ້າປະຈຳຂອງທ່ານ"
 }

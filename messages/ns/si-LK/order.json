@@ -196,7 +196,10 @@
     "added": "✓ {reward} එක් කරන ලදී",
     "undo": "අහෝසි කරන්න",
     "free": "නොමිලේ",
-    "nextReward": "ඊළඟ ත්‍යාගයට තව {n, plural, one {ස්ටෑම්ප් #ක්} other {ස්ටෑම්ප් #ක්}}"
+    "nextReward": "ඊළඟ ත්‍යාගයට තව {n, plural, one {ස්ටෑම්ප් #ක්} other {ස්ටෑම්ප් #ක්}}",
+    "addToUse": "🎁 {reward}: භාවිත කිරීමට එකක් එක් කරන්න",
+    "usedFree": "නොමිලේ: {item}",
+    "usedCapped": "{amount} වට්ටම: {item}"
   },
   "emailNoteLoyalty": "තහවුරු කිරීම සහ ලෝයල්ටි කාඩ්පත සඳහා"
 }

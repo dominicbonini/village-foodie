@@ -1,11 +1,14 @@
 // lib/loyalty/checkout.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): A REWARD AT CHECKOUT, server-side.
 //
-// The browser only ever says "use my reward" (and, when the reward dish has been hidden, which dish it picked) plus a random checkout
+// The browser only ever says "use my reward" plus a random checkout
 // reference. Everything else is decided here, from the customer's own card:
-//   • a free item → ONE ordinary line of that dish at 0 (no options), carrying `loyalty: true` and the reward's words, so the kitchen
-//     cooks it like any line (the KDS shows a "LOYALTY" badge, the ticket "(LOYALTY)") and the customer sees "{dish} (loyalty reward)"
-//     at 0 (loyalty-3's wording). Never folded into a discount. If the dish has been hidden (or deleted), any visible dish up to the reward dish's
-//     price then counts.
+//   • a free item → loyalty-rewards-1 (29 December 2026, docs/loyalty-rewards-1-report.md): ONE unit of the best basket line the
+//     reward covers (its categories/items, at event prices with the chosen size — lib/loyalty/free-item.ts pickFreeItem: the biggest
+//     saving, capped; a tie goes to the dearer item) is split off as its own line, priced like any line, then marked `loyalty: true`
+//     with the reward's words and loyalty_value = the saving. Its extras and toppings stay charged (the line keeps them at their
+//     price), so a capped or fully free unit is never folded into a discount. The kitchen sees the "LOYALTY" badge / "(LOYALTY)" as
+//     before. When the reward covers exactly ONE dish and the basket has none, Use adds it. When nothing it covers is left on the menu,
+//     the reward becomes money off up to the highest price it covered when earned (and its cap) — it never stops working.
 //   • money off → a fixed discount of the reward's amount (never more than the food), recorded on the order as
 //     discount_code = 'LOYALTY:<reward id>:<ref>' (the edit path keeps it; nothing customer-facing shows the code).
 //   • one offer per order: refused with a promo code ("Rewards can't be used with a promo code.").
@@ -19,7 +22,10 @@ import { claimReward, readyReward, redeemReward, type RedeemResult } from './ser
 import type { RewardTerms } from './model'
 import { loyaltySwitchOn } from './gate'
 import { isDemoIdentifier } from '@/lib/demo'
-import { toMinor, fromMinor } from '@/lib/order-repricing'
+import { toMinor, fromMinor, type PriceBook } from '@/lib/order-repricing'
+import type { OrderCalculation } from '@/lib/order-calculations'
+import { isChoiceGroup, lineItemMinor, pickFreeItem, type FreePick, type PickLine } from './free-item'
+import { offerFor, readMenuDishes, type RewardOffer } from './offer'
 import { hasKey, keysOf } from './keys'
 
 export const LOYALTY_CODE_PREFIX = 'LOYALTY:'
@@ -31,25 +37,28 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export const LOYALTY_LINE_FIELDS = ['loyalty', 'loyalty_reward_id', 'loyalty_ref', 'loyalty_label', 'loyalty_value'] as const
 
 export interface CheckoutRewardRequest { use?: unknown; dish?: unknown; ref?: unknown }
-export type FreeLine = { name: string; quantity: 1; unit_price: 0; loyalty: true; loyalty_reward_id: string; loyalty_ref: string; loyalty_label: string; loyalty_value: number; [k: string]: unknown }
+/** loyalty-rewards-1: a free item's plan for this order — the dishes it covers on the menu now (by name, as order lines carry them), its
+ *  cap, and the ONE dish it covers when it covers exactly one (Use adds it when the basket has none). */
+export interface FreeItemPlan { covered: Set<string>; capMinor: number | null; single: string | null }
+export type FreeLine = { name: string; quantity: 1; unit_price: number; loyalty: true; loyalty_reward_id: string; loyalty_ref: string; loyalty_label: string; loyalty_value: number; [k: string]: unknown }
 export interface AppliedReward {
   rewardId: string
   ref: string
   terms: RewardTerms
-  freeLine: FreeLine | null
+  /** A free item: which line is free is decided from the basket once it is priced (splitFreeUnit → finishFreeLine). */
+  freeItem: FreeItemPlan | null
   /** For money off: the fixed discount handed to the pricing engine, and the marker stored as discount_code. */
   discount: { code: string; type: 'fixed'; value: number } | null
   discountCode: string | null
 }
 export type RewardRefusal = 'loyalty_promo_clash' | 'loyalty_reward_unavailable'
 
-type MenuRow = { id: string; name: string; price: number | string | null; is_available: boolean | null; is_active: boolean | null }
-const visible = (m: MenuRow | undefined) => !!m && m.is_active !== false && m.is_available !== false
-
 /** Decide the reward for this order, or why not. `null` reward = the customer did not ask for one. */
 export async function resolveCheckoutReward(a: {
   db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null; country?: string | null }
   email: string | null | undefined; phone?: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date
+  /** + Add order: money-off rewards aren't used there (loyalty-3) — a free item turned money off is refused too. */
+  freeItemOnly?: boolean
 }): Promise<{ ok: true; reward: AppliedReward | null } | { ok: false; code: RewardRefusal }> {
   const r = a.request
   if (!r || r.use !== true) return { ok: true, reward: null }
@@ -62,33 +71,94 @@ export async function resolveCheckoutReward(a: {
   const ready = await readyReward(store, a.truck.id, keys, now, ref)
   if (!ready) return { ok: false, code: 'loyalty_reward_unavailable' }
   const currency = a.truck.currency ?? 'GBP'
-  let freeLine: FreeLine | null = null
+  let freeItem: FreeItemPlan | null = null
   let discount: AppliedReward['discount'] = null
-  if (ready.terms.type === 'free_item') {
-    const { data, error } = await a.db.from('menu_items_db').select('id, name, price, is_available, is_active').eq('truck_id', a.truck.id)
-    if (error) return { ok: false, code: 'loyalty_reward_unavailable' }
-    const rows = (data ?? []) as MenuRow[]
-    const own = rows.find(m => m.id === ready.terms.menuItemId)
-    const asked = typeof r.dish === 'string' ? r.dish : null
-    let dish: MenuRow | undefined
-    if (visible(own)) {
-      dish = own
-      if (asked && asked !== own!.name) return { ok: false, code: 'loyalty_reward_unavailable' }
-    } else {
-      // hidden or deleted: any dish on the menu up to the reward dish's price when it was earned (else its stored price)
-      const cap = ready.terms.valueMinor ?? (own ? toMinor(Number(own.price) || 0, currency) : 0)
-      dish = rows.find(m => m.name === asked && visible(m) && toMinor(Number(m.price) || 0, currency) <= cap)
-    }
-    if (!dish) return { ok: false, code: 'loyalty_reward_unavailable' }
-    freeLine = { name: dish.name, quantity: 1, unit_price: 0, loyalty: true, loyalty_reward_id: ready.rewardId, loyalty_ref: ref, loyalty_label: ready.terms.label,
-      loyalty_value: Number(dish.price) || 0 }
+  let offer: RewardOffer | null
+  try { offer = offerFor(ready.terms, ready.terms.type === 'free_item' ? await readMenuDishes(a.db, a.truck.id, currency) : []) }
+  catch { return { ok: false, code: 'loyalty_reward_unavailable' } }
+  if (!offer) return { ok: false, code: 'loyalty_reward_unavailable' }
+  if (offer.type === 'free_item') {
+    freeItem = { covered: new Set(offer.covered), capMinor: offer.capMinor, single: offer.single }
   } else {
-    if (!ready.terms.amountMinor) return { ok: false, code: 'loyalty_reward_unavailable' }
-    discount = { code: 'LOYALTY', type: 'fixed', value: fromMinor(ready.terms.amountMinor, currency) }
+    // money off — the reward's own amount, or a free item with nothing it covers left on the menu (up to the highest price it copied)
+    if (!offer.amountMinor || (a.freeItemOnly && offer.fallback)) return { ok: false, code: 'loyalty_reward_unavailable' }
+    discount = { code: 'LOYALTY', type: 'fixed', value: fromMinor(offer.amountMinor, currency) }
   }
   if ((await claimReward(store, ready.rewardId, ref, now)) !== 'claimed') return { ok: false, code: 'loyalty_reward_unavailable' }
-  return { ok: true, reward: { rewardId: ready.rewardId, ref, terms: ready.terms, freeLine, discount,
+  return { ok: true, reward: { rewardId: ready.rewardId, ref, terms: ready.terms, freeItem, discount,
     discountCode: discount ? `${LOYALTY_CODE_PREFIX}${ready.rewardId}:${ref}` : null } }
+}
+
+/** A free item covering ONE dish with none of it in the basket: the basket with that dish added (no options) — "Use adds it". Any other
+ *  case: the basket as it is. */
+export function withSingleDish<T extends { name?: unknown }>(items: T[] | null | undefined, plan: FreeItemPlan | null): T[] {
+  const list = Array.isArray(items) ? items : []
+  if (!plan?.single || list.some(it => typeof it?.name === 'string' && plan.covered.has(it.name))) return list
+  return [...list, { name: plan.single, quantity: 1, modifiers: [] } as unknown as T]
+}
+
+/** Each dish's options that are part of the item (its required pick-one groups — Size, Base…): dish name → option names. */
+export async function choiceNamesByDish(db: SupabaseClient, truckId: string): Promise<Map<string, Set<string>>> {
+  const [{ data: groups, error: gErr }, { data: links, error: lErr }, { data: opts, error: oErr }] = await Promise.all([
+    db.from('modifier_groups').select('id, is_required, min_choices, max_choices').eq('truck_id', truckId),
+    db.from('item_modifier_groups').select('group_id, excluded_option_ids, menu_items_db!inner(name, truck_id)').eq('menu_items_db.truck_id', truckId),
+    db.from('modifier_options').select('id, name, group_id, modifier_groups!inner(truck_id)').eq('modifier_groups.truck_id', truckId),
+  ])
+  if (gErr || lErr || oErr) throw new Error(`[loyalty] modifier groups: ${(gErr ?? lErr ?? oErr)!.message}`)
+  const choice = new Set(((groups ?? []) as { id: string; is_required: boolean | null; min_choices: number | null; max_choices: number | null }[]).filter(g => isChoiceGroup(g)).map(g => g.id))
+  const byGroup = new Map<string, { id: string; name: string }[]>()
+  for (const o of (opts ?? []) as { id: string; name: string; group_id: string }[]) if (choice.has(o.group_id)) byGroup.set(o.group_id, [...(byGroup.get(o.group_id) ?? []), o])
+  const out = new Map<string, Set<string>>()
+  for (const l of (links ?? []) as unknown as { group_id: string; excluded_option_ids: string[] | null; menu_items_db: { name: string } | null }[]) {
+    const name = l.menu_items_db?.name
+    const list = byGroup.get(l.group_id)
+    if (!name || !list) continue
+    const ex = new Set(l.excluded_option_ids ?? [])
+    const set = out.get(name) ?? new Set<string>()
+    for (const o of list) if (!ex.has(o.id)) set.add(o.name)
+    out.set(name, set)
+  }
+  return out
+}
+
+/** BEFORE PRICING: which basket line gives the free unit (lib/loyalty/free-item.ts pickFreeItem, valued from the server's own price
+ *  book — the event's prices — never from the browser), and the basket with that ONE unit split off as its own line, LAST. Null when
+ *  nothing covered is in the basket. `excluded(i)` = a line that can't be free (an operator's hand-priced line). */
+export function splitFreeUnit<T extends { name?: unknown; quantity?: unknown; modifiers?: unknown }>(items: T[], plan: FreeItemPlan,
+  book: Pick<PriceBook, 'itemPrice' | 'optionPrice'>, choice: Map<string, Set<string>>, currency: string, excluded?: (index: number) => boolean):
+  { items: T[]; pick: FreePick } | null {
+  const lines: PickLine[] = items.map((it, i) => {
+    const name = String(it?.name ?? '')
+    const dish = book.itemPrice[name]
+    const mods = (Array.isArray(it?.modifiers) ? it.modifiers : []) as { name?: unknown }[]
+    return { key: String(i), name, quantity: Math.floor(Number(it?.quantity) || 0), excluded: dish === undefined || !!excluded?.(i),
+      itemMinor: dish === undefined ? 0 : lineItemMinor(toMinor(dish, currency), mods.map(m => ({ name: m?.name, priceMinor: toMinor(book.optionPrice[name]?.[String(m?.name ?? '')] ?? 0, currency) })), choice.get(name) ?? new Set()) }
+  })
+  const pick = pickFreeItem(lines, plan.covered, plan.capMinor)
+  if (!pick) return null
+  const i = Number(pick.key)
+  const line = items[i]
+  const q = Math.floor(Number(line.quantity) || 0)
+  const rest = q > 1 ? items.map((it, j) => (j === i ? { ...it, quantity: q - 1 } : it)) : items.filter((_, j) => j !== i)
+  return { items: [...rest, { ...line, quantity: 1 }], pick }
+}
+
+/** AFTER PRICING: the last line (the free unit) at its price less the saving — extras stay charged — marked as the reward's line, and
+ *  the totals brought down by the saving. Never a discount: the free item is its own line (loyalty-2's rule), so Reports › Sales and the
+ *  accounting summary count it exactly as before (loyalty_value = the value given free). */
+export function finishFreeLine<R extends { items: { unit_price: number; [k: string]: unknown }[]; calculation: OrderCalculation }>(priced: R, pick: FreePick,
+  reward: Pick<AppliedReward, 'rewardId' | 'ref' | 'terms'>, currency: string): R {
+  const last = priced.items[priced.items.length - 1]
+  if (!last) return priced
+  const fullMinor = toMinor(Number(last.unit_price) || 0, currency)
+  const saving = Math.min(pick.savingMinor, fullMinor)
+  const line: FreeLine = { ...last, name: String(last.name), quantity: 1, unit_price: fromMinor(fullMinor - saving, currency), loyalty: true,
+    loyalty_reward_id: reward.rewardId, loyalty_ref: reward.ref, loyalty_label: reward.terms.label, loyalty_value: fromMinor(saving, currency) }
+  const c = priced.calculation
+  const sub = (v: number) => fromMinor(toMinor(v, currency) - saving, currency)
+  const subtotal = sub(c.subtotal)
+  return { ...priced, items: [...priced.items.slice(0, -1), line],
+    calculation: { ...c, itemsTotal: sub(c.itemsTotal), subtotal, total: Math.max(0, fromMinor(toMinor(subtotal, currency) - toMinor(c.discountAmt, currency), currency)) } }
 }
 
 /** The reward an order carries (its free line, or its money-off marker), or null. */

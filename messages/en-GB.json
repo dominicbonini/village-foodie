@@ -198,7 +198,10 @@
       "added": "✓ {reward} added",
       "undo": "Undo",
       "free": "Free",
-      "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go"
+      "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go",
+      "addToUse": "🎁 {reward}: add one to use it",
+      "usedFree": "Free: {item}",
+      "usedCapped": "{amount} off: {item}"
     }
   },
   "plansPdf": {
@@ -682,7 +685,11 @@
       "openCustomer": "Open this customer’s loyalty card",
       "summaryFound": "✓ Loyalty {n} of {target}",
       "summaryNew": "✓ New loyalty card",
-      "summaryAdded": "🎁 {reward} added"
+      "summaryAdded": "🎁 {reward} added",
+      "lineAddToUse": "🎁 {reward}: add one to use it",
+      "lineFree": "✓ Free: {item}",
+      "lineCapOff": "✓ {amount} off: {item}",
+      "free": "Free"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} more · Reward: {reward}",
       "stampAlt": "Stamp",
       "stampEmptyAlt": "Stamp to go",
-      "saveFailed": "Couldn’t save the loyalty card. Please try again."
+      "saveFailed": "Couldn’t save the loyalty card. Please try again.",
+      "whichItems": "Which items count?",
+      "chooseItems": "Choose items ›",
+      "partCount": "{n} of {total}",
+      "capLabel": "Worth up to (optional)",
+      "capHelp": "Empty = any price. Extras and toppings are charged as normal.",
+      "customersSee": "Customers see",
+      "autoFreeList": "A free {items}",
+      "needItems": "Tick at least one category or item.",
+      "noMenu": "Add dishes to your menu first."
     },
     "accounting": {
       "title": "Accounting",

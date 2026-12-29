@@ -197,7 +197,10 @@
       "added": "✓ Adăugat: {reward}",
       "undo": "Anulați",
       "free": "Gratuit",
-      "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}"
+      "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}",
+      "addToUse": "🎁 {reward}: adăugați unul ca s-o folosiți",
+      "usedFree": "Gratuit: {item}",
+      "usedCapped": "Reducere de {amount}: {item}"
     },
     "emailNoteLoyalty": "pentru confirmare și cardul de fidelitate"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Deschideți cardul de fidelitate al acestui client",
       "summaryFound": "✓ Fidelitate {n} din {target}",
       "summaryNew": "✓ Card de fidelitate nou",
-      "summaryAdded": "🎁 Adăugat: {reward}"
+      "summaryAdded": "🎁 Adăugat: {reward}",
+      "lineAddToUse": "🎁 {reward}: adăugați unul ca s-o folosiți",
+      "lineFree": "✓ Gratuit: {item}",
+      "lineCapOff": "✓ Reducere de {amount}: {item}",
+      "free": "Gratuit"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Încă {left} · Recompensă: {reward}",
       "stampAlt": "Ștampilă",
       "stampEmptyAlt": "Ștampilă lipsă",
-      "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou."
+      "saveFailed": "Cardul de fidelitate nu a putut fi salvat. Încercați din nou.",
+      "whichItems": "Ce produse se iau în calcul?",
+      "chooseItems": "Alegeți produse ›",
+      "partCount": "{n} din {total}",
+      "capLabel": "Valoare de până la (opțional)",
+      "capHelp": "Gol = orice preț. Extra-opțiunile se plătesc ca de obicei.",
+      "customersSee": "Ce văd clienții",
+      "autoFreeList": "{items} gratuit",
+      "needItems": "Bifați cel puțin o categorie sau un produs.",
+      "noMenu": "Mai întâi adăugați preparate în meniu."
     },
     "accounting": {
       "title": "Contabilitate",

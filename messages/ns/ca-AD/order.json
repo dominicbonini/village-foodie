@@ -196,7 +196,10 @@
     "added": "✓ {reward} afegit",
     "undo": "Desfés",
     "free": "Gratis",
-    "nextReward": "Proper premi: {n, plural, one {falta # segell} many {falten # segells} other {falten # segells}}"
+    "nextReward": "Proper premi: {n, plural, one {falta # segell} many {falten # segells} other {falten # segells}}",
+    "addToUse": "🎁 {reward}: afegeix-ne un per fer-lo servir",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "{amount} de descompte: {item}"
   },
   "emailNoteLoyalty": "per a la confirmació i la targeta de fidelitat"
 }

@@ -470,6 +470,10 @@
     "openCustomer": "ამ მომხმარებლის ლოიალობის ბარათის გახსნა",
     "summaryFound": "✓ ლოიალობა {n} / {target}",
     "summaryNew": "✓ ახალი ლოიალობის ბარათი",
-    "summaryAdded": "🎁 {reward} დაემატა"
+    "summaryAdded": "🎁 {reward} დაემატა",
+    "lineAddToUse": "🎁 {reward}: გამოსაყენებლად დაამატეთ ერთი",
+    "lineFree": "✓ უფასო: {item}",
+    "lineCapOff": "✓ {amount} ფასდაკლება: {item}",
+    "free": "უფასო"
   }
 }

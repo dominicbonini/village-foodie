@@ -470,6 +470,10 @@
     "openCustomer": "פתיחת כרטיס המועדון של הלקוח",
     "summaryFound": "✓ מועדון לקוחות {n} מתוך {target}",
     "summaryNew": "✓ כרטיס מועדון חדש",
-    "summaryAdded": "🎁 ההטבה נוספה: {reward}"
+    "summaryAdded": "🎁 ההטבה נוספה: {reward}",
+    "lineAddToUse": "🎁 {reward}: הוסיפו פריט כדי לממש",
+    "lineFree": "✓ חינם: {item}",
+    "lineCapOff": "✓ הנחה של {amount}: {item}",
+    "free": "חינם"
   }
 }

@@ -340,7 +340,16 @@
     "previewOther": "{left} till · Belöning: {reward}",
     "stampAlt": "Stämpel",
     "stampEmptyAlt": "Stämpel kvar att få",
-    "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen."
+    "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen.",
+    "whichItems": "Vilka artiklar gäller?",
+    "chooseItems": "Välj artiklar ›",
+    "partCount": "{n} av {total}",
+    "capLabel": "Värde upp till (valfritt)",
+    "capHelp": "Tomt = vilket pris som helst. Tillbehör debiteras som vanligt.",
+    "customersSee": "Det kunderna ser",
+    "autoFreeList": "Gratis {items}",
+    "needItems": "Välj minst en kategori eller artikel.",
+    "noMenu": "Lägg först till rätter i din meny."
   },
   "accounting": {
     "title": "Bokföring",

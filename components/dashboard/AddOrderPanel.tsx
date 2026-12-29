@@ -39,7 +39,8 @@ import { newUuid } from '@/lib/native/outbox'
 import { isOnline } from '@/lib/native/reachability'
 import { createCapacityRefresher, type CapacityRefresher } from '@/lib/capacity-refresh'
 import { MoneyProvider } from '@/components/MoneyContext'
-import { formatMajorOrBare, toMinorUnits, toMajor } from '@/lib/money-format'
+import { formatMajorOrBare, toMinorUnits, toMajor, minorDigits } from '@/lib/money-format'
+import { choiceOptionNames, pickFreeItem, rewardRowState } from '@/lib/loyalty/free-item'   // loyalty-rewards-1
 // Phase 3 screens: the offline walk-up total, worked out by the server's own pure engine.
 import { computeOrderCharges, rulesFromCheckout } from '@/lib/order-charges'
 import { lineTax, taxBookFrom, bookHasOwnRates } from '@/lib/order-tax'   // france-vat-1
@@ -133,7 +134,8 @@ type EventRecord = {
 type LoyaltyLookup =
   | { state: 'new' }
   | { state: 'found'; cardId: string; stamps: number; target: number; alreadyThisVisit: boolean
-      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; dish: string | null; dishVisible: boolean } | null }
+      // loyalty-rewards-1: the covered dishes (names), the one dish when it covers one, the cap; or money off (`fallback`)
+      ready: { rewardId: string; label: string; type: 'free_item' | 'amount_off'; covered: string[]; single: string | null; capMinor: number | null; amountMinor: number | null; fallback: boolean } | null }
 
 interface AddOrderPanelProps {
   truck: TruckData
@@ -432,7 +434,8 @@ export function AddOrderPanel({
   // reward from the customer's own card when the order is placed (app/api/dashboard/action 'manual').
   const [loyaltyAnswer, setLoyaltyAnswer] = useState<LoyaltyLookup | null>(null)
   const [contactOpen, setContactOpen] = useState(false)   // loyalty-polish-1: is "+ Add email / phone / notes" open (its summary row changes when closed)
-  const [loyaltyUsed, setLoyaltyUsed] = useState<{ rewardId: string; dish: string; label: string; converted: BasketItem | null } | null>(null)
+  // loyalty-rewards-1: in use; `added` = the basket line Use put in (the one covered dish) — Undo takes that unit back out
+  const [loyaltyUsed, setLoyaltyUsed] = useState<{ rewardId: string; label: string; added: string | null } | null>(null)
   const [manualSlot, setManualSlot] = useState('')
   // Operator Add Order: which top-level category tab is selected (null ⇒ default to the first).
   const [activeMenuCat, setActiveMenuCat] = useState<string | null>(null)
@@ -661,12 +664,32 @@ export function AddOrderPanel({
   const manualAsapSlot = getAsapSlot(manualSlots, manualEvent?.event_date, eventTz, manualEvent)
   const availableDeals = (truckMenu?.bundles || []).filter(b => b.available)
 
+  // ── loyalty-rewards-1: WHICH LINE IS FREE — the shared rule (lib/loyalty/free-item.ts) the server re-runs when the order is placed:
+  // covered dishes only, never a deal's or a hand-priced line, valued at the line's price with its chosen size (extras left out), the
+  // line that saves the most (the cap when it's lower). Re-picked whenever the basket changes.
+  const freePick = useMemo(() => {
+    const r = loyaltyAnswer?.state === 'found' ? loyaltyAnswer.ready : null
+    if (!r || r.type !== 'free_item') return null
+    const dp = minorDigits(truck.money?.currency ?? 'GBP')
+    const mi = (v: number) => Math.round((Number(v) || 0) * 10 ** dp)
+    return pickFreeItem(manualItems.map(i => {
+      const choice = choiceOptionNames(truckMenu?.items.find(m => m.name === i.name)?.modifierGroups)
+      const extras = (i.modifiers || []).filter(m => !choice.has(m.name)).reduce((t0, m) => t0 + mi(m.price), 0)
+      return { key: i.cartKey || i.name, name: i.name, quantity: i.quantity, itemMinor: Math.max(0, mi(i.unit_price) - extras), excluded: i.price_override != null || i.loyalty === true }
+    }), r.covered, r.capMinor)
+  }, [loyaltyAnswer, manualItems, truckMenu, truck.money?.currency])
+  const freeOn = !!loyaltyUsed && !!freePick
+  const freeSaving = freeOn ? freePick!.savingMinor / 10 ** minorDigits(truck.money?.currency ?? 'GBP') : 0
   const calculation = useMemo(() => calculateOrderTotal(
-    manualItems.map(item => ({ name: item.name, price: item.unit_price, quantity: item.quantity })),
+    manualItems.flatMap(item => {
+      const line = { name: item.name, price: item.unit_price, quantity: item.quantity }
+      if (!freeOn || freePick!.key !== (item.cartKey || item.name)) return [line]
+      return [...(item.quantity > 1 ? [{ ...line, quantity: item.quantity - 1 }] : []), { ...line, price: Math.max(0, item.unit_price - freeSaving), quantity: 1 }]
+    }),
     appliedDeals,
     truckMenu?.items || [],
     null,
-  ), [manualItems, appliedDeals, truckMenu])
+  ), [manualItems, appliedDeals, truckMenu, freeOn, freePick, freeSaving])
 
   const { itemsTotal: manualItemsSubtotal, dealSavings, total: manualTotal } = calculation
 
@@ -1531,46 +1554,45 @@ export function AddOrderPanel({
   const undoLoyalty = () => {
     const used = loyaltyUsed
     if (!used) return
-    setManualItems(prev => {
-      const without = prev.filter(i => i.loyalty !== true)
-      if (!used.converted) return without
-      const back = used.converted
-      return without.some(i => i.cartKey === back.cartKey) ? without.map(i => i.cartKey === back.cartKey ? { ...i, quantity: i.quantity + 1 } : i) : [...without, back]
-    })
+    if (used.added) { const key = used.added; setManualItems(prev => prev.flatMap(i => (i.cartKey || i.name) !== key ? [i] : i.quantity > 1 ? [{ ...i, quantity: i.quantity - 1 }] : [])) }
     setLoyaltyUsed(null)
   }
   const useLoyalty = () => {
     if (loyaltyAnswer?.state !== 'found' || !loyaltyAnswer.ready || loyaltyUsed) return
     const r = loyaltyAnswer.ready
-    if (r.type !== 'free_item' || !r.dish || !r.dishVisible) return
-    const dish = r.dish
-    // already in the basket as a plain unit? that one becomes the free one
-    const plain = manualItems.find(i => i.loyalty !== true && i.name === dish && !(i.modifiers || []).length && !i.specialInstructions)
-    setManualItems(prev => {
-      const rest = plain ? prev.flatMap(i => i.cartKey !== plain.cartKey ? [i] : i.quantity > 1 ? [{ ...i, quantity: i.quantity - 1 }] : []) : prev
-      return [...rest.filter(i => i.loyalty !== true), { name: dish, quantity: 1, unit_price: 0, modifiers: [], cartKey: `loyalty:${dish}`, loyalty: true }]
-    })
-    setLoyaltyUsed({ rewardId: r.rewardId, dish, label: r.label, converted: plain ? { ...plain, quantity: 1 } : null })
+    if (r.type !== 'free_item') return
+    if (freePick) { setLoyaltyUsed({ rewardId: r.rewardId, label: r.label, added: null }); return }
+    // nothing covered in the basket and the reward covers ONE dish: Use adds it (its options asked first when it must have some)
+    const item = r.single ? truckMenu?.items.find(m => m.name === r.single) : undefined
+    if (!item) return
+    const groups = item.modifierGroups || []
+    if (groups.some(g => g.is_required || Number(g.min_choices) > 0)) { openManualItemModal(item, groups); return }
+    addManualItem(item, [], '')
+    setLoyaltyUsed({ rewardId: r.rewardId, label: r.label, added: makeCartKey(item.name, [], '') })
   }
-  // a different customer (or the card no longer has the reward) takes the free dish back off
+  // a different customer (or the card no longer has the reward) stops the reward; nothing covered left in the basket → back to "add one"
   useEffect(() => {
     if (!loyaltyUsed) return
     const stillReady = loyaltyAnswer?.state === 'found' && loyaltyAnswer.ready?.rewardId === loyaltyUsed.rewardId
     if (!stillReady && loyaltyAnswer !== null) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
     if (!loyaltyKey) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the answer or the contact changes
-  }, [loyaltyAnswer, loyaltyKey])
+    if (!freePick) { const t0 = setTimeout(() => setLoyaltyUsed(null), 0); return () => clearTimeout(t0) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the answer, the contact or the pick changes
+  }, [loyaltyAnswer, loyaltyKey, freePick])
   const loyaltyLine = (() => {
     if (!loyaltyAvailable || !loyaltyAnswer) return null
     const a = loyaltyAnswer
-    const canUse = a.state === 'found' && !!a.ready && a.ready.type === 'free_item' && !!a.ready.dish && a.ready.dishVisible
+    // loyalty-rewards-1: a free item's line follows the basket (the checkout's three states): ready + Use, "add one", or "✓ Free: {item}"
+    const row = a.state === 'found' && a.ready?.type === 'free_item' ? rewardRowState({ inUse: !!loyaltyUsed, pick: freePick, singleDish: a.ready.single }) : null
+    const canUse = row === 'ready'
     const text = a.state === 'new' ? tDash('loyalty.lineNew')
-      : loyaltyUsed ? tDash('loyalty.lineAdded', { reward: loyaltyUsed.label })
-      : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
+      : row === 'used' && freePick ? (freePick.capped ? tDash('loyalty.lineCapOff', { amount: amount(freeSaving), item: freePick.name }) : tDash('loyalty.lineFree', { item: freePick.name }))
+      : row === 'add' && a.state === 'found' && a.ready ? tDash('loyalty.lineAddToUse', { reward: a.ready.label })
+      : a.state === 'found' && a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
       : a.alreadyThisVisit ? tDash('loyalty.lineAlready')
       : tDash('loyalty.lineFound', { n: a.stamps, target: a.target })
     const open = a.state === 'found' ? () => onOpenLoyalty?.({ cardId: a.cardId }) : undefined
-    const state = a.state === 'new' ? 'new' : loyaltyUsed ? 'added' : a.ready ? 'ready' : a.alreadyThisVisit ? 'already' : 'found'
+    const state = a.state === 'new' ? 'new' : row === 'used' ? 'added' : row === 'add' ? 'add' : a.ready ? 'ready' : a.alreadyThisVisit ? 'already' : 'found'
     return (
       <div className="flex items-center gap-2 rounded-xl border border-green-200 bg-green-50 px-3 py-2" data-loyalty-line={state}>
         <button type="button" onClick={open} disabled={!open} title={open ? tDash('loyalty.openCustomer') : undefined}
@@ -1585,6 +1607,20 @@ export function AddOrderPanel({
     )
   })()
 
+  /** loyalty-rewards-1: under the free line — the LOYALTY badge, "1 × {price crossed out} Free" (or what's left to pay: extras, or the part
+   *  above the cap). The line itself keeps its quantity and stepper; the total comes down by the saving. */
+  const freeNote = (rowKey: string, unit: number) => {
+    if (!freeOn || freePick!.key !== rowKey) return null
+    const left = Math.max(0, unit - freeSaving)
+    return (
+      <p className="mt-0.5 flex items-center gap-1.5 text-xs" data-basket-loyalty="">
+        <span className="text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span>
+        <span className="text-slate-500">1 ×</span>
+        <s className="text-slate-400 tabular-nums">{amount(unit)}</s>
+        <span className="font-semibold text-green-700 tabular-nums">{left > 0 ? amount(left) : tDash('loyalty.free')}</span>
+      </p>
+    )
+  }
   const adjustManualQty = (cartKey: string, delta: number) => {
     if (delta > 0) {
       const line = manualItems.find(i => (i.cartKey || i.name) === cartKey)
@@ -1906,7 +1942,9 @@ setItemModal({ item, modGroups, editCartKey })
         customerPhone: manualPhone || null,
         customerEmail: manualEmail || null,
         // loyalty-3: "use this customer's reward" — an intent; the server decides the reward from the card for this email / phone
-        ...(loyaltyUsed && manualItems.some(i => i.loyalty === true) ? { loyaltyReward: { use: true, dish: loyaltyUsed.dish } } : {}),
+        // loyalty-rewards-1: the server picks the free line itself; `item` + `savingMinor` only matter to an OFFLINE replay whose reward
+        // can't be used any more (the item was handed over: that unit stays free, no reward used)
+        ...(freeOn && freePick ? { loyaltyReward: { use: true, item: freePick.name, savingMinor: freePick.savingMinor } } : {}),
         slot: effectiveSlot,
         items: manualItems,
         deals: appliedDeals.map(d => ({
@@ -2664,7 +2702,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     if (contactOpen || !loyaltyAvailable || !loyaltyAnswer || !loyaltyKey) return null
     const a = loyaltyAnswer
     const status = a.state === 'new' ? tDash('loyalty.summaryNew')
-      : loyaltyUsed ? tDash('loyalty.summaryAdded', { reward: loyaltyUsed.label })
+      : freeOn && freePick ? tDash('loyalty.lineFree', { item: freePick.name })
       : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
       : tDash('loyalty.summaryFound', { n: a.stamps, target: a.target })
     const who = loyaltyContact.email ? manualEmail.trim() : manualPhone.trim()
@@ -2971,20 +3009,6 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
               // Option shared-pool gate (D2): disable "+" if one more of this line's options would
               // exceed the basket-wide pool. Reuses the item "max" affordance.
               const optBlocked = optionAddBlocked((item.modifiers || []).map(m => m.name))
-              // loyalty-3: the free dish from a loyalty reward — LOYALTY badge, no +, no price change; − takes it off (= Undo)
-              if (item.loyalty === true) return (
-                <div key={rowKey} className="flex items-start gap-2 py-1" data-basket-loyalty="">
-                  <div className="flex items-center gap-1 shrink-0 mt-0.5">
-                    <button onClick={undoLoyalty} className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none">−</button>
-                    <span className="w-5 text-center font-black text-sm text-slate-900">1</span>
-                    <span className="w-6 h-6" aria-hidden />
-                  </div>
-                  <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-slate-900 min-w-0 break-words">{item.name} <span className="ml-1 align-middle text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span></span>
-                    <span className="shrink-0 text-sm font-bold text-slate-900">{amount(0)}</span>
-                  </div>
-                </div>
-              )
               return (
                 <div key={rowKey} className="flex items-start gap-2 py-1">
                   <div className="flex items-center gap-1 shrink-0 mt-0.5">
@@ -3022,6 +3046,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                           onChange={p => setManualItems(prev => prev.map(i => (i.cartKey || i.name) === rowKey ? { ...i, unit_price: p, price_override: p } : i))} />
                       }
                     />
+                    {freeNote(rowKey, item.unit_price)}
                   </div>
                 </div>
               )
@@ -3250,18 +3275,6 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                     line (adjustManualQty); Edit opens the modal in EDIT mode with this line's cartKey. */}
                 {lines.map(line => {
                   const rowKey = line.cartKey || line.name
-                  // loyalty-3: the free dish — LOYALTY badge, no +, no price change; − takes it off (= Undo)
-                  if (line.loyalty === true) return (
-                    <div key={rowKey} className="flex items-center gap-2 py-1.5 pl-3 mt-1" data-basket-loyalty="">
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button onClick={undoLoyalty} className="w-7 h-7 rounded-full bg-slate-200 flex items-center justify-center font-bold hover:bg-red-100 hover:text-red-600 text-sm leading-none active:scale-90">−</button>
-                        <span className="w-5 text-center font-black text-sm text-slate-900">1</span>
-                        <span className="w-7 h-7" aria-hidden />
-                      </div>
-                      <div className="flex-1 min-w-0"><span className="text-[10px] font-black tracking-wide text-violet-700 bg-violet-100 rounded px-1.5 py-0.5">{tCard('loyaltyBadge')}</span></div>
-                      <span className="shrink-0 text-sm font-bold text-slate-900 tabular-nums">{amount(0)}</span>
-                    </div>
-                  )
                   const optBlocked = optionAddBlocked((line.modifiers || []).map(m => m.name))
                   const modLabel = (line.modifiers || []).map(m => `${m.name}${m.price > 0 ? ` +${amount(m.price)}` : ''}`).join(', ')
                   const note = line.specialInstructions
@@ -3280,6 +3293,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
                           <p key={m.name} className="text-sm text-slate-700 break-words">{m.name}{m.price > 0 ? ` +${amount(m.price)}` : ''}</p>
                         ))}
                         {note && <p className="text-sm italic text-slate-400 break-words">📝 {note}</p>}
+                        {freeNote(rowKey, line.unit_price)}
                       </div>
                       {/* Edit — PENCIL only (dropped the "Edit" text: horizontal space is scarce and was
                           driving the truncation). Padded ~44px tap target so operator speed isn't hurt.

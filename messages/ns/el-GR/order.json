@@ -196,7 +196,10 @@
     "added": "✓ Προστέθηκε: {reward}",
     "undo": "Αναίρεση",
     "free": "Δωρεάν",
-    "nextReward": "Επόμενη επιβράβευση: ακόμη {n, plural, one {# σφραγίδα} other {# σφραγίδες}}"
+    "nextReward": "Επόμενη επιβράβευση: ακόμη {n, plural, one {# σφραγίδα} other {# σφραγίδες}}",
+    "addToUse": "🎁 {reward}: προσθέστε ένα για να την εξαργυρώσετε",
+    "usedFree": "Δωρεάν: {item}",
+    "usedCapped": "Έκπτωση {amount}: {item}"
   },
   "emailNoteLoyalty": "για την επιβεβαίωση και την κάρτα πιστότητάς σας"
 }

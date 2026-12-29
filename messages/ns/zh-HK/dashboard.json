@@ -470,6 +470,10 @@
     "openCustomer": "開啟此顧客的獎賞卡",
     "summaryFound": "✓ 會員獎賞 {n}/{target}",
     "summaryNew": "✓ 新獎賞卡",
-    "summaryAdded": "🎁 已加入 {reward}"
+    "summaryAdded": "🎁 已加入 {reward}",
+    "lineAddToUse": "🎁 {reward}：加入一件適用項目即可使用",
+    "lineFree": "✓ 免費：{item}",
+    "lineCapOff": "✓ 減 {amount}：{item}",
+    "free": "免費"
   }
 }

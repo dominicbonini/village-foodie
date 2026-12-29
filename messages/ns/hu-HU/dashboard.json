@@ -470,6 +470,10 @@
     "openCustomer": "A vásárló hűségkártyájának megnyitása",
     "summaryFound": "✓ Hűségkártya {n}/{target}",
     "summaryNew": "✓ Új hűségkártya",
-    "summaryAdded": "🎁 Hozzáadva: {reward}"
+    "summaryAdded": "🎁 Hozzáadva: {reward}",
+    "lineAddToUse": "🎁 {reward}: adjon hozzá egyet a beváltáshoz",
+    "lineFree": "✓ Ingyenes: {item}",
+    "lineCapOff": "✓ {amount} kedvezmény: {item}",
+    "free": "Ingyenes"
   }
 }

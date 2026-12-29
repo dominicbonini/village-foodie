@@ -340,7 +340,16 @@
     "previewOther": "Vēl {left} · Balva: {reward}",
     "stampAlt": "Zīmogs",
     "stampEmptyAlt": "Vēl nesaņemts zīmogs",
-    "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+    "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz.",
+    "whichItems": "Kuras pozīcijas skaitās?",
+    "chooseItems": "Izvēlēties pozīcijas ›",
+    "partCount": "{n} no {total}",
+    "capLabel": "Vērtība līdz (pēc izvēles)",
+    "capHelp": "Tukšs = jebkura cena. Piedevas apmaksā kā parasti.",
+    "customersSee": "Ko redz klienti",
+    "autoFreeList": "Bezmaksas {items}",
+    "needItems": "Atzīmējiet vismaz vienu kategoriju vai pozīciju.",
+    "noMenu": "Vispirms pievienojiet ēdienus ēdienkartei."
   },
   "accounting": {
     "title": "Grāmatvedība",

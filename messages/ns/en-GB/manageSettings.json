@@ -340,7 +340,16 @@
     "previewOther": "{left} more · Reward: {reward}",
     "stampAlt": "Stamp",
     "stampEmptyAlt": "Stamp to go",
-    "saveFailed": "Couldn’t save the loyalty card. Please try again."
+    "saveFailed": "Couldn’t save the loyalty card. Please try again.",
+    "whichItems": "Which items count?",
+    "chooseItems": "Choose items ›",
+    "partCount": "{n} of {total}",
+    "capLabel": "Worth up to (optional)",
+    "capHelp": "Empty = any price. Extras and toppings are charged as normal.",
+    "customersSee": "Customers see",
+    "autoFreeList": "A free {items}",
+    "needItems": "Tick at least one category or item.",
+    "noMenu": "Add dishes to your menu first."
   },
   "accounting": {
     "title": "Accounting",

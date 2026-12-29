@@ -470,6 +470,10 @@
     "openCustomer": "Hap kartën e besnikërisë së këtij klienti",
     "summaryFound": "✓ Besnikëria {n} nga {target}",
     "summaryNew": "✓ Kartë e re besnikërie",
-    "summaryAdded": "🎁 U shtua: {reward}"
+    "summaryAdded": "🎁 U shtua: {reward}",
+    "lineAddToUse": "🎁 {reward}: shtoni një për ta përdorur",
+    "lineFree": "✓ Falas: {item}",
+    "lineCapOff": "✓ {amount} zbritje: {item}",
+    "free": "Falas"
   }
 }

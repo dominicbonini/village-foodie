@@ -470,6 +470,10 @@
     "openCustomer": "បើកកាតភាពស្មោះត្រង់របស់អតិថិជននេះ",
     "summaryFound": "✓ ភាពស្មោះត្រង់ {n} ក្នុងចំណោម {target}",
     "summaryNew": "✓ កាតភាពស្មោះត្រង់ថ្មី",
-    "summaryAdded": "🎁 បានបន្ថែម {reward}"
+    "summaryAdded": "🎁 បានបន្ថែម {reward}",
+    "lineAddToUse": "🎁 {reward}៖ បន្ថែមមួយ ដើម្បីប្រើវា",
+    "lineFree": "✓ ឥតគិតថ្លៃ: {item}",
+    "lineCapOff": "✓ បញ្ចុះតម្លៃ {amount}: {item}",
+    "free": "ឥតគិតថ្លៃ"
   }
 }

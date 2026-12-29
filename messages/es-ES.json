@@ -197,7 +197,10 @@
       "added": "✓ Añadido: {reward}",
       "undo": "Deshacer",
       "free": "Gratis",
-      "nextReward": "Próximo premio: te faltan {n, plural, one {# sello} other {# sellos}}"
+      "nextReward": "Próximo premio: te faltan {n, plural, one {# sello} other {# sellos}}",
+      "addToUse": "🎁 {reward}: añade uno para usarlo",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "{amount} de descuento: {item}"
     },
     "emailNoteLoyalty": "para tu confirmación y tu tarjeta de fidelidad"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Abrir la tarjeta de fidelidad de este cliente",
       "summaryFound": "✓ Fidelización {n} de {target}",
       "summaryNew": "✓ Tarjeta de fidelidad nueva",
-      "summaryAdded": "🎁 Añadido: {reward}"
+      "summaryAdded": "🎁 Añadido: {reward}",
+      "lineAddToUse": "🎁 {reward}: añade uno para usarlo",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ {amount} de descuento: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Te faltan {left} · Premio: {reward}",
       "stampAlt": "Sello",
       "stampEmptyAlt": "Sello pendiente",
-      "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo."
+      "saveFailed": "No se ha podido guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
+      "whichItems": "¿Qué productos cuentan?",
+      "chooseItems": "Elegir productos ›",
+      "partCount": "{n} de {total}",
+      "capLabel": "Valor máximo (opcional)",
+      "capHelp": "Vacío = cualquier precio. Los extras se cobran como siempre.",
+      "customersSee": "Lo que ven los clientes",
+      "autoFreeList": "{items} gratis",
+      "needItems": "Marca al menos una categoría o un producto.",
+      "noMenu": "Primero añade platos a tu carta."
     },
     "accounting": {
       "title": "Contabilidad",

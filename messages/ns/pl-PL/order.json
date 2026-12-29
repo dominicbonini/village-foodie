@@ -196,7 +196,10 @@
     "added": "✓ Dodano: {reward}",
     "undo": "Cofnij",
     "free": "Gratis",
-    "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}"
+    "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}",
+    "addToUse": "🎁 {reward}: dodaj jedną pozycję, żeby jej użyć",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "{amount} zniżki: {item}"
   },
   "emailNoteLoyalty": "do potwierdzenia i karty lojalnościowej"
 }

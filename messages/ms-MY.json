@@ -197,7 +197,10 @@
       "added": "✓ {reward} ditambah",
       "undo": "Buat asal",
       "free": "Percuma",
-      "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi"
+      "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi",
+      "addToUse": "🎁 {reward}: tambah satu untuk menggunakannya",
+      "usedFree": "Percuma: {item}",
+      "usedCapped": "Potongan {amount}: {item}"
     },
     "emailNoteLoyalty": "untuk pengesahan dan kad kesetiaan anda"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Buka kad kesetiaan pelanggan ini",
       "summaryFound": "✓ Kesetiaan {n} daripada {target}",
       "summaryNew": "✓ Kad kesetiaan baharu",
-      "summaryAdded": "🎁 {reward} ditambah"
+      "summaryAdded": "🎁 {reward} ditambah",
+      "lineAddToUse": "🎁 {reward}: tambah satu untuk menggunakannya",
+      "lineFree": "✓ Percuma: {item}",
+      "lineCapOff": "✓ Potongan {amount}: {item}",
+      "free": "Percuma"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} lagi · Ganjaran: {reward}",
       "stampAlt": "Cop",
       "stampEmptyAlt": "Cop belum dikumpul",
-      "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi."
+      "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi.",
+      "whichItems": "Item mana yang dikira?",
+      "chooseItems": "Pilih item ›",
+      "partCount": "{n} daripada {total}",
+      "capLabel": "Bernilai sehingga (pilihan)",
+      "capHelp": "Kosong = apa-apa harga. Tambahan dan topping dicaj seperti biasa.",
+      "customersSee": "Apa yang pelanggan lihat",
+      "autoFreeList": "{items} percuma",
+      "needItems": "Tandakan sekurang-kurangnya satu kategori atau item.",
+      "noMenu": "Tambah hidangan pada menu anda dahulu."
     },
     "accounting": {
       "title": "Perakaunan",

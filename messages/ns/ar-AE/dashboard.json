@@ -470,6 +470,10 @@
     "openCustomer": "فتح بطاقة الولاء لهذا العميل",
     "summaryFound": "✓ الولاء {n} من {target}",
     "summaryNew": "✓ بطاقة ولاء جديدة",
-    "summaryAdded": "🎁 تمت إضافة {reward}"
+    "summaryAdded": "🎁 تمت إضافة {reward}",
+    "lineAddToUse": "🎁 {reward}: أضف صنفًا لاستخدامها",
+    "lineFree": "✓ مجانًا: {item}",
+    "lineCapOff": "✓ خصم {amount}: {item}",
+    "free": "مجانًا"
   }
 }

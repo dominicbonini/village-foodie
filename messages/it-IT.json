@@ -197,7 +197,10 @@
       "added": "✓ Aggiunto: {reward}",
       "undo": "Annulla",
       "free": "Gratis",
-      "nextReward": "Prossimo premio: ancora {n, plural, one {# timbro} many {# timbri} other {# timbri}}"
+      "nextReward": "Prossimo premio: ancora {n, plural, one {# timbro} many {# timbri} other {# timbri}}",
+      "addToUse": "🎁 {reward}: aggiungine uno per usarlo",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "{amount} di sconto: {item}"
     },
     "emailNoteLoyalty": "per la conferma e la carta fedeltà"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Apri la carta fedeltà di questo cliente",
       "summaryFound": "✓ Fedeltà {n} di {target}",
       "summaryNew": "✓ Nuova carta fedeltà",
-      "summaryAdded": "🎁 Aggiunto: {reward}"
+      "summaryAdded": "🎁 Aggiunto: {reward}",
+      "lineAddToUse": "🎁 {reward}: aggiungine uno per usarlo",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ {amount} di sconto: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Ancora {left} · Premio: {reward}",
       "stampAlt": "Timbro",
       "stampEmptyAlt": "Timbro mancante",
-      "saveFailed": "Impossibile salvare la carta fedeltà. Riprova."
+      "saveFailed": "Impossibile salvare la carta fedeltà. Riprova.",
+      "whichItems": "Quali prodotti valgono?",
+      "chooseItems": "Scegli prodotti ›",
+      "partCount": "{n} di {total}",
+      "capLabel": "Valore fino a (facoltativo)",
+      "capHelp": "Vuoto = qualsiasi prezzo. Le aggiunte si pagano come sempre.",
+      "customersSee": "Cosa vedono i clienti",
+      "autoFreeList": "{items} gratis",
+      "needItems": "Seleziona almeno una categoria o un prodotto.",
+      "noMenu": "Prima aggiungi dei piatti al menù."
     },
     "accounting": {
       "title": "Contabilità",

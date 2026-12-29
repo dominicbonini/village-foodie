@@ -340,7 +340,16 @@
     "previewOther": "再集 {left} 點 · 獎勵：{reward}",
     "stampAlt": "已集點",
     "stampEmptyAlt": "未集點",
-    "saveFailed": "無法儲存集點卡，請再試一次。"
+    "saveFailed": "無法儲存集點卡，請再試一次。",
+    "whichItems": "哪些品項適用？",
+    "chooseItems": "選擇品項 ›",
+    "partCount": "{n}/{total}",
+    "capLabel": "價值上限（選填）",
+    "capHelp": "留空＝不限價格。加料照常收費。",
+    "customersSee": "顧客看到的畫面",
+    "autoFreeList": "免費 {items}",
+    "needItems": "請至少勾選一個分類或品項。",
+    "noMenu": "請先在菜單加入餐點。"
   },
   "accounting": {
     "title": "會計",

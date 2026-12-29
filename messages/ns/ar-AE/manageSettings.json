@@ -340,7 +340,16 @@
     "previewOther": "بقي {left} · المكافأة: {reward}",
     "stampAlt": "ختم",
     "stampEmptyAlt": "ختم متبقٍّ",
-    "saveFailed": "تعذّر حفظ بطاقة الولاء. يُرجى المحاولة مرة أخرى."
+    "saveFailed": "تعذّر حفظ بطاقة الولاء. يُرجى المحاولة مرة أخرى.",
+    "whichItems": "ما الأصناف المشمولة؟",
+    "chooseItems": "اختر الأصناف ›",
+    "partCount": "{n} من {total}",
+    "capLabel": "حتى قيمة (اختياري)",
+    "capHelp": "فارغ = أي سعر. الإضافات تُحتسب كالمعتاد.",
+    "customersSee": "ما يراه العملاء",
+    "autoFreeList": "{items} مجانًا",
+    "needItems": "اختر فئة أو صنفًا واحدًا على الأقل.",
+    "noMenu": "أضف أطباقًا إلى قائمتك أولًا."
   },
   "accounting": {
     "title": "المحاسبة",

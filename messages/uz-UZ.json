@@ -197,7 +197,10 @@
       "added": "✓ Qoʻshildi: {reward}",
       "undo": "Qaytarish",
       "free": "Bepul",
-      "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}"
+      "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}",
+      "addToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
+      "usedFree": "Bepul: {item}",
+      "usedCapped": "{amount} chegirma: {item}"
     },
     "emailNoteLoyalty": "tasdiq va sodiqlik kartangiz uchun"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Mijozning sodiqlik kartasini ochish",
       "summaryFound": "✓ Sodiqlik {n} / {target}",
       "summaryNew": "✓ Yangi sodiqlik kartasi",
-      "summaryAdded": "🎁 Qoʻshildi: {reward}"
+      "summaryAdded": "🎁 Qoʻshildi: {reward}",
+      "lineAddToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
+      "lineFree": "✓ Bepul: {item}",
+      "lineCapOff": "✓ {amount} chegirma: {item}",
+      "free": "Bepul"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Yana {left} ta · Mukofot: {reward}",
       "stampAlt": "Muhr",
       "stampEmptyAlt": "Qolgan muhr",
-      "saveFailed": "Sodiqlik kartasini saqlab boʻlmadi. Qaytadan urinib koʻring."
+      "saveFailed": "Sodiqlik kartasini saqlab boʻlmadi. Qaytadan urinib koʻring.",
+      "whichItems": "Qaysi taomlar hisoblanadi?",
+      "chooseItems": "Taomlarni tanlash ›",
+      "partCount": "{n} / {total}",
+      "capLabel": "Qiymati ko‘pi bilan (ixtiyoriy)",
+      "capHelp": "Bo‘sh = istalgan narx. Qo‘shimchalar odatdagidek to‘lanadi.",
+      "customersSee": "Mijozlar nimani koʻradi",
+      "autoFreeList": "Bepul {items}",
+      "needItems": "Kamida bitta toifa yoki taomni belgilang.",
+      "noMenu": "Avval menyuga taom qo‘shing."
     },
     "accounting": {
       "title": "Buxgalteriya",

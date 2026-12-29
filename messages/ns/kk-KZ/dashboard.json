@@ -470,6 +470,10 @@
     "openCustomer": "Осы клиенттің жинақтау картасын ашу",
     "summaryFound": "✓ Жинақтау картасы {n} / {target}",
     "summaryNew": "✓ Жаңа жинақтау картасы",
-    "summaryAdded": "🎁 {reward} қосылды"
+    "summaryAdded": "🎁 {reward} қосылды",
+    "lineAddToUse": "🎁 {reward}: пайдалану үшін біреуін қосыңыз",
+    "lineFree": "✓ Тегін: {item}",
+    "lineCapOff": "✓ {amount} жеңілдік: {item}",
+    "free": "Тегін"
   }
 }

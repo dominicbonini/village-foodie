@@ -196,7 +196,10 @@
     "added": "✓ {reward} қосылды",
     "undo": "Болдырмау",
     "free": "Тегін",
-    "nextReward": "Келесі сыйлыққа тағы {n, plural, one {# мөр} other {# мөр}}"
+    "nextReward": "Келесі сыйлыққа тағы {n, plural, one {# мөр} other {# мөр}}",
+    "addToUse": "🎁 {reward}: пайдалану үшін біреуін қосыңыз",
+    "usedFree": "Тегін: {item}",
+    "usedCapped": "{amount} жеңілдік: {item}"
   },
   "emailNoteLoyalty": "растау мен жинақтау картасы үшін"
 }

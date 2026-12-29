@@ -470,6 +470,10 @@
     "openCustomer": "Opna vildarkort þessa viðskiptavinar",
     "summaryFound": "✓ Vildarkerfi {n} af {target}",
     "summaryNew": "✓ Nýtt vildarkort",
-    "summaryAdded": "🎁 Bætt við: {reward}"
+    "summaryAdded": "🎁 Bætt við: {reward}",
+    "lineAddToUse": "🎁 {reward}: bættu einni við til að nota hana",
+    "lineFree": "✓ Ókeypis: {item}",
+    "lineCapOff": "✓ {amount} afsláttur: {item}",
+    "free": "Ókeypis"
   }
 }

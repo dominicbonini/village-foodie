@@ -470,6 +470,10 @@
     "openCustomer": "Abrir o cartão de fidelização deste cliente",
     "summaryFound": "✓ Fidelização {n} de {target}",
     "summaryNew": "✓ Novo cartão de fidelização",
-    "summaryAdded": "🎁 Adicionado: {reward}"
+    "summaryAdded": "🎁 Adicionado: {reward}",
+    "lineAddToUse": "🎁 {reward}: adicione um para usar",
+    "lineFree": "✓ Grátis: {item}",
+    "lineCapOff": "✓ {amount} de desconto: {item}",
+    "free": "Grátis"
   }
 }

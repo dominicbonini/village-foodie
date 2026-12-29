@@ -340,7 +340,16 @@
     "previewOther": "Edhe {left} · Shpërblimi: {reward}",
     "stampAlt": "Vulë",
     "stampEmptyAlt": "Vulë që mungon",
-    "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish."
+    "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish.",
+    "whichItems": "Cilët artikuj vlejnë?",
+    "chooseItems": "Zgjidhni artikujt ›",
+    "partCount": "{n} nga {total}",
+    "capLabel": "Me vlerë deri në (opsionale)",
+    "capHelp": "Bosh = çdo çmim. Shtesat paguhen si zakonisht.",
+    "customersSee": "Çfarë shohin klientët",
+    "autoFreeList": "{items} falas",
+    "needItems": "Zgjidhni të paktën një kategori ose artikull.",
+    "noMenu": "Fillimisht shtoni pjata në menu."
   },
   "accounting": {
     "title": "Kontabiliteti",

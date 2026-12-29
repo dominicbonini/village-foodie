@@ -470,6 +470,10 @@
     "openCustomer": "Buka kartu loyalitas pelanggan ini",
     "summaryFound": "✓ Loyalitas {n} dari {target}",
     "summaryNew": "✓ Kartu loyalitas baru",
-    "summaryAdded": "🎁 {reward} ditambahkan"
+    "summaryAdded": "🎁 {reward} ditambahkan",
+    "lineAddToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ Potongan {amount}: {item}",
+    "free": "Gratis"
   }
 }

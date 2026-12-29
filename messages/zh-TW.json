@@ -197,7 +197,10 @@
       "added": "✓ 已加入 {reward}",
       "undo": "復原",
       "free": "免費",
-      "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵"
+      "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵",
+      "addToUse": "🎁 {reward}：加入一項適用品項即可使用",
+      "usedFree": "免費：{item}",
+      "usedCapped": "折抵 {amount}：{item}"
     },
     "emailNoteLoyalty": "用於確認信與集點卡"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "開啟這位顧客的集點卡",
       "summaryFound": "✓ 集點 {n}/{target}",
       "summaryNew": "✓ 新集點卡",
-      "summaryAdded": "🎁 已加入 {reward}"
+      "summaryAdded": "🎁 已加入 {reward}",
+      "lineAddToUse": "🎁 {reward}：加入一項適用品項即可使用",
+      "lineFree": "✓ 免費：{item}",
+      "lineCapOff": "✓ 折抵 {amount}：{item}",
+      "free": "免費"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "再集 {left} 點 · 獎勵：{reward}",
       "stampAlt": "已集點",
       "stampEmptyAlt": "未集點",
-      "saveFailed": "無法儲存集點卡，請再試一次。"
+      "saveFailed": "無法儲存集點卡，請再試一次。",
+      "whichItems": "哪些品項適用？",
+      "chooseItems": "選擇品項 ›",
+      "partCount": "{n}/{total}",
+      "capLabel": "價值上限（選填）",
+      "capHelp": "留空＝不限價格。加料照常收費。",
+      "customersSee": "顧客看到的畫面",
+      "autoFreeList": "免費 {items}",
+      "needItems": "請至少勾選一個分類或品項。",
+      "noMenu": "請先在菜單加入餐點。"
     },
     "accounting": {
       "title": "會計",

@@ -197,7 +197,10 @@
       "added": "✓ {reward} dodano",
       "undo": "Poništi",
       "free": "Besplatno",
-      "nextReward": "Sljedeća nagrada: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}"
+      "nextReward": "Sljedeća nagrada: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}",
+      "addToUse": "🎁 {reward}: dodajte jedan da je iskoristite",
+      "usedFree": "Besplatno: {item}",
+      "usedCapped": "{amount} popusta: {item}"
     },
     "emailNoteLoyalty": "za potvrdu i vašu karticu vjernosti"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Otvori karticu vjernosti ovog kupca",
       "summaryFound": "✓ Kartica vjernosti {n} od {target}",
       "summaryNew": "✓ Nova kartica vjernosti",
-      "summaryAdded": "🎁 {reward} dodano"
+      "summaryAdded": "🎁 {reward} dodano",
+      "lineAddToUse": "🎁 {reward}: dodajte jedan da je iskoristite",
+      "lineFree": "✓ Besplatno: {item}",
+      "lineCapOff": "✓ {amount} popusta: {item}",
+      "free": "Besplatno"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Još {left} · Nagrada: {reward}",
       "stampAlt": "Pečat",
       "stampEmptyAlt": "Preostali pečat",
-      "saveFailed": "Karticu vjernosti nije bilo moguće sačuvati. Pokušajte ponovo."
+      "saveFailed": "Karticu vjernosti nije bilo moguće sačuvati. Pokušajte ponovo.",
+      "whichItems": "Koji artikli se računaju?",
+      "chooseItems": "Odaberite artikle ›",
+      "partCount": "{n} od {total}",
+      "capLabel": "Vrijednost do (neobavezno)",
+      "capHelp": "Prazno = bilo koja cijena. Dodaci se naplaćuju kao i obično.",
+      "customersSee": "Šta kupci vide",
+      "autoFreeList": "Besplatno: {items}",
+      "needItems": "Označite barem jednu kategoriju ili artikal.",
+      "noMenu": "Prvo dodajte jela na meni."
     },
     "accounting": {
       "title": "Računovodstvo",

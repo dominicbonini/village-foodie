@@ -62,7 +62,7 @@ import { eventKitchenCapacity, placeOrderInSlotLocked } from '@/lib/orders/place
 import { resolveIntervalsFor } from '@/lib/slot-interval'
 // ── PHASE 2b: the card fork. See the block just above the event lock in POST. ──────────────────────
 import { newOrderKey, createOrderDraft, getOrderDraft, markAuthorizationCancelled } from '@/lib/payments/order-drafts'
-import { resolveCheckoutReward, finaliseRedemption, LOYALTY_LINE_FIELDS } from '@/lib/loyalty/checkout'   // loyalty-2
+import { resolveCheckoutReward, finaliseRedemption, LOYALTY_LINE_FIELDS, withSingleDish, splitFreeUnit, finishFreeLine, choiceNamesByDish } from '@/lib/loyalty/checkout'   // loyalty-2 / loyalty-rewards-1
 import { authorizeDraft, cancelAuthorization, stripeAccountForTruck } from '@/lib/payments/authorize'
 import { captureOnConfirmation } from '@/lib/payments/capture'
 import { writeCookingReservation, writeReservationRecord } from '@/lib/orders/cooking-reservation'
@@ -479,7 +479,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(customerErrorBody(locale, rewardDecision.code, {}, { loyalty: true }), { status: 409 })
     }
     const appliedReward = rewardDecision.reward
-    const orderLines = normaliseOrderLines(appliedReward?.freeLine ? [...(items || []), appliedReward.freeLine] : items, deals)
+    // loyalty-rewards-1: a free item is one unit of a line already in the basket (decided once the basket is priced, below). Only when the
+    // reward covers ONE dish and the basket has none does the server add it (no options) — "Use adds it", as before.
+    const rewardItems = withSingleDish(items as RepriceItem[] | null, appliedReward?.freeItem ?? null)
+    const orderLines = normaliseOrderLines(rewardItems, deals)
     /* 🔴 `catConfigs` IS NO LONGER BUILT HERE — IT IS BUILT ONCE THE VAN IS KNOWN. Prep, batch and
      * "counts toward capacity" are PER-VAN settings now, and this point in the route is before
      * `eventRow` is resolved (below), so the van is not yet known. Its ONLY consumer is
@@ -572,7 +575,7 @@ export async function POST(req: NextRequest) {
     // strip is what makes that structural rather than a rule someone has to remember. Stripped BEFORE
     // repricing because repriceOrder passes unknown keys through, so an unstripped one would land in
     // the stored row and read exactly like an operator's.
-    const customerItems: RepriceItem[] = (items || []).map((it: RepriceItem) => {
+    const customerItems: RepriceItem[] = (rewardItems as RepriceItem[]).map((it: RepriceItem) => {
       const copy = { ...it }
       delete copy.price_override
       delete copy.book_price
@@ -687,13 +690,26 @@ export async function POST(req: NextRequest) {
     // stamps a line and the stored row is byte-identical to this route's output before this build.
     const eventBook = await loadEventPriceBook(supabase, resolvedTruckId, pricingEventId, truck.currency ?? null)
     const priceBook = eventBook.book
-    const repriced = repriceOrder(
-      customerItems,
+    // ── loyalty-rewards-1: WHICH LINE IS FREE — the line that saves the most (lib/loyalty/free-item.ts), valued from THIS book (the
+    // event's prices) with its chosen size; its one free unit split off as the last line, priced like any line, then brought down by the
+    // saving (finishFreeLine). Nothing covered in the basket → refused, and the claim released.
+    let freeSplit: ReturnType<typeof splitFreeUnit<RepriceItem>> = null
+    if (appliedReward?.freeItem) {
+      try { freeSplit = splitFreeUnit(customerItems, appliedReward.freeItem, priceBook, await choiceNamesByDish(supabase, resolvedTruckId), truck.currency ?? 'GBP') }
+      catch (e) { console.error('[loyalty] free item could not be decided:', e instanceof Error ? e.message : e) }
+      if (!freeSplit) {
+        try { await supabase.rpc('loyalty_release_claim', { p_reward_id: appliedReward.rewardId, p_ref: appliedReward.ref }) } catch { /* it lapses in 30 minutes */ }
+        return NextResponse.json(customerErrorBody(locale, 'loyalty_reward_unavailable', {}, { loyalty: true }), { status: 409 })
+      }
+    }
+    const repricedRaw = repriceOrder(
+      freeSplit ? freeSplit.items : customerItems,
       deals,
       priceBook,
       {},                               // no stored order — see above
       discountCodeData as DiscountCode | null,
     )
+    const repriced = freeSplit && appliedReward ? finishFreeLine(repricedRaw, freeSplit.pick, appliedReward, truck.currency ?? 'GBP') : repricedRaw
 
     // ── 🔴 AN UNPRICEABLE LINE FAILS THE ORDER. ────────────────────────────────────────────────────
     // `unresolved` means a dish, a modifier-on-that-dish, or a bundle whose name the live menu cannot
@@ -770,8 +786,7 @@ export async function POST(req: NextRequest) {
           if (menu === undefined || basis === undefined) return line
           return { ...line, menu_price: menu, price_basis: basis }
         })
-    // loyalty-2: the free dish, appended AFTER pricing (it is not priced from the menu: it is 0 by the reward).
-    if (appliedReward?.freeLine) pricedItems = [...pricedItems, appliedReward.freeLine]
+    // loyalty-rewards-1: the free item is already the last priced line (its extras charged, the saving off) — nothing appended here.
     let pricedDeals = repriced.deals
     // 🔴 FOOD AFTER THE DISCOUNT, in minor units — the base every Phase 3 charge is computed on, and the
     // stored food_minor. The GRAND total (serverTotalMinor) is decided below, once the event is known.
@@ -1506,7 +1521,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(customerErrorBody(locale, 'save_failed'), { status: 500 })
     }
     // loyalty-2: the reward this order used is redeemed against it now (the card path does this when the paid draft is promoted).
-    if (appliedReward) await finaliseRedemption(supabase, String(order.order_key), [appliedReward.freeLine].filter(Boolean), appliedReward.discountCode)
+    if (appliedReward) await finaliseRedemption(supabase, String(order.order_key), pricedItems, appliedReward.discountCode)
     // france-records-1: the placement (pay at the truck), in action_audit_log — after the event lock is released, so it never
     // lengthens it; best-effort, never stops the order.
     await logOrderEvent(supabase, { action: 'order_placed', truckId: resolvedTruckId, orderKey: String(order.order_key), after: placedForAudit,

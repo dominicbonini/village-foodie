@@ -197,7 +197,10 @@
       "added": "✓ 已加入 {reward}",
       "undo": "復原",
       "free": "免費",
-      "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞"
+      "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞",
+      "addToUse": "🎁 {reward}：加入一件適用項目即可使用",
+      "usedFree": "免費：{item}",
+      "usedCapped": "減 {amount}：{item}"
     },
     "emailNoteLoyalty": "用於確認通知及獎賞卡"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "開啟此顧客的獎賞卡",
       "summaryFound": "✓ 會員獎賞 {n}/{target}",
       "summaryNew": "✓ 新獎賞卡",
-      "summaryAdded": "🎁 已加入 {reward}"
+      "summaryAdded": "🎁 已加入 {reward}",
+      "lineAddToUse": "🎁 {reward}：加入一件適用項目即可使用",
+      "lineFree": "✓ 免費：{item}",
+      "lineCapOff": "✓ 減 {amount}：{item}",
+      "free": "免費"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "再集 {left} 個 · 獎賞：{reward}",
       "stampAlt": "印花",
       "stampEmptyAlt": "未集印花",
-      "saveFailed": "未能儲存獎賞卡，請再試一次。"
+      "saveFailed": "未能儲存獎賞卡，請再試一次。",
+      "whichItems": "哪些項目適用？",
+      "chooseItems": "選擇項目 ›",
+      "partCount": "{n}/{total}",
+      "capLabel": "價值上限（選填）",
+      "capHelp": "留空＝不限價錢。額外配料照常收費。",
+      "customersSee": "顧客看到的內容",
+      "autoFreeList": "免費 {items}",
+      "needItems": "請至少勾選一個類別或項目。",
+      "noMenu": "請先在餐牌加入菜式。"
     },
     "accounting": {
       "title": "會計",

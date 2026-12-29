@@ -340,7 +340,16 @@
     "previewOther": "Jeszcze {left} · Nagroda: {reward}",
     "stampAlt": "Pieczątka",
     "stampEmptyAlt": "Brakująca pieczątka",
-    "saveFailed": "Nie udało się zapisać karty lojalnościowej. Spróbuj ponownie."
+    "saveFailed": "Nie udało się zapisać karty lojalnościowej. Spróbuj ponownie.",
+    "whichItems": "Które pozycje się liczą?",
+    "chooseItems": "Wybierz pozycje ›",
+    "partCount": "{n} z {total}",
+    "capLabel": "Wartość do (opcjonalnie)",
+    "capHelp": "Puste = dowolna cena. Dodatki są płatne jak zwykle.",
+    "customersSee": "Co widzą klienci",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Zaznacz co najmniej jedną kategorię lub pozycję.",
+    "noMenu": "Najpierw dodaj dania do menu."
   },
   "accounting": {
     "title": "Księgowość",

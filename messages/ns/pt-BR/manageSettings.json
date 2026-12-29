@@ -340,7 +340,16 @@
     "previewOther": "Mais {left} · Recompensa: {reward}",
     "stampAlt": "Carimbo",
     "stampEmptyAlt": "Carimbo que falta",
-    "saveFailed": "Não foi possível salvar o cartão fidelidade. Tente de novo."
+    "saveFailed": "Não foi possível salvar o cartão fidelidade. Tente de novo.",
+    "whichItems": "Quais itens valem?",
+    "chooseItems": "Escolher itens ›",
+    "partCount": "{n} de {total}",
+    "capLabel": "Valor até (opcional)",
+    "capHelp": "Vazio = qualquer preço. Adicionais são cobrados normalmente.",
+    "customersSee": "O que os clientes veem",
+    "autoFreeList": "{items} grátis",
+    "needItems": "Marque pelo menos uma categoria ou item.",
+    "noMenu": "Primeiro adicione pratos ao seu cardápio."
   },
   "accounting": {
     "title": "Contabilidade",

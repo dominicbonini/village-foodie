@@ -197,7 +197,10 @@
       "added": "✓ Pievienots: {reward}",
       "undo": "Atsaukt",
       "free": "Bez maksas",
-      "nextReward": "Līdz nākamajai balvai vēl {n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}}"
+      "nextReward": "Līdz nākamajai balvai vēl {n, plural, zero {# zīmogu} one {# zīmogs} other {# zīmogi}}",
+      "addToUse": "🎁 {reward}: pievienojiet vienu, lai to izmantotu",
+      "usedFree": "Bez maksas: {item}",
+      "usedCapped": "{amount} atlaide: {item}"
     },
     "emailNoteLoyalty": "apstiprinājumam un lojalitātes kartei"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Atvērt šī klienta lojalitātes karti",
       "summaryFound": "✓ Lojalitāte {n} no {target}",
       "summaryNew": "✓ Jauna lojalitātes karte",
-      "summaryAdded": "🎁 Pievienots: {reward}"
+      "summaryAdded": "🎁 Pievienots: {reward}",
+      "lineAddToUse": "🎁 {reward}: pievienojiet vienu, lai to izmantotu",
+      "lineFree": "✓ Bez maksas: {item}",
+      "lineCapOff": "✓ {amount} atlaide: {item}",
+      "free": "Bez maksas"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Vēl {left} · Balva: {reward}",
       "stampAlt": "Zīmogs",
       "stampEmptyAlt": "Vēl nesaņemts zīmogs",
-      "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+      "saveFailed": "Lojalitātes karti neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz.",
+      "whichItems": "Kuras pozīcijas skaitās?",
+      "chooseItems": "Izvēlēties pozīcijas ›",
+      "partCount": "{n} no {total}",
+      "capLabel": "Vērtība līdz (pēc izvēles)",
+      "capHelp": "Tukšs = jebkura cena. Piedevas apmaksā kā parasti.",
+      "customersSee": "Ko redz klienti",
+      "autoFreeList": "Bezmaksas {items}",
+      "needItems": "Atzīmējiet vismaz vienu kategoriju vai pozīciju.",
+      "noMenu": "Vispirms pievienojiet ēdienus ēdienkartei."
     },
     "accounting": {
       "title": "Grāmatvedība",

@@ -470,6 +470,10 @@
     "openCustomer": "Ava selle kliendi püsikliendikaart",
     "summaryFound": "✓ Püsikliendikaart {n}/{target}",
     "summaryNew": "✓ Uus püsikliendikaart",
-    "summaryAdded": "🎁 {reward} lisatud"
+    "summaryAdded": "🎁 {reward} lisatud",
+    "lineAddToUse": "🎁 {reward}: lisa üks, et seda kasutada",
+    "lineFree": "✓ Tasuta: {item}",
+    "lineCapOff": "✓ {amount} soodustust: {item}",
+    "free": "Tasuta"
   }
 }

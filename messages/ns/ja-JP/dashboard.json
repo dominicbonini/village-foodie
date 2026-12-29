@@ -470,6 +470,10 @@
     "openCustomer": "このお客様のポイントカードを開く",
     "summaryFound": "✓ ロイヤルティ {target}個中{n}個",
     "summaryNew": "✓ 新しいポイントカード",
-    "summaryAdded": "🎁 {reward}を追加しました"
+    "summaryAdded": "🎁 {reward}を追加しました",
+    "lineAddToUse": "🎁 {reward}：対象商品を追加するとご利用いただけます",
+    "lineFree": "✓ 無料：{item}",
+    "lineCapOff": "✓ {amount}引き：{item}",
+    "free": "無料"
   }
 }

@@ -340,7 +340,16 @@
     "previewOther": "{left} zaidi · Zawadi: {reward}",
     "stampAlt": "Muhuri",
     "stampEmptyAlt": "Muhuri uliobaki",
-    "saveFailed": "Hatukuweza kuhifadhi kadi ya uaminifu. Tafadhali jaribu tena."
+    "saveFailed": "Hatukuweza kuhifadhi kadi ya uaminifu. Tafadhali jaribu tena.",
+    "whichItems": "Bidhaa zipi zinahesabiwa?",
+    "chooseItems": "Chagua bidhaa ›",
+    "partCount": "{n} kati ya {total}",
+    "capLabel": "Thamani hadi (si lazima)",
+    "capHelp": "Tupu = bei yoyote. Nyongeza hulipiwa kama kawaida.",
+    "customersSee": "Kile wateja wanachoona",
+    "autoFreeList": "{items} bila malipo",
+    "needItems": "Chagua angalau kategoria moja au bidhaa moja.",
+    "noMenu": "Kwanza ongeza vyakula kwenye menyu yako."
   },
   "accounting": {
     "title": "Uhasibu",

@@ -197,7 +197,10 @@
       "added": "✓ เพิ่ม {reward} แล้ว",
       "undo": "เลิกทำ",
       "free": "ฟรี",
-      "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}"
+      "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}",
+      "addToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
+      "usedFree": "ฟรี: {item}",
+      "usedCapped": "ลด {amount}: {item}"
     },
     "emailNoteLoyalty": "สำหรับอีเมลยืนยันและบัตรสะสมแต้ม"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "เปิดบัตรสะสมแต้มของลูกค้ารายนี้",
       "summaryFound": "✓ สะสมแต้ม {n} จาก {target}",
       "summaryNew": "✓ บัตรสะสมแต้มใหม่",
-      "summaryAdded": "🎁 เพิ่ม {reward} แล้ว"
+      "summaryAdded": "🎁 เพิ่ม {reward} แล้ว",
+      "lineAddToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
+      "lineFree": "✓ ฟรี: {item}",
+      "lineCapOff": "✓ ลด {amount}: {item}",
+      "free": "ฟรี"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "อีก {left} ดวง · รางวัล: {reward}",
       "stampAlt": "แสตมป์",
       "stampEmptyAlt": "แสตมป์ที่ยังไม่ได้รับ",
-      "saveFailed": "บันทึกบัตรสะสมแต้มไม่สำเร็จ โปรดลองอีกครั้ง"
+      "saveFailed": "บันทึกบัตรสะสมแต้มไม่สำเร็จ โปรดลองอีกครั้ง",
+      "whichItems": "รายการไหนบ้างที่ร่วมรายการ",
+      "chooseItems": "เลือกรายการ ›",
+      "partCount": "{n} จาก {total}",
+      "capLabel": "มูลค่าไม่เกิน (ไม่บังคับ)",
+      "capHelp": "เว้นว่าง = ราคาเท่าไหร่ก็ได้ ส่วนเพิ่มและท็อปปิ้งคิดเงินตามปกติ",
+      "customersSee": "สิ่งที่ลูกค้าเห็น",
+      "autoFreeList": "{items} ฟรี",
+      "needItems": "เลือกอย่างน้อยหนึ่งหมวดหมู่หรือหนึ่งรายการ",
+      "noMenu": "เพิ่มเมนูอาหารก่อน"
     },
     "accounting": {
       "title": "การบัญชี",

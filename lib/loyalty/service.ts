@@ -42,7 +42,8 @@ export interface LoyaltyCardView {
 export function termsFor(r: Pick<Reward, 'terms'>, s: LoyaltySettings | null): RewardTerms | null {
   if (r.terms) return r.terms
   if (!s?.rewardType || !s.rewardLabel) return null
-  return { type: s.rewardType, menuItemId: s.rewardMenuItemId, itemName: null, amountMinor: s.rewardAmountMinor, valueMinor: null, label: s.rewardLabel }
+  return { type: s.rewardType, menuItemId: s.rewardMenuItemId, itemName: null, amountMinor: s.rewardAmountMinor, valueMinor: null, label: s.rewardLabel,
+    categoryIds: s.rewardCategoryIds ?? [], itemIds: s.rewardItemIds ?? [], capMinor: s.rewardCapMinor ?? null }
 }
 
 /** The customer's card at this truck, or null: no usable email, loyalty not set up, or no card yet. */
@@ -144,9 +145,17 @@ export async function readSettings(store: LoyaltyServiceStore, truckId: string):
 export async function writeSettings(store: LoyaltyServiceStore, truckId: string, input: SettingsInput, updatedBy: string | null, now: Date = new Date()):
   Promise<{ ok: true; settings: LoyaltySettings } | { ok: false; problems: SettingsProblem[] }> {
   const current = await store.settings(truckId)
-  const itemId = input.rewardMenuItemId ?? current?.rewardMenuItemId ?? null
-  const belongs = itemId ? await store.menuItemBelongs(truckId, itemId) : false
-  const r = nextSettings(truckId, current, input, now.toISOString(), id => id === itemId && belongs)
+  // loyalty-rewards-1: every category and item the free item would cover must be this truck's (asked once each)
+  const listed = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, 600) : [])
+  const wanted = new Set<string>([
+    ...(input.rewardMenuItemId ? [input.rewardMenuItemId] : []),
+    ...(input.rewardCategoryIds !== undefined ? listed(input.rewardCategoryIds) : current?.rewardCategoryIds ?? []),
+    ...(input.rewardItemIds !== undefined ? listed(input.rewardItemIds) : current?.rewardItemIds ?? []),
+    ...(current?.rewardMenuItemId ? [current.rewardMenuItemId] : []),
+  ])
+  const ok = new Set<string>()
+  await Promise.all([...wanted].filter(id => /^[0-9a-f-]{36}$/i.test(id)).map(async id => { if (await store.menuItemBelongs(truckId, id)) ok.add(id) }))
+  const r = nextSettings(truckId, current, input, now.toISOString(), id => ok.has(id))
   if (!r.ok) return r
   await store.saveSettings(r.value, updatedBy)
   return { ok: true, settings: r.value }

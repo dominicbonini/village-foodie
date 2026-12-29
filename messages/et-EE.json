@@ -197,7 +197,10 @@
       "added": "✓ {reward} lisatud",
       "undo": "Võta tagasi",
       "free": "Tasuta",
-      "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}"
+      "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}",
+      "addToUse": "🎁 {reward}: lisa üks, et seda kasutada",
+      "usedFree": "Tasuta: {item}",
+      "usedCapped": "{amount} soodustust: {item}"
     },
     "emailNoteLoyalty": "kinnituse ja püsikliendikaardi jaoks"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Ava selle kliendi püsikliendikaart",
       "summaryFound": "✓ Püsikliendikaart {n}/{target}",
       "summaryNew": "✓ Uus püsikliendikaart",
-      "summaryAdded": "🎁 {reward} lisatud"
+      "summaryAdded": "🎁 {reward} lisatud",
+      "lineAddToUse": "🎁 {reward}: lisa üks, et seda kasutada",
+      "lineFree": "✓ Tasuta: {item}",
+      "lineCapOff": "✓ {amount} soodustust: {item}",
+      "free": "Tasuta"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Veel {left} · Preemia: {reward}",
       "stampAlt": "Tempel",
       "stampEmptyAlt": "Puuduv tempel",
-      "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+      "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti.",
+      "whichItems": "Millised tooted lähevad arvesse?",
+      "chooseItems": "Vali tooted ›",
+      "partCount": "{n}/{total}",
+      "capLabel": "Väärtus kuni (valikuline)",
+      "capHelp": "Tühi = mis tahes hind. Lisandite eest tuleb maksta nagu tavaliselt.",
+      "customersSee": "Mida kliendid näevad",
+      "autoFreeList": "Tasuta {items}",
+      "needItems": "Vali vähemalt üks kategooria või toode.",
+      "noMenu": "Lisa esmalt menüüsse toite."
     },
     "accounting": {
       "title": "Raamatupidamine",

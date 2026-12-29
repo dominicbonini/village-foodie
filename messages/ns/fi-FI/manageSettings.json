@@ -340,7 +340,16 @@
     "previewOther": "Vielä {left} · Palkinto: {reward}",
     "stampAlt": "Leima",
     "stampEmptyAlt": "Puuttuva leima",
-    "saveFailed": "Kanta-asiakaskortin tallennus epäonnistui. Yritä uudelleen."
+    "saveFailed": "Kanta-asiakaskortin tallennus epäonnistui. Yritä uudelleen.",
+    "whichItems": "Mitkä tuotteet lasketaan?",
+    "chooseItems": "Valitse tuotteet ›",
+    "partCount": "{n}/{total}",
+    "capLabel": "Arvo enintään (valinnainen)",
+    "capHelp": "Tyhjä = mikä tahansa hinta. Lisukkeet veloitetaan normaalisti.",
+    "customersSee": "Mitä asiakkaat näkevät",
+    "autoFreeList": "Ilmainen {items}",
+    "needItems": "Valitse vähintään yksi kategoria tai tuote.",
+    "noMenu": "Lisää ensin ruokia menuusi."
   },
   "accounting": {
     "title": "Kirjanpito",

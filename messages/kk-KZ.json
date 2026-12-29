@@ -197,7 +197,10 @@
       "added": "✓ {reward} қосылды",
       "undo": "Болдырмау",
       "free": "Тегін",
-      "nextReward": "Келесі сыйлыққа тағы {n, plural, one {# мөр} other {# мөр}}"
+      "nextReward": "Келесі сыйлыққа тағы {n, plural, one {# мөр} other {# мөр}}",
+      "addToUse": "🎁 {reward}: пайдалану үшін біреуін қосыңыз",
+      "usedFree": "Тегін: {item}",
+      "usedCapped": "{amount} жеңілдік: {item}"
     },
     "emailNoteLoyalty": "растау мен жинақтау картасы үшін"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Осы клиенттің жинақтау картасын ашу",
       "summaryFound": "✓ Жинақтау картасы {n} / {target}",
       "summaryNew": "✓ Жаңа жинақтау картасы",
-      "summaryAdded": "🎁 {reward} қосылды"
+      "summaryAdded": "🎁 {reward} қосылды",
+      "lineAddToUse": "🎁 {reward}: пайдалану үшін біреуін қосыңыз",
+      "lineFree": "✓ Тегін: {item}",
+      "lineCapOff": "✓ {amount} жеңілдік: {item}",
+      "free": "Тегін"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Тағы {left} · Сыйлық: {reward}",
       "stampAlt": "Мөр",
       "stampEmptyAlt": "Әлі алынбаған мөр",
-      "saveFailed": "Жинақтау картасын сақтау мүмкін болмады. Қайталап көріңіз."
+      "saveFailed": "Жинақтау картасын сақтау мүмкін болмады. Қайталап көріңіз.",
+      "whichItems": "Қай тауарлар есептеледі?",
+      "chooseItems": "Тауарларды таңдау ›",
+      "partCount": "{n} / {total}",
+      "capLabel": "Құны ең көбі (міндетті емес)",
+      "capHelp": "Бос = кез келген баға. Қосымшалар әдеттегідей төленеді.",
+      "customersSee": "Клиенттер не көреді",
+      "autoFreeList": "{items} тегін",
+      "needItems": "Кемінде бір санатты немесе тауарды белгілеңіз.",
+      "noMenu": "Алдымен мәзірге тағам қосыңыз."
     },
     "accounting": {
       "title": "Бухгалтерия",

@@ -196,7 +196,10 @@
     "added": "✓ {reward} hinzugefügt",
     "undo": "Rückgängig",
     "free": "Gratis",
-    "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}"
+    "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}",
+    "addToUse": "🎁 {reward}: einen Artikel hinzufügen, um ihn einzulösen",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "{amount} Rabatt: {item}"
   },
   "emailNoteLoyalty": "für Ihre Bestätigung und Ihre Treuekarte"
 }

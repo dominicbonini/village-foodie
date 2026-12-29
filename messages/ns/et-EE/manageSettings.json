@@ -340,7 +340,16 @@
     "previewOther": "Veel {left} · Preemia: {reward}",
     "stampAlt": "Tempel",
     "stampEmptyAlt": "Puuduv tempel",
-    "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti."
+    "saveFailed": "Püsikliendikaarti ei õnnestunud salvestada. Palun proovi uuesti.",
+    "whichItems": "Millised tooted lähevad arvesse?",
+    "chooseItems": "Vali tooted ›",
+    "partCount": "{n}/{total}",
+    "capLabel": "Väärtus kuni (valikuline)",
+    "capHelp": "Tühi = mis tahes hind. Lisandite eest tuleb maksta nagu tavaliselt.",
+    "customersSee": "Mida kliendid näevad",
+    "autoFreeList": "Tasuta {items}",
+    "needItems": "Vali vähemalt üks kategooria või toode.",
+    "noMenu": "Lisa esmalt menüüsse toite."
   },
   "accounting": {
     "title": "Raamatupidamine",

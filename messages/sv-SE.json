@@ -197,7 +197,10 @@
       "added": "✓ {reward} har lagts till",
       "undo": "Ångra",
       "free": "Gratis",
-      "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar"
+      "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar",
+      "addToUse": "🎁 {reward}: lägg till en för att använda den",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "{amount} i rabatt: {item}"
     },
     "emailNoteLoyalty": "för din bekräftelse och ditt lojalitetskort"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Öppna kundens lojalitetskort",
       "summaryFound": "✓ Lojalitet {n} av {target}",
       "summaryNew": "✓ Nytt lojalitetskort",
-      "summaryAdded": "🎁 {reward} har lagts till"
+      "summaryAdded": "🎁 {reward} har lagts till",
+      "lineAddToUse": "🎁 {reward}: lägg till en för att använda den",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ {amount} i rabatt: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} till · Belöning: {reward}",
       "stampAlt": "Stämpel",
       "stampEmptyAlt": "Stämpel kvar att få",
-      "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen."
+      "saveFailed": "Det gick inte att spara lojalitetskortet. Försök igen.",
+      "whichItems": "Vilka artiklar gäller?",
+      "chooseItems": "Välj artiklar ›",
+      "partCount": "{n} av {total}",
+      "capLabel": "Värde upp till (valfritt)",
+      "capHelp": "Tomt = vilket pris som helst. Tillbehör debiteras som vanligt.",
+      "customersSee": "Det kunderna ser",
+      "autoFreeList": "Gratis {items}",
+      "needItems": "Välj minst en kategori eller artikel.",
+      "noMenu": "Lägg först till rätter i din meny."
     },
     "accounting": {
       "title": "Bokföring",

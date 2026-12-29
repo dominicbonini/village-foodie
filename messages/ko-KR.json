@@ -197,7 +197,10 @@
       "added": "✓ {reward} 추가됨",
       "undo": "실행 취소",
       "free": "무료",
-      "nextReward": "다음 리워드까지 {n, plural, other {스탬프 #개}} 남았어요"
+      "nextReward": "다음 리워드까지 {n, plural, other {스탬프 #개}} 남았어요",
+      "addToUse": "🎁 {reward}: 해당 메뉴를 하나 담으면 사용할 수 있어요",
+      "usedFree": "무료: {item}",
+      "usedCapped": "{amount} 할인: {item}"
     },
     "emailNoteLoyalty": "주문 확인 메일과 단골 카드에 사용돼요"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "이 손님의 단골 카드 열기",
       "summaryFound": "✓ 단골 혜택 {target}개 중 {n}개",
       "summaryNew": "✓ 새 단골 카드",
-      "summaryAdded": "🎁 {reward} 추가됨"
+      "summaryAdded": "🎁 {reward} 추가됨",
+      "lineAddToUse": "🎁 {reward}: 해당 메뉴를 하나 담으면 사용할 수 있어요",
+      "lineFree": "✓ 무료: {item}",
+      "lineCapOff": "✓ {amount} 할인: {item}",
+      "free": "무료"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left}개 더 · 리워드: {reward}",
       "stampAlt": "스탬프",
       "stampEmptyAlt": "남은 스탬프",
-      "saveFailed": "단골 카드를 저장하지 못했습니다. 다시 시도해 주세요."
+      "saveFailed": "단골 카드를 저장하지 못했습니다. 다시 시도해 주세요.",
+      "whichItems": "어떤 메뉴가 해당되나요?",
+      "chooseItems": "메뉴 선택 ›",
+      "partCount": "{total}개 중 {n}개",
+      "capLabel": "최대 금액 (선택)",
+      "capHelp": "비워 두면 가격 제한 없음. 추가 옵션과 토핑은 평소대로 결제됩니다.",
+      "customersSee": "손님에게 보이는 화면",
+      "autoFreeList": "{items} 무료",
+      "needItems": "카테고리나 메뉴를 하나 이상 선택하세요.",
+      "noMenu": "먼저 메뉴에 음식을 추가하세요."
     },
     "accounting": {
       "title": "회계",

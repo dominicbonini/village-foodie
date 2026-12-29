@@ -113,6 +113,7 @@
     "lineAdded": "✓ Agregado: {reward}",
     "addStamp": "+ Agregar sello",
     "confirmAdd": "¿Agregar un sello a esta tarjeta?",
-    "hAdded": "Sello agregado · por {name}"
+    "hAdded": "Sello agregado · por {name}",
+    "lineAddToUse": "🎁 {reward}: agregá uno para usarlo"
   }
 }

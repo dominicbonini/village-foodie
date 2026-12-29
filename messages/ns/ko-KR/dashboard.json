@@ -470,6 +470,10 @@
     "openCustomer": "이 손님의 단골 카드 열기",
     "summaryFound": "✓ 단골 혜택 {target}개 중 {n}개",
     "summaryNew": "✓ 새 단골 카드",
-    "summaryAdded": "🎁 {reward} 추가됨"
+    "summaryAdded": "🎁 {reward} 추가됨",
+    "lineAddToUse": "🎁 {reward}: 해당 메뉴를 하나 담으면 사용할 수 있어요",
+    "lineFree": "✓ 무료: {item}",
+    "lineCapOff": "✓ {amount} 할인: {item}",
+    "free": "무료"
   }
 }

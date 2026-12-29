@@ -19,8 +19,10 @@ export interface LoyaltyPage {
   /** The truck's plan includes it (Pro and Unlimited). False: the section shows locked. */
   planAllows: boolean
   settings: LoyaltySettings
-  /** The truck's dishes for the reward picker (active ones; hidden ones flagged). */
-  items: { id: string; name: string; price: number; visible: boolean }[]
+  /** The truck's dishes for the reward picker (active ones; hidden ones flagged), in Manage › Menu's order. loyalty-rewards-1: + category. */
+  items: { id: string; name: string; price: number; visible: boolean; categoryId: string | null }[]
+  /** loyalty-rewards-1: the menu's categories for "Which items count?" (active ones, in Manage › Menu's order). */
+  categories: { id: string; name: string }[]
   look: CardLook
   /** The logo's mark (for the "Your logo" chip), or null when there is no logo or it doesn't work small. */
   logoMark: string | null
@@ -29,25 +31,29 @@ export interface LoyaltyPage {
 }
 
 const defaults = (truckId: string): LoyaltySettings => ({ truckId, enabled: false, enabledAt: null, stampsRequired: STAMPS_DEFAULT, rewardType: null,
-  rewardMenuItemId: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null, rewardExpiry: DEFAULT_EXPIRY, stampStyle: null })
+  rewardMenuItemId: null, rewardCategoryIds: [], rewardItemIds: [], rewardCapMinor: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null, rewardExpiry: DEFAULT_EXPIRY, stampStyle: null })
 
 export async function loyaltyPage(db: SupabaseClient, truck: Truck, planAllows: boolean, req: { headers: { get(n: string): string | null } } | null): Promise<LoyaltyPage | { available: false }> {
   if (!(await loyaltySwitchOn(db, req))) return { available: false }
   const store = supabaseLoyaltyStore(db)
   const settings = (await readSettings(store, truck.id)) ?? defaults(truck.id)
-  const { data: rows } = await db.from('menu_items_db').select('id, name, price, is_available').eq('truck_id', truck.id).eq('is_active', true).order('name')
-  const items = ((rows ?? []) as { id: string; name: string; price: number | string | null; is_available: boolean | null }[])
-    .map(r => ({ id: r.id, name: r.name, price: Number(r.price ?? 0), visible: r.is_available !== false }))
+  const [{ data: rows }, { data: cats }] = await Promise.all([
+    db.from('menu_items_db').select('id, name, price, is_available, category_id').eq('truck_id', truck.id).eq('is_active', true).order('sort_order', { ascending: true }).order('name'),
+    db.from('menu_categories').select('id, name').eq('truck_id', truck.id).eq('is_active', true).order('sort_order', { ascending: true }).order('name'),
+  ])
+  const items = ((rows ?? []) as { id: string; name: string; price: number | string | null; is_available: boolean | null; category_id: string | null }[])
+    .map(r => ({ id: r.id, name: r.name, price: Number(r.price ?? 0), visible: r.is_available !== false, categoryId: r.category_id ?? null }))
+  const categories = ((cats ?? []) as { id: string; name: string }[]).map(c => ({ id: String(c.id), name: String(c.name ?? '') }))
   const look = await cardLook(db, truck, settings)
   const logoUrl = truck.logo_storage_path ? await resolveTruckLogo(db, truck.id, truck.logo_storage_path) : null
   const mark = logoUrl ? await markForLogo(logoUrl) : null
-  return { available: true, planAllows, settings, items, look, logoMark: mark?.ok && truck.logo_storage_path ? markUrl(truck.id, truck.logo_storage_path) : null,
+  return { available: true, planAllows, settings, items, categories, look, logoMark: mark?.ok && truck.logo_storage_path ? markUrl(truck.id, truck.logo_storage_path) : null,
     cuisineIcon: iconForCuisine(truck.cuisine_type) }
 }
 
 const pick = (b: Record<string, unknown>): SettingsInput => {
   const out: SettingsInput = {}
-  const keys = ['enabled', 'stampsRequired', 'rewardType', 'rewardMenuItemId', 'rewardAmountMinor', 'rewardLabel', 'rewardExpiry', 'stampStyle'] as const
+  const keys = ['enabled', 'stampsRequired', 'rewardType', 'rewardMenuItemId', 'rewardCategoryIds', 'rewardItemIds', 'rewardCapMinor', 'rewardAmountMinor', 'rewardLabel', 'rewardExpiry', 'stampStyle'] as const
   for (const k of keys) if (b[k] !== undefined) (out as Record<string, unknown>)[k] = b[k]
   if (typeof out.rewardLabel === 'string') out.rewardLabel = out.rewardLabel.trim() || null
   return out

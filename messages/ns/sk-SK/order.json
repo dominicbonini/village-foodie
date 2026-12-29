@@ -196,7 +196,10 @@
     "added": "✓ Pridané: {reward}",
     "undo": "Späť",
     "free": "Zadarmo",
-    "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}"
+    "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}",
+    "addToUse": "🎁 {reward}: pridajte jednu položku a uplatnite ju",
+    "usedFree": "Zadarmo: {item}",
+    "usedCapped": "Zľava {amount}: {item}"
   },
   "emailNoteLoyalty": "na potvrdenie a vernostnú kartu"
 }

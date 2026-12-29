@@ -196,7 +196,10 @@
     "added": "✓ {reward} přidáno",
     "undo": "Zpět",
     "free": "Zdarma",
-    "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}"
+    "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}",
+    "addToUse": "🎁 {reward}: přidejte jednu položku a uplatněte ji",
+    "usedFree": "Zdarma: {item}",
+    "usedCapped": "Sleva {amount}: {item}"
   },
   "emailNoteLoyalty": "pro potvrzení a věrnostní kartu"
 }

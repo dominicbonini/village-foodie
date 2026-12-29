@@ -470,6 +470,10 @@
     "openCustomer": "Відкрити картку лояльності клієнта",
     "summaryFound": "✓ Лояльність {n} з {target}",
     "summaryNew": "✓ Нова картка лояльності",
-    "summaryAdded": "🎁 Додано: {reward}"
+    "summaryAdded": "🎁 Додано: {reward}",
+    "lineAddToUse": "🎁 {reward}: додайте одну позицію, щоб скористатися",
+    "lineFree": "✓ Безкоштовно: {item}",
+    "lineCapOff": "✓ Знижка {amount}: {item}",
+    "free": "Безкоштовно"
   }
 }

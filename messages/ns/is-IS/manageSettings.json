@@ -340,7 +340,16 @@
     "previewOther": "{left} í viðbót · Verðlaun: {reward}",
     "stampAlt": "Stimpill",
     "stampEmptyAlt": "Stimpill eftir",
-    "saveFailed": "Ekki tókst að vista vildarkortið. Reyndu aftur."
+    "saveFailed": "Ekki tókst að vista vildarkortið. Reyndu aftur.",
+    "whichItems": "Hvaða vörur gilda?",
+    "chooseItems": "Velja vörur ›",
+    "partCount": "{n} af {total}",
+    "capLabel": "Að verðmæti allt að (valfrjálst)",
+    "capHelp": "Autt = hvaða verð sem er. Aukahlutir eru rukkaðir eins og venjulega.",
+    "customersSee": "Það sem viðskiptavinir sjá",
+    "autoFreeList": "Ókeypis {items}",
+    "needItems": "Veldu að minnsta kosti einn flokk eða vöru.",
+    "noMenu": "Bættu fyrst réttum á matseðilinn."
   },
   "accounting": {
     "title": "Bókhald",

@@ -196,7 +196,10 @@
     "added": "✓ {reward} har lagts till",
     "undo": "Ångra",
     "free": "Gratis",
-    "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar"
+    "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar",
+    "addToUse": "🎁 {reward}: lägg till en för att använda den",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "{amount} i rabatt: {item}"
   },
   "emailNoteLoyalty": "för din bekräftelse och ditt lojalitetskort"
 }

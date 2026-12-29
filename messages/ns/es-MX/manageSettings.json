@@ -34,7 +34,8 @@
     "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Inténtalo de nuevo.",
     "icon": {
       "cake": "Pastel"
-    }
+    },
+    "noMenu": "Primero agrega platillos a tu menú."
   },
   "accounting": {
     "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu contador puede cambiarlo",

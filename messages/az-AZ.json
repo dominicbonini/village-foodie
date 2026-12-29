@@ -197,7 +197,10 @@
       "added": "✓ {reward} əlavə edildi",
       "undo": "Geri al",
       "free": "Pulsuz",
-      "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}"
+      "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}",
+      "addToUse": "🎁 {reward}: istifadə etmək üçün birini əlavə edin",
+      "usedFree": "Pulsuz: {item}",
+      "usedCapped": "{amount} endirim: {item}"
     },
     "emailNoteLoyalty": "təsdiq və loyallıq kartınız üçün"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Bu müştərinin loyallıq kartını aç",
       "summaryFound": "✓ Loyallıq {n} / {target}",
       "summaryNew": "✓ Yeni loyallıq kartı",
-      "summaryAdded": "🎁 {reward} əlavə edildi"
+      "summaryAdded": "🎁 {reward} əlavə edildi",
+      "lineAddToUse": "🎁 {reward}: istifadə etmək üçün birini əlavə edin",
+      "lineFree": "✓ Pulsuz: {item}",
+      "lineCapOff": "✓ {amount} endirim: {item}",
+      "free": "Pulsuz"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Daha {left} · Mükafat: {reward}",
       "stampAlt": "Möhür",
       "stampEmptyAlt": "Qalan möhür",
-      "saveFailed": "Loyallıq kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin."
+      "saveFailed": "Loyallıq kartını yadda saxlamaq alınmadı. Zəhmət olmasa, yenidən cəhd edin.",
+      "whichItems": "Hansı məhsullar sayılır?",
+      "chooseItems": "Məhsulları seçin ›",
+      "partCount": "{n} / {total}",
+      "capLabel": "Maksimum dəyər (istəyə bağlı)",
+      "capHelp": "Boş = istənilən qiymət. Əlavələr adi qaydada ödənilir.",
+      "customersSee": "Müştərilərin gördüyü",
+      "autoFreeList": "Pulsuz {items}",
+      "needItems": "Ən azı bir kateqoriya və ya məhsul seçin.",
+      "noMenu": "Əvvəlcə menyunuza yemək əlavə edin."
     },
     "accounting": {
       "title": "Mühasibat",

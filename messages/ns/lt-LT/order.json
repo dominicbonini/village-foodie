@@ -196,7 +196,10 @@
     "added": "✓ Pridėta: {reward}",
     "undo": "Anuliuoti",
     "free": "Nemokamai",
-    "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}"
+    "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}",
+    "addToUse": "🎁 {reward}: pridėkite vieną, kad panaudotumėte",
+    "usedFree": "Nemokamai: {item}",
+    "usedCapped": "{amount} nuolaida: {item}"
   },
   "emailNoteLoyalty": "patvirtinimui ir lojalumo kortelei"
 }

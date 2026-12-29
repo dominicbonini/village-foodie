@@ -196,7 +196,10 @@
     "added": "✓ ההטבה נוספה: {reward}",
     "undo": "ביטול פעולה",
     "free": "חינם",
-    "nextReward": "ההטבה הבאה: עוד {n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}}"
+    "nextReward": "ההטבה הבאה: עוד {n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}}",
+    "addToUse": "🎁 {reward}: הוסיפו פריט כדי לממש",
+    "usedFree": "חינם: {item}",
+    "usedCapped": "הנחה של {amount}: {item}"
   },
   "emailNoteLoyalty": "לאישור ולכרטיס המועדון שלכם"
 }

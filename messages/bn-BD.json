@@ -197,7 +197,10 @@
       "added": "✓ {reward} যোগ হয়েছে",
       "undo": "আনডু",
       "free": "ফ্রি",
-      "nextReward": "পরের রিওয়ার্ড: আর {n, plural, one {# স্ট্যাম্প} other {# স্ট্যাম্প}} বাকি"
+      "nextReward": "পরের রিওয়ার্ড: আর {n, plural, one {# স্ট্যাম্প} other {# স্ট্যাম্প}} বাকি",
+      "addToUse": "🎁 {reward}: ব্যবহার করতে একটি যোগ করুন",
+      "usedFree": "ফ্রি: {item}",
+      "usedCapped": "{amount} ছাড়: {item}"
     },
     "emailNoteLoyalty": "আপনার কনফার্মেশন ও লয়্যালটি কার্ডের জন্য"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "এই গ্রাহকের লয়্যালটি কার্ড খুলুন",
       "summaryFound": "✓ লয়্যালটি {target}-এর মধ্যে {n}",
       "summaryNew": "✓ নতুন লয়্যালটি কার্ড",
-      "summaryAdded": "🎁 {reward} যোগ হয়েছে"
+      "summaryAdded": "🎁 {reward} যোগ হয়েছে",
+      "lineAddToUse": "🎁 {reward}: ব্যবহার করতে একটি যোগ করুন",
+      "lineFree": "✓ ফ্রি: {item}",
+      "lineCapOff": "✓ {amount} ছাড়: {item}",
+      "free": "ফ্রি"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "আর {left}টি বাকি · রিওয়ার্ড: {reward}",
       "stampAlt": "স্ট্যাম্প",
       "stampEmptyAlt": "বাকি স্ট্যাম্প",
-      "saveFailed": "লয়্যালটি কার্ড সেভ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+      "saveFailed": "লয়্যালটি কার্ড সেভ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      "whichItems": "কোন আইটেমগুলো গণ্য হবে?",
+      "chooseItems": "আইটেম বেছে নিন ›",
+      "partCount": "{total}-এর মধ্যে {n}",
+      "capLabel": "সর্বোচ্চ মূল্য (ঐচ্ছিক)",
+      "capHelp": "খালি = যেকোনো দাম। এক্সট্রা ও টপিংয়ের দাম যথারীতি লাগবে।",
+      "customersSee": "গ্রাহকেরা যা দেখবেন",
+      "autoFreeList": "ফ্রি {items}",
+      "needItems": "অন্তত একটি ক্যাটাগরি বা আইটেম বেছে নিন।",
+      "noMenu": "আগে আপনার মেনুতে খাবার যোগ করুন।"
     },
     "accounting": {
       "title": "অ্যাকাউন্টিং",

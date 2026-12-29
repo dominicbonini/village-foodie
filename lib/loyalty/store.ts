@@ -16,28 +16,36 @@ import { getPlanCatalog } from '@/lib/plans-server'
 import { truckTimeZone } from '@/lib/truck-time'
 import { getCountrySettings } from '@/lib/country-settings'
 import { toMinor } from '@/lib/order-repricing'
+import { coveredDishes, highestPriceMinor, type ScopeDish } from './free-item'
 
 type Row = Record<string, unknown>
 const s = (v: unknown) => (typeof v === 'string' ? v : null)
 const n = (v: unknown) => (typeof v === 'number' ? v : v === null || v === undefined || v === '' ? null : Number(v))
 const PAGE = 1000, CHUNK = 200
 const ORDER_COLS = 'order_key, truck_id, status, collected_at, customer_email, customer_phone, total, payment_status, event_id, order_type, delivery_due_at'   // loyalty-3: + customer_phone
-const REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label'
+const REWARD_COLS = 'id, card_id, earned_at, expires_at, redeemed_at, voided_at, claimed_at, claim_ref, reward_type, reward_menu_item_id, reward_item_name, reward_amount_minor, reward_value_minor, reward_label, reward_category_ids, reward_item_ids, reward_cap_minor'
+// loyalty-rewards-1: the categories, items and cap of a free item (settings and earned rewards); an old single dish is a list of one.
+const idList = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && !!x).map(String) : [])
 
 export const settingsOf = (r: Row): LoyaltySettings => ({
   truckId: String(r.truck_id), enabled: r.enabled === true, enabledAt: s(r.enabled_at), stampsRequired: Number(r.stamps_required ?? 8),
   rewardType: r.reward_type === 'free_item' || r.reward_type === 'amount_off' ? r.reward_type : null, rewardMenuItemId: s(r.reward_menu_item_id),
+  rewardCategoryIds: idList(r.reward_category_ids),
+  rewardItemIds: idList(r.reward_item_ids).length || idList(r.reward_category_ids).length || !s(r.reward_menu_item_id) ? idList(r.reward_item_ids) : [String(r.reward_menu_item_id)],
+  rewardCapMinor: n(r.reward_cap_minor),
   rewardAmountMinor: n(r.reward_amount_minor), rewardLabel: s(r.reward_label), rewardExpiresDays: n(r.reward_expires_days),
   rewardExpiry: expiryOf(r.reward_expiry), stampStyle: isStampStyle(r.stamp_style) ? r.stamp_style : null,
 })
 export const termsOfRow = (r: Row): RewardTerms | null => (r.reward_type === 'free_item' || r.reward_type === 'amount_off')
-  ? { type: r.reward_type as RewardType, menuItemId: s(r.reward_menu_item_id), itemName: s(r.reward_item_name), amountMinor: n(r.reward_amount_minor), valueMinor: n(r.reward_value_minor), label: s(r.reward_label) ?? '' }
+  ? { type: r.reward_type as RewardType, menuItemId: s(r.reward_menu_item_id), itemName: s(r.reward_item_name), amountMinor: n(r.reward_amount_minor), valueMinor: n(r.reward_value_minor), label: s(r.reward_label) ?? '',
+      categoryIds: idList(r.reward_category_ids), itemIds: idList(r.reward_item_ids), capMinor: n(r.reward_cap_minor) }
   : null
 export const rewardOf = (r: Row): Reward => ({ id: String(r.id), cardId: String(r.card_id), earnedAt: String(r.earned_at), expiresAt: s(r.expires_at),
   redeemedAt: s(r.redeemed_at), voidedAt: s(r.voided_at), claimedAt: s(r.claimed_at), claimRef: s(r.claim_ref), terms: termsOfRow(r) })
 const rowOf = (v: LoyaltySettings, updatedBy: string | null): Row => ({
   truck_id: v.truckId, enabled: v.enabled, enabled_at: v.enabledAt, stamps_required: v.stampsRequired, reward_type: v.rewardType,
-  reward_menu_item_id: v.rewardMenuItemId, reward_amount_minor: v.rewardAmountMinor, reward_label: v.rewardLabel, reward_expires_days: v.rewardExpiresDays,
+  reward_menu_item_id: v.rewardMenuItemId, reward_amount_minor: v.rewardAmountMinor,
+  reward_category_ids: v.rewardCategoryIds ?? [], reward_item_ids: v.rewardItemIds ?? [], reward_cap_minor: v.rewardCapMinor ?? null, reward_label: v.rewardLabel, reward_expires_days: v.rewardExpiresDays,
   reward_expiry: v.rewardExpiry, stamp_style: v.stampStyle,
   updated_at: new Date().toISOString(), updated_by: updatedBy,
 })
@@ -92,23 +100,38 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
     const { data: trucks, error: tErr } = await db.from('trucks').select('*').in('id', ids)
     fail('trucks', tErr)
     const byId = new Map(((trucks ?? []) as Row[]).map(t => [String(t.id), t]))
-    const itemIds = rows.map(r => s(r.reward_menu_item_id)).filter((x): x is string => !!x)
-    const items = new Map<string, Row>()
-    if (itemIds.length) {
-      const { data: its, error: iErr } = await db.from('menu_items_db').select('id, name, price').in('id', itemIds)
+    // loyalty-rewards-1: each free-item truck's menu (active dishes), for the covered dishes' highest price — copied onto the reward
+    const freeTrucks = rows.filter(r => r.reward_type === 'free_item').map(r => String(r.truck_id))
+    const menus = new Map<string, ScopeDish[]>()
+    if (freeTrucks.length) {
+      const { data: its, error: iErr } = await db.from('menu_items_db').select('id, truck_id, name, price, category_id, is_available').in('truck_id', freeTrucks).eq('is_active', true)
       fail('menu items', iErr)
-      for (const it of (its ?? []) as Row[]) items.set(String(it.id), it)
+      for (const it of (its ?? []) as Row[]) {
+        const tr = byId.get(String(it.truck_id))
+        const list = menus.get(String(it.truck_id)) ?? []
+        list.push({ id: String(it.id), name: String(it.name ?? ''), categoryId: s(it.category_id), priceMinor: toMinor(Number(it.price) || 0, s(tr?.currency) ?? 'GBP'), visible: it.is_available !== false })
+        menus.set(String(it.truck_id), list)
+      }
     }
     const catalog = await getPlanCatalog()
     const out: LoyaltyTruck[] = []
     for (const r of rows) {
       const t = byId.get(String(r.truck_id))
       const settings = settingsOf(r)
-      const item = settings.rewardMenuItemId ? items.get(settings.rewardMenuItemId) : undefined
-      const terms: RewardTerms | null = !settings.rewardType || !settings.rewardLabel ? null
-        : settings.rewardType === 'free_item'
-          ? (item ? { type: 'free_item', menuItemId: settings.rewardMenuItemId, itemName: s(item.name), amountMinor: null, valueMinor: toMinor(Number(item.price) || 0, s(t?.currency) ?? 'GBP'), label: settings.rewardLabel } : null)
-          : { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }
+      let terms: RewardTerms | null = null
+      if (settings.rewardType && settings.rewardLabel) {
+        if (settings.rewardType === 'free_item') {
+          const scope = { categoryIds: settings.rewardCategoryIds, itemIds: settings.rewardItemIds, capMinor: settings.rewardCapMinor }
+          const menu = menus.get(settings.truckId) ?? []
+          const shown = coveredDishes(menu, scope)
+          const covered = shown.length ? shown : coveredDishes(menu, scope, true)   // the price of what's on the menu; hidden dishes only if nothing is
+          // nothing on the menu it covers (a category emptied): no reward to copy yet — the same as loyalty-2's deleted dish
+          terms = covered.length ? { type: 'free_item', menuItemId: null, itemName: covered.length === 1 ? covered[0].name : null, amountMinor: null,
+            valueMinor: highestPriceMinor(covered), label: settings.rewardLabel, categoryIds: scope.categoryIds, itemIds: scope.itemIds, capMinor: scope.capMinor } : null
+        } else {
+          terms = { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }
+        }
+      }
       out.push({ settings, active: !!t && t.active !== false, planAllows: !!t && truckCan(t as never, catalog, 'loyalty'), country: s(t?.country) ?? 'GB',
         timeZone: await truckTimeZone({ timezone: s(t?.timezone), country: s(t?.country) ?? 'GB' }), terms })
     }
@@ -193,11 +216,14 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       return keys.map(k => ({ orderKey: k, order: facts.get(k) ?? null }))
     },
     async applyStamp(a): Promise<ApplyResult> {
-      // loyalty-3: the card by the email key, else the phone key, else a new one (migration 20261191)
-      const r = await rpcRow('loyalty_apply_stamp_3', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
+      // loyalty-3: the card by the email key, else the phone key, else a new one (migration 20261191); loyalty-rewards-1: _4 also copies
+      // the free item's categories, items and cap onto the reward (migration 20261195)
+      const r = await rpcRow('loyalty_apply_stamp_4', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
         p_stamped_at: a.stampedAt, p_stamps_required: a.stampsRequired, p_expiry: a.settings.rewardExpiry,
         p_reward_type: a.terms.type, p_reward_item: a.terms.menuItemId, p_reward_item_name: a.terms.itemName, p_reward_amount: a.terms.amountMinor,
-        p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label, p_notify_due: a.notifyDueAt, p_now: a.nowIso })
+        p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label,
+        p_reward_categories: a.terms.categoryIds ?? null, p_reward_items: a.terms.itemIds ?? null, p_reward_cap: a.terms.capMinor ?? null,
+        p_notify_due: a.notifyDueAt, p_now: a.nowIso })
       return { result: r.out_result as ApplyResult['result'], cardId: s(r.out_card_id), stamps: n(r.out_stamps), rewardId: s(r.out_reward_id), split: r.out_split === true }
     },
     async restoreReward(a) {
@@ -266,7 +292,11 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
     async menuItemBelongs(truckId, itemId) {
       const { data, error } = await db.from('menu_items_db').select('id').eq('id', itemId).eq('truck_id', truckId).maybeSingle()
       fail('menu item', error)
-      return !!data
+      if (data) return true
+      // loyalty-rewards-1: a ticked category is this truck's too
+      const { data: c, error: cErr } = await db.from('menu_categories').select('id').eq('id', itemId).eq('truck_id', truckId).maybeSingle()
+      fail('menu category', cErr)
+      return !!c
     },
     /** loyalty-3: the card for these keys — the email's card first, else the phone's (loyalty_card_keys). */
     async card(truckId, keys) {

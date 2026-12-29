@@ -340,7 +340,16 @@
     "previewOther": "{left} lagi · Hadiah: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Stempel kosong",
-    "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi."
+    "saveFailed": "Kartu loyalitas tidak bisa disimpan. Silakan coba lagi.",
+    "whichItems": "Item apa saja yang berlaku?",
+    "chooseItems": "Pilih item ›",
+    "partCount": "{n} dari {total}",
+    "capLabel": "Nilai hingga (opsional)",
+    "capHelp": "Kosong = harga berapa pun. Tambahan dan topping tetap dibayar seperti biasa.",
+    "customersSee": "Yang dilihat pelanggan",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Centang minimal satu kategori atau item.",
+    "noMenu": "Tambahkan menu terlebih dahulu."
   },
   "accounting": {
     "title": "Akuntansi",

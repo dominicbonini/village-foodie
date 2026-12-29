@@ -470,6 +470,10 @@
     "openCustomer": "Spaarkaart van deze klant openen",
     "summaryFound": "✓ Spaarkaart {n} van {target}",
     "summaryNew": "✓ Nieuwe spaarkaart",
-    "summaryAdded": "🎁 {reward} toegevoegd"
+    "summaryAdded": "🎁 {reward} toegevoegd",
+    "lineAddToUse": "🎁 {reward}: voeg er een toe om hem te gebruiken",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ {amount} korting: {item}",
+    "free": "Gratis"
   }
 }

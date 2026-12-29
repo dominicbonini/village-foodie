@@ -470,6 +470,10 @@
     "openCustomer": "Otvori karticu vjernosti ovog kupca",
     "summaryFound": "✓ Kartica vjernosti {n} od {target}",
     "summaryNew": "✓ Nova kartica vjernosti",
-    "summaryAdded": "🎁 {reward} dodano"
+    "summaryAdded": "🎁 {reward} dodano",
+    "lineAddToUse": "🎁 {reward}: dodajte jedan da je iskoristite",
+    "lineFree": "✓ Besplatno: {item}",
+    "lineCapOff": "✓ {amount} popusta: {item}",
+    "free": "Besplatno"
   }
 }

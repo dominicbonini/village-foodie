@@ -470,6 +470,10 @@
     "openCustomer": "Open this customer’s loyalty card",
     "summaryFound": "✓ Loyalty {n} of {target}",
     "summaryNew": "✓ New loyalty card",
-    "summaryAdded": "🎁 {reward} added"
+    "summaryAdded": "🎁 {reward} added",
+    "lineAddToUse": "🎁 {reward}: add one to use it",
+    "lineFree": "✓ Free: {item}",
+    "lineCapOff": "✓ {amount} off: {item}",
+    "free": "Free"
   }
 }

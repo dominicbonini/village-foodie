@@ -197,7 +197,10 @@
       "added": "✓ Pridėta: {reward}",
       "undo": "Anuliuoti",
       "free": "Nemokamai",
-      "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}"
+      "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}",
+      "addToUse": "🎁 {reward}: pridėkite vieną, kad panaudotumėte",
+      "usedFree": "Nemokamai: {item}",
+      "usedCapped": "{amount} nuolaida: {item}"
     },
     "emailNoteLoyalty": "patvirtinimui ir lojalumo kortelei"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Atidaryti šio kliento lojalumo kortelę",
       "summaryFound": "✓ Lojalumas {n} iš {target}",
       "summaryNew": "✓ Nauja lojalumo kortelė",
-      "summaryAdded": "🎁 Pridėta: {reward}"
+      "summaryAdded": "🎁 Pridėta: {reward}",
+      "lineAddToUse": "🎁 {reward}: pridėkite vieną, kad panaudotumėte",
+      "lineFree": "✓ Nemokamai: {item}",
+      "lineCapOff": "✓ {amount} nuolaida: {item}",
+      "free": "Nemokamai"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Dar {left} · Dovana: {reward}",
       "stampAlt": "Antspaudas",
       "stampEmptyAlt": "Dar negautas antspaudas",
-      "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą."
+      "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą.",
+      "whichItems": "Kurie patiekalai tinka?",
+      "chooseItems": "Pasirinkti patiekalus ›",
+      "partCount": "{n} iš {total}",
+      "capLabel": "Vertė iki (neprivaloma)",
+      "capHelp": "Tuščia = bet kokia kaina. Priedai apmokami kaip įprasta.",
+      "customersSee": "Ką mato klientai",
+      "autoFreeList": "{items} nemokamai",
+      "needItems": "Pažymėkite bent vieną kategoriją ar patiekalą.",
+      "noMenu": "Pirmiausia į meniu įtraukite patiekalų."
     },
     "accounting": {
       "title": "Apskaita",

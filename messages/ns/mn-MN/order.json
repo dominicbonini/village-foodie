@@ -196,7 +196,10 @@
     "added": "✓ {reward} нэмэгдлээ",
     "undo": "Буцаах",
     "free": "Үнэгүй",
-    "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}"
+    "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}",
+    "addToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
+    "usedFree": "Үнэгүй: {item}",
+    "usedCapped": "{amount} хөнгөлөлт: {item}"
   },
   "emailNoteLoyalty": "баталгаажуулалт болон лоялти картад зориулж"
 }

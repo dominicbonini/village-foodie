@@ -197,7 +197,10 @@
       "added": "✓ {reward} ታክሏል",
       "undo": "ይቀልብሱ",
       "free": "ነፃ",
-      "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል"
+      "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል",
+      "addToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
+      "usedFree": "ነፃ: {item}",
+      "usedCapped": "{amount} ቅናሽ: {item}"
     },
     "emailNoteLoyalty": "ለማረጋገጫዎ እና ለታማኝነት ካርድዎ"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "የዚህን ደንበኛ የታማኝነት ካርድ ይክፈቱ",
       "summaryFound": "✓ ታማኝነት ከ{target} {n}",
       "summaryNew": "✓ አዲስ የታማኝነት ካርድ",
-      "summaryAdded": "🎁 {reward} ታክሏል"
+      "summaryAdded": "🎁 {reward} ታክሏል",
+      "lineAddToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
+      "lineFree": "✓ ነፃ: {item}",
+      "lineCapOff": "✓ {amount} ቅናሽ: {item}",
+      "free": "ነፃ"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} ቀርቷል · ሽልማት፦ {reward}",
       "stampAlt": "ማህተም",
       "stampEmptyAlt": "የሚቀር ማህተም",
-      "saveFailed": "የታማኝነት ካርዱን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+      "saveFailed": "የታማኝነት ካርዱን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+      "whichItems": "የትኞቹ ምግቦች ይቆጠራሉ?",
+      "chooseItems": "ምግቦችን ይምረጡ ›",
+      "partCount": "ከ{total} {n}",
+      "capLabel": "እስከ ዋጋ (አማራጭ)",
+      "capHelp": "ባዶ = ማንኛውም ዋጋ። ተጨማሪዎች እንደተለመደው ይከፈላሉ።",
+      "customersSee": "ደንበኞች የሚያዩት",
+      "autoFreeList": "ነፃ {items}",
+      "needItems": "ቢያንስ አንድ ምድብ ወይም ምግብ ይምረጡ።",
+      "noMenu": "መጀመሪያ ምግቦችን ወደ ሜኑዎ ያክሉ።"
     },
     "accounting": {
       "title": "ሂሳብ አያያዝ",

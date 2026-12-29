@@ -340,7 +340,16 @@
     "previewOther": "Encore {left} · Récompense : {reward}",
     "stampAlt": "Tampon",
     "stampEmptyAlt": "Tampon à obtenir",
-    "saveFailed": "Impossible d’enregistrer la carte de fidélité. Veuillez réessayer."
+    "saveFailed": "Impossible d’enregistrer la carte de fidélité. Veuillez réessayer.",
+    "whichItems": "Quels articles comptent ?",
+    "chooseItems": "Choisir des articles ›",
+    "partCount": "{n} sur {total}",
+    "capLabel": "Valeur maximale (facultatif)",
+    "capHelp": "Vide = n’importe quel prix. Les suppléments sont facturés normalement.",
+    "customersSee": "Ce que voient les clients",
+    "autoFreeList": "Offert : {items}",
+    "needItems": "Cochez au moins une catégorie ou un article.",
+    "noMenu": "Ajoutez d’abord des plats à votre carte."
   },
   "accounting": {
     "title": "Comptabilité",

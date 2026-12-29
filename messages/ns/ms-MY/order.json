@@ -196,7 +196,10 @@
     "added": "✓ {reward} ditambah",
     "undo": "Buat asal",
     "free": "Percuma",
-    "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi"
+    "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi",
+    "addToUse": "🎁 {reward}: tambah satu untuk menggunakannya",
+    "usedFree": "Percuma: {item}",
+    "usedCapped": "Potongan {amount}: {item}"
   },
   "emailNoteLoyalty": "untuk pengesahan dan kad kesetiaan anda"
 }

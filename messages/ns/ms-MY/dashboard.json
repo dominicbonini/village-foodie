@@ -470,6 +470,10 @@
     "openCustomer": "Buka kad kesetiaan pelanggan ini",
     "summaryFound": "✓ Kesetiaan {n} daripada {target}",
     "summaryNew": "✓ Kad kesetiaan baharu",
-    "summaryAdded": "🎁 {reward} ditambah"
+    "summaryAdded": "🎁 {reward} ditambah",
+    "lineAddToUse": "🎁 {reward}: tambah satu untuk menggunakannya",
+    "lineFree": "✓ Percuma: {item}",
+    "lineCapOff": "✓ Potongan {amount}: {item}",
+    "free": "Percuma"
   }
 }

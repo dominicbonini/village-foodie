@@ -340,7 +340,16 @@
     "previewOther": "עוד {left} · ההטבה: {reward}",
     "stampAlt": "חותמת",
     "stampEmptyAlt": "חותמת שעוד חסרה",
-    "saveFailed": "לא הצלחנו לשמור את כרטיס המועדון. נסו שוב."
+    "saveFailed": "לא הצלחנו לשמור את כרטיס המועדון. נסו שוב.",
+    "whichItems": "אילו פריטים נכללים?",
+    "chooseItems": "בחירת פריטים ›",
+    "partCount": "{n} מתוך {total}",
+    "capLabel": "בשווי של עד (לא חובה)",
+    "capHelp": "ריק = כל מחיר. תוספות מחויבות כרגיל.",
+    "customersSee": "מה הלקוחות רואים",
+    "autoFreeList": "{items} חינם",
+    "needItems": "סמנו לפחות קטגוריה אחת או פריט אחד.",
+    "noMenu": "קודם הוסיפו מנות לתפריט."
   },
   "accounting": {
     "title": "הנהלת חשבונות",

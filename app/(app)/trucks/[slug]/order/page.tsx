@@ -42,6 +42,7 @@ import { generateCollectionTimes, firstGridTimeAtOrAfter } from '@/lib/slot-gene
 import { currencySymbol as currencySymbolOf, formatMajorOrBare, formatMinorOrBare, type MoneyFormat } from '@/lib/money-format'
 import { currencyInfo } from '@/lib/currencies'
 import { minorDigits } from '@/lib/money-format'
+import { choiceOptionNames, lineItemMinor, pickFreeItem, rewardRowState, type FreePick } from '@/lib/loyalty/free-item'   // loyalty-rewards-1
 import { feePhrase } from '@/lib/fee-phrase'
 import { legalPath } from '@/lib/legal'
 import { MoneyProvider } from '@/components/MoneyContext'
@@ -91,8 +92,11 @@ interface Bundle {
 }
 interface DiscountCode { code: string; type: 'pct' | 'fixed'; value: number; active: boolean }
 // loyalty-2: a ready stamp card reward (the lookup's whole answer) and how it is being used on this order.
-interface LoyaltyOffer { type: 'free_item' | 'amount_off'; label: string; dish: { name: string; price: number; visible: boolean } | null; amountMinor: number | null; capMinor: number | null }
-interface LoyaltyUsed { dish: string | null; converted: BasketItem | null }
+// loyalty-rewards-1: a free item covers the dishes the truck ticked (`covered`, by name); `single` = the one dish when it covers one (Use adds
+// it); a free item with nothing it covers left on the menu arrives as money off (`fallback`).
+interface LoyaltyOffer { type: 'free_item' | 'amount_off'; label: string; covered: string[]; single: string | null; capMinor: number | null; amountMinor: number | null; fallback: boolean }
+/** In use. `added` = the basket line Use put in (the one covered dish) — Undo takes that unit back out. */
+interface LoyaltyUsed { added: string | null }
 interface ModifierOption { id: string; name: string; price_adjustment: number; available?: boolean; allergens?: string[]; dietary?: string[]; stock_count?: number | null }
 interface ModifierGroup { id: string; name: string; hide_name?: boolean; options: ModifierOption[]; is_required?: boolean; min_choices?: number; max_choices?: number }
 interface TruckMenu { categories?: Array<{ id: string; name: string; prep_secs?: number | null; batch_size?: number | null; allowNotes?: boolean; modifierGroups?: ModifierGroup[]; subcategories?: Array<{ id: string; name: string; sort_order?: number }> }>; items: MenuItem[]; upsell_rules: UpsellRule[]; bundles: Bundle[] }
@@ -778,7 +782,6 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const [loyaltyOffer, setLoyaltyOffer] = useState<LoyaltyOffer | null>(null)
   const [loyaltyUsed, setLoyaltyUsed] = useState<LoyaltyUsed | null>(null)
   const [loyaltyMsg, setLoyaltyMsg] = useState<string | null>(null)
-  const [loyaltyPicking, setLoyaltyPicking] = useState(false)
   const [phone, setPhone] = useState('')
   const [slotHour, setSlotHour] = useState('')
   const [slotMinute, setSlotMinute] = useState('')
@@ -1709,6 +1712,23 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   }
 
 
+  // loyalty-rewards-1: WHICH LINE IS FREE — the shared rule (lib/loyalty/free-item.ts), the one the server re-runs on submit: covered dishes
+  // only (never a deal's), valued at this event's prices with the chosen size, the line that saves the most (the cap when it's lower).
+  // Re-picked whenever the basket changes.
+  const freePick = useMemo<FreePick | null>(() => {
+    if (!loyaltyOffer || loyaltyOffer.type !== 'free_item') return null
+    const dp = minorDigits(truck?.money?.currency ?? 'GBP')
+    const mi = (v: number) => Math.round((Number(v) || 0) * 10 ** dp)
+    return pickFreeItem(basket.map(b => ({ key: b.cartKey, name: b.menuItem.name, quantity: b.quantity,
+      itemMinor: lineItemMinor(mi(b.menuItem.price), b.modifiers.map(m => ({ name: m.name, priceMinor: mi(m.price) })), choiceOptionNames(b.menuItem.modifierGroups)) })),
+      loyaltyOffer.covered, loyaltyOffer.capMinor)
+  }, [loyaltyOffer, basket, truck?.money?.currency])
+  const freeOn = !!loyaltyUsed && !!freePick
+  const freeSaving = freeOn ? freePick!.savingMinor / 10 ** minorDigits(truck?.money?.currency ?? 'GBP') : 0
+  // In use but nothing covered left in the basket: back to "add one" (the free item follows the basket).
+  useEffect(() => {
+    if (loyaltyUsed && loyaltyOffer?.type === 'free_item' && !freePick && !submitted) { const t0 = setTimeout(() => setLoyaltyUsed(null), 0); return () => clearTimeout(t0) }
+  }, [loyaltyUsed, loyaltyOffer, freePick, submitted])
   // loyalty-2: a money-off reward prices as a fixed discount (the server does the same; a promo code never applies with it).
   const loyaltyDiscount = useMemo<DiscountCode | null>(() =>
     loyaltyUsed && loyaltyOffer?.type === 'amount_off' && loyaltyOffer.amountMinor
@@ -1763,46 +1783,54 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     const m = (menu?.items ?? []).find(i => i.name === name)
     return !m || m.available === false || m.stock_remaining === 0 ? 'soldOut' : 'ok'
   }
-  const applyLoyalty = (dishName?: string) => {
+  const applyLoyalty = () => {
     if (!loyaltyOffer || loyaltyUsed) return
     setLoyaltyMsg(null)
     if (appliedCode) { setLoyaltyMsg(tOrder('loyalty.promoClash')); return }
-    if (loyaltyOffer.type === 'amount_off') { setLoyaltyUsed({ dish: null, converted: null }); return }
-    const offered = loyaltyOffer.dish
-    if (!offered) return
-    if (!offered.visible && !dishName) { setLoyaltyPicking(true); return }
-    const name = dishName ?? offered.name
+    if (loyaltyOffer.type === 'amount_off' || freePick) { setLoyaltyUsed({ added: null }); return }
+    // loyalty-rewards-1: nothing covered in the basket and the reward covers ONE dish — Use adds it (its options asked first when it has
+    // any it must choose), as before
+    const name = loyaltyOffer.single
+    if (!name) return
     if (loyaltyDishState(name) === 'soldOut') { setLoyaltyMsg(tOrder('loyalty.soldOut', { dish: name })); return }
-    // Already in the basket as a plain unit? That one becomes the free one.
-    const plain = basket.find(b => b.menuItem.name === name && b.modifiers.length === 0 && !b.specialInstructions)
-    if (plain) setBasket(prev => prev.flatMap(b => b.cartKey !== plain.cartKey ? [b] : b.quantity > 1 ? [{ ...b, quantity: b.quantity - 1 }] : []))
-    setLoyaltyUsed({ dish: name, converted: plain ? { ...plain, quantity: 1 } : null })
-    setLoyaltyPicking(false)
+    const item = (menu?.items ?? []).find(i => i.name === name)
+    if (!item) return
+    const groups = item.modifierGroups ?? []
+    if (groups.some(g => g.is_required || Number(g.min_choices) > 0)) { openItemModal(item, groups); return }
+    addItem(item, [], '')
+    setLoyaltyUsed({ added: makeCartKey(item.name, [], '') })
   }
   function removeLoyalty() {
     setLoyaltyUsed(prev => {
-      if (prev?.converted) {
-        const back = prev.converted
-        setBasket(b => b.some(x => x.cartKey === back.cartKey) ? b.map(x => x.cartKey === back.cartKey ? { ...x, quantity: x.quantity + 1 } : x) : [...b, back])
-      }
+      if (prev?.added) { const key = prev.added; setBasket(b => b.flatMap(x => x.cartKey !== key ? [x] : x.quantity > 1 ? [{ ...x, quantity: x.quantity - 1 }] : [])) }
       return null
     })
-    setLoyaltyPicking(false)
   }
   // loyalty-3: ONE row under the email field — "🎁 {reward} is ready" with an orange "Use it"; once used, a green "✓ {reward} added"
   // with "Undo". (The hidden-dish chooser and the refusal line from loyalty-2 stay, under the row, only when they apply.)
   const loyaltyBox = () => {
-    const capMajor = loyaltyOffer?.capMinor != null ? loyaltyOffer.capMinor / Math.pow(10, minorDigits(truck?.money?.currency ?? 'GBP')) : 0
-    const choices = loyaltyPicking ? (menu?.items ?? []).filter(i => i.available !== false && i.stock_remaining !== 0 && i.price <= capMajor + 1e-9) : []
+    // loyalty-rewards-1: a free item's row follows the basket — ready (something covered is in it, or the reward covers one dish: Use adds
+    // it), "add one" (nothing covered in it), or used ("Free: {item}" — "{amount} off: {item}" when the cap is lower than the item).
+    const row = loyaltyOffer?.type === 'free_item' ? rewardRowState({ inUse: !!loyaltyUsed, pick: freePick, singleDish: loyaltyOffer.single }) : (loyaltyUsed ? 'used' : 'ready')
+    const usedText = loyaltyOffer?.type === 'free_item' && freePick
+      ? (freePick.capped ? tOrder('loyalty.usedCapped', { amount: amount(freeSaving), item: freePick.name }) : tOrder('loyalty.usedFree', { item: freePick.name }))
+      : tOrder('loyalty.added', { reward: loyaltyOffer?.label ?? '' })
     return (
       <div className="space-y-2" data-loyalty-box="">
-        {loyaltyOffer && (loyaltyUsed ? (
+        {loyaltyOffer && (row === 'used' ? (
           <div className="flex items-center justify-between gap-3 rounded-xl border border-green-200 bg-green-50 px-3 py-2" data-loyalty-added="">
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-green-800">{tOrder('loyalty.added', { reward: loyaltyOffer.label })}</p>
+              <p className="text-sm font-semibold text-green-800 truncate">{usedText}</p>
               <p className="text-xs text-green-700/80">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>
             </div>
             <button type="button" onClick={removeLoyalty} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-white border border-green-200 text-green-800" data-loyalty-remove="">{tOrder('loyalty.undo')}</button>
+          </div>
+        ) : row === 'add' ? (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2" data-loyalty-add="">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-900">{tOrder('loyalty.addToUse', { reward: loyaltyOffer.label })}</p>
+              <p className="text-xs text-slate-600">{tOrder('loyalty.boxFrom', { truck: truck?.name ?? '' })}</p>
+            </div>
           </div>
         ) : (
           <div className="flex items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2" data-loyalty-ready="">
@@ -1813,16 +1841,6 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
             <button type="button" onClick={() => applyLoyalty()} className="shrink-0 text-sm font-semibold px-3 py-1.5 rounded-lg bg-orange-600 text-white" data-loyalty-use="">{tOrder('loyalty.useIt')}</button>
           </div>
         ))}
-        {loyaltyPicking && !loyaltyUsed && (
-          <div className="space-y-1.5" data-loyalty-pick="">
-            <p className="text-xs font-semibold text-slate-700">{tOrder('loyalty.chooseDish', { price: amount(capMajor) })}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {choices.map(i => (
-                <button key={i.name} type="button" onClick={() => applyLoyalty(i.name)} className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800">{i.name}</button>
-              ))}
-            </div>
-          </div>
-        )}
         {loyaltyMsg && <p className="text-xs font-semibold text-slate-700" data-loyalty-msg="">{loyaltyMsg}</p>}
       </div>
     )
@@ -1830,17 +1848,18 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
 
   // ── Totals ──────────────────────────────────────────────────────────────────
   const { itemsTotal, dealsTotal, dealSavings, subtotal, discountAmt, total } = useMemo(() => {
+    // loyalty-rewards-1: the free unit priced less the saving (extras stay charged) — the server does the same (finishFreeLine)
     return calculateOrderTotal(
-      basket.map(b => ({
-        name: b.menuItem.name,
-        price: b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0),
-        quantity: b.quantity,
-      })),
+      basket.flatMap(b => {
+        const line = { name: b.menuItem.name, price: b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0), quantity: b.quantity }
+        if (!freeOn || freePick!.key !== b.cartKey) return [line]
+        return [...(b.quantity > 1 ? [{ ...line, quantity: b.quantity - 1 }] : []), { ...line, price: Math.max(0, line.price - freeSaving), quantity: 1 }]
+      }),
       appliedDeals.map(d => ({ bundle: d.bundle, slots: d.slots, modifierExtra: d.modifierExtra })),
       menu?.items || [],
       appliedCode ?? loyaltyDiscount
     )
-  }, [basket, appliedDeals, appliedCode, loyaltyDiscount, menu])
+  }, [basket, appliedDeals, appliedCode, loyaltyDiscount, menu, freeOn, freePick, freeSaving])
 
   /* ── 🔴 PHASE 3 SCREENS — WHAT THE CUSTOMER WILL PAY, FROM THE SERVER'S OWN ENGINE ──────────────────
    * `total` above is the FOOD (after any code). Where the truck's country adds tax at checkout, tips are
@@ -1889,7 +1908,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
   const delivFreeShort = delivOn && delivTerms ? freeDeliveryShortfall(foodMinor, delivTerms) : null
   const grandTotal = pageCharges ? pageCharges.totalMinor / 10 ** minorDp : (delivOn ? total + deliveryFeeMinor / 10 ** minorDp : total)
 
-  const hasItems = basket.length > 0 || appliedDeals.length > 0 || !!loyaltyUsed?.dish   // loyalty-2: a reward dish alone is still an order
+  const hasItems = basket.length > 0 || appliedDeals.length > 0   // loyalty-rewards-1: the free item is a basket line now
   const totalItems = basket.reduce((s, b) => s + b.quantity, 0)
   // ── A2 FIX: THE LAST CATEGORY MUST ALWAYS REACH THE TOP ─────────────────────────────────────────
   // 🔴 THE OLD RULE WAS RIGHT FOR TABS AND WRONG FOR ONE LIST. It was
@@ -1958,44 +1977,52 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           if (!byCat.has(cat)) byCat.set(cat, [])
           byCat.get(cat)!.push(b)
         }
-        // review-fixes-1 (26 Dec 2026): the free dish sits under ITS OWN dish's category (e.g. PIZZA), indented like every other
-        // dish, last in that group — not after whichever category came last. Its category is the menu's word on the dish; a dish
-        // the menu no longer lists (it cannot be used then: loyaltyDishState) would fall to the bottom, still indented.
-        const loyaltyCat = loyaltyUsed?.dish ? ((menu?.items ?? []).find(i => i.name === loyaltyUsed.dish)?.category ?? null) : null
-        if (loyaltyCat && !byCat.has(loyaltyCat)) byCat.set(loyaltyCat, [])
         const orderedCats = [
           ...catOrder.filter(c => byCat.has(c)),
           ...[...byCat.keys()].filter(c => !catOrder.includes(c)),
         ]
-        // loyalty-2: the free dish — its own line at 0, never folded into a discount.
-        const loyaltyRow = loyaltyUsed?.dish ? (
-          <div className="flex items-center justify-between gap-1.5" data-loyalty-line="">
-            <span className="text-xs text-slate-600 flex-1 min-w-0">{tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish })}</span>
-            <span className="text-xs text-green-700 font-medium shrink-0">{tOrder('loyalty.free')}</span>
-          </div>
-        ) : null
+        // loyalty-rewards-1: the free unit under its own dish — "{dish} (loyalty reward)", its price crossed out and "Free" (or what's left
+        // to pay: extras, or the part above the cap); the rest of that line (2 of the same dish) stays as it was.
+        const freeRow = (b: BasketItem) => {
+          const unit = b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)
+          const left = Math.max(0, unit - freeSaving)
+          return (
+            <div className="flex items-start justify-between gap-1.5 py-0.5" data-loyalty-line="">
+              <span className="text-xs text-slate-600 flex-1 min-w-0">{tOrder('loyalty.rewardLine', { dish: b.menuItem.name })}
+                {b.modifiers.length > 0 && <span className="block text-[11px] text-slate-400">{b.modifiers.map(m => m.name).join(', ')}</span>}</span>
+              <span className="text-xs shrink-0 whitespace-nowrap"><s className="text-slate-400 mr-1">{amount(unit)}</s>
+                <span className="text-green-700 font-medium">{left > 0 ? amount(left) : tOrder('loyalty.free')}</span></span>
+            </div>
+          )
+        }
         return (<>
           {orderedCats.map(cat => (
             <div key={cat}>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">{cat}</p>
               <div className="pl-3">
-                {byCat.get(cat)!.map(b => (
-                  <OrderLineItem
-                    key={b.cartKey}
-                    name={b.menuItem.name}
-                    quantity={b.quantity}
-                    unitPrice={b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)}
-                    basePrice={b.menuItem.price}
-                    modifiers={b.modifiers}
-                    specialInstructions={b.specialInstructions}
-                    variant="customer"
-                  />
-                ))}
-                {cat === loyaltyCat && loyaltyRow}
+                {byCat.get(cat)!.map(b => {
+                  const isFree = freeOn && freePick!.key === b.cartKey
+                  const rest = isFree ? b.quantity - 1 : b.quantity
+                  return (
+                    <div key={b.cartKey}>
+                      {rest > 0 && (
+                        <OrderLineItem
+                          name={b.menuItem.name}
+                          quantity={rest}
+                          unitPrice={b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)}
+                          basePrice={b.menuItem.price}
+                          modifiers={b.modifiers}
+                          specialInstructions={b.specialInstructions}
+                          variant="customer"
+                        />
+                      )}
+                      {isFree && freeRow(b)}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           ))}
-          {!loyaltyCat && loyaltyRow && <div className="pl-3">{loyaltyRow}</div>}
         </>)
       })()}
       {discountAmt > 0 && (
@@ -2581,13 +2608,13 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
     d: appliedDeals.map(d => [d.bundle.name, d.slots, d.slotModifiers, d.slotNotes]),
     s: asapChosen ? null : (selectedSlot || null),
     c: appliedCode?.code || null,
-    ...(loyaltyUsed ? { l: loyaltyUsed.dish ?? 'amount' } : {}),   // loyalty-2: only when a reward is used (otherwise unchanged)
+    ...(loyaltyUsed ? { l: freePick?.name ?? 'amount' } : {}),   // loyalty-2: only when a reward is used (otherwise unchanged)
     t: Math.round(total * 100),
     e: event?.id ?? null,
     // Phase 3 screens: a different tip is a different amount to authorise. Only where checkout rules
     // apply, so a UK fingerprint is unchanged.
     ...(checkout ? { g: Math.round(grandTotal * 100), tip: showTip ? tipChoice : null } : {}),
-  }), [basket, appliedDeals, asapChosen, selectedSlot, appliedCode, loyaltyUsed, total, event?.id, checkout, grandTotal, showTip, tipChoice])
+  }), [basket, appliedDeals, asapChosen, selectedSlot, appliedCode, loyaltyUsed, freePick, total, event?.id, checkout, grandTotal, showTip, tipChoice])
   // delivery-1: a delivery basket is authorised for its address and charge too — a change means a fresh authorisation. A pickup
   // basket's fingerprint is exactly as before.
   const basketFingerprint = basketFingerprintBase + (delivFingerprint ? `|${delivFingerprint}` : '')
@@ -2657,7 +2684,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
           deals: appliedDeals.map(d => ({ name: d.bundle.name, slots: d.slots, slotModifiers: d.slotModifiers, slotNotes: d.slotNotes, price: d.bundle.bundle_price })),
           discountCode: appliedCode?.code || null,
           // loyalty-2: "use my reward" — an intent; the server decides the reward from the customer's own card.
-          ...(loyaltyUsed && !isDemo ? { loyaltyReward: { use: true, dish: loyaltyUsed.dish, ref: loyaltyRef.current } } : {}),
+          // loyalty-rewards-1: no dish or price sent — the server picks the free line from the basket by the same rule
+          ...(loyaltyUsed && !isDemo && (loyaltyOffer?.type === 'amount_off' || freePick) ? { loyaltyReward: { use: true, ref: loyaltyRef.current } } : {}),
           subtotal: subtotal, discountAmt: discountAmt, total, notes: notes || null,
           upsellEvents: extra.upsellEvents || [],
           // ── 🔴 THE ONE CONFIRMATION VALUE THE SERVER CANNOT COMPUTE ────────────────────────────
@@ -3018,17 +3046,14 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       slotChanged={submittedSlotChanged}
       asapEstimate={submittedAsapEstimate}
       preferredSlot={selectedSlot || null}
-      lines={[...basket.map(b => ({
-        key: b.cartKey,
-        name: b.menuItem.name,
-        quantity: b.quantity,
-        unitPrice: b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0),
-        basePrice: b.menuItem.price,
-        modifiers: b.modifiers,
-        specialInstructions: b.specialInstructions,
-      })),
-        // loyalty-2/3: the free dish, "{dish} (loyalty reward)" at 0.
-        ...(loyaltyUsed?.dish ? [{ key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { dish: loyaltyUsed.dish }), quantity: 1, unitPrice: 0, basePrice: 0, modifiers: [] }] : [])]}
+      lines={basket.flatMap(b => {
+        const unitPrice = b.menuItem.price + b.modifiers.reduce((s, m) => s + m.price, 0)
+        const line = { key: b.cartKey, name: b.menuItem.name, quantity: b.quantity, unitPrice, basePrice: b.menuItem.price, modifiers: b.modifiers, specialInstructions: b.specialInstructions }
+        if (!freeOn || freePick!.key !== b.cartKey) return [line]
+        // loyalty-2/3 / loyalty-rewards-1: the free unit, "{dish} (loyalty reward)", at what's left to pay (extras, or above the cap)
+        return [...(b.quantity > 1 ? [{ ...line, quantity: b.quantity - 1 }] : []),
+          { ...line, key: 'loyalty-reward', name: tOrder('loyalty.rewardLine', { dish: b.menuItem.name }), quantity: 1, unitPrice: Math.max(0, unitPrice - freeSaving), basePrice: Math.max(0, b.menuItem.price - freeSaving) }]
+      })}
       deals={appliedDeals.map(deal => {
         const origPrice = calcDealOriginalPrice(deal, menu?.items || [])
         return {
@@ -4199,7 +4224,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                     className="w-full flex items-center justify-between group"
                   >
                     <span className="text-xs font-bold text-slate-500 uppercase tracking-wide">
-                      {(() => { const n = totalItems + appliedDeals.length + (loyaltyUsed?.dish ? 1 : 0); return tOrder('itemCount', { n, count: String(n) }) })()}
+                      {(() => { const n = totalItems + appliedDeals.length; return tOrder('itemCount', { n, count: String(n) }) })()}
                     </span>
                     <div className="flex items-center gap-1.5">
                       <span className="font-black text-slate-900 text-sm">{amount(grandTotal)}</span>
@@ -4654,7 +4679,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
                 className="w-full flex items-center justify-between mb-2 group"
               >
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wide">
-                  {(() => { const n = totalItems + appliedDeals.length + (loyaltyUsed?.dish ? 1 : 0); return tOrder('itemCount', { n, count: String(n) }) })()}
+                  {(() => { const n = totalItems + appliedDeals.length; return tOrder('itemCount', { n, count: String(n) }) })()}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="font-black text-slate-900 text-sm">{amount(grandTotal)}</span>

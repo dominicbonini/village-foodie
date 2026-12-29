@@ -470,6 +470,10 @@
     "openCustomer": "Fungua kadi ya uaminifu ya mteja huyu",
     "summaryFound": "✓ Kadi ya uaminifu {n} kati ya {target}",
     "summaryNew": "✓ Kadi mpya ya uaminifu",
-    "summaryAdded": "🎁 Imeongezwa: {reward}"
+    "summaryAdded": "🎁 Imeongezwa: {reward}",
+    "lineAddToUse": "🎁 {reward}: ongeza kimoja ili kuitumia",
+    "lineFree": "✓ Bila malipo: {item}",
+    "lineCapOff": "✓ Punguzo la {amount}: {item}",
+    "free": "Bila malipo"
   }
 }

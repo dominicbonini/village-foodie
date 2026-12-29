@@ -197,7 +197,10 @@
       "added": "✓ Hozzáadva: {reward}",
       "undo": "Visszavonás",
       "free": "Ingyenes",
-      "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}"
+      "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}",
+      "addToUse": "🎁 {reward}: adjon hozzá egyet a beváltáshoz",
+      "usedFree": "Ingyenes: {item}",
+      "usedCapped": "{amount} kedvezmény: {item}"
     },
     "emailNoteLoyalty": "a visszaigazoláshoz és a hűségkártyához"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "A vásárló hűségkártyájának megnyitása",
       "summaryFound": "✓ Hűségkártya {n}/{target}",
       "summaryNew": "✓ Új hűségkártya",
-      "summaryAdded": "🎁 Hozzáadva: {reward}"
+      "summaryAdded": "🎁 Hozzáadva: {reward}",
+      "lineAddToUse": "🎁 {reward}: adjon hozzá egyet a beváltáshoz",
+      "lineFree": "✓ Ingyenes: {item}",
+      "lineCapOff": "✓ {amount} kedvezmény: {item}",
+      "free": "Ingyenes"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Még {left} · Jutalom: {reward}",
       "stampAlt": "Pecsét",
       "stampEmptyAlt": "Hiányzó pecsét",
-      "saveFailed": "Nem sikerült menteni a hűségkártyát. Kérjük, próbálja újra."
+      "saveFailed": "Nem sikerült menteni a hűségkártyát. Kérjük, próbálja újra.",
+      "whichItems": "Mely tételek számítanak?",
+      "chooseItems": "Tételek kiválasztása ›",
+      "partCount": "{n}/{total}",
+      "capLabel": "Legfeljebb ennyit ér (nem kötelező)",
+      "capHelp": "Üres = bármilyen ár. Az extrákért a szokásos módon kell fizetni.",
+      "customersSee": "Amit a vásárlók látnak",
+      "autoFreeList": "Ingyenes {items}",
+      "needItems": "Jelöljön be legalább egy kategóriát vagy tételt.",
+      "noMenu": "Először adjon hozzá ételeket az étlaphoz."
     },
     "accounting": {
       "title": "Könyvelés",

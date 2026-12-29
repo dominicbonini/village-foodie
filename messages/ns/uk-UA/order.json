@@ -196,7 +196,10 @@
     "added": "✓ Додано: {reward}",
     "undo": "Повернути",
     "free": "Безкоштовно",
-    "nextReward": "До наступної нагороди: ще {n, plural, one {# штамп} few {# штампи} many {# штампів} other {# штампа}}"
+    "nextReward": "До наступної нагороди: ще {n, plural, one {# штамп} few {# штампи} many {# штампів} other {# штампа}}",
+    "addToUse": "🎁 {reward}: додайте одну позицію, щоб скористатися",
+    "usedFree": "Безкоштовно: {item}",
+    "usedCapped": "Знижка {amount}: {item}"
   },
   "emailNoteLoyalty": "для підтвердження та картки лояльності"
 }

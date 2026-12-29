@@ -340,7 +340,16 @@
     "previewOther": "{left} més · Premi: {reward}",
     "stampAlt": "Segell",
     "stampEmptyAlt": "Segell pendent",
-    "saveFailed": "No s’ha pogut desar la targeta de fidelitat. Torna-ho a provar."
+    "saveFailed": "No s’ha pogut desar la targeta de fidelitat. Torna-ho a provar.",
+    "whichItems": "Quins productes compten?",
+    "chooseItems": "Tria productes ›",
+    "partCount": "{n} de {total}",
+    "capLabel": "Valor màxim (opcional)",
+    "capHelp": "Buit = qualsevol preu. Els extres es cobren com sempre.",
+    "customersSee": "El que veuen els clients",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Marca almenys una categoria o un producte.",
+    "noMenu": "Primer afegeix plats a la carta."
   },
   "accounting": {
     "title": "Comptabilitat",

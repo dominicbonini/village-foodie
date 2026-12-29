@@ -196,7 +196,10 @@
     "added": "✓ {reward} ታክሏል",
     "undo": "ይቀልብሱ",
     "free": "ነፃ",
-    "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል"
+    "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል",
+    "addToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
+    "usedFree": "ነፃ: {item}",
+    "usedCapped": "{amount} ቅናሽ: {item}"
   },
   "emailNoteLoyalty": "ለማረጋገጫዎ እና ለታማኝነት ካርድዎ"
 }

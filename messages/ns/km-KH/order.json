@@ -196,7 +196,10 @@
     "added": "✓ បានបន្ថែម {reward}",
     "undo": "មិនធ្វើវិញ",
     "free": "ឥតគិតថ្លៃ",
-    "nextReward": "រង្វាន់បន្ទាប់៖ នៅសល់ {n, plural, other {# ត្រា}} ទៀត"
+    "nextReward": "រង្វាន់បន្ទាប់៖ នៅសល់ {n, plural, other {# ត្រា}} ទៀត",
+    "addToUse": "🎁 {reward}៖ បន្ថែមមួយ ដើម្បីប្រើវា",
+    "usedFree": "ឥតគិតថ្លៃ: {item}",
+    "usedCapped": "បញ្ចុះតម្លៃ {amount}: {item}"
   },
   "emailNoteLoyalty": "សម្រាប់ការបញ្ជាក់ និងកាតភាពស្មោះត្រង់របស់អ្នក"
 }

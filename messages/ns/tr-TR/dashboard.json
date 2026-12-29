@@ -470,6 +470,10 @@
     "openCustomer": "Bu müşterinin sadakat kartını aç",
     "summaryFound": "✓ Sadakat {n}/{target}",
     "summaryNew": "✓ Yeni sadakat kartı",
-    "summaryAdded": "🎁 {reward} eklendi"
+    "summaryAdded": "🎁 {reward} eklendi",
+    "lineAddToUse": "🎁 {reward}: kullanmak için bir tane ekleyin",
+    "lineFree": "✓ Ücretsiz: {item}",
+    "lineCapOff": "✓ {amount} indirim: {item}",
+    "free": "Ücretsiz"
   }
 }

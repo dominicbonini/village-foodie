@@ -470,6 +470,10 @@
     "openCustomer": "เปิดบัตรสะสมแต้มของลูกค้ารายนี้",
     "summaryFound": "✓ สะสมแต้ม {n} จาก {target}",
     "summaryNew": "✓ บัตรสะสมแต้มใหม่",
-    "summaryAdded": "🎁 เพิ่ม {reward} แล้ว"
+    "summaryAdded": "🎁 เพิ่ม {reward} แล้ว",
+    "lineAddToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
+    "lineFree": "✓ ฟรี: {item}",
+    "lineCapOff": "✓ ลด {amount}: {item}",
+    "free": "ฟรี"
   }
 }

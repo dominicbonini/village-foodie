@@ -197,7 +197,10 @@
       "added": "✓ {reward} hinzugefügt",
       "undo": "Rückgängig",
       "free": "Gratis",
-      "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}"
+      "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}",
+      "addToUse": "🎁 {reward}: einen Artikel hinzufügen, um ihn einzulösen",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "{amount} Rabatt: {item}"
     },
     "emailNoteLoyalty": "für Ihre Bestätigung und Ihre Treuekarte"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Treuekarte dieses Kunden öffnen",
       "summaryFound": "✓ Treuekarte {n} von {target}",
       "summaryNew": "✓ Neue Treuekarte",
-      "summaryAdded": "🎁 {reward} hinzugefügt"
+      "summaryAdded": "🎁 {reward} hinzugefügt",
+      "lineAddToUse": "🎁 {reward}: einen Artikel hinzufügen, um ihn einzulösen",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ {amount} Rabatt: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Noch {left} · Prämie: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Noch offener Stempel",
-      "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "whichItems": "Welche Artikel zählen?",
+      "chooseItems": "Artikel auswählen ›",
+      "partCount": "{n} von {total}",
+      "capLabel": "Wert bis (optional)",
+      "capHelp": "Leer = jeder Preis. Extras und Beläge werden normal berechnet.",
+      "customersSee": "Das sehen Kunden",
+      "autoFreeList": "{items} gratis",
+      "needItems": "Wählen Sie mindestens eine Kategorie oder einen Artikel.",
+      "noMenu": "Fügen Sie zuerst Gerichte zu Ihrer Speisekarte hinzu."
     },
     "accounting": {
       "title": "Buchhaltung",

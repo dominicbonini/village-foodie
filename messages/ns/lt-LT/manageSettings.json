@@ -340,7 +340,16 @@
     "previewOther": "Dar {left} · Dovana: {reward}",
     "stampAlt": "Antspaudas",
     "stampEmptyAlt": "Dar negautas antspaudas",
-    "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą."
+    "saveFailed": "Nepavyko išsaugoti lojalumo kortelės. Bandykite dar kartą.",
+    "whichItems": "Kurie patiekalai tinka?",
+    "chooseItems": "Pasirinkti patiekalus ›",
+    "partCount": "{n} iš {total}",
+    "capLabel": "Vertė iki (neprivaloma)",
+    "capHelp": "Tuščia = bet kokia kaina. Priedai apmokami kaip įprasta.",
+    "customersSee": "Ką mato klientai",
+    "autoFreeList": "{items} nemokamai",
+    "needItems": "Pažymėkite bent vieną kategoriją ar patiekalą.",
+    "noMenu": "Pirmiausia į meniu įtraukite patiekalų."
   },
   "accounting": {
     "title": "Apskaita",

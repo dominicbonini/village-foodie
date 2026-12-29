@@ -196,7 +196,10 @@
     "added": "✓ {reward} ditambahkan",
     "undo": "Urungkan",
     "free": "Gratis",
-    "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi"
+    "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi",
+    "addToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "Potongan {amount}: {item}"
   },
   "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
 }

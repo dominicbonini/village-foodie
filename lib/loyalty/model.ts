@@ -90,6 +90,11 @@ export interface LoyaltySettings {
   stampsRequired: number
   rewardType: RewardType | null
   rewardMenuItemId: string | null
+  /** loyalty-rewards-1: a free item from these categories (items added later count too) and/or these items, worth up to the cap
+   *  (null = any price). An old single-dish setting reads as rewardItemIds = [rewardMenuItemId]. */
+  rewardCategoryIds: string[]
+  rewardItemIds: string[]
+  rewardCapMinor: number | null
   rewardAmountMinor: number | null
   rewardLabel: string | null
   rewardExpiresDays: number | null
@@ -169,30 +174,46 @@ export function reversalOf(o: Pick<StampOrder, 'status' | 'paymentStatus' | 'cha
 // ── settings ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export type SettingsProblem =
   | 'stamps_required' | 'reward_type' | 'reward_menu_item' | 'reward_amount' | 'reward_label' | 'reward_expires_days' | 'enabled_without_reward'
-  | 'reward_expiry' | 'stamp_style'
-export type SettingsInput = Partial<Pick<LoyaltySettings, 'enabled' | 'stampsRequired' | 'rewardType' | 'rewardMenuItemId' | 'rewardAmountMinor' | 'rewardLabel' | 'rewardExpiresDays' | 'rewardExpiry' | 'stampStyle'>>
+  | 'reward_expiry' | 'stamp_style' | 'reward_cap'
+export type SettingsInput = Partial<Pick<LoyaltySettings, 'enabled' | 'stampsRequired' | 'rewardType' | 'rewardMenuItemId' | 'rewardCategoryIds' | 'rewardItemIds' | 'rewardCapMinor' | 'rewardAmountMinor' | 'rewardLabel' | 'rewardExpiresDays' | 'rewardExpiry' | 'stampStyle'>>
+/** At most this many categories / items on one reward (a menu's worth; the picker never gets near it). */
+export const SCOPE_MAX = 500
+const ids = (v: unknown): string[] | null => Array.isArray(v) && v.length <= SCOPE_MAX && v.every(x => typeof x === 'string' && /^[0-9a-f-]{36}$/i.test(x)) ? [...new Set(v as string[])] : null
 
 const int = (v: unknown): number | null => (typeof v === 'number' && Number.isSafeInteger(v) ? v : null)
 
-/** A settings change applied over the current settings (or the defaults), validated as the table's CHECKs are — plus the reward
- *  item must be one of this truck's dishes (`itemBelongs`). `enabledAt` is set when loyalty is switched ON (every time it is). */
+/** A settings change applied over the current settings (or the defaults), validated as the table's CHECKs are — plus every reward
+ *  category and item must be this truck's (`itemBelongs`, asked of each id). `enabledAt` is set when loyalty is switched ON (every time).
+ *  loyalty-rewards-1: a free item needs at least one category or item ticked; an old `rewardMenuItemId` input is read as one item. */
 export function nextSettings(truckId: string, current: LoyaltySettings | null, input: SettingsInput, nowIso: string, itemBelongs: (id: string) => boolean):
   { ok: true; value: LoyaltySettings } | { ok: false; problems: SettingsProblem[] } {
-  const base: LoyaltySettings = current ?? { truckId, enabled: false, enabledAt: null, stampsRequired: STAMPS_DEFAULT, rewardType: null, rewardMenuItemId: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null, rewardExpiry: DEFAULT_EXPIRY, stampStyle: null }
-  const v: LoyaltySettings = { ...base, ...Object.fromEntries(Object.entries(input).filter(([, x]) => x !== undefined)), truckId }
+  const base: LoyaltySettings = current ?? { truckId, enabled: false, enabledAt: null, stampsRequired: STAMPS_DEFAULT, rewardType: null, rewardMenuItemId: null,
+    rewardCategoryIds: [], rewardItemIds: [], rewardCapMinor: null, rewardAmountMinor: null, rewardLabel: null, rewardExpiresDays: null, rewardExpiry: DEFAULT_EXPIRY, stampStyle: null }
+  const v: LoyaltySettings = { ...base, rewardCategoryIds: base.rewardCategoryIds ?? [], rewardItemIds: base.rewardItemIds ?? [], rewardCapMinor: base.rewardCapMinor ?? null, ...Object.fromEntries(Object.entries(input).filter(([, x]) => x !== undefined)), truckId }
+  // an old single-dish input (or setting) is a list of one; a new list replaces the old dish
+  if (input.rewardMenuItemId && input.rewardCategoryIds === undefined && input.rewardItemIds === undefined) { v.rewardCategoryIds = []; v.rewardItemIds = [input.rewardMenuItemId] }
+  if (input.rewardCategoryIds !== undefined || input.rewardItemIds !== undefined) v.rewardMenuItemId = null
   const problems: SettingsProblem[] = []
   const stamps = int(v.stampsRequired)
   if (stamps === null || stamps < STAMPS_MIN || stamps > STAMPS_MAX) problems.push('stamps_required')
   if (v.rewardType !== null && v.rewardType !== 'free_item' && v.rewardType !== 'amount_off') problems.push('reward_type')
   if (v.rewardType === 'free_item') {
-    if (!v.rewardMenuItemId || !itemBelongs(v.rewardMenuItemId)) problems.push('reward_menu_item')
+    const cats = ids(v.rewardCategoryIds), items = ids(v.rewardItemIds)
+    if (!cats || !items) problems.push('reward_menu_item')
+    else {
+      v.rewardCategoryIds = cats; v.rewardItemIds = items
+      if (v.rewardMenuItemId && !cats.length && !items.length) v.rewardItemIds = [v.rewardMenuItemId]
+      const all = [...v.rewardCategoryIds, ...v.rewardItemIds]
+      if (!all.length || !all.every(id => itemBelongs(id))) problems.push('reward_menu_item')
+    }
+    if (v.rewardCapMinor !== null) { const c = int(v.rewardCapMinor); if (c === null || c < 1 || c > AMOUNT_MAX_MINOR) problems.push('reward_cap') }
     v.rewardAmountMinor = null
   } else if (v.rewardType === 'amount_off') {
     const a = int(v.rewardAmountMinor)
     if (a === null || a < 1 || a > AMOUNT_MAX_MINOR) problems.push('reward_amount')
-    v.rewardMenuItemId = null
+    v.rewardMenuItemId = null; v.rewardCategoryIds = []; v.rewardItemIds = []; v.rewardCapMinor = null
   } else {
-    v.rewardMenuItemId = null; v.rewardAmountMinor = null
+    v.rewardMenuItemId = null; v.rewardAmountMinor = null; v.rewardCategoryIds = []; v.rewardItemIds = []; v.rewardCapMinor = null
   }
   if (v.rewardLabel !== null) {
     const l = typeof v.rewardLabel === 'string' ? v.rewardLabel.trim() : ''
@@ -216,8 +237,11 @@ export interface Reward { id: string; cardId: string; earnedAt: string; expiresA
   claimedAt?: string | null
   claimRef?: string | null
 }
-/** What an earned reward gives — fixed when it is earned. `valueMinor` is the dish's price then (the cap if the dish is later hidden). */
-export interface RewardTerms { type: RewardType; menuItemId: string | null; itemName: string | null; amountMinor: number | null; valueMinor: number | null; label: string }
+/** What an earned reward gives — fixed when it is earned. `valueMinor` is the highest price of any item it covered then (the money-off
+ *  amount if nothing it covers is left on the menu). loyalty-rewards-1: the categories, items and cap (absent on a loyalty-2 reward,
+ *  whose one dish — `menuItemId` — reads as a list of one, lib/loyalty/free-item.ts scopeOfTerms). */
+export interface RewardTerms { type: RewardType; menuItemId: string | null; itemName: string | null; amountMinor: number | null; valueMinor: number | null; label: string
+  categoryIds?: string[]; itemIds?: string[]; capMinor?: number | null }
 export const CLAIM_MINUTES = 30
 /** Held by another checkout right now? */
 export const heldElsewhere = (r: Pick<Reward, 'claimedAt' | 'claimRef'>, ref: string | null, nowIso: string): boolean =>

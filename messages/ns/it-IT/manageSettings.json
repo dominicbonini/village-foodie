@@ -340,7 +340,16 @@
     "previewOther": "Ancora {left} · Premio: {reward}",
     "stampAlt": "Timbro",
     "stampEmptyAlt": "Timbro mancante",
-    "saveFailed": "Impossibile salvare la carta fedeltà. Riprova."
+    "saveFailed": "Impossibile salvare la carta fedeltà. Riprova.",
+    "whichItems": "Quali prodotti valgono?",
+    "chooseItems": "Scegli prodotti ›",
+    "partCount": "{n} di {total}",
+    "capLabel": "Valore fino a (facoltativo)",
+    "capHelp": "Vuoto = qualsiasi prezzo. Le aggiunte si pagano come sempre.",
+    "customersSee": "Cosa vedono i clienti",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Seleziona almeno una categoria o un prodotto.",
+    "noMenu": "Prima aggiungi dei piatti al menù."
   },
   "accounting": {
     "title": "Contabilità",

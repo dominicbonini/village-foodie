@@ -196,7 +196,10 @@
     "added": "✓ {reward} toegevoegd",
     "undo": "Ongedaan maken",
     "free": "Gratis",
-    "nextReward": "Volgende beloning: nog {n, plural, one {# stempel} other {# stempels}}"
+    "nextReward": "Volgende beloning: nog {n, plural, one {# stempel} other {# stempels}}",
+    "addToUse": "🎁 {reward}: voeg er een toe om hem te gebruiken",
+    "usedFree": "Gratis: {item}",
+    "usedCapped": "{amount} korting: {item}"
   },
   "emailNoteLoyalty": "voor je bevestiging en spaarkaart"
 }

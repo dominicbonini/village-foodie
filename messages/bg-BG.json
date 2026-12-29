@@ -197,7 +197,10 @@
       "added": "✓ {reward} е добавена",
       "undo": "Отмяна",
       "free": "Безплатно",
-      "nextReward": "Следваща награда: още {n, plural, one {# печат} other {# печата}}"
+      "nextReward": "Следваща награда: още {n, plural, one {# печат} other {# печата}}",
+      "addToUse": "🎁 {reward}: добавете един, за да я използвате",
+      "usedFree": "Безплатно: {item}",
+      "usedCapped": "{amount} отстъпка: {item}"
     },
     "emailNoteLoyalty": "за потвърждението и картата Ви за лоялност"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Отваряне на картата за лоялност на този клиент",
       "summaryFound": "✓ Лоялност {n} от {target}",
       "summaryNew": "✓ Нова карта за лоялност",
-      "summaryAdded": "🎁 {reward} е добавена"
+      "summaryAdded": "🎁 {reward} е добавена",
+      "lineAddToUse": "🎁 {reward}: добавете един, за да я използвате",
+      "lineFree": "✓ Безплатно: {item}",
+      "lineCapOff": "✓ {amount} отстъпка: {item}",
+      "free": "Безплатно"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Още {left} · Награда: {reward}",
       "stampAlt": "Печат",
       "stampEmptyAlt": "Оставащ печат",
-      "saveFailed": "Картата за лоялност не можа да бъде запазена. Моля, опитайте отново."
+      "saveFailed": "Картата за лоялност не можа да бъде запазена. Моля, опитайте отново.",
+      "whichItems": "Кои продукти важат?",
+      "chooseItems": "Избор на продукти ›",
+      "partCount": "{n} от {total}",
+      "capLabel": "На стойност до (по избор)",
+      "capHelp": "Празно = всяка цена. Добавките се плащат както обикновено.",
+      "customersSee": "Какво виждат клиентите",
+      "autoFreeList": "{items} безплатно",
+      "needItems": "Изберете поне една категория или продукт.",
+      "noMenu": "Първо добавете ястия в менюто си."
     },
     "accounting": {
       "title": "Счетоводство",

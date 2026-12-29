@@ -196,7 +196,10 @@
     "added": "✓ {reward}՝ ավելացված է",
     "undo": "Հետարկել",
     "free": "Անվճար",
-    "nextReward": "Հաջորդ պարգևը՝ ևս {n, plural, one {# կնիք} other {# կնիք}}"
+    "nextReward": "Հաջորդ պարգևը՝ ևս {n, plural, one {# կնիք} other {# կնիք}}",
+    "addToUse": "🎁 {reward}՝ ավելացրեք մեկը՝ օգտագործելու համար",
+    "usedFree": "Անվճար: {item}",
+    "usedCapped": "{amount} զեղչ: {item}"
   },
   "emailNoteLoyalty": "հաստատման և հավատարմության քարտի համար"
 }

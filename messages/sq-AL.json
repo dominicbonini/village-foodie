@@ -197,7 +197,10 @@
       "added": "✓ U shtua: {reward}",
       "undo": "Zhbëj",
       "free": "Falas",
-      "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}"
+      "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}",
+      "addToUse": "🎁 {reward}: shtoni një për ta përdorur",
+      "usedFree": "Falas: {item}",
+      "usedCapped": "{amount} zbritje: {item}"
     },
     "emailNoteLoyalty": "për konfirmimin dhe kartën e besnikërisë"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Hap kartën e besnikërisë së këtij klienti",
       "summaryFound": "✓ Besnikëria {n} nga {target}",
       "summaryNew": "✓ Kartë e re besnikërie",
-      "summaryAdded": "🎁 U shtua: {reward}"
+      "summaryAdded": "🎁 U shtua: {reward}",
+      "lineAddToUse": "🎁 {reward}: shtoni një për ta përdorur",
+      "lineFree": "✓ Falas: {item}",
+      "lineCapOff": "✓ {amount} zbritje: {item}",
+      "free": "Falas"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Edhe {left} · Shpërblimi: {reward}",
       "stampAlt": "Vulë",
       "stampEmptyAlt": "Vulë që mungon",
-      "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish."
+      "saveFailed": "Karta e besnikërisë nuk u ruajt. Ju lutemi provoni sërish.",
+      "whichItems": "Cilët artikuj vlejnë?",
+      "chooseItems": "Zgjidhni artikujt ›",
+      "partCount": "{n} nga {total}",
+      "capLabel": "Me vlerë deri në (opsionale)",
+      "capHelp": "Bosh = çdo çmim. Shtesat paguhen si zakonisht.",
+      "customersSee": "Çfarë shohin klientët",
+      "autoFreeList": "{items} falas",
+      "needItems": "Zgjidhni të paktën një kategori ose artikull.",
+      "noMenu": "Fillimisht shtoni pjata në menu."
     },
     "accounting": {
       "title": "Kontabiliteti",

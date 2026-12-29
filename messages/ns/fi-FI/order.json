@@ -196,7 +196,10 @@
     "added": "✓ {reward} lisätty",
     "undo": "Kumoa",
     "free": "Ilmainen",
-    "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}"
+    "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}",
+    "addToUse": "🎁 {reward}: lisää yksi käyttääksesi sen",
+    "usedFree": "Ilmainen: {item}",
+    "usedCapped": "{amount} alennusta: {item}"
   },
   "emailNoteLoyalty": "vahvistusta ja kanta-asiakaskorttia varten"
 }

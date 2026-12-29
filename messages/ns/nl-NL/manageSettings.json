@@ -340,7 +340,16 @@
     "previewOther": "Nog {left} · Beloning: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Nog te verdienen stempel",
-    "saveFailed": "Kon de spaarkaart niet opslaan. Probeer het opnieuw."
+    "saveFailed": "Kon de spaarkaart niet opslaan. Probeer het opnieuw.",
+    "whichItems": "Welke artikelen tellen mee?",
+    "chooseItems": "Artikelen kiezen ›",
+    "partCount": "{n} van {total}",
+    "capLabel": "Waarde tot (optioneel)",
+    "capHelp": "Leeg = elke prijs. Extra’s en toppings worden gewoon gerekend.",
+    "customersSee": "Wat klanten zien",
+    "autoFreeList": "Gratis {items}",
+    "needItems": "Vink minstens één categorie of artikel aan.",
+    "noMenu": "Voeg eerst gerechten toe aan je menu."
   },
   "accounting": {
     "title": "Boekhouding",

@@ -470,6 +470,10 @@
     "openCustomer": "Άνοιγμα της κάρτας πιστότητας του πελάτη",
     "summaryFound": "✓ Κάρτα πιστότητας {n} από {target}",
     "summaryNew": "✓ Νέα κάρτα πιστότητας",
-    "summaryAdded": "🎁 Προστέθηκε: {reward}"
+    "summaryAdded": "🎁 Προστέθηκε: {reward}",
+    "lineAddToUse": "🎁 {reward}: προσθέστε ένα για να την εξαργυρώσετε",
+    "lineFree": "✓ Δωρεάν: {item}",
+    "lineCapOff": "✓ Έκπτωση {amount}: {item}",
+    "free": "Δωρεάν"
   }
 }

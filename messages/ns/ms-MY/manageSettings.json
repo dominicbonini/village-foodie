@@ -340,7 +340,16 @@
     "previewOther": "{left} lagi · Ganjaran: {reward}",
     "stampAlt": "Cop",
     "stampEmptyAlt": "Cop belum dikumpul",
-    "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi."
+    "saveFailed": "Tidak dapat menyimpan kad kesetiaan. Sila cuba lagi.",
+    "whichItems": "Item mana yang dikira?",
+    "chooseItems": "Pilih item ›",
+    "partCount": "{n} daripada {total}",
+    "capLabel": "Bernilai sehingga (pilihan)",
+    "capHelp": "Kosong = apa-apa harga. Tambahan dan topping dicaj seperti biasa.",
+    "customersSee": "Apa yang pelanggan lihat",
+    "autoFreeList": "{items} percuma",
+    "needItems": "Tandakan sekurang-kurangnya satu kategori atau item.",
+    "noMenu": "Tambah hidangan pada menu anda dahulu."
   },
   "accounting": {
     "title": "Perakaunan",

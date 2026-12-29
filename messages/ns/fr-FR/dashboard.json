@@ -470,6 +470,10 @@
     "openCustomer": "Ouvrir la carte de fidélité de ce client",
     "summaryFound": "✓ Fidélité {n} sur {target}",
     "summaryNew": "✓ Nouvelle carte de fidélité",
-    "summaryAdded": "🎁 Récompense ajoutée : {reward}"
+    "summaryAdded": "🎁 Récompense ajoutée : {reward}",
+    "lineAddToUse": "🎁 {reward} : ajoutez-en un pour l’utiliser",
+    "lineFree": "✓ Offert : {item}",
+    "lineCapOff": "✓ {amount} de réduction : {item}",
+    "free": "Offert"
   }
 }

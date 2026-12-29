@@ -197,7 +197,10 @@
       "added": "✓ {reward} eklendi",
       "undo": "Geri al",
       "free": "Ücretsiz",
-      "nextReward": "Sonraki ödüle {n, plural, one {# damga} other {# damga}} kaldı"
+      "nextReward": "Sonraki ödüle {n, plural, one {# damga} other {# damga}} kaldı",
+      "addToUse": "🎁 {reward}: kullanmak için bir tane ekleyin",
+      "usedFree": "Ücretsiz: {item}",
+      "usedCapped": "{amount} indirim: {item}"
     },
     "emailNoteLoyalty": "onay ve sadakat kartınız için"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Bu müşterinin sadakat kartını aç",
       "summaryFound": "✓ Sadakat {n}/{target}",
       "summaryNew": "✓ Yeni sadakat kartı",
-      "summaryAdded": "🎁 {reward} eklendi"
+      "summaryAdded": "🎁 {reward} eklendi",
+      "lineAddToUse": "🎁 {reward}: kullanmak için bir tane ekleyin",
+      "lineFree": "✓ Ücretsiz: {item}",
+      "lineCapOff": "✓ {amount} indirim: {item}",
+      "free": "Ücretsiz"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} damga daha · Ödül: {reward}",
       "stampAlt": "Damga",
       "stampEmptyAlt": "Kalan damga",
-      "saveFailed": "Sadakat kartı kaydedilemedi. Lütfen tekrar deneyin."
+      "saveFailed": "Sadakat kartı kaydedilemedi. Lütfen tekrar deneyin.",
+      "whichItems": "Hangi ürünler geçerli?",
+      "chooseItems": "Ürün seçin ›",
+      "partCount": "{n}/{total}",
+      "capLabel": "En fazla değer (isteğe bağlı)",
+      "capHelp": "Boş = her fiyat. Ekstralar her zamanki gibi ücretlendirilir.",
+      "customersSee": "Müşterilerin gördüğü",
+      "autoFreeList": "Ücretsiz {items}",
+      "needItems": "En az bir kategori veya ürün seçin.",
+      "noMenu": "Önce menünüze yemek ekleyin."
     },
     "accounting": {
       "title": "Muhasebe",

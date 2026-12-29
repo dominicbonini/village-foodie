@@ -197,7 +197,10 @@
       "added": "✓ {reward} დაემატა",
       "undo": "დაბრუნება",
       "free": "უფასო",
-      "nextReward": "შემდეგ ჯილდომდე დარჩა {n, plural, one {# შტამპი} other {# შტამპი}}"
+      "nextReward": "შემდეგ ჯილდომდე დარჩა {n, plural, one {# შტამპი} other {# შტამპი}}",
+      "addToUse": "🎁 {reward}: გამოსაყენებლად დაამატეთ ერთი",
+      "usedFree": "უფასო: {item}",
+      "usedCapped": "{amount} ფასდაკლება: {item}"
     },
     "emailNoteLoyalty": "დადასტურებისა და ლოიალობის ბარათისთვის"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "ამ მომხმარებლის ლოიალობის ბარათის გახსნა",
       "summaryFound": "✓ ლოიალობა {n} / {target}",
       "summaryNew": "✓ ახალი ლოიალობის ბარათი",
-      "summaryAdded": "🎁 {reward} დაემატა"
+      "summaryAdded": "🎁 {reward} დაემატა",
+      "lineAddToUse": "🎁 {reward}: გამოსაყენებლად დაამატეთ ერთი",
+      "lineFree": "✓ უფასო: {item}",
+      "lineCapOff": "✓ {amount} ფასდაკლება: {item}",
+      "free": "უფასო"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "კიდევ {left} · ჯილდო: {reward}",
       "stampAlt": "შტამპი",
       "stampEmptyAlt": "ჯერ მისაღები შტამპი",
-      "saveFailed": "ლოიალობის ბარათის შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა."
+      "saveFailed": "ლოიალობის ბარათის შენახვა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.",
+      "whichItems": "რომელი პროდუქტები ითვლება?",
+      "chooseItems": "პროდუქტების არჩევა ›",
+      "partCount": "{n} / {total}",
+      "capLabel": "ღირებულება მაქსიმუმ (არასავალდებულო)",
+      "capHelp": "ცარიელი = ნებისმიერი ფასი. დამატებები ჩვეულებრივ იხდება.",
+      "customersSee": "რას ხედავენ მომხმარებლები",
+      "autoFreeList": "{items} უფასოდ",
+      "needItems": "მონიშნეთ მინიმუმ ერთი კატეგორია ან პროდუქტი.",
+      "noMenu": "ჯერ დაამატეთ კერძები მენიუში."
     },
     "accounting": {
       "title": "ბუღალტერია",

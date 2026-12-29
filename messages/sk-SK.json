@@ -197,7 +197,10 @@
       "added": "✓ Pridané: {reward}",
       "undo": "Späť",
       "free": "Zadarmo",
-      "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}"
+      "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}",
+      "addToUse": "🎁 {reward}: pridajte jednu položku a uplatnite ju",
+      "usedFree": "Zadarmo: {item}",
+      "usedCapped": "Zľava {amount}: {item}"
     },
     "emailNoteLoyalty": "na potvrdenie a vernostnú kartu"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Otvoriť vernostnú kartu tohto zákazníka",
       "summaryFound": "✓ Vernostná karta {n} z {target}",
       "summaryNew": "✓ Nová vernostná karta",
-      "summaryAdded": "🎁 Pridané: {reward}"
+      "summaryAdded": "🎁 Pridané: {reward}",
+      "lineAddToUse": "🎁 {reward}: pridajte jednu položku a uplatnite ju",
+      "lineFree": "✓ Zadarmo: {item}",
+      "lineCapOff": "✓ Zľava {amount}: {item}",
+      "free": "Zadarmo"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Ešte {left} · Odmena: {reward}",
       "stampAlt": "Pečiatka",
       "stampEmptyAlt": "Chýbajúca pečiatka",
-      "saveFailed": "Vernostnú kartu sa nepodarilo uložiť. Skúste to znova."
+      "saveFailed": "Vernostnú kartu sa nepodarilo uložiť. Skúste to znova.",
+      "whichItems": "Ktoré položky sa počítajú?",
+      "chooseItems": "Vybrať položky ›",
+      "partCount": "{n} z {total}",
+      "capLabel": "V hodnote do (nepovinné)",
+      "capHelp": "Prázdne = akákoľvek cena. Prídavky sa účtujú ako zvyčajne.",
+      "customersSee": "Čo uvidia zákazníci",
+      "autoFreeList": "{items} zadarmo",
+      "needItems": "Označte aspoň jednu kategóriu alebo položku.",
+      "noMenu": "Najprv pridajte jedlá do menu."
     },
     "accounting": {
       "title": "Účtovníctvo",

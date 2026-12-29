@@ -340,7 +340,16 @@
     "previewOther": "Noch {left} · Prämie: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Noch offener Stempel",
-    "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    "saveFailed": "Die Treuekarte konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "whichItems": "Welche Artikel zählen?",
+    "chooseItems": "Artikel auswählen ›",
+    "partCount": "{n} von {total}",
+    "capLabel": "Wert bis (optional)",
+    "capHelp": "Leer = jeder Preis. Extras und Beläge werden normal berechnet.",
+    "customersSee": "Das sehen Kunden",
+    "autoFreeList": "{items} gratis",
+    "needItems": "Wählen Sie mindestens eine Kategorie oder einen Artikel.",
+    "noMenu": "Fügen Sie zuerst Gerichte zu Ihrer Speisekarte hinzu."
   },
   "accounting": {
     "title": "Buchhaltung",

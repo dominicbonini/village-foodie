@@ -340,7 +340,16 @@
     "previewOther": "Ešte {left} · Odmena: {reward}",
     "stampAlt": "Pečiatka",
     "stampEmptyAlt": "Chýbajúca pečiatka",
-    "saveFailed": "Vernostnú kartu sa nepodarilo uložiť. Skúste to znova."
+    "saveFailed": "Vernostnú kartu sa nepodarilo uložiť. Skúste to znova.",
+    "whichItems": "Ktoré položky sa počítajú?",
+    "chooseItems": "Vybrať položky ›",
+    "partCount": "{n} z {total}",
+    "capLabel": "V hodnote do (nepovinné)",
+    "capHelp": "Prázdne = akákoľvek cena. Prídavky sa účtujú ako zvyčajne.",
+    "customersSee": "Čo uvidia zákazníci",
+    "autoFreeList": "{items} zadarmo",
+    "needItems": "Označte aspoň jednu kategóriu alebo položku.",
+    "noMenu": "Najprv pridajte jedlá do menu."
   },
   "accounting": {
     "title": "Účtovníctvo",

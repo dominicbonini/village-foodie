@@ -197,7 +197,10 @@
       "added": "✓ Adicionado: {reward}",
       "undo": "Desfazer",
       "free": "Grátis",
-      "nextReward": "Próxima recompensa: {n, plural, one {falta # carimbo} many {faltam # de carimbos} other {faltam # carimbos}}"
+      "nextReward": "Próxima recompensa: {n, plural, one {falta # carimbo} many {faltam # de carimbos} other {faltam # carimbos}}",
+      "addToUse": "🎁 {reward}: adicione um para usar",
+      "usedFree": "Grátis: {item}",
+      "usedCapped": "{amount} de desconto: {item}"
     },
     "emailNoteLoyalty": "para a confirmação e o cartão fidelidade"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Abrir o cartão fidelidade deste cliente",
       "summaryFound": "✓ Fidelidade {n} de {target}",
       "summaryNew": "✓ Novo cartão fidelidade",
-      "summaryAdded": "🎁 Adicionado: {reward}"
+      "summaryAdded": "🎁 Adicionado: {reward}",
+      "lineAddToUse": "🎁 {reward}: adicione um para usar",
+      "lineFree": "✓ Grátis: {item}",
+      "lineCapOff": "✓ {amount} de desconto: {item}",
+      "free": "Grátis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Mais {left} · Recompensa: {reward}",
       "stampAlt": "Carimbo",
       "stampEmptyAlt": "Carimbo que falta",
-      "saveFailed": "Não foi possível salvar o cartão fidelidade. Tente de novo."
+      "saveFailed": "Não foi possível salvar o cartão fidelidade. Tente de novo.",
+      "whichItems": "Quais itens valem?",
+      "chooseItems": "Escolher itens ›",
+      "partCount": "{n} de {total}",
+      "capLabel": "Valor até (opcional)",
+      "capHelp": "Vazio = qualquer preço. Adicionais são cobrados normalmente.",
+      "customersSee": "O que os clientes veem",
+      "autoFreeList": "{items} grátis",
+      "needItems": "Marque pelo menos uma categoria ou item.",
+      "noMenu": "Primeiro adicione pratos ao seu cardápio."
     },
     "accounting": {
       "title": "Contabilidade",

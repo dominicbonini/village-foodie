@@ -196,7 +196,10 @@
     "added": "✓ {reward} е добавена",
     "undo": "Отмяна",
     "free": "Безплатно",
-    "nextReward": "Следваща награда: още {n, plural, one {# печат} other {# печата}}"
+    "nextReward": "Следваща награда: още {n, plural, one {# печат} other {# печата}}",
+    "addToUse": "🎁 {reward}: добавете един, за да я използвате",
+    "usedFree": "Безплатно: {item}",
+    "usedCapped": "{amount} отстъпка: {item}"
   },
   "emailNoteLoyalty": "за потвърждението и картата Ви за лоялност"
 }

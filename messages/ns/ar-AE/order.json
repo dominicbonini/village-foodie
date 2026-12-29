@@ -196,7 +196,10 @@
     "added": "✓ تمت إضافة {reward}",
     "undo": "تراجع",
     "free": "مجانًا",
-    "nextReward": "المكافأة التالية: بقي {n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}}"
+    "nextReward": "المكافأة التالية: بقي {n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}}",
+    "addToUse": "🎁 {reward}: أضف صنفًا لاستخدامها",
+    "usedFree": "مجانًا: {item}",
+    "usedCapped": "خصم {amount}: {item}"
   },
   "emailNoteLoyalty": "لتأكيد طلبك وبطاقة الولاء"
 }

@@ -470,6 +470,10 @@
     "openCustomer": "Otwórz kartę lojalnościową tego klienta",
     "summaryFound": "✓ Karta lojalnościowa {n} z {target}",
     "summaryNew": "✓ Nowa karta lojalnościowa",
-    "summaryAdded": "🎁 Dodano: {reward}"
+    "summaryAdded": "🎁 Dodano: {reward}",
+    "lineAddToUse": "🎁 {reward}: dodaj jedną pozycję, żeby jej użyć",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ {amount} zniżki: {item}",
+    "free": "Gratis"
   }
 }

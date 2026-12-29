@@ -197,7 +197,10 @@
       "added": "✓ {reward} थपियो",
       "undo": "अनडू",
       "free": "निःशुल्क",
-      "nextReward": "अर्को पुरस्कार: अझै {n, plural, one {# स्ट्याम्प} other {# स्ट्याम्प}}"
+      "nextReward": "अर्को पुरस्कार: अझै {n, plural, one {# स्ट्याम्प} other {# स्ट्याम्प}}",
+      "addToUse": "🎁 {reward}: प्रयोग गर्न एउटा थप्नुहोस्",
+      "usedFree": "निःशुल्क: {item}",
+      "usedCapped": "{amount} छुट: {item}"
     },
     "emailNoteLoyalty": "पुष्टि र लोयल्टी कार्डका लागि"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "यो ग्राहकको लोयल्टी कार्ड खोल्नुहोस्",
       "summaryFound": "✓ लोयल्टी {target} मध्ये {n}",
       "summaryNew": "✓ नयाँ लोयल्टी कार्ड",
-      "summaryAdded": "🎁 {reward} थपियो"
+      "summaryAdded": "🎁 {reward} थपियो",
+      "lineAddToUse": "🎁 {reward}: प्रयोग गर्न एउटा थप्नुहोस्",
+      "lineFree": "✓ निःशुल्क: {item}",
+      "lineCapOff": "✓ {amount} छुट: {item}",
+      "free": "निःशुल्क"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "अझै {left} · पुरस्कार: {reward}",
       "stampAlt": "स्ट्याम्प",
       "stampEmptyAlt": "बाँकी स्ट्याम्प",
-      "saveFailed": "लोयल्टी कार्ड सेभ गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।"
+      "saveFailed": "लोयल्टी कार्ड सेभ गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
+      "whichItems": "कुन आइटमहरू गनिन्छन्?",
+      "chooseItems": "आइटमहरू रोज्नुहोस् ›",
+      "partCount": "{total} मध्ये {n}",
+      "capLabel": "अधिकतम मूल्य (ऐच्छिक)",
+      "capHelp": "खाली = जुनसुकै मूल्य। अतिरिक्त र टपिङको पैसा सधैँझैँ लाग्छ।",
+      "customersSee": "ग्राहकले देख्ने कुरा",
+      "autoFreeList": "{items} निःशुल्क",
+      "needItems": "कम्तीमा एउटा वर्ग वा आइटम रोज्नुहोस्।",
+      "noMenu": "पहिले आफ्नो मेनुमा परिकार थप्नुहोस्।"
     },
     "accounting": {
       "title": "लेखा",

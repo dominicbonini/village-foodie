@@ -470,6 +470,10 @@
     "openCustomer": "Otvori karticu lojalnosti ovog kupca",
     "summaryFound": "✓ Kartica lojalnosti {n} od {target}",
     "summaryNew": "✓ Nova kartica lojalnosti",
-    "summaryAdded": "🎁 Dodato: {reward}"
+    "summaryAdded": "🎁 Dodato: {reward}",
+    "lineAddToUse": "🎁 {reward}: dodajte jednu da je iskoristite",
+    "lineFree": "✓ Besplatno: {item}",
+    "lineCapOff": "✓ {amount} popusta: {item}",
+    "free": "Besplatno"
   }
 }

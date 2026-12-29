@@ -197,7 +197,10 @@
       "added": "✓ Додадено: {reward}",
       "undo": "Врати",
       "free": "Бесплатно",
-      "nextReward": "Следна награда: уште {n, plural, one {# печат} other {# печати}}"
+      "nextReward": "Следна награда: уште {n, plural, one {# печат} other {# печати}}",
+      "addToUse": "🎁 {reward}: додадете еден за да ја искористите",
+      "usedFree": "Бесплатно: {item}",
+      "usedCapped": "{amount} попуст: {item}"
     },
     "emailNoteLoyalty": "за потврдата и картичката за лојалност"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Отвори ја картичката за лојалност на овој клиент",
       "summaryFound": "✓ Лојалност {n} од {target}",
       "summaryNew": "✓ Нова картичка за лојалност",
-      "summaryAdded": "🎁 Додадено: {reward}"
+      "summaryAdded": "🎁 Додадено: {reward}",
+      "lineAddToUse": "🎁 {reward}: додадете еден за да ја искористите",
+      "lineFree": "✓ Бесплатно: {item}",
+      "lineCapOff": "✓ {amount} попуст: {item}",
+      "free": "Бесплатно"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Уште {left} · Награда: {reward}",
       "stampAlt": "Печат",
       "stampEmptyAlt": "Печат што следува",
-      "saveFailed": "Не можевме да ја зачуваме картичката за лојалност. Обидете се повторно."
+      "saveFailed": "Не можевме да ја зачуваме картичката за лојалност. Обидете се повторно.",
+      "whichItems": "Кои артикли се сметаат?",
+      "chooseItems": "Изберете артикли ›",
+      "partCount": "{n} од {total}",
+      "capLabel": "Вредност до (по избор)",
+      "capHelp": "Празно = која било цена. Додатоците се наплаќаат како и обично.",
+      "customersSee": "Што гледаат клиентите",
+      "autoFreeList": "{items} бесплатно",
+      "needItems": "Означете барем една категорија или артикл.",
+      "noMenu": "Прво додадете јадења во менито."
     },
     "accounting": {
       "title": "Сметководство",

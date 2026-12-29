@@ -470,6 +470,10 @@
     "openCustomer": "የዚህን ደንበኛ የታማኝነት ካርድ ይክፈቱ",
     "summaryFound": "✓ ታማኝነት ከ{target} {n}",
     "summaryNew": "✓ አዲስ የታማኝነት ካርድ",
-    "summaryAdded": "🎁 {reward} ታክሏል"
+    "summaryAdded": "🎁 {reward} ታክሏል",
+    "lineAddToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
+    "lineFree": "✓ ነፃ: {item}",
+    "lineCapOff": "✓ {amount} ቅናሽ: {item}",
+    "free": "ነፃ"
   }
 }

@@ -197,7 +197,10 @@
       "added": "✓ Récompense ajoutée : {reward}",
       "undo": "Annuler",
       "free": "Offert",
-      "nextReward": "Prochaine récompense : encore {n, plural, one {# tampon} other {# tampons}}"
+      "nextReward": "Prochaine récompense : encore {n, plural, one {# tampon} other {# tampons}}",
+      "addToUse": "🎁 {reward} : ajoutez-en un pour l’utiliser",
+      "usedFree": "Offert : {item}",
+      "usedCapped": "{amount} de réduction : {item}"
     },
     "emailNoteLoyalty": "pour votre confirmation et votre carte de fidélité"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Ouvrir la carte de fidélité de ce client",
       "summaryFound": "✓ Fidélité {n} sur {target}",
       "summaryNew": "✓ Nouvelle carte de fidélité",
-      "summaryAdded": "🎁 Récompense ajoutée : {reward}"
+      "summaryAdded": "🎁 Récompense ajoutée : {reward}",
+      "lineAddToUse": "🎁 {reward} : ajoutez-en un pour l’utiliser",
+      "lineFree": "✓ Offert : {item}",
+      "lineCapOff": "✓ {amount} de réduction : {item}",
+      "free": "Offert"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "Encore {left} · Récompense : {reward}",
       "stampAlt": "Tampon",
       "stampEmptyAlt": "Tampon à obtenir",
-      "saveFailed": "Impossible d’enregistrer la carte de fidélité. Veuillez réessayer."
+      "saveFailed": "Impossible d’enregistrer la carte de fidélité. Veuillez réessayer.",
+      "whichItems": "Quels articles comptent ?",
+      "chooseItems": "Choisir des articles ›",
+      "partCount": "{n} sur {total}",
+      "capLabel": "Valeur maximale (facultatif)",
+      "capHelp": "Vide = n’importe quel prix. Les suppléments sont facturés normalement.",
+      "customersSee": "Ce que voient les clients",
+      "autoFreeList": "Offert : {items}",
+      "needItems": "Cochez au moins une catégorie ou un article.",
+      "noMenu": "Ajoutez d’abord des plats à votre carte."
     },
     "accounting": {
       "title": "Comptabilité",

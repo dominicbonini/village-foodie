@@ -197,7 +197,10 @@
       "added": "✓ {reward} lagt til",
       "undo": "Angre",
       "free": "Gratis",
-      "nextReward": "Neste belønning: {n, plural, one {# stempel} other {# stempler}} igjen"
+      "nextReward": "Neste belønning: {n, plural, one {# stempel} other {# stempler}} igjen",
+      "addToUse": "🎁 {reward}: legg til én for å bruke den",
+      "usedFree": "Gratis: {item}",
+      "usedCapped": "{amount} i rabatt: {item}"
     },
     "emailNoteLoyalty": "for bekreftelsen og lojalitetskortet ditt"
   },
@@ -682,7 +685,11 @@
       "openCustomer": "Åpne lojalitetskortet til denne kunden",
       "summaryFound": "✓ Lojalitet {n} av {target}",
       "summaryNew": "✓ Nytt lojalitetskort",
-      "summaryAdded": "🎁 {reward} lagt til"
+      "summaryAdded": "🎁 {reward} lagt til",
+      "lineAddToUse": "🎁 {reward}: legg til én for å bruke den",
+      "lineFree": "✓ Gratis: {item}",
+      "lineCapOff": "✓ {amount} i rabatt: {item}",
+      "free": "Gratis"
     }
   },
   "soldOut": {
@@ -4504,7 +4511,16 @@
       "previewOther": "{left} til · Belønning: {reward}",
       "stampAlt": "Stempel",
       "stampEmptyAlt": "Manglende stempel",
-      "saveFailed": "Kunne ikke lagre lojalitetskortet. Prøv igjen."
+      "saveFailed": "Kunne ikke lagre lojalitetskortet. Prøv igjen.",
+      "whichItems": "Hvilke varer gjelder?",
+      "chooseItems": "Velg varer ›",
+      "partCount": "{n} av {total}",
+      "capLabel": "Verdi opptil (valgfritt)",
+      "capHelp": "Tomt = hvilken som helst pris. Ekstra tilbehør betales som vanlig.",
+      "customersSee": "Det kundene ser",
+      "autoFreeList": "Gratis {items}",
+      "needItems": "Velg minst én kategori eller vare.",
+      "noMenu": "Legg først til retter i menyen."
     },
     "accounting": {
       "title": "Regnskap",

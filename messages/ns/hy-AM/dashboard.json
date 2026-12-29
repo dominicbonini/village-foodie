@@ -470,6 +470,10 @@
     "openCustomer": "Բացել այս հաճախորդի հավատարմության քարտը",
     "summaryFound": "✓ Հավատարմություն {n}՝ {target}-ից",
     "summaryNew": "✓ Նոր հավատարմության քարտ",
-    "summaryAdded": "🎁 {reward}՝ ավելացված է"
+    "summaryAdded": "🎁 {reward}՝ ավելացված է",
+    "lineAddToUse": "🎁 {reward}՝ ավելացրեք մեկը՝ օգտագործելու համար",
+    "lineFree": "✓ Անվճար: {item}",
+    "lineCapOff": "✓ {amount} զեղչ: {item}",
+    "free": "Անվճար"
   }
 }

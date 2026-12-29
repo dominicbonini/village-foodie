@@ -340,7 +340,16 @@
     "previewOther": "{left} mere · Belønning: {reward}",
     "stampAlt": "Stempel",
     "stampEmptyAlt": "Manglende stempel",
-    "saveFailed": "Kunne ikke gemme loyalitetskortet. Prøv igen."
+    "saveFailed": "Kunne ikke gemme loyalitetskortet. Prøv igen.",
+    "whichItems": "Hvilke varer tæller?",
+    "chooseItems": "Vælg varer ›",
+    "partCount": "{n} af {total}",
+    "capLabel": "Værdi op til (valgfrit)",
+    "capHelp": "Tom = enhver pris. Ekstra tilbehør betales som normalt.",
+    "customersSee": "Det, kunderne ser",
+    "autoFreeList": "Gratis {items}",
+    "needItems": "Vælg mindst én kategori eller vare.",
+    "noMenu": "Tilføj først retter til din menu."
   },
   "accounting": {
     "title": "Regnskab",

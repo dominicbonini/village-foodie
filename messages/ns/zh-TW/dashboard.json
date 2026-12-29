@@ -470,6 +470,10 @@
     "openCustomer": "開啟這位顧客的集點卡",
     "summaryFound": "✓ 集點 {n}/{target}",
     "summaryNew": "✓ 新集點卡",
-    "summaryAdded": "🎁 已加入 {reward}"
+    "summaryAdded": "🎁 已加入 {reward}",
+    "lineAddToUse": "🎁 {reward}：加入一項適用品項即可使用",
+    "lineFree": "✓ 免費：{item}",
+    "lineCapOff": "✓ 折抵 {amount}：{item}",
+    "free": "免費"
   }
 }

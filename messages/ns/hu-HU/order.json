@@ -196,7 +196,10 @@
     "added": "✓ Hozzáadva: {reward}",
     "undo": "Visszavonás",
     "free": "Ingyenes",
-    "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}"
+    "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}",
+    "addToUse": "🎁 {reward}: adjon hozzá egyet a beváltáshoz",
+    "usedFree": "Ingyenes: {item}",
+    "usedCapped": "{amount} kedvezmény: {item}"
   },
   "emailNoteLoyalty": "a visszaigazoláshoz és a hűségkártyához"
 }

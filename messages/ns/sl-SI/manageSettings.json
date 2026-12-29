@@ -340,7 +340,16 @@
     "previewOther": "Še {left} · Nagrada: {reward}",
     "stampAlt": "Žig",
     "stampEmptyAlt": "Manjkajoči žig",
-    "saveFailed": "Kartice zvestobe ni bilo mogoče shraniti. Poskusite znova."
+    "saveFailed": "Kartice zvestobe ni bilo mogoče shraniti. Poskusite znova.",
+    "whichItems": "Kateri artikli štejejo?",
+    "chooseItems": "Izberite artikle ›",
+    "partCount": "{n} od {total}",
+    "capLabel": "Vrednost do (neobvezno)",
+    "capHelp": "Prazno = katera koli cena. Dodatki se zaračunajo kot običajno.",
+    "customersSee": "Kaj vidijo stranke",
+    "autoFreeList": "{items} brezplačno",
+    "needItems": "Označite vsaj eno kategorijo ali artikel.",
+    "noMenu": "Najprej dodajte jedi na meni."
   },
   "accounting": {
     "title": "Računovodstvo",

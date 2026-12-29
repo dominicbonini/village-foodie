@@ -470,6 +470,10 @@
     "openCustomer": "Энэ үйлчлүүлэгчийн лоялти картыг нээх",
     "summaryFound": "✓ Лоялти {n} / {target}",
     "summaryNew": "✓ Шинэ лоялти карт",
-    "summaryAdded": "🎁 {reward} нэмэгдлээ"
+    "summaryAdded": "🎁 {reward} нэмэгдлээ",
+    "lineAddToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
+    "lineFree": "✓ Үнэгүй: {item}",
+    "lineCapOff": "✓ {amount} хөнгөлөлт: {item}",
+    "free": "Үнэгүй"
   }
 }

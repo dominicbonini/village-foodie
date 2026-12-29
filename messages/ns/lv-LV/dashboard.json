@@ -470,6 +470,10 @@
     "openCustomer": "Atvērt šī klienta lojalitātes karti",
     "summaryFound": "✓ Lojalitāte {n} no {target}",
     "summaryNew": "✓ Jauna lojalitātes karte",
-    "summaryAdded": "🎁 Pievienots: {reward}"
+    "summaryAdded": "🎁 Pievienots: {reward}",
+    "lineAddToUse": "🎁 {reward}: pievienojiet vienu, lai to izmantotu",
+    "lineFree": "✓ Bez maksas: {item}",
+    "lineCapOff": "✓ {amount} atlaide: {item}",
+    "free": "Bez maksas"
   }
 }

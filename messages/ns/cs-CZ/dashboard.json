@@ -470,6 +470,10 @@
     "openCustomer": "Otevřít věrnostní kartu tohoto zákazníka",
     "summaryFound": "✓ Věrnostní karta {n} z {target}",
     "summaryNew": "✓ Nová věrnostní karta",
-    "summaryAdded": "🎁 {reward} přidáno"
+    "summaryAdded": "🎁 {reward} přidáno",
+    "lineAddToUse": "🎁 {reward}: přidejte jednu položku a uplatněte ji",
+    "lineFree": "✓ Zdarma: {item}",
+    "lineCapOff": "✓ Sleva {amount}: {item}",
+    "free": "Zdarma"
   }
 }

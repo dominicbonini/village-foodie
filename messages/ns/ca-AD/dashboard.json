@@ -470,6 +470,10 @@
     "openCustomer": "Obre la targeta de fidelitat d’aquest client",
     "summaryFound": "✓ Fidelitat {n} de {target}",
     "summaryNew": "✓ Targeta de fidelitat nova",
-    "summaryAdded": "🎁 {reward} afegit"
+    "summaryAdded": "🎁 {reward} afegit",
+    "lineAddToUse": "🎁 {reward}: afegeix-ne un per fer-lo servir",
+    "lineFree": "✓ Gratis: {item}",
+    "lineCapOff": "✓ {amount} de descompte: {item}",
+    "free": "Gratis"
   }
 }

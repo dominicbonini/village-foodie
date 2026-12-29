@@ -470,6 +470,10 @@
     "openCustomer": "Отвори ја картичката за лојалност на овој клиент",
     "summaryFound": "✓ Лојалност {n} од {target}",
     "summaryNew": "✓ Нова картичка за лојалност",
-    "summaryAdded": "🎁 Додадено: {reward}"
+    "summaryAdded": "🎁 Додадено: {reward}",
+    "lineAddToUse": "🎁 {reward}: додадете еден за да ја искористите",
+    "lineFree": "✓ Бесплатно: {item}",
+    "lineCapOff": "✓ {amount} попуст: {item}",
+    "free": "Бесплатно"
   }
 }

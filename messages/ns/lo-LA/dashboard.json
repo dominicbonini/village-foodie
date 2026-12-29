@@ -470,6 +470,10 @@
     "openCustomer": "ເປີດບັດລູກຄ້າປະຈຳຂອງລູກຄ້າຄົນນີ້",
     "summaryFound": "✓ ບັດລູກຄ້າປະຈຳ {n} ຈາກ {target}",
     "summaryNew": "✓ ບັດລູກຄ້າປະຈຳໃໝ່",
-    "summaryAdded": "🎁 ເພີ່ມ {reward} ແລ້ວ"
+    "summaryAdded": "🎁 ເພີ່ມ {reward} ແລ້ວ",
+    "lineAddToUse": "🎁 {reward}: ເພີ່ມໜຶ່ງລາຍການເພື່ອໃຊ້",
+    "lineFree": "✓ ຟຣີ: {item}",
+    "lineCapOff": "✓ ຫຼຸດ {amount}: {item}",
+    "free": "ຟຣີ"
   }
 }
