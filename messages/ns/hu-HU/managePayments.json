@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Csak a food truck tulajdonosa állíthatja be a fizetéseket",
-    "body": "A Stripe-ot az a személy csatlakoztatja, akinek a bankszámlájára a pénz érkezik, ezért a saját, bejelentkezett fiókjából kell beállítania. Ezzel a food truckkal és a HatchGrabbel nincs semmi gond."
+    "body": "A Stripe-ot az a személy csatlakoztatja, akinek a bankszámlájára a pénz érkezik, ezért a saját, bejelentkezett fiókjából kell beállítania. Ezzel a food truckkal és a HatchGrabbel nincs semmi gond.",
+    "ownerOnly": "Csak a tulajdonos ({email}) állíthatja be a fizetéseket. Jelentkezzen be ezzel az e-mail-címmel."
   },
   "config": {
     "keyMissingTitle": "A kártyás fizetés még nincs konfigurálva",

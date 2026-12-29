@@ -1010,10 +1010,12 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
   // the eleven trucks that have not connected.
   useEffect(() => {
     let cancelled = false
-    fetch('/api/stripe/connect', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+    // mondo-payments-1 (29 December 2026): the native app's Bearer rides along — without it the app (no cookie) was refused
+    // and the badge never showed there. {} on web.
+    nativeAuthHeader().then(auth => fetch('/api/stripe/connect', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...auth },
       body: JSON.stringify({ token, action: 'requirements' }),
-    })
+    }))
       .then(r => (r.ok ? r.json() : null))
       .then(d => { if (!cancelled && d) setStripeActionRequired(d.actionRequired === true) })
       .catch(() => {})
@@ -1740,7 +1742,7 @@ export default function ManagePage({ params }: { params: Promise<{ token: string
             try { const u = new URL(window.location.href); if (u.hash) { u.hash = ''; window.history.replaceState(window.history.state, '', u.toString()) } } catch { /* no URL */ }
             setReportsSection('sales'); setSentFocus(n => n + 1); setActiveTab('reports')   // reports-sales-1: Reports › Sales, at "Sent to …"
           }} />}
-        {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast}
+        {activeTab === 'payments'  && <PaymentsTab  token={token} onTrial={onTrialPlan} features={featureAccessView(truck, planCatalog, truck?.country ?? null)} showToast={showToast} ownerEmail={ownerEmail}
           /* Phase 3 screens: after the online payments section and before "Walk-up payments" — the new
            * "Tax, tips and fees" card (only where tax is added at checkout), then "Taking payment", moved
            * here from Settings unchanged (named difference 1). */

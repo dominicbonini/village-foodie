@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Makseid saab seadistada ainult toiduauto omanik",
-    "body": "Stripe’i ühendab inimene, kelle pangakontole raha laekub, seega tuleb see seadistada tema enda sisselogitud kontolt. Selle toiduauto ega HatchGrabiga pole midagi valesti."
+    "body": "Stripe’i ühendab inimene, kelle pangakontole raha laekub, seega tuleb see seadistada tema enda sisselogitud kontolt. Selle toiduauto ega HatchGrabiga pole midagi valesti.",
+    "ownerOnly": "Makseid saab seadistada ainult omanik ({email}). Logi sisse selle e-postiga."
   },
   "config": {
     "keyMissingTitle": "Kaardimakseid pole veel seadistatud",

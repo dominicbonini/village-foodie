@@ -9,7 +9,7 @@ shell/US|shell|tab|social	code: paperwork-1-tab
 shell/US|shell|tab|reports	code: paperwork-1-tab
 shell/US|shell|tab|team	code: paperwork-1-tab
 shell/US|shell|tab|settings	code: store-badges-1-settings-prop+paperwork-1-tab
-shell/US|shell|tab|payments	code: plans-payments-on-trial-prop+plans-a2-payments-features-prop+paperwork-1-tab
+shell/US|shell|tab|payments	code: plans-payments-on-trial-prop+plans-a2-payments-features-prop+paperwork-1-tab+mondo-payments-1-owner-email-prop
 shell/US|shell|tab|billing	code: paperwork-1-tab+billing-2-token-prop
 shell/US|shell|tab|menu|extras	code: paperwork-1-tab
 shell/US|shell|tab|menu|deals	code: paperwork-1-tab+deals-1-deals-tab-prop
@@ -43,7 +43,7 @@ shell/US|shell|notices|all|schedule	code: us-layout-fix-1-nbsp+paperwork-1-tab
 shell/US|shell|notices|all|social	code: us-layout-fix-1-nbsp+paperwork-1-tab
 shell/US|shell|notices|all|reports	code: us-layout-fix-1-nbsp+paperwork-1-tab
 shell/US|shell|notices|all|settings	code: us-layout-fix-1-nbsp+store-badges-1-settings-prop+paperwork-1-tab
-shell/US|shell|notices|all|payments	code: plans-payments-on-trial-prop+plans-a2-payments-features-prop+us-layout-fix-1-nbsp+paperwork-1-tab
+shell/US|shell|notices|all|payments	code: plans-payments-on-trial-prop+plans-a2-payments-features-prop+us-layout-fix-1-nbsp+paperwork-1-tab+mondo-payments-1-owner-email-prop
 shell/US|shell|notices|all|billing	code: us-layout-fix-1-nbsp+paperwork-1-tab+billing-2-token-prop
 shell/US|shell|trialPopup|dated	code: paperwork-1-tab+billing-2-token-prop
 shell/US|shell|trialPopup|undated	code: paperwork-1-tab+billing-2-token-prop

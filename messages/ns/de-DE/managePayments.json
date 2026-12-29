@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Nur der Inhaber des Foodtrucks kann Zahlungen einrichten",
-    "body": "Stripe wird von der Person verbunden, auf deren Bankkonto das Geld eingeht. Die Einrichtung muss daher über ihr eigenes angemeldetes Konto erfolgen. Mit diesem Foodtruck und mit HatchGrab ist alles in Ordnung."
+    "body": "Stripe wird von der Person verbunden, auf deren Bankkonto das Geld eingeht. Die Einrichtung muss daher über ihr eigenes angemeldetes Konto erfolgen. Mit diesem Foodtruck und mit HatchGrab ist alles in Ordnung.",
+    "ownerOnly": "Nur der Inhaber ({email}) kann Zahlungen einrichten. Melden Sie sich mit dieser E-Mail-Adresse an."
   },
   "config": {
     "keyMissingTitle": "Kartenzahlungen sind noch nicht konfiguriert",

@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Ödənişləri yalnız food truck-ın sahibi qura bilər",
-      "body": "Stripe-ı pulu alan bank hesabının sahibi qoşur, ona görə də bunu həmin şəxs öz hesabına daxil olaraq qurmalıdır. Bu food truck-la və ya HatchGrab-la bağlı heç bir problem yoxdur."
+      "body": "Stripe-ı pulu alan bank hesabının sahibi qoşur, ona görə də bunu həmin şəxs öz hesabına daxil olaraq qurmalıdır. Bu food truck-la və ya HatchGrab-la bağlı heç bir problem yoxdur.",
+      "ownerOnly": "Ödənişləri yalnız sahib ({email}) qura bilər. Həmin e-poçtla daxil olun."
     },
     "config": {
       "keyMissingTitle": "Kartla ödənişlər hələ konfiqurasiya edilməyib",

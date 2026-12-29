@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "只有美食車東主可以設定付款",
-    "body": "Stripe 須由收款銀行帳戶的持有人連接，因此必須在其本人已登入的帳戶中設定。這輛美食車或 HatchGrab 都沒有問題。"
+    "body": "Stripe 須由收款銀行帳戶的持有人連接，因此必須在其本人已登入的帳戶中設定。這輛美食車或 HatchGrab 都沒有問題。",
+    "ownerOnly": "只有東主（{email}）可以設定付款。請用該電郵地址登入。"
   },
   "config": {
     "keyMissingTitle": "信用卡付款尚未設定",

@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Only the truck’s owner can set up payments",
-    "body": "Stripe is connected by the person whose bank account receives the money, so it has to be set up from their own logged-in account. Nothing is wrong with this truck or with HatchGrab."
+    "body": "Stripe is connected by the person whose bank account receives the money, so it has to be set up from their own logged-in account. Nothing is wrong with this truck or with HatchGrab.",
+    "ownerOnly": "Only the owner ({email}) can set up payments. Sign in with that email."
   },
   "config": {
     "keyMissingTitle": "Card payments aren’t configured yet",

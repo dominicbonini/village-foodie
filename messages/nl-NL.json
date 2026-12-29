@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Alleen de eigenaar van de foodtruck kan betalingen instellen",
-      "body": "Stripe wordt gekoppeld door degene op wiens bankrekening het geld binnenkomt, dus het moet worden ingesteld vanuit diens eigen ingelogde account. Er is niets mis met deze foodtruck of met HatchGrab."
+      "body": "Stripe wordt gekoppeld door degene op wiens bankrekening het geld binnenkomt, dus het moet worden ingesteld vanuit diens eigen ingelogde account. Er is niets mis met deze foodtruck of met HatchGrab.",
+      "ownerOnly": "Alleen de eigenaar ({email}) kan betalingen instellen. Log in met dat e-mailadres."
     },
     "config": {
       "keyMissingTitle": "Kaartbetalingen zijn nog niet geconfigureerd",

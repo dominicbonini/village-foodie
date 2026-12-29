@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Bare eieren av matbilen kan sette opp betalinger",
-    "body": "Stripe kobles til av personen som eier bankkontoen pengene går inn på, så det må settes opp fra vedkommendes egen innloggede konto. Det er ikke noe galt med denne matbilen eller med HatchGrab."
+    "body": "Stripe kobles til av personen som eier bankkontoen pengene går inn på, så det må settes opp fra vedkommendes egen innloggede konto. Det er ikke noe galt med denne matbilen eller med HatchGrab.",
+    "ownerOnly": "Bare eieren ({email}) kan sette opp betalinger. Logg inn med den e-postadressen."
   },
   "config": {
     "keyMissingTitle": "Kortbetaling er ikke satt opp ennå",

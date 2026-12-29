@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Tylko właściciel food trucka może skonfigurować płatności",
-      "body": "Stripe łączy osoba, na której konto bankowe trafiają pieniądze, więc konfiguracja musi odbyć się z jej własnego, zalogowanego konta. Z tym food truckiem ani z HatchGrab wszystko jest w porządku."
+      "body": "Stripe łączy osoba, na której konto bankowe trafiają pieniądze, więc konfiguracja musi odbyć się z jej własnego, zalogowanego konta. Z tym food truckiem ani z HatchGrab wszystko jest w porządku.",
+      "ownerOnly": "Tylko właściciel ({email}) może skonfigurować płatności. Zaloguj się, używając tego adresu e-mail."
     },
     "config": {
       "keyMissingTitle": "Płatności kartą nie są jeszcze skonfigurowane",

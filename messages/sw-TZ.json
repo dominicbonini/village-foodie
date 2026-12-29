@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Mmiliki wa food truck pekee ndiye anayeweza kuandaa malipo",
-      "body": "Stripe huunganishwa na mtu ambaye akaunti yake ya benki inapokea pesa, kwa hiyo lazima iandaliwe kutoka kwenye akaunti yake mwenyewe akiwa ameingia. Hakuna tatizo lolote kwenye food truck hii wala kwenye HatchGrab."
+      "body": "Stripe huunganishwa na mtu ambaye akaunti yake ya benki inapokea pesa, kwa hiyo lazima iandaliwe kutoka kwenye akaunti yake mwenyewe akiwa ameingia. Hakuna tatizo lolote kwenye food truck hii wala kwenye HatchGrab.",
+      "ownerOnly": "Mmiliki pekee ({email}) ndiye anayeweza kuandaa malipo. Ingia kwa kutumia barua pepe hiyo."
     },
     "config": {
       "keyMissingTitle": "Malipo kwa kadi bado hayajaandaliwa",

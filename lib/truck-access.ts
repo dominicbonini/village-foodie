@@ -26,8 +26,10 @@ async function userIdFromBearer(supabase: SupabaseClient, req: NextRequest): Pro
   } catch { return null }
 }
 
-/** Cookie session (web) first, then the native Bearer. Null = no caller could be established. */
-async function resolveCallerId(supabase: SupabaseClient, req: NextRequest): Promise<string | null> {
+/** Cookie session (web) first, then the native Bearer. Null = no caller could be established.
+ *  mondo-payments-1 (29 December 2026): exported so app/api/stripe/connect asks the SAME question — it read the cookie only,
+ *  so the native app (Bearer, no cookie) was refused even for the truck's real owner. */
+export async function resolveCallerId(supabase: SupabaseClient, req: NextRequest): Promise<string | null> {
   try {
     const supabaseAuth = await createSupabaseServerClient()
     const { data: { user } } = await supabaseAuth.auth.getUser()

@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Chỉ chủ xe mới có thể thiết lập thanh toán",
-    "body": "Stripe do người có tài khoản ngân hàng nhận tiền kết nối, nên phải được thiết lập từ chính tài khoản đã đăng nhập của họ. Xe này và HatchGrab không gặp sự cố gì."
+    "body": "Stripe do người có tài khoản ngân hàng nhận tiền kết nối, nên phải được thiết lập từ chính tài khoản đã đăng nhập của họ. Xe này và HatchGrab không gặp sự cố gì.",
+    "ownerOnly": "Chỉ chủ sở hữu ({email}) mới có thể thiết lập thanh toán. Hãy đăng nhập bằng email đó."
   },
   "config": {
     "keyMissingTitle": "Thanh toán thẻ chưa được cấu hình",

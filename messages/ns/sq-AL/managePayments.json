@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Vetëm pronari i food truck-ut mund të konfigurojë pagesat",
-    "body": "Stripe lidhet nga personi në llogarinë bankare të të cilit shkojnë paratë, ndaj duhet konfiguruar nga llogaria e tij, pasi të ketë hyrë. Nuk ka asnjë problem me këtë food truck ose me HatchGrab."
+    "body": "Stripe lidhet nga personi në llogarinë bankare të të cilit shkojnë paratë, ndaj duhet konfiguruar nga llogaria e tij, pasi të ketë hyrë. Nuk ka asnjë problem me këtë food truck ose me HatchGrab.",
+    "ownerOnly": "Vetëm pronari ({email}) mund të konfigurojë pagesat. Hyni me këtë email."
   },
   "config": {
     "keyMissingTitle": "Pagesat me kartë nuk janë konfiguruar ende",

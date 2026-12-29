@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Solo il titolare del food truck può configurare i pagamenti",
-      "body": "Stripe viene collegato dalla persona sul cui conto bancario arrivano i soldi, quindi va configurato dal suo account, con il suo accesso. Non c’è nessun problema con questo food truck né con HatchGrab."
+      "body": "Stripe viene collegato dalla persona sul cui conto bancario arrivano i soldi, quindi va configurato dal suo account, con il suo accesso. Non c’è nessun problema con questo food truck né con HatchGrab.",
+      "ownerOnly": "Solo il titolare ({email}) può configurare i pagamenti. Accedi con quell’indirizzo email."
     },
     "config": {
       "keyMissingTitle": "I pagamenti con carta non sono ancora configurati",

@@ -599,9 +599,10 @@
       ]
     },
     "names_payment_provider": {
-      "$why": "🔴 A PURE PROOF THE SCREEN REFUSES BY NAME. `legal-languages-1-payments.cjs` (1 November 2026) bundles lib/stripe-locale.ts — a table from our locales to the payment provider's language codes — and reads two source files; it builds no client, holds no key and makes no request. The runner's screen refuses any file that names the provider as a whole word, and it is right to be blunt, so this is listed here rather than weakened or disguised: run it by hand (docs/legal-languages-1-report.md §3).",
+      "$why": "🔴 A PURE PROOF THE SCREEN REFUSES BY NAME. `legal-languages-1-payments.cjs` (1 November 2026) bundles lib/stripe-locale.ts — a table from our locales to the payment provider's language codes — and reads two source files; it builds no client, holds no key and makes no request. The runner's screen refuses any file that names the provider as a whole word, and it is right to be blunt, so this is listed here rather than weakened or disguised: run it by hand (docs/legal-languages-1-report.md §3). ⚠️ mondo-payments-1 (29 December 2026): `payments-owner-message.cjs` is the same kind — a pure proof (in-memory tables, the provider's library stubbed, no network) that bundles app/api/stripe/connect and names it, so the screen refuses it by name. Run it by hand: node scripts/payments-owner-message.cjs",
       "files": [
-        "legal-languages-1-payments.cjs"
+        "legal-languages-1-payments.cjs",
+        "payments-owner-message.cjs"
       ]
     }
   }

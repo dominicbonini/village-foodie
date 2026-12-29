@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Doar proprietarul food truckului poate configura plățile",
-      "body": "Stripe este conectat de persoana în al cărei cont bancar intră banii, deci trebuie configurat din propriul ei cont autentificat. Nu e nicio problemă cu acest food truck sau cu HatchGrab."
+      "body": "Stripe este conectat de persoana în al cărei cont bancar intră banii, deci trebuie configurat din propriul ei cont autentificat. Nu e nicio problemă cu acest food truck sau cu HatchGrab.",
+      "ownerOnly": "Doar proprietarul ({email}) poate configura plățile. Conectați-vă cu acest e-mail."
     },
     "config": {
       "keyMissingTitle": "Plățile cu cardul nu sunt încă configurate",

@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "只有餐車的擁有者才能設定收款",
-    "body": "Stripe 必須由收款銀行帳戶的持有人連結，因此需要從其本人登入的帳號設定。這台餐車和 HatchGrab 都沒有任何問題。"
+    "body": "Stripe 必須由收款銀行帳戶的持有人連結，因此需要從其本人登入的帳號設定。這台餐車和 HatchGrab 都沒有任何問題。",
+    "ownerOnly": "只有擁有者（{email}）才能設定收款。請用該電子郵件地址登入。"
   },
   "config": {
     "keyMissingTitle": "尚未設定信用卡付款",

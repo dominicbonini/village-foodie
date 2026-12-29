@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Mokėjimus gali nustatyti tik food truck savininkas",
-      "body": "Stripe prijungia asmuo, kurio banko sąskaita gauna pinigus, todėl tai reikia padaryti iš jo paties prisijungusios paskyros. Nei su šiuo food truck, nei su HatchGrab nieko blogo nėra."
+      "body": "Stripe prijungia asmuo, kurio banko sąskaita gauna pinigus, todėl tai reikia padaryti iš jo paties prisijungusios paskyros. Nei su šiuo food truck, nei su HatchGrab nieko blogo nėra.",
+      "ownerOnly": "Mokėjimus gali nustatyti tik savininkas ({email}). Prisijunkite su šiuo el. pašto adresu."
     },
     "config": {
       "keyMissingTitle": "Mokėjimai kortele dar nesukonfigūruoti",

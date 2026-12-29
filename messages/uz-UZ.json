@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Toʻlovlarni faqat fudtrak egasi sozlay oladi",
-      "body": "Stripe pul tushadigan bank hisobi egasi tomonidan ulanadi, shuning uchun uni oʻsha shaxs oʻz hisobiga kirib sozlashi kerak. Bu fudtrak yoki HatchGrab bilan bogʻliq hech qanday muammo yoʻq."
+      "body": "Stripe pul tushadigan bank hisobi egasi tomonidan ulanadi, shuning uchun uni oʻsha shaxs oʻz hisobiga kirib sozlashi kerak. Bu fudtrak yoki HatchGrab bilan bogʻliq hech qanday muammo yoʻq.",
+      "ownerOnly": "Toʻlovlarni faqat egasi ({email}) sozlay oladi. Oʻsha email bilan kiring."
     },
     "config": {
       "keyMissingTitle": "Karta orqali toʻlovlar hali sozlanmagan",

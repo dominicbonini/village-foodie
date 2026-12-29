@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Platby môže nastaviť len majiteľ food trucku",
-    "body": "Stripe pripája osoba, na ktorej bankový účet prichádzajú peniaze, takže to musí nastaviť zo svojho vlastného prihláseného účtu. S týmto food truckom ani s HatchGrab nie je nič v neporiadku."
+    "body": "Stripe pripája osoba, na ktorej bankový účet prichádzajú peniaze, takže to musí nastaviť zo svojho vlastného prihláseného účtu. S týmto food truckom ani s HatchGrab nie je nič v neporiadku.",
+    "ownerOnly": "Platby môže nastaviť len majiteľ ({email}). Prihláste sa týmto e-mailom."
   },
   "config": {
     "keyMissingTitle": "Platby kartou ešte nie sú nakonfigurované",

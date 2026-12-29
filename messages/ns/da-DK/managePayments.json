@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Kun foodtruckens ejer kan sætte betalinger op",
-    "body": "Stripe forbindes af den person, hvis bankkonto modtager pengene, så det skal sættes op fra vedkommendes egen konto, mens vedkommende er logget ind. Der er intet galt med denne foodtruck eller med HatchGrab."
+    "body": "Stripe forbindes af den person, hvis bankkonto modtager pengene, så det skal sættes op fra vedkommendes egen konto, mens vedkommende er logget ind. Der er intet galt med denne foodtruck eller med HatchGrab.",
+    "ownerOnly": "Kun ejeren ({email}) kan sætte betalinger op. Log ind med den e-mail."
   },
   "config": {
     "keyMissingTitle": "Kortbetalinger er ikke konfigureret endnu",

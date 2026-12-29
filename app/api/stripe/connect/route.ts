@@ -30,7 +30,9 @@ import { localeForTruck } from '@/lib/i18n/server-locale'
 import '@/lib/i18n/catalog/errorsManage'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabase } from '@/lib/supabase'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+// mondo-payments-1 (29 December 2026): the caller is found the way Manage finds it — cookie, then the native app's Bearer.
+import { resolveCallerId } from '@/lib/truck-access'
+import '@/lib/i18n/catalog/managePayments'
 // ⚠️ THE CANONICAL PLATFORM-ADMIN CHECK, NOT A NEW ONE. Authority is `operators.is_admin`; the same
 // function gates the admin console and the /landing preview. Its own header says "Do not fork this".
 import { verifyAdmin } from '@/lib/auth/admin'
@@ -59,7 +61,7 @@ const ADMIN_READABLE_ACTIONS = new Set(['status', 'requirements'])
  *  requires something strictly stronger — a logged-in session whose `operators` row IS this truck's
  *  `operator_id`. Adding a PIN test on top would not raise the bar, and it WOULD break every call from
  *  Manage, which authenticates by session and holds no PIN. */
-async function requireOwner(token: string): Promise<Ctx | null> {
+async function requireOwner(token: string, req: NextRequest): Promise<Ctx | null> {
   // ⚠️ `country` is read here ONLY because Accounts v2 requires it at creation — see the note on
   // createConnectedAccount. The account belongs to the OPERATOR, so the authenticating truck's country
   // is the only country signal available at this point; every truck row is 'GB' today.
@@ -71,14 +73,17 @@ async function requireOwner(token: string): Promise<Ctx | null> {
   if (!truck) return null
   if (!truck.operator_id) return null
 
-  const supabaseAuth = await createSupabaseServerClient()
-  const { data: { user } } = await supabaseAuth.auth.getUser()
-  if (!user) return null
+  // 🔴 mondo-payments-1 (29 December 2026): COOKIE, THEN BEARER. This read the cookie only, so in the native app — whose
+  // session lives in Preferences and reaches the server as `Authorization: Bearer` (lib/native/session.ts) — the truck's
+  // REAL owner was refused with a bare "Unauthorised" while Manage (which reads both) showed them the Payments tab.
+  // The owner test below is unchanged: the caller's `operators` row must BE this truck's `operator_id`.
+  const userId = await resolveCallerId(supabase, req)
+  if (!userId) return null
 
   const { data: sessionOperator } = await supabase
     .from('operators')
     .select('id, email')
-    .eq('auth_user_id', user.id)
+    .eq('auth_user_id', userId)
     .maybeSingle()
   // 🔴 OWNERSHIP, not membership. `truck_users` role is deliberately NOT consulted: a 'manager' row
   // would satisfy a membership test and must not reach account creation.
@@ -148,11 +153,16 @@ export async function POST(req: NextRequest) {
   // `requireOwner` is attempted unchanged and unweakened. Only when it refuses is the platform-admin
   // fallback tried, so an owner's context is never replaced by an admin's and nobody who is neither
   // gains anything. A `truck_users` membership still grants nothing on this route.
-  const ctx = (await requireOwner(token)) ?? (await requirePlatformAdmin(token, req))
+  const ctx = (await requireOwner(token, req)) ?? (await requirePlatformAdmin(token, req))
   if (!ctx) {
     // ⚠️ THE CODE IS NEW; THE STATUS IS NOT. Still 403, still the same shape — but the client can now
     // tell a permissions answer from a configuration one instead of rendering both as "not configured".
-    return NextResponse.json({ error: 'Unauthorised', code: 'NOT_PERMITTED' }, { status: 403 })
+    // mondo-payments-1 (29 December 2026): the words are no longer a bare "Unauthorised" — it is the tab's own
+    // "Only the truck's owner can set up payments", in the truck's language. It names no one: whoever holds only the
+    // token learns nothing about the owner. The tab adds the owner's shortened email itself, from what Manage already has.
+    const { data: refused } = await supabase.from('trucks').select('country').eq('dashboard_token', token).maybeSingle()
+    const words = translatorFor(await localeForTruck({ country: refused?.country ?? null }), 'managePayments')
+    return NextResponse.json({ error: words('permission.title'), code: 'NOT_PERMITTED' }, { status: 403 })
   }
 
   // ── 🔴 SEEING IS NOT PRESSING. THE ADMIN ALLOW-LIST IS ENFORCED HERE, ONCE, FOR EVERY ACTION. ────

@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Hanya pemilik trak boleh menyediakan pembayaran",
-      "body": "Stripe disambungkan oleh orang yang akaun banknya menerima wang, jadi ia mesti disediakan daripada akaun mereka sendiri yang telah log masuk. Tiada masalah dengan trak ini atau dengan HatchGrab."
+      "body": "Stripe disambungkan oleh orang yang akaun banknya menerima wang, jadi ia mesti disediakan daripada akaun mereka sendiri yang telah log masuk. Tiada masalah dengan trak ini atau dengan HatchGrab.",
+      "ownerOnly": "Hanya pemilik ({email}) boleh menyediakan pembayaran. Log masuk dengan e-mel tersebut."
     },
     "config": {
       "keyMissingTitle": "Pembayaran kad belum dikonfigurasi",

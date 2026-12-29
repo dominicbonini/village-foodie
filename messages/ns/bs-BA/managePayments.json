@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Plaćanja može postaviti samo vlasnik food trucka",
-    "body": "Stripe povezuje osoba na čiji bankovni račun stiže novac, pa se mora postaviti s njenog vlastitog prijavljenog računa. Ništa nije u redu s ovim food truckom ni s HatchGrabom."
+    "body": "Stripe povezuje osoba na čiji bankovni račun stiže novac, pa se mora postaviti s njenog vlastitog prijavljenog računa. Ništa nije u redu s ovim food truckom ni s HatchGrabom.",
+    "ownerOnly": "Plaćanja može postaviti samo vlasnik ({email}). Prijavite se s tim e-mailom."
   },
   "config": {
     "keyMissingTitle": "Plaćanje karticom još nije konfigurisano",

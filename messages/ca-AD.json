@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Només el titular del food truck pot configurar els pagaments",
-      "body": "Stripe el connecta la persona que rep els diners al seu compte bancari, així que s’ha de configurar des del seu propi compte, amb la sessió iniciada. No hi ha cap problema amb aquest food truck ni amb HatchGrab."
+      "body": "Stripe el connecta la persona que rep els diners al seu compte bancari, així que s’ha de configurar des del seu propi compte, amb la sessió iniciada. No hi ha cap problema amb aquest food truck ni amb HatchGrab.",
+      "ownerOnly": "Només el titular ({email}) pot configurar els pagaments. Inicia la sessió amb aquest correu."
     },
     "config": {
       "keyMissingTitle": "Els pagaments amb targeta encara no estan configurats",

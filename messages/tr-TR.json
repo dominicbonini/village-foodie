@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Ödemeleri yalnızca food truck’ın sahibi kurabilir",
-      "body": "Stripe, parayı alacak banka hesabının sahibi tarafından bağlanır; bu yüzden onun kendi giriş yaptığı hesaptan kurulmalıdır. Bu food truck’ta ya da HatchGrab’de bir sorun yok."
+      "body": "Stripe, parayı alacak banka hesabının sahibi tarafından bağlanır; bu yüzden onun kendi giriş yaptığı hesaptan kurulmalıdır. Bu food truck’ta ya da HatchGrab’de bir sorun yok.",
+      "ownerOnly": "Ödemeleri yalnızca sahibi ({email}) kurabilir. Bu e-posta adresiyle giriş yapın."
     },
     "config": {
       "keyMissingTitle": "Kartla ödemeler henüz yapılandırılmadı",

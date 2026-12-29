@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Vain ruokarekan omistaja voi ottaa maksut käyttöön",
-      "body": "Stripen yhdistää henkilö, jonka pankkitilille rahat maksetaan, joten se on tehtävä hänen omalta kirjautuneelta tililtään. Tässä ruokarekassa tai HatchGrabissa ei ole mitään vikaa."
+      "body": "Stripen yhdistää henkilö, jonka pankkitilille rahat maksetaan, joten se on tehtävä hänen omalta kirjautuneelta tililtään. Tässä ruokarekassa tai HatchGrabissa ei ole mitään vikaa.",
+      "ownerOnly": "Vain omistaja ({email}) voi ottaa maksut käyttöön. Kirjaudu sisään tällä sähköpostiosoitteella."
     },
     "config": {
       "keyMissingTitle": "Korttimaksuja ei ole vielä määritetty",

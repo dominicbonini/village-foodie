@@ -606,6 +606,13 @@ const NAMED = [
     what: '⚠️ RE-PINNED (france-vat-1, 24 November 2026): the Payments card in every country — US + the Item rates row (PRECISE); GB the No VAT form where there was nothing (STRUCTURAL); a GB rate and a 20.5 % rate are now saved (the limit is 30 %).',
     views: id => /^api\/(GB|US)\|manage\|charges\.(rateRange|rateNotHere)$/.test(id) || /^payments\/(GB|US)\|(copy\|checkCharge\|(rateRange|rateNotHere)|chargeErr\|rateRange|charges\|.+)$/.test(id) || id === 'payments/GB|page|ready',
     proveWith: (exp, f, id) => require('./_named-france-vat-1.cjs').proveLp1d2(id, exp, f) },
+  // ── ⚠️ RE-PINNED (mondo-payments-1, 29 December 2026, docs/mondo-payments-1-report.md) ─────────────────────────────────────────
+  //    Manage hands PaymentsTab the owner's email it already has (`ownerEmail`, after `showToast`) so a refusal can name the owner
+  //    shortened. The shell fixture has no owner email: it records as null. PRECISE.
+  { id: 'mondo-payments-1-owner-email-prop', country: 'both', agent: 'mondo-payments-1 (29 Dec 2026)',
+    what: '⚠️ RE-PINNED (mondo-payments-1, 29 December 2026): Manage hands PaymentsTab `ownerEmail` (the truck owner’s email from GET /api/manage), right after `showToast`; the shell fixture has none, so it records as null. PRECISE.',
+    views: id => /^shell\/(GB|US)\|/.test(id),
+    expect: b => mapStrings(b, x => stProps(x, 'PaymentsTab', p => ('showToast' in p && !('ownerEmail' in p) ? Object.fromEntries(Object.entries(p).flatMap(([k, v]) => (k === 'showToast' ? [[k, v], ['ownerEmail', null]] : [[k, v]]))) : p))) },
 ]
 
 const SMOKE_SHARED = [

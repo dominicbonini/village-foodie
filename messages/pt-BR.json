@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Só o proprietário do food truck pode configurar os pagamentos",
-      "body": "A Stripe é conectada pela pessoa cuja conta bancária recebe o dinheiro, então a configuração precisa ser feita pela conta dela, com login. Não há nada de errado com este food truck nem com o HatchGrab."
+      "body": "A Stripe é conectada pela pessoa cuja conta bancária recebe o dinheiro, então a configuração precisa ser feita pela conta dela, com login. Não há nada de errado com este food truck nem com o HatchGrab.",
+      "ownerOnly": "Só o proprietário ({email}) pode configurar os pagamentos. Entre com esse e-mail."
     },
     "config": {
       "keyMissingTitle": "Os pagamentos com cartão ainda não estão configurados",

@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Maksājumus var iestatīt tikai food truck īpašnieks",
-    "body": "Stripe pievieno persona, kuras bankas kontā nonāk nauda, tāpēc tas jāiestata no šīs personas konta, kurā tā ir pierakstījusies. Ar šo food truck vai HatchGrab viss ir kārtībā."
+    "body": "Stripe pievieno persona, kuras bankas kontā nonāk nauda, tāpēc tas jāiestata no šīs personas konta, kurā tā ir pierakstījusies. Ar šo food truck vai HatchGrab viss ir kārtībā.",
+    "ownerOnly": "Maksājumus var iestatīt tikai īpašnieks ({email}). Piesakieties ar šo e-pasta adresi."
   },
   "config": {
     "keyMissingTitle": "Karšu maksājumi vēl nav konfigurēti",

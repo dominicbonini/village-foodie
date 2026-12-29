@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Aðeins eigandi matarvagnsins getur sett upp greiðslur",
-      "body": "Sá sem á bankareikninginn sem tekur við peningunum tengir Stripe, svo það þarf að gera það úr hans eigin innskráða aðgangi. Ekkert er að þessum matarvagni eða HatchGrab."
+      "body": "Sá sem á bankareikninginn sem tekur við peningunum tengir Stripe, svo það þarf að gera það úr hans eigin innskráða aðgangi. Ekkert er að þessum matarvagni eða HatchGrab.",
+      "ownerOnly": "Aðeins eigandinn ({email}) getur sett upp greiðslur. Skráðu þig inn með því netfangi."
     },
     "config": {
       "keyMissingTitle": "Kortagreiðslur hafa ekki enn verið stilltar",

@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Hanya pemilik truk yang bisa mengatur pembayaran",
-    "body": "Stripe dihubungkan oleh orang yang rekening banknya menerima uang, jadi harus diatur dari akun orang tersebut saat ia masuk. Tidak ada masalah dengan truk ini ataupun dengan HatchGrab."
+    "body": "Stripe dihubungkan oleh orang yang rekening banknya menerima uang, jadi harus diatur dari akun orang tersebut saat ia masuk. Tidak ada masalah dengan truk ini ataupun dengan HatchGrab.",
+    "ownerOnly": "Hanya pemilik ({email}) yang bisa mengatur pembayaran. Masuk dengan email tersebut."
   },
   "config": {
     "keyMissingTitle": "Pembayaran kartu belum dikonfigurasi",

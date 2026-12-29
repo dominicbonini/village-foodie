@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Samo vlasnik food trucka može da podesi plaćanja",
-      "body": "Stripe povezuje osoba na čiji bankovni račun stiže novac, pa se mora podesiti sa njenog prijavljenog naloga. Nema nikakvog problema ni sa ovim food truckom ni sa platformom HatchGrab."
+      "body": "Stripe povezuje osoba na čiji bankovni račun stiže novac, pa se mora podesiti sa njenog prijavljenog naloga. Nema nikakvog problema ni sa ovim food truckom ni sa platformom HatchGrab.",
+      "ownerOnly": "Samo vlasnik ({email}) može da podesi plaćanja. Prijavite se tom imejl adresom."
     },
     "config": {
       "keyMissingTitle": "Plaćanje karticom još nije podešeno",

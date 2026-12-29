@@ -40,7 +40,8 @@
   },
   "permission": {
     "title": "Ang may-ari lang ng truck ang puwedeng mag-set up ng payments",
-    "body": "Ang taong may-ari ng bank account na tatanggap ng pera ang nagko-connect ng Stripe, kaya kailangang i-set up ito mula sa sarili niyang naka-log in na account. Walang problema sa truck na ito o sa HatchGrab."
+    "body": "Ang taong may-ari ng bank account na tatanggap ng pera ang nagko-connect ng Stripe, kaya kailangang i-set up ito mula sa sarili niyang naka-log in na account. Walang problema sa truck na ito o sa HatchGrab.",
+    "ownerOnly": "Ang may-ari lang ({email}) ang puwedeng mag-set up ng payments. Mag-sign in gamit ang email na iyon."
   },
   "config": {
     "keyMissingTitle": "Hindi pa naka-configure ang card payments",

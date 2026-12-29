@@ -5264,7 +5264,8 @@
     },
     "permission": {
       "title": "Bara foodtruckens ägare kan ställa in betalningar",
-      "body": "Stripe ansluts av den person vars bankkonto tar emot pengarna, så det måste ställas in från hens eget inloggade konto. Det är inget fel på den här foodtrucken eller på HatchGrab."
+      "body": "Stripe ansluts av den person vars bankkonto tar emot pengarna, så det måste ställas in från hens eget inloggade konto. Det är inget fel på den här foodtrucken eller på HatchGrab.",
+      "ownerOnly": "Bara ägaren ({email}) kan ställa in betalningar. Logga in med den e-postadressen."
     },
     "config": {
       "keyMissingTitle": "Kortbetalningar är inte konfigurerade än",

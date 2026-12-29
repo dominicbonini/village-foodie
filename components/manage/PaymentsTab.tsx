@@ -46,6 +46,10 @@ import { PAY_AT_HATCH_FEATURE } from '@/lib/plans'
 import { PlanPrompt } from '@/components/PlanPrompt'
 import '@/lib/i18n/catalog/planPrompt'
 import '@/lib/i18n/catalog/managePayments'
+// mondo-payments-1 (29 December 2026): the native app's session rides as a Bearer (it has no cookie), and the owner's
+// email is shown shortened when someone else's account is the one signed in.
+import { nativeAuthHeader } from '@/lib/native/session'
+import { maskEmail } from '@/lib/mask-email'
 import {
   derivePaymentsState, shouldMountNotificationBanner, shouldShowOnboarding, shouldOfferAccountManagement,
   type PaymentsState,
@@ -131,8 +135,12 @@ const HEADER: Record<PaymentsState, { chipClass: string }> = {
   },
 }
 
-export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }: {
+export function PaymentsTab({ token, onTrial, features, showToast, afterOnline, ownerEmail = null }: {
   token: string
+  /** mondo-payments-1 (29 December 2026): the truck's owner's email, as /api/manage already sends it for Team's owner row
+   *  (only to someone with access to this truck). Shown SHORTENED (lib/mask-email) in the "only the owner" answer, so the
+   *  person signed in on the wrong account knows which one to use. Absent → the answer says it without an address. */
+  ownerEmail?: string | null
   /** 🔴 Phase 3 screens: what Manage places AFTER the online payments section and BEFORE "Walk-up
    *  payments" — the "Tax, tips and fees" card and "Taking payment" (moved here from Settings). */
   afterOnline?: React.ReactNode
@@ -158,6 +166,10 @@ export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }
   // note on PostError above.
   const [fetchError, setFetchError] = useState<FetchFailure | null>(null)
   const [permissionError, setPermissionError] = useState<'not_permitted' | null>(null)
+  // mondo-payments-1: "Only the owner (piz•••1@gmail.com) can set up payments. Sign in with that email." when the owner's
+  // email is known; otherwise the box's own title sentence.
+  const maskedOwner = maskEmail(ownerEmail)
+  const ownerOnlyText = maskedOwner ? t('permission.ownerOnly', { email: maskedOwner }) : t('permission.title')
   // ⚠️ MOUNT-ON-DEMAND, AND IT NEVER GOES BACK TO FALSE. Account management is an iframe with a Stripe
   // sign-in popup; mounting it on page load for every owner who never opens it wastes a load cycle, and
   // Stripe asks us not to: "Avoid mounting and unmounting component unnecessarily. Each time a component
@@ -175,7 +187,9 @@ export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }
 
   const post = useCallback(async (action: string) => {
     const res = await fetch('/api/stripe/connect', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      // 🔴 mondo-payments-1 (29 December 2026): THE NATIVE BEARER. Without it the app (no cookie) was refused even for
+      // the truck's real owner — the "Only the truck's owner…" box over a button that answered "Unauthorised". {} on web.
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...(await nativeAuthHeader()) },
       body: JSON.stringify({ token, action }),
     })
     const data = await res.json().catch(() => ({}))
@@ -300,6 +314,12 @@ export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }
       showToast(alreadyExisted ? t('toast.alreadySetUp') : t('toast.addDetails'))
     } catch (e) {
       const status = (e as PostError)?.status
+      // mondo-payments-1: a 403 says who CAN do it, never a bare "Unauthorised" — and the button goes, as on a refused read.
+      if (status === 403 && (e as PostError)?.code === 'NOT_PERMITTED') {
+        setPermissionError('not_permitted')
+        showToast(ownerOnlyText, 'error')
+        return
+      }
       showToast(!(e instanceof Error) ? t('toast.createFailed')
         : status !== undefined && !e.message ? t('errors.requestFailed', { status }) : e.message, 'error')
     } finally { setCreating(false) }
@@ -385,7 +405,8 @@ export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }
       {permissionError && (
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
           <p className="text-sm font-semibold text-slate-900">{t('permission.title')}</p>
-          <p className="text-xs text-slate-500 mt-1">{t('permission.body')}</p>
+          {/* mondo-payments-1: with the owner's email known, says whose account to sign in with; the general body otherwise. */}
+          <p className="text-xs text-slate-500 mt-1">{maskedOwner ? ownerOnlyText : t('permission.body')}</p>
         </div>
       )}
 
@@ -498,7 +519,10 @@ export function PaymentsTab({ token, onTrial, features, showToast, afterOnline }
               <p className="text-xs text-slate-500 mt-0.5">{t('admin.body')}</p>
             </div>
           )}
-          {state === 'not_connected' && !isAdminViewer && (
+          {/* 🔴 mondo-payments-1 (29 December 2026): NO BUTTON UNDER A REFUSAL. A 403 on the status read leaves `status`
+              empty, which derives as 'not_connected' — so the button rendered beneath "Only the truck's owner can set up
+              payments" and answered "Unauthorised". The box above already says what to do. */}
+          {state === 'not_connected' && !isAdminViewer && !permissionError && (
             <button
               onClick={createAccount}
               /* 🔴 `keyModeMismatch` JOINS THE DISABLERS. Fail loudly rather than proceed: an account
