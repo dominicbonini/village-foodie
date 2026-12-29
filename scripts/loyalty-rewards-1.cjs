@@ -173,7 +173,8 @@ const line = (key, name, itemMinor, quantity = 1, excluded = false) => ({ key, n
     t('the checkout and + Add order pick with the shared pickFreeItem', /pickFreeItem\(/.test(page) && /pickFreeItem\(/.test(panel) && /from '@\/lib\/loyalty\/free-item'/.test(page) && /from '@\/lib\/loyalty\/free-item'/.test(panel))
     t('the server splits from its own price book and finishes after pricing (submit and the walk-up)', /splitFreeUnit\(/.test(submit) && /finishFreeLine\(/.test(submit) && /splitFreeUnit\(/.test(action) && /finishFreeLine\(/.test(action))
     t('the checkout sends only { use, ref } — no price, no dish', /loyaltyReward: \{ use: true, ref: loyaltyRef\.current \}/.test(page))
-    t('+ Add order refuses the money-off fallback (freeItemOnly)', /freeItemOnly: true/.test(action))
+    // ⚠️ RE-PINNED (loyalty-rewards-2, 29 December 2026): + Add order takes money off (and the fallback) as online — no freeItemOnly
+    t('+ Add order takes money off as online (no freeItemOnly; the marker stored and redeemed)', !/freeItemOnly/.test(action) && /discount_code: walkupDiscountCode/.test(action) && /finaliseRedemption\(supabase, manualOrderKey, pricedItems, walkupDiscountCode\)/.test(action))
     t('the manage route no longer blocks deleting a reward dish', !/loyaltyRewardsHolding/.test(read('app/api/manage/route.ts')))
     t('the kitchen keeps its LOYALTY badge / (LOYALTY) — the free line still carries loyalty: true', /loyalty: true/.test(read('lib/loyalty/checkout.ts')))
     t('the accounting summary is unchanged (free dishes counted from loyalty_value)', /freeValue \+= Math\.round\(\(Number\(it\.loyalty_value\)/.test(read('lib/accounting/model.ts')))
@@ -187,7 +188,7 @@ const line = (key, name, itemMinor, quantity = 1, excluded = false) => ({ key, n
     // service_role keeps execute through Supabase's default privileges (checked live 29 December 2026: service_role true, anon / authenticated false)
     t('the two wrappers: security invoker, revoked from public / anon / authenticated', ['loyalty_apply_stamp_4', 'loyalty_manual_stamp_2'].every(f => new RegExp(`create or replace function public\\.${f}\\(`).test(sql) && new RegExp(`revoke all on function public\\.${f}\\(`).test(sql)) && !/security definer/i.test(sql))
     t('nothing dropped (no drop table / drop column / delete from)', !/drop table|drop column|delete from/i.test(sql))
-    t('the store stamps through the new wrappers', /loyalty_apply_stamp_4/.test(read('lib/loyalty/store.ts')) && /loyalty_manual_stamp_2/.test(read('lib/loyalty/panel.ts')))
+    t('the store stamps through the new wrappers (loyalty-rewards-2: or their 20261196 successors)', /loyalty_apply_stamp_[45]/.test(read('lib/loyalty/store.ts')) && /loyalty_manual_stamp_[23]/.test(read('lib/loyalty/panel.ts')))
   }
 
   // ══ 8 ══

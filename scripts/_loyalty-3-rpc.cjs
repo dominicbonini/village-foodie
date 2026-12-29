@@ -122,6 +122,16 @@ function add(RPC, T, id, expiryAt, live30) {
   }
   RPC.loyalty_apply_stamp_4 = a => { const out = RPC.loyalty_apply_stamp_3(a); scope(out[0] && out[0].out_reward_id, a); return out }
   RPC.loyalty_manual_stamp_2 = a => { const out = RPC.loyalty_manual_stamp(a); scope(out[0] && out[0].out_reward_id, a); return out }
+  // loyalty-rewards-2 (docs/loyalty-rewards-2-report.md): migration 20261196's two — a free item with no price passed in takes the
+  // settings row's reward_last_value_minor, else the cap; then _4 / _2.
+  const lastValue = a => {
+    if (a.p_reward_type !== 'free_item' || (a.p_reward_value !== null && a.p_reward_value !== undefined)) return a
+    const s = (T.truck_loyalty_settings || []).find(x => x.truck_id === a.p_truck_id)
+    const v = s && typeof s.reward_last_value_minor === 'number' ? s.reward_last_value_minor : (a.p_reward_cap ?? null)
+    return { ...a, p_reward_value: v }
+  }
+  RPC.loyalty_apply_stamp_5 = a => RPC.loyalty_apply_stamp_4(lastValue(a))
+  RPC.loyalty_manual_stamp_3 = a => RPC.loyalty_manual_stamp_2(lastValue(a))
   void live30
   return RPC
 }

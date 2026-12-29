@@ -208,7 +208,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   const L = await kit.bundle('loyalty2', [
     "export * as M from '@/lib/loyalty/model'",
     "export { runLoyaltyStamps } from '@/lib/loyalty/run'",
-    "export { readyReward, cardForOrder, openRewardsForItem, writeSettings, claimReward } from '@/lib/loyalty/service'",
+    "export { readyReward, cardForOrder, writeSettings, claimReward } from '@/lib/loyalty/service'",
     "export { supabaseLoyaltyStore } from '@/lib/loyalty/store'",
     "export { purgeOldLoyalty, cardCutoffOf } from '@/lib/loyalty/retention'",
     "export { resolveCheckoutReward, finaliseRedemption, rewardOnOrder, isLoyaltyCode, finishFreeLine } from '@/lib/loyalty/checkout'",
@@ -460,7 +460,8 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     r = await ask(db, { request: { use: true, ref: 'checkout-ffff6', dish: 'Garlic bread' } })
     t('the dish still on the menu: another dish can\'t be swapped in (the plan still covers Margherita only)', r.ok && J([...(r.reward.freeItem?.covered ?? [])]) === J(['Margherita']), r)
     db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db.find(m => m.id === DISH).is_available = false
-    t('+ Add order (free items only) refuses the money-off fallback', (await ask(db, { request: { use: true, ref: 'checkout-gggg7' }, freeItemOnly: true })).code === 'loyalty_reward_unavailable')
+    // ⚠️ RE-PINNED (loyalty-rewards-2, 29 December 2026): + Add order takes money off too now — the `freeItemOnly` refusal is gone
+    t('+ Add order\'s call (no freeItemOnly any more) gives the money-off fallback like the checkout (£9)', (await ask(db, { request: { use: true, ref: 'checkout-gggg7' } })).reward?.discount?.value === 9)
     // money off
     db = useDb(world()); seedReady(db, 'cora@example.com', { reward_type: 'amount_off', reward_menu_item_id: null, reward_item_name: null, reward_amount_minor: 300, reward_value_minor: null, reward_label: '£3 off' })
     r = await ask(db)
@@ -479,16 +480,13 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   head('10 · deleting a reward dish (blocked until loyalty-rewards-1; now allowed)')
   {
     const db = world()
-    db.T.loyalty_rewards.push(
-      { id: uuid(31), card_id: 'c1', truck_id: TRUCK, reward_menu_item_id: DISH, expires_at: null, redeemed_at: null, voided_at: null },
-      { id: uuid(32), card_id: 'c2', truck_id: TRUCK, reward_menu_item_id: DISH, expires_at: iso(NOW + D), redeemed_at: null, voided_at: null },
-      { id: uuid(33), card_id: 'c3', truck_id: TRUCK, reward_menu_item_id: DISH, expires_at: iso(NOW - D), redeemed_at: null, voided_at: null },
-      { id: uuid(34), card_id: 'c4', truck_id: TRUCK, reward_menu_item_id: DISH, expires_at: null, redeemed_at: iso(NOW), voided_at: null })
-    const n = await L.openRewardsForItem(store(db), TRUCK, DISH, new Date(NOW))
-    t('counts unexpired unused rewards only (2: expired and redeemed ones don\'t block)', n === 2, n)
+    // ⚠️ RE-PINNED (loyalty-rewards-2, 29 December 2026): openRewardsForItem is GONE (the brief's tidy-up — nothing called it after the
+    // delete block went in loyalty-rewards-1), and so are the errorsManage.loyalty_reward_dish words.
+    void db
+    t('openRewardsForItem is gone from the service and the store', !/openRewardsForItem/.test(read('lib/loyalty/service.ts')) && !/openRewardsForItem/.test(read('lib/loyalty/store.ts')))
+    t('errorsManage.loyalty_reward_dish is gone (en-GB)', !('loyalty_reward_dish' in (JSON.parse(read('messages/en-GB.json')).errorsManage || {})))
     // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026): the delete block is GONE — an earned reward never stops working (nothing it
-    // covers left → money off up to the highest price it copied, §9), so a dish can be deleted like any other. openRewardsForItem stays
-    // (counted above), unused by the menu.
+    // covers left → money off up to the highest price it copied, §9), so a dish can be deleted like any other.
     const route = read('app/api/manage/route.ts')
     t('delete_item and bulk_delete_items no longer refuse for a reward (no loyaltyRewardsHolding, no loyalty_reward_dish)', !/loyaltyRewardsHolding/.test(route) && !/refuse\('loyalty_reward_dish'/.test(route))
   }
