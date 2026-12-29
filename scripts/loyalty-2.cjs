@@ -609,7 +609,8 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     // accounting-1 (25 December 2026) added its actions after these; the route is read as it was before (scripts/_named-accounting-1.cjs).
     // ⚠️ RE-PINNED (reports-one-1, 29 December 2026): reports-one-1 added set_accountant_software after the loyalty actions in the three
     // lists — taken out here, as accounting-1's own lines are, so the check still reads the lists' loyalty-2 shape.
-    const routeL2 = require('./_named-accounting-1.cjs').asBefore('app/api/manage/route.ts', require('./_reports-one-1-keys.cjs').withoutRouteLists(route))
+    // ⚠️ RE-PINNED (reports-one-2, 29 December 2026): reports-one-2's summary_pdf_link lines likewise (scripts/_reports-one-2-keys.cjs).
+    const routeL2 = require('./_named-accounting-1.cjs').asBefore('app/api/manage/route.ts', require('./_reports-one-1-keys.cjs').withoutRouteLists(require('./_reports-one-2-keys.cjs').withoutRouteLists(route)))
     t('staff and demo identities can\'t change it; both actions are on the tab\'s list', /'update_loyalty_settings',\n  \]\n  if \(staffBlockedActions/.test(routeL2) && /'update_loyalty_settings',\n  \]\n  if \(demoBlockedActions/.test(routeL2) && /'get_loyalty_settings', 'update_loyalty_settings',\n\]\)/.test(routeL2))
     t('Settings › Loyalty: a jump-bar entry and section, shown only while loyalty is available', /\{ id: 'loyalty', label: 'Loyalty' \}/.test(page) && /sec\.id !== 'loyalty' \|\| loyaltyShown/.test(page) && /<LoyaltySettings api=\{api\} showToast=\{showToast\} onAvailable=\{setLoyaltyShown\} \/>/.test(page))
     // ⚠️ RE-PINNED (stamps-colour-1): in colour — earned = the picture on white; to go = the same picture greyscale at 28% in a dashed circle

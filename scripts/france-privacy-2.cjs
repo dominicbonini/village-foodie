@@ -234,8 +234,11 @@ const TABLES = ['operators', 'trucks', 'truck_users', 'orders', 'order_drafts', 
     const strip = s => s.replace(/\n  \/\/ ── 2c\.[\s\S]*?(?=\n  \/\/ ── 3\. STAFF)/, '').replace(/\n  \/\*\* france-privacy-2:[^\n]*\n  whatsappDeleted[^\n]*\n  \/\*\* france-privacy-2:[^\n]*\n  draftsAnonymised: number/, '')
       .replace(', whatsappDeleted, draftsAnonymised,', ',').replace(/\n\/\/   • the trucks' WhatsApp rows[^\n]*\n\/\/     cleared like[^\n]*/, '')
     t('…and the rest of lib/account-deletion.ts is byte-identical to START (only the two steps, two result fields and a header line added)', strip(asBefore56('lib/account-deletion.ts')) === startSrc)
+    // ⚠️ RE-PINNED (reports-one-2, 29 December 2026): reports-one-2 added the summary-PDF sweep as its own step in the retention cron —
+    // taken back out (scripts/_reports-one-2-keys.cjs withoutPdfSweep, exact text) before the comparison; the retention work is untouched.
+    const RO2 = require('./_reports-one-2-keys.cjs')
     for (const f of ['lib/order-retention.ts', 'app/api/admin/execute-account-deletion/route.ts', 'app/api/cron/order-retention/route.ts', 'content/legal/privacy-policy.md', 'content/legal/country-specific-terms.md'])
-      t(`${f} byte-identical to START (retention, the admin route and the legal text not touched)`, asBefore56(f) === atStart(f))
+      t(`${f} byte-identical to START (retention, the admin route and the legal text not touched)`, (f === 'app/api/cron/order-retention/route.ts' ? RO2.withoutPdfSweep(asBefore56(f)) : asBefore56(f)) === atStart(f))
     const pp = read('content/legal/privacy-policy.md')
     t('the privacy policy still says what the new steps make true: WhatsApp kept 12 months at most, and account deletion removes personal data',
       /\*\*WhatsApp messages your customers send a truck, and our automatic replies:\*\* 12 months\./.test(pp) && /We will delete your account and personal data, except where we are required to retain records for accounting or legal reasons\./.test(pp)
