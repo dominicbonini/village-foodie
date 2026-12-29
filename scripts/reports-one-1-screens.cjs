@@ -14,7 +14,14 @@
 // ("Pretend Xero is connected", "Pretend a day didn't send", "Pretend Xero is disconnected") are worked out by the REAL dev-server code
 // (lib/accounting/preview.ts, lib/accounting/history.ts previewStatuses), bundled here with NODE_ENV 'development', from the browser's own
 // cookies. The money is the REAL lib/accounts/ledger.ts accountRows (with How customers paid).
-// Writes <OUT>/ro1-<step>-<laptop|phone>.png, <OUT>/screens-results.json.
+// RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): seven chips (Today · Yesterday first), Today the default, "Your
+// accountant uses" in the Download menu (no longer in the panel). NEW SECTIONS: "REPORTS-ONE-2" — Today with sales and before any sale,
+// Yesterday with none, Choose dates the one chip selected, typed dates matching a preset, the 04:00 trading-day cut-off (the browser's
+// clock at 01:30), and the Download menu's "Your accountant uses" (ro2-*.png); and "WHAT THE RETIRED SCREENS CHECKED" — the surviving
+// screens that reports-sales-1-screens, reports-layout-1-screens / -live, accounting-1-screens and costs-accounts-1-screens photographed
+// (scripts/archive/; they bundled removed code): Reports › Forecasts by its URL, Settings (Loyalty, Reviews, no Accounting; Order
+// settings without the reviews card), the ? menu's Dev preview, and Menu's item editor "Cost to make" (read back, saved by set_item_cost).
+// Writes <OUT>/ro1-<step>-<laptop|phone>.png, <OUT>/ro2-<step>-<laptop|phone>.png, <OUT>/screens-results.json.
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS harness, like every scripts/*.cjs */
 'use strict'
 require('./_disk-guard.cjs').guard(__filename)
@@ -123,6 +130,11 @@ function historyFor(from, to, R, state) {
     connection: conn ? { provider: 'xero', program: 'Xero', orgName: conn.org_name, status: conn.status, drafts: true } : null, from, to, currency: 'GBP', days, waiting: null }
 }
 const FILE_CSV = '*ContactName,EmailAddress,InvoiceNumber\r\n"HatchGrab daily sales",,HG-20261201-SALES\r\n'
+// reports-one-2: the surviving screens' fixtures (from reports-sales-1-screens and costs-accounts-1-screens, now in scripts/archive/)
+const LOYALTY = plan => ({ available: true, planAllows: plan !== 'payg', settings: { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: 'i-marg', rewardAmountMinor: null, rewardLabel: 'Free Margherita', rewardExpiry: '12m', stampStyle: 'emoji' },
+  items: [{ id: 'i-marg', name: 'Margherita', price: 9, visible: true }, { id: 'i-pep', name: 'Pepperoni', price: 11, visible: true }], look: { truckName: 'Test Kitchen (reports-one-1)', colour: '#0F766E', stamp: { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } }, logoStamp: null, emoji: { emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } })
+const MENU_CATS = [{ id: 'c1', name: 'Pizzas', sort_order: 1, is_active: true }]
+const MENU_ITEMS = [{ id: 'i1', name: 'Margherita', description: 'Tomato, mozzarella, basil', price: 12, category_id: 'c1', is_available: true, is_active: true, sort_order: 1, allergens: ['Gluten', 'Milk'], dietary_info: ['Vegetarian'], allergens_verified: true, default_stock: null }]
 
 async function wire(page, state) {
   const errors = []; const calls = []
@@ -142,7 +154,7 @@ async function wire(page, state) {
     const R = { headers: { get: k => (k === 'cookie' ? cookie : null) } }
     if (u.pathname === '/api/manage' && req.method() === 'GET') return json({ truck: truck(state.plan), countrySettings: GB_SETTINGS,
       appsAvailable: { ios: false, android: false }, plans: require('./_plans-catalog-fixture.cjs').seedCatalog(), whatsappConnection: null, whatsappUsage: null, userRole: 'owner', currentUserId: null,
-      ownerEmail: 'test@example.com', ownerAuthUserId: null, categories: [], items: [], subcategories: [], modifierGroups: [], modifierOptions: [],
+      ownerEmail: 'test@example.com', ownerAuthUserId: null, categories: state.menu ? MENU_CATS : [], items: state.menu ? MENU_ITEMS : [], subcategories: [], modifierGroups: [], modifierOptions: [],
       categoryModGroups: [], itemModGroups: [], bundles: [], upsellRules: [], pendingEmailChange: null })
     if (u.pathname === '/api/manage') {
       const b = JSON.parse(req.postData() || '{}'); calls.push(b)
@@ -168,7 +180,9 @@ async function wire(page, state) {
       if (b.action === 'get_vans') return json({ ok: true, vans: [{ id: 'van-1', name: 'Van 1', active: true }] })
       if (b.action === 'get_market_outlook') return json({ ok: true, withheld: [], forecastOff: false, markets: [] })
       if (b.action === 'get_forecast_review') return json({ ok: true, markets: [] })
-      if (b.action === 'get_loyalty_settings') return json({ available: false })
+      if (b.action === 'get_loyalty_settings') return json(/hg-loyalty-local=off/.test(cookie) ? { available: false } : LOYALTY(state.plan))
+      if (b.action === 'get_item_cost') return json({ ok: true, cost: 3.2, currency: 'GBP' })
+      if (b.action === 'set_item_cost') return json({ ok: true, written: true })
       if (b.action === 'delivery_status') return json({ cardReady: true, open: 0, next: null, lookupReady: true })
       if (b.action === 'get_review_settings') return json({ settings: { enabled: false, url: null, place: null, timing: '2h' }, findAvailable: false })
       return json({ ok: true, vans: [{ id: 'van-1', name: 'Van 1', active: true }], events: [] })
@@ -208,12 +222,13 @@ async function run() {
       const height = phone ? 812 : 800
       const W = phone ? 'phone' : 'laptop'
       const CONNECTED = [['hg-accounting-preview', 'connected']]
-      const open = async ({ plan = 'pro', empty = false, neverSold = false, cookies = CONNECTED, dates = { key: 'lastWeek' }, q = '?tab=reports', uses = null, waitFor = '[data-reports-one]' } = {}) => {
+      const open = async ({ plan = 'pro', empty = false, neverSold = false, cookies = CONNECTED, dates = { key: 'lastWeek' }, q = '?tab=reports', uses = null, waitFor = '[data-reports-one]', menu = false, clock = null } = {}) => {
         const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height }, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone,
           userAgent: (phone ? iphone.userAgent : MAC) + ' HatchGrabNativeApp', locale: 'en-GB', timezoneId: TZ, acceptDownloads: true })
         if (cookies.length) await ctx.addCookies(cookies.map(([name, value]) => ({ name, value, url: BASE })))
         const page = await ctx.newPage()
-        const state = { plan, empty, neverSold, dates, uses }
+        const state = { plan, empty, neverSold, dates, uses, menu }
+        if (clock) await page.clock.setFixedTime(clock)   // reports-one-2: the 04:00 trading-day check
         const w = await wire(page, state)
         await page.goto(`${BASE}/manage/${TOKEN}${q}`, { waitUntil: 'domcontentloaded', timeout: 180000 })
         try { await page.waitForSelector(waitFor, { timeout: process.env.QUICK ? 20000 : 180000 }) } catch (e) {
@@ -247,7 +262,7 @@ async function run() {
         await page.waitForSelector('[data-reports-totals]', { timeout: 60000 }); await page.waitForSelector(vis('[data-badge="draft"]'), { timeout: 30000 }); await page.waitForTimeout(600)
         const text = await fits(page, 'the report (last week, connected)')
         const chips = await page.evaluate(() => [...document.querySelectorAll('[data-chip]')].map(b => [b.textContent.trim(), b.getAttribute('aria-pressed')]))
-        t(`${W} chips: This week · Last week · This month · Last month · Choose dates; Last week remembered and chosen`, chips.map(c => c[0]).join('|') === 'This week|Last week|This month|Last month|Choose dates' && chips[1][1] === 'true', chips)
+        t(`${W} chips: Today · Yesterday · This week · Last week · This month · Last month · Choose dates; Last week remembered and the ONE chosen`, chips.map(c => c[0]).join('|') === 'Today|Yesterday|This week|Last week|This month|Last month|Choose dates' && chips[3][1] === 'true' && chips.filter(c => c[1] === 'true').length === 1, chips)
         t(`${W} the dates in words: "${dayLabel(LAST_MON)} – ${dayLabel(LAST_SUN)} …"`, (await txt(page, '[data-reports-dates]')).startsWith(new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${LAST_MON}T12:00:00Z`))), await txt(page, '[data-reports-dates]'))
         t(`${W} "All markets ▾" and one Download`, (await page.locator(vis('[data-reports-market]')).count()) === 1 && (await page.locator(vis('[data-reports-market] option')).first().innerText().catch(() => '')) !== null && /All markets/.test(await page.locator(vis('[data-reports-market]')).innerText()) && (await page.locator(vis('[data-download-button]')).count()) === 1)
         t(`${W} no "View report", "FILTER BY", "Everything below follows these dates"`, !/View report|FILTER BY|Filter by|Everything below follows/.test(text))
@@ -320,7 +335,7 @@ async function run() {
         t(`${W} Send now · What's been sent · Disconnect`, /Send now/.test(box) && /What's been sent/.test(box) && /Disconnect/.test(box))
         const panelText = await txt(page, '[data-accounting-panel]')
         t(`${W} "Save as drafts in Xero" — "Approve each day in Xero before it's final."`, /Save as drafts in Xero/.test(panelText) && /Approve each day in Xero before it's final\./.test(panelText))
-        t(`${W} "Your accountant uses": Xero · QuickBooks · Sage · FreeAgent · Other / not sure — "Puts their file first in Download."`, (await page.locator('[data-panel-uses-choice]').allInnerTexts()).join('|') === 'Xero|QuickBooks|Sage|FreeAgent|Other / not sure' && /Puts their file first in Download\./.test(panelText))
+        t(`${W} "Your accountant uses" is no longer in the panel (reports-one-2: the Download menu)`, (await page.locator('[data-panel-uses-choice]').count()) === 0 && !/Your accountant uses|Puts their file first/.test(panelText))
         t(`${W} Accountant settings collapsed — "Set up for you. Only change these if your accountant asks."`, (await page.locator('[data-panel-settings]').getAttribute('data-panel-settings')) === 'closed' && /Accountant settings/.test(panelText) && /Set up for you\. Only change these if your accountant asks\./.test(panelText))
         await shot(page, '4-panel-connected', { full: false })
         await page.locator('[data-panel-settings-toggle]').click(); await page.waitForTimeout(400)
@@ -330,12 +345,12 @@ async function run() {
         t(`${W} no "Create these for me" button`, !/Create these for me/.test(set))
         await page.locator('[data-accounting-panel-body]').evaluate(e => { e.scrollTop = e.scrollHeight }).catch(() => {})
         await shot(page, '5-panel-settings-open', { full: false })
-        // choose Sage → saved, and Sage first in Download, "· your software"
-        await page.locator('[data-panel-uses-choice="sage"]').click(); await page.waitForTimeout(500)
-        const saved = calls.filter(x => x.action === 'set_accountant_software').at(-1)
-        t(`${W} choosing Sage saves it (set_accountant_software { software: "sage" })`, saved && saved.software === 'sage', saved)
+        // reports-one-2: choose Sage in the Download menu's "Your accountant uses" → saved, and Sage first straight away, "· your software"
         await page.locator('[data-accounting-panel-close]').first().click(); await page.waitForTimeout(400)
         await page.locator(vis('[data-download-button]')).click(); await page.waitForSelector(vis('[data-download-menu]'))
+        await page.locator(vis('[data-download-uses-select]')).selectOption('sage'); await page.waitForTimeout(500)
+        const saved = calls.filter(x => x.action === 'set_accountant_software').at(-1)
+        t(`${W} choosing Sage in the Download menu saves it (set_accountant_software { software: "sage" }); the menu stays open`, saved && saved.software === 'sage' && (await page.locator(vis('[data-download-menu]')).count()) === 1, saved)
         const items = await page.evaluate(() => [...document.querySelectorAll('[data-download-menu]')].filter(m => m.offsetParent).flatMap(m => [...m.querySelectorAll('[data-download-item]')].map(i => i.getAttribute('data-download-item') + (/your software/.test(i.innerText) ? '*' : ''))))
         t(`${W} Download: Sage first among the accountant's files, "· your software"`, items.join() === 'summary,orders,sage*,xero,quickbooks,accountant,daily', items)
         await ctx.close()
@@ -377,7 +392,7 @@ async function run() {
 
       head(`NO SALES AND ANOTHER PLAN — ${W}`)
       {
-        const { ctx, page, calls } = await open({ empty: true, dates: null })
+        const { ctx, page, calls } = await open({ empty: true, dates: { key: 'thisWeek' } })   // reports-one-2: the default is Today now; a range here
         await page.waitForSelector('[data-reports-no-sales]', { timeout: 60000 }); await page.waitForTimeout(500)
         const ns = await txt(page, '[data-reports-no-sales]')
         t(`${W} "No sales from … to …" + "Your last sales were on ${dayLabel(LAST_SUN)}." + "Show the week of …"`, /^No sales from \d+( \w+)? to \d+ \w+/.test(ns) && ns.includes(`Your last sales were on ${dayLabel(LAST_SUN)}.`) && /Show the week of \d+ \w+/.test(ns), ns)
@@ -411,6 +426,132 @@ async function run() {
         t(`${W} no Xero/QuickBooks keys (as production): no corner, no status column, no banner, no Accounting link`, (await page.locator('[data-byday-corner]').count()) === 0 && (await page.locator('[data-status-column="0"]').count()) === 1 && (await page.locator('[data-reports-banner]').count()) === 0 && (await page.locator('[data-reports-accounting-link]').count()) === 0)
         await page.locator(vis('[data-download-button]')).click(); await page.waitForSelector(vis('[data-download-menu]')); await page.waitForTimeout(300)
         t(`${W} …Download still has every file (the import files need no keys) and no "· Pro" row`, (await page.locator(vis('[data-download-item="xero"]')).count()) === 1 && (await page.locator(vis('[data-download-upsell]')).count()) === 0)
+        await ctx.close()
+      }
+
+      head(`REPORTS-ONE-2 — TODAY, YESTERDAY, CHOOSE DATES, YOUR ACCOUNTANT USES — ${W}`)
+      const shot2 = async (page, step, o) => { const f = path.join(OUT, `ro2-${step}-${W}.png`); await hide(page); await page.waitForTimeout(200); await page.screenshot({ path: f, fullPage: !!(o && o.full) }); console.log(`  · ro2-${step}-${W}.png`) }
+      const pressed = page => page.evaluate(() => [...document.querySelectorAll('[data-chip]')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.getAttribute('data-chip')))
+      {
+        // a truck's first visit (nothing remembered) → Today, with today's sales
+        const { ctx, page, calls } = await open({ dates: null })
+        await page.waitForSelector('[data-reports-totals]', { timeout: 60000 }); await page.waitForTimeout(600)
+        t(`${W} first visit: Today is the ONE chip selected`, (await pressed(page)).join() === 'today', await pressed(page))
+        const r = calls.filter(x => x.action === 'get_report').at(-1)
+        t(`${W} Today asks for today's trading day only (${TODAY})`, r && r.dateFrom === TODAY && r.dateTo === TODAY, r)
+        t(`${W} Today: no "▲ x% on the … before" line`, (await page.locator('[data-reports-change]').count()) === 0)
+        t(`${W} the chips stay in one row (scrolling sideways on a phone)`, await page.evaluate(() => { const c = document.querySelector('[data-reports-chips]'); const tops = [...c.querySelectorAll('[data-chip]')].map(b => Math.round(b.getBoundingClientRect().top)); return new Set(tops).size === 1 && getComputedStyle(c).overflowX === 'auto' }))
+        if (phone) t(`${W} …and on a phone the row scrolls (wider than the screen)`, await page.evaluate(() => { const c = document.querySelector('[data-reports-chips]'); return c.scrollWidth > c.clientWidth }))
+        await shot2(page, '1-today-with-sales', { full: !phone })
+        // Yesterday: one chip, no comparison
+        await page.locator('[data-chip="yesterday"]').click(); await page.waitForTimeout(900)
+        const ry = calls.filter(x => x.action === 'get_report').at(-1)
+        t(`${W} Yesterday: one chip, the day before (${addDays(TODAY, -1)}), no comparison line`, (await pressed(page)).join() === 'yesterday' && ry.dateFrom === addDays(TODAY, -1) && ry.dateTo === addDays(TODAY, -1) && (await page.locator('[data-reports-change]').count()) === 0, { p: await pressed(page), ry })
+        // Choose dates: only Choose dates selected (it used to leave This week lit too)
+        await page.locator('[data-chip="thisWeek"]').click(); await page.waitForTimeout(700)
+        await page.locator('[data-chip="custom"]').click(); await page.waitForSelector('[data-reports-custom]'); await page.waitForTimeout(500)
+        t(`${W} Choose dates: it is the ONE chip selected (This week no longer stays lit)`, (await pressed(page)).join() === 'custom', await pressed(page))
+        await shot2(page, '2-choose-dates', { full: false })
+        // typed dates: Choose dates — or the preset they match exactly
+        await page.locator('[data-custom-from]').fill(addDays(LAST_MON, 1)); await page.waitForTimeout(700)
+        t(`${W} typed dates that match no preset → Choose dates only`, (await pressed(page)).join() === 'custom', await pressed(page))
+        await page.locator('[data-custom-from]').fill(LAST_MON); await page.locator('[data-custom-to]').fill(LAST_SUN); await page.waitForTimeout(700)
+        t(`${W} typed dates that are exactly last week → Last week selected instead`, (await pressed(page)).join() === 'lastWeek', await pressed(page))
+        // Download › For your accountant: "Your accountant uses:" first
+        await page.locator('[data-chip="lastWeek"]').click(); await page.waitForTimeout(800)
+        await page.locator(vis('[data-download-button]')).click(); await page.waitForSelector(vis('[data-download-menu]')); await page.waitForTimeout(300)
+        const usesRow = await txt(page, vis('[data-download-uses]'))
+        const opts = await page.evaluate(() => { const m = [...document.querySelectorAll('[data-download-menu]')].find(x => x.offsetParent); return [...m.querySelectorAll('[data-download-uses-select] option')].map(o => o.textContent.trim()) })
+        t(`${W} Download › For your accountant: first "Your accountant uses:" with Choose… · Xero · QuickBooks · Sage · FreeAgent · Other / not sure`, /^Your accountant uses:/.test(usesRow) && opts.join('|') === 'Choose…|Xero|QuickBooks|Sage|FreeAgent|Other / not sure', { usesRow, opts })
+        t(`${W} …above the files (it is the section's first row)`, await page.evaluate(() => { const m = [...document.querySelectorAll('[data-download-menu]')].find(x => x.offsetParent); const u = m.querySelector('[data-download-uses]'), x = m.querySelector('[data-download-item="xero"]'); return !!u && !!x && u.getBoundingClientRect().top < x.getBoundingClientRect().top }))
+        await page.locator(vis('[data-download-uses-select]')).selectOption('xero'); await page.waitForTimeout(500)
+        t(`${W} choosing Xero saves it and puts Xero first, "· your software" — the menu stays open`, (calls.filter(x => x.action === 'set_accountant_software').at(-1) || {}).software === 'xero' && /Xero import file · your software/.test(await txt(page, vis('[data-download-item="xero"]'))) && (await page.locator(vis('[data-download-menu]')).count()) === 1)
+        await page.waitForTimeout(3500)   // let the "Saved" toast go before the picture
+        await shot2(page, '3-download-accountant-uses', { full: !phone })
+        await ctx.close()
+      }
+      {
+        // FreeAgent → its file is the Accountant report (first), and no connect prompt — with or without the keys
+        const { ctx, page, calls } = await open({ cookies: [['hg-accounting-preview', 'off']], uses: 'xero' })
+        await page.waitForSelector('[data-reports-totals]', { timeout: 60000 }); await page.waitForTimeout(600)
+        await page.locator(vis('[data-download-button]')).click(); await page.waitForSelector(vis('[data-download-menu]'))
+        t(`${W} without the Xero/Intuit keys (as production) the choice is there too`, (await page.locator(vis('[data-download-uses-select]')).count()) === 1)
+        await page.locator(vis('[data-download-uses-select]')).selectOption('freeagent'); await page.waitForTimeout(500)
+        const items = await page.evaluate(() => [...document.querySelectorAll('[data-download-menu]')].filter(m => m.offsetParent).flatMap(m => [...m.querySelectorAll('[data-download-item]')].map(i => i.getAttribute('data-download-item'))))
+        t(`${W} FreeAgent → saved; the Accountant report first`, (calls.filter(x => x.action === 'set_accountant_software').at(-1) || {}).software === 'freeagent' && items.join() === 'summary,orders,accountant,xero,quickbooks,sage,daily', items)
+        await ctx.close()
+      }
+      {
+        const { ctx, page } = await open({ uses: 'sage' })
+        await page.waitForSelector('[data-reports-totals]', { timeout: 60000 }); await page.waitForTimeout(600)
+        t(`${W} Sage chosen (keys or preview on): no "Connect ›" prompt in By day`, (await page.locator('[data-byday-corner="connect"]').count()) === 0)
+        await ctx.close()
+      }
+      {
+        // Today before any sale
+        const { ctx, page } = await open({ empty: true, dates: { key: 'today' } })
+        await page.waitForSelector('[data-reports-no-sales]', { timeout: 60000 }); await page.waitForTimeout(400)
+        const ns = await txt(page, '[data-reports-no-sales]')
+        t(`${W} Today before any sale: "No sales yet today", then "Your last sales were on …" and its button`, (await txt(page, '[data-no-sales-title]')) === 'No sales yet today' && ns.includes(`Your last sales were on ${dayLabel(LAST_SUN)}.`) && (await page.locator('[data-no-sales-show]').count()) === 1, ns)
+        await shot2(page, '4-today-no-sales-yet', { full: false })
+        await page.locator('[data-chip="yesterday"]').click(); await page.waitForTimeout(800)
+        t(`${W} Yesterday with none: "No sales yesterday"`, (await txt(page, '[data-no-sales-title]')) === 'No sales yesterday', await txt(page, '[data-no-sales-title]'))
+        await ctx.close()
+      }
+      {
+        // the 04:00 cut-off: at 01:30 on the truck's clock, "Today" is still last night's trading day
+        const clock = new Date(`${TODAY}T01:30:00Z`)   // London is UTC in winter (29 December)
+        const { ctx, page, calls } = await open({ dates: null, clock })
+        await page.waitForTimeout(1200)
+        const r = calls.filter(x => x.action === 'get_report').at(-1)
+        t(`${W} at 01:30 "Today" is ${addDays(TODAY, -1)} (the market that ran past midnight is one day — the accounting send's 04:00 cut-off)`, r && r.dateFrom === addDays(TODAY, -1) && r.dateTo === addDays(TODAY, -1), r)
+        await ctx.close()
+      }
+
+      head(`WHAT THE RETIRED SCREENS CHECKED — ${W}`)
+      {
+        // reports-sales-1-screens / reports-layout-1-screens / reports-layout-1-live: Reports › Forecasts by its URL
+        const { ctx, page, errors } = await open({ q: '?tab=reports&section=forecasts', waitFor: '[data-forecasts]' })
+        const g = await page.evaluate(() => ({ sideways: document.documentElement.scrollWidth > innerWidth + 1, url: location.search }))
+        t(`${W} ?tab=reports&section=forecasts opens Reports › Forecasts; no sideways scroll; no page error`, (await page.locator('[data-forecasts]').count()) >= 1 && !g.sideways && !errors.length, { g, errors: errors.slice(0, 2) })
+        await shot2(page, 'r1-forecasts', { full: false })
+        await ctx.close()
+      }
+      {
+        // reports-sales-1-screens: Settings — Loyalty then Reviews; no Accounting any more (reports-one-1); Order settings without the reviews card
+        const { ctx, page, errors } = await open({ q: '?tab=settings', dates: null, waitFor: '[data-settings-reviews]' })
+        await page.waitForTimeout(1200)
+        const tabs = await page.evaluate(() => [...document.querySelectorAll('[data-settings-tab]')].filter(b => b.getClientRects().length).map(b => b.textContent.trim()))
+        const li = tabs.indexOf('Loyalty'), ri = tabs.indexOf('Reviews')
+        t(`${W} the Settings bar: … Loyalty, Reviews … and no Accounting`, li >= 0 && ri === li + 1 && !tabs.includes('Accounting'), tabs)
+        t(`${W} Order settings no longer holds the Google reviews card; Reviews does`, (await page.locator('#order-settings [data-reviews-card], #order-settings :text("Ask for Google reviews")').count()) === 0 && (await page.locator('#reviews :text("Ask for Google reviews")').count()) >= 1)
+        t(`${W} Settings › Loyalty is shown on localhost by default (no cookie)`, await page.locator('[data-settings-loyalty]').isVisible())
+        await shot2(page, 'r2-settings', { full: false })
+        // reports-sales-1-screens: the ? menu's Dev preview
+        await page.locator('button[aria-label="User menu"]:visible').first().click(); await page.waitForSelector('[data-dev-preview]', { timeout: 10000 }); await page.waitForTimeout(300)
+        const dp = await page.evaluate(() => [document.querySelector('[data-dev-preview-loyalty]')?.getAttribute('data-dev-preview-loyalty'), document.querySelector('[data-dev-preview]')?.innerText.replace(/\s+/g, ' ')])
+        t(`${W} the ? menu: "DEV PREVIEW" with "Loyalty" (on) and "Accounting connection"`, dp[0] === 'on' && /DEV PREVIEW/i.test(dp[1]) && /Loyalty/.test(dp[1]) && /Accounting connection/.test(dp[1]), dp)
+        await Promise.all([page.waitForEvent('load', { timeout: 60000 }), page.locator('[data-dev-preview-loyalty] button[role=switch]').click()])
+        await page.waitForSelector('[data-settings-reviews]', { timeout: 180000 }); await page.waitForTimeout(1500)
+        t(`${W} Loyalty off → the cookie hg-loyalty-local=off, Settings › Loyalty gone`, (await ctx.cookies()).some(c => c.name === 'hg-loyalty-local' && c.value === 'off') && !(await page.locator('[data-settings-loyalty]').isVisible()))
+        t(`${W} settings: no page error`, !errors.length, errors.slice(0, 2))
+        await ctx.close()
+      }
+      {
+        // costs-accounts-1-screens: Menu's item editor "Cost to make" — read back, saved by set_item_cost (never upsert_item)
+        const { ctx, page, calls, errors } = await open({ q: '?tab=menu', dates: null, menu: true, waitFor: 'text=Pizzas' })
+        await page.locator('text=Pizzas').first().click()
+        await page.waitForSelector('text=Margherita', { timeout: 10000 })
+        await page.locator('button:has-text("✏️"):visible').first().click()
+        await page.waitForSelector('[data-cost-to-make] input', { timeout: 15000 })
+        await page.waitForFunction(() => document.querySelector('[data-cost-to-make] input')?.value === '3.2', null, { timeout: 8000 }).catch(() => {})
+        await page.locator('[data-cost-to-make]').scrollIntoViewIfNeeded()
+        const seen = await page.evaluate(() => ({ text: document.querySelector('[data-cost-to-make]')?.innerText ?? '', value: document.querySelector('[data-cost-to-make] input')?.value, wide: document.documentElement.scrollWidth > innerWidth + 1 }))
+        t(`${W} item editor: "Cost to make", its help, the dish's cost read back (3.2), no sideways scroll`, /Cost to make/.test(seen.text) && /Optional\. What one portion costs you in ingredients and packaging\. Used only in your reports; customers never see it\./.test(seen.text) && seen.value === '3.2' && !seen.wide, seen)
+        await shot2(page, 'r3-item-editor-cost', { full: false })
+        await page.fill('[data-cost-to-make] input', '3.45'); await page.locator('[data-cost-to-make] input').blur(); await page.waitForTimeout(400)
+        t(`${W} item editor: blur saves through set_item_cost (never upsert_item)`, calls.some(c => c.action === 'set_item_cost' && c.itemId === 'i1' && String(c.cost) === '3.45') && !calls.some(c => c.action === 'upsert_item' && 'cost' in c), calls.filter(c => /item/.test(c.action)).slice(-3))
+        t(`${W} menu: no page error`, !errors.length, errors.slice(0, 2))
         await ctx.close()
       }
 

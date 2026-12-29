@@ -129,6 +129,9 @@ async function bundle(tag, entry, { patches = [], define = {} } = {}) {
     setup(b) {
       // the frozen catalogue switch (Language Phase 2): message imports → the generated files, when it is on
       b.onResolve({ filter: /(^|\/)messages\/(ns\/)?en-(GB|US)(\/[A-Za-z0-9]+)?\.json$/ }, a => { const abs = require('./_lp2-frozen.cjs').resolveMessages(a.path); return abs ? { path: abs } : undefined })
+      // ⚠️ reports-one-2 (29 December 2026): i18n-dev-reload's disk reading OFF, as in production and as scripts/_render-kit.cjs — with
+      // NODE_ENV "development" it handed next-intl PRECOMPILED messages, and every message with an argument failed (INVALID_MESSAGE).
+      b.onResolve({ filter: /^\.\/dev-files$/ }, a => (/[\\/]lib[\\/]i18n$/.test(a.resolveDir) ? { path: 'i18n-dev-files', namespace: 'stub' } : undefined))
       b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'stub' }))
       b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: 'nav', namespace: 'stub' }))
       // next/image and next/link reach node as CommonJS objects, not components; a plain <img>/<a> stands in.
@@ -140,7 +143,8 @@ async function bundle(tag, entry, { patches = [], define = {} } = {}) {
       // itself replaced: every export is a function returning the same throwing stand-in.
       b.onResolve({ filter: /^@supabase\/supabase-js$/ }, () => ({ path: 'dblib', namespace: 'stub' }))
       b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({
-        contents: a.path === 'nav' ? NAV_STUB
+        contents: a.path === 'i18n-dev-files' ? 'export const devFileReading = () => false\nexport const devMessageFile = () => undefined\nexport const devNamespaceFile = () => undefined'
+          : a.path === 'nav' ? NAV_STUB
           : a.path === 'next/image' ? "import { createElement } from 'react'\nexport default function Image(p) { return createElement('img', { alt: p.alt, src: typeof p.src === 'string' ? p.src : '' }) }"
           : a.path === 'next/link' ? "import { createElement } from 'react'\nexport default function Link({ href, children, className }) { return createElement('a', { href: typeof href === 'string' ? href : '', className }, children) }"
           : a.path === 'db' ? "export const supabase = new Proxy({}, { get() { throw new Error('no database in this harness') } })"
@@ -169,7 +173,7 @@ async function bundle(tag, entry, { patches = [], define = {} } = {}) {
     stdin: { contents: entry, resolveDir: REPO, loader: 'tsx' },
     bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', target: 'node20',
     logLevel: 'silent', alias: { '@': REPO },
-    loader: { '.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },
+    loader: { '.css': 'empty', '.module.css': 'empty', '.svg': 'text', '.png': 'empty', '.jpg': 'empty' },
     external: ['react', 'react-dom', 'react/jsx-runtime', 'next', 'next/*', 'puppeteer-core', '@sparticuz/chromium'],
     define: { 'process.env.NODE_ENV': '"development"', 'process.env.NEXT_PUBLIC_PRICING_PUBLISHED': '"true"', ...define },
     plugins: [plugin],
@@ -644,16 +648,20 @@ async function dashboardView() {
   return out
 }
 
-// Manage → Reports: the summary, the orders table (every order expanded), the items table, and the two
-// CSV files exactly as the browser would download them (Blob captured; nothing is written or sent).
+// Manage → Reports: the orders table (every order expanded), the items table, and the two CSV files exactly as the browser would download
+// them (Blob captured; nothing is written or sent).
+// ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): ReportsTab is gone (reports-one-1). The orders and items
+// tables and Export CSV live on, unchanged, in the orders list the report opens (ReportsOrdersView, app/(app)/manage/[token]/page.tsx);
+// that is what is rendered now. The old tab's HTML is RETIRED by name (its summary cards went with it); the list's HTML is checked against
+// its own baseline (scripts/fixtures/money-sweep-reports-one-2.json), and the CSV BYTES are still compared with BEFORE.
 async function reportsView() {
   const F = 'app/(app)/manage/[token]/page.tsx'
   const m = await bundle('reports', `export { __msReports } from '@/${F}'\n` + PROVIDER_EXPORT, {
     patches: [
-      { file: F, states: ['reportData', 'reportLoaded', 'itemView', 'expandedOrders', 'filterMode'] },
+      { file: F, states: ['itemView', 'expandedOrders'] },
       { file: F, from: 'const exportCSV = () => {', to: 'const exportCSV = globalThis.__msCsv = () => {' },
       { file: F, from: 'const exportItemsCSV = () => {', to: 'const exportItemsCSV = globalThis.__msItemsCsv = () => {' },
-      { file: F, append: 'export { ReportsTab as __msReports }' },
+      { file: F, append: 'export { ReportsOrdersView as __msReports }' },
     ],
   })
   const orders = Object.keys(ORDER_CASES).filter(k => k !== 'cancelled').map(k => ({ ...ORDERS[k], customer_email: k === 'pay_at_hatch' ? null : ORDERS[k].customer_email }))
@@ -664,13 +672,11 @@ async function reportsView() {
     orders, eventsMap: { 'ev-1': { venue_name: 'The Green', town: 'Harnessville', van_id: null } }, eventsByDate: {},
     itemCategories: { Margherita: 'Pizzas', Coke: 'Drinks', 'Garlic bread': 'Sides' }, categoryOrder: ['Pizzas', 'Drinks', 'Sides'],
   }
-  const truck = { ...TRUCK, plan: 'max', feature_overrides: {}, trial_expires_at: null, timezone: 'Europe/London' }
-  const api = async () => ({})
+  // The old tab was rendered in event mode with no event chosen; the list is named by the report's dates.
+  const list = () => inManage(m, h(m.__msReports, { orders, reportData, from: '2026-10-09', to: '2026-10-09', onBack: () => {} }))
   const expanded = new Set(orders.map(o => o.order_key))
   const out = {}
-  for (const view of ['orders', 'items']) {
-    out[view] = renderWith({ reportData, reportLoaded: true, itemView: view, expandedOrders: expanded, filterMode: 'event' }, inManage(m, h(m.__msReports, { truck, api })))
-  }
+  for (const view of ['orders', 'items']) out[view] = renderWith({ itemView: view, expandedOrders: expanded }, list())
   // The CSVs: the exporters captured during the render above, run with a stand-in Blob/URL/document.
   const files = []
   const saved = { Blob: globalThis.Blob, URL: globalThis.URL, document: globalThis.document }
@@ -678,7 +684,7 @@ async function reportsView() {
   globalThis.URL = { createObjectURL: b => { files.push({ type: b.type, text: b.parts.join('') }); return 'blob:harness' }, revokeObjectURL() {} }
   globalThis.document = { createElement: () => ({ click() {}, set download(v) { files[files.length - 1].name = v } }) }
   try {
-    renderWith({ reportData, reportLoaded: true, itemView: 'orders', expandedOrders: expanded, filterMode: 'event' }, inManage(m, h(m.__msReports, { truck, api })))
+    renderWith({ itemView: 'orders', expandedOrders: expanded }, list())
     globalThis.__msCsv(); globalThis.__msItemsCsv()
   } finally { Object.assign(globalThis, saved); if (!saved.document) delete globalThis.document; delete globalThis.__msCsv; delete globalThis.__msItemsCsv }
   out.csv = files
@@ -856,7 +862,32 @@ async function eventTypesView() {
   console.log(`  named: collection-anchor-backup-ends-at-end — ${CA.views} order-page view(s): the five times after the event's end removed from BEFORE`)
   console.log(`  named: longer-intervals — ${LONGER.prep} prep select(s), ${LONGER.interval} collection-time select(s), ${LONGER.window} capacity-window select(s) taken back to BEFORE's options`)
   let bad = 0
-  const fail = (msg) => { bad++; if (bad <= 40) console.log('  🔴 ' + msg) }
+  const fail = (msg) => { bad++; if (bad <= 40 || process.env.MS_SHOW_ALL) console.log('  🔴 ' + msg) }
+
+  // ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): ReportsTab is gone (reports-one-1). Its orders / items
+  // HTML leaves are RETIRED by name from BEFORE; the orders list that replaced it (ReportsOrdersView) is compared, leaf for leaf, with its
+  // own baseline (RO2_FILE, written by --write-reports-baseline only when the list changes ON PURPOSE). The CSV BYTES are still compared
+  // with BEFORE; only their NAMES are a named difference — the old tab, in event mode with no event chosen, named them
+  // orders-event-.csv / items-event-.csv; the list names them by the report's dates (orders-2026-10-09-to-2026-10-09.csv).
+  const RO2_FILE = 'scripts/fixtures/money-sweep-reports-one-2.json'
+  const ro2Key = k => /^reports\.(orders|items)(\.|$)/.test(k)
+  const ro2Now = Object.fromEntries([...A].filter(([k]) => ro2Key(k)))
+  if (argv.includes('--write-reports-baseline') && !USD) { fs.writeFileSync(path.join(REPO, RO2_FILE), JSON.stringify(ro2Now, null, 1) + '\n'); console.log(`wrote ${RO2_FILE}: ${Object.keys(ro2Now).length} leaves of the Reports orders list`); return }
+  for (const k of [...B.keys()]) if (ro2Key(k)) B.delete(k)
+  for (const k of Object.keys(ro2Now)) A.delete(k)
+  if (!fs.existsSync(path.join(REPO, RO2_FILE))) fail(`reports-one-2: no baseline ${RO2_FILE} — run --write-reports-baseline`)
+  else {
+    const NB = JSON.parse(read(RO2_FILE))
+    // --usd: the USD list with "$" read as "£" must be the GB baseline (as every other USD leaf is checked against the GB snapshot).
+    const ro2Norm = v => (USD && typeof v === 'string' ? v.replace(/\$/g, '£') : v)
+    for (const [k, v] of Object.entries(NB)) { if (!(k in ro2Now)) fail(`${k} is missing now (reports-one-2 baseline)`); else if (ro2Norm(ro2Now[k]) !== v) fail(`${k} changed from the reports-one-2 baseline${excerpt(v, ro2Norm(ro2Now[k]))}`) }
+    for (const k of Object.keys(ro2Now)) if (!(k in NB)) fail(`${k} is new (not in the reports-one-2 baseline)`)
+    console.log(`  reports-one-2: ${Object.keys(NB).length} orders-list leaves compared with ${RO2_FILE}; the old tab's leaves retired`)
+  }
+  for (const [i, kind] of [[0, 'orders'], [1, 'items']]) {
+    const k = `reports.csv.${i}.name`
+    if (B.get(k) === `${kind}-event-.csv` && A.get(k) === `${kind}-2026-10-09-to-2026-10-09.csv`) B.set(k, A.get(k))
+  }
 
   // ⚠️ ONE MORE NAMED DIFFERENCE — us-layout-fix-2-live-on-date-line (components/TruckListCard.tsx, 18 October 2026,
   // /Users/dominicbonini/dev/usl-out/REPIN-BRIEF.md): "● Live" moves from the range line to the date line, so the order

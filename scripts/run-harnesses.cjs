@@ -73,11 +73,18 @@ function badFetches(src) {
 //   emails-i18n-1.cjs:414   (delivery-5, 16 Dec 2026) the check that the empty-schedule route returns 'switched off' BEFORE it creates a
 //                           database client — it reads the route as text and compares two indexOf positions; the harness itself connects
 //                           to nothing and sends no email (every email is rendered in-process)
+//   demo-emails-dedupe-2.cjs:141/142/144  (reports-one-2, 29 Dec 2026) the check that NO stop link is made when no secret is set: it saves,
+//                           blanks and restores the service-role variable IN ITS OWN PROCESS (the link's fallback secret); it creates no
+//                           client and connects to nothing
+//   app-token-gap.cjs:202   (reports-one-2, 29 Dec 2026) the geocode check's stubbed fetch, which answers the Gemini host only and throws
+//                           for anything else — the URL is compared as a string; nothing leaves the machine
 const SCREEN_EXEMPT_LINES = {
   'compare-fix-2.cjs': ['2e4644cc1eeef40d405d220ad0996f326bb7ff760e40f7b36ae5e673fc2bf11e'],
   'checker-prep-1.cjs': ['5bd59a01bd08d958fc42b8b3a2db1a032927583f97f94938c958d73af5945121', '998db4f527c8c1c3ca816c9b8da79f3584fb18e1f1edbe5f250768a8ca410bc2'],
   'delivery-2.cjs': ['4e3681ad16ce3895e8f322f5531dd068ff1bededb87167bf1e30861ef7f725cd'],
   'emails-i18n-1.cjs': ['94ac29261ecc4149edc4527f92c229a6bfec0a8c08a53ca861efc14f4d84cd4b'],
+  'demo-emails-dedupe-2.cjs': ['349853664f2d4457f7518d68b51f973e9dc527d8fb23b60896556ae18650afab', 'e9e21a2f9c4bb733bb8bcafaf851b038e3a3b11626e363aeb573d7d9734197e4', 'c8d05b5960ac69520a78a6a1a4e1da6c890fcc53ee55e08a06b12d9c86faa469'],
+  'app-token-gap.cjs': ['cf86bafae41e24a500f363c9e886392425c713316102c505c6e17071b21b3177'],
 }
 const lineHash = l => require('crypto').createHash('sha256').update(l.trim()).digest('hex')
 function screen(file, src) {
@@ -172,6 +179,8 @@ for (const name of listed) {
   const out = (r.stdout || '') + (r.stderr || '')
   const last = out.split('\n').filter(l => /^(✅|🔴)/.test(l)).pop() || (r.signal ? `killed by ${r.signal}` : '')
   results.push({ name, code, signal: r.signal || null, secs: ((Date.now() - t0) / 1000).toFixed(1), last, out })
+  // reports-one-2: HG_SWEEP_OUT=<dir> keeps every harness's whole output (<name>.log) and its exit code, to compare two sweeps line by line.
+  if (process.env.HG_SWEEP_OUT) { fs.mkdirSync(process.env.HG_SWEEP_OUT, { recursive: true }); fs.writeFileSync(path.join(process.env.HG_SWEEP_OUT, `${name}.log`), `rc=${code}\n${out}`) }
   console.log(`  ${code === 0 ? '✓' : '🔴'} rc=${String(code).padEnd(3)} ${String(results[results.length - 1].secs).padStart(5)}s  ${name.padEnd(46)} ${last.slice(0, 84)}`)
 }
 

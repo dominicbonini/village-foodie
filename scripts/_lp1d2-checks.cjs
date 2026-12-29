@@ -54,6 +54,10 @@ const ALLOW = [
   { word: 'week commencing', views: /^poster\/US\|(weekly\|(stored|days\.stored)|locale\|headingRuns)/, near: /week commencing/i, reason: 'a STORED poster design (the fixture saved "Week commencing {start} to {end}" as its heading) — stored values are never changed; only the DEFAULT offered to a US truck is "Week of {start}"' },
   { word: 'no trading today', views: /^poster\/US\|weekly\|(stored|days\.stored)/, near: /No trading today/, reason: 'a STORED poster design (its saved days-off text) — stored values are never changed; the US default is "Closed today"' },
   { word: 'trade (operating)', views: /^poster\/US\|weekly\|(stored|days\.stored)/, near: /No trading today/, reason: 'as above: the stored days-off text "No trading today"' },
+  // ⚠️ reports-one-2 (29 December 2026): Reports › Sales' By day total. A US truck reads "3 days open · 3 days closed" — the en-US override
+  // manageReports.one.byDay.trading in messages/en-US.json — but this harness's A reads the FROZEN en-US file (eb7ed44's pair), which
+  // predates the key, so A shows the en-GB words. scripts/reports-one-2.cjs checks the override.
+  { word: 'trade (operating)', views: /^reports\/US\|sales\|/, near: /\d+ trading days?\b/, reason: 'Reports › Sales’ By day total: the en-US override says "days open" (messages/en-US.json, reports-one-2); A reads the frozen eb7ed44 en-US file, which predates the key' },
   { word: 'cancelled', views: /^poster\/US\|caption\|week\.weekCaption$/, near: /CANCELLED, sorry/, reason: 'lib/weekly-post/caption.ts weekCaption() has NO caller in app/ or components/ (the route and screens build the caption from caption-template’s {day-list}, which says "CANCELED" for a US truck) — rendered here only for completeness' },
   // ── WhatsApp preview: what the operator TYPED and what the AI answered (rule 10: AI output is not our words)
   { word: 'do you do', views: /^wada\/US\|preview\|(typing|result\|)/, near: /Do you do (pepperoni|gluten-free bases)\?/, reason: 'fixture data: the question the operator TYPED into the preview box (the placeholder itself reads “Do you have pepperoni?”)' },

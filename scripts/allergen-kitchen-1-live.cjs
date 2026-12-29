@@ -4,7 +4,7 @@
 //   node scripts/allergen-kitchen-1-live.cjs            §A–§B (Manage, mounted — no server, no database)
 //   npx next start -p 3100 &   then   node scripts/allergen-kitchen-1-live.cjs --live      …and §C (the customer order page)
 //
-// ⚠️ MANAGE IS MOUNTED, NOT OPENED (as scripts/costs-accounts-1-screens.cjs / allergen-screens-1): Manage refuses without a signed-in
+// ⚠️ MANAGE IS MOUNTED, NOT OPENED (as scripts/archive/costs-accounts-1-screens.cjs / allergen-screens-1): Manage refuses without a signed-in
 // owner and there is no session for App Tester's. The REAL MenuTab and AllergenWizardModal are bundled and mounted; every api() call
 // goes to an in-memory stand-in that records it, and the import's three server calls (process-menu, process-allergens, commit-menu)
 // are answered by example responses whose BODIES are recorded — so "what would be written" is checked without writing anything.

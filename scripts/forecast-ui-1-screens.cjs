@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // scripts/forecast-ui-1-screens.cjs — forecast-ui-1 (24 December 2026, docs/forecast-ui-1-report.md). THE "NEXT MARKET" PANEL, ON SCREEN.
-// ⚠️ reports-layout-1 (26 Dec 2026): the panel left the dashboard; every scenario now checks it is NOT there (its content: reports-layout-1-screens).
+// ⚠️ reports-layout-1 (26 Dec 2026): the panel left the dashboard; every scenario now checks it is NOT there (its content: reports-one-1-screens).
 //
 //   1 · the ONE dev server is running:  npm run dev   (http://localhost:3000)
 //   2 · node scripts/forecast-ui-1-screens.cjs        WIDTHS=390,1280 (default)  ONLY_SCEN=forecast,details,newpitch,staff,planoff,live
@@ -153,7 +153,7 @@ async function wire(page, sc, token, asked) {
   return errors
 }
 
-// (reports-layout-1: the panel's geometry check went with the panel — its layout is checked in Manage › Reports › Forecasts, scripts/reports-layout-1-screens.cjs)
+// (reports-layout-1: the panel's geometry check went with the panel — its layout is checked in Manage › Reports › Forecasts, scripts/reports-one-1-screens.cjs (the retired reports-layout-1-screens' checks))
 
 async function run() {
   const browser = await pw.chromium.launch()
@@ -176,7 +176,7 @@ async function run() {
           await page.waitForSelector('#dashboard-event-bar', { timeout: 60000 })
           // ⚠️ RE-PINNED (reports-layout-1, 26 Dec 2026, docs/reports-layout-1-report.md): the dashboard is for live service only — the Next
           //    market panel is gone from the Orders tab in EVERY state (before a market, during it), and the outlook is never asked here. Its
-          //    content is checked on Manage › Reports › Forecasts by scripts/reports-layout-1-screens.cjs.
+          //    content is checked on Manage › Reports › Forecasts by scripts/reports-one-1-screens.cjs (the retired reports-layout-1-screens' checks).
           await page.waitForTimeout(3500)
           t(`${id}: no Next market panel on the dashboard (reports-layout-1)`, (await page.locator('[data-next-market]').count()) === 0)
           t(`${id}: get_market_outlook never asked by the dashboard`, asked.n === 0, `asked ${asked.n}×`)

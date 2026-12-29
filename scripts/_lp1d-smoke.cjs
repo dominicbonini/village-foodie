@@ -8,12 +8,15 @@ const M_FILE = 'app/(app)/manage/[token]/page.tsx'
 async function views(ctx) {
   const { kit, h, html, states, GB, US, inManage, PROVIDERS } = ctx
   const out = {}
-  const ST = states(M_FILE, ['filterMode', 'recentEvents', 'reportEventId', 'teamMembers', 'invitingMember', 'editingOwnProfile', 'message', 'result', 'error'])
+  // ⚠️ reports-one-2 (29 December 2026): ReportsTab is gone (reports-one-1) — Reports › Sales (components/manage/reports/ReportsSales.tsx) and the
+  // orders list it opens (ReportsOrdersView) are the Reports views now; its old states (filterMode, recentEvents, reportEventId) went with it.
+  const ST = states(M_FILE, ['teamMembers', 'invitingMember', 'editingOwnProfile', 'message', 'result', 'error'])
   const DEL = 'components/manage/DeleteAccountSection.tsx', PAY = 'components/manage/PaymentsTab.tsx'
   let M
   try {
     M = await kit.bundle('lp1d-smoke', [
-      `export { BillingTab, ReportsTab, TeamTab, WhatsAppReplyPreview, WhatsAppSetupControl } from '@/${M_FILE}'`,
+      `export { BillingTab, ReportsOrdersView, TeamTab, WhatsAppReplyPreview, WhatsAppSetupControl } from '@/${M_FILE}'`,
+      "export { ReportsSales } from '@/components/manage/reports/ReportsSales'",
       "export * as PAY from '@/components/manage/PaymentsTab'",
       "export * as SOC from '@/components/manage/SocialPosts'",
       "export * as DEL from '@/components/manage/DeleteAccountSection'",
@@ -21,7 +24,7 @@ async function views(ctx) {
       PROVIDERS,
     ].join('\n'), {
       patches: [
-        { file: M_FILE, append: 'export { BillingTab, ReportsTab, TeamTab, WhatsAppReplyPreview, WhatsAppSetupControl }' },
+        { file: M_FILE, append: 'export { BillingTab, ReportsOrdersView, TeamTab, WhatsAppReplyPreview, WhatsAppSetupControl }' },
         { file: M_FILE, from: "import { createPortal } from 'react-dom'", to: 'const createPortal = (el: any) => el' },
         { file: M_FILE, states: ST },
         { file: DEL, states: states(DEL, ['summary', 'open', 'typed']) },
@@ -39,9 +42,9 @@ async function views(ctx) {
     safe('billing|max', () => html({}, W(h(M.BillingTab, { truck }))))
     safe('billing|starter', () => html({}, W(h(M.BillingTab, { truck: { ...truck, plan: 'starter' } }))))
     safe('billing|trial', () => html({}, W(h(M.BillingTab, { truck: { ...truck, plan: 'pro', trial_expires_at: '2026-10-20T00:00:00Z' } }))))
-    const recent = [{ id: 'e-sep', event_date: '2026-09-05', venue_name: 'The Green' }, { id: 'e-oct', event_date: '2026-10-10', venue_name: 'The Market' }]
-    safe('reports|picker', () => html({ filterMode: 'event', recentEvents: recent, reportEventId: '' }, W(h(M.ReportsTab, { truck, api }))))
-    safe('reports|default', () => html({}, W(h(M.ReportsTab, { truck, api }))))
+    // Reports › Sales' first paint (Today, reading) and the orders list with no orders.
+    safe('reports|default', () => html({}, W(h(M.ReportsSales, { truck: { id: 'test-truck', ...truck }, api, showToast: noop, hasAdvanced: true, onOpenMenu: noop, onOpenBilling: noop, connectHref: () => '#', renderOrders: () => null }))))
+    safe('reports|orders', () => html({}, W(h(M.ReportsOrdersView, { orders: [], reportData: null, from: '2026-10-09', to: '2026-10-09', onBack: noop }))))
     const team = { truck, token: 'harness', api, showToast: noop, currentUserEmail: 'owner@example.test', currentUserFirstName: 'Olive', currentUserLastName: 'Owner', currentUserPhone: null,
       currentUserId: 'u-1', ownerEmail: 'owner@example.test', ownerAuthUserId: 'u-1', userRole: 'owner', initialPendingEmailChange: null, onProfileSaved: noop }
     safe('team|owner', () => html({}, W(h(M.TeamTab, team))))

@@ -253,7 +253,7 @@ function memDb(seed) {
     t('READ-ONLY: looking writes nothing (no close, no insert, no update)', db.writes.length === writesBefore && db.T.accounting_days.length === 1, db.writes.slice(writesBefore))
     t('the default range: the last 14 days, ending at the last day that can be complete (9 December), newest first', r.ok && r.from === '2026-11-26' && r.to === '2026-12-09' && r.days.length === 14 && r.days[0].day === '2026-12-09')
     const by = Object.fromEntries(r.days.map(d => [d.day, d]))
-    // the screens harness (scripts/reports-layout-1-screens.cjs) draws this real answer
+    // the screens harness (scripts/reports-one-1-screens.cjs (the retired reports-layout-1-screens' checks)) draws this real answer
     fs.mkdirSync(path.join(REPO, 'docs/reports-layout-1'), { recursive: true }); fs.writeFileSync(path.join(REPO, 'docs/reports-layout-1/history-example.json'), JSON.stringify(r, null, 1) + '\n')
     t('9 Dec: Waiting — close Night Market to finish this day (the open event, auto-close off)', by['2026-12-09'].status === 'waiting' && by['2026-12-09'].waitingEvent === 'Night Market' && by['2026-12-09'].total === null)
     t('8 Dec: worked out now, exactly as a download would freeze it (£20.00), not closed, connected → "Sending soon" (loyalty-3 9c)', by['2026-12-08'].totalMinor === 2000 && by['2026-12-08'].closed === false && by['2026-12-08'].status === 'sending' && by['2026-12-08'].total === '£20.00', by['2026-12-08'])

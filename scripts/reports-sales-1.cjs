@@ -81,7 +81,7 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
       && page.connection.drafts === true && page.providers.join() === 'xero,quickbooks' && page.needsKeys.length === 2)
     t('the preview page keeps the truck\'s plan (Pay as you go: locked)', DEV.previewAccountingPage('connected', false, 'VAT', []).planAllows === false)
     t('the preview\'s fixture is accounting-1-screens\' "connected" connection (same rows, picks and tax rows)', (() => {
-      const src = read('scripts/accounting-1-screens.cjs'); const c = DEV.PREVIEW_CONNECTION
+      const src = read('scripts/archive/accounting-1-screens.cjs'); const c = DEV.PREVIEW_CONNECTION
       return /orgName: 'Pizza Kitchen Ltd'/.test(src) && /reference: 'HG-20261201-SALES'/.test(src) && c.rows.map(r => `${r.row}:${r.picked}`).join() === 'sales:A200,delivery:A200,tips:ATIP,online:ASTR,cash:ACSH,card:ACRD,unmarked:AWLK'
         && c.taxRows.map(r => r.picked).join() === 'NONE,OUTPUT2' && c.lastSent.amount === '£604.50'
     })())

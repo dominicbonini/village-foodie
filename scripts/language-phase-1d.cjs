@@ -179,6 +179,10 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
     for (const l of [...f.map(x => `[F] ${x}`), ...a.map(x => `[A] ${x}`)].join('\n').split('\n').filter(l => /render errors|skipped/.test(l))) console.log(`  ⚠️ ${l}`)
   } else console.log('--reuse: the last F and A captures (node_modules/.cache/lp1d-runs)')
   const BEFORE = load(BEFORE_DIR), F = load(path.join(RUNS, 'F')), A = load(path.join(RUNS, 'A'))
+  // ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): ReportsTab's event picker is gone (reports-one-1) — its
+  // smoke view is RETIRED by name (absent now; asserted below). Reports' smoke views are Reports › Sales' first paint and its orders list.
+  const reportsPicker = Object.keys(BEFORE).filter(id => /^smoke\/(GB|US)\|reports\|picker$/.test(id))
+  for (const id of reportsPicker) delete BEFORE[id]
   const ids = Object.keys(BEFORE)
   const isUS = id => id.split('/').slice(1).join('/').split('|')[0] === 'US'
   const area = id => id.split('/')[0]
@@ -192,6 +196,7 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
   const errs = ids.filter(id => typeof BEFORE[id] === 'string' && BEFORE[id].startsWith('ERROR'))
   t(`every BEFORE view rendered (no ERROR)`, errs.length === 0, errs.slice(0, 10).join(', '))
   for (const id of ids) { if (!(id in F)) t(`${id}: still rendered (F)`, false); if (!(id in A)) t(`${id}: still rendered (A)`, false) }
+  for (const id of reportsPicker) t(`${id}: RETIRED by reports-one-2 (ReportsTab's event picker) — no longer rendered (F and A)`, !(id in F) && !(id in A))
   const newViews = Object.keys(A).filter(id => !(id in BEFORE))
   if (newViews.length) console.log(`  ${newViews.length} view(s) exist only AFTER (not compared with BEFORE; the US-words check still reads them): ${newViews.slice(0, 10).join(', ')}${newViews.length > 10 ? ' …' : ''}`)
   const split = (() => { try { execFileSync(process.execPath, ['scripts/split-messages.cjs', '--check'], { cwd: REPO, stdio: 'pipe' }); return null } catch (e) { return String(e.stdout || e.message).trim() } })()

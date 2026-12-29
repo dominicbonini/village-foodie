@@ -547,7 +547,8 @@ const NAMED = [
       expect: b => mapStrings(b, x => stProps(x, 'MenuTab', require('./_lp-costs-accounts-1.cjs').menuProp)) },
     { id: 'costs-accounts-1-report-accounts', country: 'both', agent: 'costs-accounts-1 (4 Nov 2026)',
       what: '⚠️ RE-PINNED (costs-accounts-1, 4 November 2026): get_report\'s answer gains `report.accounts` (one row per order, for the "For your accountant" card; owners and managers). STRUCTURAL: with exactly that key taken out, F equals the expected answer byte for byte, and its rows are a list.',
-      views: id => /^api\/(GB|US)\|manage\|report\./.test(id),
+      // ⚠️ reports-one-2: only the answers WITH orders carry `accounts` — the two empty answers are reports-one-1-last-sale's.
+      views: id => /^api\/(GB|US)\|manage\|report\./.test(id) && !/\|report\.(empty|whatsappOnly)$/.test(id),
       proveWith: (exp, f) => require('./_lp-costs-accounts-1.cjs').proveReportAccounts(exp, f) },
   ] : []),
   // ── ⚠️ RE-PINNED (capacity-one-source-1, 13 November 2026, docs/capacity-one-source-1-report.md) ───────────────────────────
@@ -610,6 +611,31 @@ const NAMED = [
   //    A missing or bad Manage link reads "This link is no longer valid. Open Manage from your latest link." (link_invalid); geocode
   //    needs the link. PRECISE (scripts/_named-security-tidy-1.cjs entries1d2).
   ...require('./_named-security-tidy-1.cjs').entries1d2(),
+  // ── ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md) ─────────────────────────────────────────────
+  //    get_report with no sales answers `lastSaleDate` after `report` ("Your last sales were on …", reports-one-1): null or a date.
+  //    STRUCTURAL: with exactly that key taken out, F equals the expected answer byte for byte.
+  { id: 'reports-one-1-last-sale', country: 'both', agent: 'reports-one-2 (29 Dec 2026)',
+    what: '⚠️ RE-PINNED (reports-one-2, 29 December 2026): get_report with no sales answers `lastSaleDate` (null or YYYY-MM-DD) after `report` (reports-one-1). STRUCTURAL: with that key taken out, F equals the expected answer.',
+    views: id => /^api\/(GB|US)\|manage\|report\.(empty|whatsappOnly)$/.test(id),
+    proveWith: (exp, f) => {
+      const problems = []
+      try {
+        const body = JSON.parse(f.body), keys = Object.keys(body)
+        if (!('lastSaleDate' in body)) problems.push('no lastSaleDate')
+        else if (!(body.lastSaleDate === null || /^\d{4}-\d{2}-\d{2}$/.test(body.lastSaleDate))) problems.push(`lastSaleDate is ${JSON.stringify(body.lastSaleDate)}`)
+        else if (keys.indexOf('lastSaleDate') !== keys.indexOf('report') + 1) problems.push(`lastSaleDate is not right after report (${keys.join(', ')})`)
+        delete body.lastSaleDate
+        if (JSON.stringify({ ...f, body: JSON.stringify(body) }) !== JSON.stringify(exp)) problems.push('with lastSaleDate taken out, the answer differs from the expected one')
+      } catch (e) { problems.push(`unreadable: ${e.message}`) }
+      return { ok: problems.length === 0, problems }
+    } },
+  //    reports-one-1 moved Export CSV into the orders list the report opens (ReportsOrdersView): the same bytes, but the FILE NAME is
+  //    orders-<from>-to-<to>.csv for every case — the report has no event mode (an event's file is named by its date) and no van suffix
+  //    (the market filter replaced the van filter). PRECISE: exactly those names in the csvfiles view.
+  { id: 'reports-one-1-csv-names', country: 'both', agent: 'reports-one-2 (29 Dec 2026)',
+    what: '⚠️ RE-PINNED (reports-one-2, 29 December 2026): the CSV file names — an event\'s file is orders-<date>-to-<date>.csv (was orders-event-<id>.csv), a van\'s file loses its -<van> suffix. PRECISE.',
+    views: id => /^reports\/(GB|US)\|csvfiles$/.test(id),
+    expect: b => mapStrings(b, x => x.replace(/^(orders|items)-event-ev-b\.csv$/, '$1-2026-10-05-to-2026-10-05.csv').replace(/^(orders|items)-event-ev-d\.csv$/, '$1-2026-09-20-to-2026-09-20.csv').replace(/^((?:orders|items)-\d{4}-\d{2}-\d{2}-to-\d{4}-\d{2}-\d{2})-(big-red-cafe|unassigned)\.csv$/, '$1.csv')) },
   // ── ⚠️ RE-PINNED (mondo-payments-1, 29 December 2026, docs/mondo-payments-1-report.md) ─────────────────────────────────────────
   //    Manage hands PaymentsTab the owner's email it already has (`ownerEmail`, after `showToast`) so a refusal can name the owner
   //    shortened. The shell fixture has no owner email: it records as null. PRECISE.

@@ -7,7 +7,8 @@
 //                                    settings (the 5th argument: its locale on 460ba55, its TimeSettings after Phase 2).
 //   …|card|…                        components/TruckListCard.tsx (full HTML) on a September and an October date.
 //   …|inbound|…                     app/api/inbound-schedule/route.ts — the review email's date (`fmtDate`), see below.
-//   …|manage|reports|…              app/manage/[token]/page.tsx ReportsTab — the event picker's labels (full HTML).
+//   …|manage|reports|…              RETIRED (reports-one-2, 29 December 2026): ReportsTab and its event picker are gone (reports-one-1);
+//                                   language-phase-2.cjs asserts the view is absent. Reports › Sales' dates: language-phase-1d2 (reports area).
 //   …|manage|schedule|…             app/manage/[token]/page.tsx ScheduleTab — the event cards' date blocks (full HTML).
 //   …|rows|demo|…                   lib/provision-demo.ts — the rows a demo is provisioned with (scripts/_fake-pg.cjs),
 //                                    asked for in the country (`country`, Phase 2; 460ba55 ignores it → the GB demo).
@@ -92,18 +93,18 @@ async function views(ctx) {
     }
   }
 
-  // Manage: Reports' event picker and the Schedule tab's event cards — the page's own components, full HTML.
+  // Manage: the Schedule tab's event cards — the page's own component, full HTML. (Reports' event picker: retired, see the header.)
   {
     let M = null
     try {
       M = await kit.bundle('lp2-manage', [
-        `export { ReportsTab, ScheduleTab } from '@/${MANAGE}'`, "export { I18nContext } from '@/lib/i18n/use-t'",
+        `export { ScheduleTab } from '@/${MANAGE}'`, "export { I18nContext } from '@/lib/i18n/use-t'",
         "export { CountrySettingsProvider } from '@/components/CountrySettingsProvider'", "export { MoneyProvider } from '@/components/MoneyContext'",
         "export { TruckTimeContext } from '@/components/TruckTimeContext'",
       ].join('\n'), {
         patches: [
-          { file: MANAGE, append: 'export { ReportsTab, ScheduleTab }' },
-          { file: MANAGE, states: ['filterMode', 'recentEvents', 'reportEventId', 'events', 'loadingEvents', 'showPast'] },
+          { file: MANAGE, append: 'export { ScheduleTab }' },
+          { file: MANAGE, states: ['events', 'loadingEvents', 'showPast'] },
         ],
       })
     } catch (e) { for (const cc of ['GB', 'US']) out[`${cc}|manage|bundle`] = 'ERROR ' + String(e.message).slice(0, 300) }
@@ -111,11 +112,9 @@ async function views(ctx) {
       const cc = C.cc
       const truck = { ...C.TRUCK, timezone: C.time.timeZone, country: cc, plan: 'max', features: {}, feature_overrides: {} }
       const api = async () => ({})
-      const recent = [{ id: 'e-sep', event_date: DATES.sep, venue_name: 'The Green' }, { id: 'e-oct', event_date: DATES.oct, venue_name: 'The Market' }]
       const settings = cc === 'US' ? { ...US_ON() } : GB_ROW()
       const W = el => h(M.CountrySettingsProvider, { settings }, h(M.MoneyProvider, { fmt: C.fmt }, h(M.TruckTimeContext.Provider, { value: C.time },
         M.I18nContext ? h(M.I18nContext.Provider, { value: { locale: cc === 'US' ? 'en-US' : 'en-GB', setLocale() {} } }, el) : el)))
-      out[`${cc}|manage|reports|picker`] = html({ filterMode: 'event', recentEvents: recent, reportEventId: '' }, W(h(M.ReportsTab, { truck, api })))
       const events = [
         { id: 'e-sep', truck_id: 'test-truck', event_date: DATES.sep, start_time: '17:00', end_time: '21:00', venue_name: 'The Green', town: 'Harnessville', status: 'confirmed', source: 'operator' },
         { id: 'e-oct', truck_id: 'test-truck', event_date: DATES.oct, start_time: '17:00', end_time: '21:00', venue_name: 'The Market', town: 'Harnessville', status: 'unconfirmed', source: 'scraper' },

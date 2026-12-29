@@ -4,7 +4,7 @@
 //   npx next start -p 3100 &   then   node scripts/deals-order-1-live.cjs --live "<name 1>|<name 2>|<name 3>"   …and §3
 //
 // ⚠️ WHY MANAGE IS MOUNTED, NOT OPENED: Manage refuses without a signed-in owner (lib/truck-access.ts — deny by default), and this
-// script has no session for App Tester's owner and must not mint one. So, as scripts/costs-accounts-1-screens.cjs does, the REAL
+// script has no session for App Tester's owner and must not mint one. So, as scripts/archive/costs-accounts-1-screens.cjs does, the REAL
 // DealsTab and MenuTab from app/(app)/manage/[token]/page.tsx are bundled for the browser and mounted; their `api` is answered by a
 // small stand-in that saves exactly what app/api/manage/route.ts saves (update_bundle_order / update_category_order: that row's
 // sort_order) and lists in the route's order (sort_order, then created_at). It keeps its rows in the page's localStorage, so a

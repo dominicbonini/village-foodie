@@ -201,8 +201,10 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
     t('every base has every new key', !missing.length, missing.slice(0, 10))
     t('none is left in English', !same.length, same.slice(0, 12))
     t('placeholders kept', !ph.length, ph.slice(0, 10))
-    const engCopies = LOCALES.filter(l => l.startsWith('en-') && l !== 'en-GB' && fs.existsSync(path.join(REPO, `messages/${l}.json`))).filter(l => NEW.some(k => get(JSON.parse(read(`messages/${l}.json`)), k) !== undefined))
-    t('no English regional file copies the new words (they inherit en-GB)', !engCopies.length, engCopies)
+    // ⚠️ RE-PINNED (reports-one-2, 29 December 2026): en-US now OVERRIDES one.byDay.trading ("3 days open") — an override in other words is
+    // allowed; a COPY of the en-GB text is still refused.
+    const engCopies = LOCALES.filter(l => l.startsWith('en-') && l !== 'en-GB' && fs.existsSync(path.join(REPO, `messages/${l}.json`))).filter(l => NEW.some(k => { const v = get(JSON.parse(read(`messages/${l}.json`)), k); return v !== undefined && v === get(en, k) }))
+    t('no English regional file copies the new words (they inherit en-GB; an override says something else)', !engCopies.length, engCopies)
     const REMOVED = ['manageReports.sales.followsDates', 'manageReports.sales.dlOrders', 'manageReports.filter.viewReport', 'manageReports.filter.filterBy', 'manageReports.presets.lastTaxYear', 'manageReports.revenue.title',
       'manageReports.daily.title', 'manageReports.accountingTab.summariesTitle', 'manageReports.accounting.noSales', 'manageSettings.accounting.createForMe', 'manageSettings.accounting.stripeNote', 'manageSettings.sections.accounting']
     const all = fs.readdirSync(path.join(REPO, 'messages')).filter(f => f.endsWith('.json'))

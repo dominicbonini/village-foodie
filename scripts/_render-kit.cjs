@@ -117,6 +117,13 @@ export const useServerInsertedHTML = () => {}   // country-detection-fixes: Loca
           const abs = LP2.resolveMessages(a.path)
           return abs ? { path: abs } : undefined
         })
+        // ⚠️ reports-one-2 (29 December 2026, docs/reports-one-2-report.md): i18n-dev-reload's DISK READING is off in every bundle, as in
+        // production. Bundles are built with NODE_ENV "development", which switched lib/i18n/dev-files.ts on: it hands the registry the
+        // messages PRECOMPILED (icu-minify), which only next-intl's precompile runtime can format — so since 10 December every message with an
+        // argument rendered as its KEY (INVALID_MESSAGE) in a kit render, and the frozen catalogue (HG_MESSAGES_FROZEN) was bypassed. The
+        // stub sends every read down the normal path: the catalog modules' imports, which the frozen switch above resolves.
+        // HG_KIT_DEV_FILES=on keeps the disk reading (only for a deliberate check of it).
+        if (process.env.HG_KIT_DEV_FILES !== 'on') b.onResolve({ filter: /^\.\/dev-files$/ }, a => (/[\\/]lib[\\/]i18n$/.test(a.resolveDir) ? { path: 'i18n-dev-files', namespace: 'stub' } : undefined))
         b.onResolve({ filter: /^server-only$/ }, () => ({ path: 'server-only', namespace: 'stub' }))
         b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: 'nav', namespace: 'stub' }))
         b.onResolve({ filter: /^next\/(image|link)$/ }, a => ({ path: a.path, namespace: 'stub' }))
@@ -130,6 +137,7 @@ export const useServerInsertedHTML = () => {}   // country-detection-fixes: Loca
         }
         b.onLoad({ filter: /.*/, namespace: 'stub' }, a => ({
           contents: a.path.startsWith('custom:') ? stubs[a.path.slice(7)]
+            : a.path === 'i18n-dev-files' ? 'export const devFileReading = () => false\nexport const devMessageFile = () => undefined\nexport const devNamespaceFile = () => undefined'
             : a.path === 'nav' ? NAV_STUB
             : a.path === 'next/image' ? "import { createElement } from 'react'\nexport default function Image(p) { return createElement('img', { alt: p.alt, src: typeof p.src === 'string' ? p.src : '' }) }"
             : a.path === 'next/link' ? "import { createElement } from 'react'\nexport default function Link({ href, children, className }) { return createElement('a', { href: typeof href === 'string' ? href : '', className }, children) }"

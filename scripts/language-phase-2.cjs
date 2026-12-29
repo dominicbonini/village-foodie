@@ -179,6 +179,10 @@ function filesIn(dir) { const out = []; const w = d => { for (const f of fs.read
     const r = DEMO2.apply(id)
     if (r.retired) { demo2.retired.push(id); delete BEFORE[id] } else if (r.listed && !(id in A && JSON.stringify(A[id]) === JSON.stringify(BEFORE[id]))) { demo2.listed.push(id); delete BEFORE[id] }
   }
+  // ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): ReportsTab's event picker is gone (reports-one-1) — its
+  // view is RETIRED by name: it must be absent now, and it leaves the comparison.
+  const reportsPicker = Object.keys(BEFORE).filter(id => /^2\/extra\/(GB|US)\|manage\|reports\|picker$/.test(id))
+  for (const id of reportsPicker) delete BEFORE[id]
   const ids = Object.keys(BEFORE)
   const isUS = id => id.split('/').slice(2).join('/').split('|').includes('US')
   const area = id => id.split('/').slice(0, 2).join('/')
@@ -191,6 +195,7 @@ function filesIn(dir) { const out = []; const w = d => { for (const f of fs.read
   head(`views: BEFORE ${ids.length} · F ${Object.keys(F).length} · A ${Object.keys(A).length} (GB ${ids.filter(i => !isUS(i)).length}, US ${ids.filter(isUS).length})`)
   for (const id of ids) { if (!(id in F)) t(`${id}: still rendered (F)`, false); if (!(id in A)) t(`${id}: still rendered (A)`, false) }
   for (const id of demo2.retired) t(`${id}: RETIRED by demo-2 — no longer rendered (F and A)`, !(id in F) && !(id in A))
+  for (const id of reportsPicker) t(`${id}: RETIRED by reports-one-2 (ReportsTab's event picker) — no longer rendered (F and A)`, !(id in F) && !(id in A))
   if (demo2.listed.length) console.log(`  ${demo2.listed.length} view(s) LISTED as changed on purpose by demo-2 (scripts/_demo2-named.cjs) and proved in scripts/demo-2.cjs`)
   const newViews = Object.keys(A).filter(id => !(id in BEFORE))
   if (newViews.length) console.log(`  ${newViews.length} view(s) exist only AFTER (not compared with BEFORE; the US-words and ticket checks still read them): ${newViews.slice(0, 10).join(', ')}${newViews.length > 10 ? ' …' : ''}`)

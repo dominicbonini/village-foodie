@@ -21,7 +21,8 @@ const M_FILE = 'app/(app)/manage/[token]/page.tsx'
 const TOASTS = 'lib/useToasts.ts'
 
 // The page's in-file components that are tab bodies (stand-ins in the shell views).
-const IN_FILE_TABS = ['MenuTab', 'ModifiersTab', 'DealsTab', 'ScheduleTab', 'SettingsTab', 'ReportsTab', 'TeamTab', 'BillingTab']
+// ⚠️ reports-one-2 (29 December 2026): the Reports tab's body is ReportsArea since reports-one-1 (ReportsTab is gone).
+const IN_FILE_TABS = ['MenuTab', 'ModifiersTab', 'DealsTab', 'ScheduleTab', 'SettingsTab', 'ReportsArea', 'TeamTab', 'BillingTab']
 // Imported components the shell draws, answered by stand-ins.
 const STUB_SPECS = ['@/components/manage/SocialPosts', '@/components/manage/PaymentsTab', '@/components/manage/ChargesCard',
   '@/components/manage/TakingPaymentPanel', '@/components/manage/KitchenCapacitySection', '@/components/manage/Walkthrough',

@@ -11,6 +11,10 @@
 //   node scripts/language-phase-1d2.cjs --areas=reports,api                            capture/compare only those areas
 //   node scripts/language-phase-1d2.cjs --recapture     BEFORE, from a clean `git worktree` of 826471a — captured TWICE and
 //                                                      byte-compared — into scripts/fixtures/language-phase-1d2-before/
+//   node scripts/language-phase-1d2.cjs --write-reports-baseline   (reports-one-2) capture A for `reports` and write the NEW screens'
+//                                                      baseline scripts/fixtures/language-phase-1d2-reports-one-2.json.gz — only when
+//                                                      Reports › Sales changes ON PURPOSE, never to make a run pass
+//   node scripts/language-phase-1d2.cjs --parallel     capture every area at once (the old way; default is one at a time)
 //   node scripts/language-phase-1d2.cjs --write-gb-named   write scripts/fixtures/language-phase-1d2-gb-named.json from the
 //                                                      actual en-GB diff (F's words → A's words)
 //
@@ -62,6 +66,9 @@ const FROZEN_GB = 'scripts/fixtures/language-phase-1d2-messages-before.en-GB.jso
 const GB_NAMED_FILE = path.join(REPO, 'scripts/fixtures/language-phase-1d2-gb-named.json')
 const US_CHANGED_FILE = path.join(REPO, 'scripts/fixtures/language-phase-1d2-us-changed.txt')
 const RUNS = path.join(REPO, 'node_modules/.cache/lp1d2-runs')
+// reports-one-2: the NEW Reports screens' own baseline (Reports › Sales and its orders list did not exist at 826471a).
+const REPORTS_BASELINE = path.join(REPO, 'scripts/fixtures/language-phase-1d2-reports-one-2.json.gz')
+const isNewReportsView = id => /^reports\/(GB|US)\|(sales|orders)\|/.test(id)
 const ALL_AREAS = ['shell', 'reports', 'payments', 'social', 'poster', 'wada', 'api', 'smoke-menu', 'smoke-schedule', 'smoke-settings', 'smoke-copy', 'smoke-api', 'smoke-dash']
 const AREAS = (arg('areas') || ALL_AREAS.join(',')).split(',').filter(Boolean)
 const SECTIONS = (arg('only') || 'gb,keys,us,words,smoke,api,legal,bytes,literals').split(',')
@@ -92,16 +99,23 @@ if (arg('capture-to')) {
 }
 
 // ══ capturing ═════════════════════════════════════════════════════════════════════════════════════════════
-/** Captures every area in parallel in `cwd`, into `dir`, with `env` (the switch). Resolves to the logs. */
-function captureAll(cwd, dir, env, areas = AREAS) {
+/** Captures every area in `cwd`, into `dir`, with `env` (the switch). Resolves to the logs.
+ *  ⚠️ reports-one-2 (29 December 2026): ONE CAPTURE AT A TIME by default (the sweep's memory rule — 13 areas × F and A used to
+ *  start 26 node processes at once); `--parallel` restores the old all-at-once capture. The captures are the same either way. */
+const PARALLEL = argv.includes('--parallel')
+async function captureAll(cwd, dir, env, areas = AREAS) {
   fs.mkdirSync(dir, { recursive: true })
   for (const a of areas) fs.rmSync(path.join(dir, `${a}.json.gz`), { force: true })
-  return Promise.all(areas.map(area => new Promise((res, rej) => {
+  if (!PARALLEL) { const logs = []; for (const area of areas) logs.push(await captureOne(cwd, dir, env, area)); return logs }
+  return Promise.all(areas.map(area => captureOne(cwd, dir, env, area)))
+}
+function captureOne(cwd, dir, env, area) {
+  return (new Promise((res, rej) => {
     const p = spawn(process.execPath, ['scripts/language-phase-1d2.cjs', `--capture-to=${dir}`, `--area=${area}`], { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     p.stdout.on('data', d => { out += d }); p.stderr.on('data', d => { out += d })
     p.on('close', code => (code === 0 ? res(out.trim()) : rej(new Error(`capture ${area} failed (rc=${code}) in ${cwd}:\n${out.slice(-3000)}`))))
-  })))
+  }))
 }
 const switchEnv = which => {
   const e = { HG_KIT_CACHE_SUFFIX: `lp1d2${which}` }
@@ -177,6 +191,18 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
     return
   }
 
+  // ══ --write-reports-baseline (reports-one-2) ═════════════════════════════════════════════════════════════════
+  if (argv.includes('--write-reports-baseline')) {
+    await captureAll(REPO, path.join(RUNS, 'A'), switchEnv('A'), ['reports'])
+    const A0 = load(path.join(RUNS, 'A'), ['reports'])
+    const views = Object.fromEntries(Object.entries(A0).filter(([id]) => isNewReportsView(id)))
+    const errs = Object.entries(views).filter(([, v]) => typeof v === 'string' && v.startsWith('ERROR')).map(([id]) => id)
+    if (errs.length) { console.error(`✗ not written — render errors: ${errs.join(', ')}`); process.exit(1) }
+    fs.writeFileSync(REPORTS_BASELINE, zlib.gzipSync(JSON.stringify({ views }, null, 0)))
+    console.log(`wrote ${path.relative(REPO, REPORTS_BASELINE)}: ${Object.keys(views).length} views of Reports › Sales and its orders list`)
+    return
+  }
+
   // ══ AFTER: F and A, captured in parallel (or reused) ═════════════════════════════════════════════════════════
   let pass = 0, fail = 0
   const t = (name, ok, detail) => { if (ok) pass++; else { fail++; console.log(`  ✗ ${name}${detail ? `\n      ${String(detail).slice(0, 1200)}` : ''}`) } }
@@ -185,7 +211,8 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
   if (missing.length) { console.log(`✗ no BEFORE for ${missing.join(', ')} — run node scripts/language-phase-1d2.cjs --recapture`); process.exit(1) }
   const t0 = Date.now()
   if (!argv.includes('--reuse')) {
-    const [f, a] = await Promise.all([captureAll(REPO, path.join(RUNS, 'F'), switchEnv('F')), captureAll(REPO, path.join(RUNS, 'A'), switchEnv('A'))])
+    const [f, a] = PARALLEL ? await Promise.all([captureAll(REPO, path.join(RUNS, 'F'), switchEnv('F')), captureAll(REPO, path.join(RUNS, 'A'), switchEnv('A'))])
+      : [await captureAll(REPO, path.join(RUNS, 'F'), switchEnv('F')), await captureAll(REPO, path.join(RUNS, 'A'), switchEnv('A'))]
     console.log(`captured F and A in ${((Date.now() - t0) / 1000).toFixed(1)}s`)
     for (const l of [...f.map(x => `[F] ${x}`), ...a.map(x => `[A] ${x}`)].join('\n').split('\n').filter(l => /render errors|skipped/.test(l))) console.log(`  ⚠️ ${l}`)
   } else console.log('--reuse: the last F and A captures (node_modules/.cache/lp1d2-runs)')
@@ -201,6 +228,11 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
   // (scripts/demo-2.cjs proves the new demo instead).
   const demo2 = require('./_demo2-named.cjs').filterBefore(BEFORE, '1d2/', A)
   if (demo2.listed.length) console.log(`  demo-2: ${demo2.listed.length} view(s) changed on purpose, named in scripts/_demo2-named.cjs`)
+  // ⚠️ RE-PINNED (reports-one-2, 29 December 2026, docs/reports-one-2-report.md): ReportsTab is gone (reports-one-1) — its `reports/<cc>|tab|…`
+  // views are RETIRED by name (they must be ABSENT now) and leave the comparison; Reports › Sales and its orders list are checked against
+  // their own baseline (REPORTS_BASELINE) below. The CSVs are still compared with BEFORE.
+  const reportsTabRetired = Object.keys(BEFORE).filter(id => /^reports\/(GB|US)\|tab\|/.test(id))
+  for (const id of reportsTabRetired) delete BEFORE[id]
   const ids = Object.keys(BEFORE)
   const isUS = id => id.split('/').slice(1).join('/').split('|')[0] === 'US'
   const area = id => id.split('/')[0]
@@ -215,6 +247,21 @@ function filesIn(dir) { return fs.readdirSync(dir).filter(f => f.endsWith('.json
   t(`every BEFORE view rendered (no ERROR)`, errs.length === 0, errs.slice(0, 10).join(', '))
   for (const [id, gone] of retiredAbsent) t(`${id}: retired by name (address-formats-1) — absent from F and A`, gone)
   for (const id of ids) { if (!(id in F)) t(`${id}: still rendered (F)`, false); if (!(id in A)) t(`${id}: still rendered (A)`, false) }
+  if (reportsTabRetired.length) {
+    const back = reportsTabRetired.filter(id => id in F || id in A)
+    t(`reports-one-2: the ${reportsTabRetired.length} old ReportsTab views are retired by name — absent from F and A`, back.length === 0, back.slice(0, 5).join(', '))
+  }
+  if (AREAS.includes('reports')) {
+    // The NEW screens: A (this code, Part 2's words + every new key as authored) must equal the baseline, view for view.
+    if (!fs.existsSync(REPORTS_BASELINE)) t(`reports-one-2: the new Reports screens' baseline exists (${path.relative(REPO, REPORTS_BASELINE)}) — run --write-reports-baseline`, false)
+    else {
+      const NB = Object.fromEntries(Object.entries(JSON.parse(zlib.gunzipSync(fs.readFileSync(REPORTS_BASELINE))).views))
+      const nowIds = Object.keys(A).filter(isNewReportsView)
+      t(`reports-one-2: every new Reports view is in the baseline and every baseline view is rendered (${Object.keys(NB).length} views)`,
+        nowIds.every(id => id in NB) && Object.keys(NB).every(id => id in A), `only now: ${nowIds.filter(id => !(id in NB)).join(', ')} · only in the baseline: ${Object.keys(NB).filter(id => !(id in A)).join(', ')}`)
+      for (const id of Object.keys(NB)) if (id in A) t(`${id}: A === the reports-one-2 baseline`, same(NB[id], A[id]), firstDiff(NB[id], A[id]))
+    }
+  }
   const newViews = Object.keys(A).filter(id => !(id in BEFORE))
   if (newViews.length) console.log(`  ${newViews.length} view(s) exist only AFTER (not compared with BEFORE; the US-words check still reads them): ${newViews.slice(0, 10).join(', ')}${newViews.length > 10 ? ' …' : ''}`)
   const split = (() => { try { execFileSync(process.execPath, ['scripts/split-messages.cjs', '--check'], { cwd: REPO, stdio: 'pipe' }); return null } catch (e) { return String(e.stdout || e.message).trim() } })()
