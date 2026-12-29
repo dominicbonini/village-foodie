@@ -3721,7 +3721,6 @@
     "pitch_date_not_skipped": "Dieser Termin gehört nicht zu den ausgelassenen Terminen dieses festen Standorts.",
     "pitch_date_past": "Dieser Termin ist schon vorbei.",
     "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts.",
-    "loyalty_reward_dish": "{n, plural, one {# Kunde hat} other {# Kunden haben}} dieses Gericht als Prämie. Blenden Sie es stattdessen in der Speisekarte aus.",
     "link_invalid": "Dieser Link ist nicht mehr gültig. Öffnen Sie die Verwaltung über Ihren neuesten Link.",
     "geocode_limit": "Sie haben das heutige Limit von {limit} Adresssuchen erreicht. Termine werden trotzdem gespeichert, nur ohne Kartenpin – versuchen Sie es morgen erneut."
   },

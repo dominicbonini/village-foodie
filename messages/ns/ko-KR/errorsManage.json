@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "해당 날짜는 이 정기 영업의 건너뛴 날짜가 아닙니다.",
   "pitch_date_past": "해당 날짜는 이미 지났습니다.",
   "pitch_date_after_end": "해당 날짜는 이 정기 영업의 마지막 날짜 이후입니다.",
-  "loyalty_reward_dish": "손님 {n, plural, other {#명}}이 이 메뉴를 리워드로 보유하고 있습니다. 대신 메뉴에서 숨기세요.",
   "link_invalid": "더 이상 유효하지 않은 링크예요. 최신 링크에서 관리 화면을 열어 주세요.",
   "geocode_limit": "오늘의 주소 검색 한도({limit}회)에 도달했어요. 일정은 지도 핀 없이 저장돼요. 내일 다시 시도해 주세요."
 }

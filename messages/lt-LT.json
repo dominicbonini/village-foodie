@@ -3721,7 +3721,6 @@
     "pitch_date_not_skipped": "Ši data nėra tarp šios nuolatinės vietos praleistų datų.",
     "pitch_date_past": "Ši data jau praėjo.",
     "pitch_date_after_end": "Ši data yra po šios nuolatinės vietos paskutinės datos.",
-    "loyalty_reward_dish": "{n, plural, one {# klientas turi} few {# klientai turi} many {# kliento turi} other {# klientų turi}} šį patiekalą kaip dovaną. Verčiau paslėpkite jį meniu.",
     "link_invalid": "Ši nuoroda nebegalioja. Atidarykite Valdymą iš naujausios savo nuorodos.",
     "geocode_limit": "Pasiekėte šiandienos {limit} adresų paieškų ribą. Renginiai vis tiek išsaugomi, tik be žymeklio žemėlapyje — bandykite dar kartą rytoj."
   },

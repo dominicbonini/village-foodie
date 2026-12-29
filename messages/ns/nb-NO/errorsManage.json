@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Den datoen er ikke blant datoene som hoppes over for denne faste standplassen.",
   "pitch_date_past": "Den datoen har allerede vært.",
   "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen.",
-  "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne retten som belønning. Skjul den på menyen i stedet.",
   "link_invalid": "Denne lenken er ikke lenger gyldig. Åpne Administrer fra den nyeste lenken din.",
   "geocode_limit": "Du har nådd dagens grense på {limit} adressesøk. Arrangementer lagres likevel uten kartnål – prøv igjen i morgen."
 }

@@ -1162,8 +1162,7 @@
     "paperwork_bad_details": "Algunos datos no son correctos. Revisalos e intentalo de nuevo.",
     "paperwork_send_limit": "Enviaste muchos enlaces en poco tiempo. Volvé a intentarlo dentro de una hora.",
     "paperwork_send_failed": "No se ha podido enviar el email. Intentalo de nuevo.",
-    "cost_invalid": "Ingresá un costo de 0 o más, o dejá el campo vacío.",
-    "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocultalo del menú."
+    "cost_invalid": "Ingresá un costo de 0 o más, o dejá el campo vacío."
   },
   "tradeArea": {
     "country_missing": "Elegí el país donde tiene su base tu food truck.",

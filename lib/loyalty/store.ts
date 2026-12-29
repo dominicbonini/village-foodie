@@ -32,10 +32,15 @@ export const settingsOf = (r: Row): LoyaltySettings => ({
   rewardType: r.reward_type === 'free_item' || r.reward_type === 'amount_off' ? r.reward_type : null, rewardMenuItemId: s(r.reward_menu_item_id),
   rewardCategoryIds: idList(r.reward_category_ids),
   rewardItemIds: idList(r.reward_item_ids).length || idList(r.reward_category_ids).length || !s(r.reward_menu_item_id) ? idList(r.reward_item_ids) : [String(r.reward_menu_item_id)],
-  rewardCapMinor: n(r.reward_cap_minor),
+  rewardCapMinor: n(r.reward_cap_minor), rewardLastValueMinor: n(r.reward_last_value_minor),
   rewardAmountMinor: n(r.reward_amount_minor), rewardLabel: s(r.reward_label), rewardExpiresDays: n(r.reward_expires_days),
   rewardExpiry: expiryOf(r.reward_expiry), stampStyle: isStampStyle(r.stamp_style) ? r.stamp_style : null,
 })
+/** loyalty-rewards-2: the price a free item copies when nothing it covers is on the menu: the last known highest price, else the cap,
+ *  else null (never a price seen). Brief §A; migration 20261196's loyalty_apply_stamp_5 / loyalty_manual_stamp_3 apply the same rule. */
+export const lastKnownValue = (s: Pick<LoyaltySettings, 'rewardLastValueMinor' | 'rewardCapMinor'>): number | null =>
+  typeof s.rewardLastValueMinor === 'number' && s.rewardLastValueMinor >= 0 ? s.rewardLastValueMinor
+    : typeof s.rewardCapMinor === 'number' && s.rewardCapMinor > 0 ? s.rewardCapMinor : null
 export const termsOfRow = (r: Row): RewardTerms | null => (r.reward_type === 'free_item' || r.reward_type === 'amount_off')
   ? { type: r.reward_type as RewardType, menuItemId: s(r.reward_menu_item_id), itemName: s(r.reward_item_name), amountMinor: n(r.reward_amount_minor), valueMinor: n(r.reward_value_minor), label: s(r.reward_label) ?? '',
       categoryIds: idList(r.reward_category_ids), itemIds: idList(r.reward_item_ids), capMinor: n(r.reward_cap_minor) }
@@ -125,9 +130,12 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
           const menu = menus.get(settings.truckId) ?? []
           const shown = coveredDishes(menu, scope)
           const covered = shown.length ? shown : coveredDishes(menu, scope, true)   // the price of what's on the menu; hidden dishes only if nothing is
-          // nothing on the menu it covers (a category emptied): no reward to copy yet — the same as loyalty-2's deleted dish
-          terms = covered.length ? { type: 'free_item', menuItemId: null, itemName: covered.length === 1 ? covered[0].name : null, amountMinor: null,
-            valueMinor: highestPriceMinor(covered), label: settings.rewardLabel, categoryIds: scope.categoryIds, itemIds: scope.itemIds, capMinor: scope.capMinor } : null
+          // loyalty-rewards-2: a filled card ALWAYS earns its reward. Nothing it covers on the menu now (a category emptied) → the last
+          // known highest price (migration 20261196 keeps it), else the cap, else no price at all (a free item once something it covers
+          // is back; never an invented amount of money off) — lastKnownValue below.
+          terms = { type: 'free_item', menuItemId: null, itemName: covered.length === 1 ? covered[0].name : null, amountMinor: null,
+            valueMinor: covered.length ? highestPriceMinor(covered) : lastKnownValue(settings), label: settings.rewardLabel,
+            categoryIds: scope.categoryIds, itemIds: scope.itemIds, capMinor: scope.capMinor }
         } else {
           terms = { type: 'amount_off', menuItemId: null, itemName: null, amountMinor: settings.rewardAmountMinor, valueMinor: null, label: settings.rewardLabel }
         }
@@ -217,8 +225,9 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
     },
     async applyStamp(a): Promise<ApplyResult> {
       // loyalty-3: the card by the email key, else the phone key, else a new one (migration 20261191); loyalty-rewards-1: _4 also copies
-      // the free item's categories, items and cap onto the reward (migration 20261195)
-      const r = await rpcRow('loyalty_apply_stamp_4', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
+      // the free item's categories, items and cap onto the reward (migration 20261195); loyalty-rewards-2: _5 fills a missing price from
+      // the last known one, else the cap (migration 20261196)
+      const r = await rpcRow('loyalty_apply_stamp_5', { p_truck_id: a.truckId, p_email_key: a.keys.emailKey, p_phone_key: a.keys.phoneKey, p_order_key: a.orderKey, p_visit_key: a.visitKey,
         p_stamped_at: a.stampedAt, p_stamps_required: a.stampsRequired, p_expiry: a.settings.rewardExpiry,
         p_reward_type: a.terms.type, p_reward_item: a.terms.menuItemId, p_reward_item_name: a.terms.itemName, p_reward_amount: a.terms.amountMinor,
         p_reward_value: a.terms.valueMinor, p_reward_label: a.terms.label,
@@ -336,12 +345,6 @@ export function supabaseLoyaltyStore(db: SupabaseClient): LoyaltyJobStore & Loya
       const { data, error } = await db.from('loyalty_rewards').select(REWARD_COLS + ', truck_id').eq('id', rewardId).maybeSingle()
       fail('reward', error)
       return data ? { ...rewardOf(data as unknown as Row), truckId: String((data as unknown as Row).truck_id) } : null
-    },
-    async openRewardsForItem(truckId, itemId, nowIso) {
-      const { data, error } = await db.from('loyalty_rewards').select('id, expires_at').eq('truck_id', truckId).eq('reward_menu_item_id', itemId)
-        .is('redeemed_at', null).is('voided_at', null).limit(PAGE)
-      fail('rewards', error)
-      return ((data ?? []) as Row[]).filter(r => !r.expires_at || Date.parse(String(r.expires_at)) > Date.parse(nowIso)).length
     },
     async visitStamped(cardId, visitKey, exceptOrderKey) {
       const { data, error } = await db.from('loyalty_stamps').select('order_key').eq('card_id', cardId).eq('visit_key', visitKey).is('reversed_at', null).limit(5)

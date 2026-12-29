@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Bu tarih, bu düzenli noktanın atlanan tarihlerinden biri değil.",
   "pitch_date_past": "Bu tarih geçti.",
   "pitch_date_after_end": "Bu tarih, bu düzenli noktanın son tarihinden sonra.",
-  "loyalty_reward_dish": "{n, plural, one {# müşterinin} other {# müşterinin}} ödülü bu yemek. Bunun yerine yemeği menüden gizleyin.",
   "link_invalid": "Bu bağlantı artık geçerli değil. Yönetim’i en son bağlantınızdan açın.",
   "geocode_limit": "Bugünkü {limit} adres arama sınırına ulaştınız. Etkinlikler harita işareti olmadan yine de kaydedilir — yarın tekrar deneyin."
 }

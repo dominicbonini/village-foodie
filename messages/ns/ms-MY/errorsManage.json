@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
   "pitch_date_past": "Tarikh itu sudah berlalu.",
   "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini.",
-  "loyalty_reward_dish": "{n, plural, other {# pelanggan}} mempunyai hidangan ini sebagai ganjaran. Sembunyikannya daripada menu sebaliknya.",
   "link_invalid": "Pautan ini tidak lagi sah. Buka Urus daripada pautan terbaharu anda.",
   "geocode_limit": "Anda telah mencapai had hari ini sebanyak {limit} carian alamat. Acara masih disimpan tanpa pin peta — cuba lagi esok."
 }

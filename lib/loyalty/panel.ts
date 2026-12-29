@@ -289,8 +289,9 @@ export async function panelOp(db: SupabaseClient, truck: Truck, a: { cardId?: un
   const lt = await supabaseLoyaltyStore(db).loyaltyTruck(truck.id)
   if (!lt) return 'not_found'
   const t = lt.terms
-  // loyalty-rewards-1: _2 also copies the free item's categories, items and cap onto a reward this stamp earns (migration 20261195)
-  const { data, error } = await db.rpc('loyalty_manual_stamp_2', { p_card_id: cardId, p_truck_id: truck.id, p_delta: a.op === 'add' ? 1 : -1, p_actor: actor,
+  // loyalty-rewards-1: _2 also copies the free item's categories, items and cap onto a reward this stamp earns (migration 20261195);
+  // loyalty-rewards-2: _3 fills a missing price from the last known one, else the cap (migration 20261196)
+  const { data, error } = await db.rpc('loyalty_manual_stamp_3', { p_card_id: cardId, p_truck_id: truck.id, p_delta: a.op === 'add' ? 1 : -1, p_actor: actor,
     p_stamps_required: lt.settings.stampsRequired, p_expiry: lt.settings.rewardExpiry,
     p_reward_type: t?.type ?? null, p_reward_item: t?.menuItemId ?? null, p_reward_item_name: t?.itemName ?? null, p_reward_amount: t?.amountMinor ?? null,
     p_reward_value: t?.valueMinor ?? null, p_reward_label: t?.label ?? null,

@@ -95,6 +95,9 @@ export interface LoyaltySettings {
   rewardCategoryIds: string[]
   rewardItemIds: string[]
   rewardCapMinor: number | null
+  /** loyalty-rewards-2: the highest price of anything the free item covers, the last time anything it covers was on the menu (kept
+   *  by the database — migration 20261196 — never written by the app). What a reward earned while the categories are empty copies. */
+  rewardLastValueMinor?: number | null
   rewardAmountMinor: number | null
   rewardLabel: string | null
   rewardExpiresDays: number | null

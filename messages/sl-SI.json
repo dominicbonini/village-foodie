@@ -3721,7 +3721,6 @@
     "pitch_date_not_skipped": "Ta datum ni med izpuščenimi datumi te stalne lokacije.",
     "pitch_date_past": "Ta datum je že mimo.",
     "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije.",
-    "loyalty_reward_dish": "{n, plural, one {# stranka ima} two {# stranki imata} few {# stranke imajo} other {# strank ima}} ta artikel za nagrado. Namesto tega ga skrijte na jedilniku.",
     "link_invalid": "Ta povezava ni več veljavna. Odprite Upravljanje s svojo najnovejšo povezavo.",
     "geocode_limit": "Dosegli ste današnjo omejitev {limit} iskanj naslovov. Dogodki se še vedno shranijo, le brez oznake na zemljevidu — poskusite znova jutri."
   },

@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "這個日期不在這個固定出攤已略過的日期中。",
   "pitch_date_past": "這個日期已經過了。",
   "pitch_date_after_end": "這個日期在這個固定出攤的最後一個日期之後。",
-  "loyalty_reward_dish": "{n, plural, other {有 # 位顧客}}的獎勵是這個品項。請改為在菜單中隱藏它。",
   "link_invalid": "這個連結已失效。請從你最新的連結開啟管理頁面。",
   "geocode_limit": "今天的地址搜尋次數已達上限（{limit} 次）。活動仍會儲存，只是地圖上沒有標記——請明天再試。"
 }

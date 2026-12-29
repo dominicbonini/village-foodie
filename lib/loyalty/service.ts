@@ -6,7 +6,6 @@
 //                                       this visit"): only for the order's own address, reached through the order's own link.
 //   claimReward / releaseClaim / redeemReward → hold a reward for one checkout, then redeem it against the placed order (atomic in the
 //                                       database: a reward is used once; one reward per order).
-//   openRewardsForItem               → how many unexpired earned rewards name a dish (the menu's delete block).
 //   readSettings / writeSettings     → a truck's settings, validated (lib/loyalty/model.ts nextSettings).
 // The email is never stored: it is normalised and hashed with the truck id (the same key reviews use), then thrown away.
 import { heldElsewhere, isAvailable, nextSettings, progressOf, type LoyaltySettings, type Reward, type RewardTerms, type SettingsInput, type SettingsProblem } from './model'
@@ -26,7 +25,6 @@ export interface LoyaltyServiceStore {
   claim(a: { rewardId: string; ref: string; nowIso: string }): Promise<ClaimResult>
   release(a: { rewardId: string; ref: string }): Promise<void>
   reward(rewardId: string): Promise<(Reward & { truckId: string }) | null>
-  openRewardsForItem(truckId: string, itemId: string, nowIso: string): Promise<number>
   visitStamped(cardId: string, visitKey: string, exceptOrderKey: string): Promise<boolean>
   orderStamped(orderKey: string): Promise<boolean>
 }
@@ -129,12 +127,6 @@ export async function redeemReward(store: LoyaltyServiceStore, rewardId: string,
   if (!UUID.test(rewardId)) return 'not_found'
   if (!UUID.test(orderKey)) return 'wrong_order'
   return store.redeem({ rewardId, orderKey, nowIso: now.toISOString(), ref })
-}
-
-/** How many customers hold an unexpired, unused reward for this dish (the menu's delete block). */
-export async function openRewardsForItem(store: LoyaltyServiceStore, truckId: string, itemId: string, now: Date = new Date()): Promise<number> {
-  if (!UUID.test(itemId)) return 0
-  return store.openRewardsForItem(truckId, itemId, now.toISOString())
 }
 
 export async function readSettings(store: LoyaltyServiceStore, truckId: string): Promise<LoyaltySettings | null> {

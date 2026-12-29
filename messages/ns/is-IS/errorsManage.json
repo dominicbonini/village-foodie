@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
   "pitch_date_past": "Þessi dagsetning er liðin.",
   "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar.",
-  "loyalty_reward_dish": "{n, plural, one {# viðskiptavinur á} other {# viðskiptavinir eiga}} þennan rétt sem verðlaun. Feldu hann frekar á matseðlinum.",
   "link_invalid": "Þessi tengill er ekki lengur gildur. Opnaðu Umsjón úr nýjasta tenglinum þínum.",
   "geocode_limit": "Þú hefur náð hámarki dagsins, {limit} heimilisfangaleitum. Viðburðir vistast samt án kortanælu — reyndu aftur á morgun."
 }

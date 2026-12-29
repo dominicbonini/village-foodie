@@ -531,7 +531,6 @@
     "wa_code_expired": "Tardó demasiado y el código de un solo uso de Meta expiró. No se guardó nada. Toca “Configurar” y vuelve a hacerlo: solo debería tomarte un minuto.",
     "cost_invalid": "Ingresa un costo de 0 o más, o deja el campo vacío.",
     "charges_items_invalid": "Uno de estos productos ya no está en tu menú. Cierra esta ventana y vuelve a intentarlo.",
-    "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este platillo como premio. Mejor ocúltalo del menú.",
     "geocode_limit": "Llegaste al límite de hoy de {limit} búsquedas de direcciones. Los eventos se guardan igualmente sin marcador en el mapa; vuelve a intentarlo mañana."
   },
   "manageSchedule": {

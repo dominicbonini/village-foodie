@@ -282,7 +282,7 @@ const MANAGE_TAB_ACTIONS: ReadonlySet<string> = new Set([
   // domain_too_many_checks for too many Find my business searches).
   'get_review_settings', 'update_review_settings', 'find_google_business',
   // loyalty-2: Settings › Loyalty (the stamp card) — refusals are existing `errorsManage` codes (settings_save_failed,
-  // feature_not_on_plan / feature_switched_off) (loyalty_reward_dish is no longer sent: loyalty-rewards-1 removed the delete block).
+  // feature_not_on_plan / feature_switched_off). (loyalty-rewards-1 removed the menu's delete block; loyalty-rewards-2 removed its words.)
   'get_loyalty_settings', 'update_loyalty_settings',
   // accounting-1: Settings › Accounting (the Xero / QuickBooks connection) and Reports' "Download for your accounting software" —
   // refusals are existing `errorsManage` codes (settings_save_failed, feature_not_on_plan, insufficient_permissions, business_owner_only).

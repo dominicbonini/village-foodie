@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Ez a dátum nem tartozik az állandó helyszín kihagyott dátumai közé.",
   "pitch_date_past": "Ez a dátum már elmúlt.",
   "pitch_date_after_end": "Ez a dátum az állandó helyszín utolsó dátuma utáni.",
-  "loyalty_reward_dish": "{n, plural, one {# vásárlónak} other {# vásárlónak}} ez az étel a jutalma. Inkább rejtse el az étlapról.",
   "link_invalid": "Ez a link már nem érvényes. Nyissa meg a Kezelést a legutóbbi linkjéről.",
   "geocode_limit": "Elérte a mai {limit} címkeresésből álló korlátot. Az események térképjelölő nélkül is mentésre kerülnek — próbálja újra holnap."
 }

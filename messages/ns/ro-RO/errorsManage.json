@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
   "pitch_date_past": "Data respectivă a trecut.",
   "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe.",
-  "loyalty_reward_dish": "{n, plural, one {# client are} few {# clienți au} other {# de clienți au}} acest produs ca recompensă. Ascundeți-l din meniu în schimb.",
   "link_invalid": "Acest link nu mai este valabil. Deschideți Administrare din cel mai recent link.",
   "geocode_limit": "Ați atins limita de astăzi de {limit} căutări de adrese. Evenimentele se salvează în continuare, fără marcaj pe hartă — încercați din nou mâine."
 }

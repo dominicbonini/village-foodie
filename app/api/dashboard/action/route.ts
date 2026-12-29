@@ -2058,16 +2058,22 @@ export async function POST(req: NextRequest) {
       // ── loyalty-3 / loyalty-rewards-1: + ADD ORDER'S "USE IT" — the reward decided from the customer's own card (by the email, else the
       // phone typed here) and CLAIMED for this order (lib/loyalty/checkout.ts, the customer path's own function). The free item is one
       // unit of a basket line — the line that saves the most at this event's prices (never a hand-priced line), split off LAST and brought
-      // down by the saving after pricing — then redeemed against the order once it exists. Money-off rewards aren't used here.
+      // down by the saving after pricing — then redeemed against the order once it exists. loyalty-rewards-2: a money-off reward (its own
+      // amount, or a free item with nothing it covers left on the menu) is used here too, exactly as online: a fixed discount handed to
+      // the pricing engine (never more than the food), its marker stored as discount_code, redeemed against the order.
       let walkupReward: Awaited<ReturnType<typeof resolveCheckoutReward>> extends infer R ? (R extends { ok: true; reward: infer W } ? W : null) : null = null
       let freeSplit: ReturnType<typeof splitFreeUnit<RepriceItem>> = null
       let offlineFree: { rewardId: string; ref: string; terms: { label: string } } | null = null
+      let walkupDiscount: DiscountCode | null = null          // loyalty-rewards-2: the money-off reward, as the engine takes it
+      let walkupDiscountCode: string | null = null            // …and as the order stores it (LOYALTY:<reward>:<ref>; offline: LOYALTY:offline:<ref>)
       const baseItems = (items || []) as RepriceItem[]
       if (wantsReward) {
         const ref = `dash-${typeof manualOrder?.order_key === 'string' && /^[0-9a-f-]{36}$/i.test(manualOrder.order_key) ? manualOrder.order_key : crypto.randomUUID()}`
         const d = await resolveCheckoutReward({ db: supabase, req, truck: { id: truck.id, currency: truck.currency ?? null, country: truck.country ?? null },
-          email: customerEmail, phone: customerPhone, discountCode: null, request: { use: true, ref }, freeItemOnly: true })
-        if (d.ok && d.reward?.freeItem) {
+          email: customerEmail, phone: customerPhone, discountCode: null, request: { use: true, ref } })
+        if (d.ok && d.reward?.discount && d.reward.discountCode) {
+          walkupReward = d.reward; walkupDiscount = d.reward.discount; walkupDiscountCode = d.reward.discountCode
+        } else if (d.ok && d.reward?.freeItem) {
           try { freeSplit = splitFreeUnit(baseItems, d.reward.freeItem, priceBook, await choiceNamesByDish(supabase, truck.id), truck.currency ?? 'GBP', i => readOverride(baseItems[i] as { price_override?: unknown }) !== null) }
           catch (e) { console.error('[manual] free item could not be decided:', e instanceof Error ? e.message : e) }
           if (freeSplit) walkupReward = d.reward
@@ -2076,15 +2082,20 @@ export async function POST(req: NextRequest) {
           if (d.ok && d.reward) { try { await supabase.rpc('loyalty_release_claim', { p_reward_id: d.reward.rewardId, p_ref: ref }) } catch { /* it lapses in 30 minutes */ } }
           if (!isReplay) return NextResponse.json(await kErr('loyalty_reward_unavailable'), { status: 409 })
           // an OFFLINE walk-up: the item was already handed over — the panel's free unit is kept (its saving, never more than the line) with
-          // no reward used, and logged, never dropped
-          const hint = manualOrder?.loyaltyReward as { item?: unknown; savingMinor?: unknown } | undefined
+          // no reward used, and logged, never dropped. loyalty-rewards-2: the same for money off — the panel's amount is kept as a fixed
+          // discount (never more than the food), marked LOYALTY:offline:<ref> so Reports and accounting count it as a reward, none redeemed.
+          const hint = manualOrder?.loyaltyReward as { item?: unknown; savingMinor?: unknown; amountMinor?: unknown } | undefined
           const hintName = typeof hint?.item === 'string' ? hint.item : null
           const hintSaving = Number.isSafeInteger(hint?.savingMinor) && Number(hint?.savingMinor) > 0 ? Number(hint?.savingMinor) : null
-          if (hintName && hintSaving) {
+          const hintOff = Number.isSafeInteger(hint?.amountMinor) && Number(hint?.amountMinor) > 0 && Number(hint?.amountMinor) <= 100_000_000 ? Number(hint?.amountMinor) : null
+          if (hintOff && !hintName) {
+            walkupDiscount = { code: 'LOYALTY', type: 'fixed', value: fromMinor(hintOff, truck.currency ?? 'GBP') }
+            walkupDiscountCode = `LOYALTY:offline:${ref}`
+          } else if (hintName && hintSaving) {
             freeSplit = splitFreeUnit(baseItems, { covered: new Set([hintName]), capMinor: hintSaving, single: null }, priceBook, new Map(), truck.currency ?? 'GBP', i => readOverride(baseItems[i] as { price_override?: unknown }) !== null)
             if (freeSplit) offlineFree = { rewardId: 'offline', ref: 'offline', terms: { label: '' } }
           }
-          console.warn(`[manual] offline walk-up ${String(manualOrder?.order_key)} asked for a loyalty reward that could not be used — ${offlineFree ? 'the free unit kept' : 'nothing to keep'}`)
+          console.warn(`[manual] offline walk-up ${String(manualOrder?.order_key)} asked for a loyalty reward that could not be used — ${offlineFree ? 'the free unit kept' : walkupDiscount ? 'the money off kept' : 'nothing to keep'}`)
         }
       }
       const itemsForPricing = freeSplit ? freeSplit.items : baseItems
@@ -2108,7 +2119,7 @@ export async function POST(req: NextRequest) {
 
       // PASS 1 — the book, and only the book. This is also where `unresolved` is decided: pass 2 can
       // never report one, because everything is locked by then.
-      const booked = repriceOrder(manualItemsIn, deals, priceBook, {})
+      const booked = repriceOrder(manualItemsIn, deals, priceBook, {}, walkupDiscount)
       const hasOverride = overrideByIndex.some(v => v !== null)
       // PASS 2 — the same engine, price-locked to pass 1, with the operator's figures substituted.
       const pricedRaw = hasOverride
@@ -2116,8 +2127,14 @@ export async function POST(req: NextRequest) {
             items: booked.items.map((line, i) =>
               overrideByIndex[i] === null ? line : { ...line, unit_price: overrideByIndex[i] }),
             deals: booked.deals,
-          })
+          }, walkupDiscount)
         : booked
+      // loyalty-rewards-2: money off that comes to nothing (an empty basket) is not a use of the reward — refused (an offline replay: dropped)
+      if (walkupDiscount && !(pricedRaw.calculation.discountAmt > 0)) {
+        if (walkupReward) { try { await supabase.rpc('loyalty_release_claim', { p_reward_id: walkupReward.rewardId, p_ref: walkupReward.ref }) } catch { /* it lapses in 30 minutes */ } }
+        if (!isReplay) return NextResponse.json(await kErr('loyalty_reward_unavailable'), { status: 409 })
+        walkupReward = null; walkupDiscount = null; walkupDiscountCode = null
+      }
       // loyalty-rewards-1: the free unit (last line) at its price less the saving; the totals with it
       const freeReward = walkupReward ?? (offlineFree as unknown as typeof walkupReward)
       const priced = freeSplit && freeReward ? finishFreeLine(pricedRaw, freeSplit.pick, freeReward, truck.currency ?? 'GBP') : pricedRaw
@@ -2432,7 +2449,7 @@ export async function POST(req: NextRequest) {
           // and `dealSavings` are still destructured (an offline outbox replay from an older build still
           // sends them) and are now read by NOTHING. The only client figure that reaches money is an
           // explicit per-line price_override, which is recorded as such on the row.
-          items: pricedItems, deals: pricedDeals, discount_code: null,
+          items: pricedItems, deals: pricedDeals, discount_code: walkupDiscountCode,   // loyalty-rewards-2: a money-off reward's marker, as online
           subtotal: serverSubtotal, discount_amt: serverDiscountAmt, total: serverTotal,
           // §4b — the notional deal saving, in its own column. Never subtracted from `total`.
           // Now computed by calculateOrderTotal (inside the engine) rather than sent by the panel.
@@ -2523,7 +2540,7 @@ export async function POST(req: NextRequest) {
         }
         manualOrderKey = manualOrderRow.order_key
         // loyalty-3: the reward this walk-up used is redeemed against it now (idempotent; never throws)
-        if (walkupReward) await finaliseRedemption(supabase, manualOrderKey, pricedItems, null)
+        if (walkupReward) await finaliseRedemption(supabase, manualOrderKey, pricedItems, walkupDiscountCode)   // loyalty-rewards-2: + money off
         // france-records-1: the walk-up placement, in action_audit_log (best-effort). An offline replay of an order already synced
         // (the upsert above did nothing) is not a new placement and is not logged again.
         if (!clientOrderKey || ((await supabase.from('action_audit_log').select('id', { count: 'exact', head: true }).eq('order_key', manualOrderKey).eq('action', 'order_placed')).count ?? 0) === 0) {

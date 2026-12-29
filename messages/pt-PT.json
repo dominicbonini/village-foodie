@@ -3721,7 +3721,6 @@
     "pitch_date_not_skipped": "Essa data não é uma das datas saltadas deste local habitual.",
     "pitch_date_past": "Essa data já passou.",
     "pitch_date_after_end": "Essa data é posterior à última data deste local habitual.",
-    "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este artigo como recompensa. Em vez disso, oculte-o da ementa.",
     "link_invalid": "Este link já não é válido. Abra Gerir a partir da sua ligação mais recente.",
     "geocode_limit": "Atingiu o limite de hoje de {limit} pesquisas de morada. Os eventos continuam a ser guardados, mas sem marcador no mapa — tente novamente amanhã."
   },

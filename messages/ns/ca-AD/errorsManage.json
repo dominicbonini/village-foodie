@@ -247,7 +247,6 @@
   "pitch_date_not_skipped": "Aquesta data no és una de les dates omeses d’aquesta parada habitual.",
   "pitch_date_past": "Aquesta data ja ha passat.",
   "pitch_date_after_end": "Aquesta data és posterior a l’última data d’aquesta parada habitual.",
-  "loyalty_reward_dish": "{n, plural, one {# client té} other {# clients tenen}} aquest plat com a premi. En lloc d’això, amaga’l de la carta.",
   "link_invalid": "Aquest enllaç ja no és vàlid. Obre Gestiona des del teu enllaç més recent.",
   "geocode_limit": "Has arribat al límit d’avui de {limit} cerques d’adreces. Els esdeveniments es desen igualment sense punt al mapa: torna-ho a provar demà."
 }

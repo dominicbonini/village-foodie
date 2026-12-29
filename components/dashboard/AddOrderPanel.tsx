@@ -49,6 +49,7 @@ import { DEFAULT_CATEGORY_KEY } from '@/lib/category-key'
 import { contactOf } from '@/lib/loyalty/contact'   // loyalty-3
 import '@/lib/i18n/catalog/dashboard'
 import '@/lib/i18n/catalog/orderCard'
+import '@/lib/i18n/catalog/order'   // loyalty-rewards-2: the money-off reward's total line, in the checkout's own words
 import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/addOrder'
 import '@/lib/i18n/catalog/deals'
@@ -412,6 +413,7 @@ export function AddOrderPanel({
   const tDeals = useT('deals')   // deals-1: a deal pick's count
   const tDash = useT('dashboard')   // loyalty-3: the loyalty line's words
   const tCard = useT('orderCard')   // loyalty-3: the LOYALTY badge on the free dish
+  const tOrder = useT('order')      // loyalty-rewards-2: "{reward} (loyalty reward)" above the total, as the customer's checkout shows it
   const tRequired = useT('manageExtras')   // delivery-7: "Required" under a missing delivery box
   const appLocale = useAppLocale()   // languages-1: the modifier rule hints in the truck's language
   // languages-1: the fit suffix and the "Can't be ready" popup in the truck's language — the engine modules stay import-free and
@@ -680,6 +682,14 @@ export function AddOrderPanel({
   }, [loyaltyAnswer, manualItems, truckMenu, truck.money?.currency])
   const freeOn = !!loyaltyUsed && !!freePick
   const freeSaving = freeOn ? freePick!.savingMinor / 10 ** minorDigits(truck.money?.currency ?? 'GBP') : 0
+  // loyalty-rewards-2: a MONEY-OFF reward (its own amount, or a free item with nothing it covers left on the menu — `fallback`) is used
+  // here as online: a fixed discount, never more than the food (calculateOrderTotal caps it; the server works it out again).
+  const offReady = loyaltyAnswer?.state === 'found' && loyaltyAnswer.ready?.type === 'amount_off' && (loyaltyAnswer.ready.amountMinor ?? 0) > 0
+    ? loyaltyAnswer.ready : null
+  const offOn = !!loyaltyUsed && !!offReady && loyaltyUsed.rewardId === offReady.rewardId
+  const offDiscount = useMemo(() => offOn && offReady
+    ? { code: 'LOYALTY', type: 'fixed' as const, value: offReady.amountMinor! / 10 ** minorDigits(truck.money?.currency ?? 'GBP') } : null,
+  [offOn, offReady, truck.money?.currency])
   const calculation = useMemo(() => calculateOrderTotal(
     manualItems.flatMap(item => {
       const line = { name: item.name, price: item.unit_price, quantity: item.quantity }
@@ -688,10 +698,10 @@ export function AddOrderPanel({
     }),
     appliedDeals,
     truckMenu?.items || [],
-    null,
-  ), [manualItems, appliedDeals, truckMenu, freeOn, freePick, freeSaving])
+    offDiscount,
+  ), [manualItems, appliedDeals, truckMenu, freeOn, freePick, freeSaving, offDiscount])
 
-  const { itemsTotal: manualItemsSubtotal, dealSavings, total: manualTotal } = calculation
+  const { itemsTotal: manualItemsSubtotal, dealSavings, total: manualTotal, discountAmt: manualDiscountAmt } = calculation
 
   // In-progress basket as items-by-category INCLUDING deal constituents (deals[].slots),
   // mirroring the customer page. ONE conversion, reused by the ASAP estimate (#2), the
@@ -1560,7 +1570,7 @@ export function AddOrderPanel({
   const useLoyalty = () => {
     if (loyaltyAnswer?.state !== 'found' || !loyaltyAnswer.ready || loyaltyUsed) return
     const r = loyaltyAnswer.ready
-    if (r.type !== 'free_item') return
+    if (r.type === 'amount_off') { if ((r.amountMinor ?? 0) > 0) setLoyaltyUsed({ rewardId: r.rewardId, label: r.label, added: null }); return }   // loyalty-rewards-2
     if (freePick) { setLoyaltyUsed({ rewardId: r.rewardId, label: r.label, added: null }); return }
     // nothing covered in the basket and the reward covers ONE dish: Use adds it (its options asked first when it must have some)
     const item = r.single ? truckMenu?.items.find(m => m.name === r.single) : undefined
@@ -1576,16 +1586,19 @@ export function AddOrderPanel({
     const stillReady = loyaltyAnswer?.state === 'found' && loyaltyAnswer.ready?.rewardId === loyaltyUsed.rewardId
     if (!stillReady && loyaltyAnswer !== null) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
     if (!loyaltyKey) { const t0 = setTimeout(() => undoLoyalty(), 0); return () => clearTimeout(t0) }
-    if (!freePick) { const t0 = setTimeout(() => setLoyaltyUsed(null), 0); return () => clearTimeout(t0) }
+    if (!freePick && !offReady) { const t0 = setTimeout(() => setLoyaltyUsed(null), 0); return () => clearTimeout(t0) }   // money off stays on
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the answer, the contact or the pick changes
   }, [loyaltyAnswer, loyaltyKey, freePick])
   const loyaltyLine = (() => {
     if (!loyaltyAvailable || !loyaltyAnswer) return null
     const a = loyaltyAnswer
     // loyalty-rewards-1: a free item's line follows the basket (the checkout's three states): ready + Use, "add one", or "✓ Free: {item}"
-    const row = a.state === 'found' && a.ready?.type === 'free_item' ? rewardRowState({ inUse: !!loyaltyUsed, pick: freePick, singleDish: a.ready.single }) : null
+    // loyalty-rewards-2: money off — ready + Use, then "✓ {reward} added" (the fallback names what comes off: "✓ £9.00 off: {reward}")
+    const row = a.state === 'found' && a.ready?.type === 'free_item' ? rewardRowState({ inUse: !!loyaltyUsed, pick: freePick, singleDish: a.ready.single })
+      : offReady ? (offOn ? 'used' : 'ready') : null
     const canUse = row === 'ready'
     const text = a.state === 'new' ? tDash('loyalty.lineNew')
+      : row === 'used' && offOn && offReady ? (offReady.fallback ? tDash('loyalty.lineCapOff', { amount: amount(manualDiscountAmt), item: offReady.label }) : tDash('loyalty.lineAdded', { reward: offReady.label }))
       : row === 'used' && freePick ? (freePick.capped ? tDash('loyalty.lineCapOff', { amount: amount(freeSaving), item: freePick.name }) : tDash('loyalty.lineFree', { item: freePick.name }))
       : row === 'add' && a.state === 'found' && a.ready ? tDash('loyalty.lineAddToUse', { reward: a.ready.label })
       : a.state === 'found' && a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
@@ -1944,7 +1957,9 @@ setItemModal({ item, modGroups, editCartKey })
         // loyalty-3: "use this customer's reward" — an intent; the server decides the reward from the card for this email / phone
         // loyalty-rewards-1: the server picks the free line itself; `item` + `savingMinor` only matter to an OFFLINE replay whose reward
         // can't be used any more (the item was handed over: that unit stays free, no reward used)
-        ...(freeOn && freePick ? { loyaltyReward: { use: true, item: freePick.name, savingMinor: freePick.savingMinor } } : {}),
+        // loyalty-rewards-2: money off sends `amountMinor` (what came off here, never more than the food) for the same offline case
+        ...(offOn ? { loyaltyReward: { use: true, amountMinor: toMinorUnits(manualDiscountAmt, truck.money?.currency ?? 'GBP') } }
+          : freeOn && freePick ? { loyaltyReward: { use: true, item: freePick.name, savingMinor: freePick.savingMinor } } : {}),
         slot: effectiveSlot,
         items: manualItems,
         deals: appliedDeals.map(d => ({
@@ -1959,8 +1974,9 @@ setItemModal({ item, modGroups, editCartKey })
         // sent as discountAmt and stored in orders.discount_amt, where every reader treats it as money
         // off: the edit path subtracted it AGAIN from the total, and the confirmation email printed it
         // as a discount line. It now travels in its own field → orders.deal_savings, and discountAmt
-        // is a true zero here because a walk-up carries no discount code.
-        discountAmt: 0,
+        // is a true zero here because a walk-up carries no discount code. loyalty-rewards-2: except a money-off loyalty reward (the server
+        // works it out again; this figure is the offline card's only).
+        discountAmt: offOn ? manualDiscountAmt : 0,
         dealSavings,
         total: manualTotal,
         subtotal: manualItemsSubtotal,
@@ -2703,6 +2719,7 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
     const a = loyaltyAnswer
     const status = a.state === 'new' ? tDash('loyalty.summaryNew')
       : freeOn && freePick ? tDash('loyalty.lineFree', { item: freePick.name })
+      : offOn && a.ready ? tDash('loyalty.summaryAdded', { reward: a.ready.label })   // loyalty-rewards-2
       : a.ready ? tDash('loyalty.lineReady', { reward: a.ready.label })
       : tDash('loyalty.summaryFound', { n: a.stamps, target: a.target })
     const who = loyaltyContact.email ? manualEmail.trim() : manualPhone.trim()
@@ -2772,6 +2789,13 @@ const CROSS_MARK = '\u00d7 '        // × + space — this order cannot be ready
             <InlinePriceEditor key={`${deliveryFeeMinor}`} price={deliveryFeeMajor} quantity={1} onChange={editDeliveryFee}
               display={deliveryFeeMinor > 0 ? undefined : tD('free')} freeLabel={tD('free')} />
           </span>
+        </div>
+      )}
+      {hasItems && offOn && offReady && manualDiscountAmt > 0 && (
+        /* loyalty-rewards-2: the money-off reward above the total, in the checkout's words ("{reward} (loyalty reward)  −£5.00") */
+        <div className="flex justify-between gap-2 text-sm font-medium text-green-700" data-loyalty-off="">
+          <span className="min-w-0">{tOrder('loyalty.rewardLine', { dish: offReady.label })}</span>
+          <span className="shrink-0 tabular-nums">-{amount(manualDiscountAmt)}</span>
         </div>
       )}
       {hasItems && (

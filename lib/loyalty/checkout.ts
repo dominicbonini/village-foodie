@@ -57,8 +57,6 @@ export type RewardRefusal = 'loyalty_promo_clash' | 'loyalty_reward_unavailable'
 export async function resolveCheckoutReward(a: {
   db: SupabaseClient; req: { headers: { get(name: string): string | null } } | null; truck: { id: string; currency?: string | null; country?: string | null }
   email: string | null | undefined; phone?: string | null | undefined; discountCode: unknown; request: CheckoutRewardRequest | null | undefined; now?: Date
-  /** + Add order: money-off rewards aren't used there (loyalty-3) — a free item turned money off is refused too. */
-  freeItemOnly?: boolean
 }): Promise<{ ok: true; reward: AppliedReward | null } | { ok: false; code: RewardRefusal }> {
   const r = a.request
   if (!r || r.use !== true) return { ok: true, reward: null }
@@ -81,7 +79,7 @@ export async function resolveCheckoutReward(a: {
     freeItem = { covered: new Set(offer.covered), capMinor: offer.capMinor, single: offer.single }
   } else {
     // money off — the reward's own amount, or a free item with nothing it covers left on the menu (up to the highest price it copied)
-    if (!offer.amountMinor || (a.freeItemOnly && offer.fallback)) return { ok: false, code: 'loyalty_reward_unavailable' }
+    if (!offer.amountMinor) return { ok: false, code: 'loyalty_reward_unavailable' }
     discount = { code: 'LOYALTY', type: 'fixed', value: fromMinor(offer.amountMinor, currency) }
   }
   if ((await claimReward(store, ready.rewardId, ref, now)) !== 'claimed') return { ok: false, code: 'loyalty_reward_unavailable' }
