@@ -24,7 +24,8 @@ export async function POST(req: NextRequest) {
       if (bearerUser) user = bearerUser
     }
   }
-  if (!user) return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'unauthenticated'), { status: 401 })
+  // security-tidy-1: the same "Not logged in" every other signed-in route says (was the bare "Unauthenticated").
+  if (!user) return NextResponse.json(onboardingErrorBody(DEFAULT_LOCALE, 'not_signed_in'), { status: 401 })
 
   const { name, first_name, last_name, phone } = await req.json()
 

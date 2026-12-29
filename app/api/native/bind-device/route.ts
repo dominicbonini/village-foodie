@@ -10,7 +10,7 @@ import { createClient } from '@supabase/supabase-js'
 import { resolveCallerId } from '@/lib/truck-access'   // app-token-gap-1: cookie, then the app's Bearer
 import { kitchenErrorBody } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
-import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 import { manageErrorBody } from '@/lib/i18n/manage-errors'   // demo-kitchen-2: demo_not_available
@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
   const token = url.searchParams.get('token')
   const deviceId = url.searchParams.get('device_id')
   const truck = await truckFromToken(token)
-  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!truck) return NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
   // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
     notify_enabled?: boolean; push_token?: string | null; platform?: string
   }
   const truck = await truckFromToken(token ?? null)
-  if (!truck) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })
+  if (!truck) return NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid', {}, { reason: 'unauthorised' satisfies BindDeviceReason }), { status: 401 })
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
   // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).

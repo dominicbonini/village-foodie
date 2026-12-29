@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Na této akci už nezbývá žádný čas doručení. Vyberte čas.",
     "delivery_outside_address": "Tato adresa je mimo vaši oblast doručení. Zaškrtněte „Přesto doručit“ a objednávku přijměte.",
     "delivery_address_not_found": "Adresa nenalezena. Zkontrolujte ji, nebo zaškrtněte „Přesto doručit“ a objednávku přijměte.",
-    "loyalty_reward_unavailable": "Tuto věrnostní odměnu nelze u této objednávky uplatnit. Odeberte položku zdarma a zkuste to znovu."
+    "loyalty_reward_unavailable": "Tuto věrnostní odměnu nelze u této objednávky uplatnit. Odeberte položku zdarma a zkuste to znovu.",
+    "link_invalid": "Tento odkaz už není platný. Otevřete Správu ze svého nejnovějšího odkazu."
   },
   "kitchenModals": {
     "close": "Zavřít",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Toto datum nepatří mezi vynechaná data tohoto pravidelného místa.",
     "pitch_date_past": "Toto datum už uplynulo.",
     "pitch_date_after_end": "Toto datum je po posledním datu tohoto pravidelného místa.",
-    "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci mají} many {# zákazníka má} other {# zákazníků má}} tuto položku jako odměnu. Místo toho ji v jídelním lístku skryjte."
+    "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci mají} many {# zákazníka má} other {# zákazníků má}} tuto položku jako odměnu. Místo toho ji v jídelním lístku skryjte.",
+    "link_invalid": "Tento odkaz už není platný. Otevřete Správu ze svého nejnovějšího odkazu.",
+    "geocode_limit": "Dosáhli jste dnešního limitu {limit} vyhledání adres. Akce se uloží i bez špendlíku na mapě — zkuste to znovu zítra."
   },
   "tradeArea": {
     "country_missing": "Vyberte zemi, ve které má váš food truck sídlo.",

@@ -6,7 +6,8 @@ import { allergenCardListLines, allergenCardClosingRule, allergenCardExample, ty
 // Language Phase 1d: a refusal of ours is `{ error: <today's English>, …, code, params }` (lib/i18n/manage-errors.ts), in the
 // truck's language (en-GB before the truck is known). A database's or exception's message is passed on as it comes. The model's text is not a refusal and is unchanged.
 import { manageErrorBody } from '@/lib/i18n/manage-errors'
-import { DEFAULT_LOCALE, isEnglish } from '@/lib/i18n/locales'
+import { isEnglish } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { outputLanguageName } from '@/lib/ai-language'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
   // (incl. absent) = the default extract-to-structured path used by the per-dish flow (UNCHANGED).
   const transcribeOnly = (formData.get('mode') as string | null) === 'transcribe'
 
-  if (!token) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!token) return NextResponse.json(manageErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
 
   const { data: truck } = await supabase
     .from('trucks')
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
     .eq('dashboard_token', token)
     .single()
 
-  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!truck) return NextResponse.json(manageErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
   // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).

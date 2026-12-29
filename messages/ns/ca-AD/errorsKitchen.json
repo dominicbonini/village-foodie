@@ -83,5 +83,6 @@
   "delivery_no_time": "No queda cap hora de lliurament en aquest esdeveniment. Tria una hora.",
   "delivery_outside_address": "Aquesta adreça és fora de la teva zona de lliurament. Marca «Lliura igualment» per acceptar la comanda.",
   "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda.",
-  "loyalty_reward_unavailable": "Aquest premi de fidelitat no es pot fer servir en aquesta comanda. Treu el plat gratuït i torna-ho a provar."
+  "loyalty_reward_unavailable": "Aquest premi de fidelitat no es pot fer servir en aquesta comanda. Treu el plat gratuït i torna-ho a provar.",
+  "link_invalid": "Aquest enllaç ja no és vàlid. Obre Gestiona des del teu enllaç més recent."
 }

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Sellel üritusel pole enam kojuveo aegu alles. Vali aeg.",
     "delivery_outside_address": "See aadress on väljaspool sinu kojuveo piirkonda. Tellimuse vastuvõtmiseks märgi „Too ikkagi kohale“.",
     "delivery_address_not_found": "Aadressi ei leitud. Kontrolli seda või märgi tellimuse vastuvõtmiseks „Too ikkagi kohale“.",
-    "loyalty_reward_unavailable": "Seda püsikliendipreemiat ei saa selle tellimuse puhul kasutada. Eemalda tasuta roog ja proovi uuesti."
+    "loyalty_reward_unavailable": "Seda püsikliendipreemiat ei saa selle tellimuse puhul kasutada. Eemalda tasuta roog ja proovi uuesti.",
+    "link_invalid": "See link ei kehti enam. Ava Haldus oma uusima lingi kaudu."
   },
   "kitchenModals": {
     "close": "Sulge",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "See kuupäev ei ole selle püsikoha vahele jäetud kuupäevade hulgas.",
     "pitch_date_past": "See kuupäev on möödas.",
     "pitch_date_after_end": "See kuupäev on pärast selle püsikoha viimast kuupäeva.",
-    "loyalty_reward_dish": "{n, plural, one {# kliendil on} other {# kliendil on}} see roog preemiaks. Peida see hoopis menüüst."
+    "loyalty_reward_dish": "{n, plural, one {# kliendil on} other {# kliendil on}} see roog preemiaks. Peida see hoopis menüüst.",
+    "link_invalid": "See link ei kehti enam. Ava Haldus oma uusima lingi kaudu.",
+    "geocode_limit": "Jõudsid tänase {limit} aadressiotsingu piirini. Sündmused salvestuvad ka ilma kaardinõelata — proovi homme uuesti."
   },
   "tradeArea": {
     "country_missing": "Vali riik, kus sinu toiduauto asub.",

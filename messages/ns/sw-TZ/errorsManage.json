@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "Tarehe hiyo si mojawapo ya tarehe zilizorukwa za kituo hiki cha kudumu.",
   "pitch_date_past": "Tarehe hiyo imeshapita.",
   "pitch_date_after_end": "Tarehe hiyo iko baada ya tarehe ya mwisho ya kituo hiki cha kudumu.",
-  "loyalty_reward_dish": "{n, plural, one {Mteja # ana} other {Wateja # wana}} chakula hiki kama zawadi. Badala yake, kifiche kwenye menyu."
+  "loyalty_reward_dish": "{n, plural, one {Mteja # ana} other {Wateja # wana}} chakula hiki kama zawadi. Badala yake, kifiche kwenye menyu.",
+  "link_invalid": "Kiungo hiki si halali tena. Fungua Simamia kutoka kwenye kiungo chako cha karibuni zaidi.",
+  "geocode_limit": "Umefikia kikomo cha leo cha utafutaji wa anwani {limit}. Matukio bado yanahifadhiwa bila alama kwenye ramani — jaribu tena kesho."
 }

@@ -83,5 +83,6 @@
   "delivery_no_time": "Já não há horas de entrega neste evento. Escolha uma hora.",
   "delivery_outside_address": "Esta morada está fora da sua zona de entrega. Marque «Entregar mesmo assim» para aceitar a encomenda.",
   "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda.",
-  "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente."
+  "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente.",
+  "link_invalid": "Este link já não é válido. Abra Gerir a partir da sua ligação mais recente."
 }

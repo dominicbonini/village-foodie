@@ -361,3 +361,17 @@ export const loyaltyLookupRatelimit = new Ratelimit({
   analytics: true,
   prefix: 'hg_rl_loyalty_lookup',
 })
+
+// ADDRESS LOOKUP — POST /api/manage/geocode, the map pin Manage finds for an event or a regular pitch (security-tidy-1, 29 December
+// 2026). Each lookup that is not already cached (lib/geocode-cache.ts) is one paid Gemini call on our key, so a truck gets 300 a day
+// (a fixed window, UTC days), keyed by truck. Manage asks once per event saved or imported and once per pitch saved; a season's
+// schedule import is rarely over ~100 events, and repeat venues are answered from the cache without counting, so 300 is several full
+// imports in a day — far above a real truck's use, low enough that a leaked link cannot run up a bill. Past it the route answers
+// politely with no pin (the event still saves). Fails OPEN, like the places tier: an Upstash outage must not stop a save.
+export const geocodeRatelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.fixedWindow(300, '1 d'),
+  analytics: true,
+  prefix: 'hg_rl_geocode',
+})
+export const GEOCODE_DAILY_LIMIT = 300

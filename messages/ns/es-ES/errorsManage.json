@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "Esa fecha no es una de las fechas saltadas de esta ubicación habitual.",
   "pitch_date_past": "Esa fecha ya ha pasado.",
   "pitch_date_after_end": "Esa fecha es posterior a la última fecha de esta ubicación habitual.",
-  "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocúltalo de la carta."
+  "loyalty_reward_dish": "{n, plural, one {# cliente tiene} other {# clientes tienen}} este plato como premio. Mejor ocúltalo de la carta.",
+  "link_invalid": "Este enlace ya no es válido. Abre Gestionar desde tu enlace más reciente.",
+  "geocode_limit": "Has llegado al límite de hoy de {limit} búsquedas de direcciones. Los eventos se guardan igualmente sin chincheta en el mapa; vuelve a intentarlo mañana."
 }

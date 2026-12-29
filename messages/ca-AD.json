@@ -1186,7 +1186,8 @@
     "delivery_no_time": "No queda cap hora de lliurament en aquest esdeveniment. Tria una hora.",
     "delivery_outside_address": "Aquesta adreça és fora de la teva zona de lliurament. Marca «Lliura igualment» per acceptar la comanda.",
     "delivery_address_not_found": "No s’ha trobat l’adreça. Comprova-la o marca «Lliura igualment» per acceptar la comanda.",
-    "loyalty_reward_unavailable": "Aquest premi de fidelitat no es pot fer servir en aquesta comanda. Treu el plat gratuït i torna-ho a provar."
+    "loyalty_reward_unavailable": "Aquest premi de fidelitat no es pot fer servir en aquesta comanda. Treu el plat gratuït i torna-ho a provar.",
+    "link_invalid": "Aquest enllaç ja no és vàlid. Obre Gestiona des del teu enllaç més recent."
   },
   "kitchenModals": {
     "close": "Tanca",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Aquesta data no és una de les dates omeses d’aquesta parada habitual.",
     "pitch_date_past": "Aquesta data ja ha passat.",
     "pitch_date_after_end": "Aquesta data és posterior a l’última data d’aquesta parada habitual.",
-    "loyalty_reward_dish": "{n, plural, one {# client té} other {# clients tenen}} aquest plat com a premi. En lloc d’això, amaga’l de la carta."
+    "loyalty_reward_dish": "{n, plural, one {# client té} other {# clients tenen}} aquest plat com a premi. En lloc d’això, amaga’l de la carta.",
+    "link_invalid": "Aquest enllaç ja no és vàlid. Obre Gestiona des del teu enllaç més recent.",
+    "geocode_limit": "Has arribat al límit d’avui de {limit} cerques d’adreces. Els esdeveniments es desen igualment sense punt al mapa: torna-ho a provar demà."
   },
   "tradeArea": {
     "country_missing": "Tria el país on té la base el teu food truck.",

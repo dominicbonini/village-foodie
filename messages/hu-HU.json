@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Ennél az eseménynél már nincs szabad kiszállítási időpont. Válasszon időpontot.",
     "delivery_outside_address": "Ez a cím kívül esik a kiszállítási körzetén. Jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
     "delivery_address_not_found": "A cím nem található. Ellenőrizze, vagy jelölje be a „Mégis kiszállítjuk” lehetőséget a rendelés felvételéhez.",
-    "loyalty_reward_unavailable": "Ez a hűségjutalom nem használható ehhez a rendeléshez. Távolítsa el az ingyenes ételt, és próbálja újra."
+    "loyalty_reward_unavailable": "Ez a hűségjutalom nem használható ehhez a rendeléshez. Távolítsa el az ingyenes ételt, és próbálja újra.",
+    "link_invalid": "Ez a link már nem érvényes. Nyissa meg a Kezelést a legutóbbi linkjéről."
   },
   "kitchenModals": {
     "close": "Bezárás",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Ez a dátum nem tartozik az állandó helyszín kihagyott dátumai közé.",
     "pitch_date_past": "Ez a dátum már elmúlt.",
     "pitch_date_after_end": "Ez a dátum az állandó helyszín utolsó dátuma utáni.",
-    "loyalty_reward_dish": "{n, plural, one {# vásárlónak} other {# vásárlónak}} ez az étel a jutalma. Inkább rejtse el az étlapról."
+    "loyalty_reward_dish": "{n, plural, one {# vásárlónak} other {# vásárlónak}} ez az étel a jutalma. Inkább rejtse el az étlapról.",
+    "link_invalid": "Ez a link már nem érvényes. Nyissa meg a Kezelést a legutóbbi linkjéről.",
+    "geocode_limit": "Elérte a mai {limit} címkeresésből álló korlátot. Az események térképjelölő nélkül is mentésre kerülnek — próbálja újra holnap."
   },
   "tradeArea": {
     "country_missing": "Válassza ki, melyik országban működik a food truckja.",

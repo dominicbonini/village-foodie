@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "Essa data não é uma das datas puladas deste ponto fixo.",
   "pitch_date_past": "Essa data já passou.",
   "pitch_date_after_end": "Essa data é depois da última data deste ponto fixo.",
-  "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este item como recompensa. Em vez disso, oculte-o do cardápio."
+  "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este item como recompensa. Em vez disso, oculte-o do cardápio.",
+  "link_invalid": "Este link não é mais válido. Abra Gerenciar pelo seu link mais recente.",
+  "geocode_limit": "Você atingiu o limite de hoje de {limit} buscas de endereço. Os eventos continuam sendo salvos, só que sem marcador no mapa — tente de novo amanhã."
 }

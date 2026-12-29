@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Bei diesem Event ist keine Lieferzeit mehr frei. Wählen Sie eine Zeit.",
     "delivery_outside_address": "Diese Adresse liegt außerhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
     "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
-    "loyalty_reward_unavailable": "Diese Treueprämie kann für diese Bestellung nicht eingelöst werden. Entfernen Sie das Gratis-Gericht und versuchen Sie es erneut."
+    "loyalty_reward_unavailable": "Diese Treueprämie kann für diese Bestellung nicht eingelöst werden. Entfernen Sie das Gratis-Gericht und versuchen Sie es erneut.",
+    "link_invalid": "Dieser Link ist nicht mehr gültig. Öffnen Sie die Verwaltung über Ihren neuesten Link."
   },
   "kitchenModals": {
     "close": "Schließen",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Dieser Termin gehört nicht zu den ausgelassenen Terminen dieses festen Standorts.",
     "pitch_date_past": "Dieser Termin ist schon vorbei.",
     "pitch_date_after_end": "Dieser Termin liegt nach dem letzten Termin dieses festen Standorts.",
-    "loyalty_reward_dish": "{n, plural, one {# Kunde hat} other {# Kunden haben}} dieses Gericht als Prämie. Blenden Sie es stattdessen in der Speisekarte aus."
+    "loyalty_reward_dish": "{n, plural, one {# Kunde hat} other {# Kunden haben}} dieses Gericht als Prämie. Blenden Sie es stattdessen in der Speisekarte aus.",
+    "link_invalid": "Dieser Link ist nicht mehr gültig. Öffnen Sie die Verwaltung über Ihren neuesten Link.",
+    "geocode_limit": "Sie haben das heutige Limit von {limit} Adresssuchen erreicht. Termine werden trotzdem gespeichert, nur ohne Kartenpin – versuchen Sie es morgen erneut."
   },
   "tradeArea": {
     "country_missing": "Wählen Sie das Land, in dem Ihr Foodtruck ansässig ist.",

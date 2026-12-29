@@ -45,6 +45,7 @@ import { manageErrorBody, type ManageErrorCode } from '@/lib/i18n/manage-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { featureRefusal } from '@/lib/plan-refusal'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/manageWhatsApp'
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
@@ -136,7 +137,7 @@ export async function POST(req: NextRequest) {
   }
 
   const token = typeof body.token === 'string' ? body.token : ''
-  if (!token) return fail(DEFAULT_LOCALE, 'unauthorised', 'token_required', 401)
+  if (!token) return fail(callerLocale(req), 'unauthorised', 'link_invalid', 401)
 
   // 🔴 THE TRUCK COMES FROM THE TOKEN AND FROM NOTHING ELSE. See the header.
   const { data: truck } = await supabase
@@ -144,7 +145,7 @@ export async function POST(req: NextRequest) {
     .select('id, name, feature_overrides, country, plan, trial_expires_at')
     .eq('dashboard_token', token)
     .single()
-  if (!truck) return fail(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)
+  if (!truck) return fail(callerLocale(req), 'unauthorised', 'link_invalid', 401)
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
   // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Enginn heimsendingartími er eftir á þessum viðburði. Veldu tíma.",
     "delivery_outside_address": "Þetta heimilisfang er utan heimsendingarsvæðisins þíns. Hakaðu við „Senda samt“ til að taka við pöntuninni.",
     "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni.",
-    "loyalty_reward_unavailable": "Ekki er hægt að nota þessi vildarverðlaun á þessa pöntun. Fjarlægðu ókeypis réttinn og reyndu aftur."
+    "loyalty_reward_unavailable": "Ekki er hægt að nota þessi vildarverðlaun á þessa pöntun. Fjarlægðu ókeypis réttinn og reyndu aftur.",
+    "link_invalid": "Þessi tengill er ekki lengur gildur. Opnaðu Umsjón úr nýjasta tenglinum þínum."
   },
   "kitchenModals": {
     "close": "Loka",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Þessi dagsetning er ekki ein af slepptum dagsetningum þessa fasta sölustaðar.",
     "pitch_date_past": "Þessi dagsetning er liðin.",
     "pitch_date_after_end": "Þessi dagsetning er eftir síðustu dagsetningu þessa fasta sölustaðar.",
-    "loyalty_reward_dish": "{n, plural, one {# viðskiptavinur á} other {# viðskiptavinir eiga}} þennan rétt sem verðlaun. Feldu hann frekar á matseðlinum."
+    "loyalty_reward_dish": "{n, plural, one {# viðskiptavinur á} other {# viðskiptavinir eiga}} þennan rétt sem verðlaun. Feldu hann frekar á matseðlinum.",
+    "link_invalid": "Þessi tengill er ekki lengur gildur. Opnaðu Umsjón úr nýjasta tenglinum þínum.",
+    "geocode_limit": "Þú hefur náð hámarki dagsins, {limit} heimilisfangaleitum. Viðburðir vistast samt án kortanælu — reyndu aftur á morgun."
   },
   "tradeArea": {
     "country_missing": "Veldu landið þar sem vagninn þinn er staðsettur.",

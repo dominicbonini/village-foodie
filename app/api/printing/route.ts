@@ -14,6 +14,7 @@ import { parseNetAddress } from '@/lib/printing/netAddress'
 import { kitchenErrorBody } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 
 // ── COPIED from app/api/dashboard/action/route.ts (verifyToken) — same rules, same outcomes ──────────
@@ -33,10 +34,13 @@ async function verifyToken(token: string, pin?: string) {
 }
 // Every refusal carries a code and its values (Language Phase 1b, lib/i18n/kitchen-errors.ts): en-GB until the token
 // is accepted, then the truck's language.
-const authFail = (reason: 'unavailable' | 'no_truck' | 'bad_pin') =>
+// security-tidy-1: a link that is no longer valid says so, in the page's language (lib/i18n/caller-locale.ts); a wrong PIN is unchanged.
+const authFail = (req: NextRequest, reason: 'unavailable' | 'no_truck' | 'bad_pin') =>
   reason === 'unavailable'
     ? NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'sign_in_check_failed'), { status: 503 })
-    : NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { requiresPin: reason === 'bad_pin' }), { status: 401 })
+    : reason === 'no_truck'
+      ? NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid', {}, { requiresPin: false }), { status: 401 })
+      : NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised', {}, { requiresPin: true }), { status: 401 })
 
 /** The device's van, by its EXISTING van_devices binding — the same row /api/native/bind-device reads. */
 async function vanForDevice(truckId: string, deviceId: string): Promise<{ vanId: string | null; vanName: string | null }> {
@@ -70,9 +74,9 @@ export async function GET(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token') ?? ''
   const pin = req.nextUrl.searchParams.get('pin') ?? undefined
   const deviceId = req.nextUrl.searchParams.get('device_id') ?? ''
-  if (!token) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!token) return NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
   const auth = await verifyToken(token, pin || undefined)
-  if (!auth.ok) return authFail(auth.reason)
+  if (!auth.ok) return authFail(req, auth.reason)
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, auth.truck, 'printer_state', { route: '/api/printing', group: 'read' }); if (gate.refuse) return gate.refuse }
@@ -88,9 +92,9 @@ export async function POST(req: NextRequest) {
   let body: { token?: string; pin?: string; device_id?: string; action?: string; address?: unknown }
   try { body = await req.json() } catch { return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'bad_request'), { status: 400 }) }
   const { token, pin, device_id: deviceId, action } = body
-  if (!token) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!token) return NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
   const auth = await verifyToken(token, pin || undefined)
-  if (!auth.ok) return authFail(auth.reason)
+  if (!auth.ok) return authFail(req, auth.reason)
   // dashboard-auth-2: the member gate, LOG MODE (lib/auth/require-member.ts) — records a caller the planned
   // "signed-in team members only" rule would refuse; never refuses or delays while AUTH_MODE is 'log'.
   { const gate = await requireMember(req, supabase, auth.truck, action, { route: '/api/printing', group: 'group2' }); if (gate.refuse) return gate.refuse }

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
     "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
     "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan.",
-    "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi."
+    "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi.",
+    "link_invalid": "Pautan ini tidak lagi sah. Buka Urus daripada pautan terbaharu anda."
   },
   "kitchenModals": {
     "close": "Tutup",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Tarikh itu bukan salah satu tarikh yang dilangkau bagi tapak tetap ini.",
     "pitch_date_past": "Tarikh itu sudah berlalu.",
     "pitch_date_after_end": "Tarikh itu selepas tarikh terakhir tapak tetap ini.",
-    "loyalty_reward_dish": "{n, plural, other {# pelanggan}} mempunyai hidangan ini sebagai ganjaran. Sembunyikannya daripada menu sebaliknya."
+    "loyalty_reward_dish": "{n, plural, other {# pelanggan}} mempunyai hidangan ini sebagai ganjaran. Sembunyikannya daripada menu sebaliknya.",
+    "link_invalid": "Pautan ini tidak lagi sah. Buka Urus daripada pautan terbaharu anda.",
+    "geocode_limit": "Anda telah mencapai had hari ini sebanyak {limit} carian alamat. Acara masih disimpan tanpa pin peta — cuba lagi esok."
   },
   "tradeArea": {
     "country_missing": "Pilih negara tempat trak anda berpangkalan.",

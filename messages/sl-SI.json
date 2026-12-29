@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Na tem dogodku ni več prostega časa za dostavo. Izberite čas.",
     "delivery_outside_address": "Ta naslov je zunaj vašega območja dostave. Označite „Vseeno dostavi“, da sprejmete naročilo.",
     "delivery_address_not_found": "Naslov ni najden. Preverite ga ali označite „Vseeno dostavi“, da sprejmete naročilo.",
-    "loyalty_reward_unavailable": "Te nagrade zvestobe ni mogoče uporabiti pri tem naročilu. Odstranite brezplačno jed in poskusite znova."
+    "loyalty_reward_unavailable": "Te nagrade zvestobe ni mogoče uporabiti pri tem naročilu. Odstranite brezplačno jed in poskusite znova.",
+    "link_invalid": "Ta povezava ni več veljavna. Odprite Upravljanje s svojo najnovejšo povezavo."
   },
   "kitchenModals": {
     "close": "Zapri",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Ta datum ni med izpuščenimi datumi te stalne lokacije.",
     "pitch_date_past": "Ta datum je že mimo.",
     "pitch_date_after_end": "Ta datum je po zadnjem datumu te stalne lokacije.",
-    "loyalty_reward_dish": "{n, plural, one {# stranka ima} two {# stranki imata} few {# stranke imajo} other {# strank ima}} ta artikel za nagrado. Namesto tega ga skrijte na jedilniku."
+    "loyalty_reward_dish": "{n, plural, one {# stranka ima} two {# stranki imata} few {# stranke imajo} other {# strank ima}} ta artikel za nagrado. Namesto tega ga skrijte na jedilniku.",
+    "link_invalid": "Ta povezava ni več veljavna. Odprite Upravljanje s svojo najnovejšo povezavo.",
+    "geocode_limit": "Dosegli ste današnjo omejitev {limit} iskanj naslovov. Dogodki se še vedno shranijo, le brez oznake na zemljevidu — poskusite znova jutri."
   },
   "tradeArea": {
     "country_missing": "Izberite državo, v kateri ima vaš food truck sedež.",

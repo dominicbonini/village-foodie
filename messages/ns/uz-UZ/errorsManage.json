@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "Bu sana ushbu doimiy joyning oʻtkazib yuborilgan sanalari orasida yoʻq.",
   "pitch_date_past": "Bu sana oʻtib ketgan.",
   "pitch_date_after_end": "Bu sana ushbu doimiy joyning oxirgi sanasidan keyin.",
-  "loyalty_reward_dish": "{n, plural, one {# ta mijozda} other {# ta mijozda}} bu taom mukofot sifatida turibdi. Uning oʻrniga taomni menyudan yashiring."
+  "loyalty_reward_dish": "{n, plural, one {# ta mijozda} other {# ta mijozda}} bu taom mukofot sifatida turibdi. Uning oʻrniga taomni menyudan yashiring.",
+  "link_invalid": "Bu havola endi yaroqsiz. Boshqaruvni eng soʻnggi havolangizdan oching.",
+  "geocode_limit": "Bugungi {limit} ta manzil qidiruvi chegarasiga yetdingiz. Tadbirlar xaritadagi belgisiz ham saqlanadi — ertaga qayta urinib koʻring."
 }

@@ -83,5 +83,6 @@
   "delivery_no_time": "Bei diesem Event ist keine Lieferzeit mehr frei. Wählen Sie eine Zeit.",
   "delivery_outside_address": "Diese Adresse liegt außerhalb Ihres Liefergebiets. Setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
   "delivery_address_not_found": "Adresse nicht gefunden. Prüfen Sie sie oder setzen Sie das Häkchen bei „Trotzdem liefern“, um die Bestellung anzunehmen.",
-  "loyalty_reward_unavailable": "Diese Treueprämie kann für diese Bestellung nicht eingelöst werden. Entfernen Sie das Gratis-Gericht und versuchen Sie es erneut."
+  "loyalty_reward_unavailable": "Diese Treueprämie kann für diese Bestellung nicht eingelöst werden. Entfernen Sie das Gratis-Gericht und versuchen Sie es erneut.",
+  "link_invalid": "Dieser Link ist nicht mehr gültig. Öffnen Sie die Verwaltung über Ihren neuesten Link."
 }

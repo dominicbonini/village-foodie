@@ -83,5 +83,6 @@
   "delivery_no_time": "Er is geen bezorgtijd meer vrij bij dit evenement. Kies een tijd.",
   "delivery_outside_address": "Dit adres ligt buiten je bezorggebied. Vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
   "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
-  "loyalty_reward_unavailable": "Deze spaarbeloning kan niet bij deze bestelling worden gebruikt. Verwijder het gratis gerecht en probeer het opnieuw."
+  "loyalty_reward_unavailable": "Deze spaarbeloning kan niet bij deze bestelling worden gebruikt. Verwijder het gratis gerecht en probeer het opnieuw.",
+  "link_invalid": "Deze link is niet meer geldig. Open Beheren via je nieuwste link."
 }

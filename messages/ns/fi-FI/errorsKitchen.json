@@ -83,5 +83,6 @@
   "delivery_no_time": "Tässä tapahtumassa ei ole enää toimitusaikoja jäljellä. Valitse aika.",
   "delivery_outside_address": "Osoite on toimitusalueesi ulkopuolella. Valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
   "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
-  "loyalty_reward_unavailable": "Tätä kanta-asiakaspalkintoa ei voi käyttää tässä tilauksessa. Poista ilmainen annos ja yritä uudelleen."
+  "loyalty_reward_unavailable": "Tätä kanta-asiakaspalkintoa ei voi käyttää tässä tilauksessa. Poista ilmainen annos ja yritä uudelleen.",
+  "link_invalid": "Tämä linkki ei ole enää voimassa. Avaa Hallinta uusimmasta linkistäsi."
 }

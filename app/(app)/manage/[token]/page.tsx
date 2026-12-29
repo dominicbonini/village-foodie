@@ -4337,7 +4337,7 @@ function MenuTab({ truck, categories, capacityView = NO_CAPACITY_VIEW, onCategor
         const parts = (ev.event_date || '').split('/')
         const isoDate = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}` : ev.event_date
         const { lat, lng } = (ev.town || ev.postcode)
-          ? await geocodeLocation(ev.venue_name || '', ev.town || '', ev.postcode || '', tabSettings.shortName || tabSettings.name, { addressFormat: setupAddrFormat.key, region: ev.state, suburb: ev.suburb })
+          ? await geocodeLocation(token, ev.venue_name || '', ev.town || '', ev.postcode || '', tabSettings.shortName || tabSettings.name, { addressFormat: setupAddrFormat.key, region: ev.state, suburb: ev.suburb })
           : { lat: null, lng: null }
         await api('upsert_event', {
           venue_name: ev.venue_name || '', town: ev.town || '', postcode: ev.postcode || '', address: ev.address || '',
@@ -7669,6 +7669,8 @@ function DealsTab({ categories, subcategories, items, bundles, setBundles, api, 
 // SCHEDULE TAB (merged schedule CRUD + live event operations)
 // ══════════════════════════════════════════════════════════════
 async function geocodeLocation(
+  /** security-tidy-1: the Manage link — the route refuses a lookup without a valid one (it calls Gemini on our key). */
+  token: string,
   venueName: string,
   town: string,
   postcode: string,
@@ -7680,10 +7682,10 @@ async function geocodeLocation(
   where: { addressFormat: string; region?: string | null; suburb?: string | null } = { addressFormat: 'gb' },
 ): Promise<{ lat: number | null; lng: number | null }> {
   try {
-    const res = await fetch('/api/manage/geocode', {
+    const res = await staffFetch('/api/manage/geocode', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ venueName, town, postcode, country, addressFormat: where.addressFormat, ...(where.region ? { region: where.region } : {}), ...(where.suburb ? { suburb: where.suburb } : {}) }),
+      body: JSON.stringify({ token, venueName, town, postcode, country, addressFormat: where.addressFormat, ...(where.region ? { region: where.region } : {}), ...(where.suburb ? { suburb: where.suburb } : {}) }),
     })
     const data = await res.json()
     return { lat: data.lat, lng: data.lng }
@@ -8691,6 +8693,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
     setEditSaving(true)
     try {
       const { lat, lng } = await geocodeLocation(
+        token,
         editingEvent.venue_name,
         editingEvent.town,
         postalCodeForSave(addrFormat, editingEvent.postcode),
@@ -8859,7 +8862,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
           : ev.event_date
 
         const { lat, lng } = (ev.town || ev.postcode)
-          ? await geocodeLocation(ev.venue_name || '', ev.town || '', ev.postcode || '', tabSettings.shortName || tabSettings.name, { addressFormat: addrFormat.key, region: ev.state, suburb: ev.suburb })
+          ? await geocodeLocation(token, ev.venue_name || '', ev.town || '', ev.postcode || '', tabSettings.shortName || tabSettings.name, { addressFormat: addrFormat.key, region: ev.state, suburb: ev.suburb })
           : { lat: null, lng: null }
 
         if (lat === null || lng === null) {
@@ -11008,7 +11011,7 @@ function ScheduleTab({ isActive, section, onSectionChange, truck, token, bundles
             phoneClassName="w-full [&>select]:rounded-xl [&>select]:text-slate-900" phoneHeight={42} />
         )}
         placeLabels={{ town: addrWords.locality, postcode: addrWords.postal }}
-        geocode={place => geocodeLocation(place.venue_name, place.town, postalCodeForSave(addrFormat, place.postcode), tabSettings.shortName || tabSettings.name, { addressFormat: addrFormat.key, region: null, suburb: null })}
+        geocode={place => geocodeLocation(token, place.venue_name, place.town, postalCodeForSave(addrFormat, place.postcode), tabSettings.shortName || tabSettings.name, { addressFormat: addrFormat.key, region: null, suburb: null })}
         showToast={showToast}
         onOpenEvent={id => { const ev = events.find(e => e.id === id); onSectionChange('events'); if (ev) { setFormErrors({}); setEditingEvent(editFormFor(ev)); seedTypePill(ev) } }}
         onChanged={() => void loadEvents(true)} pitches={pitches} reload={reloadPitches} />

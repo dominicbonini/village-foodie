@@ -12,7 +12,7 @@ import type { Actor } from '@/lib/allergen-audit'
 // Language Phase 1d: a refusal of ours is `{ error: <today's English>, …, code, params }` (lib/i18n/manage-errors.ts), in the
 // truck's language (en-GB before the truck is known). A database's or exception's message is passed on as it comes.
 import { manageErrorBody } from '@/lib/i18n/manage-errors'
-import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     .eq('dashboard_token', token)
     .single()
 
-  if (!truck) return NextResponse.json(manageErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+  if (!truck) return NextResponse.json(manageErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
   // an operator truck is never matched (the `demo-` prefix is checked first, so it costs operators nothing).

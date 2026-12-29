@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Bu etkinlikte boş teslimat saati kalmadı. Bir saat seçin.",
     "delivery_outside_address": "Bu adres teslimat bölgenizin dışında. Siparişi almak için “Yine de teslim et” seçeneğini işaretleyin.",
     "delivery_address_not_found": "Adres bulunamadı. Kontrol edin veya siparişi almak için “Yine de teslim et” seçeneğini işaretleyin.",
-    "loyalty_reward_unavailable": "Bu sadakat ödülü bu siparişte kullanılamaz. Ücretsiz ürünü kaldırıp tekrar deneyin."
+    "loyalty_reward_unavailable": "Bu sadakat ödülü bu siparişte kullanılamaz. Ücretsiz ürünü kaldırıp tekrar deneyin.",
+    "link_invalid": "Bu bağlantı artık geçerli değil. Yönetim’i en son bağlantınızdan açın."
   },
   "kitchenModals": {
     "close": "Kapat",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Bu tarih, bu düzenli noktanın atlanan tarihlerinden biri değil.",
     "pitch_date_past": "Bu tarih geçti.",
     "pitch_date_after_end": "Bu tarih, bu düzenli noktanın son tarihinden sonra.",
-    "loyalty_reward_dish": "{n, plural, one {# müşterinin} other {# müşterinin}} ödülü bu yemek. Bunun yerine yemeği menüden gizleyin."
+    "loyalty_reward_dish": "{n, plural, one {# müşterinin} other {# müşterinin}} ödülü bu yemek. Bunun yerine yemeği menüden gizleyin.",
+    "link_invalid": "Bu bağlantı artık geçerli değil. Yönetim’i en son bağlantınızdan açın.",
+    "geocode_limit": "Bugünkü {limit} adres arama sınırına ulaştınız. Etkinlikler harita işareti olmadan yine de kaydedilir — yarın tekrar deneyin."
   },
   "tradeArea": {
     "country_missing": "Food truck’ınızın bulunduğu ülkeyi seçin.",

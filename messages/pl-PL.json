@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Na tym wydarzeniu nie ma już wolnych godzin dostawy. Wybierz godzinę.",
     "delivery_outside_address": "Ten adres jest poza twoim obszarem dostaw. Zaznacz „Dowieź mimo to”, aby przyjąć zamówienie.",
     "delivery_address_not_found": "Nie znaleziono adresu. Sprawdź go lub zaznacz „Dowieź mimo to”, aby przyjąć zamówienie.",
-    "loyalty_reward_unavailable": "Tej nagrody lojalnościowej nie można wykorzystać w tym zamówieniu. Usuń darmowe danie i spróbuj ponownie."
+    "loyalty_reward_unavailable": "Tej nagrody lojalnościowej nie można wykorzystać w tym zamówieniu. Usuń darmowe danie i spróbuj ponownie.",
+    "link_invalid": "Ten link jest już nieważny. Otwórz Zarządzaj z najnowszego linku."
   },
   "kitchenModals": {
     "close": "Zamknij",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Ta data nie jest jedną z pominiętych dat tego stałego miejsca.",
     "pitch_date_past": "Ta data już minęła.",
     "pitch_date_after_end": "Ta data przypada po ostatniej dacie tego stałego miejsca.",
-    "loyalty_reward_dish": "{n, plural, one {# klient ma} few {# klientów ma} many {# klientów ma} other {# klienta ma}} tę pozycję jako nagrodę. Zamiast tego ukryj ją w menu."
+    "loyalty_reward_dish": "{n, plural, one {# klient ma} few {# klientów ma} many {# klientów ma} other {# klienta ma}} tę pozycję jako nagrodę. Zamiast tego ukryj ją w menu.",
+    "link_invalid": "Ten link jest już nieważny. Otwórz Zarządzaj z najnowszego linku.",
+    "geocode_limit": "Osiągnięto dzisiejszy limit {limit} wyszukiwań adresów. Wydarzenia nadal się zapisują, tylko bez pinezki na mapie — spróbuj ponownie jutro."
   },
   "tradeArea": {
     "country_missing": "Wybierz kraj, w którym stacjonuje twój food truck.",

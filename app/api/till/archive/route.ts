@@ -13,6 +13,8 @@ import { resolveTruckAccessWith } from '@/lib/truck-access'
 import { loadSigningKey } from '@/lib/till/signing'
 import { buildTillArchive, issueArchiveLink, supabaseArchiveStorage, TillArchiveError, ARCHIVE_LINK_SECONDS, type ArchiveDeps } from '@/lib/till/archive'
 import { brevoArchiveMailer } from '@/lib/till/archive-mailer'
+import { manageErrorBody } from '@/lib/i18n/manage-errors'   // security-tidy-1
+import { callerLocale } from '@/lib/i18n/caller-locale'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -29,7 +31,8 @@ export async function POST(req: NextRequest) {
   let requestedBy: 'owner' | 'admin' = 'owner'
   if (typeof body.token === 'string' && body.token) {
     const { data: truck } = await db.from('trucks').select('id, operator_id').eq('dashboard_token', body.token).maybeSingle()
-    if (!truck) return NextResponse.json({ error: 'Unauthorised', code: 'invalid_token' }, { status: 401 })
+    // security-tidy-1: a link that is no longer valid says so, in the page's language (lib/i18n/caller-locale.ts).
+    if (!truck) return NextResponse.json(manageErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
     const access = await resolveTruckAccessWith(db, req, truck as { id: string; operator_id: string | null })
     if (!access.ok || access.role !== 'owner' || access.via === 'demo') return NextResponse.json({ error: 'Only the truck owner can ask for an archive', code: 'owner_only' }, { status: 403 })
     truckId = (truck as { id: string }).id

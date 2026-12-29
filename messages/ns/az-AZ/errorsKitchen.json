@@ -83,5 +83,6 @@
   "delivery_no_time": "Bu tədbirdə çatdırılma üçün vaxt qalmayıb. Vaxt seçin.",
   "delivery_outside_address": "Bu ünvan çatdırılma zonanızdan kənardadır. Sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
   "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
-  "loyalty_reward_unavailable": "Bu loyallıq mükafatı bu sifarişdə istifadə edilə bilməz. Pulsuz yeməyi silin və yenidən cəhd edin."
+  "loyalty_reward_unavailable": "Bu loyallıq mükafatı bu sifarişdə istifadə edilə bilməz. Pulsuz yeməyi silin və yenidən cəhd edin.",
+  "link_invalid": "Bu link artıq etibarlı deyil. İdarəetməni ən son linkinizdən açın."
 }

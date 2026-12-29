@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Er is geen bezorgtijd meer vrij bij dit evenement. Kies een tijd.",
     "delivery_outside_address": "Dit adres ligt buiten je bezorggebied. Vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
     "delivery_address_not_found": "Adres niet gevonden. Controleer het, of vink ‘Toch bezorgen’ aan om de bestelling aan te nemen.",
-    "loyalty_reward_unavailable": "Deze spaarbeloning kan niet bij deze bestelling worden gebruikt. Verwijder het gratis gerecht en probeer het opnieuw."
+    "loyalty_reward_unavailable": "Deze spaarbeloning kan niet bij deze bestelling worden gebruikt. Verwijder het gratis gerecht en probeer het opnieuw.",
+    "link_invalid": "Deze link is niet meer geldig. Open Beheren via je nieuwste link."
   },
   "kitchenModals": {
     "close": "Sluiten",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Die datum is geen overgeslagen datum van deze vaste standplaats.",
     "pitch_date_past": "Die datum is al voorbij.",
     "pitch_date_after_end": "Die datum valt na de laatste datum van deze vaste standplaats.",
-    "loyalty_reward_dish": "{n, plural, one {# klant heeft} other {# klanten hebben}} dit gerecht als beloning. Verberg het in plaats daarvan op de menukaart."
+    "loyalty_reward_dish": "{n, plural, one {# klant heeft} other {# klanten hebben}} dit gerecht als beloning. Verberg het in plaats daarvan op de menukaart.",
+    "link_invalid": "Deze link is niet meer geldig. Open Beheren via je nieuwste link.",
+    "geocode_limit": "Je hebt de limiet van vandaag van {limit} adreszoekopdrachten bereikt. Evenementen worden nog steeds opgeslagen, zonder kaartspeld — probeer het morgen opnieuw."
   },
   "tradeArea": {
     "country_missing": "Kies het land waar je foodtruck gevestigd is.",

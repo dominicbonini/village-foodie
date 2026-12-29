@@ -83,5 +83,6 @@
   "delivery_no_time": "Det finns ingen leveranstid kvar på det här evenemanget. Välj en tid.",
   "delivery_outside_address": "Adressen ligger utanför ditt leveransområde. Kryssa i ”Leverera ändå” för att ta emot beställningen.",
   "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen.",
-  "loyalty_reward_unavailable": "Den här lojalitetsbelöningen kan inte användas på den här beställningen. Ta bort gratisrätten och försök igen."
+  "loyalty_reward_unavailable": "Den här lojalitetsbelöningen kan inte användas på den här beställningen. Ta bort gratisrätten och försök igen.",
+  "link_invalid": "Den här länken är inte längre giltig. Öppna Hantera från din senaste länk."
 }

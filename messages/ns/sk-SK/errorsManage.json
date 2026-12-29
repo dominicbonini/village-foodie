@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "Tento dátum nepatrí medzi vynechané dátumy tohto pravidelného miesta.",
   "pitch_date_past": "Tento dátum už uplynul.",
   "pitch_date_after_end": "Tento dátum je po poslednom dátume tohto pravidelného miesta.",
-  "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci majú} many {# zákazníka má} other {# zákazníkov má}} túto položku ako odmenu. Namiesto toho ju v jedálnom lístku skryte."
+  "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci majú} many {# zákazníka má} other {# zákazníkov má}} túto položku ako odmenu. Namiesto toho ju v jedálnom lístku skryte.",
+  "link_invalid": "Tento odkaz už nie je platný. Otvorte Správu zo svojho najnovšieho odkazu.",
+  "geocode_limit": "Dosiahli ste dnešný limit {limit} vyhľadávaní adries. Podujatia sa uložia aj bez špendlíka na mape — skúste to znova zajtra."
 }

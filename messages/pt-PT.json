@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Já não há horas de entrega neste evento. Escolha uma hora.",
     "delivery_outside_address": "Esta morada está fora da sua zona de entrega. Marque «Entregar mesmo assim» para aceitar a encomenda.",
     "delivery_address_not_found": "Morada não encontrada. Verifique-a ou marque «Entregar mesmo assim» para aceitar a encomenda.",
-    "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente."
+    "loyalty_reward_unavailable": "Esta recompensa de fidelização não pode ser usada nesta encomenda. Remova o prato grátis e tente novamente.",
+    "link_invalid": "Este link já não é válido. Abra Gerir a partir da sua ligação mais recente."
   },
   "kitchenModals": {
     "close": "Fechar",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Essa data não é uma das datas saltadas deste local habitual.",
     "pitch_date_past": "Essa data já passou.",
     "pitch_date_after_end": "Essa data é posterior à última data deste local habitual.",
-    "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este artigo como recompensa. Em vez disso, oculte-o da ementa."
+    "loyalty_reward_dish": "{n, plural, one {# cliente tem} many {# de clientes têm} other {# clientes têm}} este artigo como recompensa. Em vez disso, oculte-o da ementa.",
+    "link_invalid": "Este link já não é válido. Abra Gerir a partir da sua ligação mais recente.",
+    "geocode_limit": "Atingiu o limite de hoje de {limit} pesquisas de morada. Os eventos continuam a ser guardados, mas sem marcador no mapa — tente novamente amanhã."
   },
   "tradeArea": {
     "country_missing": "Escolha o país onde o seu food truck está sediado.",

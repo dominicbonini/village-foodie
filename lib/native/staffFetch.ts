@@ -17,6 +17,7 @@
 // so the server's shadow log (lib/auth/require-member.ts) can count kitchen screens that run with nobody signed in.
 // It is a label for the log, not a credential: the server never grants anything because of it.
 import { nativeAuthHeader } from '@/lib/native/session'
+import { CALLER_LOCALE_HEADER, getCallerLocale } from '@/lib/i18n/caller-locale'
 
 /** How long a send may wait for the session before it goes without it. */
 export const AUTH_HEADER_BUDGET_MS = 1500
@@ -41,6 +42,9 @@ export async function staffAuthHeaders(): Promise<Record<string, string>> {
     // A storage or auth fault is not a reason to fail a write — send as today.
   }
   if (clientMarker) out[CLIENT_MARKER_HEADER] = clientMarker
+  // security-tidy-1: the truck's language, for the words of a "link no longer valid" refusal (lib/i18n/caller-locale.ts).
+  const locale = getCallerLocale()
+  if (locale) out[CALLER_LOCALE_HEADER] = locale
   return out
 }
 

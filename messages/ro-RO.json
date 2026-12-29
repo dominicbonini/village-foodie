@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Nu mai este nicio oră de livrare liberă la acest eveniment. Alegeți o oră.",
     "delivery_outside_address": "Această adresă este în afara zonei dumneavoastră de livrare. Bifați „Livrați oricum” pentru a prelua comanda.",
     "delivery_address_not_found": "Adresă negăsită. Verificați-o sau bifați „Livrați oricum” pentru a prelua comanda.",
-    "loyalty_reward_unavailable": "Această recompensă de fidelitate nu poate fi folosită pentru această comandă. Eliminați preparatul gratuit și încercați din nou."
+    "loyalty_reward_unavailable": "Această recompensă de fidelitate nu poate fi folosită pentru această comandă. Eliminați preparatul gratuit și încercați din nou.",
+    "link_invalid": "Acest link nu mai este valabil. Deschideți Administrare din cel mai recent link."
   },
   "kitchenModals": {
     "close": "Închideți",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Data respectivă nu se numără printre datele omise ale acestei locații fixe.",
     "pitch_date_past": "Data respectivă a trecut.",
     "pitch_date_after_end": "Data respectivă este după ultima dată a acestei locații fixe.",
-    "loyalty_reward_dish": "{n, plural, one {# client are} few {# clienți au} other {# de clienți au}} acest produs ca recompensă. Ascundeți-l din meniu în schimb."
+    "loyalty_reward_dish": "{n, plural, one {# client are} few {# clienți au} other {# de clienți au}} acest produs ca recompensă. Ascundeți-l din meniu în schimb.",
+    "link_invalid": "Acest link nu mai este valabil. Deschideți Administrare din cel mai recent link.",
+    "geocode_limit": "Ați atins limita de astăzi de {limit} căutări de adrese. Evenimentele se salvează în continuare, fără marcaj pe hartă — încercați din nou mâine."
   },
   "tradeArea": {
     "country_missing": "Alegeți țara în care își are sediul food truck-ul dumneavoastră.",

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Šiame renginyje nebeliko laisvo pristatymo laiko. Pasirinkite laiką.",
     "delivery_outside_address": "Šis adresas yra už jūsų pristatymo zonos. Pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
     "delivery_address_not_found": "Adresas nerastas. Patikrinkite jį arba pažymėkite „Vis tiek pristatyti“, kad priimtumėte užsakymą.",
-    "loyalty_reward_unavailable": "Šios lojalumo dovanos negalima panaudoti šiam užsakymui. Pašalinkite nemokamą patiekalą ir bandykite dar kartą."
+    "loyalty_reward_unavailable": "Šios lojalumo dovanos negalima panaudoti šiam užsakymui. Pašalinkite nemokamą patiekalą ir bandykite dar kartą.",
+    "link_invalid": "Ši nuoroda nebegalioja. Atidarykite Valdymą iš naujausios savo nuorodos."
   },
   "kitchenModals": {
     "close": "Uždaryti",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Ši data nėra tarp šios nuolatinės vietos praleistų datų.",
     "pitch_date_past": "Ši data jau praėjo.",
     "pitch_date_after_end": "Ši data yra po šios nuolatinės vietos paskutinės datos.",
-    "loyalty_reward_dish": "{n, plural, one {# klientas turi} few {# klientai turi} many {# kliento turi} other {# klientų turi}} šį patiekalą kaip dovaną. Verčiau paslėpkite jį meniu."
+    "loyalty_reward_dish": "{n, plural, one {# klientas turi} few {# klientai turi} many {# kliento turi} other {# klientų turi}} šį patiekalą kaip dovaną. Verčiau paslėpkite jį meniu.",
+    "link_invalid": "Ši nuoroda nebegalioja. Atidarykite Valdymą iš naujausios savo nuorodos.",
+    "geocode_limit": "Pasiekėte šiandienos {limit} adresų paieškų ribą. Renginiai vis tiek išsaugomi, tik be žymeklio žemėlapyje — bandykite dar kartą rytoj."
   },
   "tradeArea": {
     "country_missing": "Pasirinkite šalį, kurioje įsikūręs jūsų food truck.",

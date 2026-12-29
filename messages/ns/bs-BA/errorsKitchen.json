@@ -83,5 +83,6 @@
   "delivery_no_time": "Na ovom događaju više nema slobodnog vremena dostave. Odaberite vrijeme.",
   "delivery_outside_address": "Ova je adresa izvan vašeg područja dostave. Označite „Ipak dostavi“ da biste primili narudžbu.",
   "delivery_address_not_found": "Adresa nije pronađena. Provjerite je ili označite „Ipak dostavi“ da biste primili narudžbu.",
-  "loyalty_reward_unavailable": "Ova nagrada za vjernost ne može se iskoristiti za ovu narudžbu. Uklonite besplatno jelo i pokušajte ponovo."
+  "loyalty_reward_unavailable": "Ova nagrada za vjernost ne može se iskoristiti za ovu narudžbu. Uklonite besplatno jelo i pokušajte ponovo.",
+  "link_invalid": "Ovaj link više ne važi. Otvorite Upravljanje sa svog najnovijeg linka."
 }

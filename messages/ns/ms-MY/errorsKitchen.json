@@ -83,5 +83,6 @@
   "delivery_no_time": "Tiada lagi masa penghantaran di acara ini. Pilih masa.",
   "delivery_outside_address": "Alamat ini di luar kawasan penghantaran anda. Tandakan “Hantar juga” untuk menerima pesanan.",
   "delivery_address_not_found": "Alamat tidak ditemui. Semak semula, atau tandakan “Hantar juga” untuk menerima pesanan.",
-  "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi."
+  "loyalty_reward_unavailable": "Ganjaran kesetiaan ini tidak boleh digunakan pada pesanan ini. Buang hidangan percuma dan cuba lagi.",
+  "link_invalid": "Pautan ini tidak lagi sah. Buka Urus daripada pautan terbaharu anda."
 }

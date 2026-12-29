@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Il ne reste plus d’heure de livraison pour cet événement. Choisissez une heure.",
     "delivery_outside_address": "Cette adresse est hors de votre zone de livraison. Cochez « Livrer quand même » pour prendre la commande.",
     "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande.",
-    "loyalty_reward_unavailable": "Cette récompense fidélité ne peut pas être utilisée sur cette commande. Retirez le plat offert et réessayez."
+    "loyalty_reward_unavailable": "Cette récompense fidélité ne peut pas être utilisée sur cette commande. Retirez le plat offert et réessayez.",
+    "link_invalid": "Ce lien n’est plus valide. Ouvrez Gestion depuis votre lien le plus récent."
   },
   "kitchenModals": {
     "close": "Fermer",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Cette date ne fait pas partie des dates sautées de cet emplacement régulier.",
     "pitch_date_past": "Cette date est passée.",
     "pitch_date_after_end": "Cette date est postérieure à la dernière date de cet emplacement régulier.",
-    "loyalty_reward_dish": "{n, plural, one {# client a} other {# clients ont}} ce plat en récompense. Masquez-le plutôt de la carte."
+    "loyalty_reward_dish": "{n, plural, one {# client a} other {# clients ont}} ce plat en récompense. Masquez-le plutôt de la carte.",
+    "link_invalid": "Ce lien n’est plus valide. Ouvrez Gestion depuis votre lien le plus récent.",
+    "geocode_limit": "Vous avez atteint la limite du jour de {limit} recherches d’adresse. Les événements sont tout de même enregistrés, sans repère sur la carte — réessayez demain."
   },
   "tradeArea": {
     "country_missing": "Choisissez le pays où votre food truck est basé.",

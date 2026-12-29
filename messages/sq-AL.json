@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Në këtë event nuk ka mbetur më orë dorëzimi. Zgjidhni një orë.",
     "delivery_outside_address": "Kjo adresë është jashtë zonës suaj të dorëzimit. Shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
     "delivery_address_not_found": "Adresa nuk u gjet. Kontrollojeni ose shënoni “Dorëzo gjithsesi” për ta pranuar porosinë.",
-    "loyalty_reward_unavailable": "Ky shpërblim besnikërie nuk mund të përdoret në këtë porosi. Hiqni pjatën falas dhe provoni sërish."
+    "loyalty_reward_unavailable": "Ky shpërblim besnikërie nuk mund të përdoret në këtë porosi. Hiqni pjatën falas dhe provoni sërish.",
+    "link_invalid": "Kjo lidhje nuk është më e vlefshme. Hapni Menaxhimin nga lidhja juaj më e fundit."
   },
   "kitchenModals": {
     "close": "Mbyll",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Kjo datë nuk është ndër datat e kapërcyera të këtij vendi të rregullt.",
     "pitch_date_past": "Kjo datë ka kaluar.",
     "pitch_date_after_end": "Kjo datë është pas datës së fundit të këtij vendi të rregullt.",
-    "loyalty_reward_dish": "{n, plural, one {# klient e ka} other {# klientë e kanë}} këtë artikull si shpërblim. Në vend të kësaj, fshiheni nga menuja."
+    "loyalty_reward_dish": "{n, plural, one {# klient e ka} other {# klientë e kanë}} këtë artikull si shpërblim. Në vend të kësaj, fshiheni nga menuja.",
+    "link_invalid": "Kjo lidhje nuk është më e vlefshme. Hapni Menaxhimin nga lidhja juaj më e fundit.",
+    "geocode_limit": "Keni arritur kufirin e sotëm prej {limit} kërkimesh adresash. Ngjarjet ruhen sidoqoftë, pa shenjë në hartë — provoni sërish nesër."
   },
   "tradeArea": {
     "country_missing": "Zgjidhni vendin ku ka bazën food truck-u juaj.",

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Tidak ada lagi waktu pengantaran di acara ini. Pilih waktu.",
     "delivery_outside_address": "Alamat ini di luar area pengantaran Anda. Centang “Tetap antar” untuk menerima pesanan.",
     "delivery_address_not_found": "Alamat tidak ditemukan. Cek lagi, atau centang “Tetap antar” untuk menerima pesanan.",
-    "loyalty_reward_unavailable": "Hadiah loyalitas ini tidak bisa dipakai untuk pesanan ini. Hapus hidangan gratisnya lalu coba lagi."
+    "loyalty_reward_unavailable": "Hadiah loyalitas ini tidak bisa dipakai untuk pesanan ini. Hapus hidangan gratisnya lalu coba lagi.",
+    "link_invalid": "Link ini sudah tidak berlaku. Buka Kelola dari link terbaru Anda."
   },
   "kitchenModals": {
     "close": "Tutup",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Tanggal itu tidak termasuk tanggal yang dilewati di lokasi rutin ini.",
     "pitch_date_past": "Tanggal itu sudah lewat.",
     "pitch_date_after_end": "Tanggal itu setelah tanggal terakhir lokasi rutin ini.",
-    "loyalty_reward_dish": "{n, plural, other {# pelanggan memiliki}} hidangan ini sebagai hadiah. Sembunyikan saja dari menu."
+    "loyalty_reward_dish": "{n, plural, other {# pelanggan memiliki}} hidangan ini sebagai hadiah. Sembunyikan saja dari menu.",
+    "link_invalid": "Link ini sudah tidak berlaku. Buka Kelola dari link terbaru Anda.",
+    "geocode_limit": "Batas hari ini untuk {limit} pencarian alamat sudah tercapai. Acara tetap tersimpan tanpa pin peta — coba lagi besok."
   },
   "tradeArea": {
     "country_missing": "Pilih negara tempat truk Anda berbasis.",

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Det er ingen leveringstidspunkter igjen på dette arrangementet. Velg et tidspunkt.",
     "delivery_outside_address": "Adressen er utenfor leveringsområdet ditt. Huk av for «Lever likevel» for å ta imot bestillingen.",
     "delivery_address_not_found": "Fant ikke adressen. Sjekk den, eller huk av for «Lever likevel» for å ta imot bestillingen.",
-    "loyalty_reward_unavailable": "Denne lojalitetsbelønningen kan ikke brukes på denne bestillingen. Fjern den gratis retten og prøv igjen."
+    "loyalty_reward_unavailable": "Denne lojalitetsbelønningen kan ikke brukes på denne bestillingen. Fjern den gratis retten og prøv igjen.",
+    "link_invalid": "Denne lenken er ikke lenger gyldig. Åpne Administrer fra den nyeste lenken din."
   },
   "kitchenModals": {
     "close": "Lukk",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Den datoen er ikke blant datoene som hoppes over for denne faste standplassen.",
     "pitch_date_past": "Den datoen har allerede vært.",
     "pitch_date_after_end": "Den datoen er etter den siste datoen for denne faste standplassen.",
-    "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne retten som belønning. Skjul den på menyen i stedet."
+    "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne retten som belønning. Skjul den på menyen i stedet.",
+    "link_invalid": "Denne lenken er ikke lenger gyldig. Åpne Administrer fra den nyeste lenken din.",
+    "geocode_limit": "Du har nådd dagens grense på {limit} adressesøk. Arrangementer lagres likevel uten kartnål – prøv igjen i morgen."
   },
   "tradeArea": {
     "country_missing": "Velg landet matbilen din har base i.",

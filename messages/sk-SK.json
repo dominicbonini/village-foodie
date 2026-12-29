@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Na tejto akcii už nezostáva žiadny čas doručenia. Vyberte čas.",
     "delivery_outside_address": "Táto adresa je mimo vašej oblasti doručenia. Zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
     "delivery_address_not_found": "Adresa sa nenašla. Skontrolujte ju alebo zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
-    "loyalty_reward_unavailable": "Túto vernostnú odmenu nemožno použiť v tejto objednávke. Odstráňte jedlo zadarmo a skúste to znova."
+    "loyalty_reward_unavailable": "Túto vernostnú odmenu nemožno použiť v tejto objednávke. Odstráňte jedlo zadarmo a skúste to znova.",
+    "link_invalid": "Tento odkaz už nie je platný. Otvorte Správu zo svojho najnovšieho odkazu."
   },
   "kitchenModals": {
     "close": "Zavrieť",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Tento dátum nepatrí medzi vynechané dátumy tohto pravidelného miesta.",
     "pitch_date_past": "Tento dátum už uplynul.",
     "pitch_date_after_end": "Tento dátum je po poslednom dátume tohto pravidelného miesta.",
-    "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci majú} many {# zákazníka má} other {# zákazníkov má}} túto položku ako odmenu. Namiesto toho ju v jedálnom lístku skryte."
+    "loyalty_reward_dish": "{n, plural, one {# zákazník má} few {# zákazníci majú} many {# zákazníka má} other {# zákazníkov má}} túto položku ako odmenu. Namiesto toho ju v jedálnom lístku skryte.",
+    "link_invalid": "Tento odkaz už nie je platný. Otvorte Správu zo svojho najnovšieho odkazu.",
+    "geocode_limit": "Dosiahli ste dnešný limit {limit} vyhľadávaní adries. Podujatia sa uložia aj bez špendlíka na mape — skúste to znova zajtra."
   },
   "tradeArea": {
     "country_missing": "Vyberte krajinu, v ktorej má váš food truck sídlo.",

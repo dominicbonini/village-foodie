@@ -83,5 +83,6 @@
   "delivery_no_time": "Il ne reste plus d’heure de livraison pour cet événement. Choisissez une heure.",
   "delivery_outside_address": "Cette adresse est hors de votre zone de livraison. Cochez « Livrer quand même » pour prendre la commande.",
   "delivery_address_not_found": "Adresse introuvable. Vérifiez-la, ou cochez « Livrer quand même » pour prendre la commande.",
-  "loyalty_reward_unavailable": "Cette récompense fidélité ne peut pas être utilisée sur cette commande. Retirez le plat offert et réessayez."
+  "loyalty_reward_unavailable": "Cette récompense fidélité ne peut pas être utilisée sur cette commande. Retirez le plat offert et réessayez.",
+  "link_invalid": "Ce lien n’est plus valide. Ouvrez Gestion depuis votre lien le plus récent."
 }

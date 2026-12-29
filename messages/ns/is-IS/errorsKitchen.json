@@ -83,5 +83,6 @@
   "delivery_no_time": "Enginn heimsendingartími er eftir á þessum viðburði. Veldu tíma.",
   "delivery_outside_address": "Þetta heimilisfang er utan heimsendingarsvæðisins þíns. Hakaðu við „Senda samt“ til að taka við pöntuninni.",
   "delivery_address_not_found": "Heimilisfang fannst ekki. Athugaðu það eða hakaðu við „Senda samt“ til að taka við pöntuninni.",
-  "loyalty_reward_unavailable": "Ekki er hægt að nota þessi vildarverðlaun á þessa pöntun. Fjarlægðu ókeypis réttinn og reyndu aftur."
+  "loyalty_reward_unavailable": "Ekki er hægt að nota þessi vildarverðlaun á þessa pöntun. Fjarlægðu ókeypis réttinn og reyndu aftur.",
+  "link_invalid": "Þessi tengill er ekki lengur gildur. Opnaðu Umsjón úr nýjasta tenglinum þínum."
 }

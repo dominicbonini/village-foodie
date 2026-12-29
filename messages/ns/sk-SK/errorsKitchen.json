@@ -83,5 +83,6 @@
   "delivery_no_time": "Na tejto akcii už nezostáva žiadny čas doručenia. Vyberte čas.",
   "delivery_outside_address": "Táto adresa je mimo vašej oblasti doručenia. Zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
   "delivery_address_not_found": "Adresa sa nenašla. Skontrolujte ju alebo zaškrtnite „Napriek tomu doručiť“ a objednávku prijmite.",
-  "loyalty_reward_unavailable": "Túto vernostnú odmenu nemožno použiť v tejto objednávke. Odstráňte jedlo zadarmo a skúste to znova."
+  "loyalty_reward_unavailable": "Túto vernostnú odmenu nemožno použiť v tejto objednávke. Odstráňte jedlo zadarmo a skúste to znova.",
+  "link_invalid": "Tento odkaz už nie je platný. Otvorte Správu zo svojho najnovšieho odkazu."
 }

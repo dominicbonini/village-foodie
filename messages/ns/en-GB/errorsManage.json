@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "That date isn’t one of this regular pitch’s skipped dates.",
   "pitch_date_past": "That date has passed.",
   "pitch_date_after_end": "That date is after this regular pitch’s last date.",
-  "loyalty_reward_dish": "{n, plural, one {# customer has} other {# customers have}} this as a reward. Hide it from the menu instead."
+  "loyalty_reward_dish": "{n, plural, one {# customer has} other {# customers have}} this as a reward. Hide it from the menu instead.",
+  "link_invalid": "This link is no longer valid. Open Manage from your latest link.",
+  "geocode_limit": "You’ve reached today’s limit of {limit} address lookups. Events still save without a map pin — try again tomorrow."
 }

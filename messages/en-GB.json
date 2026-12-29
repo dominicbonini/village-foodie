@@ -1186,7 +1186,8 @@
     "deal_pick_invalid": "Some {deal} choices aren’t available. Choose again.",
     "delivery_outside_address": "This address is outside your delivery area. Tick “Deliver anyway” to take the order.",
     "delivery_address_not_found": "Address not found. Check it, or tick “Deliver anyway” to take the order.",
-    "loyalty_reward_unavailable": "This loyalty reward can’t be used on this order. Remove the free dish and try again."
+    "loyalty_reward_unavailable": "This loyalty reward can’t be used on this order. Remove the free dish and try again.",
+    "link_invalid": "This link is no longer valid. Open Manage from your latest link."
   },
   "kitchenModals": {
     "close": "Close",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "That date isn’t one of this regular pitch’s skipped dates.",
     "pitch_date_past": "That date has passed.",
     "pitch_date_after_end": "That date is after this regular pitch’s last date.",
-    "loyalty_reward_dish": "{n, plural, one {# customer has} other {# customers have}} this as a reward. Hide it from the menu instead."
+    "loyalty_reward_dish": "{n, plural, one {# customer has} other {# customers have}} this as a reward. Hide it from the menu instead.",
+    "link_invalid": "This link is no longer valid. Open Manage from your latest link.",
+    "geocode_limit": "You’ve reached today’s limit of {limit} address lookups. Events still save without a map pin — try again tomorrow."
   },
   "tradeArea": {
     "country_missing": "Choose the country your truck is based in.",

@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Der er ingen leveringstidspunkter tilbage ved dette arrangement. Vælg et tidspunkt.",
     "delivery_outside_address": "Adressen ligger uden for dit leveringsområde. Sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
     "delivery_address_not_found": "Adresse ikke fundet. Tjek den, eller sæt flueben ved »Lever alligevel« for at tage imod bestillingen.",
-    "loyalty_reward_unavailable": "Denne loyalitetsbelønning kan ikke bruges på denne bestilling. Fjern den gratis ret, og prøv igen."
+    "loyalty_reward_unavailable": "Denne loyalitetsbelønning kan ikke bruges på denne bestilling. Fjern den gratis ret, og prøv igen.",
+    "link_invalid": "Dette link er ikke længere gyldigt. Åbn Administrer fra dit nyeste link."
   },
   "kitchenModals": {
     "close": "Luk",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Den dato er ikke en af denne faste stadeplads’ oversprungne datoer.",
     "pitch_date_past": "Den dato er allerede passeret.",
     "pitch_date_after_end": "Den dato ligger efter denne faste stadeplads’ sidste dato.",
-    "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne ret som belønning. Skjul den på menukortet i stedet."
+    "loyalty_reward_dish": "{n, plural, one {# kunde har} other {# kunder har}} denne ret som belønning. Skjul den på menukortet i stedet.",
+    "link_invalid": "Dette link er ikke længere gyldigt. Åbn Administrer fra dit nyeste link.",
+    "geocode_limit": "Du har nået dagens grænse på {limit} adresseopslag. Begivenheder gemmes stadig uden kortnål – prøv igen i morgen."
   },
   "tradeArea": {
     "country_missing": "Vælg det land, din foodtruck har base i.",

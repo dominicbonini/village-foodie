@@ -247,5 +247,7 @@
   "pitch_date_not_skipped": "See kuupäev ei ole selle püsikoha vahele jäetud kuupäevade hulgas.",
   "pitch_date_past": "See kuupäev on möödas.",
   "pitch_date_after_end": "See kuupäev on pärast selle püsikoha viimast kuupäeva.",
-  "loyalty_reward_dish": "{n, plural, one {# kliendil on} other {# kliendil on}} see roog preemiaks. Peida see hoopis menüüst."
+  "loyalty_reward_dish": "{n, plural, one {# kliendil on} other {# kliendil on}} see roog preemiaks. Peida see hoopis menüüst.",
+  "link_invalid": "See link ei kehti enam. Ava Haldus oma uusima lingi kaudu.",
+  "geocode_limit": "Jõudsid tänase {limit} aadressiotsingu piirini. Sündmused salvestuvad ka ilma kaardinõelata — proovi homme uuesti."
 }

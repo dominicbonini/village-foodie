@@ -83,5 +83,6 @@
   "delivery_no_time": "Sellel üritusel pole enam kojuveo aegu alles. Vali aeg.",
   "delivery_outside_address": "See aadress on väljaspool sinu kojuveo piirkonda. Tellimuse vastuvõtmiseks märgi „Too ikkagi kohale“.",
   "delivery_address_not_found": "Aadressi ei leitud. Kontrolli seda või märgi tellimuse vastuvõtmiseks „Too ikkagi kohale“.",
-  "loyalty_reward_unavailable": "Seda püsikliendipreemiat ei saa selle tellimuse puhul kasutada. Eemalda tasuta roog ja proovi uuesti."
+  "loyalty_reward_unavailable": "Seda püsikliendipreemiat ei saa selle tellimuse puhul kasutada. Eemalda tasuta roog ja proovi uuesti.",
+  "link_invalid": "See link ei kehti enam. Ava Haldus oma uusima lingi kaudu."
 }

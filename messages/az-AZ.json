@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Bu tədbirdə çatdırılma üçün vaxt qalmayıb. Vaxt seçin.",
     "delivery_outside_address": "Bu ünvan çatdırılma zonanızdan kənardadır. Sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
     "delivery_address_not_found": "Ünvan tapılmadı. Yoxlayın və ya sifarişi qəbul etmək üçün “Yenə də çatdır” xanasını işarələyin.",
-    "loyalty_reward_unavailable": "Bu loyallıq mükafatı bu sifarişdə istifadə edilə bilməz. Pulsuz yeməyi silin və yenidən cəhd edin."
+    "loyalty_reward_unavailable": "Bu loyallıq mükafatı bu sifarişdə istifadə edilə bilməz. Pulsuz yeməyi silin və yenidən cəhd edin.",
+    "link_invalid": "Bu link artıq etibarlı deyil. İdarəetməni ən son linkinizdən açın."
   },
   "kitchenModals": {
     "close": "Bağla",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Bu tarix bu daimi məkanın buraxılmış tarixləri arasında deyil.",
     "pitch_date_past": "Bu tarix artıq keçib.",
     "pitch_date_after_end": "Bu tarix bu daimi məkanın son tarixindən sonradır.",
-    "loyalty_reward_dish": "{n, plural, one {# müştəri} other {# müştəri}} bunu mükafat olaraq qazanıb. Bunun əvəzinə onu menyuda gizlədin."
+    "loyalty_reward_dish": "{n, plural, one {# müştəri} other {# müştəri}} bunu mükafat olaraq qazanıb. Bunun əvəzinə onu menyuda gizlədin.",
+    "link_invalid": "Bu link artıq etibarlı deyil. İdarəetməni ən son linkinizdən açın.",
+    "geocode_limit": "Bugünkü {limit} ünvan axtarışı limitinə çatdınız. Tədbirlər xəritə nişanı olmadan da yadda saxlanılır — sabah yenidən cəhd edin."
   },
   "tradeArea": {
     "country_missing": "Food truck-ınızın yerləşdiyi ölkəni seçin.",

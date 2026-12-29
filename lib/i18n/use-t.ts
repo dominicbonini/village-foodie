@@ -13,6 +13,7 @@ import { createTranslator } from 'next-intl'
 import { DEFAULT_LOCALE, resolveLocale, isLanguageBase, type AppLocale } from './locales'
 import { messagesOf, subscribe, registryVersion, ensureLanguage } from './registry'
 import type { AppNamespace } from './translator'
+import { setCallerLocale } from './caller-locale'
 
 export interface I18nState { locale: AppLocale; setLocale: (tag: string | null | undefined) => void }
 export const I18nContext = createContext<I18nState>({ locale: DEFAULT_LOCALE, setLocale: () => {} })
@@ -21,6 +22,9 @@ export const I18nContext = createContext<I18nState>({ locale: DEFAULT_LOCALE, se
 export function useTruckLocale(tag: string | null | undefined): void {
   const { setLocale } = useContext(I18nContext)
   useEffect(() => { setLocale(tag) }, [setLocale, tag])
+  // security-tidy-1: staff calls send it (X-HG-Locale), so a refusal made before any truck is found — a link that is
+  // no longer valid — still reads in the truck's language (lib/i18n/caller-locale.ts).
+  useEffect(() => { if (tag) setCallerLocale(resolveLocale(tag)) }, [tag])
 }
 
 /** The provider's locale (en-GB with no provider) — for a shared library function that takes a locale. */

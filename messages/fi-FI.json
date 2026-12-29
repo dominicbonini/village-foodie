@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Tässä tapahtumassa ei ole enää toimitusaikoja jäljellä. Valitse aika.",
     "delivery_outside_address": "Osoite on toimitusalueesi ulkopuolella. Valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
     "delivery_address_not_found": "Osoitetta ei löytynyt. Tarkista se tai valitse ”Toimita silti”, niin voit ottaa tilauksen vastaan.",
-    "loyalty_reward_unavailable": "Tätä kanta-asiakaspalkintoa ei voi käyttää tässä tilauksessa. Poista ilmainen annos ja yritä uudelleen."
+    "loyalty_reward_unavailable": "Tätä kanta-asiakaspalkintoa ei voi käyttää tässä tilauksessa. Poista ilmainen annos ja yritä uudelleen.",
+    "link_invalid": "Tämä linkki ei ole enää voimassa. Avaa Hallinta uusimmasta linkistäsi."
   },
   "kitchenModals": {
     "close": "Sulje",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Tämä päivä ei ole tämän vakiopaikan ohitettujen päivien joukossa.",
     "pitch_date_past": "Tämä päivä on jo mennyt.",
     "pitch_date_after_end": "Tämä päivä on tämän vakiopaikan viimeisen päivän jälkeen.",
-    "loyalty_reward_dish": "{n, plural, one {# asiakkaalla on} other {# asiakkaalla on}} tämä annos palkintona. Piilota se mieluummin ruokalistalta."
+    "loyalty_reward_dish": "{n, plural, one {# asiakkaalla on} other {# asiakkaalla on}} tämä annos palkintona. Piilota se mieluummin ruokalistalta.",
+    "link_invalid": "Tämä linkki ei ole enää voimassa. Avaa Hallinta uusimmasta linkistäsi.",
+    "geocode_limit": "Tämän päivän {limit} osoitehaun raja on täynnä. Tapahtumat tallentuvat silti ilman karttamerkkiä – yritä uudelleen huomenna."
   },
   "tradeArea": {
     "country_missing": "Valitse maa, jossa ruokarekkasi toimii.",

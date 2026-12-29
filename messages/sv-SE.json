@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Det finns ingen leveranstid kvar på det här evenemanget. Välj en tid.",
     "delivery_outside_address": "Adressen ligger utanför ditt leveransområde. Kryssa i ”Leverera ändå” för att ta emot beställningen.",
     "delivery_address_not_found": "Adressen hittades inte. Kontrollera den, eller kryssa i ”Leverera ändå” för att ta emot beställningen.",
-    "loyalty_reward_unavailable": "Den här lojalitetsbelöningen kan inte användas på den här beställningen. Ta bort gratisrätten och försök igen."
+    "loyalty_reward_unavailable": "Den här lojalitetsbelöningen kan inte användas på den här beställningen. Ta bort gratisrätten och försök igen.",
+    "link_invalid": "Den här länken är inte längre giltig. Öppna Hantera från din senaste länk."
   },
   "kitchenModals": {
     "close": "Stäng",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Det datumet är inte ett av den här fasta ställplatsens överhoppade datum.",
     "pitch_date_past": "Det datumet har redan passerat.",
     "pitch_date_after_end": "Det datumet ligger efter den här fasta ställplatsens sista datum.",
-    "loyalty_reward_dish": "{n, plural, one {# kund har} other {# kunder har}} den här rätten som belöning. Dölj den i menyn i stället."
+    "loyalty_reward_dish": "{n, plural, one {# kund har} other {# kunder har}} den här rätten som belöning. Dölj den i menyn i stället.",
+    "link_invalid": "Den här länken är inte längre giltig. Öppna Hantera från din senaste länk.",
+    "geocode_limit": "Du har nått dagens gräns på {limit} adressökningar. Evenemang sparas ändå, utan kartnål – försök igen i morgon."
   },
   "tradeArea": {
     "country_missing": "Välj landet där din foodtruck har sin bas.",

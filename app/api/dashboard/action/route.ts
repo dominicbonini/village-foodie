@@ -30,6 +30,7 @@ import '@/lib/i18n/catalog/errorsKitchen'
 import { kitchenErrorBody, type KitchenErrorCode, type KitchenErrorParams } from '@/lib/i18n/kitchen-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 // 🔴 THE ONE RESOLVER EVERY EMAIL IN THIS FILE ASKS. Four sites here used to print "Pay at the truck on
 // collection" unconditionally — to customers whose card was held, and to customers already charged.
 // None of them works the answer out for itself; they all call this. See lib/payments/email-payment-state.
@@ -333,7 +334,7 @@ export async function POST(req: NextRequest) {
     if (!verified.ok && verified.reason === 'bad_pin') {
       return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'invalid_pin', {}, { requiresPin: true }), { status: 401 })
     }
-    if (!verified.ok) return NextResponse.json(kitchenErrorBody(DEFAULT_LOCALE, 'unauthorised'), { status: 401 })
+    if (!verified.ok) return NextResponse.json(kitchenErrorBody(callerLocale(req), 'link_invalid'), { status: 401 })
     const truck = verified.truck
     // 🔴 EVERY REFUSAL BELOW CARRIES A CODE AND ITS VALUES (Language Phase 1b, lib/i18n/kitchen-errors.ts), in the
     // truck's language — read only when a refusal is built, so a request that succeeds reads nothing extra.

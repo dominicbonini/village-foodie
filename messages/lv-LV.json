@@ -1186,7 +1186,8 @@
     "delivery_no_time": "Šajā pasākumā vairs nav brīvu piegādes laiku. Izvēlieties laiku.",
     "delivery_outside_address": "Šī adrese ir ārpus jūsu piegādes zonas. Atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu.",
     "delivery_address_not_found": "Adrese nav atrasta. Pārbaudiet to vai atzīmējiet “Tomēr piegādāt”, lai pieņemtu pasūtījumu.",
-    "loyalty_reward_unavailable": "Šo lojalitātes balvu nevar izmantot šim pasūtījumam. Noņemiet bezmaksas ēdienu un mēģiniet vēlreiz."
+    "loyalty_reward_unavailable": "Šo lojalitātes balvu nevar izmantot šim pasūtījumam. Noņemiet bezmaksas ēdienu un mēģiniet vēlreiz.",
+    "link_invalid": "Šī saite vairs nav derīga. Atveriet Pārvaldību no savas jaunākās saites."
   },
   "kitchenModals": {
     "close": "Aizvērt",
@@ -3720,7 +3721,9 @@
     "pitch_date_not_skipped": "Šis datums nav starp šīs pastāvīgās vietas izlaistajiem datumiem.",
     "pitch_date_past": "Šis datums jau ir pagājis.",
     "pitch_date_after_end": "Šis datums ir pēc šīs pastāvīgās vietas pēdējā datuma.",
-    "loyalty_reward_dish": "{n, plural, zero {# klientiem šis ēdiens ir} one {# klientam šis ēdiens ir} other {# klientiem šis ēdiens ir}} balva. Tā vietā paslēpiet to ēdienkartē."
+    "loyalty_reward_dish": "{n, plural, zero {# klientiem šis ēdiens ir} one {# klientam šis ēdiens ir} other {# klientiem šis ēdiens ir}} balva. Tā vietā paslēpiet to ēdienkartē.",
+    "link_invalid": "Šī saite vairs nav derīga. Atveriet Pārvaldību no savas jaunākās saites.",
+    "geocode_limit": "Jūs esat sasniedzis šodienas {limit} adrešu meklējumu limitu. Pasākumi joprojām tiek saglabāti bez kartes atzīmes — mēģiniet vēlreiz rīt."
   },
   "tradeArea": {
     "country_missing": "Izvēlieties valsti, kurā atrodas jūsu food truck.",

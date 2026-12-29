@@ -36,6 +36,7 @@ import { fetchUpcomingTruckEvents } from '@/lib/whatsapp/upcoming-events'
 import { manageErrorBody, type ManageErrorCode, type ManageErrorParams } from '@/lib/i18n/manage-errors'
 import { localeForTruck } from '@/lib/i18n/server-locale'
 import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { callerLocale } from '@/lib/i18n/caller-locale'   // security-tidy-1: a bad link's refusal in the page's language
 import { requireMember } from '@/lib/auth/require-member'   // dashboard-auth-2: the member gate (log mode)
 import { isDemoVisitor } from '@/lib/demo-guard'   // demo-kitchen-2
 
@@ -116,7 +117,7 @@ export async function POST(req: NextRequest) {
 
   const token = typeof body.token === 'string' ? body.token : ''
   if (!token) {
-    return refusal(DEFAULT_LOCALE, 'unauthorised', 'token_required', 401)
+    return refusal(callerLocale(req), 'unauthorised', 'link_invalid', 401)
   }
 
   // 🔴 THE TRUCK COMES FROM THE TOKEN AND FROM NOTHING ELSE. There is deliberately no `body.truckId`
@@ -128,7 +129,7 @@ export async function POST(req: NextRequest) {
     .single()
 
   if (!truck) {
-    return refusal(DEFAULT_LOCALE, 'unauthorised', 'invalid_token', 401)
+    return refusal(callerLocale(req), 'unauthorised', 'link_invalid', 401)
   }
   // demo-kitchen-2 (7 December 2026): not for a DEMO VISITOR — a demo's token reaches the visitor's browser now that the
   // walkthrough mounts the real kitchen screen, and no demo screen uses this. A signed-in admin keeps it (lib/demo-guard);
