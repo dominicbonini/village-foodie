@@ -1770,7 +1770,8 @@
     "close": "Închideți",
     "loyalty": "Fidelitate",
     "devPreview": "Previzualizare dev",
-    "devAccounting": "Conexiune contabilă"
+    "devAccounting": "Conexiune contabilă",
+    "devXeroConnected": "Simulează conectarea la Xero"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Produs indisponibil} not_collected {Comandă neridicată} wrong_or_missing_item {Produs greșit sau lipsă} quality_issue {Problemă de calitate} duplicate_payment {Plată duplicată} customer_cancelled {Anulată de client} other {Altul}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Fără expirare",
       "stampsShow": "Ce arată ștampilele",
       "yourLogo": "Logoul dumneavoastră",
-      "moreIcons": "Mai multe",
+      "yourEmoji": "Emoji-ul dumneavoastră",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Cafea",
-        "taco": "Taco",
-        "icecream": "Înghețată",
-        "noodles": "Tăiței",
-        "cake": "Tort",
         "star": "Stea",
         "heart": "Inimă",
         "flame": "Flacără"
       },
-      "logoFallback": "Logoul nu arată bine la o dimensiune atât de mică, așa că am folosit o pictogramă. O puteți schimba.",
       "previewTitle": "Ce văd clienții",
       "previewNote": "Ștampilele se numără din ziua în care activați cardul. Comenzile anulate sau rambursate nu se numără. Dacă îl dezactivați, nu se mai acordă ștampile noi; recompensele deja câștigate pot fi folosite în continuare.",
       "needReward": "Alegeți o recompensă înainte de a activa cardul de fidelitate.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "UNDE MERGE FIECARE PARTE — ales pentru dumneavoastră; contabilul le poate schimba",
       "row": {
         "sales": "Vânzări de mâncare și băuturi",
-        "tax": "Plătitor de {tax}?",
+        "tax": "Cote de {tax}",
         "delivery": "Taxe de livrare",
         "tips": "Bacșișuri",
         "online": "Plătit online cu cardul",
@@ -4547,6 +4540,7 @@
         "card": "Plătit la food truck — card",
         "unmarked": "Plătit la food truck — nemarcat"
       },
+      "taxRatesHelp": "Asociați fiecare cotă pe care o aplicați cu aceeași cotă din {program}.",
       "taxNone": "Fără {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

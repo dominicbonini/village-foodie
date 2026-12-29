@@ -17,5 +17,6 @@
   "close": "關閉",
   "loyalty": "會員獎賞",
   "devPreview": "開發預覽",
-  "devAccounting": "會計連接"
+  "devAccounting": "會計連接",
+  "devXeroConnected": "模擬已連接 Xero"
 }

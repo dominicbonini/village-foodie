@@ -316,20 +316,12 @@
     "noExpiry": "Senza scadenza",
     "stampsShow": "Sui timbri",
     "yourLogo": "Il tuo logo",
-    "moreIcons": "Altro",
+    "yourEmoji": "La tua emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Hamburger",
-      "coffee": "Caffè",
-      "taco": "Taco",
-      "icecream": "Gelato",
-      "noodles": "Noodles",
-      "cake": "Torta",
       "star": "Stella",
       "heart": "Cuore",
       "flame": "Fiamma"
     },
-    "logoFallback": "Il tuo logo non si vede bene così piccolo, quindi abbiamo usato un’icona. Puoi cambiarla.",
     "previewTitle": "Cosa vedono i clienti",
     "previewNote": "I timbri si contano dal giorno in cui la attivi. Gli ordini annullati o rimborsati non contano. Disattivandola non si ricevono più nuovi timbri; i premi già ottenuti si possono ancora usare.",
     "needReward": "Scegli un premio prima di attivare la carta fedeltà.",
@@ -366,7 +358,7 @@
     "whereTitle": "DOVE VA OGNI VOCE — scelto per te; il tuo commercialista può cambiarlo",
     "row": {
       "sales": "Vendite di cibo e bevande",
-      "tax": "Soggetto a {tax}?",
+      "tax": "Aliquote {tax}",
       "delivery": "Costi di consegna",
       "tips": "Mance",
       "online": "Pagato online con carta",
@@ -374,6 +366,7 @@
       "card": "Pagato al food truck — carta",
       "unmarked": "Pagato al food truck — non indicato"
     },
+    "taxRatesHelp": "Abbina ogni aliquota che applichi alla stessa aliquota in {program}.",
     "taxNone": "Senza {tax}",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

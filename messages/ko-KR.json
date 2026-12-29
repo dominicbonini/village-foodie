@@ -1770,7 +1770,8 @@
     "close": "닫기",
     "loyalty": "단골 혜택",
     "devPreview": "개발 미리보기",
-    "devAccounting": "회계 연결"
+    "devAccounting": "회계 연결",
+    "devXeroConnected": "Xero 연결된 것처럼 보기"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {메뉴 제공 불가} not_collected {주문 미픽업} wrong_or_missing_item {잘못되거나 누락된 메뉴} quality_issue {품질 문제} duplicate_payment {중복 결제} customer_cancelled {손님 취소} other {기타}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "기한 없음",
       "stampsShow": "스탬프 모양",
       "yourLogo": "내 로고",
-      "moreIcons": "더 보기",
+      "yourEmoji": "내 이모지",
       "icon": {
-        "pizza": "피자",
-        "burger": "버거",
-        "coffee": "커피",
-        "taco": "타코",
-        "icecream": "아이스크림",
-        "noodles": "면",
-        "cake": "케이크",
         "star": "별",
         "heart": "하트",
         "flame": "불꽃"
       },
-      "logoFallback": "로고가 이렇게 작은 크기에서는 잘 보이지 않아 아이콘을 사용했습니다. 변경할 수 있습니다.",
       "previewTitle": "손님에게 보이는 화면",
       "previewNote": "스탬프는 켠 날부터 적립됩니다. 취소되거나 환불된 주문은 적립되지 않습니다. 끄면 새 스탬프는 적립되지 않지만, 이미 받은 리워드는 계속 사용할 수 있습니다.",
       "needReward": "단골 카드를 켜기 전에 리워드를 선택하세요.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "항목별 기록 계정 — 자동으로 선택됨, 세무사가 변경할 수 있습니다",
       "row": {
         "sales": "음식 및 음료 매출",
-        "tax": "{tax} 사업자로 등록되어 있나요?",
+        "tax": "{tax} 세율",
         "delivery": "배달비",
         "tips": "팁",
         "online": "온라인 카드 결제",
@@ -4547,6 +4540,7 @@
         "card": "현장 결제 — 카드",
         "unmarked": "현장 결제 — 미표시"
       },
+      "taxRatesHelp": "적용하는 각 세율을 {program}의 같은 세율과 연결하세요.",
       "taxNone": "{tax} 없음",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

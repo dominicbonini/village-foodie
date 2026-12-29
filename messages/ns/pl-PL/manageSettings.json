@@ -316,20 +316,12 @@
     "noExpiry": "Bezterminowo",
     "stampsShow": "Wzór pieczątek",
     "yourLogo": "Twoje logo",
-    "moreIcons": "Więcej",
+    "yourEmoji": "Twoje emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Kawa",
-      "taco": "Taco",
-      "icecream": "Lody",
-      "noodles": "Makaron",
-      "cake": "Ciasto",
       "star": "Gwiazdka",
       "heart": "Serce",
       "flame": "Płomień"
     },
-    "logoFallback": "Twoje logo nie wygląda dobrze w tak małym rozmiarze, więc użyliśmy ikony. Możesz ją zmienić.",
     "previewTitle": "Co widzą klienci",
     "previewNote": "Pieczątki liczą się od dnia, w którym włączysz kartę. Anulowane lub zwrócone zamówienia się nie liczą. Po wyłączeniu karty nowe pieczątki przestają być przyznawane; zdobyte już nagrody nadal można wykorzystać.",
     "needReward": "Zanim włączysz kartę lojalnościową, wybierz nagrodę.",
@@ -366,7 +358,7 @@
     "whereTitle": "GDZIE TRAFIA KAŻDA CZĘŚĆ — WYBRANE ZA CIEBIE; KSIĘGOWY MOŻE JE ZMIENIĆ",
     "row": {
       "sales": "Sprzedaż jedzenia i napojów",
-      "tax": "Czynny podatnik {tax}?",
+      "tax": "Stawki {tax}",
       "delivery": "Opłaty za dostawę",
       "tips": "Napiwki",
       "online": "Zapłacono online kartą",
@@ -374,6 +366,7 @@
       "card": "Zapłacono przy food trucku — karta",
       "unmarked": "Zapłacono przy food trucku — bez oznaczenia"
     },
+    "taxRatesHelp": "Dopasuj każdą stawkę, którą naliczasz, do tej samej stawki w {program}.",
     "taxNone": "Bez {tax}",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

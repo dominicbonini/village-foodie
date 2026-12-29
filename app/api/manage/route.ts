@@ -4363,7 +4363,7 @@ export async function POST(req: NextRequest) {
 
   /* ── loyalty-2 (25 December 2026): SETTINGS › LOYALTY — THE STAMP CARD (lib/loyalty/settings.ts; docs/loyalty-2-report.md) ──────────────
    * get_loyalty_settings → { available: false } while the global switch is off (the local override in development aside), else
-   * { available, planAllows, settings, items, look, logoMark, cuisineIcon }. update_loyalty_settings { enabled?, stampsRequired?,
+   * { available, planAllows, settings, items, look, logoStamp, emoji } (stamps-colour-1). update_loyalty_settings { enabled?, stampsRequired?,
    * rewardType?, rewardMenuItemId?, rewardAmountMinor?, rewardLabel?, rewardExpiry?, stampStyle? } → { ok, settings, look } — Pro and
    * Unlimited only (the 'loyalty' key; Pay as you go sees it locked); a bad field → settings_save_failed with `problems`. */
   if (action === 'get_loyalty_settings') {

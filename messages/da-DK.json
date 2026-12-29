@@ -1770,7 +1770,8 @@
     "close": "Luk",
     "loyalty": "Loyalitet",
     "devPreview": "Dev-forhåndsvisning",
-    "devAccounting": "Regnskabsforbindelse"
+    "devAccounting": "Regnskabsforbindelse",
+    "devXeroConnected": "Lad som om Xero er forbundet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vare ikke tilgængelig} not_collected {Bestilling ikke afhentet} wrong_or_missing_item {Forkert eller manglende vare} quality_issue {Kvalitetsproblem} duplicate_payment {Dobbeltbetaling} customer_cancelled {Kunden annullerede} other {Andet}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Udløber ikke",
       "stampsShow": "Stemplerne viser",
       "yourLogo": "Dit logo",
-      "moreIcons": "Flere",
+      "yourEmoji": "Din emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Kaffe",
-        "taco": "Taco",
-        "icecream": "Is",
-        "noodles": "Nudler",
-        "cake": "Kage",
         "star": "Stjerne",
         "heart": "Hjerte",
         "flame": "Flamme"
       },
-      "logoFallback": "Dit logo fungerer ikke godt i så lille en størrelse, så vi har brugt et ikon. Du kan ændre det.",
       "previewTitle": "Det, kunderne ser",
       "previewNote": "Stempler tæller fra den dag, du slår det til. Annullerede eller refunderede bestillinger tæller ikke. Hvis du slår det fra, gives der ikke flere nye stempler; belønninger, der allerede er optjent, kan stadig bruges.",
       "needReward": "Vælg en belønning, før du slår loyalitetskortet til.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "HVOR HVER DEL HAVNER — valgt for dig; din revisor kan ændre dem",
       "row": {
         "sales": "Salg af mad og drikke",
-        "tax": "Registreret for {tax}?",
+        "tax": "{tax}satser",
         "delivery": "Leveringsgebyrer",
         "tips": "Drikkepenge",
         "online": "Betalt online med kort",
@@ -4547,6 +4540,7 @@
         "card": "Betalt i lugen — kort",
         "unmarked": "Betalt i lugen — ikke markeret"
       },
+      "taxRatesHelp": "Knyt hver sats, du opkræver, til den samme sats i {program}.",
       "taxNone": "Ingen {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",

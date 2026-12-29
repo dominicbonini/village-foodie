@@ -17,5 +17,6 @@
   "close": "ปิด",
   "loyalty": "สะสมแต้ม",
   "devPreview": "ตัวอย่างสำหรับนักพัฒนา",
-  "devAccounting": "การเชื่อมต่อบัญชี"
+  "devAccounting": "การเชื่อมต่อบัญชี",
+  "devXeroConnected": "จำลองว่าเชื่อมต่อ Xero แล้ว"
 }

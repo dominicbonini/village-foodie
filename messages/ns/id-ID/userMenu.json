@@ -17,5 +17,6 @@
   "close": "Tutup",
   "loyalty": "Loyalitas",
   "devPreview": "Pratinjau dev",
-  "devAccounting": "Koneksi akuntansi"
+  "devAccounting": "Koneksi akuntansi",
+  "devXeroConnected": "Anggap Xero terhubung"
 }

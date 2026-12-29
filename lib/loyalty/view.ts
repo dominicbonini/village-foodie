@@ -1,5 +1,5 @@
 // lib/loyalty/view.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): WHAT A CUSTOMER SEES OF A TRUCK'S STAMP CARD — the
-// card's colour, what a stamp shows (the logo's mark or an icon) and the reward's words — for the order confirmation (and the Wallet
+// card's colour, what a stamp shows (stamps-colour-1: the logo in colour, or an emoji picture) and the reward's words — for the order confirmation (and the Wallet
 // passes in stage 2). Server-side; one place, so every surface draws the same card.
 import 'server-only'
 import { createHash } from 'node:crypto'
@@ -7,8 +7,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseLoyaltyStore } from './store'
 import { cardForOrder, type OrderCardView } from './service'
 import { visitKeyOf, type LoyaltySettings } from './model'
-import { markForLogo, readableCardColour, resolveStampStyle } from './mark'
-import type { StampIcon } from './icons'
+import { stampForLogo, readableCardColour } from './mark'
+import { pictureUrl, resolveStampStyle, truckEmojiOf } from './stamp-emoji'
 import { loyaltySwitchOn } from './gate'
 import { walletOffer } from './wallet/config'
 import { truckCan } from '@/lib/plans'
@@ -18,29 +18,37 @@ import { resolveTruckLogo } from '@/lib/truck-logo'
 import { isDemoIdentifier } from '@/lib/demo'
 import { hasKey, keysOf } from './keys'
 
-export type StampLook = { kind: 'logo'; url: string } | { kind: 'icon'; icon: StampIcon }
-export interface CardLook { truckName: string; colour: string; stamp: StampLook; logoFallback: boolean }
+/** stamps-colour-1: the logo stamp's URL (/api/loyalty/stamp — the logo in colour, in a circle), or an emoji's bundled picture. */
+export type StampLook = { kind: 'logo'; url: string } | { kind: 'emoji'; emoji: string; src: string }
+export interface CardLook { truckName: string; colour: string; stamp: StampLook }
 export interface RewardWords { type: 'free_item' | 'amount_off'; label: string; dish: string | null; amountMinor: number | null }
 /** loyalty-2 stage 2: the "Add to … Wallet" links, each null when that platform isn't configured (or, for Google, not offered there). */
 export interface WalletLinks { apple: string | null; google: string | null }
 export interface OrderLoyalty extends CardLook { card: OrderCardView; reward: RewardWords; perVisit: true; wallet: WalletLinks }
 
-type Truck = Record<string, unknown> & { id: string; name?: string | null; logo_storage_path?: string | null; cuisine_type?: string | null; timezone?: string | null; country?: string | null }
+type Truck = Record<string, unknown> & { id: string; name?: string | null; logo_storage_path?: string | null; cuisine_type?: string | null; truck_emoji?: string | null; timezone?: string | null; country?: string | null }
 
-/** The mark route's URL for a truck's logo — keyed on the logo's path so a new logo is a new URL (long-lived caching is safe). */
-export const markUrl = (truckId: string, logoPath: string) =>
-  `/api/loyalty/mark/${encodeURIComponent(truckId)}?v=${createHash('sha256').update(logoPath).digest('hex').slice(0, 12)}`
+/** The logo stamp route's URL for a truck's logo — keyed on the logo's path so a new logo is a new URL (long-lived caching is safe). */
+export const stampUrl = (truckId: string, logoPath: string) =>
+  `/api/loyalty/stamp/${encodeURIComponent(truckId)}?v=${createHash('sha256').update(logoPath).digest('hex').slice(0, 12)}`
 
-/** The card's colour and stamp for a truck (logo → mark, with the automatic fallback to an icon). */
-export async function cardLook(db: SupabaseClient, truck: Truck, settings: Pick<LoyaltySettings, 'stampStyle'>): Promise<CardLook> {
+/** The truck's logo stamp (read even with an emoji chosen: the card's colour comes from the logo), or null with no usable logo. */
+export async function logoStampOf(db: SupabaseClient, truck: Truck) {
   const logoUrl = truck.logo_storage_path ? await resolveTruckLogo(db, truck.id, truck.logo_storage_path) : null
-  const mark = logoUrl ? await markForLogo(logoUrl) : null   // read even with an icon chosen: the card's colour comes from the logo
-  const style = resolveStampStyle(settings.stampStyle, mark, truck.cuisine_type)
+  return logoUrl ? await stampForLogo(logoUrl) : null
+}
+
+/** The card's colour and stamp for a truck: stamps-colour-1 — the logo in colour when it's chosen (or automatic) and there is one,
+ *  otherwise the truck's emoji (its menu emoji, then its cuisine's, then 🍕) or the star / heart / flame. */
+export async function cardLook(db: SupabaseClient, truck: Truck, settings: Pick<LoyaltySettings, 'stampStyle'>): Promise<CardLook> {
+  const logo = await logoStampOf(db, truck)
+  const hasLogo = !!logo?.ok && !!truck.logo_storage_path
+  const style = resolveStampStyle(settings.stampStyle, hasLogo, truckEmojiOf(truck))
   return {
     truckName: String(truck.name ?? ''),
-    colour: readableCardColour(mark?.colour),   // loyalty-3: always ≥ 4.5:1 with white; no logo → navy #0F2440
-    stamp: style.kind === 'logo' && truck.logo_storage_path ? { kind: 'logo', url: markUrl(truck.id, truck.logo_storage_path) } : { kind: 'icon', icon: style.kind === 'icon' ? style.icon : 'star' },
-    logoFallback: style.kind === 'icon' && style.fallback,
+    colour: readableCardColour(logo?.colour),   // loyalty-3: always ≥ 4.5:1 with white; no logo → navy #0F2440
+    stamp: style.kind === 'logo' && hasLogo ? { kind: 'logo', url: stampUrl(truck.id, truck.logo_storage_path as string) }
+      : { kind: 'emoji', emoji: style.kind === 'emoji' ? style.emoji : '⭐', src: pictureUrl(style.kind === 'emoji' ? style.emoji : null) },
   }
 }
 

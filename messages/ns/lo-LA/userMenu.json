@@ -17,5 +17,6 @@
   "close": "ປິດ",
   "loyalty": "ລາງວັນລູກຄ້າປະຈຳ",
   "devPreview": "ຕົວຢ່າງສຳລັບນັກພັດທະນາ",
-  "devAccounting": "ການເຊື່ອມຕໍ່ບັນຊີ"
+  "devAccounting": "ການເຊື່ອມຕໍ່ບັນຊີ",
+  "devXeroConnected": "ສົມມຸດວ່າ Xero ເຊື່ອມຕໍ່ແລ້ວ"
 }

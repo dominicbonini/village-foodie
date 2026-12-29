@@ -316,20 +316,12 @@
     "noExpiry": "Sem validade",
     "stampsShow": "Desenho dos carimbos",
     "yourLogo": "O seu logótipo",
-    "moreIcons": "Mais",
+    "yourEmoji": "O seu emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Hambúrguer",
-      "coffee": "Café",
-      "taco": "Taco",
-      "icecream": "Gelado",
-      "noodles": "Massa",
-      "cake": "Bolo",
       "star": "Estrela",
       "heart": "Coração",
       "flame": "Chama"
     },
-    "logoFallback": "O seu logótipo não fica bem num tamanho tão pequeno, por isso usámos um ícone. Pode alterá-lo.",
     "previewTitle": "O que os clientes veem",
     "previewNote": "Os carimbos contam a partir do dia em que ativar o cartão. Encomendas canceladas ou reembolsadas não contam. Ao desativar, deixam de ser dados novos carimbos; as recompensas já conquistadas continuam a poder ser usadas.",
     "needReward": "Escolha uma recompensa antes de ativar o cartão de fidelização.",
@@ -366,7 +358,7 @@
     "whereTitle": "PARA ONDE VAI CADA PARTE — escolhido para si; o seu contabilista pode alterar",
     "row": {
       "sales": "Vendas de comida e bebida",
-      "tax": "Sujeito a {tax}?",
+      "tax": "Taxas de {tax}",
       "delivery": "Taxas de entrega",
       "tips": "Gorjetas",
       "online": "Pago online com cartão",
@@ -374,6 +366,7 @@
       "card": "Pago no food truck — cartão",
       "unmarked": "Pago no food truck — não indicado"
     },
+    "taxRatesHelp": "Associe cada taxa que cobra à mesma taxa no {program}.",
     "taxNone": "Sem {tax}",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

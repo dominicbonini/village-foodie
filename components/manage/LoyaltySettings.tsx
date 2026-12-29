@@ -10,14 +10,15 @@
 //     "2 of 6"), worth up to an optional cap ("Worth up to (optional)"); "Customers see" is filled in from what's ticked ("A free pizza or
 //     pasta"). Nothing ticked → the switch stays off;
 //   • "Reward lasts": 3 / 6 / 12 months / no expiry;
-//   • "Stamps show": your logo (turned into one black mark on the server) / Pizza / Coffee / Star / More ▾.
+//   • "Stamps show": stamps-colour-1 (29 December 2026, board 2i) — exactly five, in colour: Your logo (only with a logo) · Your emoji (the
+//     menu's emoji) · Star · Heart · Flame. Automatic (nothing saved) = the logo when there is one, otherwise the emoji.
 // Every change saves straight away (like the other Settings cards), once the reward is complete. Saved through /api/manage:
 // get_loyalty_settings, update_loyalty_settings (app/api/manage/route.ts). The whole section is hidden while loyalty is off
 // platform-wide (the page asks `onAvailable`).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Card, Toggle } from './primitives'
-import { StampCard, StampMark, type StampLook } from '@/components/loyalty/StampCard'
-import { STAMP_ICONS, type StampIcon } from '@/lib/loyalty/icons'
+import { StampCard, StampPicture, type StampLook } from '@/components/loyalty/StampCard'
+import { chosenStyle, pictureUrl, PICTURE_EMOJI, type StampStyle } from '@/lib/loyalty/stamp-emoji'
 import { progressKind } from '@/lib/loyalty/words'
 import { useCountrySettings } from '@/components/CountrySettingsProvider'
 import { moneyFormatOf } from '@/lib/country-settings-types'
@@ -27,7 +28,7 @@ import { useT, useAppLocale } from '@/lib/i18n/use-t'
 import '@/lib/i18n/catalog/manageSettings'
 
 type Expiry = '3m' | '6m' | '12m' | 'none'
-type Style = 'logo' | StampIcon
+type Style = StampStyle
 type Settings = {
   enabled: boolean; stampsRequired: number; rewardType: 'free_item' | 'amount_off' | null; rewardMenuItemId: string | null
   rewardCategoryIds: string[]; rewardItemIds: string[]; rewardCapMinor: number | null
@@ -35,12 +36,11 @@ type Settings = {
 }
 type Item = { id: string; name: string; price: number; visible: boolean; categoryId: string | null }
 type Category = { id: string; name: string }
-type Look = { truckName: string; colour: string; stamp: StampLook; logoFallback: boolean }
-type Page = { available: true; planAllows: boolean; settings: Settings; items: Item[]; categories: Category[]; look: Look; logoMark: string | null; cuisineIcon: StampIcon }
+type Look = { truckName: string; colour: string; stamp: StampLook }
+type Page = { available: true; planAllows: boolean; settings: Settings; items: Item[]; categories: Category[]; look: Look; logoStamp: string | null; emoji: { emoji: string; src: string } }
 
 const EXPIRIES: Expiry[] = ['3m', '6m', '12m', 'none']
-const FIRST_ICONS: StampIcon[] = ['pizza', 'coffee', 'star']
-const MORE_ICONS = STAMP_ICONS.filter(i => !FIRST_ICONS.includes(i))
+const PICTURES = ['star', 'heart', 'flame'] as const
 const MIN = 2, MAX = 20
 
 const chip = (on: boolean) => `inline-flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-xl border ${on ? 'bg-orange-50 border-orange-400 text-orange-700' : 'bg-white border-slate-200 text-slate-700'} disabled:opacity-50`
@@ -61,7 +61,6 @@ export function LoyaltySettings({ api, showToast, onAvailable }: {
   const [s, setS] = useState<Settings | null>(null)
   const [amountText, setAmountText] = useState('')
   const [labelText, setLabelText] = useState('')
-  const [moreOpen, setMoreOpen] = useState(false)
   const [busy, setBusy] = useState(false)
   const autoLabel = useRef<string | null>(null)   // the words we filled in last; replaced as the reward changes until the truck edits them
 
@@ -142,10 +141,12 @@ export function LoyaltySettings({ api, showToast, onAvailable }: {
   if (!page || !s) return null
   const locked = !page.planAllows
   const look: Look = page.look
-  const previewStamp: StampLook = s.stampStyle === 'logo' || s.stampStyle == null
-    ? (page.logoMark ? { kind: 'logo', url: page.logoMark } : { kind: 'icon', icon: page.cuisineIcon })
-    : { kind: 'icon', icon: s.stampStyle }
-  const fallback = (s.stampStyle === 'logo' || s.stampStyle == null) && !page.logoMark && look.logoFallback
+  const hasLogo = !!page.logoStamp
+  const style = chosenStyle(s.stampStyle, hasLogo)   // what "Stamps show" has chosen (automatic: the logo when there is one, else the emoji)
+  const lookOf = (k: Style): StampLook => k === 'logo' && page.logoStamp ? { kind: 'logo', url: page.logoStamp }
+    : k === 'star' || k === 'heart' || k === 'flame' ? { kind: 'emoji', emoji: PICTURE_EMOJI[k], src: pictureUrl(PICTURE_EMOJI[k]) }
+    : { kind: 'emoji', emoji: page.emoji.emoji, src: page.emoji.src }
+  const previewStamp = lookOf(style)
   const target = s.stampsRequired
   const left = Math.min(3, target - 1)
   const amountWords = s.rewardAmountMinor ? formatMinor(s.rewardAmountMinor, fmt) : null
@@ -154,8 +155,6 @@ export function LoyaltySettings({ api, showToast, onAvailable }: {
   const toGo = kind === 'free' ? t('loyalty.previewFree', { left, dish: dish?.name ?? '' })
     : kind === 'money' ? t('loyalty.previewMoney', { left, amount: amountWords ?? '' })
     : t('loyalty.previewOther', { left, reward: label || '…' })
-  const moreChosen = s.stampStyle && s.stampStyle !== 'logo' && MORE_ICONS.includes(s.stampStyle as StampIcon) ? s.stampStyle as StampIcon : null
-  const hasLogo = !!page.logoMark || look.logoFallback
 
   const header = (
     <div className="flex items-start justify-between gap-3" data-loyalty-header="">
@@ -263,39 +262,15 @@ export function LoyaltySettings({ api, showToast, onAvailable }: {
             {/* Stamps show */}
             <div className="space-y-2">
               <p className="text-sm font-semibold text-slate-800" id="loyalty-style-label">{t('loyalty.stampsShow')}</p>
-              <div role="radiogroup" aria-labelledby="loyalty-style-label" className="flex flex-wrap gap-2" data-loyalty-style="">
-                {hasLogo && (
-                  <button type="button" role="radio" aria-checked={s.stampStyle === 'logo' || s.stampStyle == null} disabled={busy} data-style="logo"
-                    className={chip(s.stampStyle === 'logo' || s.stampStyle == null)} onClick={() => { if (s.stampStyle !== 'logo') void save({ ...s, stampStyle: 'logo' }) }}>
-                    {page.logoMark && <StampMark look={{ kind: 'logo', url: page.logoMark }} colour="#0f172a" size={18} />}
-                    {t('loyalty.yourLogo')}
+              <div role="radiogroup" aria-labelledby="loyalty-style-label" className="flex flex-wrap gap-2" data-loyalty-style="" data-chosen={style}>
+                {([...(hasLogo ? ['logo' as const] : []), 'emoji' as const, ...PICTURES] as Style[]).map(k => (
+                  <button key={k} type="button" role="radio" aria-checked={style === k} disabled={busy} data-style={k} className={chip(style === k)}
+                    onClick={() => { if (style !== k || s.stampStyle !== k) void save({ ...s, stampStyle: k }) }}>
+                    <StampPicture look={lookOf(k)} size={20} />
+                    {t(k === 'logo' ? 'loyalty.yourLogo' : k === 'emoji' ? 'loyalty.yourEmoji' : `loyalty.icon.${k}`)}
                   </button>
-                )}
-                {FIRST_ICONS.map(i => {
-                  const on = s.stampStyle === i || (!hasLogo && s.stampStyle == null && page.cuisineIcon === i)
-                  return (
-                    <button key={i} type="button" role="radio" aria-checked={on} disabled={busy} data-style={i} className={chip(on)}
-                      onClick={() => { if (s.stampStyle !== i) void save({ ...s, stampStyle: i }) }}>
-                      <StampMark look={{ kind: 'icon', icon: i }} colour="#0f172a" size={18} />{t(`loyalty.icon.${i}`)}
-                    </button>
-                  )
-                })}
-                <button type="button" aria-expanded={moreOpen} className={chip(!!moreChosen)} onClick={() => setMoreOpen(o => !o)} data-style="more">
-                  {moreChosen && <StampMark look={{ kind: 'icon', icon: moreChosen }} colour="#0f172a" size={18} />}
-                  {moreChosen ? t(`loyalty.icon.${moreChosen}`) : t('loyalty.moreIcons')} <span aria-hidden="true">▾</span>
-                </button>
+                ))}
               </div>
-              {moreOpen && (
-                <div className="flex flex-wrap gap-2" data-loyalty-more="">
-                  {MORE_ICONS.map(i => (
-                    <button key={i} type="button" role="radio" aria-checked={s.stampStyle === i} disabled={busy} data-style={i} className={chip(s.stampStyle === i)}
-                      onClick={() => { setMoreOpen(false); if (s.stampStyle !== i) void save({ ...s, stampStyle: i }) }}>
-                      <StampMark look={{ kind: 'icon', icon: i }} colour="#0f172a" size={18} />{t(`loyalty.icon.${i}`)}
-                    </button>
-                  ))}
-                </div>
-              )}
-              {fallback && <p className="text-xs text-amber-700" data-loyalty-logo-fallback="">{t('loyalty.logoFallback')}</p>}
             </div>
           </div>
 

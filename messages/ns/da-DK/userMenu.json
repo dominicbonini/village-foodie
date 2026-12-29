@@ -17,5 +17,6 @@
   "close": "Luk",
   "loyalty": "Loyalitet",
   "devPreview": "Dev-forhåndsvisning",
-  "devAccounting": "Regnskabsforbindelse"
+  "devAccounting": "Regnskabsforbindelse",
+  "devXeroConnected": "Lad som om Xero er forbundet"
 }

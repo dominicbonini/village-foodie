@@ -17,5 +17,6 @@
   "close": "Zatvori",
   "loyalty": "Program lojalnosti",
   "devPreview": "Pregled za razvoj",
-  "devAccounting": "Veza sa knjigovodstvom"
+  "devAccounting": "Veza sa knjigovodstvom",
+  "devXeroConnected": "Glumi da je Xero povezan"
 }

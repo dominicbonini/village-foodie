@@ -91,7 +91,7 @@ const ROWS = [
   { cardId: CARD.bob, name: 'Bob', contact: '07700 900777', stamps: 3, target: 8, ready: false, today: true },
   { cardId: CARD.olga, name: 'Olga', contact: 'olga@example.com', stamps: 5, target: 8, ready: false, today: false },
 ]
-const LOOK = { colour: '#0F2440', stamp: { kind: 'icon', icon: 'pizza' } }
+const LOOK = { colour: '#0F2440', stamp: { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } }   // ⚠️ RE-PINNED (stamps-colour-1): the colour emoji picture
 function customer(id, st) {
   const r = ROWS.find(x => x.cardId === id) || { cardId: id, name: null, contact: 'old@example.com', stamps: 1, target: 8 }
   const ready = id === CARD.ann && !st.used
@@ -396,7 +396,7 @@ const ORDER_KEY = 'l3screensorderkey01'
 const confirmation = () => ({ id: 41, status: 'confirmed', truck_name: 'Pizza Kitchen', truck_logo: null, slot: '18:30', requested_slot: '18:30', asap_estimate: null,
   items: [{ name: 'Garlic bread', quantity: 1, unit_price: 3.5, modifiers: [] }], deals: [], total: 3.5, charges: null, payment_status: 'unpaid', customer_email: 'sam@example.com',
   money: { currency: 'GBP', locale: 'en-GB' }, time: { timeZone: TZ, locale: 'en-GB', timeFormat: '24h', dateOrder: 'dmy', weekStart: 'monday' }, order_type: 'collection',
-  loyalty: { truckName: 'Pizza Kitchen', colour: '#0F2440', stamp: { kind: 'icon', icon: 'pizza' }, perVisit: true, wallet: { apple: null, google: null },
+  loyalty: { truckName: 'Pizza Kitchen', colour: '#0F2440', stamp: { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' }, perVisit: true, wallet: { apple: null, google: null },
     card: { stamps: 0, target: 8, left: 8, alreadyThisVisit: true, stampedThisOrder: true, ready: { label: 'Free Margherita', expiresAt: null } },
     reward: { type: 'free_item', label: 'Free Margherita', dish: 'Margherita', amountMinor: null } } })
 async function checkout(browser, size) {

@@ -1770,7 +1770,8 @@
     "close": "Funga",
     "loyalty": "Mpango wa uaminifu",
     "devPreview": "Onyesho la dev",
-    "devAccounting": "Muunganisho wa uhasibu"
+    "devAccounting": "Muunganisho wa uhasibu",
+    "devXeroConnected": "Jifanye Xero imeunganishwa"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Bidhaa haipatikani} not_collected {Oda haikuchukuliwa} wrong_or_missing_item {Bidhaa si sahihi au imekosekana} quality_issue {Tatizo la ubora} duplicate_payment {Malipo yamejirudia} customer_cancelled {Mteja ameghairi} other {Nyingine}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Haina mwisho wa muda",
       "stampsShow": "Mihuri inaonyesha",
       "yourLogo": "Nembo yako",
-      "moreIcons": "Zaidi",
+      "yourEmoji": "Emoji yako",
       "icon": {
-        "pizza": "Piza",
-        "burger": "Baga",
-        "coffee": "Kahawa",
-        "taco": "Taco",
-        "icecream": "Aiskrimu",
-        "noodles": "Tambi",
-        "cake": "Keki",
         "star": "Nyota",
         "heart": "Moyo",
         "flame": "Mwali wa moto"
       },
-      "logoFallback": "Nembo yako haionekani vizuri ikiwa ndogo hivi, kwa hiyo tumetumia aikoni. Unaweza kuibadilisha.",
       "previewTitle": "Kile wateja wanachoona",
       "previewNote": "Mihuri inahesabiwa kuanzia siku utakapoiwasha. Oda zilizoghairiwa au zilizorejeshewa pesa hazihesabiwi. Ukiizima, mihuri mipya haitolewi tena; zawadi ambazo tayari zimepatikana bado zinaweza kutumika.",
       "needReward": "Chagua zawadi kabla ya kuwasha kadi ya uaminifu.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "KILA SEHEMU INAKWENDA WAPI — tumekuchagulia; mhasibu wako anaweza kuzibadilisha",
       "row": {
         "sales": "Mauzo ya vyakula na vinywaji",
-        "tax": "Umesajiliwa kwa {tax}?",
+        "tax": "Viwango vya {tax}",
         "delivery": "Ada za usafirishaji",
         "tips": "Bakshishi",
         "online": "Imelipwa mtandaoni kwa kadi",
@@ -4547,6 +4540,7 @@
         "card": "Imelipwa papo hapo — kadi",
         "unmarked": "Imelipwa papo hapo — haijawekwa alama"
       },
+      "taxRatesHelp": "Linganisha kila kiwango unachotoza na kiwango kilekile kwenye {program}.",
       "taxNone": "Hakuna {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

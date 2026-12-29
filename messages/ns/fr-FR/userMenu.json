@@ -17,5 +17,6 @@
   "close": "Fermer",
   "loyalty": "Fidélité",
   "devPreview": "Aperçu dev",
-  "devAccounting": "Connexion comptable"
+  "devAccounting": "Connexion comptable",
+  "devXeroConnected": "Simuler une connexion à Xero"
 }

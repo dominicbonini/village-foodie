@@ -316,20 +316,12 @@
     "noExpiry": "Sans expiration",
     "stampsShow": "Motif des tampons",
     "yourLogo": "Votre logo",
-    "moreIcons": "Plus",
+    "yourEmoji": "Votre émoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Café",
-      "taco": "Taco",
-      "icecream": "Glace",
-      "noodles": "Nouilles",
-      "cake": "Gâteau",
       "star": "Étoile",
       "heart": "Cœur",
       "flame": "Flamme"
     },
-    "logoFallback": "Votre logo rend mal en si petit, nous avons donc utilisé une icône. Vous pouvez la changer.",
     "previewTitle": "Ce que voient les clients",
     "previewNote": "Les tampons comptent à partir du jour où vous l’activez. Les commandes annulées ou remboursées ne comptent pas. Si vous la désactivez, plus aucun nouveau tampon n’est donné ; les récompenses déjà gagnées restent utilisables.",
     "needReward": "Choisissez une récompense avant d’activer la carte de fidélité.",
@@ -366,7 +358,7 @@
     "whereTitle": "OÙ VA CHAQUE ÉLÉMENT — choisi pour vous ; votre comptable peut les modifier",
     "row": {
       "sales": "Ventes de plats et de boissons",
-      "tax": "Assujetti à la {tax} ?",
+      "tax": "Taux de {tax}",
       "delivery": "Frais de livraison",
       "tips": "Pourboires",
       "online": "Payé en ligne par carte",
@@ -374,6 +366,7 @@
       "card": "Payé au camion — carte",
       "unmarked": "Payé au camion — non renseigné"
     },
+    "taxRatesHelp": "Associez chaque taux que vous appliquez au même taux dans {program}.",
     "taxNone": "Sans {tax}",
     "taxZero": "{tax} 0 %",
     "taxRate": "{tax} {rate}",

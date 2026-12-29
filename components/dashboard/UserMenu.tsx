@@ -58,32 +58,39 @@ interface UserMenuProps {
   devPreview?: boolean
 }
 
-/* reports-sales-1: DEV PREVIEW (dev server only). Two switches, both ON by default, that write this browser's cookies and reload:
- *   Loyalty               → hg-loyalty-local=on|off            (lib/loyalty/gate.ts)
- *   Accounting connection → hg-accounting-preview=on|off       (lib/accounting/preview.ts — Settings › Accounting, Reports › Sales' "Sent to …")
- *                           hg-accounting-connection=on|off    (lib/accounting/connection-shown.ts — the website's wording)
- * A production build never reads any of the three (scripts/reports-sales-1.cjs proves it). */
+/* reports-sales-1: DEV PREVIEW (dev server only). Switches that write this browser's cookies and reload:
+ *   Loyalty                    → hg-loyalty-local=on|off            (lib/loyalty/gate.ts) — on by default
+ *   Accounting connection      → hg-accounting-preview=on|off       (lib/accounting/preview.ts — Settings › Accounting, Reports › Sales' "Sent to …")
+ *                                hg-accounting-connection=on|off    (lib/accounting/connection-shown.ts — the website's wording) — on by default
+ *   Pretend Xero is connected  → hg-accounting-preview=connected    stamps-colour-1 (29 Dec 2026): OFF by default — without it the preview
+ *                                                                   shows the real not-connected state (Connect buttons needing keys)
+ * A production build never reads any of them (scripts/reports-sales-1.cjs proves it). */
 const DEV_COOKIE_AGE = 60 * 60 * 24 * 365
 function readCookie(name: string): string | null {
   for (const part of document.cookie.split(';')) { const [k, ...v] = part.trim().split('='); if (k === name) return decodeURIComponent(v.join('=')) }
   return null
 }
-function writeCookie(name: string, on: boolean) { document.cookie = `${name}=${on ? 'on' : 'off'}; path=/; max-age=${DEV_COOKIE_AGE}; samesite=lax` }
-function DevPreviewSection({ label }: { label: (k: 'devPreview' | 'loyalty' | 'devAccounting') => string }) {
+function writeCookie(name: string, value: string) { document.cookie = `${name}=${value}; path=/; max-age=${DEV_COOKIE_AGE}; samesite=lax` }
+type DevLabel = 'devPreview' | 'loyalty' | 'devAccounting' | 'devXeroConnected'
+function DevPreviewSection({ label }: { label: (k: DevLabel) => string }) {
   const loyaltyOn = readCookie('hg-loyalty-local') !== 'off'
   const accountingOn = readCookie('hg-accounting-preview') !== 'off'
-  const flip = (names: string[], on: boolean) => { names.forEach(n => writeCookie(n, on)); window.location.reload() }
+  const xeroOn = accountingOn && readCookie('hg-accounting-preview') === 'connected'
+  const set = (pairs: [string, string][]) => { pairs.forEach(([n, v]) => writeCookie(n, v)); window.location.reload() }
+  const row = (k: DevLabel, on: boolean, flip: () => void, attr: Record<string, string>, disabled = false) => (
+    <div className="flex items-center justify-between py-1" {...attr}>
+      <span className={`text-sm ${disabled ? 'text-slate-400' : 'text-slate-700'}`}>{label(k)}</span>
+      <Toggle on={on} disabled={disabled} ariaLabel={label(k)} onToggle={flip} />
+    </div>
+  )
   return (
     <div className="border-t border-slate-100 bg-amber-50/60 px-4 py-2" data-dev-preview="">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-amber-700">{label('devPreview')}</p>
-      <div className="mt-1 flex items-center justify-between py-1" data-dev-preview-loyalty={loyaltyOn ? 'on' : 'off'}>
-        <span className="text-sm text-slate-700">{label('loyalty')}</span>
-        <Toggle on={loyaltyOn} ariaLabel={label('loyalty')} onToggle={() => flip(['hg-loyalty-local'], !loyaltyOn)} />
-      </div>
-      <div className="flex items-center justify-between py-1" data-dev-preview-accounting={accountingOn ? 'on' : 'off'}>
-        <span className="text-sm text-slate-700">{label('devAccounting')}</span>
-        <Toggle on={accountingOn} ariaLabel={label('devAccounting')} onToggle={() => flip(['hg-accounting-preview', 'hg-accounting-connection'], !accountingOn)} />
-      </div>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-amber-700 mb-1">{label('devPreview')}</p>
+      {row('loyalty', loyaltyOn, () => set([['hg-loyalty-local', loyaltyOn ? 'off' : 'on']]), { 'data-dev-preview-loyalty': loyaltyOn ? 'on' : 'off' })}
+      {row('devAccounting', accountingOn, () => set([['hg-accounting-preview', accountingOn ? 'off' : 'on'], ['hg-accounting-connection', accountingOn ? 'off' : 'on']]),
+        { 'data-dev-preview-accounting': accountingOn ? 'on' : 'off' })}
+      {row('devXeroConnected', xeroOn, () => set([['hg-accounting-preview', xeroOn ? 'on' : 'connected'], ['hg-accounting-connection', 'on']]),
+        { 'data-dev-preview-xero': xeroOn ? 'on' : 'off' }, !accountingOn)}
     </div>
   )
 }

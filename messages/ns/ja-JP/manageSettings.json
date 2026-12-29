@@ -316,20 +316,12 @@
     "noExpiry": "無期限",
     "stampsShow": "スタンプの絵柄",
     "yourLogo": "自店のロゴ",
-    "moreIcons": "その他",
+    "yourEmoji": "自店の絵文字",
     "icon": {
-      "pizza": "ピザ",
-      "burger": "バーガー",
-      "coffee": "コーヒー",
-      "taco": "タコス",
-      "icecream": "アイスクリーム",
-      "noodles": "麺",
-      "cake": "ケーキ",
       "star": "星",
       "heart": "ハート",
       "flame": "炎"
     },
-    "logoFallback": "ロゴはこのサイズでは見えにくいため、アイコンを使用しています。変更することもできます。",
     "previewTitle": "お客様に表示される内容",
     "previewNote": "スタンプはオンにした日から数えます。キャンセルや返金をした注文は数えません。オフにすると新しいスタンプはたまりませんが、獲得済みの特典は引き続き使えます。",
     "needReward": "ポイントカードをオンにする前に特典を選んでください。",
@@ -366,7 +358,7 @@
     "whereTitle": "各項目の記帳先 — 自動で選んであります。税理士が変更できます",
     "row": {
       "sales": "飲食の売上",
-      "tax": "{tax}の課税事業者ですか？",
+      "tax": "{tax}の税率",
       "delivery": "配達料",
       "tips": "チップ",
       "online": "オンラインカード決済",
@@ -374,6 +366,7 @@
       "card": "店頭 — カード",
       "unmarked": "店頭 — 未記録"
     },
+    "taxRatesHelp": "適用している各税率を、{program}の同じ税率に合わせてください。",
     "taxNone": "{tax}なし",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

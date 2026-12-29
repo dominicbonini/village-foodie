@@ -316,20 +316,12 @@
     "noExpiry": "Unbegrenzt gültig",
     "stampsShow": "Stempel zeigen",
     "yourLogo": "Ihr Logo",
-    "moreIcons": "Mehr",
+    "yourEmoji": "Ihr Emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Kaffee",
-      "taco": "Taco",
-      "icecream": "Eis",
-      "noodles": "Nudeln",
-      "cake": "Kuchen",
       "star": "Stern",
       "heart": "Herz",
       "flame": "Flamme"
     },
-    "logoFallback": "Ihr Logo wirkt in dieser Größe nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern.",
     "previewTitle": "Das sehen Kunden",
     "previewNote": "Stempel zählen ab dem Tag, an dem Sie die Treuekarte einschalten. Stornierte oder erstattete Bestellungen zählen nicht. Wenn Sie sie ausschalten, gibt es keine neuen Stempel mehr; bereits verdiente Prämien können weiterhin eingelöst werden.",
     "needReward": "Wählen Sie eine Prämie, bevor Sie die Treuekarte einschalten.",
@@ -366,7 +358,7 @@
     "whereTitle": "WOHIN JEDER TEIL GEHT – für Sie ausgewählt; Ihre Steuerberatung kann das ändern",
     "row": {
       "sales": "Umsätze aus Speisen und Getränken",
-      "tax": "{tax}-pflichtig?",
+      "tax": "{tax}-Sätze",
       "delivery": "Liefergebühren",
       "tips": "Trinkgelder",
       "online": "Online per Karte bezahlt",
@@ -374,6 +366,7 @@
       "card": "Vor Ort bezahlt – Karte",
       "unmarked": "Vor Ort bezahlt – nicht erfasst"
     },
+    "taxRatesHelp": "Ordnen Sie jedem Satz, den Sie berechnen, den gleichen Satz in {program} zu.",
     "taxNone": "Keine {tax}",
     "taxZero": "0 % {tax}",
     "taxRate": "{rate} {tax}",

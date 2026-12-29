@@ -316,20 +316,12 @@
     "noExpiry": "Verloopt niet",
     "stampsShow": "Stempels tonen",
     "yourLogo": "Je logo",
-    "moreIcons": "Meer",
+    "yourEmoji": "Je emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Koffie",
-      "taco": "Taco",
-      "icecream": "IJs",
-      "noodles": "Noedels",
-      "cake": "Taart",
       "star": "Ster",
       "heart": "Hart",
       "flame": "Vlam"
     },
-    "logoFallback": "Je logo komt zo klein niet goed tot zijn recht, dus we hebben een icoon gebruikt. Je kunt dit wijzigen.",
     "previewTitle": "Wat klanten zien",
     "previewNote": "Stempels tellen vanaf de dag dat je de spaarkaart aanzet. Geannuleerde of terugbetaalde bestellingen tellen niet mee. Zet je hem uit, dan komen er geen nieuwe stempels bij; al verdiende beloningen blijven bruikbaar.",
     "needReward": "Kies een beloning voordat je de spaarkaart aanzet.",
@@ -366,7 +358,7 @@
     "whereTitle": "WAAR ELK ONDERDEEL HEEN GAAT — voor je gekozen; je boekhouder kan dit aanpassen",
     "row": {
       "sales": "Verkoop van eten en drinken",
-      "tax": "Ben je {tax}-plichtig?",
+      "tax": "{tax}-tarieven",
       "delivery": "Bezorgkosten",
       "tips": "Fooien",
       "online": "Online met kaart betaald",
@@ -374,6 +366,7 @@
       "card": "Betaald bij de truck — pin",
       "unmarked": "Betaald bij de truck — niet aangegeven"
     },
+    "taxRatesHelp": "Koppel elk tarief dat je rekent aan hetzelfde tarief in {program}.",
     "taxNone": "Geen {tax}",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

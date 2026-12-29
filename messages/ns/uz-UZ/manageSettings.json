@@ -316,20 +316,12 @@
     "noExpiry": "Muddatsiz",
     "stampsShow": "Muhrdagi rasm",
     "yourLogo": "Logotipingiz",
-    "moreIcons": "Yana",
+    "yourEmoji": "Emojingiz",
     "icon": {
-      "pizza": "Pitsa",
-      "burger": "Burger",
-      "coffee": "Qahva",
-      "taco": "Tako",
-      "icecream": "Muzqaymoq",
-      "noodles": "Lagʻmon",
-      "cake": "Tort",
       "star": "Yulduz",
       "heart": "Yurak",
       "flame": "Alanga"
     },
-    "logoFallback": "Logotipingiz bunchalik kichik oʻlchamda yaxshi koʻrinmaydi, shuning uchun belgi qoʻydik. Uni oʻzgartirishingiz mumkin.",
     "previewTitle": "Mijozlar nimani koʻradi",
     "previewNote": "Muhrlar kartani yoqqan kuningizdan boshlab hisoblanadi. Bekor qilingan yoki puli qaytarilgan buyurtmalar hisobga olinmaydi. Oʻchirib qoʻysangiz, yangi muhrlar berilmaydi; allaqachon olingan mukofotlardan baribir foydalanish mumkin.",
     "needReward": "Sodiqlik kartasini yoqishdan oldin mukofotni tanlang.",
@@ -366,7 +358,7 @@
     "whereTitle": "HAR BIR QISM QAYERGA BORADI — SIZ UCHUN TANLANGAN; BUXGALTERINGIZ ULARNI OʻZGARTIRISHI MUMKIN",
     "row": {
       "sales": "Taom va ichimlik savdosi",
-      "tax": "{tax} toʻlovchisi sifatida roʻyxatdan oʻtganmisiz?",
+      "tax": "{tax} stavkalari",
       "delivery": "Yetkazib berish haqi",
       "tips": "Choychaqa",
       "online": "Onlayn karta bilan toʻlangan",
@@ -374,6 +366,7 @@
       "card": "Oyna oldida toʻlangan — karta",
       "unmarked": "Oyna oldida toʻlangan — belgilanmagan"
     },
+    "taxRatesHelp": "Siz qoʻllaydigan har bir stavkani {program}dagi xuddi shu stavka bilan moslang.",
     "taxNone": "{tax} yoʻq",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

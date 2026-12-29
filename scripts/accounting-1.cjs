@@ -421,7 +421,8 @@ const COUNTRY = {
     const y = setup({ chart: chart2 })
     const ry = await P.postTruck(y.deps, y.conn)
     t('a tax rate changed in the program (20 % → 17.5 %) PAUSES on the tax row', ry.paused && ry.paused.reason === 'tax_changed' && ry.paused.part === 'tax' && y.R.creates === 0, ry)
-    t('the tax row\'s label uses the truck\'s tax word ("Registered for VAT?")', S.rowLabel(words, 'tax', 'VAT') === 'Registered for VAT?')
+    // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): the row is "{tax} rates" now (it matches each rate the truck charges to one in the program)
+    t('the tax row\'s label uses the truck\'s tax word ("VAT rates")', S.rowLabel(words, 'tax', 'VAT') === 'VAT rates')
     const archived = JSON.parse(J(CHART)); archived.accounts.find(a => a.id === 'ASTR').payable = false
     t('an account that no longer takes payments pauses too (online)', Mp.checkMapping(MAPPING, archived, [s1.sales])?.part === 'online')
   }
@@ -587,6 +588,8 @@ const COUNTRY = {
     // RE-PINNED (reports-sales-1 Q1 / Q2, 27 December 2026): the list as it stands now — five keys removed, qbHidden / help.quickbooks / err.sageRate reworded
     const RS1 = require('./_reports-sales-1-keys.cjs')
     const en = RS1.current(JSON.parse(read('docs/accounting-1/strings-en.json')))
+    // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): "Registered for {tax}?" → "{tax} rates" (it matches each rate the truck charges)
+    if ('manageSettings.accounting.row.tax' in en) en['manageSettings.accounting.row.tax'] = '{tax} rates'
     const bases = JSON.parse(read('docs/loyalty-2/bases.json'))
     const get = (o, k) => k.split('.').reduce((x, p) => (x == null ? x : x[p]), o)
     const ph = s => [...new Set([...String(s).matchAll(/\{\s*(\w+)\s*[,}]/g)].map(m => m[1]))].sort().join(',')   // arguments only ({x} or {x, plural …}), not a plural branch's words

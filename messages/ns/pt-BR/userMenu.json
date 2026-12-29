@@ -17,5 +17,6 @@
   "close": "Fechar",
   "loyalty": "Fidelidade",
   "devPreview": "Prévia dev",
-  "devAccounting": "Conexão contábil"
+  "devAccounting": "Conexão contábil",
+  "devXeroConnected": "Simular Xero conectado"
 }

@@ -17,5 +17,6 @@
   "close": "Close",
   "loyalty": "Loyalty",
   "devPreview": "Dev preview",
-  "devAccounting": "Accounting connection"
+  "devAccounting": "Accounting connection",
+  "devXeroConnected": "Pretend Xero is connected"
 }

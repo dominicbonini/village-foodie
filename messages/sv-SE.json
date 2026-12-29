@@ -1770,7 +1770,8 @@
     "close": "Stäng",
     "loyalty": "Lojalitet",
     "devPreview": "Dev-förhandsvisning",
-    "devAccounting": "Bokföringskoppling"
+    "devAccounting": "Bokföringskoppling",
+    "devXeroConnected": "Låtsas att Xero är anslutet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Varan finns inte} not_collected {Beställningen hämtades inte} wrong_or_missing_item {Fel eller saknad vara} quality_issue {Kvalitetsproblem} duplicate_payment {Dubbel betalning} customer_cancelled {Kunden avbokade} other {Annat}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Går inte ut",
       "stampsShow": "Stämplarna visar",
       "yourLogo": "Din logga",
-      "moreIcons": "Fler",
+      "yourEmoji": "Din emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burgare",
-        "coffee": "Kaffe",
-        "taco": "Taco",
-        "icecream": "Glass",
-        "noodles": "Nudlar",
-        "cake": "Tårta",
         "star": "Stjärna",
         "heart": "Hjärta",
         "flame": "Låga"
       },
-      "logoFallback": "Din logga fungerar dåligt i så liten storlek, så vi har använt en ikon. Du kan ändra den.",
       "previewTitle": "Det kunderna ser",
       "previewNote": "Stämplar räknas från dagen du slår på det. Avbokade eller återbetalda beställningar räknas inte. Slår du av det delas inga nya stämplar ut; belöningar som redan är intjänade kan fortfarande användas.",
       "needReward": "Välj en belöning innan du slår på lojalitetskortet.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "VART VARJE DEL GÅR — valt åt dig; din redovisningskonsult kan ändra dem",
       "row": {
         "sales": "Försäljning av mat och dryck",
-        "tax": "Registrerad för {tax}?",
+        "tax": "{tax}satser",
         "delivery": "Leveransavgifter",
         "tips": "Dricks",
         "online": "Betalt online med kort",
@@ -4547,6 +4540,7 @@
         "card": "Betalt på plats — kort",
         "unmarked": "Betalt på plats — ej markerat"
       },
+      "taxRatesHelp": "Koppla varje sats du tar ut till samma sats i {program}.",
       "taxNone": "Ingen {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",

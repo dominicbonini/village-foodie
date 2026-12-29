@@ -316,20 +316,12 @@
     "noExpiry": "Nem jár le",
     "stampsShow": "A pecséteken látható",
     "yourLogo": "Az Ön logója",
-    "moreIcons": "Továbbiak",
+    "yourEmoji": "Az Ön emojija",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Kávé",
-      "taco": "Taco",
-      "icecream": "Fagylalt",
-      "noodles": "Tészta",
-      "cake": "Torta",
       "star": "Csillag",
       "heart": "Szív",
       "flame": "Láng"
     },
-    "logoFallback": "A logója ilyen kis méretben nem mutat jól, ezért egy ikont használtunk. Ezt módosíthatja.",
     "previewTitle": "Amit a vásárlók látnak",
     "previewNote": "A pecsétek a bekapcsolás napjától számítanak. A lemondott vagy visszatérített rendelések nem számítanak. Kikapcsolás után nem jár új pecsét; a már megszerzett jutalmak továbbra is beválthatók.",
     "needReward": "Válasszon jutalmat, mielőtt bekapcsolja a hűségkártyát.",
@@ -366,7 +358,7 @@
     "whereTitle": "MI HOVA KERÜL — ELŐRE KIVÁLASZTOTTUK; A KÖNYVELŐJE MÓDOSÍTHATJA",
     "row": {
       "sales": "Étel- és italértékesítés",
-      "tax": "{tax}-alany?",
+      "tax": "{tax}-kulcsok",
       "delivery": "Kiszállítási díjak",
       "tips": "Borravalók",
       "online": "Online kártyás fizetés",
@@ -374,6 +366,7 @@
       "card": "Fizetés a food trucknál — kártya",
       "unmarked": "Fizetés a food trucknál — jelöletlen"
     },
+    "taxRatesHelp": "Rendelje hozzá minden felszámított kulcsát a {program} azonos kulcsához.",
     "taxNone": "{tax} nélkül",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

@@ -17,5 +17,6 @@
   "close": "Zavřít",
   "loyalty": "Věrnostní program",
   "devPreview": "Náhled pro vývoj",
-  "devAccounting": "Propojení s účetnictvím"
+  "devAccounting": "Propojení s účetnictvím",
+  "devXeroConnected": "Předstírat připojení k Xero"
 }

@@ -1,11 +1,13 @@
 // lib/accounting/preview.ts — reports-sales-1 (27 December 2026, docs/reports-sales-1-report.md): THE ACCOUNTING DEV PREVIEW. Server only.
-// On the dev server (NODE_ENV 'development') and ONLY there, Settings › Accounting and Reports › Sales' "Sent to …" section are shown by
-// default with accounting-1's fixture connection (the one scripts/accounting-1-screens.cjs draws: Xero, "Pizza Kitchen Ltd", drafts on),
-// so both can be looked at on localhost without any app keys. Read-only and offline: nothing is fetched from Xero or Intuit, and the
-// preview's Save / Create / Send now answer "done" without writing a row.
-//   • cookie `hg-accounting-preview`: absent or `on` = preview; `off` = the real behaviour (no keys → no section, as in production);
-//     `disconnected` = the preview's not-connected state (what the preview's Disconnect sets), with the Connect buttons disabled and
-//     labelled "Needs the Xero app keys" / "Needs the Intuit app keys" while those keys are missing.
+// On the dev server (NODE_ENV 'development') and ONLY there, Settings › Accounting and Reports › Sales' "Sent to …" section can be looked
+// at on localhost without any app keys. Read-only and offline: nothing is fetched from Xero or Intuit, and the preview's Save / Create /
+// Send now answer "done" without writing a row.
+//   • stamps-colour-1 (29 December 2026, docs/stamps-colour-1-report.md): the DEFAULT (no cookie) is now the real NOT-CONNECTED state —
+//     the Connect buttons disabled and labelled "Needs the Xero app keys" / "Needs the Intuit app keys" while those keys are missing. The
+//     pretend connection (accounting-1's fixture: Xero, "Pizza Kitchen Ltd", drafts on) shows only when the ? menu's Dev preview switch
+//     "Pretend Xero is connected" is on (cookie `hg-accounting-preview=connected`; off by default).
+//   • cookie `hg-accounting-preview`: `connected` = the pretend connection; `off` = the real behaviour (no keys → no section, as in
+//     production); anything else or none (incl. reports-sales-1's old `on` and the preview's own Disconnect, `disconnected`) = not connected.
 //   • The preview only stands in while NO program's keys are set; with real keys the real connection is read as usual.
 //   • 🔴 A production build never honours the cookie: accountingPreviewOn() is false whenever NODE_ENV is not 'development', and it needs
 //     a real request (jobs and crons never see the preview). Checked by scripts/reports-sales-1.cjs (bundled with NODE_ENV=production).
@@ -14,6 +16,8 @@ import { cookieOf } from '@/lib/loyalty/gate'
 import { configuredProviders, PROVIDERS, type ProviderId } from '@/lib/accounting/config'
 
 export const ACCOUNTING_PREVIEW_COOKIE = 'hg-accounting-preview'
+/** stamps-colour-1: the cookie value the Dev preview switch "Pretend Xero is connected" sets. */
+export const PREVIEW_CONNECTED = 'connected'
 type Req = { headers: { get(name: string): string | null } } | null | undefined
 
 /** The preview's state for this request: null = no preview (production, no request, cookie `off`, or real keys are set). */
@@ -22,7 +26,7 @@ export function accountingPreviewState(req: Req): null | 'connected' | 'disconne
   const v = cookieOf(req, ACCOUNTING_PREVIEW_COOKIE)
   if (v === 'off') return null
   if (configuredProviders().length > 0) return null
-  return v === 'disconnected' ? 'disconnected' : 'connected'
+  return v === PREVIEW_CONNECTED ? 'connected' : 'disconnected'   // stamps-colour-1: not connected unless "Pretend Xero is connected" is on
 }
 export const accountingPreviewOn = (req: Req): boolean => accountingPreviewState(req) !== null
 

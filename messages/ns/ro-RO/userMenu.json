@@ -17,5 +17,6 @@
   "close": "Închideți",
   "loyalty": "Fidelitate",
   "devPreview": "Previzualizare dev",
-  "devAccounting": "Conexiune contabilă"
+  "devAccounting": "Conexiune contabilă",
+  "devXeroConnected": "Simulează conectarea la Xero"
 }

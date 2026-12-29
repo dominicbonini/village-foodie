@@ -1770,7 +1770,8 @@
     "close": "關閉",
     "loyalty": "會員獎賞",
     "devPreview": "開發預覽",
-    "devAccounting": "會計連接"
+    "devAccounting": "會計連接",
+    "devXeroConnected": "模擬已連接 Xero"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {食品缺貨} not_collected {訂單未取餐} wrong_or_missing_item {食品錯漏} quality_issue {質素問題} duplicate_payment {重複付款} customer_cancelled {顧客取消} other {其他}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "永不過期",
       "stampsShow": "印花圖案",
       "yourLogo": "你的標誌",
-      "moreIcons": "更多",
+      "yourEmoji": "你的表情符號",
       "icon": {
-        "pizza": "薄餅",
-        "burger": "漢堡包",
-        "coffee": "咖啡",
-        "taco": "墨西哥夾餅",
-        "icecream": "雪糕",
-        "noodles": "麵",
-        "cake": "蛋糕",
         "star": "星星",
         "heart": "心形",
         "flame": "火焰"
       },
-      "logoFallback": "你的標誌在這麼小的尺寸下效果欠佳，所以我們改用了圖示。你可以更改。",
       "previewTitle": "顧客看到的內容",
       "previewNote": "印花由你開啟獎賞卡當日起計算。已取消或已退款的訂單不會計算在內。關閉後不會再發出新印花；已獲得的獎賞仍可使用。",
       "needReward": "開啟獎賞卡前，請先選擇獎賞。",
@@ -4539,7 +4532,7 @@
       "whereTitle": "各項目記入的賬戶 — 已為你選好，你的會計師可以更改",
       "row": {
         "sales": "食品及飲品銷售",
-        "tax": "是否已登記 {tax}？",
+        "tax": "{tax} 稅率",
         "delivery": "送遞費",
         "tips": "小費",
         "online": "網上信用卡付款",
@@ -4547,6 +4540,7 @@
         "card": "美食車付款 — 信用卡",
         "unmarked": "美食車付款 — 未標示"
       },
+      "taxRatesHelp": "將你收取的每個稅率，配對到 {program} 中相同的稅率。",
       "taxNone": "無 {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

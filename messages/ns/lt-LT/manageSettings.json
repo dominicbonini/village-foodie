@@ -316,20 +316,12 @@
     "noExpiry": "Neribotai",
     "stampsShow": "Antspauduose rodoma",
     "yourLogo": "Jūsų logotipas",
-    "moreIcons": "Daugiau",
+    "yourEmoji": "Jūsų jaustukas",
     "icon": {
-      "pizza": "Pica",
-      "burger": "Mėsainis",
-      "coffee": "Kava",
-      "taco": "Takas",
-      "icecream": "Ledai",
-      "noodles": "Makaronai",
-      "cake": "Tortas",
       "star": "Žvaigždė",
       "heart": "Širdis",
       "flame": "Liepsna"
     },
-    "logoFallback": "Toks mažas jūsų logotipas atrodo prastai, todėl panaudojome piktogramą. Galite ją pakeisti.",
     "previewTitle": "Ką mato klientai",
     "previewNote": "Antspaudai skaičiuojami nuo tos dienos, kai įjungiate kortelę. Atšaukti ar grąžinti užsakymai neskaičiuojami. Išjungus naujų antspaudų nebeduodama; jau gautas dovanas vis tiek galima panaudoti.",
     "needReward": "Prieš įjungdami lojalumo kortelę pasirinkite dovaną.",
@@ -366,7 +358,7 @@
     "whereTitle": "KUR PATENKA KIEKVIENA DALIS — parinkta už jus; buhalteris gali tai pakeisti",
     "row": {
       "sales": "Maisto ir gėrimų pardavimai",
-      "tax": "Esate {tax} mokėtojas?",
+      "tax": "{tax} tarifai",
       "delivery": "Pristatymo mokesčiai",
       "tips": "Arbatpinigiai",
       "online": "Apmokėta internetu kortele",
@@ -374,6 +366,7 @@
       "card": "Apmokėta vietoje — kortele",
       "unmarked": "Apmokėta vietoje — nepažymėta"
     },
+    "taxRatesHelp": "Susiekite kiekvieną taikomą tarifą su tokiu pačiu tarifu programoje {program}.",
     "taxNone": "Be {tax}",
     "taxZero": "{tax} 0 %",
     "taxRate": "{tax} {rate}",

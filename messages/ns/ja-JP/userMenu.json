@@ -17,5 +17,6 @@
   "close": "閉じる",
   "loyalty": "ロイヤルティ",
   "devPreview": "開発プレビュー",
-  "devAccounting": "会計ソフト連携"
+  "devAccounting": "会計ソフト連携",
+  "devXeroConnected": "Xeroに接続済みとして表示"
 }

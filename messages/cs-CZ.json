@@ -1770,7 +1770,8 @@
     "close": "Zavřít",
     "loyalty": "Věrnostní program",
     "devPreview": "Náhled pro vývoj",
-    "devAccounting": "Propojení s účetnictvím"
+    "devAccounting": "Propojení s účetnictvím",
+    "devXeroConnected": "Předstírat připojení k Xero"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Položka není k dispozici} not_collected {Objednávka nevyzvednuta} wrong_or_missing_item {Chybná nebo chybějící položka} quality_issue {Problém s kvalitou} duplicate_payment {Duplicitní platba} customer_cancelled {Zrušeno zákazníkem} other {Jiné}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Bez omezení",
       "stampsShow": "Motiv razítek",
       "yourLogo": "Vaše logo",
-      "moreIcons": "Další",
+      "yourEmoji": "Vaše emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Káva",
-        "taco": "Taco",
-        "icecream": "Zmrzlina",
-        "noodles": "Nudle",
-        "cake": "Dort",
         "star": "Hvězda",
         "heart": "Srdce",
         "flame": "Plamen"
       },
-      "logoFallback": "Vaše logo v takhle malé velikosti nevypadá dobře, proto jsme použili ikonu. Můžete ji změnit.",
       "previewTitle": "Co uvidí zákazníci",
       "previewNote": "Razítka se počítají ode dne, kdy kartu zapnete. Zrušené nebo vrácené objednávky se nepočítají. Vypnutím přestanete dávat nová razítka; už získané odměny lze dál použít.",
       "needReward": "Než věrnostní kartu zapnete, vyberte odměnu.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "KAM JDE KTERÁ ČÁST — VYBRÁNO ZA VÁS; ÚČETNÍ TO MŮŽE ZMĚNIT",
       "row": {
         "sales": "Prodej jídla a nápojů",
-        "tax": "Plátce {tax}?",
+        "tax": "Sazby {tax}",
         "delivery": "Poplatky za doručení",
         "tips": "Spropitné",
         "online": "Zaplaceno online kartou",
@@ -4547,6 +4540,7 @@
         "card": "Zaplaceno u food trucku — kartou",
         "unmarked": "Zaplaceno u food trucku — neoznačeno"
       },
+      "taxRatesHelp": "Přiřaďte každou sazbu, kterou účtujete, ke stejné sazbě v {program}.",
       "taxNone": "Bez {tax}",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",

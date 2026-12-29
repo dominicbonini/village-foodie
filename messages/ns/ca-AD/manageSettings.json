@@ -316,20 +316,12 @@
     "noExpiry": "Sense caducitat",
     "stampsShow": "Què mostren els segells",
     "yourLogo": "El teu logotip",
-    "moreIcons": "Més",
+    "yourEmoji": "El teu emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Hamburguesa",
-      "coffee": "Cafè",
-      "taco": "Taco",
-      "icecream": "Gelat",
-      "noodles": "Fideus",
-      "cake": "Pastís",
       "star": "Estrella",
       "heart": "Cor",
       "flame": "Flama"
     },
-    "logoFallback": "El teu logotip no es veu bé tan petit, així que hem fet servir una icona. La pots canviar.",
     "previewTitle": "El que veuen els clients",
     "previewNote": "Els segells compten des del dia que l’activis. Les comandes cancel·lades o retornades no compten. Si la desactives, no es donen segells nous; els premis ja guanyats es poden continuar fent servir.",
     "needReward": "Tria un premi abans d’activar la targeta de fidelitat.",
@@ -366,7 +358,7 @@
     "whereTitle": "ON VA CADA PART — triat per tu; el teu gestor ho pot canviar",
     "row": {
       "sales": "Vendes de menjar i beguda",
-      "tax": "Cobres {tax}?",
+      "tax": "Tipus de {tax}",
       "delivery": "Costos d’enviament",
       "tips": "Propines",
       "online": "Pagat en línia amb targeta",
@@ -374,6 +366,7 @@
       "card": "Pagat al food truck — targeta",
       "unmarked": "Pagat al food truck — sense indicar"
     },
+    "taxRatesHelp": "Fes coincidir cada tipus que cobres amb el mateix tipus a {program}.",
     "taxNone": "Sense {tax}",
     "taxZero": "{tax} 0 %",
     "taxRate": "{tax} {rate}",

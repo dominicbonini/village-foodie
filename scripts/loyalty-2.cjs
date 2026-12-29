@@ -215,7 +215,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     "export { loyaltySwitchOn, resetLoyaltySwitchCache, localOverrideOn } from '@/lib/loyalty/gate'",
     "export { rewardReadyEmail } from '@/lib/loyalty/email'",
     "export * as Mark from '@/lib/loyalty/mark'",
-    "export * as Icons from '@/lib/loyalty/icons'",
+    "export * as E from '@/lib/loyalty/stamp-emoji'",   // ⚠️ RE-PINNED (stamps-colour-1): lib/loyalty/icons.ts is gone (the stamps are colour emoji)
     "export { progressKind } from '@/lib/loyalty/words'",
     "export { emailHash as reviewsEmailHash } from '@/lib/reviews/model'",
     "export { isDemoIdentifier } from '@/lib/demo'",
@@ -551,26 +551,19 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   }
 
   // ══ 14 ══
-  head('14 · the stamp mark: the logo as one black mark (greyscale, threshold, trim, fit a circle); poor logos → an icon')
+  // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026, docs/stamps-colour-1-report.md): the "one black mark" is gone — the logo is drawn in full
+  // colour, cropped to a circle (a wide logo fitted inside it), so there is no ink / width check and no fallback; the food icons became the
+  // truck's emoji. Checked in full by scripts/stamps-colour-1.cjs; here only what loyalty-2 relied on: the card colour, a 404 route.
+  head('14 · the logo stamp: the logo in colour in a circle (stamps-colour-1); the card colour from the logo')
   {
     const sharp = globalThis.__sharp
     const svg = s => sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">${s}</svg>`)).png().toBuffer()
-    const good = await L.Mark.logoToMark(await svg('<rect width="300" height="300" fill="#fff"/><circle cx="150" cy="150" r="90" fill="#c2410c"/><rect x="120" y="60" width="60" height="180" fill="#fff"/>'))
-    t('a simple two-colour logo → ok, a PNG mask 128×128, ink within 5–70%', good.ok && good.png && good.ink >= 0.05 && good.ink <= 0.7, { reason: good.reason, ink: good.ink })
+    const good = await L.Mark.logoToStamp(await svg('<rect width="300" height="300" fill="#fff"/><circle cx="150" cy="150" r="90" fill="#c2410c"/><rect x="120" y="60" width="60" height="180" fill="#fff"/>'))
     const meta = good.png ? await sharp(good.png).metadata() : {}
-    t('…the mark is a 128px square with an alpha channel', meta.width === 128 && meta.height === 128 && meta.hasAlpha === true, meta)
+    t('a logo → ok, a 256 px circle PNG with an alpha channel', good.ok && meta.width === 256 && meta.height === 256 && meta.hasAlpha === true, meta)
     t('…and the card\'s colour comes from the logo, dark enough for white text', /^#[0-9a-f]{6}$/i.test(good.colour || '') && L.Mark.contrastWithWhite(...[1, 3, 5].map(i => parseInt(good.colour.slice(i, i + 2), 16))) >= 4.5, good.colour)
-    const solid = await L.Mark.logoToMark(await svg('<rect width="300" height="300" fill="#111"/>'))
-    t('a solid block (ink over 70%) → not used', !solid.ok && ['ink_high', 'photo'].includes(solid.reason), solid.reason)
-    const wide = await L.Mark.logoToMark(await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200"><rect width="900" height="200" fill="#fff"/><rect x="20" y="70" width="860" height="60" fill="#000"/></svg>')).png().toBuffer())
-    t('wider than 2.5:1 → not used', !wide.ok && wide.reason === 'too_wide', wide.reason)
-    const faint = await L.Mark.logoToMark(await svg('<rect width="300" height="300" fill="#fff"/><circle cx="150" cy="150" r="120" fill="none" stroke="#000" stroke-width="2"/>'))
-    t('ink under 5% of the mark (a hairline outline) → not used', !faint.ok && faint.reason === 'ink_low', { reason: faint.reason, ink: faint.ink })
-    const st = L.Mark.resolveStampStyle('logo', solid, 'Pizza, Italian')
-    t('a poor logo with "Your logo" chosen → the cuisine\'s icon, flagged for the settings message', st.kind === 'icon' && st.icon === 'pizza' && st.fallback === true, st)
-    t('no logo → the cuisine\'s icon (coffee), else star; a chosen icon wins', L.Mark.resolveStampStyle(null, null, 'Coffee & cake').icon === 'coffee' && L.Mark.resolveStampStyle(null, null, 'Gourmet').icon === 'star' && L.Mark.resolveStampStyle('heart', good, 'Pizza').icon === 'heart')
-    t('the ten icons are simple black SVGs (one colour, no text, no images)', L.Icons.STAMP_ICONS.length === 10 && L.Icons.STAMP_ICONS.every(i => { const s = L.Icons.iconSvg(i); return /^<svg/.test(s) && !/<(text|image)/.test(s) && (s.match(/fill="(#[0-9a-f]+)"/gi) || []).every(f => /#000/i.test(f)) }))
-    t('the mark route: 404 without a usable mark, long cache only on the versioned URL', /status: 404/.test(read('app/api/loyalty/mark/[truckId]/route.ts')) && /immutable/.test(read('app/api/loyalty/mark/[truckId]/route.ts')))
+    t('no logo → the truck\'s emoji (its cuisine\'s, else 🍕); a chosen star / heart / flame wins', L.E.resolveStampStyle(null, false, L.E.truckEmojiOf({ cuisine_type: 'Coffee' })).emoji === '☕' && L.E.truckEmojiOf({ cuisine_type: 'Gourmet' }) === '🍕' && L.E.resolveStampStyle('heart', true, '🍕').emoji === '❤️')
+    t('the logo stamp route: 404 without a usable logo, long cache only on the versioned URL', /status: 404/.test(read('app/api/loyalty/stamp/[truckId]/route.ts')) && /immutable/.test(read('app/api/loyalty/stamp/[truckId]/route.ts')))
   }
 
   // ══ 15 ══
@@ -596,7 +589,8 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   {
     const base = null
     const ok = M.nextSettings(TRUCK, base, { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: DISH, rewardLabel: 'Free Margherita', rewardExpiry: '6m', stampStyle: 'coffee' }, iso(NOW), () => true)
-    t('a full stamp card saves (8 stamps, free item, 6 months, coffee)', ok.ok && ok.value.rewardExpiry === '6m' && ok.value.stampStyle === 'coffee' && ok.value.enabledAt === iso(NOW), ok)
+    // ⚠️ RE-PINNED (stamps-colour-1): an old food icon ("coffee") is saved as "emoji" — only the five new values are written
+    t('a full stamp card saves (8 stamps, free item, 6 months, coffee → "emoji")', ok.ok && ok.value.rewardExpiry === '6m' && ok.value.stampStyle === 'emoji' && ok.value.enabledAt === iso(NOW), ok)
     const bad = M.nextSettings(TRUCK, base, { stampsRequired: 21, rewardExpiry: '2y', stampStyle: 'unicorn' }, iso(NOW), () => true)
     t('out of range / unknown values are refused by name', !bad.ok && ['stamps_required', 'reward_expiry', 'stamp_style'].every(p => bad.problems.includes(p)), bad)
     t('can\'t switch on without a reward or its words', M.nextSettings(TRUCK, base, { enabled: true }, iso(NOW), () => true).problems?.includes('enabled_without_reward') && M.nextSettings(TRUCK, base, { enabled: true, rewardType: 'amount_off', rewardAmountMinor: 300 }, iso(NOW), () => true).problems?.includes('reward_label'))
@@ -606,17 +600,18 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
       && to('loyalty.perVisit') === '1 stamp per visit' && to('loyalty.willEarn') === 'You’ll earn 1 stamp when you collect this order.' && to('loyalty.alreadyEarned') === 'You’ve already got a stamp for this visit.' && to('loyalty.linked') === 'Your loyalty card is linked to your email or phone number. No account needed.')
     t('the checkout box words', to('loyalty.boxTitle', { reward: 'Free Margherita' }) === 'You have a reward: Free Margherita' && to('loyalty.boxFrom', { truck: 'Forno' }) === 'From your Forno loyalty card' && to('loyalty.useIt') === 'Use it' && to('loyalty.soldOut', { dish: 'Margherita' }) === 'Margherita is sold out. Your reward is saved for next time.' && to('loyalty.promoClash') === 'Rewards can’t be used with a promo code.')
     const ts = L.translatorFor('en-GB', 'manageSettings')
-    t('the settings words: title, badge, subtitle, stamps help, customer text, lasts, stamps show, preview note, logo fallback, locked', ts('loyalty.title') === 'Loyalty card' && ts('loyalty.badge') === 'Pro and Unlimited' && ts('loyalty.subtitle') === 'One stamp per visit. Customers collect them with their email or phone number.'
+    t('the settings words: title, badge, subtitle, stamps help, customer text, lasts, stamps show, preview note, locked (⚠️ RE-PINNED stamps-colour-1: the logo fallback line is gone)', ts('loyalty.title') === 'Loyalty card' && ts('loyalty.badge') === 'Pro and Unlimited' && ts('loyalty.subtitle') === 'One stamp per visit. Customers collect them with their email or phone number.'
       && ts('loyalty.stampsHelp') === 'If you change this, customers part-way through keep their current target.' && ts('loyalty.customerText') === 'What customers see (filled in for you)' && ts('loyalty.locked') === 'Available on Pro and Unlimited'
       && ts('loyalty.previewNote') === 'Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.'
-      && ts('loyalty.logoFallback') === 'Your logo doesn’t work well this small, so we’ve used an icon. You can change it.' && ts('loyalty.previewFree', { left: 3, dish: 'Margherita' }) === '3 more for a free Margherita')
+      && ts('loyalty.yourEmoji') === 'Your emoji' && ts('loyalty.previewFree', { left: 3, dish: 'Margherita' }) === '3 more for a free Margherita')
     const comp = read('components/manage/LoyaltySettings.tsx'), route = read('app/api/manage/route.ts'), page = read('app/(app)/manage/[token]/page.tsx')
     t('Pay as you go: the card shows locked ("Available on Pro and Unlimited", switch disabled); saving is refused by the plan gate', /if \(locked\) \{/.test(comp) && /loyalty\.locked/.test(comp) && /action === 'update_loyalty_settings'[\s\S]{0,120}gateFeature\('loyalty' as Feature\)/.test(route))
     // accounting-1 (25 December 2026) added its actions after these; the route is read as it was before (scripts/_named-accounting-1.cjs).
     const routeL2 = require('./_named-accounting-1.cjs').asBefore('app/api/manage/route.ts', route)
     t('staff and demo identities can\'t change it; both actions are on the tab\'s list', /'update_loyalty_settings',\n  \]\n  if \(staffBlockedActions/.test(routeL2) && /'update_loyalty_settings',\n  \]\n  if \(demoBlockedActions/.test(routeL2) && /'get_loyalty_settings', 'update_loyalty_settings',\n\]\)/.test(routeL2))
     t('Settings › Loyalty: a jump-bar entry and section, shown only while loyalty is available', /\{ id: 'loyalty', label: 'Loyalty' \}/.test(page) && /sec\.id !== 'loyalty' \|\| loyaltyShown/.test(page) && /<LoyaltySettings api=\{api\} showToast=\{showToast\} onAvailable=\{setLoyaltyShown\} \/>/.test(page))
-    t('the preview: earned = black mark on white; to go = white mark at 28% in a dashed circle', /colour=\{on \? '#000' : '#fff'\} opacity=\{on \? 1 : 0\.28\}/.test(read('components/loyalty/StampCard.tsx')) && /dashed/.test(read('components/loyalty/StampCard.tsx')))
+    // ⚠️ RE-PINNED (stamps-colour-1): in colour — earned = the picture on white; to go = the same picture greyscale at 28% in a dashed circle
+    t('the preview: earned = the picture on white; to go = the picture greyscale at 28% in a dashed circle', /faded=\{!on\}/.test(read('components/loyalty/StampCard.tsx')) && /grayscale\(1\) opacity\(0\.28\)/.test(read('components/loyalty/StampCard.tsx')) && /dashed/.test(read('components/loyalty/StampCard.tsx')))
     t('the landing page is untouched by loyalty-2', !/loyalty/i.test(read('components/public/landing/landing-page.tsx')))
   }
 
@@ -654,7 +649,10 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
   {
     // ⚠️ RE-PINNED (loyalty-rewards-2, 29 December 2026): errorsManage.loyalty_reward_dish was removed on purpose (the brief's tidy-up —
     // nothing sent it after loyalty-rewards-1 removed the menu's delete block), so it is left out of the strings and the overrides checked here.
-    const GONE = new Set(['errorsManage.loyalty_reward_dish'])
+    // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): the seven food icons' names, "More" and the logo fallback line were removed with the
+    // food icons and the black mark (five choices now: Your logo · Your emoji · Star · Heart · Flame).
+    const GONE = new Set(['errorsManage.loyalty_reward_dish', 'manageSettings.loyalty.moreIcons', 'manageSettings.loyalty.logoFallback',
+      ...['pizza', 'burger', 'coffee', 'taco', 'icecream', 'noodles', 'cake'].map(k => `manageSettings.loyalty.icon.${k}`)])
     const src = Object.fromEntries(Object.entries(JSON.parse(read('docs/loyalty-2/strings-en.json'))).filter(([k]) => !GONE.has(k)))
     // ⚠️ RE-PINNED (loyalty-3, 26 December 2026): 15 of these keys were reworded by loyalty-3 ("loyalty card", "{dish} (loyalty reward)")
     // — their English, and so their placeholders, are now docs/loyalty-3/strings-en.json's, and loyalty-3 re-translated them (its own §8

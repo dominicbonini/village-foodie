@@ -1770,7 +1770,8 @@
     "close": "إغلاق",
     "loyalty": "الولاء",
     "devPreview": "معاينة التطوير",
-    "devAccounting": "الربط المحاسبي"
+    "devAccounting": "الربط المحاسبي",
+    "devXeroConnected": "التظاهر بأن Xero متصل"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {صنف غير متوفر} not_collected {لم يُستلم الطلب} wrong_or_missing_item {صنف خاطئ أو ناقص} quality_issue {مشكلة في الجودة} duplicate_payment {دفع مكرر} customer_cancelled {ألغى العميل الطلب} other {سبب آخر}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "بلا انتهاء",
       "stampsShow": "شكل الأختام",
       "yourLogo": "شعارك",
-      "moreIcons": "المزيد",
+      "yourEmoji": "الإيموجي الخاص بك",
       "icon": {
-        "pizza": "بيتزا",
-        "burger": "برغر",
-        "coffee": "قهوة",
-        "taco": "تاكو",
-        "icecream": "آيس كريم",
-        "noodles": "نودلز",
-        "cake": "كعكة",
         "star": "نجمة",
         "heart": "قلب",
         "flame": "لهب"
       },
-      "logoFallback": "لا يظهر شعارك بوضوح بهذا الحجم الصغير، لذلك استخدمنا رمزًا. يمكنك تغييره.",
       "previewTitle": "ما يراه العملاء",
       "previewNote": "تُحتسب الأختام من يوم تفعيل البطاقة. لا تُحتسب الطلبات الملغاة أو المستردة. إيقاف البطاقة يوقف منح أختام جديدة، ويظل بالإمكان استخدام المكافآت المكتسبة سابقًا.",
       "needReward": "اختر مكافأة قبل تفعيل بطاقة الولاء.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "أين يذهب كل بند — اخترناه لك، ويمكن لمحاسبك تغييره",
       "row": {
         "sales": "مبيعات الطعام والمشروبات",
-        "tax": "هل أنت مسجّل في {tax}؟",
+        "tax": "نسب {tax}",
         "delivery": "رسوم التوصيل",
         "tips": "الإكراميات",
         "online": "مدفوع عبر الإنترنت بالبطاقة",
@@ -4547,6 +4540,7 @@
         "card": "مدفوع عند الاستلام — بطاقة",
         "unmarked": "مدفوع عند الاستلام — غير محدد"
       },
+      "taxRatesHelp": "طابِق كل نسبة تفرضها مع النسبة نفسها في {program}.",
       "taxNone": "بدون {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

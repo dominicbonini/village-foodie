@@ -20,8 +20,5 @@
   },
   "reviews": {
     "findClose": "Suche schliessen"
-  },
-  "loyalty": {
-    "logoFallback": "Ihr Logo wirkt in dieser Grösse nicht gut, daher haben wir ein Symbol verwendet. Sie können es ändern."
   }
 }

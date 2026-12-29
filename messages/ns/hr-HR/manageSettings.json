@@ -316,20 +316,12 @@
     "noExpiry": "Bez isteka",
     "stampsShow": "Izgled pečata",
     "yourLogo": "Vaš logotip",
-    "moreIcons": "Više",
+    "yourEmoji": "Vaš emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Kava",
-      "taco": "Taco",
-      "icecream": "Sladoled",
-      "noodles": "Rezanci",
-      "cake": "Torta",
       "star": "Zvijezda",
       "heart": "Srce",
       "flame": "Plamen"
     },
-    "logoFallback": "Vaš logotip ne izgleda dobro u tako maloj veličini pa smo upotrijebili ikonu. Možete je promijeniti.",
     "previewTitle": "Što kupci vide",
     "previewNote": "Pečati se broje od dana kad je uključite. Otkazane ili refundirane narudžbe ne broje se. Ako je isključite, novi se pečati više ne dodjeljuju; već zarađene nagrade i dalje se mogu iskoristiti.",
     "needReward": "Odaberite nagradu prije uključivanja kartice vjernosti.",
@@ -366,7 +358,7 @@
     "whereTitle": "KAMO IDE KOJI DIO — ODABRANO ZA VAS; RAČUNOVOĐA TO MOŽE PROMIJENITI",
     "row": {
       "sales": "Prodaja hrane i pića",
-      "tax": "{tax} obveznik?",
+      "tax": "{tax} stope",
       "delivery": "Naknade za dostavu",
       "tips": "Napojnice",
       "online": "Plaćeno online karticom",
@@ -374,6 +366,7 @@
       "card": "Plaćeno na food trucku — kartica",
       "unmarked": "Plaćeno na food trucku — neoznačeno"
     },
+    "taxRatesHelp": "Povežite svaku stopu koju naplaćujete s istom stopom u programu {program}.",
     "taxNone": "Bez {tax}",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

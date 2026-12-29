@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
     '/[country]/privacy': ['./content/legal/**'],
     '/[country]/terms': ['./content/legal/**'],
     '/[country]/country-terms': ['./content/legal/**'],
+    /* stamps-colour-1 (29 December 2026): the Wallet strip draws the stamps' bundled emoji pictures (public/loyalty-emoji/<key>.svg), read
+     * with `fs` at a path chosen at request time (lib/loyalty/picture-server.ts). */
+    '/api/wallet/apple': ['./public/loyalty-emoji/**'],
+    '/api/wallet/apple/v1/[...path]': ['./public/loyalty-emoji/**'],
   },
   /* compare-de-1 (24 October 2026): a comparison page's Markdown and JSON twins — /de/vergleich/foodtruck-bestellsystem.md
    * and .json — are served by app/api/compare/[country]/[section]/[slug]/[format]/route.ts. afterFiles is checked before

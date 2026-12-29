@@ -17,5 +17,6 @@
   "close": "Затвори",
   "loyalty": "Лојалност",
   "devPreview": "Преглед за развој",
-  "devAccounting": "Сметководствена врска"
+  "devAccounting": "Сметководствена врска",
+  "devXeroConnected": "Симулирај поврзан Xero"
 }

@@ -17,5 +17,6 @@
   "close": "Tanca",
   "loyalty": "Fidelitat",
   "devPreview": "Previsualització dev",
-  "devAccounting": "Connexió comptable"
+  "devAccounting": "Connexió comptable",
+  "devXeroConnected": "Simula que Xero està connectat"
 }

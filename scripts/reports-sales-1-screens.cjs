@@ -101,7 +101,7 @@ function historyFor(from, to, cookie, plan, empty) {
     connection: conn ? { provider: 'xero', program: 'Xero', orgName: conn.org_name, status: 'active', drafts: true } : null, from, to, currency: 'GBP', days, waiting: null }
 }
 const LOYALTY = plan => ({ available: true, planAllows: plan !== 'payg', settings: { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: 'i-marg', rewardAmountMinor: null, rewardLabel: 'Free Margherita', rewardExpiry: '12m', stampStyle: 'pizza' },
-  items: [{ id: 'i-marg', name: 'Margherita', price: 9, visible: true }, { id: 'i-pep', name: 'Pepperoni', price: 11, visible: true }], look: { truckName: 'Test Kitchen (reports-sales-1)', colour: '#0F766E', stamp: { kind: 'icon', icon: 'pizza' }, logoFallback: true }, logoMark: null, cuisineIcon: 'pizza' })
+  items: [{ id: 'i-marg', name: 'Margherita', price: 9, visible: true }, { id: 'i-pep', name: 'Pepperoni', price: 11, visible: true }], look: { truckName: 'Test Kitchen (reports-sales-1)', colour: '#0F766E', stamp: { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } }, logoStamp: null, emoji: { emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } })   // ⚠️ RE-PINNED (stamps-colour-1)
 const FILE_CSV = '*ContactName,EmailAddress,InvoiceNumber\r\n"HatchGrab daily sales",,HG-20261201-SALES\r\n'
 
 async function wire(page, state) {
@@ -184,7 +184,8 @@ async function run() {
     for (const width of SIZES) {
       const height = width === 390 ? 844 : width === 1024 ? 768 : 1024
       const W = width === 768 ? '768x1024' : width === 1024 ? '1024x768' : '390'
-      const open = async ({ plan = 'pro', empty = false, cookies = [], q = '?tab=reports' } = {}) => {
+      // ⚠️ RE-PINNED (stamps-colour-1): no cookie is now the real NOT-connected state — the connected screens ask for hg-accounting-preview=connected ("Pretend Xero is connected")
+      const open = async ({ plan = 'pro', empty = false, cookies = [['hg-accounting-preview', 'connected']], q = '?tab=reports' } = {}) => {
         const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
           userAgent: (width === 390 ? iphone.userAgent : IPAD) + ' HatchGrabNativeApp', locale: 'en-GB', timezoneId: TZ, acceptDownloads: true })
         if (cookies.length) await ctx.addCookies(cookies.map(([name, value]) => ({ name, value, url: BASE })))
@@ -281,7 +282,7 @@ async function run() {
         await ctx.close()
       }
       for (const [step, opts, expect] of [
-        ['3-sales-not-connected', { cookies: [['hg-accounting-preview', 'disconnected']] }, 'not-connected'],
+        ['3-sales-not-connected', { cookies: [] }, 'not-connected'],   // ⚠️ RE-PINNED (stamps-colour-1): the default, no cookie
         ['4-sales-payg', { plan: 'payg' }, null],
         ['5-sales-no-sales', { empty: true }, 'connected'],
       ]) {
@@ -369,8 +370,13 @@ async function run() {
         await page.waitForSelector('[data-settings-reviews]', { timeout: 180000 }); await page.waitForTimeout(1500)
         await openMenu()
         await Promise.all([page.waitForEvent('load', { timeout: 60000 }), page.locator('[data-dev-preview-accounting] button[role=switch]').click()])
-        await page.waitForSelector('[data-settings-loyalty]', { timeout: 180000 }); await page.waitForSelector('[data-accounting-connected]', { timeout: 30000 })
-        t(`${W} both back on → Settings › Loyalty and Settings › Accounting (connected again) return`, (await page.locator('[data-settings-loyalty]').isVisible()) && (await page.locator('[data-accounting-connected]').isVisible()))
+        // ⚠️ RE-PINNED (stamps-colour-1): Accounting comes back NOT connected (the real state); "Pretend Xero is connected" brings the connection back
+        await page.waitForSelector('[data-settings-loyalty]', { timeout: 180000 }); await page.waitForSelector('[data-accounting-connect-button]', { timeout: 30000 })
+        t(`${W} both back on → Settings › Loyalty and Settings › Accounting (not connected: the Connect buttons) return`, (await page.locator('[data-settings-loyalty]').isVisible()) && (await page.locator('[data-accounting-connect-button]').count()) === 2 && (await page.locator('[data-accounting-connected]').count()) === 0)
+        await openMenu()
+        await Promise.all([page.waitForEvent('load', { timeout: 60000 }), page.locator('[data-dev-preview-xero] button[role=switch]').click()])
+        await page.waitForSelector('[data-accounting-connected]', { timeout: 180000 })
+        t(`${W} "Pretend Xero is connected" on → hg-accounting-preview=connected, Settings › Accounting connected`, (await ctx.cookies()).some(c => c.name === 'hg-accounting-preview' && c.value === 'connected') && (await page.locator('[data-accounting-connected]').isVisible()))
         t(`${W} dev preview: no page error`, !errors.length, errors.join(' / '))
         await ctx.close()
       }

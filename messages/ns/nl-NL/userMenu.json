@@ -17,5 +17,6 @@
   "close": "Sluiten",
   "loyalty": "Klantbinding",
   "devPreview": "Dev-voorbeeld",
-  "devAccounting": "Boekhoudkoppeling"
+  "devAccounting": "Boekhoudkoppeling",
+  "devXeroConnected": "Doen alsof Xero gekoppeld is"
 }

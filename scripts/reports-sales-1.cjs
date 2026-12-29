@@ -55,8 +55,11 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
     DEV.resetLoyaltySwitchCache(); db = dbOff()
     t('loyalty: no request (a job, a cron) → the global switch (off), never the preview', (await DEV.loyaltySwitchOn(db)) === false && db.reads === 1)
     t('loyalty-2\'s override kept: localOverrideOn("on") in development', DEV.localOverrideOn('on') === true && DEV.localOverrideOn(null) === false)
-    t('accounting preview: no cookie → "connected" (accounting-1\'s fixture connection)', DEV.accountingPreviewState(req(null)) === 'connected')
-    t('accounting preview: hg-accounting-preview=on → "connected"', DEV.accountingPreviewState(req('hg-accounting-preview=on')) === 'connected')
+    // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): the DEFAULT is the real NOT-CONNECTED state; the pretend connection only with the
+    // Dev preview switch "Pretend Xero is connected" (hg-accounting-preview=connected). The old `on` now reads as not connected too.
+    t('accounting preview: no cookie → "disconnected" (the real not-connected state, Connect buttons needing keys)', DEV.accountingPreviewState(req(null)) === 'disconnected')
+    t('accounting preview: hg-accounting-preview=on (reports-sales-1\'s old value) → "disconnected"', DEV.accountingPreviewState(req('hg-accounting-preview=on')) === 'disconnected')
+    t('accounting preview: hg-accounting-preview=connected ("Pretend Xero is connected") → "connected" (accounting-1\'s fixture connection)', DEV.accountingPreviewState(req('hg-accounting-preview=connected')) === 'connected')
     t('accounting preview: hg-accounting-preview=disconnected → "disconnected" (what the preview\'s Disconnect sets)', DEV.accountingPreviewState(req('hg-accounting-preview=disconnected')) === 'disconnected')
     t('accounting preview: hg-accounting-preview=off → none (the real behaviour)', DEV.accountingPreviewState(req('hg-accounting-preview=off')) === null)
     t('accounting preview: no request → none', DEV.accountingPreviewState(undefined) === null)
@@ -87,7 +90,7 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
       t(`loyalty: ${c ?? 'no cookie'} → the global switch (off), read from the database`, (await PROD.loyaltySwitchOn(db, req(c))) === false && db.reads === 1)
     }
     t('loyalty: devPreviewOn and localOverrideOn are false in production', PROD.devPreviewOn(true, null) === false && PROD.localOverrideOn('on') === false)
-    for (const c of [null, 'hg-accounting-preview=on', 'hg-accounting-preview=disconnected', 'hg-accounting-preview=off']) {
+    for (const c of [null, 'hg-accounting-preview=on', 'hg-accounting-preview=connected', 'hg-accounting-preview=disconnected', 'hg-accounting-preview=off']) {
       t(`accounting preview: ${c ?? 'no cookie'} → none, no "needs keys"`, PROD.accountingPreviewState(req(c)) === null && PROD.accountingPreviewOn(req(c)) === false && PROD.providersNeedingKeys(req(c)).length === 0)
     }
     for (const v of [undefined, 'on', 'off']) {
@@ -104,8 +107,8 @@ const STUBS = { 'next/headers': 'export async function cookies() { return { get:
       plugins: [{ name: 'only-this-file', setup(b) { b.onResolve({ filter: /.*/ }, a => (a.kind === 'entry-point' ? undefined : { path: a.path, external: true })) } }] })).outputFiles[0].text
     const prodJs = await compile('production'), devJs = await compile('development')
     // (the prop name `devPreview` itself stays — it is the dashboard's and Manage's argument; what goes is everything it would draw)
-    const marks = ['data-dev-preview', 'hg-loyalty-local', 'hg-accounting-preview', 'hg-accounting-connection', 'devAccounting', 'DevPreviewSection']
-    t('UserMenu, development: the Dev preview section is in the code', marks.slice(0, 5).every(m => devJs.includes(m)), marks.filter(m => !devJs.includes(m)))
+    const marks = ['data-dev-preview', 'hg-loyalty-local', 'hg-accounting-preview', 'hg-accounting-connection', 'devAccounting', 'DevPreviewSection', 'devXeroConnected', 'data-dev-preview-xero']   // stamps-colour-1: + "Pretend Xero is connected"
+    t('UserMenu, development: the Dev preview section is in the code', marks.filter(m => m !== 'DevPreviewSection').every(m => devJs.includes(m)), marks.filter(m => !devJs.includes(m)))
     t('UserMenu, production: no Dev preview section, no cookie name, no words — removed at compile time', marks.every(m => !prodJs.includes(m)), marks.filter(m => prodJs.includes(m)))
     t('UserMenu: the section is drawn only when NODE_ENV is development (and only for the dashboard and Manage)', /\{devPreview && process\.env\.NODE_ENV === 'development' && <DevPreviewSection/.test(read('components/dashboard/UserMenu.tsx')))
   }

@@ -1770,7 +1770,8 @@
     "close": "Kapat",
     "loyalty": "Sadakat",
     "devPreview": "Geliştirici önizlemesi",
-    "devAccounting": "Muhasebe bağlantısı"
+    "devAccounting": "Muhasebe bağlantısı",
+    "devXeroConnected": "Xero bağlıymış gibi göster"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Ürün mevcut değil} not_collected {Sipariş teslim alınmadı} wrong_or_missing_item {Yanlış veya eksik ürün} quality_issue {Kalite sorunu} duplicate_payment {Mükerrer ödeme} customer_cancelled {Müşteri iptal etti} other {Diğer}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Süresiz",
       "stampsShow": "Damgada görünen",
       "yourLogo": "Logonuz",
-      "moreIcons": "Diğer",
+      "yourEmoji": "Emojiniz",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Kahve",
-        "taco": "Tako",
-        "icecream": "Dondurma",
-        "noodles": "Erişte",
-        "cake": "Pasta",
         "star": "Yıldız",
         "heart": "Kalp",
         "flame": "Alev"
       },
-      "logoFallback": "Logonuz bu kadar küçük boyutta iyi görünmüyor, bu yüzden bir simge kullandık. Değiştirebilirsiniz.",
       "previewTitle": "Müşterilerin gördüğü",
       "previewNote": "Damgalar, kartı açtığınız günden itibaren sayılır. İptal edilen veya iade edilen siparişler sayılmaz. Kapattığınızda yeni damga verilmez; kazanılmış ödüller yine de kullanılabilir.",
       "needReward": "Sadakat kartını açmadan önce bir ödül seçin.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "HER KALEM NEREYE GİDER — sizin için seçildi; muhasebeciniz değiştirebilir",
       "row": {
         "sales": "Yiyecek ve içecek satışları",
-        "tax": "{tax} mükellefi misiniz?",
+        "tax": "{tax} oranları",
         "delivery": "Teslimat ücretleri",
         "tips": "Bahşişler",
         "online": "Online kartla ödenen",
@@ -4547,6 +4540,7 @@
         "card": "Yerinde ödenen — kart",
         "unmarked": "Yerinde ödenen — işaretlenmemiş"
       },
+      "taxRatesHelp": "Uyguladığınız her oranı {program} içindeki aynı oranla eşleştirin.",
       "taxNone": "{tax} yok",
       "taxZero": "%0 {tax}",
       "taxRate": "{rate} {tax}",

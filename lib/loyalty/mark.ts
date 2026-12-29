@@ -1,32 +1,25 @@
-// lib/loyalty/mark.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): THE STAMP MARK and THE CARD'S COLOUR, server-side.
+// lib/loyalty/mark.ts — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): THE LOGO STAMP and THE CARD'S COLOUR, server-side.
 //
-// THE MARK (Dominic): the truck's existing logo turned into a single black mark — flattened on white, greyscale, thresholded, trimmed and
-// fitted in a circle — and cached. It is returned as a MASK (black ink, transparent elsewhere) so a page can draw it black on a white
-// circle (an earned stamp) or faint white in a dashed circle (a stamp to go) with one image.
-// A poor result falls back to an icon automatically: ink under ~5% or over ~70% of the trimmed area, or wider than 2.5:1. Settings then
-// says "Your logo doesn't work well this small, so we've used an icon. You can change it."
+// THE LOGO STAMP — stamps-colour-1 (29 December 2026, docs/stamps-colour-1-report.md, board 2i): the truck's real logo IN FULL COLOUR,
+// flattened on white, trimmed of its plain border and cropped to a circle that it FILLS (a page draws a thin white ring round it). A
+// wide logo (a wordmark: more than 1.2 : 1 either way) is never cut off: it is fitted INSIDE the white circle instead. One 256 px PNG,
+// transparent outside the circle, cached; served by /api/loyalty/stamp/<truck> and drawn into the Wallet strip. (loyalty-2's "logo
+// turned into one black shape" — the mask, its ink / photo checks and the "doesn't work well this small" fallback — is gone.)
 //
 // THE COLOUR: there is no truck colour in HatchGrab (no column, no setting), so the card takes the logo's dominant colour, darkened
 // until white text on it reads (contrast ≥ 4.5:1); no logo, or a black/white/grey one → navy #0F2440 (loyalty-3; was HatchGrab's dark
 // orange).
 import 'server-only'
 import sharp from 'sharp'
-import { iconForCuisine, type StampIcon } from './icons'
-import type { StampStyle } from './model'
 
-export const MARK_SIZE = 128
-export const INK_MIN = 0.05
-export const INK_MAX = 0.70
-export const ASPECT_MAX = 2.5
-/** More than this share of the trimmed box's edge inked = a dark plate or a photo (a black square at stamp size). */
-export const EDGE_MAX = 0.6
-/** A photo: over 45% mid-tones and a weak split into ink and paper (Otsu separability under 0.85). */
-export const PHOTO_MID = 0.45
-export const PHOTO_SPLIT = 0.85
+/** The logo stamp's size (px, square; the circle fills it). */
+export const STAMP_PX = 256
+/** Wider (or taller) than this after trimming: fitted inside the circle instead of filling it. */
+export const WIDE_ASPECT = 1.2
 // loyalty-3 (26 December 2026, the loyalty-2 review): no logo (or a grey one) → navy #0F2440 (contrast with white 15.9:1), not orange.
 export const DEFAULT_CARD_COLOUR = '#0F2440'
 
-export interface MarkResult { ok: boolean; reason: 'ok' | 'ink_low' | 'ink_high' | 'too_wide' | 'photo' | 'unreadable'; ink: number; aspect: number; png: Buffer | null; colour: string | null }
+export interface LogoStamp { ok: boolean; fit: 'fill' | 'inside' | null; aspect: number; png: Buffer | null; colour: string | null }
 
 // ── colour ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const lin = (c: number) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }
@@ -56,122 +49,78 @@ export function readableCardColour(c: string | null | undefined): string {
   return darkenForWhite(parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16))
 }
 
-// ── the mark ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-/** Otsu's threshold over a greyscale histogram. */
-function otsu(hist: number[], total: number): number {
-  let sum = 0
-  for (let i = 0; i < 256; i++) sum += i * hist[i]
-  let sumB = 0, wB = 0, best = 0, cut = 128
-  for (let t = 0; t < 256; t++) {
-    wB += hist[t]; if (!wB) continue
-    const wF = total - wB; if (!wF) break
-    sumB += t * hist[t]
-    const mB = sumB / wB, mF = (sum - sumB) / wF
-    const between = wB * wF * (mB - mF) ** 2
-    if (between > best) { best = between; cut = t }
+// ── the logo stamp ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+/** The logo's dominant saturated colour (bins of 16 per channel, averaged), as a card colour white text reads on — or null. */
+async function logoColour(input: Buffer): Promise<string | null> {
+  const { data, info } = await sharp(input, { failOn: 'none' }).flatten({ background: '#ffffff' }).removeAlpha()
+    .resize(256, 256, { fit: 'inside' }).raw().toBuffer({ resolveWithObject: true })
+  const W = info.width, H = info.height, C = info.channels
+  const bins = new Map<number, { n: number; r: number; g: number; b: number }>()
+  for (let i = 0, p = 0; p < W * H; i += C, p++) {
+    const r = data[i], g = data[i + 1] ?? r, b = data[i + 2] ?? r
+    const max = Math.max(r, g, b), min = Math.min(r, g, b)
+    if (max >= 40 && (max - min) / max >= 0.25) {
+      const k = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4)
+      const e = bins.get(k) ?? { n: 0, r: 0, g: 0, b: 0 }
+      e.n++; e.r += r; e.g += g; e.b += b; bins.set(k, e)
+    }
   }
-  return cut
+  let top: { n: number; r: number; g: number; b: number } | null = null
+  for (const e of bins.values()) if (!top || e.n > top.n) top = e
+  return top && top.n >= W * H * 0.01 ? cardColourFrom(top.r / top.n, top.g / top.n, top.b / top.n) : null
 }
 
-/** Turn a logo image (any format sharp reads) into the stamp mask, with its quality check and the card colour. Never throws. */
-export async function logoToMark(input: Buffer): Promise<MarkResult> {
+const circleMask = (px: number) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}"><circle cx="${px / 2}" cy="${px / 2}" r="${px / 2}" fill="#fff"/></svg>`)
+
+/** A logo image (any format sharp reads) → the stamp: full colour on white, cropped to a circle it fills (or, wide, fitted inside it),
+ *  transparent outside the circle; plus the card colour. Never throws. */
+export async function logoToStamp(input: Buffer, px = STAMP_PX): Promise<LogoStamp> {
   try {
-    const { data, info } = await sharp(input, { failOn: 'none' }).flatten({ background: '#ffffff' }).removeAlpha()
-      .resize(256, 256, { fit: 'inside' }).raw().toBuffer({ resolveWithObject: true })
-    const W = info.width, H = info.height, C = info.channels
-    // the colour: the most common saturated colour (bins of 16 per channel), averaged
-    const bins = new Map<number, { n: number; r: number; g: number; b: number }>()
-    const lum = new Uint8Array(W * H)
-    const hist = new Array<number>(256).fill(0)
-    for (let i = 0, p = 0; p < W * H; i += C, p++) {
-      const r = data[i], g = data[i + 1] ?? r, b = data[i + 2] ?? r
-      const l = Math.round(0.299 * r + 0.587 * g + 0.114 * b)
-      lum[p] = l; hist[l]++
-      const max = Math.max(r, g, b), min = Math.min(r, g, b)
-      if (max >= 40 && (max - min) / max >= 0.25) {
-        const k = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4)
-        const e = bins.get(k) ?? { n: 0, r: 0, g: 0, b: 0 }
-        e.n++; e.r += r; e.g += g; e.b += b; bins.set(k, e)
-      }
+    const flat = await sharp(input, { failOn: 'none' }).flatten({ background: '#ffffff' }).removeAlpha().png().toBuffer()
+    let trimmed = flat
+    try { trimmed = await sharp(flat).trim({ background: '#ffffff', threshold: 12 }).png().toBuffer() } catch { /* all one colour: keep it whole */ }
+    const meta = await sharp(trimmed).metadata()
+    const w = meta.width ?? 0, h = meta.height ?? 0
+    if (!w || !h) return { ok: false, fit: null, aspect: 0, png: null, colour: null }
+    const aspect = Math.max(w, h) / Math.min(w, h)
+    const fit: 'fill' | 'inside' = aspect > WIDE_ASPECT ? 'inside' : 'fill'
+    let square: Buffer
+    if (fit === 'fill') {
+      square = await sharp(trimmed).resize(px, px, { fit: 'cover', position: 'centre' }).png().toBuffer()
+    } else {
+      // fitted inside the circle: the logo's box (its diagonal at 88% of the diameter), centred on white
+      const k = (px * 0.88) / Math.hypot(w, h)
+      const fw = Math.max(1, Math.round(w * k)), fh = Math.max(1, Math.round(h * k))
+      const logo = await sharp(trimmed).resize(fw, fh, { fit: 'fill' }).png().toBuffer()
+      square = await sharp({ create: { width: px, height: px, channels: 3, background: '#ffffff' } })
+        .composite([{ input: logo, left: Math.floor((px - fw) / 2), top: Math.floor((px - fh) / 2) }]).png().toBuffer()
     }
-    let top: { n: number; r: number; g: number; b: number } | null = null
-    for (const e of bins.values()) if (!top || e.n > top.n) top = e
-    const colour = top && top.n >= W * H * 0.01 ? cardColourFrom(top.r / top.n, top.g / top.n, top.b / top.n) : null
-    // the ink: darker than Otsu's threshold (never above 230, so a near-white page is not all ink)
-    const cut = Math.min(230, otsu(hist, W * H))
-    // a photo, not a logo: lots of mid-tones and no clean split into ink and paper (Otsu's separability)
-    const N = W * H
-    let lsum = 0, lsq = 0, midTones = 0
-    for (let i = 0; i < 256; i++) { lsum += i * hist[i]; lsq += i * i * hist[i]; if (i >= 60 && i < 196) midTones += hist[i] }
-    const varT = lsq / N - (lsum / N) ** 2
-    let wb = 0, sb = 0
-    for (let i = 0; i <= cut; i++) { wb += hist[i]; sb += i * hist[i] }
-    const wf = N - wb
-    const between = wb && wf ? (wb / N) * (wf / N) * (sb / wb - (lsum - sb) / wf) ** 2 : 0
-    const photo = midTones / N > PHOTO_MID && (varT > 0 ? between / varT : 1) < PHOTO_SPLIT
-    let x0 = W, y0 = H, x1 = -1, y1 = -1
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (lum[y * W + x] <= cut) {
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y
-    }
-    if (x1 < 0) return { ok: false, reason: 'ink_low', ink: 0, aspect: 0, png: null, colour }
-    const w = x1 - x0 + 1, h = y1 - y0 + 1
-    const mask = Buffer.alloc(w * h)
-    let ink = 0
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const on = lum[(y + y0) * W + (x + x0)] <= cut
-      if (on) { mask[y * w + x] = 255; ink++ }
-    }
-    const coverage = ink / (w * h)
-    const aspect = Math.max(w, h) / Math.max(1, Math.min(w, h))
-    // a logo printed on a dark rectangle (or a photo) inks the whole edge of its box: at stamp size it reads as a black square
-    let edgeInk = 0, edgeAll = 0
-    for (let x = 0; x < w; x++) { edgeAll += 2; edgeInk += (mask[x] ? 1 : 0) + (mask[(h - 1) * w + x] ? 1 : 0) }
-    for (let y = 1; y < h - 1; y++) { edgeAll += 2; edgeInk += (mask[y * w] ? 1 : 0) + (mask[y * w + w - 1] ? 1 : 0) }
-    const plate = edgeAll > 0 && edgeInk / edgeAll > EDGE_MAX
-    // coverage = the share of the trimmed mark's box that is ink (a solid block reads as a blob; a hairline outline disappears)
-    const reason: MarkResult['reason'] = photo ? 'photo' : (w / h) > ASPECT_MAX ? 'too_wide' : coverage < INK_MIN ? 'ink_low' : (coverage > INK_MAX || plate) ? 'ink_high' : 'ok'
-    // fitted inside the circle: the box's diagonal at 78% of the diameter, centred
-    const scale = (MARK_SIZE * 0.78) / Math.hypot(w, h)
-    const fw = Math.max(1, Math.round(w * scale)), fh = Math.max(1, Math.round(h * scale))
-    const alpha = await sharp(mask, { raw: { width: w, height: h, channels: 1 } }).resize(fw, fh, { fit: 'fill', kernel: 'lanczos3' })
-      .extend({ top: Math.floor((MARK_SIZE - fh) / 2), bottom: Math.ceil((MARK_SIZE - fh) / 2), left: Math.floor((MARK_SIZE - fw) / 2), right: Math.ceil((MARK_SIZE - fw) / 2), background: { r: 0, g: 0, b: 0, alpha: 1 } })
-      .extractChannel(0).raw().toBuffer()
-    const png = await sharp({ create: { width: MARK_SIZE, height: MARK_SIZE, channels: 3, background: '#000000' } })
-      .joinChannel(alpha, { raw: { width: MARK_SIZE, height: MARK_SIZE, channels: 1 } }).png().toBuffer()
-    return { ok: reason === 'ok', reason, ink: coverage, aspect, png, colour }
+    const png = await sharp(square).ensureAlpha().composite([{ input: circleMask(px), blend: 'dest-in' }]).png().toBuffer()
+    return { ok: true, fit, aspect, png, colour: await logoColour(input) }
   } catch {
-    return { ok: false, reason: 'unreadable', ink: 0, aspect: 0, png: null, colour: null }
+    return { ok: false, fit: null, aspect: 0, png: null, colour: null }
   }
 }
 
 // ── the cache (per server instance; the route also sends long-lived cache headers keyed on the logo's path) ─────────────────
-const cache = new Map<string, { at: number; result: MarkResult }>()
+const cache = new Map<string, { at: number; result: LogoStamp }>()
 const CACHE_MAX = 200, CACHE_MS = 6 * 3600_000
 
-/** The mark for a logo URL (fetched from the truck's public media bucket), cached by URL. */
-export async function markForLogo(url: string, fetchImpl: typeof fetch = fetch): Promise<MarkResult> {
+/** The logo stamp for a logo URL (fetched from the truck's public media bucket), cached by URL. */
+export async function stampForLogo(url: string, fetchImpl: typeof fetch = fetch): Promise<LogoStamp> {
   const hit = cache.get(url)
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.result
-  let result: MarkResult
+  let result: LogoStamp
   try {
     const res = await fetchImpl(url, { signal: AbortSignal.timeout(5000) })
     if (!res.ok) throw new Error(String(res.status))
     const buf = Buffer.from(await res.arrayBuffer())
     if (buf.length > 8 * 1024 * 1024) throw new Error('too big')
-    result = await logoToMark(buf)
+    result = await logoToStamp(buf)
   } catch {
-    result = { ok: false, reason: 'unreadable', ink: 0, aspect: 0, png: null, colour: null }
+    result = { ok: false, fit: null, aspect: 0, png: null, colour: null }
   }
   if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string)
   cache.set(url, { at: Date.now(), result })
   return result
-}
-
-/** What the stamps actually show: the chosen style, with 'logo' (or automatic) falling back to the cuisine icon when the logo is
- *  missing or poor. `fallback` = the logo was wanted but did not work (Settings says so). */
-export function resolveStampStyle(style: StampStyle | null, logo: MarkResult | null, cuisine: string | null | undefined):
-  { kind: 'logo' } | { kind: 'icon'; icon: StampIcon; fallback: boolean } {
-  if (style && style !== 'logo') return { kind: 'icon', icon: style, fallback: false }
-  if (logo?.ok) return { kind: 'logo' }
-  return { kind: 'icon', icon: iconForCuisine(cuisine), fallback: style === 'logo' || (!!logo && !logo.ok && logo.reason !== 'unreadable') }
 }

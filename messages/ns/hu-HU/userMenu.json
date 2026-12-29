@@ -17,5 +17,6 @@
   "close": "Bezárás",
   "loyalty": "Törzsvásárlók",
   "devPreview": "Fejlesztői előnézet",
-  "devAccounting": "Könyvelési kapcsolat"
+  "devAccounting": "Könyvelési kapcsolat",
+  "devXeroConnected": "Xero csatlakoztatva (szimuláció)"
 }

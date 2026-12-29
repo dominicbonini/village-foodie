@@ -17,5 +17,6 @@
   "close": "Sulge",
   "loyalty": "Püsikliendid",
   "devPreview": "Arenduse eelvaade",
-  "devAccounting": "Raamatupidamise ühendus"
+  "devAccounting": "Raamatupidamise ühendus",
+  "devXeroConnected": "Teeskle, et Xero on ühendatud"
 }

@@ -17,5 +17,6 @@
   "close": "Stäng",
   "loyalty": "Lojalitet",
   "devPreview": "Dev-förhandsvisning",
-  "devAccounting": "Bokföringskoppling"
+  "devAccounting": "Bokföringskoppling",
+  "devXeroConnected": "Låtsas att Xero är anslutet"
 }

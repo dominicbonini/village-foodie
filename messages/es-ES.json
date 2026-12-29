@@ -1770,7 +1770,8 @@
     "close": "Cerrar",
     "loyalty": "Fidelización",
     "devPreview": "Vista previa dev",
-    "devAccounting": "Conexión contable"
+    "devAccounting": "Conexión contable",
+    "devXeroConnected": "Simular que Xero está conectado"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Producto no disponible} not_collected {Pedido no recogido} wrong_or_missing_item {Producto equivocado o que falta} quality_issue {Problema de calidad} duplicate_payment {Pago duplicado} customer_cancelled {Cancelado por el cliente} other {Otro}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Sin caducidad",
       "stampsShow": "Los sellos muestran",
       "yourLogo": "Tu logo",
-      "moreIcons": "Más",
+      "yourEmoji": "Tu emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Hamburguesa",
-        "coffee": "Café",
-        "taco": "Taco",
-        "icecream": "Helado",
-        "noodles": "Fideos",
-        "cake": "Tarta",
         "star": "Estrella",
         "heart": "Corazón",
         "flame": "Llama"
       },
-      "logoFallback": "Tu logo no se ve bien a un tamaño tan pequeño, así que hemos usado un icono. Puedes cambiarlo.",
       "previewTitle": "Lo que ven los clientes",
       "previewNote": "Los sellos cuentan desde el día en que la activas. Los pedidos cancelados o reembolsados no cuentan. Si la desactivas, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
       "needReward": "Elige un premio antes de activar la tarjeta de fidelidad.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "DÓNDE VA CADA PARTE — elegido por ti; tu gestor puede cambiarlo",
       "row": {
         "sales": "Ventas de comida y bebida",
-        "tax": "¿Cobras {tax}?",
+        "tax": "Tipos de {tax}",
         "delivery": "Gastos de envío",
         "tips": "Propinas",
         "online": "Pagado online con tarjeta",
@@ -4547,6 +4540,7 @@
         "card": "Pagado en el food truck — tarjeta",
         "unmarked": "Pagado en el food truck — sin marcar"
       },
+      "taxRatesHelp": "Asigna a cada tipo que cobras el mismo tipo en {program}.",
       "taxNone": "Sin {tax}",
       "taxZero": "{tax} 0 %",
       "taxRate": "{tax} {rate}",

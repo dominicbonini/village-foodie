@@ -15,14 +15,13 @@ import { supabaseLoyaltyStore } from '../store'
 import { emailHash, normaliseEmail, targetOf, type LoyaltySettings } from '../model'
 import { cardLook } from '../view'
 import { loyaltySwitchOn } from '../gate'
-import { markForLogo } from '../mark'
+import { stampForLogo } from '../mark'
 import { truckCan } from '@/lib/plans'
 import { getPlanCatalog } from '@/lib/plans-server'
 import { isDemoIdentifier } from '@/lib/demo'
 import { resolveTruckLogo } from '@/lib/truck-logo'
 import { truckTimeZone } from '@/lib/truck-time'
 import { getCountrySettings } from '@/lib/country-settings'
-import type { StampIcon } from '../icons'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- rows from the untyped service-role client
 type Row = Record<string, any>
@@ -32,7 +31,7 @@ export type Platform = 'apple' | 'google'
 export interface PassRow { id: string; cardId: string; truckId: string; platform: Platform; serial: string; authToken: string; qrToken: string; locale: string; pushedHash: string | null; updatedAt: string }
 export interface PassState {
   truckId: string; truckName: string; colour: string; country: string; timeZone: string; locale: string
-  stamp: { kind: 'logo'; logoUrl: string } | { kind: 'icon'; icon: StampIcon }
+  stamp: { kind: 'logo'; logoUrl: string } | { kind: 'emoji'; emoji: string }   // stamps-colour-1: the logo in colour, or an emoji picture
   logoUrl: string | null
   stamps: number; target: number; left: number
   rewardLabel: string
@@ -65,11 +64,11 @@ export async function passState(db: SupabaseClient, cardId: string, locale: stri
   const r = (rw as Row[] | null)?.[0]
   const target = targetOf((card as Row).target, settings.stampsRequired)
   const stamps = Math.max(0, Math.min(target, Number((card as Row).stamps) || 0))
-  const stamp = look.stamp.kind === 'logo' && logoUrl ? { kind: 'logo' as const, logoUrl } : { kind: 'icon' as const, icon: look.stamp.kind === 'icon' ? look.stamp.icon : 'star' as StampIcon }
+  const stamp = look.stamp.kind === 'logo' && logoUrl ? { kind: 'logo' as const, logoUrl } : { kind: 'emoji' as const, emoji: look.stamp.kind === 'emoji' ? look.stamp.emoji : '⭐' }
   const ready = r ? { label: String(r.reward_label || settings.rewardLabel), expiresAt: r.expires_at ?? null } : null
   const base = { truckId, truckName: look.truckName, colour: look.colour, country: String(truck.country ?? 'GB'), timeZone, locale, stamp, logoUrl, stamps, target, left: target - stamps, rewardLabel: settings.rewardLabel, ready }
   return { ...base,
-    lookHash: h([base.truckName, base.colour, stamp.kind === 'logo' ? truck.logo_storage_path : stamp.icon, truck.logo_storage_path ?? null]),
+    lookHash: h([base.truckName, base.colour, stamp.kind === 'logo' ? truck.logo_storage_path : stamp.emoji, truck.logo_storage_path ?? null]),
     cardHash: h([stamps, target, base.rewardLabel, ready, locale]) }
 }
 
@@ -128,9 +127,9 @@ export async function logoBytes(url: string | null, fetchImpl: typeof fetch = fe
   } catch { return null }
 }
 
-/** The stamp mark's bytes for a logo stamp (black ink on transparent), or null (then the icon is drawn). */
-export async function markBytes(state: PassState): Promise<Buffer | null> {
+/** stamps-colour-1: the logo stamp's bytes (the logo in colour, a circle on transparent), or null (then the emoji is drawn). */
+export async function logoStampBytes(state: PassState): Promise<Buffer | null> {
   if (state.stamp.kind !== 'logo') return null
-  const m = await markForLogo(state.stamp.logoUrl)
+  const m = await stampForLogo(state.stamp.logoUrl)
   return m.ok && m.png ? m.png : null
 }

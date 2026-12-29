@@ -2,6 +2,7 @@
 // app/manage/[token]/page.tsx
 // Truck management page — menu, modifiers, deals, schedule, settings
 
+import { FOOD_EMOJI_CATEGORIES } from '@/lib/food-emoji'
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, use, useRef, Fragment, useReducer } from 'react'
 import { createPortal } from 'react-dom'
 import { attachSubTabScroller } from '@/lib/subtab-scroll'
@@ -623,48 +624,8 @@ function imgUrl(path: string | null) {
  * lib/ui-tokens.ts makes the same argument for colours.
  * ⚠️ THE PROPS AND THE MARKUP ARE UNCHANGED FOR EVERY EXISTING CALLER — the merged component's three
  * extra props (`faded`, `ariaLabel`, `title`) are optional and nothing on this page passes them. */
-const FOOD_EMOJI_CATEGORIES = [
-  {
-    label: 'Street food & fast food',
-    emojis: ['🍕', '🍔', '🌮', '🌯', '🥙', '🌭', '🥪', '🍟', '🧆', '🫔', '🥡'],
-  },
-  {
-    label: 'Meat & protein',
-    emojis: ['🥩', '🍖', '🍗', '🥓', '🍳', '🥚', '🧀'],
-  },
-  {
-    label: 'Fish & seafood',
-    emojis: ['🐟', '🦐', '🦞', '🦀', '🦑', '🦪', '🍤'],
-  },
-  {
-    label: 'World cuisine',
-    emojis: ['🍜', '🍝', '🍛', '🍲', '🥘', '🫕', '🍱', '🍣', '🥟', '🍙', '🍚', '🍥', '🥮', '🍢', '🍡'],
-  },
-  {
-    label: 'Bread & breakfast',
-    emojis: ['🍞', '🥐', '🥖', '🫓', '🥨', '🥯', '🧇', '🥞', '🧈'],
-  },
-  {
-    label: 'Sweet & dessert',
-    emojis: ['🍰', '🎂', '🧁', '🍩', '🍪', '🍫', '🍬', '🍭', '🍮', '🍦', '🍨', '🍧', '🥧', '🍿'],
-  },
-  {
-    label: 'Fruit & veg',
-    emojis: ['🥗', '🌽', '🥦', '🥕', '🍅', '🫛', '🥬', '🥔', '🍠', '🧄', '🧅', '🍄', '🫒', '🥑', '🌶️', '🥜'],
-  },
-  {
-    label: 'Drinks',
-    emojis: ['☕', '🍵', '🫖', '🧃', '🥤', '🧋', '🥛', '🍺', '🥂', '🍷', '🥃', '🍹', '🧉', '🍾'],
-  },
-  {
-    label: 'Utensils & dining',
-    emojis: ['🍽️', '🍴', '🥢', '🥄', '🔪', '🫙', '🧂'],
-  },
-  {
-    label: 'Truck & vibe',
-    emojis: ['🚚', '🔥', '⭐', '✨', '🏆', '👨‍🍳', '🧑‍🍳', '🎪'],
-  },
-]
+/* stamps-colour-1 (29 Dec 2026): FOOD_EMOJI_CATEGORIES moved to lib/food-emoji.ts — the loyalty stamps' colour emoji set is built from the
+ * same list (scripts/fetch-stamp-emoji.cjs), so every emoji a truck can pick here has its picture. */
 
 // ── Main page ──────────────────────────────────────────────────
 export default function ManagePage({ params }: { params: Promise<{ token: string }> }) {

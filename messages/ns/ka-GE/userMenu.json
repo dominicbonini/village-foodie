@@ -17,5 +17,6 @@
   "close": "დახურვა",
   "loyalty": "ლოიალობა",
   "devPreview": "დეველოპერის გადახედვა",
-  "devAccounting": "ბუღალტრული კავშირი"
+  "devAccounting": "ბუღალტრული კავშირი",
+  "devXeroConnected": "Xero დაკავშირებულად ჩვენება"
 }

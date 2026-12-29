@@ -286,7 +286,7 @@ globalThis.fetch = async (input, init = {}) => {
     t('nothing in the pass row is the email (the card key stays the keyed hash; the email is not stored)', !JSON.stringify(db.T.loyalty_passes).toLowerCase().includes('example.com') && !JSON.stringify(db.T.loyalty_cards).toLowerCase().includes('example.com'))
     const meta = await globalThis.__sharp(z['strip@2x.png']).metadata(), meta1 = await globalThis.__sharp(z['strip.png']).metadata()
     t('the strip is 375×123 at 1x and 750×246 at 2x', meta1.width === 375 && meta1.height === 123 && meta.width === 750 && meta.height === 246)
-    // a card with 3 of 8 and a ready reward, then pixels: an earned circle is white with a black mark; a to-go circle is the card colour, faint
+    // a card with 3 of 8 and a ready reward, then pixels: an earned circle is white with the picture; a to-go circle is the card colour, faint
     card.stamps = 3; card.target = 8
     db.T.loyalty_rewards.push({ id: uuid(60), card_id: card.id, truck_id: TRUCK, earned_at: iso(NOW - D), expires_at: '2027-12-24T12:00:00.000Z', redeemed_at: null, voided_at: null, reward_label: 'Free Margherita' })
     const z2 = unzip(Buffer.from(await (await W.appleTap(req(`/api/wallet/apple?o=${ORDER}&t=${SLUG}`))).arrayBuffer()))
@@ -299,9 +299,12 @@ globalThis.fetch = async (input, init = {}) => {
     const c0 = L.cells[0], c7 = L.cells[7], r = L.d / 2
     const edge0 = at(c0.x + Math.round(r), c0.y + 3), centre0 = at(c0.x + Math.round(r), c0.y + Math.round(r))
     const inside7 = at(c7.x + 6, c7.y + Math.round(r))
-    t('earned stamp: a white circle with a black mark in it', edge0.every(v => v > 240) && centre0.every(v => v < 60), { edge0, centre0 })
+    // ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): in colour — the earned circle holds the truck's emoji (🍕, the Noto picture), not a black mark
+    let earnedSat = 0
+    for (let dy = -8; dy <= 8; dy += 2) for (let dx = -8; dx <= 8; dx += 2) { const p = at(c0.x + Math.round(r) + dx, c0.y + Math.round(r) + dy); earnedSat = Math.max(earnedSat, Math.max(...p) - Math.min(...p)) }
+    t('earned stamp: a white circle with the emoji in colour in it', edge0.every(v => v > 240) && earnedSat > 80, { edge0, earnedSat })
     t('a stamp to go: the card colour inside a dashed ring (not white)', !inside7.every(v => v > 200), inside7)
-    const s3 = await W.stripPng({ colour: '#334155', target: 20, filled: 5, mark: { kind: 'icon', icon: 'star' }, scale: 2 })
+    const s3 = await W.stripPng({ colour: '#334155', target: 20, filled: 5, mark: { kind: 'emoji', svg: fs.readFileSync(path.join(REPO, 'public/loyalty-emoji/2b50.svg')) }, scale: 2 })   // ⚠️ RE-PINNED (stamps-colour-1): the star's colour picture
     // ⚠️ RE-PINNED (loyalty-3 review fix 7a): rows of up to 5 for 10 / 15 / 20 — 20 is four rows of 5 (was two rows of 10)
     t('20 stamps: four rows of 5 that fit the strip (loyalty-3 7a)', W.stripLayout(20, 2).cells.length === 20 && new Set(W.stripLayout(20, 2).cells.map(c => c.y)).size === 4 && W.stripLayout(20, 2).cells.every(c => c.y >= 0 && c.y + W.stripLayout(20, 2).d <= 246) && W.stripLayout(20, 2).cells.every(c => c.x >= 0 && c.x + W.stripLayout(20, 2).d <= 750) && (await globalThis.__sharp(s3).metadata()).width === 750)
     // a truck with a logo: logo.png, the logo mark on the stamps

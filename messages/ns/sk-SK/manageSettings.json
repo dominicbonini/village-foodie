@@ -316,20 +316,12 @@
     "noExpiry": "Bez obmedzenia",
     "stampsShow": "Motív pečiatok",
     "yourLogo": "Vaše logo",
-    "moreIcons": "Ďalšie",
+    "yourEmoji": "Vaše emoji",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Káva",
-      "taco": "Taco",
-      "icecream": "Zmrzlina",
-      "noodles": "Rezance",
-      "cake": "Torta",
       "star": "Hviezda",
       "heart": "Srdce",
       "flame": "Plameň"
     },
-    "logoFallback": "Vaše logo v takej malej veľkosti nevyzerá dobre, preto sme použili ikonu. Môžete ju zmeniť.",
     "previewTitle": "Čo uvidia zákazníci",
     "previewNote": "Pečiatky sa počítajú odo dňa, keď kartu zapnete. Zrušené alebo vrátené objednávky sa nepočítajú. Po vypnutí sa nové pečiatky prestanú dávať; už získané odmeny sa dajú ďalej použiť.",
     "needReward": "Skôr než vernostnú kartu zapnete, vyberte odmenu.",
@@ -366,7 +358,7 @@
     "whereTitle": "KAM IDE KTORÁ ČASŤ — VYBRANÉ ZA VÁS; ÚČTOVNÍK TO MÔŽE ZMENIŤ",
     "row": {
       "sales": "Predaj jedla a nápojov",
-      "tax": "Platiteľ {tax}?",
+      "tax": "Sadzby {tax}",
       "delivery": "Poplatky za doručenie",
       "tips": "Prepitné",
       "online": "Zaplatené online kartou",
@@ -374,6 +366,7 @@
       "card": "Zaplatené pri food trucku — karta",
       "unmarked": "Zaplatené pri food trucku — neoznačené"
     },
+    "taxRatesHelp": "Priraďte každú sadzbu, ktorú účtujete, k rovnakej sadzbe v {program}.",
     "taxNone": "Bez {tax}",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

@@ -316,20 +316,12 @@
     "noExpiry": "Tiada tarikh luput",
     "stampsShow": "Paparan cop",
     "yourLogo": "Logo anda",
-    "moreIcons": "Lagi",
+    "yourEmoji": "Emoji anda",
     "icon": {
-      "pizza": "Piza",
-      "burger": "Burger",
-      "coffee": "Kopi",
-      "taco": "Taco",
-      "icecream": "Aiskrim",
-      "noodles": "Mi",
-      "cake": "Kek",
       "star": "Bintang",
       "heart": "Hati",
       "flame": "Api"
     },
-    "logoFallback": "Logo anda kurang jelas pada saiz sekecil ini, jadi kami menggunakan ikon. Anda boleh menukarnya.",
     "previewTitle": "Apa yang pelanggan lihat",
     "previewNote": "Cop dikira mulai hari anda menghidupkannya. Pesanan yang dibatalkan atau dibayar balik tidak dikira. Mematikannya menghentikan cop baharu; ganjaran yang sudah diperoleh masih boleh digunakan.",
     "needReward": "Pilih ganjaran sebelum menghidupkan kad kesetiaan.",
@@ -366,7 +358,7 @@
     "whereTitle": "KE MANA SETIAP BAHAGIAN DIREKODKAN — DIPILIH UNTUK ANDA; AKAUNTAN ANDA BOLEH MENUKARNYA",
     "row": {
       "sales": "Jualan makanan dan minuman",
-      "tax": "Berdaftar untuk {tax}?",
+      "tax": "Kadar {tax}",
       "delivery": "Caj penghantaran",
       "tips": "Tip",
       "online": "Dibayar dengan kad dalam talian",
@@ -374,6 +366,7 @@
       "card": "Dibayar di trak — kad",
       "unmarked": "Dibayar di trak — tidak ditanda"
     },
+    "taxRatesHelp": "Padankan setiap kadar yang anda kenakan dengan kadar yang sama dalam {program}.",
     "taxNone": "Tiada {tax}",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

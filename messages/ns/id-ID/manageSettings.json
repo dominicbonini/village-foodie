@@ -316,20 +316,12 @@
     "noExpiry": "Tanpa batas waktu",
     "stampsShow": "Gambar stempel",
     "yourLogo": "Logo Anda",
-    "moreIcons": "Lainnya",
+    "yourEmoji": "Emoji Anda",
     "icon": {
-      "pizza": "Piza",
-      "burger": "Burger",
-      "coffee": "Kopi",
-      "taco": "Taco",
-      "icecream": "Es krim",
-      "noodles": "Mi",
-      "cake": "Kue",
       "star": "Bintang",
       "heart": "Hati",
       "flame": "Api"
     },
-    "logoFallback": "Logo Anda kurang jelas di ukuran sekecil ini, jadi kami memakai ikon. Anda bisa menggantinya.",
     "previewTitle": "Yang dilihat pelanggan",
     "previewNote": "Stempel dihitung sejak hari Anda mengaktifkannya. Pesanan yang dibatalkan atau dananya dikembalikan tidak dihitung. Menonaktifkannya menghentikan stempel baru; hadiah yang sudah didapat tetap bisa digunakan.",
     "needReward": "Pilih hadiah sebelum mengaktifkan kartu loyalitas.",
@@ -366,7 +358,7 @@
     "whereTitle": "KE MANA SETIAP BAGIAN DICATAT — SUDAH DIPILIHKAN; AKUNTAN ANDA BISA MENGUBAHNYA",
     "row": {
       "sales": "Penjualan makanan dan minuman",
-      "tax": "Terdaftar untuk {tax}?",
+      "tax": "Tarif {tax}",
       "delivery": "Biaya pengantaran",
       "tips": "Tip",
       "online": "Dibayar online dengan kartu",
@@ -374,6 +366,7 @@
       "card": "Dibayar di truk — kartu",
       "unmarked": "Dibayar di truk — tidak ditandai"
     },
+    "taxRatesHelp": "Cocokkan setiap tarif yang Anda kenakan dengan tarif yang sama di {program}.",
     "taxNone": "Tanpa {tax}",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

@@ -4,18 +4,20 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { HATCHGRAB_PUBLIC_ORIGIN, brandAssetUrl, ICON_512_PNG } from '@/lib/brand'
 import { appleConfig, googleConfig, type AppleWalletConfig, type GoogleWalletConfig } from './config'
-import { passState, hashOf, logoBytes, markBytes, type PassRow, type PassState } from './data'
+import { passState, hashOf, logoBytes, logoStampBytes, type PassRow, type PassState } from './data'
 import { buildPkpass, apnsSender, PKPASS_TYPE } from './apple'
 import { loyaltyClass, loyaltyObject, upsert, saveLink } from './google'
 import { syncPasses, type SyncResult } from './sync'
 import type { StripMark } from './strip'
+import { pictureSvg } from '../picture-server'
 
 export const walletOrigin = () => HATCHGRAB_PUBLIC_ORIGIN.replace(/\/$/, '')
 export const fallbackLogoUrl = () => brandAssetUrl(ICON_512_PNG)   // Google's programLogo when the truck has no logo: the HatchGrab bolt
 
+/** stamps-colour-1: what the strip's stamps show — the logo stamp (in colour), else the emoji's bundled picture. */
 async function stripMark(s: PassState): Promise<StripMark> {
-  const png = await markBytes(s)
-  return png ? { kind: 'logo', png } : { kind: 'icon', icon: s.stamp.kind === 'icon' ? s.stamp.icon : 'star' }
+  const png = await logoStampBytes(s)
+  return png ? { kind: 'logo', png } : { kind: 'emoji', svg: await pictureSvg(s.stamp.kind === 'emoji' ? s.stamp.emoji : null) }
 }
 
 /** The .pkpass for a pass, with Last-Modified (Wallet's If-Modified-Since). */

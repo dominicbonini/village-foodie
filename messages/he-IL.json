@@ -1770,7 +1770,8 @@
     "close": "סגירה",
     "loyalty": "מועדון לקוחות",
     "devPreview": "תצוגה מקדימה לפיתוח",
-    "devAccounting": "חיבור להנהלת חשבונות"
+    "devAccounting": "חיבור להנהלת חשבונות",
+    "devXeroConnected": "להעמיד פנים ש־Xero מחובר"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {פריט לא זמין} not_collected {ההזמנה לא נאספה} wrong_or_missing_item {פריט שגוי או חסר} quality_issue {בעיית איכות} duplicate_payment {תשלום כפול} customer_cancelled {הלקוח ביטל} other {אחר}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "ללא תפוגה",
       "stampsShow": "מה מופיע בחותמות",
       "yourLogo": "הלוגו שלכם",
-      "moreIcons": "עוד",
+      "yourEmoji": "האימוג׳י שלכם",
       "icon": {
-        "pizza": "פיצה",
-        "burger": "המבורגר",
-        "coffee": "קפה",
-        "taco": "טאקו",
-        "icecream": "גלידה",
-        "noodles": "נודלס",
-        "cake": "עוגה",
         "star": "כוכב",
         "heart": "לב",
         "flame": "להבה"
       },
-      "logoFallback": "הלוגו שלכם לא נראה טוב בגודל כל כך קטן, אז השתמשנו בסמל. אפשר לשנות אותו.",
       "previewTitle": "מה הלקוחות רואים",
       "previewNote": "החותמות נספרות מהיום שבו תפעילו את כרטיס המועדון. הזמנות שבוטלו או הוחזרו לא נספרות. כיבוי כרטיס המועדון עוצר חותמות חדשות; הטבות שכבר נצברו עדיין אפשר לממש.",
       "needReward": "בחרו הטבה לפני שמפעילים את כרטיס המועדון.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "לאן הולך כל חלק — בחרנו בשבילכם; רואה החשבון יכול לשנות",
       "row": {
         "sales": "מכירות אוכל ושתייה",
-        "tax": "רשומים ל־{tax}?",
+        "tax": "שיעורי {tax}",
         "delivery": "דמי משלוח",
         "tips": "טיפים",
         "online": "שולם אונליין בכרטיס",
@@ -4547,6 +4540,7 @@
         "card": "שולם במקום — כרטיס",
         "unmarked": "שולם במקום — לא סומן"
       },
+      "taxRatesHelp": "התאימו כל שיעור שאתם גובים לאותו שיעור ב־{program}.",
       "taxNone": "ללא {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

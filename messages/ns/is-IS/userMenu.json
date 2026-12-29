@@ -17,5 +17,6 @@
   "close": "Loka",
   "loyalty": "Vildarkerfi",
   "devPreview": "Forskoðun fyrir þróun",
-  "devAccounting": "Bókhaldstenging"
+  "devAccounting": "Bókhaldstenging",
+  "devXeroConnected": "Láta sem Xero sé tengt"
 }

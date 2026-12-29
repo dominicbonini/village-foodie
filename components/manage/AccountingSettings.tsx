@@ -147,9 +147,14 @@ export function AccountingSettings({ api, showToast, onAvailable, connectHref, o
   const taxLabel = (k: { key: string; rateMilli: number | null }) => k.key === 'none' ? t('accounting.taxNone', { tax: taxWord })
     : k.rateMilli === 0 ? t('accounting.taxZero', { tax: taxWord })
     : t('accounting.taxRate', { rate: `${((k.rateMilli ?? 0) / 1000).toLocaleString()}%`, tax: taxWord })
-  const rowLine = (label: string, marked: boolean, control: React.ReactNode, id: string) => (
+  const rowLine = (label: string, marked: boolean, control: React.ReactNode, id: string, help?: string) => (
     <div key={id} className={`flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 py-2.5 border-t border-slate-100 first:border-t-0 ${marked ? 'bg-red-50 -mx-2 px-2 rounded-lg' : ''}`} data-accounting-row={id} data-marked={marked ? '1' : undefined}>
-      <p className={`text-sm font-medium ${marked ? 'text-red-700' : 'text-slate-800'} sm:pt-2`}>{label}</p>
+      <div className="sm:pt-2 min-w-0">
+        {/* first-letter: a lower-case tax word ("btw", "moms") still starts the heading with a capital — "Btw-tarieven", "Momssatser" */}
+        <p className={`text-sm font-medium first-letter:uppercase ${marked ? 'text-red-700' : 'text-slate-800'}`}>{label}</p>
+        {/* stamps-colour-1: the "{tax} rates" row says what it does — "Match each rate you charge to the same rate in {program}." */}
+        {help && <p className="text-xs text-slate-500 mt-0.5 sm:max-w-[16rem]" data-accounting-row-help="">{help}</p>}
+      </div>
       <div className="space-y-1.5">{control}</div>
     </div>
   )
@@ -196,7 +201,7 @@ export function AccountingSettings({ api, showToast, onAvailable, connectHref, o
                     {many && <span className="block text-xs text-slate-500 mb-0.5">{taxLabel(k)}</span>}
                     {select(k.picked, k.choices, `${t('accounting.row.tax', { tax: taxWord })} ${taxLabel(k)}`, id => { void run(`tax:${k.key}`, 'update_accounting_settings', { tax: { [k.key]: id } }, () => t('accounting.saved')) }, k.key)}
                   </label>
-                )), 'tax')
+                )), 'tax', t('accounting.taxRatesHelp', { program }))
               }
               const row = c.rows.find(x => x.row === r)
               if (!row) return null

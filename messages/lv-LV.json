@@ -1770,7 +1770,8 @@
     "close": "Aizvērt",
     "loyalty": "Lojalitāte",
     "devPreview": "Izstrādes priekšskatījums",
-    "devAccounting": "Grāmatvedības savienojums"
+    "devAccounting": "Grāmatvedības savienojums",
+    "devXeroConnected": "Izlikties, ka Xero ir pievienots"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Pozīcija nav pieejama} not_collected {Pasūtījums nav saņemts} wrong_or_missing_item {Nepareiza vai trūkstoša pozīcija} quality_issue {Kvalitātes problēma} duplicate_payment {Dubults maksājums} customer_cancelled {Klients atcēla} other {Cits}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Bez termiņa",
       "stampsShow": "Zīmogos redzams",
       "yourLogo": "Jūsu logotips",
-      "moreIcons": "Vairāk",
+      "yourEmoji": "Jūsu emocijzīme",
       "icon": {
-        "pizza": "Pica",
-        "burger": "Burgers",
-        "coffee": "Kafija",
-        "taco": "Tako",
-        "icecream": "Saldējums",
-        "noodles": "Nūdeles",
-        "cake": "Kūka",
         "star": "Zvaigzne",
         "heart": "Sirds",
         "flame": "Liesma"
       },
-      "logoFallback": "Jūsu logotips tik mazā izmērā neizskatās labi, tāpēc izmantojām ikonu. Varat to nomainīt.",
       "previewTitle": "Ko redz klienti",
       "previewNote": "Zīmogi tiek skaitīti no dienas, kad to ieslēdzat. Atcelti vai atmaksāti pasūtījumi netiek skaitīti. Izslēdzot jauni zīmogi vairs netiek piešķirti; jau iegūtās balvas joprojām var izmantot.",
       "needReward": "Pirms lojalitātes kartes ieslēgšanas izvēlieties balvu.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "KUR NONĀK KATRA DAĻA — izvēlēts jūsu vietā; grāmatvedis to var mainīt",
       "row": {
         "sales": "Ēdienu un dzērienu pārdošana",
-        "tax": "Reģistrēts {tax} maksātājs?",
+        "tax": "{tax} likmes",
         "delivery": "Piegādes maksa",
         "tips": "Dzeramnauda",
         "online": "Samaksāts tiešsaistē ar karti",
@@ -4547,6 +4540,7 @@
         "card": "Samaksāts uz vietas — ar karti",
         "unmarked": "Samaksāts uz vietas — nav atzīmēts"
       },
+      "taxRatesHelp": "Piesaistiet katru piemēroto likmi tādai pašai likmei programmā {program}.",
       "taxNone": "Bez {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

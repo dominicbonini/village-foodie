@@ -17,9 +17,8 @@ import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/walletPass'
 import '@/lib/i18n/catalog/order'
 import { orderDateText } from '@/lib/reviews/email'
-import { iconSvg } from '../icons'
 import { signDetached } from './pkcs7'
-import { stripPng, type StripMark } from './strip'
+import { stripPng, stampPicture, type StripMark } from './strip'
 import type { AppleWalletConfig } from './config'
 import type { PassRow, PassState } from './data'
 
@@ -68,15 +67,14 @@ export function passJson(s: PassState, p: PassRow, cfg: AppleWalletConfig, origi
   }
 }
 
-/** A square PNG of the truck's logo (contained on white), or the stamp mark white on the card's colour. */
+/** A square PNG of the truck's logo (contained on white), or the stamp's picture on the card's colour. */
 async function squareImage(size: number, logo: Buffer | null, s: PassState, mark: StripMark): Promise<Buffer> {
   if (logo) {
     try { return await sharp(logo).flatten({ background: '#ffffff' }).resize(size, size, { fit: 'contain', background: '#ffffff' }).png().toBuffer() } catch { /* fall through */ }
   }
-  const inner = Math.round(size * 0.7)
-  const svg = mark.kind === 'icon' ? Buffer.from(iconSvg(mark.icon, inner, '#ffffff'))
-    : await sharp({ create: { width: inner, height: inner, channels: 3, background: '#ffffff' } }).joinChannel(await sharp(mark.png).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).ensureAlpha().extractChannel(3).raw().toBuffer(), { raw: { width: inner, height: inner, channels: 1 } }).png().toBuffer()
-  return sharp({ create: { width: size, height: size, channels: 3, background: s.colour } }).composite([{ input: await sharp(svg).resize(inner, inner).png().toBuffer(), gravity: 'center' }]).png().toBuffer()
+  // stamps-colour-1: the stamp's picture in colour (the logo stamp or the emoji), on the card's colour
+  return sharp({ create: { width: size, height: size, channels: 3, background: s.colour } })
+    .composite([{ input: await stampPicture(mark, Math.round(size * 0.86), 0, false), gravity: 'center' }]).png().toBuffer()
 }
 async function logoImage(height: number, logo: Buffer): Promise<Buffer | null> {
   try { return await sharp(logo).resize({ height, width: height * 3.2, fit: 'inside', withoutEnlargement: false }).png().toBuffer() } catch { return null }

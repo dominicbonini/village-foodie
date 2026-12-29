@@ -17,5 +17,6 @@
   "close": "Sulje",
   "loyalty": "Kanta-asiakkaat",
   "devPreview": "Kehittäjän esikatselu",
-  "devAccounting": "Kirjanpitoyhteys"
+  "devAccounting": "Kirjanpitoyhteys",
+  "devXeroConnected": "Näytä Xero yhdistettynä"
 }

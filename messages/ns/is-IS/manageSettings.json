@@ -316,20 +316,12 @@
     "noExpiry": "Renna ekki út",
     "stampsShow": "Á stimplunum er",
     "yourLogo": "Merkið þitt",
-    "moreIcons": "Fleiri",
+    "yourEmoji": "Tjáknið þitt",
     "icon": {
-      "pizza": "Pítsa",
-      "burger": "Borgari",
-      "coffee": "Kaffi",
-      "taco": "Taco",
-      "icecream": "Ís",
-      "noodles": "Núðlur",
-      "cake": "Kaka",
       "star": "Stjarna",
       "heart": "Hjarta",
       "flame": "Logi"
     },
-    "logoFallback": "Merkið þitt nýtur sín ekki í svona lítilli stærð, svo við notuðum tákn í staðinn. Þú getur breytt því.",
     "previewTitle": "Það sem viðskiptavinir sjá",
     "previewNote": "Stimplar teljast frá deginum sem þú kveikir á kortinu. Afpantaðar eða endurgreiddar pantanir teljast ekki með. Ef þú slekkur á því koma engir nýir stimplar; verðlaun sem þegar hafa unnist er enn hægt að nota.",
     "needReward": "Veldu verðlaun áður en þú kveikir á vildarkortinu.",
@@ -366,7 +358,7 @@
     "whereTitle": "HVERT HVER HLUTI FER — valið fyrir þig; bókarinn getur breytt því",
     "row": {
       "sales": "Sala á mat og drykk",
-      "tax": "Á {tax}-skrá?",
+      "tax": "{tax}-þrep",
       "delivery": "Heimsendingargjöld",
       "tips": "Þjórfé",
       "online": "Greitt á netinu með korti",
@@ -374,6 +366,7 @@
       "card": "Greitt á staðnum — kort",
       "unmarked": "Greitt á staðnum — ómerkt"
     },
+    "taxRatesHelp": "Paraðu hvert þrep sem þú innheimtir við sama þrep í {program}.",
     "taxNone": "Enginn {tax}",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

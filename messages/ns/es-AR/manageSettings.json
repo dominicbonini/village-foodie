@@ -80,13 +80,9 @@
   "loyalty": {
     "stampsHelp": "Si lo cambiás, los clientes que ya empezaron mantienen su objetivo actual.",
     "pickDish": "Elegí un plato",
-    "logoFallback": "Tu logo no se ve bien en un tamaño tan chico, así que usamos un ícono. Podés cambiarlo.",
     "previewNote": "Los sellos cuentan desde el día en que la activás. Los pedidos cancelados o reembolsados no cuentan. Si la desactivás, no se dan sellos nuevos; los premios ya conseguidos se pueden seguir usando.",
     "needReward": "Elegí un premio antes de activar la tarjeta de fidelidad.",
     "saveFailed": "No se pudo guardar la tarjeta de fidelidad. Intentá de nuevo.",
-    "icon": {
-      "cake": "Torta"
-    },
     "needItems": "Marcá al menos una categoría o un producto.",
     "noMenu": "Primero agregá platos a tu carta."
   },
@@ -96,8 +92,9 @@
     "notSentYet": "Todavía no se envió nada. Cada día de venta terminado se envía a la mañana siguiente.",
     "whereTitle": "DÓNDE VA CADA PARTE — elegido por vos; tu contador puede cambiarlo",
     "row": {
-      "tax": "¿Cobrás {tax}?"
+      "tax": "Alícuotas de {tax}"
     },
+    "taxRatesHelp": "Asociá cada alícuota que cobrás con la misma alícuota en {program}.",
     "createFailed": "No se pudieron crear las cuentas. Intentá de nuevo.",
     "drafts": "Enviar como borradores — revisalos primero en {program}. Desactivalo cuando todo esté bien.",
     "stripeNote": "¿Usás la conexión de Stripe con Xero o QuickBooks? Conciliá tus liquidaciones de Stripe con “Cuenta puente Stripe”, no con Ventas, o tus ventas se van a contar dos veces. La pequeña diferencia son las comisiones de Stripe.",

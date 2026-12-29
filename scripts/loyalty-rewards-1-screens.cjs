@@ -68,8 +68,8 @@ const mTruck = () => ({ id: 'lr1-truck', name: 'Test Kitchen (loyalty-rewards-1)
 const CATS = [{ id: 'c-pizza', name: 'Pizza' }, { id: 'c-pasta', name: 'Pasta' }, { id: 'c-sides', name: 'Sides' }]
 const ITEMS = [['i-marg', 'Margherita', 10, 'c-pizza'], ['i-pep', 'Pepperoni', 12, 'c-pizza'], ['i-nduja', 'Nduja & Honey', 12.5, 'c-pizza'], ['i-carb', 'Carbonara', 9.5, 'c-pasta'], ['i-las', 'Lasagne', 10, 'c-pasta'], ['i-gb', 'Garlic bread', 3.5, 'c-sides']]
   .map(([id, name, price, categoryId]) => ({ id, name, price, categoryId, visible: true }))
-const LOOK = { truckName: 'Test Kitchen (loyalty-rewards-1)', colour: '#0F2440', stamp: { kind: 'icon', icon: 'pizza' }, logoFallback: false }
-const mPage = settings => ({ available: true, planAllows: true, items: ITEMS, categories: CATS, look: LOOK, logoMark: null, cuisineIcon: 'pizza',
+const LOOK = { truckName: 'Test Kitchen (loyalty-rewards-1)', colour: '#0F2440', stamp: { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' } }   // ⚠️ RE-PINNED (stamps-colour-1)
+const mPage = settings => ({ available: true, planAllows: true, items: ITEMS, categories: CATS, look: LOOK, logoStamp: null, emoji: { emoji: '🍕', src: '/loyalty-emoji/1f355.svg' },
   settings: { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: null, rewardCategoryIds: [], rewardItemIds: [], rewardCapMinor: null, rewardAmountMinor: null,
     rewardLabel: null, rewardExpiry: '12m', stampStyle: 'pizza', ...settings } })
 async function wireManage(page, state, log) {

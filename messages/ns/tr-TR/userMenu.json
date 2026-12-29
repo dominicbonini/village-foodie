@@ -17,5 +17,6 @@
   "close": "Kapat",
   "loyalty": "Sadakat",
   "devPreview": "Geliştirici önizlemesi",
-  "devAccounting": "Muhasebe bağlantısı"
+  "devAccounting": "Muhasebe bağlantısı",
+  "devXeroConnected": "Xero bağlıymış gibi göster"
 }

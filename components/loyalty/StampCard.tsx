@@ -1,26 +1,41 @@
 'use client'
 // components/loyalty/StampCard.tsx — loyalty-2 (25 December 2026, docs/loyalty-2-report.md): THE STAMP CARD, drawn the same everywhere
-// (Manage › Settings › Loyalty's preview and the customer's order confirmation). The card is in the truck's colour; each circle is a
-// stamp: EARNED = the black mark on a white circle; TO GO = the white mark at 28% opacity in a dashed circle. The mark is the truck's
-// logo turned into one black shape on the server (/api/loyalty/mark/<truck>, a PNG mask) or one of our icons — drawn with a CSS mask,
-// so one image serves both colours.
+// (Manage › Settings › Loyalty's preview, the customer's order confirmation, the dashboard's Loyalty panel). The card is in the truck's
+// colour; each circle is a stamp.
+// stamps-colour-1 (29 December 2026, docs/stamps-colour-1-report.md, board 2i): IN COLOUR. EARNED = a white circle with the picture
+// filling it — the truck's logo in full colour (100%, inside a thin white ring; /api/loyalty/stamp/<truck>, already cropped to a circle,
+// a wide logo fitted inside it) or the emoji / star / heart / flame (~70%, the bundled Noto Color Emoji SVG, so it looks the same on
+// every phone); TO GO = a dashed circle with the same picture faded (greyscale, 28%). 44 px circles; the rows rule is lib/loyalty/rows.ts,
+// the same as the Wallet strip (lib/loyalty/wallet/strip.ts draws the same look server-side).
 import type { ReactNode } from 'react'
-import { iconDataUrl, type StampIcon } from '@/lib/loyalty/icons'
 import { stampRowSizes } from '@/lib/loyalty/rows'
 
-export type StampLook = { kind: 'logo'; url: string } | { kind: 'icon'; icon: StampIcon }
+export type StampLook = { kind: 'logo'; url: string } | { kind: 'emoji'; emoji: string; src: string }
 
-const maskOf = (look: StampLook) => look.kind === 'logo' ? look.url : iconDataUrl(look.icon)
+export const STAMP_PX = 44
+const RING = 2
+const EMOJI_SHARE = 0.7
+const FADED = 'grayscale(1) opacity(0.28)'
 
-/** One mark, in one colour, sized to its box (the mask keeps the shape, the background paints it). */
-export function StampMark({ look, colour, size, opacity = 1 }: { look: StampLook; colour: string; size: number; opacity?: number }) {
-  const url = `url("${maskOf(look)}")`
+/** The picture alone (no circle), sized to its box: the logo stamp fills it as a circle; an emoji is drawn at `size`. */
+export function StampPicture({ look, size, faded = false }: { look: StampLook; size: number; faded?: boolean }) {
   return (
-    <span aria-hidden="true" style={{
-      display: 'block', width: size, height: size, background: colour, opacity,
-      WebkitMaskImage: url, maskImage: url, WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
-      WebkitMaskPosition: 'center', maskPosition: 'center', WebkitMaskSize: 'contain', maskSize: 'contain',
-    }} />
+    // eslint-disable-next-line @next/next/no-img-element -- a tiny fixed-size picture (an SVG / a cached PNG), not a content image
+    <img src={look.kind === 'logo' ? look.url : look.src} alt="" aria-hidden="true" width={size} height={size} draggable={false}
+      data-stamp-picture={look.kind}
+      style={{ display: 'block', width: size, height: size, borderRadius: look.kind === 'logo' ? '9999px' : undefined, objectFit: 'contain', filter: faded ? FADED : undefined }} />
+  )
+}
+
+/** One stamp: earned (white circle, picture filling it) or to go (dashed circle, picture faded). */
+export function Stamp({ look, on, label, size = STAMP_PX }: { look: StampLook; on: boolean; label: string; size?: number }) {
+  const inner = look.kind === 'logo' ? size - 2 * RING : Math.round(size * EMOJI_SHARE)
+  return (
+    <li aria-label={label} data-stamp={on ? 'earned' : 'empty'}
+      className="flex items-center justify-center rounded-full shrink-0 box-border"
+      style={{ width: size, height: size, background: on ? '#fff' : 'transparent', border: on ? `${RING}px solid #fff` : `${RING}px dashed rgba(255,255,255,0.55)` }}>
+      <StampPicture look={look} size={inner} faded={!on} />
+    </li>
   )
 }
 
@@ -30,7 +45,7 @@ export function StampCircles({ look, target, filled, earnedLabel, emptyLabel }: 
   const n = sizes.reduce((a, b) => a + b, 0)
   const starts = sizes.map((_, r) => sizes.slice(0, r).reduce((a, b) => a + b, 0))
   return (
-    <div className="space-y-2" data-stamp-circles="" data-filled={Math.min(filled, n)} data-target={n} data-rows={sizes.join('+')}>
+    <div className="space-y-2" data-stamp-circles="" data-filled={Math.min(filled, n)} data-target={n} data-rows={sizes.join('+')} data-stamp-kind={look.kind}>
       {sizes.map((size, r) => {
         const start = starts[r]
         return (
@@ -38,13 +53,7 @@ export function StampCircles({ look, target, filled, earnedLabel, emptyLabel }: 
             {Array.from({ length: size }, (_, j) => {
               const i = start + j
               const on = i < filled
-              return (
-                <li key={i} aria-label={on ? earnedLabel : emptyLabel} data-stamp={on ? 'earned' : 'empty'}
-                  className="flex items-center justify-center rounded-full"
-                  style={{ width: 34, height: 34, background: on ? '#fff' : 'transparent', border: on ? '2px solid #fff' : '2px dashed rgba(255,255,255,0.55)' }}>
-                  <StampMark look={look} colour={on ? '#000' : '#fff'} opacity={on ? 1 : 0.28} size={20} />
-                </li>
-              )
+              return <Stamp key={i} look={look} on={on} label={on ? earnedLabel : emptyLabel} />
             })}
           </ul>
         )

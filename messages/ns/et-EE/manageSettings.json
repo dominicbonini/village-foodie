@@ -316,20 +316,12 @@
     "noExpiry": "Tähtajatult",
     "stampsShow": "Templi pilt",
     "yourLogo": "Sinu logo",
-    "moreIcons": "Veel",
+    "yourEmoji": "Sinu emoji",
     "icon": {
-      "pizza": "Pitsa",
-      "burger": "Burger",
-      "coffee": "Kohv",
-      "taco": "Tako",
-      "icecream": "Jäätis",
-      "noodles": "Nuudlid",
-      "cake": "Kook",
       "star": "Täht",
       "heart": "Süda",
       "flame": "Leek"
     },
-    "logoFallback": "Sinu logo ei näe nii väiksena hea välja, seega kasutasime ikooni. Saad seda muuta.",
     "previewTitle": "Mida kliendid näevad",
     "previewNote": "Templid hakkavad kogunema päevast, mil selle sisse lülitad. Tühistatud või tagasimakstud tellimusi ei arvestata. Väljalülitamisel uusi templeid enam ei anta; juba teenitud preemiaid saab endiselt kasutada.",
     "needReward": "Vali preemia, enne kui püsikliendikaardi sisse lülitad.",
@@ -366,7 +358,7 @@
     "whereTitle": "KUHU IGA OSA LÄHEB — valitud sinu eest; raamatupidaja saab neid muuta",
     "row": {
       "sales": "Toidu ja joogi müük",
-      "tax": "Kas oled {tax}-kohustuslane?",
+      "tax": "{tax}-määrad",
       "delivery": "Kojuveotasud",
       "tips": "Jootraha",
       "online": "Makstud veebis kaardiga",
@@ -374,6 +366,7 @@
       "card": "Makstud kohapeal — kaart",
       "unmarked": "Makstud kohapeal — märkimata"
     },
+    "taxRatesHelp": "Seo iga sinu kasutatav määr sama määraga programmis {program}.",
     "taxNone": "{tax} puudub",
     "taxZero": "{tax} 0%",
     "taxRate": "{tax} {rate}",

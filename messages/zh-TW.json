@@ -1770,7 +1770,8 @@
     "close": "關閉",
     "loyalty": "集點",
     "devPreview": "開發預覽",
-    "devAccounting": "會計連結"
+    "devAccounting": "會計連結",
+    "devXeroConnected": "模擬已連結 Xero"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {品項無法供應} not_collected {訂單未取餐} wrong_or_missing_item {品項錯誤或遺漏} quality_issue {品質問題} duplicate_payment {重複付款} customer_cancelled {顧客取消} other {其他}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "無期限",
       "stampsShow": "點數圖案",
       "yourLogo": "你的標誌",
-      "moreIcons": "更多",
+      "yourEmoji": "你的表情符號",
       "icon": {
-        "pizza": "披薩",
-        "burger": "漢堡",
-        "coffee": "咖啡",
-        "taco": "塔可",
-        "icecream": "冰淇淋",
-        "noodles": "麵",
-        "cake": "蛋糕",
         "star": "星星",
         "heart": "愛心",
         "flame": "火焰"
       },
-      "logoFallback": "你的標誌在這麼小的尺寸下效果不佳，所以我們改用圖示。你可以更改。",
       "previewTitle": "顧客看到的畫面",
       "previewNote": "點數從你開啟當天開始計算。已取消或已退款的訂單不計入。關閉後不再發放新點數；已獲得的獎勵仍可使用。",
       "needReward": "開啟集點卡前，請先選擇獎勵。",
@@ -4539,7 +4532,7 @@
       "whereTitle": "各項目記入的帳戶 — 已為你選好，你的會計師可以變更",
       "row": {
         "sales": "餐飲銷售",
-        "tax": "是否已辦理 {tax} 登記？",
+        "tax": "{tax}稅率",
         "delivery": "外送費",
         "tips": "小費",
         "online": "線上刷卡",
@@ -4547,6 +4540,7 @@
         "card": "現場付款 — 刷卡",
         "unmarked": "現場付款 — 未標示"
       },
+      "taxRatesHelp": "將你收取的每個稅率，對應到 {program} 中相同的稅率。",
       "taxNone": "無 {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

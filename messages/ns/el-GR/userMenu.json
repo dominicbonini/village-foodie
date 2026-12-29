@@ -17,5 +17,6 @@
   "close": "Κλείσιμο",
   "loyalty": "Πιστότητα πελατών",
   "devPreview": "Προεπισκόπηση dev",
-  "devAccounting": "Σύνδεση λογιστικής"
+  "devAccounting": "Σύνδεση λογιστικής",
+  "devXeroConnected": "Προσομοίωση σύνδεσης με Xero"
 }

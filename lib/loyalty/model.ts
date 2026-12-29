@@ -21,7 +21,7 @@
 //   • A reward copies the terms when it is earned (type, dish, amount, the dish's price then, the words) and lasts 3 / 6 / 12 months
 //     or for ever (reward_expiry).
 import { emailHash, normaliseEmail } from '@/lib/reviews/model'
-import { STAMP_ICONS, type StampIcon } from './icons'
+import { stampStyleOf, type StampStyle } from './stamp-emoji'
 import { contactOf } from './contact'
 import { keysOfContact, type CardKeys } from './keys'
 // loyalty-3 (26 December 2026, docs/loyalty-3-report.md): a card is found by the order's email AND/OR its phone number (each a keyed
@@ -47,9 +47,8 @@ export function useByOf(fromIso: string, expiry: Expiry): string | null {
   return d.toISOString()
 }
 
-export type StampStyle = 'logo' | StampIcon
-export const STAMP_STYLES: readonly StampStyle[] = ['logo', ...STAMP_ICONS]
-export const isStampStyle = (v: unknown): v is StampStyle => typeof v === 'string' && (STAMP_STYLES as readonly string[]).includes(v)
+// stamps-colour-1: the five choices (logo / emoji / star / heart / flame) live in ./stamp-emoji; an old food icon is read as 'emoji'.
+export { STAMP_STYLES, isStampStyle, type StampStyle } from './stamp-emoji'
 
 /** The visit a stamp counts for: the scheduled event, else the truck-local calendar day of completion. */
 export function visitKeyOf(eventId: string | null | undefined, completedAtIso: string, timeZone: string): string {
@@ -224,7 +223,8 @@ export function nextSettings(truckId: string, current: LoyaltySettings | null, i
   }
   if (v.rewardExpiresDays !== null) { const d = int(v.rewardExpiresDays); if (d === null || d < 1 || d > EXPIRES_MAX_DAYS) problems.push('reward_expires_days') }
   if (!(EXPIRIES as readonly string[]).includes(v.rewardExpiry)) problems.push('reward_expiry')
-  if (v.stampStyle !== null && !isStampStyle(v.stampStyle)) problems.push('stamp_style')
+  // stamps-colour-1: an old food icon sent by a stale page is saved as 'emoji' (only the five new values are ever saved)
+  if (v.stampStyle !== null) { const st = stampStyleOf(v.stampStyle); if (!st) problems.push('stamp_style'); else v.stampStyle = st }
   if (v.enabled === true && v.rewardType === null) problems.push('enabled_without_reward')
   if (v.enabled === true && v.rewardType !== null && !v.rewardLabel && !problems.includes('reward_label')) problems.push('reward_label')   // loyalty-2: customers see these words
   if (problems.length) return { ok: false, problems }

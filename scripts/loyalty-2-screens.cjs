@@ -54,16 +54,19 @@ function truck(plan) {
     phone: { phoneCountry: 'GB', short_name: 'UK', phone_example: '07700 900123' }, add_order_layout: 'tabs', events: [], plan_status: 'active' }
 }
 const SETTINGS = { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: null, rewardCategoryIds: [], rewardItemIds: ['i-marg'], rewardCapMinor: null, rewardAmountMinor: null, rewardLabel: 'Free Margherita', rewardExpiry: '12m', stampStyle: 'logo' }
-const MARK_URL = `/api/loyalty/mark/${TRUCK_ID}?v=fixture`
+// ⚠️ RE-PINNED (stamps-colour-1, 29 December 2026): the logo stamp route (/api/loyalty/stamp — the logo in colour, in a circle) replaced the mask
+const MARK_URL = `/api/loyalty/stamp/${TRUCK_ID}?v=fixture`
+const PIZZA = { kind: 'emoji', emoji: '🍕', src: '/loyalty-emoji/1f355.svg' }
 function loyaltyPage(kind) {
-  const look = { truckName: 'Test Kitchen (loyalty-2)', colour: COLOUR, stamp: kind === 'fallback' ? { kind: 'icon', icon: 'pizza' } : { kind: 'logo', url: MARK_URL }, logoFallback: kind === 'fallback' }
-  return { available: true, planAllows: kind !== 'payg', settings: { ...SETTINGS }, items: ITEMS, categories: CATEGORIES, look, logoMark: kind === 'fallback' ? null : MARK_URL, cuisineIcon: 'pizza' }
+  // ⚠️ RE-PINNED (stamps-colour-1): "fallback" is now a truck whose logo can't be used — no "Your logo", its emoji instead
+  const look = { truckName: 'Test Kitchen (loyalty-2)', colour: COLOUR, stamp: kind === 'fallback' ? PIZZA : { kind: 'logo', url: MARK_URL } }
+  return { available: true, planAllows: kind !== 'payg', settings: { ...SETTINGS }, items: ITEMS, categories: CATEGORIES, look, logoStamp: kind === 'fallback' ? null : MARK_URL, emoji: { emoji: PIZZA.emoji, src: PIZZA.src } }
 }
 /** A made-up truck mark: what lib/loyalty/mark.ts serves — white where the ink is, transparent elsewhere (the CSS mask). */
 let markPng = null
 async function mark() {
   if (markPng) return markPng
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="58" fill="none" stroke="#fff" stroke-width="10"/><path d="M40 88 L64 34 L88 88 Z" fill="#fff"/><circle cx="64" cy="70" r="8" fill="#000"/></svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="64" fill="#B4412A"/><path d="M40 88 L64 34 L88 88 Z" fill="#fff"/><circle cx="64" cy="70" r="8" fill="#000"/></svg>`   // stamps-colour-1: a colour logo stamp
   markPng = await sharp(Buffer.from(svg)).png().toBuffer()
   return markPng
 }
@@ -109,7 +112,7 @@ async function manage(browser, width, kind) {
     if (!(u.hostname.endsWith('localhost') || u.hostname === '127.0.0.1')) return route.abort()
     if (!u.pathname.startsWith('/api/')) return route.continue()
     const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
-    if (u.pathname.startsWith('/api/loyalty/mark/')) return route.fulfill({ status: 200, contentType: 'image/png', body: await mark() })
+    if (u.pathname.startsWith('/api/loyalty/stamp/')) return route.fulfill({ status: 200, contentType: 'image/png', body: await mark() })
     if (u.pathname === '/api/manage' && req.method() === 'GET') return json({ truck: truck(kind === 'payg' ? 'payg' : 'pro'), countrySettings: GB_SETTINGS,
       appsAvailable: { ios: false, android: false }, plans: require('./_plans-catalog-fixture.cjs').seedCatalog(), whatsappConnection: null, whatsappUsage: null, userRole: 'owner', currentUserId: null,
       ownerEmail: 'test@example.com', ownerAuthUserId: null, categories: [], items: [], subcategories: [], modifierGroups: [], modifierOptions: [],
@@ -162,20 +165,22 @@ async function manage(browser, width, kind) {
         && (await page.locator('[data-loyalty-cat="c-pizza"]').getAttribute('data-state')) === 'part' && (await page.locator('[data-loyalty-cat="c-pizza"] [data-loyalty-cat-count]').innerText()).trim() === '1 of 2' && (await page.locator('[data-loyalty-cat="c-sides"]').getAttribute('data-state')) === 'off')
       t(`${W} ${kind}: "Customers see" with "Free Margherita"`, txt.includes('Customers see') && (await page.inputValue('[data-loyalty-label]')) === 'Free Margherita')
       t(`${W} ${kind}: "Reward lasts": 3 months / 6 months / 12 months (chosen) / No expiry`, ['3 months', '6 months', '12 months', 'No expiry'].every(s => txt.includes(s)) && (await page.locator('[data-expiry="12m"]').getAttribute('aria-checked')) === 'true')
-      t(`${W} ${kind}: "Stamps show": Your logo / Pizza / Coffee / Star / More ▾`, txt.includes('Stamps show') && ['Your logo', 'Pizza', 'Coffee', 'Star', 'More'].every(s => txt.includes(s)) && await page.locator('[data-style="more"]').count() === 1)
+      // ⚠️ RE-PINNED (stamps-colour-1): five choices — Your logo (only with a usable logo) · Your emoji · Star · Heart · Flame; no food icons, no More ▾
+      t(`${W} ${kind}: "Stamps show": ${kind === 'fallback' ? '' : 'Your logo / '}Your emoji / Star / Heart / Flame`, txt.includes('Stamps show') && (await page.evaluate(() => [...document.querySelectorAll('[data-loyalty-style] [data-style]')].map(b => b.innerText.trim()).join(' / '))) === `${kind === 'fallback' ? '' : 'Your logo / '}Your emoji / Star / Heart / Flame` && await page.locator('[data-style="more"]').count() === 0)
       t(`${W} ${kind}: the preview — "WHAT CUSTOMERS SEE", the card in the truck's colour, 8 circles (5 earned, 3 to go), "3 more for a free Margherita", the note`,
         /WHAT CUSTOMERS SEE/.test(txt.toUpperCase()) && await page.evaluate(c => { const el = document.querySelector('[data-loyalty-preview] [data-stamp-card]'); return !!el && getComputedStyle(el).backgroundColor === c }, 'rgb(180, 65, 42)')
         && (await page.locator('[data-loyalty-preview] [data-stamp="earned"]').count()) === 5 && (await page.locator('[data-loyalty-preview] [data-stamp="empty"]').count()) === 3
         && (await page.locator('[data-loyalty-preview-line]').innerText()).trim() === '3 more for a free Margherita'
         && txt.includes('Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.'))
       const looks = await page.evaluate(() => [...document.querySelectorAll('[data-loyalty-preview] [data-stamp]')].map(li => {
-        const cs = getComputedStyle(li); const m = li.querySelector('span,div,i'); const ms = m ? getComputedStyle(m) : null
-        return { kind: li.getAttribute('data-stamp'), bg: cs.backgroundColor, border: cs.borderStyle, markBg: ms && ms.backgroundColor, op: ms && ms.opacity }
+        const cs = getComputedStyle(li); const m = li.querySelector('img'); const ms = m ? getComputedStyle(m) : null
+        return { kind: li.getAttribute('data-stamp'), bg: cs.backgroundColor, border: cs.borderStyle, src: m && m.getAttribute('src'), filter: ms && ms.filter }
       }))
       const e = looks.find(l => l.kind === 'earned'), x = looks.find(l => l.kind === 'empty')
-      t(`${W} ${kind}: earned = a black mark on a white circle; to go = a faint (28%) white mark in a dashed circle`, e && e.bg === 'rgb(255, 255, 255)' && e.markBg === 'rgb(0, 0, 0)' && x && x.border === 'dashed' && x.markBg === 'rgb(255, 255, 255)' && Math.abs(Number(x.op) - 0.28) < 0.01, JSON.stringify([e, x]))
+      // ⚠️ RE-PINNED (stamps-colour-1): in colour — earned = the picture on a white circle; to go = the same picture greyscale at 28% in a dashed circle
+      t(`${W} ${kind}: earned = the picture on a white circle; to go = the same picture, greyscale and faint (28%), in a dashed circle`, e && e.bg === 'rgb(255, 255, 255)' && !!e.src && !/grayscale/.test(e.filter || '') && x && x.border === 'dashed' && x.src === e.src && /grayscale\(1\)/.test(x.filter || '') && /opacity\(0\.28\)/.test(x.filter || ''), JSON.stringify([e, x]))
       if (kind === 'logo') {
-        t(`${W} logo: the "Your logo" chip carries the mini logo, and the stamps use it`, await page.locator('[data-style="logo"] [data-stamp-mark], [data-style="logo"] span[style*="mask"]').count() >= 1 || await page.evaluate(u => !!document.querySelector('[data-style="logo"]')?.innerHTML.includes(u.split('?')[0]), MARK_URL))
+        t(`${W} logo: the "Your logo" chip carries the mini logo, and the stamps use it`, await page.locator(`[data-style="logo"] img[src="${MARK_URL}"]`).count() === 1 && await page.locator(`[data-loyalty-preview] [data-stamp] img[src="${MARK_URL}"]`).count() === 8)
         t(`${W} logo: no fallback line`, await page.locator('[data-loyalty-logo-fallback]').count() === 0)
         await shot('1-pro-logo')
         // + → 9
@@ -185,12 +190,10 @@ async function manage(browser, width, kind) {
         // No expiry
         await page.locator('[data-expiry="none"]').click(); await page.waitForTimeout(300)
         t(`${W} No expiry chosen and saved`, log.some(l => l.rewardExpiry === 'none') && (await page.locator('[data-expiry="none"]').getAttribute('aria-checked')) === 'true')
-        // More ▾
-        await page.locator('[data-style="more"]').click(); await page.waitForTimeout(200)
+        // ⚠️ RE-PINNED (stamps-colour-1): no More ▾ — Flame is one of the five
+        await page.locator('[data-loyalty-style] [data-style="flame"]').click(); await page.waitForTimeout(300)
         txt = await check('more')
-        t(`${W} More ▾: the other seven icons`, ['Burger', 'Taco', 'Ice cream', 'Noodles', 'Cake', 'Heart', 'Flame'].every(s => txt.includes(s)))
-        await page.locator('[data-loyalty-more] [data-style="flame"]').click(); await page.waitForTimeout(300)
-        t(`${W} Flame chosen and saved`, log.some(l => l.stampStyle === 'flame'))
+        t(`${W} Flame chosen and saved; the stamps show the flame picture`, log.some(l => l.stampStyle === 'flame') && await page.locator('[data-loyalty-preview] [data-stamp] img[src="/loyalty-emoji/1f525.svg"]').count() === 8)
         await shot('2-more-icons')
         // Money off
         await page.locator('[data-type="amount_off"]').click(); await page.waitForTimeout(200)
@@ -199,7 +202,8 @@ async function manage(browser, width, kind) {
         t(`${W} Money off: £2.50, the words follow ("£2.50 off"), the preview "3 more for £2.50 off"`, log.some(l => l.rewardType === 'amount_off' && l.rewardAmountMinor === 250 && l.rewardLabel === '£2.50 off') && (await page.locator('[data-loyalty-preview-line]').innerText()).trim() === '3 more for £2.50 off', JSON.stringify(log.slice(-2)))
         await shot('4-money-off')
       } else {
-        t(`${W} fallback: "Your logo doesn’t work well this small, so we’ve used an icon. You can change it."`, txt.includes('Your logo doesn’t work well this small, so we’ve used an icon. You can change it.'))
+        // ⚠️ RE-PINNED (stamps-colour-1): no fallback line — a logo that can't be used isn't offered; "Your emoji" is chosen and shown
+        t(`${W} fallback: no "Your logo", "Your emoji" chosen, the stamps show 🍕`, !txt.includes('Your logo') && (await page.locator('[data-style="emoji"]').getAttribute('aria-checked')) === 'true' && await page.locator('[data-loyalty-preview] [data-stamp] img[src="/loyalty-emoji/1f355.svg"]').count() === 8)
         await shot('5-logo-fallback')
       }
     }
@@ -227,7 +231,7 @@ function confirmation(ready) {
   return { id: 41, status: 'confirmed', truck_name: 'Pizza Kitchen', truck_logo: null, slot: '18:30', requested_slot: '18:30', asap_estimate: null,
     items: [{ name: 'Garlic bread', quantity: 1, unit_price: 3.5, modifiers: [] }, ...(ready ? [] : [{ name: 'Margherita', quantity: 1, unit_price: 0, modifiers: [], loyalty: true }])],
     deals: [], total: 3.5, charges: null, payment_status: 'unpaid', customer_email: 'sam@example.com', money: { currency: 'GBP', locale: 'en-GB' }, time: TIME, order_type: 'collection',
-    loyalty: { truckName: 'Pizza Kitchen', colour: COLOUR, stamp: { kind: 'icon', icon: 'pizza' }, perVisit: true,
+    loyalty: { truckName: 'Pizza Kitchen', colour: COLOUR, stamp: PIZZA, perVisit: true,   // ⚠️ RE-PINNED (stamps-colour-1): the emoji picture
       card: ready ? { stamps: 0, target: 8, left: 8, alreadyThisVisit: true, stampedThisOrder: true, ready: { label: 'Free Margherita', expiresAt: '2027-12-25T18:30:00.000Z' } }
         : { stamps: 5, target: 8, left: 3, alreadyThisVisit: false, stampedThisOrder: false, ready: null },
       reward: { type: 'free_item', label: 'Free Margherita', dish: 'Margherita', amountMinor: null } } }

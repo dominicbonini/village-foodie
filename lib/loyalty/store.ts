@@ -7,7 +7,8 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 // loyalty-2 (25 December 2026): every truck with settings (not only those switched on — reversals and restores still run), the plan
 // check, the visit key and the reward's terms (loyalty_apply_stamp_2), restores, the checkout claim, the reward-ready queue.
-import { expiryOf, isStampStyle, type LoyaltySettings, type Reward, type RewardTerms, type RewardType, type StampOrder } from './model'
+import { stampStyleOf } from './stamp-emoji'
+import { expiryOf, type LoyaltySettings, type Reward, type RewardTerms, type RewardType, type StampOrder } from './model'
 import type { ApplyResult, DueNotice, LoyaltyJobStore, LoyaltyTruck, ReverseResult } from './run'
 import type { ClaimResult, LoyaltyServiceStore, RedeemResult } from './service'
 import { NETTING_COLUMNS, netted } from '@/lib/payments/reversals'   // till-pack-2
@@ -34,7 +35,7 @@ export const settingsOf = (r: Row): LoyaltySettings => ({
   rewardItemIds: idList(r.reward_item_ids).length || idList(r.reward_category_ids).length || !s(r.reward_menu_item_id) ? idList(r.reward_item_ids) : [String(r.reward_menu_item_id)],
   rewardCapMinor: n(r.reward_cap_minor), rewardLastValueMinor: n(r.reward_last_value_minor),
   rewardAmountMinor: n(r.reward_amount_minor), rewardLabel: s(r.reward_label), rewardExpiresDays: n(r.reward_expires_days),
-  rewardExpiry: expiryOf(r.reward_expiry), stampStyle: isStampStyle(r.stamp_style) ? r.stamp_style : null,
+  rewardExpiry: expiryOf(r.reward_expiry), stampStyle: stampStyleOf(r.stamp_style),   // stamps-colour-1: an old food icon reads as 'emoji'
 })
 /** loyalty-rewards-2: the price a free item copies when nothing it covers is on the menu: the last known highest price, else the cap,
  *  else null (never a price seen). Brief §A; migration 20261196's loyalty_apply_stamp_5 / loyalty_manual_stamp_3 apply the same rule. */

@@ -17,5 +17,6 @@
   "close": "Zamknij",
   "loyalty": "Program lojalnościowy",
   "devPreview": "Podgląd dev",
-  "devAccounting": "Połączenie z księgowością"
+  "devAccounting": "Połączenie z księgowością",
+  "devXeroConnected": "Udawaj, że Xero jest połączone"
 }

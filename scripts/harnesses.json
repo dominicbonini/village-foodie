@@ -292,7 +292,8 @@
     "reports-sales-1.cjs",
     "app-token-gap.cjs",
     "loyalty-rewards-1.cjs",
-    "loyalty-rewards-2.cjs"
+    "loyalty-rewards-2.cjs",
+    "stamps-colour-1.cjs"
   ],
   "excluded": {
     "$comment": "Every other scripts/*.cjs file, with the reason it is NOT in the list above. The runner checks this covers the directory.",
@@ -519,9 +520,10 @@
       ]
     },
     "one_off_tools": {
-      "$why": "🔴 PROVISIONING AND DOCUMENT TOOLS, NOT PROOFS. `_fetch-weekly-post-fonts.cjs` downloads the pinned font files into assets/ (a network fetch, run once and committed); `_weekly-post-examples.cjs` writes the example posters that appear in the report. Both WRITE FILES INTO THE REPOSITORY, which is exactly what a sweep must not do: running them would rewrite committed bytes and could quietly change what the weekly-post harness measures against. Run by hand, deliberately. ⚠️ `legal-languages-1-audit.cjs` (1 November 2026) renders the whole product once per language base through scripts/languages-1-e2e.cjs — 28 tree copies, tens of MB of dumps each, ~10 minutes at --jobs 4 — and writes docs/legal-languages-1/audit-summary.json; run it by hand (docs/legal-languages-1-report.md §4).",
+      "$why": "🔴 PROVISIONING AND DOCUMENT TOOLS, NOT PROOFS. `_fetch-weekly-post-fonts.cjs` downloads the pinned font files into assets/ (a network fetch, run once and committed); ⚠️ stamps-colour-1 (29 December 2026): `fetch-stamp-emoji.cjs` is the same kind — it downloads the Noto Color Emoji SVGs into public/loyalty-emoji/ and regenerates lib/loyalty/stamp-emoji-set.ts (run once and committed; by hand only); `_weekly-post-examples.cjs` writes the example posters that appear in the report. Both WRITE FILES INTO THE REPOSITORY, which is exactly what a sweep must not do: running them would rewrite committed bytes and could quietly change what the weekly-post harness measures against. Run by hand, deliberately. ⚠️ `legal-languages-1-audit.cjs` (1 November 2026) renders the whole product once per language base through scripts/languages-1-e2e.cjs — 28 tree copies, tens of MB of dumps each, ~10 minutes at --jobs 4 — and writes docs/legal-languages-1/audit-summary.json; run it by hand (docs/legal-languages-1-report.md §4).",
       "files": [
         "_fetch-weekly-post-fonts.cjs",
+        "fetch-stamp-emoji.cjs",
         "_weekly-post-examples.cjs",
         "legal-languages-1-audit.cjs",
         "partners-2-import.cjs",
@@ -598,7 +600,7 @@
         "compare-ux-1-shots.cjs",
         "compare-ux-1-footer-shots.cjs",
         "jp-nav-1-shots.cjs",
-        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs", "delivery-1b-screens.cjs", "delivery-2-screens.cjs", "_deals-1-live.cjs", "deals-1-screens.cjs", "delivery-6-screens.cjs", "delivery-7-screens.cjs", "release-17-screens.cjs", "forecast-ui-1-screens.cjs", "reviews-1-screens.cjs", "loyalty-2-screens.cjs", "accounting-1-screens.cjs", "reports-layout-1-screens.cjs", "reports-layout-1-live.cjs", "loyalty-3-screens.cjs", "loyalty-3-layout.cjs", "reports-sales-1-screens.cjs", "loyalty-rewards-1-screens.cjs", "loyalty-rewards-2-screens.cjs"
+        "meta-sdk-1-live.cjs", "brand-logo-2-screens.cjs", "brand-logo-2-docs.cjs", "emails-i18n-1-screens.cjs", "partner-code-admin-1-screens.cjs", "delivery-1b-screens.cjs", "delivery-2-screens.cjs", "_deals-1-live.cjs", "deals-1-screens.cjs", "delivery-6-screens.cjs", "delivery-7-screens.cjs", "release-17-screens.cjs", "forecast-ui-1-screens.cjs", "reviews-1-screens.cjs", "loyalty-2-screens.cjs", "accounting-1-screens.cjs", "reports-layout-1-screens.cjs", "reports-layout-1-live.cjs", "loyalty-3-screens.cjs", "loyalty-3-layout.cjs", "reports-sales-1-screens.cjs", "loyalty-rewards-1-screens.cjs", "loyalty-rewards-2-screens.cjs", "stamps-colour-1-screens.cjs"
       ]
     },
     "names_payment_provider": {

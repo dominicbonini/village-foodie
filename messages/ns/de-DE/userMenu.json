@@ -17,5 +17,6 @@
   "close": "Schließen",
   "loyalty": "Kundenbindung",
   "devPreview": "Dev-Vorschau",
-  "devAccounting": "Buchhaltungsverbindung"
+  "devAccounting": "Buchhaltungsverbindung",
+  "devXeroConnected": "Xero als verbunden anzeigen"
 }

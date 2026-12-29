@@ -1770,7 +1770,8 @@
     "close": "Mbyll",
     "loyalty": "Besnikëria",
     "devPreview": "Pamje paraprake dev",
-    "devAccounting": "Lidhja me kontabilitetin"
+    "devAccounting": "Lidhja me kontabilitetin",
+    "devXeroConnected": "Shtiru sikur Xero është i lidhur"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Artikulli nuk disponohet} not_collected {Porosia nuk u mor} wrong_or_missing_item {Artikull i gabuar ose që mungon} quality_issue {Problem me cilësinë} duplicate_payment {Pagesë e dyfishtë} customer_cancelled {Klienti e anuloi} other {Tjetër}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Pa afat",
       "stampsShow": "Pamja e vulave",
       "yourLogo": "Logoja juaj",
-      "moreIcons": "Më shumë",
+      "yourEmoji": "Emoji-ja juaj",
       "icon": {
-        "pizza": "Pica",
-        "burger": "Burger",
-        "coffee": "Kafe",
-        "taco": "Tako",
-        "icecream": "Akullore",
-        "noodles": "Petë",
-        "cake": "Tortë",
         "star": "Yll",
         "heart": "Zemër",
         "flame": "Flakë"
       },
-      "logoFallback": "Logoja juaj nuk duket mirë në një madhësi kaq të vogël, prandaj përdorëm një ikonë. Mund ta ndryshoni.",
       "previewTitle": "Çfarë shohin klientët",
       "previewNote": "Vulat numërohen nga dita kur e aktivizoni kartën. Porositë e anuluara ose të rimbursuara nuk numërohen. Kur e çaktivizoni, nuk jepen më vula të reja; shpërblimet e fituara tashmë mund të përdoren ende.",
       "needReward": "Zgjidhni një shpërblim përpara se të aktivizoni kartën e besnikërisë.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "KU SHKON SECILA PJESË — E ZGJEDHUR PËR JU; KONTABILISTI JUAJ MUND T’I NDRYSHOJË",
       "row": {
         "sales": "Shitje ushqimesh dhe pijesh",
-        "tax": "I regjistruar për {tax}?",
+        "tax": "Normat e {tax}",
         "delivery": "Tarifat e dorëzimit",
         "tips": "Bakshishet",
         "online": "Paguar online me kartë",
@@ -4547,6 +4540,7 @@
         "card": "Paguar te food truck-u — kartë",
         "unmarked": "Paguar te food truck-u — pa shënim"
       },
+      "taxRatesHelp": "Përputhni çdo normë që aplikoni me të njëjtën normë në {program}.",
       "taxNone": "Pa {tax}",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",

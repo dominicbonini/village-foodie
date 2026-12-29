@@ -1770,7 +1770,8 @@
     "close": "Close",
     "loyalty": "Loyalty",
     "devPreview": "Dev preview",
-    "devAccounting": "Accounting connection"
+    "devAccounting": "Accounting connection",
+    "devXeroConnected": "Pretend Xero is connected"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item unavailable} not_collected {Order not collected} wrong_or_missing_item {Wrong or missing item} quality_issue {Quality issue} duplicate_payment {Duplicate payment} customer_cancelled {Customer cancelled} other {Other}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "No expiry",
       "stampsShow": "Stamps show",
       "yourLogo": "Your logo",
-      "moreIcons": "More",
+      "yourEmoji": "Your emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Coffee",
-        "taco": "Taco",
-        "icecream": "Ice cream",
-        "noodles": "Noodles",
-        "cake": "Cake",
         "star": "Star",
         "heart": "Heart",
         "flame": "Flame"
       },
-      "logoFallback": "Your logo doesn’t work well this small, so we’ve used an icon. You can change it.",
       "previewTitle": "What customers see",
       "previewNote": "Stamps count from the day you switch it on. Cancelled or refunded orders don’t count. Switching it off stops new stamps; rewards already earned can still be used.",
       "needReward": "Choose a reward before switching the loyalty card on.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "WHERE EACH PART GOES — picked for you; your accountant can change them",
       "row": {
         "sales": "Food and drink sales",
-        "tax": "Registered for {tax}?",
+        "tax": "{tax} rates",
         "delivery": "Delivery charges",
         "tips": "Tips",
         "online": "Paid online by card",
@@ -4547,6 +4540,7 @@
         "card": "Paid at the truck — card",
         "unmarked": "Paid at the truck — not marked"
       },
+      "taxRatesHelp": "Match each rate you charge to the same rate in {program}.",
       "taxNone": "No {tax}",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",

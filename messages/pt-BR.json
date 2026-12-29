@@ -1770,7 +1770,8 @@
     "close": "Fechar",
     "loyalty": "Fidelidade",
     "devPreview": "Prévia dev",
-    "devAccounting": "Conexão contábil"
+    "devAccounting": "Conexão contábil",
+    "devXeroConnected": "Simular Xero conectado"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Item indisponível} not_collected {Pedido não retirado} wrong_or_missing_item {Item errado ou faltando} quality_issue {Problema de qualidade} duplicate_payment {Pagamento duplicado} customer_cancelled {Cliente cancelou} other {Outro}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Sem validade",
       "stampsShow": "Desenho dos carimbos",
       "yourLogo": "Seu logo",
-      "moreIcons": "Mais",
+      "yourEmoji": "Seu emoji",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Hambúrguer",
-        "coffee": "Café",
-        "taco": "Taco",
-        "icecream": "Sorvete",
-        "noodles": "Lámen",
-        "cake": "Bolo",
         "star": "Estrela",
         "heart": "Coração",
         "flame": "Chama"
       },
-      "logoFallback": "Seu logo não fica bom em tamanho tão pequeno, então usamos um ícone. Você pode trocar.",
       "previewTitle": "O que os clientes veem",
       "previewNote": "Os carimbos contam a partir do dia em que você ativar o cartão. Pedidos cancelados ou reembolsados não contam. Ao desativar, novos carimbos deixam de ser dados; recompensas já conquistadas ainda podem ser usadas.",
       "needReward": "Escolha uma recompensa antes de ativar o cartão fidelidade.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "PARA ONDE VAI CADA PARTE — escolhido para você; seu contador pode mudar",
       "row": {
         "sales": "Vendas de comida e bebida",
-        "tax": "Contribuinte de {tax}?",
+        "tax": "Alíquotas de {tax}",
         "delivery": "Taxas de entrega",
         "tips": "Gorjetas",
         "online": "Pago on-line com cartão",
@@ -4547,6 +4540,7 @@
         "card": "Pago no food truck — cartão",
         "unmarked": "Pago no food truck — não informado"
       },
+      "taxRatesHelp": "Associe cada alíquota que você cobra à mesma alíquota no {program}.",
       "taxNone": "Sem {tax}",
       "taxZero": "{tax} 0%",
       "taxRate": "{tax} {rate}",

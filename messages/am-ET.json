@@ -1770,7 +1770,8 @@
     "close": "ይዝጉ",
     "loyalty": "ታማኝነት",
     "devPreview": "የገንቢ ቅድመ እይታ",
-    "devAccounting": "የሂሳብ ግንኙነት"
+    "devAccounting": "የሂሳብ ግንኙነት",
+    "devXeroConnected": "Xero እንደተገናኘ አስመስል"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {ንጥሉ አይገኝም} not_collected {ትዕዛዙ አልተወሰደም} wrong_or_missing_item {የተሳሳተ ወይም የጎደለ ንጥል} quality_issue {የጥራት ችግር} duplicate_payment {የተደገመ ክፍያ} customer_cancelled {ደንበኛው ሰርዟል} other {ሌላ}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "የጊዜ ገደብ የለውም",
       "stampsShow": "ማህተሞቹ የሚያሳዩት",
       "yourLogo": "አርማዎ",
-      "moreIcons": "ተጨማሪ",
+      "yourEmoji": "ኢሞጂዎ",
       "icon": {
-        "pizza": "ፒዛ",
-        "burger": "በርገር",
-        "coffee": "ቡና",
-        "taco": "ታኮ",
-        "icecream": "አይስ ክሬም",
-        "noodles": "ኑድል",
-        "cake": "ኬክ",
         "star": "ኮከብ",
         "heart": "ልብ",
         "flame": "ነበልባል"
       },
-      "logoFallback": "አርማዎ በዚህ ያህል ትንሽ መጠን በደንብ አይታይም፤ ስለዚህ ምልክት ተጠቅመናል። መቀየር ይችላሉ።",
       "previewTitle": "ደንበኞች የሚያዩት",
       "previewNote": "ማህተሞች የሚቆጠሩት ካበሩት ቀን ጀምሮ ነው። የተሰረዙ ወይም ተመላሽ የተደረጉ ትዕዛዞች አይቆጠሩም። ማጥፋቱ አዲስ ማህተሞችን ያቆማል፤ አስቀድመው የተገኙ ሽልማቶችን ግን አሁንም መጠቀም ይቻላል።",
       "needReward": "የታማኝነት ካርዱን ከማብራትዎ በፊት ሽልማት ይምረጡ።",
@@ -4539,7 +4532,7 @@
       "whereTitle": "እያንዳንዱ ክፍል የሚሄድበት — ለእርስዎ ተመርጧል፤ የሂሳብ ባለሙያዎ ሊቀይራቸው ይችላል",
       "row": {
         "sales": "የምግብና የመጠጥ ሽያጭ",
-        "tax": "ለ{tax} ተመዝግበዋል?",
+        "tax": "{tax} ተመኖች",
         "delivery": "የማድረሻ ክፍያዎች",
         "tips": "ጉርሻዎች",
         "online": "በኦንላይን በካርድ የተከፈለ",
@@ -4547,6 +4540,7 @@
         "card": "ሲወስዱ የተከፈለ — ካርድ",
         "unmarked": "ሲወስዱ የተከፈለ — ያልተመዘገበ"
       },
+      "taxRatesHelp": "የሚያስከፍሉትን እያንዳንዱን ተመን በ{program} ካለው ተመሳሳይ ተመን ጋር ያዛምዱ።",
       "taxNone": "{tax} የለም",
       "taxZero": "0% {tax}",
       "taxRate": "{rate} {tax}",

@@ -316,20 +316,12 @@
     "noExpiry": "Müddətsiz",
     "stampsShow": "Möhürdə göstərilən",
     "yourLogo": "Loqonuz",
-    "moreIcons": "Daha çox",
+    "yourEmoji": "Emojiniz",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burger",
-      "coffee": "Qəhvə",
-      "taco": "Tako",
-      "icecream": "Dondurma",
-      "noodles": "Əriştə",
-      "cake": "Tort",
       "star": "Ulduz",
       "heart": "Ürək",
       "flame": "Alov"
     },
-    "logoFallback": "Loqonuz bu qədər kiçik ölçüdə yaxşı görünmür, ona görə ikon istifadə etdik. Onu dəyişə bilərsiniz.",
     "previewTitle": "Müştərilərin gördüyü",
     "previewNote": "Möhürlər onu açdığınız gündən sayılır. Ləğv edilmiş və ya geri qaytarılmış sifarişlər sayılmır. Söndürsəniz, yeni möhürlər verilməyəcək; artıq qazanılmış mükafatlardan isə yenə istifadə etmək olar.",
     "needReward": "Loyallıq kartını açmazdan əvvəl mükafat seçin.",
@@ -366,7 +358,7 @@
     "whereTitle": "HƏR HİSSƏ HARA GEDİR — SİZİN ÜÇÜN SEÇİLİB; MÜHASİBİNİZ ONLARI DƏYİŞƏ BİLƏR",
     "row": {
       "sales": "Yemək və içki satışı",
-      "tax": "{tax} ödəyicisi kimi qeydiyyatdasınız?",
+      "tax": "{tax} dərəcələri",
       "delivery": "Çatdırılma haqları",
       "tips": "Çaypulu",
       "online": "Onlayn kartla ödənilib",
@@ -374,6 +366,7 @@
       "card": "Yerində ödənilib — kart",
       "unmarked": "Yerində ödənilib — qeyd olunmayıb"
     },
+    "taxRatesHelp": "Tətbiq etdiyiniz hər dərəcəni {program} sistemindəki eyni dərəcə ilə uyğunlaşdırın.",
     "taxNone": "{tax} yoxdur",
     "taxZero": "0% {tax}",
     "taxRate": "{rate} {tax}",

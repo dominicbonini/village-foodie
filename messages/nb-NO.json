@@ -1770,7 +1770,8 @@
     "close": "Lukk",
     "loyalty": "Lojalitet",
     "devPreview": "Dev-forhåndsvisning",
-    "devAccounting": "Regnskapstilkobling"
+    "devAccounting": "Regnskapstilkobling",
+    "devXeroConnected": "Lat som Xero er tilkoblet"
   },
   "paymentActions": {
     "reason": "{reason, select, item_unavailable {Vare ikke tilgjengelig} not_collected {Bestillingen ble ikke hentet} wrong_or_missing_item {Feil eller manglende vare} quality_issue {Kvalitetsproblem} duplicate_payment {Dobbel betaling} customer_cancelled {Kunden avbestilte} other {Annet}}",
@@ -4489,20 +4490,12 @@
       "noExpiry": "Utløper ikke",
       "stampsShow": "Stemplene viser",
       "yourLogo": "Logoen din",
-      "moreIcons": "Flere",
+      "yourEmoji": "Emojien din",
       "icon": {
-        "pizza": "Pizza",
-        "burger": "Burger",
-        "coffee": "Kaffe",
-        "taco": "Taco",
-        "icecream": "Is",
-        "noodles": "Nudler",
-        "cake": "Kake",
         "star": "Stjerne",
         "heart": "Hjerte",
         "flame": "Flamme"
       },
-      "logoFallback": "Logoen din fungerer dårlig i så liten størrelse, så vi har brukt et ikon. Du kan endre det.",
       "previewTitle": "Det kundene ser",
       "previewNote": "Stempler telles fra dagen du slår det på. Kansellerte eller refunderte bestillinger teller ikke. Slår du det av, gis det ingen nye stempler; belønninger som allerede er opptjent, kan fortsatt brukes.",
       "needReward": "Velg en belønning før du slår på lojalitetskortet.",
@@ -4539,7 +4532,7 @@
       "whereTitle": "HVOR HVER DEL HAVNER — valgt for deg; regnskapsføreren din kan endre dem",
       "row": {
         "sales": "Salg av mat og drikke",
-        "tax": "Registrert for {tax}?",
+        "tax": "{tax}-satser",
         "delivery": "Leveringsgebyrer",
         "tips": "Tips",
         "online": "Betalt på nett med kort",
@@ -4547,6 +4540,7 @@
         "card": "Betalt ved bilen — kort",
         "unmarked": "Betalt ved bilen — ikke merket"
       },
+      "taxRatesHelp": "Koble hver sats du tar, til samme sats i {program}.",
       "taxNone": "Ingen {tax}",
       "taxZero": "0 % {tax}",
       "taxRate": "{rate} {tax}",

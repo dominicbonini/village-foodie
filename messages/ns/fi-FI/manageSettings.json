@@ -316,20 +316,12 @@
     "noExpiry": "Ei vanhene",
     "stampsShow": "Leiman kuva",
     "yourLogo": "Oma logosi",
-    "moreIcons": "Lisää",
+    "yourEmoji": "Oma emojisi",
     "icon": {
-      "pizza": "Pizza",
-      "burger": "Burgeri",
-      "coffee": "Kahvi",
-      "taco": "Taco",
-      "icecream": "Jäätelö",
-      "noodles": "Nuudelit",
-      "cake": "Kakku",
       "star": "Tähti",
       "heart": "Sydän",
       "flame": "Liekki"
     },
-    "logoFallback": "Logosi ei näy hyvin näin pienenä, joten käytimme kuvaketta. Voit vaihtaa sen.",
     "previewTitle": "Mitä asiakkaat näkevät",
     "previewNote": "Leimat lasketaan siitä päivästä, jona otat kanta-asiakaskortin käyttöön. Peruttuja tai hyvitettyjä tilauksia ei lasketa. Jos poistat sen käytöstä, uusia leimoja ei enää anneta; jo ansaitut palkinnot voi silti käyttää.",
     "needReward": "Valitse palkinto ennen kuin otat kanta-asiakaskortin käyttöön.",
@@ -366,7 +358,7 @@
     "whereTitle": "MIHIN KUKIN OSA MENEE — valittu puolestasi; kirjanpitäjäsi voi muuttaa niitä",
     "row": {
       "sales": "Ruoan ja juoman myynti",
-      "tax": "Rekisteröity {tax}-velvolliseksi?",
+      "tax": "{tax}-kannat",
       "delivery": "Kotiinkuljetusmaksut",
       "tips": "Juomarahat",
       "online": "Maksettu verkossa kortilla",
@@ -374,6 +366,7 @@
       "card": "Maksettu paikan päällä — kortti",
       "unmarked": "Maksettu paikan päällä — ei merkitty"
     },
+    "taxRatesHelp": "Yhdistä jokainen perimäsi verokanta samaan verokantaan ohjelmassa {program}.",
     "taxNone": "Ei {tax}",
     "taxZero": "{tax} 0 %",
     "taxRate": "{tax} {rate}",
