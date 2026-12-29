@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Tu pedido #{id} se ha actualizado"
   },
   "offlineRejectReason": "El food truck perdió la conexión a internet, así que este pedido no se ha podido confirmar.",
-  "loyaltyLine": "{dish} (premio de fidelidad)"
+  "loyaltyLine": "{dish} (premio de fidelidad)",
+  "loyaltyReward": "Premio de fidelidad"
 }

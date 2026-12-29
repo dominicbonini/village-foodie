@@ -136,5 +136,6 @@
     "subjectSlotMoved": "तपाईंको अर्डर #{id} अपडेट गरिएको छ"
   },
   "offlineRejectReason": "भ्यानको इन्टरनेट जडान हरायो, त्यसैले यो अर्डर पुष्टि गर्न सकिएन।",
-  "loyaltyLine": "{dish} (लोयल्टी पुरस्कार)"
+  "loyaltyLine": "{dish} (लोयल्टी पुरस्कार)",
+  "loyaltyReward": "लोयल्टी पुरस्कार"
 }

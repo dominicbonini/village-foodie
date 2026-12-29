@@ -44,5 +44,6 @@
   "cashIcon": "💴",
   "chargesSummary": "{parts, select, tax_fees_tip {税・手数料・チップ} tax_tip {税・チップ} fees_tip {手数料・チップ} fees {手数料} other {税・手数料}}",
   "reverted": "注文#{id}を元に戻しました",
-  "loyaltyBadge": "特典"
+  "loyaltyBadge": "特典",
+  "loyaltyReward": "ロイヤルティ特典"
 }

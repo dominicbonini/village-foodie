@@ -22,5 +22,6 @@
   "testId": "ТЕСТ",
   "testName": "Тестовый чек",
   "testItem": "Тестовый чек",
-  "loyaltySuffix": "{quantity}x {name} (НАГРАДА)"
+  "loyaltySuffix": "{quantity}x {name} (НАГРАДА)",
+  "loyaltyReward": "Награда по карте лояльности"
 }

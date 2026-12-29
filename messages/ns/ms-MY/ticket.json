@@ -22,5 +22,6 @@
   "testId": "UJIAN",
   "testName": "Tiket ujian",
   "testItem": "Tiket ujian",
-  "loyaltySuffix": "{quantity}x {name} (GANJARAN)"
+  "loyaltySuffix": "{quantity}x {name} (GANJARAN)",
+  "loyaltyReward": "Ganjaran kesetiaan"
 }

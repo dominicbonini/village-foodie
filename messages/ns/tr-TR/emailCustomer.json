@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Sipariş #{id} güncellendi"
   },
   "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı.",
-  "loyaltyLine": "{dish} (sadakat ödülü)"
+  "loyaltyLine": "{dish} (sadakat ödülü)",
+  "loyaltyReward": "Sadakat ödülü"
 }

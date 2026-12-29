@@ -22,5 +22,6 @@
   "testId": "ΔΟΚΙΜΗ",
   "testName": "Δοκιμαστικό δελτίο",
   "testItem": "Δοκιμαστικό δελτίο",
-  "loyaltySuffix": "{quantity}x {name} (ΔΩΡΟ)"
+  "loyaltySuffix": "{quantity}x {name} (ΔΩΡΟ)",
+  "loyaltyReward": "Δώρο πιστότητας"
 }

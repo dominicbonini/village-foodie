@@ -200,7 +200,8 @@
       "nextReward": "अर्को पुरस्कार: अझै {n, plural, one {# स्ट्याम्प} other {# स्ट्याम्प}}",
       "addToUse": "🎁 {reward}: प्रयोग गर्न एउटा थप्नुहोस्",
       "usedFree": "निःशुल्क: {item}",
-      "usedCapped": "{amount} छुट: {item}"
+      "usedCapped": "{amount} छुट: {item}",
+      "reward": "लोयल्टी पुरस्कार"
     },
     "emailNoteLoyalty": "पुष्टि र लोयल्टी कार्डका लागि"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "तपाईंको अर्डर #{id} अपडेट गरिएको छ"
     },
     "offlineRejectReason": "भ्यानको इन्टरनेट जडान हरायो, त्यसैले यो अर्डर पुष्टि गर्न सकिएन।",
-    "loyaltyLine": "{dish} (लोयल्टी पुरस्कार)"
+    "loyaltyLine": "{dish} (लोयल्टी पुरस्कार)",
+    "loyaltyReward": "लोयल्टी पुरस्कार"
   },
   "eventCard": {
     "live": "लाइभ",
@@ -1329,7 +1331,8 @@
     "testId": "परीक्षण",
     "testName": "परीक्षण टिकट",
     "testItem": "परीक्षण टिकट",
-    "loyaltySuffix": "{quantity}x {name} (पुरस्कार)"
+    "loyaltySuffix": "{quantity}x {name} (पुरस्कार)",
+    "loyaltyReward": "लोयल्टी पुरस्कार"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {कर, शुल्क र टिप} tax_tip {कर र टिप} fees_tip {शुल्क र टिप} fees {शुल्क} other {कर र शुल्क}}",
     "reverted": "अर्डर #{id} पहिलेकै अवस्थामा फर्काइयो",
-    "loyaltyBadge": "पुरस्कार"
+    "loyaltyBadge": "पुरस्कार",
+    "loyaltyReward": "लोयल्टी पुरस्कार"
   },
   "addOrder": {
     "catClosed": "{cat}: यो कार्यक्रममा अनलाइन अर्डरका लागि बन्द छ — ग्राहकहरूबाट लुकाइएको छ। काउन्टरका लागि भने अझै थप्न सक्नुहुन्छ; तपाईंलाई पुष्टि गर्न भनिनेछ।",

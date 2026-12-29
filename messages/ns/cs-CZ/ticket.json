@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testovací lístek",
   "testItem": "Testovací lístek",
-  "loyaltySuffix": "{quantity}x {name} (VĚRNOST)"
+  "loyaltySuffix": "{quantity}x {name} (VĚRNOST)",
+  "loyaltyReward": "Věrnostní odměna"
 }

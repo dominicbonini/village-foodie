@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Cukai, yuran & tip} tax_tip {Cukai & tip} fees_tip {Yuran & tip} fees {Yuran} other {Cukai & yuran}}",
   "reverted": "Pesanan #{id} dikembalikan",
-  "loyaltyBadge": "GANJARAN"
+  "loyaltyBadge": "GANJARAN",
+  "loyaltyReward": "Ganjaran kesetiaan"
 }

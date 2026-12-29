@@ -22,5 +22,6 @@
   "testId": "PROVA",
   "testName": "Tiquet de prova",
   "testItem": "Tiquet de prova",
-  "loyaltySuffix": "{quantity}x {name} (FIDELITAT)"
+  "loyaltySuffix": "{quantity}x {name} (FIDELITAT)",
+  "loyaltyReward": "Premi de fidelitat"
 }

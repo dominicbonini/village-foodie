@@ -200,7 +200,8 @@
       "nextReward": "ඊළඟ ත්‍යාගයට තව {n, plural, one {ස්ටෑම්ප් #ක්} other {ස්ටෑම්ප් #ක්}}",
       "addToUse": "🎁 {reward}: භාවිත කිරීමට එකක් එක් කරන්න",
       "usedFree": "නොමිලේ: {item}",
-      "usedCapped": "{amount} වට්ටම: {item}"
+      "usedCapped": "{amount} වට්ටම: {item}",
+      "reward": "ලෝයල්ටි ත්‍යාගය"
     },
     "emailNoteLoyalty": "තහවුරු කිරීම සහ ලෝයල්ටි කාඩ්පත සඳහා"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "ඔබේ ඇණවුම #{id} යාවත්කාලීන කර ඇත"
     },
     "offlineRejectReason": "වාහනයේ අන්තර්ජාල සම්බන්ධතාවය නැති වූ නිසා, මෙම ඇණවුම තහවුරු කළ නොහැකි විය.",
-    "loyaltyLine": "{dish} (ලෝයල්ටි ත්‍යාගය)"
+    "loyaltyLine": "{dish} (ලෝයල්ටි ත්‍යාගය)",
+    "loyaltyReward": "ලෝයල්ටි ත්‍යාගය"
   },
   "eventCard": {
     "live": "සජීවී",
@@ -1329,7 +1331,8 @@
     "testId": "පරීක්ෂණය",
     "testName": "පරීක්ෂණ ටිකට්පත",
     "testItem": "පරීක්ෂණ ටිකට්පත",
-    "loyaltySuffix": "{quantity}x {name} (ලෝයල්ටි)"
+    "loyaltySuffix": "{quantity}x {name} (ලෝයල්ටි)",
+    "loyaltyReward": "ලෝයල්ටි ත්‍යාගය"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {බදු, ගාස්තු සහ ටිප්} tax_tip {බදු සහ ටිප්} fees_tip {ගාස්තු සහ ටිප්} fees {ගාස්තු} other {බදු සහ ගාස්තු}}",
     "reverted": "ඇණවුම #{id} ආපසු හැරෙව්වා",
-    "loyaltyBadge": "ලෝයල්ටි"
+    "loyaltyBadge": "ලෝයල්ටි",
+    "loyaltyReward": "ලෝයල්ටි ත්‍යාගය"
   },
   "addOrder": {
     "catClosed": "මෙම සිදුවීමේදී ඔන්ලයින් ඇණවුම් සඳහා මෙම කාණ්ඩය වසා ඇත: {cat} — පාරිභෝගිකයන්ගෙන් සඟවා ඇත. ඔබට තවමත් ස්ථානයේදී ඇණවුම් සඳහා එක් කළ හැක; තහවුරු කිරීමට ඔබෙන් අසනු ඇත.",

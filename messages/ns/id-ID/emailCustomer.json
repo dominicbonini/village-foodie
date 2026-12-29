@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Pesanan #{id} telah diperbarui"
   },
   "offlineRejectReason": "Kendaraan kehilangan koneksi internet, jadi pesanan ini tidak bisa dikonfirmasi.",
-  "loyaltyLine": "{dish} (hadiah loyalitas)"
+  "loyaltyLine": "{dish} (hadiah loyalitas)",
+  "loyaltyReward": "Hadiah loyalitas"
 }

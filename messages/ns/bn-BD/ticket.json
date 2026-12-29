@@ -22,5 +22,6 @@
   "testId": "টেস্ট",
   "testName": "টেস্ট টিকিট",
   "testItem": "টেস্ট টিকিট",
-  "loyaltySuffix": "{quantity}x {name} (লয়্যালটি)"
+  "loyaltySuffix": "{quantity}x {name} (লয়্যালটি)",
+  "loyaltyReward": "লয়্যালটি রিওয়ার্ড"
 }

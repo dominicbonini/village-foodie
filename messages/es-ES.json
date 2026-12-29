@@ -200,7 +200,8 @@
       "nextReward": "Próximo premio: te faltan {n, plural, one {# sello} other {# sellos}}",
       "addToUse": "🎁 {reward}: añade uno para usarlo",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} de descuento: {item}"
+      "usedCapped": "{amount} de descuento: {item}",
+      "reward": "Premio de fidelidad"
     },
     "emailNoteLoyalty": "para tu confirmación y tu tarjeta de fidelidad"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Tu pedido #{id} se ha actualizado"
     },
     "offlineRejectReason": "El food truck perdió la conexión a internet, así que este pedido no se ha podido confirmar.",
-    "loyaltyLine": "{dish} (premio de fidelidad)"
+    "loyaltyLine": "{dish} (premio de fidelidad)",
+    "loyaltyReward": "Premio de fidelidad"
   },
   "eventCard": {
     "live": "En curso",
@@ -1329,7 +1331,8 @@
     "testId": "PRUEBA",
     "testName": "Comanda de prueba",
     "testItem": "Comanda de prueba",
-    "loyaltySuffix": "{quantity}x {name} (PREMIO)"
+    "loyaltySuffix": "{quantity}x {name} (PREMIO)",
+    "loyaltyReward": "Premio de fidelidad"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Impuestos, gastos y propina} tax_tip {Impuestos y propina} fees_tip {Gastos y propina} fees {Gastos} other {Impuestos y gastos}}",
     "reverted": "Pedido #{id} revertido",
-    "loyaltyBadge": "PREMIO"
+    "loyaltyBadge": "PREMIO",
+    "loyaltyReward": "Premio de fidelidad"
   },
   "addOrder": {
     "catClosed": "La categoría {cat} está cerrada a pedidos online en este evento (oculta para los clientes). Puedes añadirla igualmente para la ventanilla; se te pedirá confirmación.",

@@ -22,5 +22,6 @@
   "testId": "JARIBIO",
   "testName": "Tiketi ya majaribio",
   "testItem": "Tiketi ya majaribio",
-  "loyaltySuffix": "{quantity}x {name} (ZAWADI)"
+  "loyaltySuffix": "{quantity}x {name} (ZAWADI)",
+  "loyaltyReward": "Zawadi ya uaminifu"
 }

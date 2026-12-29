@@ -199,7 +199,8 @@
     "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞",
     "addToUse": "🎁 {reward}：加入一件適用項目即可使用",
     "usedFree": "免費：{item}",
-    "usedCapped": "減 {amount}：{item}"
+    "usedCapped": "減 {amount}：{item}",
+    "reward": "會員獎賞"
   },
   "emailNoteLoyalty": "用於確認通知及獎賞卡"
 }

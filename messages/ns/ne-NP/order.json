@@ -199,7 +199,8 @@
     "nextReward": "अर्को पुरस्कार: अझै {n, plural, one {# स्ट्याम्प} other {# स्ट्याम्प}}",
     "addToUse": "🎁 {reward}: प्रयोग गर्न एउटा थप्नुहोस्",
     "usedFree": "निःशुल्क: {item}",
-    "usedCapped": "{amount} छुट: {item}"
+    "usedCapped": "{amount} छुट: {item}",
+    "reward": "लोयल्टी पुरस्कार"
   },
   "emailNoteLoyalty": "पुष्टि र लोयल्टी कार्डका लागि"
 }

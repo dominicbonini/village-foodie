@@ -22,5 +22,6 @@
   "testId": "පරීක්ෂණය",
   "testName": "පරීක්ෂණ ටිකට්පත",
   "testItem": "පරීක්ෂණ ටිකට්පත",
-  "loyaltySuffix": "{quantity}x {name} (ලෝයල්ටි)"
+  "loyaltySuffix": "{quantity}x {name} (ලෝයල්ටි)",
+  "loyaltyReward": "ලෝයල්ටි ත්‍යාගය"
 }

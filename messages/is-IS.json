@@ -200,7 +200,8 @@
       "nextReward": "Næstu verðlaun: {n, plural, one {# stimpill} other {# stimplar}} eftir",
       "addToUse": "🎁 {reward}: bættu einni við til að nota hana",
       "usedFree": "Ókeypis: {item}",
-      "usedCapped": "{amount} afsláttur: {item}"
+      "usedCapped": "{amount} afsláttur: {item}",
+      "reward": "Vildarverðlaun"
     },
     "emailNoteLoyalty": "fyrir staðfestingu og vildarkortið þitt"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Pöntunin þín nr. {id} hefur verið uppfærð"
     },
     "offlineRejectReason": "Vagninn missti nettenginguna, svo ekki var hægt að staðfesta þessa pöntun.",
-    "loyaltyLine": "{dish} (vildarverðlaun)"
+    "loyaltyLine": "{dish} (vildarverðlaun)",
+    "loyaltyReward": "Vildarverðlaun"
   },
   "eventCard": {
     "live": "Í loftinu",
@@ -1329,7 +1331,8 @@
     "testId": "PRÓF",
     "testName": "Prófunarmiði",
     "testItem": "Prófunarmiði",
-    "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)"
+    "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)",
+    "loyaltyReward": "Vildarverðlaun"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Skattur, gjöld og þjórfé} tax_tip {Skattur og þjórfé} fees_tip {Gjöld og þjórfé} fees {Gjöld} other {Skattur og gjöld}}",
     "reverted": "Pöntun nr. {id} afturkölluð",
-    "loyaltyBadge": "VERÐLAUN"
+    "loyaltyBadge": "VERÐLAUN",
+    "loyaltyReward": "Vildarverðlaun"
   },
   "addOrder": {
     "catClosed": "{cat}: lokað fyrir netpantanir á þessum viðburði — falið viðskiptavinum. Þú getur samt bætt við pöntun á staðnum en þarft þá að staðfesta það.",

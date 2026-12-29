@@ -200,7 +200,8 @@
       "nextReward": "Volgende beloning: nog {n, plural, one {# stempel} other {# stempels}}",
       "addToUse": "🎁 {reward}: voeg er een toe om hem te gebruiken",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} korting: {item}"
+      "usedCapped": "{amount} korting: {item}",
+      "reward": "Spaarbeloning"
     },
     "emailNoteLoyalty": "voor je bevestiging en spaarkaart"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Je bestelling #{id} is gewijzigd"
     },
     "offlineRejectReason": "De foodtruck had geen internetverbinding, dus deze bestelling kon niet worden bevestigd.",
-    "loyaltyLine": "{dish} (spaarbeloning)"
+    "loyaltyLine": "{dish} (spaarbeloning)",
+    "loyaltyReward": "Spaarbeloning"
   },
   "eventCard": {
     "live": "Live",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testbon",
     "testItem": "Testbon",
-    "loyaltySuffix": "{quantity}x {name} (BELONING)"
+    "loyaltySuffix": "{quantity}x {name} (BELONING)",
+    "loyaltyReward": "Spaarbeloning"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Btw, kosten & fooi} tax_tip {Btw & fooi} fees_tip {Kosten & fooi} fees {Kosten} other {Btw & kosten}}",
     "reverted": "Bestelling #{id} teruggezet",
-    "loyaltyBadge": "BELONING"
+    "loyaltyBadge": "BELONING",
+    "loyaltyReward": "Spaarbeloning"
   },
   "addOrder": {
     "catClosed": "{cat} is bij dit evenement gesloten voor online bestellingen — verborgen voor klanten. Je kunt nog wel toevoegen voor bestellingen aan het loket; je wordt dan om bevestiging gevraagd.",

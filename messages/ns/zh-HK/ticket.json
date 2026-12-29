@@ -22,5 +22,6 @@
   "testId": "測試",
   "testName": "測試單",
   "testItem": "測試單",
-  "loyaltySuffix": "{quantity}x {name} (獎賞)"
+  "loyaltySuffix": "{quantity}x {name} (獎賞)",
+  "loyaltyReward": "會員獎賞"
 }

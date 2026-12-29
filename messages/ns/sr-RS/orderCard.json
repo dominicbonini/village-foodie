@@ -44,5 +44,6 @@
   "cashIcon": "💷",
   "chargesSummary": "{parts, select, tax_fees_tip {Porez, naknade i bakšiš} tax_tip {Porez i bakšiš} fees_tip {Naknade i bakšiš} fees {Naknade} other {Porez i naknade}}",
   "reverted": "Porudžbina #{id} je vraćena na prethodno stanje",
-  "loyaltyBadge": "NAGRADA"
+  "loyaltyBadge": "NAGRADA",
+  "loyaltyReward": "Nagrada za lojalnost"
 }

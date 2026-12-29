@@ -136,5 +136,6 @@
     "subjectSlotMoved": "你的訂單 #{id} 已更新"
   },
   "offlineRejectReason": "美食車的網絡連線中斷，因此未能確認此訂單。",
-  "loyaltyLine": "{dish}（會員獎賞）"
+  "loyaltyLine": "{dish}（會員獎賞）",
+  "loyaltyReward": "會員獎賞"
 }

@@ -200,7 +200,8 @@
       "nextReward": "Zawadi inayofuata: {n, plural, one {muhuri # zaidi} other {mihuri # zaidi}}",
       "addToUse": "🎁 {reward}: ongeza kimoja ili kuitumia",
       "usedFree": "Bila malipo: {item}",
-      "usedCapped": "Punguzo la {amount}: {item}"
+      "usedCapped": "Punguzo la {amount}: {item}",
+      "reward": "Zawadi ya uaminifu"
     },
     "emailNoteLoyalty": "kwa uthibitisho na kadi yako ya uaminifu"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Oda yako #{id} imesasishwa"
     },
     "offlineRejectReason": "Gari lilipoteza muunganisho wa intaneti, kwa hiyo oda hii haikuweza kuthibitishwa.",
-    "loyaltyLine": "{dish} (zawadi ya uaminifu)"
+    "loyaltyLine": "{dish} (zawadi ya uaminifu)",
+    "loyaltyReward": "Zawadi ya uaminifu"
   },
   "eventCard": {
     "live": "Linaendelea",
@@ -1329,7 +1331,8 @@
     "testId": "JARIBIO",
     "testName": "Tiketi ya majaribio",
     "testItem": "Tiketi ya majaribio",
-    "loyaltySuffix": "{quantity}x {name} (ZAWADI)"
+    "loyaltySuffix": "{quantity}x {name} (ZAWADI)",
+    "loyaltyReward": "Zawadi ya uaminifu"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Kodi, ada na bakshishi} tax_tip {Kodi na bakshishi} fees_tip {Ada na bakshishi} fees {Ada} other {Kodi na ada}}",
     "reverted": "Oda #{id} imerudishwa ilivyokuwa",
-    "loyaltyBadge": "ZAWADI"
+    "loyaltyBadge": "ZAWADI",
+    "loyaltyReward": "Zawadi ya uaminifu"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} imefungwa kwa oda za mtandaoni kwenye tukio hili — imefichwa kwa wateja. Bado unaweza kuongeza kwa ajili ya oda za dirishani; utaombwa kuthibitisha.",

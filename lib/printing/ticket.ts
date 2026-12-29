@@ -100,6 +100,10 @@ export interface TicketOrder {
    *  "Sales tax 8.25%", "Service fee", "Tip"), each already worked out by lib/order-charge-lines.ts.
    *  ABSENT OR EMPTY FOR EVERY UK ORDER, and then not one byte of the ticket changes. */
   adjustments?: { label: string; minor: number }[] | null
+  /** loyalty-rewards-3: a money-off loyalty reward — "Loyalty reward   -£3.00", printed just above TOTAL in the adjustments' style, so the
+   *  kitchen sees why the total is lower than the dishes. `amount` in MAJOR units. Absent for every other order (a free item keeps its
+   *  "(LOYALTY)" line instead), and then not one byte of the ticket changes. */
+  reward?: { label: string; amount: number } | null
   /** france-1: the tax the total INCLUDES, printed under TOTAL ("Dont TVA 10 %   1,09 €"). Absent for every order but an
    *  inclusive-rate one (France), so every other ticket prints exactly what it printed. */
   includedTax?: { label: string; minor: number } | { label: string; minor: number }[] | null
@@ -457,6 +461,18 @@ function buildCombined(order: TicketOrder, config: TicketConfig): TicketLine[] {
   // Phase 3 screens: Subtotal, tax, service fee and tip, only when the order has them (never a UK order).
   for (const adj of order.adjustments ?? []) {
     lines.push({ text: padBetween(adj.label, fitted(adj.label, adj.minor / 100), width) })
+  }
+
+  // loyalty-rewards-3: the money-off reward, just above TOTAL. An ASCII "-" (a "−" would print as "?"). A label too long for its line
+  // (a long translation on 58 mm) wraps, and the amount stays right-aligned on its last line — never past the paper's edge.
+  if (order.reward && order.reward.amount > 0) {
+    const label = order.reward.label
+    const value = fitted(label, order.reward.amount, '-')
+    if (label.length + value.length + 1 <= width) lines.push({ text: padBetween(label, value, width) })
+    else {
+      const ws = wrap(label, Math.max(1, width - value.length - 1))
+      ws.forEach((w, i) => lines.push({ text: i === ws.length - 1 ? padBetween(w, value, width) : w }))
+    }
   }
 
   lines.push({ text: padBetween(t('total'), fitted(t('total'), order.total), width), bold: true })

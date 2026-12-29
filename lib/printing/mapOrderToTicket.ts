@@ -33,6 +33,7 @@ import { chargeLinesFor, chargeSourceOf, includedTaxLines } from '@/lib/order-ch
 import type { Order, TruckData, TruckEvent } from '@/components/dashboard/types'
 import { translatorFor } from '@/lib/i18n/translator'
 import '@/lib/i18n/catalog/ticket'
+import { loyaltyMoneyOff } from '@/lib/loyalty/reward-line'   // loyalty-rewards-3
 import { receiptFactsOf, type ReceiptOrder, type ReceiptTruck } from '@/lib/receipt'   // france-receipts-1
 
 /** Every TicketOrder key becomes REQUIRED while keeping its original value type (which still includes
@@ -157,6 +158,11 @@ export function mapOrderToTicket(input: MapTicketInput): TicketOrder {
       if (!lines.length) return undefined
       const t = translatorFor(locale, 'ticket')
       return lines.map(l => ({ label: l.rate ? t('chargeWithRate', { label: l.label, rate: l.rate }) : l.label, minor: l.minor }))
+    })(),
+    // loyalty-rewards-3: a money-off loyalty reward ("Loyalty reward  -£3.00" above TOTAL) — undefined for every other order.
+    reward: (() => {
+      const off = loyaltyMoneyOff(order)
+      return off > 0 ? { label: translatorFor(locale, 'ticket')('loyaltyReward'), amount: off } : undefined
     })(),
     // france-1: the tax the total includes (France's TVA) — undefined for every other order, which prints as before.
     // france-vat-1: one line per rate, ascending. ONE line (every single-rate order) stays the single object it always was;

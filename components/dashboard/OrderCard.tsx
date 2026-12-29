@@ -2,6 +2,7 @@
 // components/dashboard/OrderCard.tsx
 
 import { chargeLinesFor, chargeSourceOf, chargeParts } from '@/lib/order-charge-lines'
+import { loyaltyMoneyOff } from '@/lib/loyalty/reward-line'   // loyalty-rewards-3
 import { useState, useEffect } from 'react'
 import type { Order, TruckData, Slot, TruckEvent } from './types'
 import { STATUS } from './types'
@@ -417,6 +418,8 @@ export function OrderCard({
   // Fix 10 (B-07): everything the lines add on top of the food — tax, fees and tip in one figure.
   const chargesExtraMinor = chargeLines.reduce((sum, l) => (l.key === 'subtotal' ? sum : sum + l.minor), 0)
   const [chargesOpen, setChargesOpen] = useState(false)
+  // loyalty-rewards-3: what a money-off loyalty reward took off (major units) — 0 for every other order (lib/loyalty/reward-line.ts).
+  const rewardOff = loyaltyMoneyOff(order)
 
   // Dismiss the inline confirm whenever the payment state moves underneath it — the removal landed, or
   // another device changed it — so a stale "Remove payment?" can never sit over an order that is no
@@ -1721,6 +1724,17 @@ export function OrderCard({
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* loyalty-rewards-3 (Dominic, loyalty-rewards-2 Q1 = A): a money-off loyalty reward says why the total is lower —
+              "Loyalty reward −£3.00", the last money line before the notes, on the dashboard card AND the KDS (window): the KDS shows
+              the total in its header, so it shows the reason too. One small line, only on such an order (no other ticket grows);
+              hidden in Cook like every amount. A free item keeps its LOYALTY badge instead. */}
+          {!hideAmounts && rewardOff > 0 && (
+            <div className="mx-3 mb-2 px-1 flex justify-between gap-2 text-xs text-slate-600" data-loyalty-reward-line="">
+              <span>{t('loyaltyReward')}</span>
+              <span className="tabular-nums whitespace-nowrap">−{amount(rewardOff)}</span>
             </div>
           )}
 

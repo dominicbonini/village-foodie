@@ -199,7 +199,8 @@
     "nextReward": "다음 리워드까지 {n, plural, other {스탬프 #개}} 남았어요",
     "addToUse": "🎁 {reward}: 해당 메뉴를 하나 담으면 사용할 수 있어요",
     "usedFree": "무료: {item}",
-    "usedCapped": "{amount} 할인: {item}"
+    "usedCapped": "{amount} 할인: {item}",
+    "reward": "단골 리워드"
   },
   "emailNoteLoyalty": "주문 확인 메일과 단골 카드에 사용돼요"
 }

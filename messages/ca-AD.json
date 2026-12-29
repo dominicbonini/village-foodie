@@ -200,7 +200,8 @@
       "nextReward": "Proper premi: {n, plural, one {falta # segell} many {falten # segells} other {falten # segells}}",
       "addToUse": "🎁 {reward}: afegeix-ne un per fer-lo servir",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} de descompte: {item}"
+      "usedCapped": "{amount} de descompte: {item}",
+      "reward": "Premi de fidelitat"
     },
     "emailNoteLoyalty": "per a la confirmació i la targeta de fidelitat"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "S’ha actualitzat la teva comanda #{id}"
     },
     "offlineRejectReason": "El vehicle ha perdut la connexió a internet, així que aquesta comanda no s’ha pogut confirmar.",
-    "loyaltyLine": "{dish} (premi de fidelitat)"
+    "loyaltyLine": "{dish} (premi de fidelitat)",
+    "loyaltyReward": "Premi de fidelitat"
   },
   "eventCard": {
     "live": "En curs",
@@ -1329,7 +1331,8 @@
     "testId": "PROVA",
     "testName": "Tiquet de prova",
     "testItem": "Tiquet de prova",
-    "loyaltySuffix": "{quantity}x {name} (FIDELITAT)"
+    "loyaltySuffix": "{quantity}x {name} (FIDELITAT)",
+    "loyaltyReward": "Premi de fidelitat"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Impostos, comissions i propina} tax_tip {Impostos i propina} fees_tip {Comissions i propina} fees {Comissions} other {Impostos i comissions}}",
     "reverted": "S’ha desfet el canvi de la comanda #{id}",
-    "loyaltyBadge": "FIDELITAT"
+    "loyaltyBadge": "FIDELITAT",
+    "loyaltyReward": "Premi de fidelitat"
   },
   "addOrder": {
     "catClosed": "Categoria tancada per a les comandes en línia en aquest esdeveniment: {cat}. Els clients no la veuen. Encara pots afegir-ne productes per a una comanda presencial; et demanarem que ho confirmis.",

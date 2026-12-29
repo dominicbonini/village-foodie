@@ -200,7 +200,8 @@
       "nextReward": "შემდეგ ჯილდომდე დარჩა {n, plural, one {# შტამპი} other {# შტამპი}}",
       "addToUse": "🎁 {reward}: გამოსაყენებლად დაამატეთ ერთი",
       "usedFree": "უფასო: {item}",
-      "usedCapped": "{amount} ფასდაკლება: {item}"
+      "usedCapped": "{amount} ფასდაკლება: {item}",
+      "reward": "ლოიალობის ჯილდო"
     },
     "emailNoteLoyalty": "დადასტურებისა და ლოიალობის ბარათისთვის"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "თქვენი შეკვეთა #{id} განახლდა"
     },
     "offlineRejectReason": "ფურგონმა ინტერნეტთან კავშირი დაკარგა, ამიტომ ამ შეკვეთის დადასტურება ვერ მოხერხდა.",
-    "loyaltyLine": "{dish} (ლოიალობის ჯილდო)"
+    "loyaltyLine": "{dish} (ლოიალობის ჯილდო)",
+    "loyaltyReward": "ლოიალობის ჯილდო"
   },
   "eventCard": {
     "live": "მიმდინარე",
@@ -1329,7 +1331,8 @@
     "testId": "ტესტი",
     "testName": "სატესტო ჩეკი",
     "testItem": "სატესტო ჩეკი",
-    "loyaltySuffix": "{quantity}x {name} (ჯილდო)"
+    "loyaltySuffix": "{quantity}x {name} (ჯილდო)",
+    "loyaltyReward": "ლოიალობის ჯილდო"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💷",
     "chargesSummary": "{parts, select, tax_fees_tip {გადასახადი, მოსაკრებლები და ჩაის ფული} tax_tip {გადასახადი და ჩაის ფული} fees_tip {მოსაკრებლები და ჩაის ფული} fees {მოსაკრებლები} other {გადასახადი და მოსაკრებლები}}",
     "reverted": "შეკვეთა #{id} წინა მდგომარეობას დაუბრუნდა",
-    "loyaltyBadge": "ჯილდო"
+    "loyaltyBadge": "ჯილდო",
+    "loyaltyReward": "ლოიალობის ჯილდო"
   },
   "addOrder": {
     "catClosed": "{cat} — ამ ღონისძიებაზე ონლაინ შეკვეთებისთვის დახურულია და მომხმარებლებს არ უჩანთ. ადგილზე შეკვეთისთვის მაინც შეგიძლიათ დამატება; დადასტურებას მოგთხოვთ.",

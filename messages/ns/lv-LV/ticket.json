@@ -22,5 +22,6 @@
   "testId": "TESTS",
   "testName": "Testa čeks",
   "testItem": "Testa čeks",
-  "loyaltySuffix": "{quantity}x {name} (BALVA)"
+  "loyaltySuffix": "{quantity}x {name} (BALVA)",
+  "loyaltyReward": "Lojalitātes balva"
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { loyaltyForOrder } from '@/lib/loyalty/view'   // loyalty-2
+import { loyaltyMoneyOff } from '@/lib/loyalty/reward-line'   // loyalty-rewards-3
 import { createClient } from '@supabase/supabase-js'
 import { resolveTruckLogo } from '@/lib/truck-logo'
 import { moneyFormatForOrder } from '@/lib/money-server'
@@ -51,6 +52,8 @@ export async function GET(
       deals,
       deal_savings,
       total,
+      discount_code,
+      discount_amt,
       payment_status,
       truck_id,
       currency,
@@ -217,5 +220,8 @@ export async function GET(
     // loyalty-2: the stamp card, only when loyalty is on and the order has an email (lib/loyalty/view.ts) — absent otherwise, so the
     // answer is unchanged while loyalty is switched off.
     ...(loyalty ? { loyalty } : {}),
+    // loyalty-rewards-3: what a money-off loyalty reward took off (major units), for "Loyalty reward −£3.00" — the AMOUNT only, never the
+    // stored code; a key only on such an order, so every other answer is unchanged.
+    ...(loyaltyMoneyOff(order) > 0 ? { loyaltyRewardOff: loyaltyMoneyOff(order) } : {}),
   })
 }

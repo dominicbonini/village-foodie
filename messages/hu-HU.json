@@ -200,7 +200,8 @@
       "nextReward": "Következő jutalom: még {n, plural, one {# pecsét} other {# pecsét}}",
       "addToUse": "🎁 {reward}: adjon hozzá egyet a beváltáshoz",
       "usedFree": "Ingyenes: {item}",
-      "usedCapped": "{amount} kedvezmény: {item}"
+      "usedCapped": "{amount} kedvezmény: {item}",
+      "reward": "Hűségjutalom"
     },
     "emailNoteLoyalty": "a visszaigazoláshoz és a hűségkártyához"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Rendelése (#{id}) módosult"
     },
     "offlineRejectReason": "A food truck elvesztette az internetkapcsolatot, ezért ezt a rendelést nem lehetett megerősíteni.",
-    "loyaltyLine": "{dish} (hűségjutalom)"
+    "loyaltyLine": "{dish} (hűségjutalom)",
+    "loyaltyReward": "Hűségjutalom"
   },
   "eventCard": {
     "live": "Élő",
@@ -1329,7 +1331,8 @@
     "testId": "TESZT",
     "testName": "Tesztjegy",
     "testItem": "Tesztjegy",
-    "loyaltySuffix": "{quantity}x {name} (JUTALOM)"
+    "loyaltySuffix": "{quantity}x {name} (JUTALOM)",
+    "loyaltyReward": "Hűségjutalom"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Adó, díjak és borravaló} tax_tip {Adó és borravaló} fees_tip {Díjak és borravaló} fees {Díjak} other {Adó és díjak}}",
     "reverted": "#{id} rendelés visszaállítva",
-    "loyaltyBadge": "JUTALOM"
+    "loyaltyBadge": "JUTALOM",
+    "loyaltyReward": "Hűségjutalom"
   },
   "addOrder": {
     "catClosed": "{cat}: ennél az eseménynél nem fogad online rendelést — a vásárlók nem látják. A pultnál felvett rendeléshez még hozzáadhatja; megerősítést fogunk kérni.",

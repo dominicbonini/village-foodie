@@ -199,7 +199,8 @@
     "nextReward": "Neste belønning: {n, plural, one {# stempel} other {# stempler}} igjen",
     "addToUse": "🎁 {reward}: legg til én for å bruke den",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "{amount} i rabatt: {item}"
+    "usedCapped": "{amount} i rabatt: {item}",
+    "reward": "Lojalitetsbelønning"
   },
   "emailNoteLoyalty": "for bekreftelsen og lojalitetskortet ditt"
 }

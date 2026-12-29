@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Bon de test",
   "testItem": "Bon de test",
-  "loyaltySuffix": "{quantity}x {name} (FIDELITATE)"
+  "loyaltySuffix": "{quantity}x {name} (FIDELITATE)",
+  "loyaltyReward": "Recompensă de pe cardul de fidelitate"
 }

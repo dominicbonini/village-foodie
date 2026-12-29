@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Your order #{id} has been updated"
   },
   "offlineRejectReason": "The van lost its internet connection, so this order could not be confirmed.",
-  "loyaltyLine": "{dish} (loyalty reward)"
+  "loyaltyLine": "{dish} (loyalty reward)",
+  "loyaltyReward": "Loyalty reward"
 }

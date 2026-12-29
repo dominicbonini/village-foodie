@@ -199,7 +199,8 @@
     "nextReward": "Próxima recompensa: {n, plural, one {falta # carimbo} many {faltam # de carimbos} other {faltam # carimbos}}",
     "addToUse": "🎁 {reward}: adicione um para usar",
     "usedFree": "Grátis: {item}",
-    "usedCapped": "{amount} de desconto: {item}"
+    "usedCapped": "{amount} de desconto: {item}",
+    "reward": "Recompensa do cartão fidelidade"
   },
   "emailNoteLoyalty": "para a confirmação e o cartão fidelidade"
 }

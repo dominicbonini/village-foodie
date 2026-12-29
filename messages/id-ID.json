@@ -200,7 +200,8 @@
       "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi",
       "addToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "Potongan {amount}: {item}"
+      "usedCapped": "Potongan {amount}: {item}",
+      "reward": "Hadiah loyalitas"
     },
     "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Pesanan #{id} telah diperbarui"
     },
     "offlineRejectReason": "Kendaraan kehilangan koneksi internet, jadi pesanan ini tidak bisa dikonfirmasi.",
-    "loyaltyLine": "{dish} (hadiah loyalitas)"
+    "loyaltyLine": "{dish} (hadiah loyalitas)",
+    "loyaltyReward": "Hadiah loyalitas"
   },
   "eventCard": {
     "live": "Berlangsung",
@@ -1329,7 +1331,8 @@
     "testId": "TES",
     "testName": "Tiket tes",
     "testItem": "Tiket tes",
-    "loyaltySuffix": "{quantity}x {name} (HADIAH)"
+    "loyaltySuffix": "{quantity}x {name} (HADIAH)",
+    "loyaltyReward": "Hadiah loyalitas"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Pajak, biaya & tip} tax_tip {Pajak & tip} fees_tip {Biaya & tip} fees {Biaya} other {Pajak & biaya}}",
     "reverted": "Pesanan #{id} dikembalikan",
-    "loyaltyBadge": "HADIAH"
+    "loyaltyBadge": "HADIAH",
+    "loyaltyReward": "Hadiah loyalitas"
   },
   "addOrder": {
     "catClosed": "Kategori {cat} ditutup untuk pesanan online di acara ini — disembunyikan dari pelanggan. Anda tetap bisa menambahkannya untuk pesanan langsung di truk; Anda akan diminta mengonfirmasi.",

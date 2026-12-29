@@ -199,7 +199,8 @@
     "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}",
     "addToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
     "usedFree": "Bepul: {item}",
-    "usedCapped": "{amount} chegirma: {item}"
+    "usedCapped": "{amount} chegirma: {item}",
+    "reward": "Sodiqlik mukofoti"
   },
   "emailNoteLoyalty": "tasdiq va sodiqlik kartangiz uchun"
 }

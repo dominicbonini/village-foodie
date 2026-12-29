@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Vergi, haqlar və çaypulu} tax_tip {Vergi və çaypulu} fees_tip {Haqlar və çaypulu} fees {Haqlar} other {Vergi və haqlar}}",
   "reverted": "Sifariş #{id} geri qaytarıldı",
-  "loyaltyBadge": "LOYALLIQ"
+  "loyaltyBadge": "LOYALLIQ",
+  "loyaltyReward": "Loyallıq mükafatı"
 }

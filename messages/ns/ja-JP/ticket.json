@@ -22,5 +22,6 @@
   "testId": "テスト",
   "testName": "テスト伝票",
   "testItem": "テスト伝票",
-  "loyaltySuffix": "{quantity}x {name} (特典)"
+  "loyaltySuffix": "{quantity}x {name} (特典)",
+  "loyaltyReward": "ロイヤルティ特典"
 }

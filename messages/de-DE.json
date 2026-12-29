@@ -200,7 +200,8 @@
       "nextReward": "Nächste Prämie: noch {n, plural, one {# Stempel} other {# Stempel}}",
       "addToUse": "🎁 {reward}: einen Artikel hinzufügen, um ihn einzulösen",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} Rabatt: {item}"
+      "usedCapped": "{amount} Rabatt: {item}",
+      "reward": "Treueprämie"
     },
     "emailNoteLoyalty": "für Ihre Bestätigung und Ihre Treuekarte"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Ihre Bestellung #{id} wurde geändert"
     },
     "offlineRejectReason": "Der Foodtruck hatte keine Internetverbindung, daher konnte diese Bestellung nicht bestätigt werden.",
-    "loyaltyLine": "{dish} (Treueprämie)"
+    "loyaltyLine": "{dish} (Treueprämie)",
+    "loyaltyReward": "Treueprämie"
   },
   "eventCard": {
     "live": "Live",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testbon",
     "testItem": "Testbon",
-    "loyaltySuffix": "{quantity}x {name} (PRÄMIE)"
+    "loyaltySuffix": "{quantity}x {name} (PRÄMIE)",
+    "loyaltyReward": "Treueprämie"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {MwSt., Gebühren & Trinkgeld} tax_tip {MwSt. & Trinkgeld} fees_tip {Gebühren & Trinkgeld} fees {Gebühren} other {MwSt. & Gebühren}}",
     "reverted": "Bestellung #{id} zurückgesetzt",
-    "loyaltyBadge": "PRÄMIE"
+    "loyaltyBadge": "PRÄMIE",
+    "loyaltyReward": "Treueprämie"
   },
   "addOrder": {
     "catClosed": "{cat} ist bei diesem Event für Online-Bestellungen geschlossen – für Kunden ausgeblendet. Für Bestellungen vor Ort können Sie es weiterhin hinzufügen; Sie werden um Bestätigung gebeten.",

@@ -28,8 +28,10 @@ import { isChoiceGroup, lineItemMinor, pickFreeItem, type FreePick, type PickLin
 import { offerFor, readMenuDishes, type RewardOffer } from './offer'
 import { hasKey, keysOf } from './keys'
 
-export const LOYALTY_CODE_PREFIX = 'LOYALTY:'
-export const isLoyaltyCode = (code: unknown): boolean => typeof code === 'string' && code.startsWith(LOYALTY_CODE_PREFIX)
+// loyalty-rewards-3: the marker lives in lib/loyalty/reward-line.ts (client-safe), so the kitchen card, the ticket and the customer's pages
+// read the same rule; re-exported here so every server caller keeps its import.
+import { LOYALTY_CODE_PREFIX, isLoyaltyCode } from './reward-line'
+export { LOYALTY_CODE_PREFIX, isLoyaltyCode }
 const REF = /^[A-Za-z0-9_-]{8,64}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 

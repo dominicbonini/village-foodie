@@ -22,5 +22,6 @@
   "testId": "테스트",
   "testName": "테스트 주문서",
   "testItem": "테스트 주문서",
-  "loyaltySuffix": "{quantity}x {name} (리워드)"
+  "loyaltySuffix": "{quantity}x {name} (리워드)",
+  "loyaltyReward": "단골 리워드"
 }

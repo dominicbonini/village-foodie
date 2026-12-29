@@ -200,7 +200,8 @@
       "nextReward": "Επόμενη επιβράβευση: ακόμη {n, plural, one {# σφραγίδα} other {# σφραγίδες}}",
       "addToUse": "🎁 {reward}: προσθέστε ένα για να την εξαργυρώσετε",
       "usedFree": "Δωρεάν: {item}",
-      "usedCapped": "Έκπτωση {amount}: {item}"
+      "usedCapped": "Έκπτωση {amount}: {item}",
+      "reward": "Δώρο πιστότητας"
     },
     "emailNoteLoyalty": "για την επιβεβαίωση και την κάρτα πιστότητάς σας"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Η παραγγελία σας #{id} ενημερώθηκε"
     },
     "offlineRejectReason": "Το food truck έχασε τη σύνδεσή του στο διαδίκτυο, οπότε δεν ήταν δυνατή η επιβεβαίωση αυτής της παραγγελίας.",
-    "loyaltyLine": "{dish} (δώρο πιστότητας)"
+    "loyaltyLine": "{dish} (δώρο πιστότητας)",
+    "loyaltyReward": "Δώρο πιστότητας"
   },
   "eventCard": {
     "live": "Σε εξέλιξη",
@@ -1329,7 +1331,8 @@
     "testId": "ΔΟΚΙΜΗ",
     "testName": "Δοκιμαστικό δελτίο",
     "testItem": "Δοκιμαστικό δελτίο",
-    "loyaltySuffix": "{quantity}x {name} (ΔΩΡΟ)"
+    "loyaltySuffix": "{quantity}x {name} (ΔΩΡΟ)",
+    "loyaltyReward": "Δώρο πιστότητας"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Φόροι, χρεώσεις & φιλοδώρημα} tax_tip {Φόροι & φιλοδώρημα} fees_tip {Χρεώσεις & φιλοδώρημα} fees {Χρεώσεις} other {Φόροι & χρεώσεις}}",
     "reverted": "Παραγγελία #{id}: επαναφορά",
-    "loyaltyBadge": "ΔΩΡΟ"
+    "loyaltyBadge": "ΔΩΡΟ",
+    "loyaltyReward": "Δώρο πιστότητας"
   },
   "addOrder": {
     "catClosed": "Η κατηγορία «{cat}» είναι κλειστή για online παραγγελίες σε αυτή την εκδήλωση — κρυφή για τους πελάτες. Μπορείτε ακόμη να την προσθέσετε για παραγγελία επί τόπου· θα σας ζητηθεί επιβεβαίωση.",

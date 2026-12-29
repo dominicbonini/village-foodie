@@ -200,7 +200,8 @@
       "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}",
       "addToUse": "🎁 {reward}: shtoni një për ta përdorur",
       "usedFree": "Falas: {item}",
-      "usedCapped": "{amount} zbritje: {item}"
+      "usedCapped": "{amount} zbritje: {item}",
+      "reward": "Shpërblim nga karta e besnikërisë"
     },
     "emailNoteLoyalty": "për konfirmimin dhe kartën e besnikërisë"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Porosia juaj #{id} është përditësuar"
     },
     "offlineRejectReason": "Furgoni humbi lidhjen me internetin, ndaj kjo porosi nuk mund të konfirmohej.",
-    "loyaltyLine": "{dish} (shpërblim nga karta e besnikërisë)"
+    "loyaltyLine": "{dish} (shpërblim nga karta e besnikërisë)",
+    "loyaltyReward": "Shpërblim nga karta e besnikërisë"
   },
   "eventCard": {
     "live": "Aktiv",
@@ -1329,7 +1331,8 @@
     "testId": "PROVË",
     "testName": "Tiketë prove",
     "testItem": "Tiketë prove",
-    "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)"
+    "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)",
+    "loyaltyReward": "Shpërblim nga karta e besnikërisë"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Taksa, tarifat dhe bakshishi} tax_tip {Taksa dhe bakshishi} fees_tip {Tarifat dhe bakshishi} fees {Tarifat} other {Taksa dhe tarifat}}",
     "reverted": "Porosia #{id} u kthye pas",
-    "loyaltyBadge": "BESNIKËRI"
+    "loyaltyBadge": "BESNIKËRI",
+    "loyaltyReward": "Shpërblim nga karta e besnikërisë"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} është e mbyllur për porositë online në këtë event — e fshehur për klientët. Mund të shtoni ende porosi në sportel; do t’ju kërkohet konfirmim.",

@@ -199,7 +199,8 @@
     "nextReward": "Proper premi: {n, plural, one {falta # segell} many {falten # segells} other {falten # segells}}",
     "addToUse": "🎁 {reward}: afegeix-ne un per fer-lo servir",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "{amount} de descompte: {item}"
+    "usedCapped": "{amount} de descompte: {item}",
+    "reward": "Premi de fidelitat"
   },
   "emailNoteLoyalty": "per a la confirmació i la targeta de fidelitat"
 }

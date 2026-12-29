@@ -200,7 +200,8 @@
       "nextReward": "Neste belønning: {n, plural, one {# stempel} other {# stempler}} igjen",
       "addToUse": "🎁 {reward}: legg til én for å bruke den",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} i rabatt: {item}"
+      "usedCapped": "{amount} i rabatt: {item}",
+      "reward": "Lojalitetsbelønning"
     },
     "emailNoteLoyalty": "for bekreftelsen og lojalitetskortet ditt"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Bestillingen din #{id} er endret"
     },
     "offlineRejectReason": "Matbilen mistet internettforbindelsen, så bestillingen kunne ikke bekreftes.",
-    "loyaltyLine": "{dish} (lojalitetsbelønning)"
+    "loyaltyLine": "{dish} (lojalitetsbelønning)",
+    "loyaltyReward": "Lojalitetsbelønning"
   },
   "eventCard": {
     "live": "Åpent nå",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testbong",
     "testItem": "Testbong",
-    "loyaltySuffix": "{quantity}x {name} (LOJALITET)"
+    "loyaltySuffix": "{quantity}x {name} (LOJALITET)",
+    "loyaltyReward": "Lojalitetsbelønning"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Mva., gebyrer og tips} tax_tip {Mva. og tips} fees_tip {Gebyrer og tips} fees {Gebyrer} other {Mva. og gebyrer}}",
     "reverted": "Bestilling #{id} tilbakestilt",
-    "loyaltyBadge": "LOJALITET"
+    "loyaltyBadge": "LOJALITET",
+    "loyaltyReward": "Lojalitetsbelønning"
   },
   "addOrder": {
     "catClosed": "{cat} er stengt for nettbestilling på dette arrangementet — skjult for kundene. Du kan fortsatt legge til i luka; du blir bedt om å bekrefte.",

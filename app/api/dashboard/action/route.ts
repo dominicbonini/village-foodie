@@ -272,6 +272,7 @@ async function deliverReadyEmail(order: any, truck: any) {
     deals: order.deals || [],
     slot: order.slot ?? null,
     discountAmt: order.discount_amt ?? 0,
+    discountCode: order.discount_code ?? null,   // loyalty-rewards-3: a money-off reward's line
     total: Number(order.total),
     charges: chargeSourceOf(order),   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
     notes: order.notes ?? null,
@@ -465,6 +466,7 @@ export async function POST(req: NextRequest) {
           deals: order.deals || [],
           slot: order.slot ?? null,
           discountAmt: order.discount_amt ?? 0,
+          discountCode: order.discount_code ?? null,   // loyalty-rewards-3
           total: Number(order.total),
           charges: chargeSourceOf(order),   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
           notes: order.notes ?? null,
@@ -1411,6 +1413,7 @@ export async function POST(req: NextRequest) {
           deals: emailDeals,
           slot: slotToShow,
           discountAmt: newDiscountAmt,
+          discountCode: order.discount_code ?? null,   // loyalty-rewards-3: the edit keeps a reward's marker
           total: newTotal,
           charges: editCharges.snapshot,   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
           notes: notes !== undefined ? notes : order.notes,
@@ -2648,6 +2651,7 @@ export async function POST(req: NextRequest) {
           items: manualEmailItems,
           deals: pricedDeals || [],
           discountAmt: serverDiscountAmt,
+          discountCode: walkupDiscountCode,   // loyalty-rewards-3: a money-off reward at the truck
           total: serverTotal,
           charges: walkupCharges.snapshot,   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
           notes: notes || null,
@@ -2977,7 +2981,7 @@ export async function POST(req: NextRequest) {
       // write would report SUCCESS for an order that never moved — while the booking, the capture and
       // the email still ran. That is the silent-no-op trap the cross-truck cancel hole hid behind.
       // france-notes-1: + line_notes, merged back below, so the email about the new time shows the lines' notes as before.
-      const { data: ordRow } = await supabase.from('orders').select('id,slot,event_date,event_id,customer_email,customer_name,items,deals,total,notes,discount_amt,currency,country,food_minor,tax_minor,tax_rate_milli,tax_label,tip_minor,tip_pct_bps,service_fee_minor,card_surcharge_minor,tax_breakdown,line_notes').eq('order_key', orderKey).eq('truck_id', truck.id).single()
+      const { data: ordRow } = await supabase.from('orders').select('id,slot,event_date,event_id,customer_email,customer_name,items,deals,total,notes,discount_amt,discount_code,currency,country,food_minor,tax_minor,tax_rate_milli,tax_label,tip_minor,tip_pct_bps,service_fee_minor,card_surcharge_minor,tax_breakdown,line_notes').eq('order_key', orderKey).eq('truck_id', truck.id).single()
       const ord = withLineNotes(ordRow)
       if (!ord?.slot) return NextResponse.json(await kErr('no_slot'), { status: 400 })
       const [h, m] = ord.slot.split(':').map(Number)
@@ -3042,6 +3046,7 @@ export async function POST(req: NextRequest) {
           slot: newSlot,
           slotAdjustedFrom: ord.slot,
           discountAmt: ord.discount_amt ?? 0,
+          discountCode: ord.discount_code ?? null,   // loyalty-rewards-3
           total: Number(ord.total),
           charges: chargeSourceOf(ord as Record<string, unknown>),   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
           notes: ord.notes ?? null,

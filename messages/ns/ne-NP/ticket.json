@@ -22,5 +22,6 @@
   "testId": "परीक्षण",
   "testName": "परीक्षण टिकट",
   "testItem": "परीक्षण टिकट",
-  "loyaltySuffix": "{quantity}x {name} (पुरस्कार)"
+  "loyaltySuffix": "{quantity}x {name} (पुरस्कार)",
+  "loyaltyReward": "लोयल्टी पुरस्कार"
 }

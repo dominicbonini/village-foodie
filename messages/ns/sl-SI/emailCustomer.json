@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Vaše naročilo #{id} je bilo posodobljeno"
   },
   "offlineRejectReason": "Food truck je izgubil internetno povezavo, zato tega naročila ni bilo mogoče potrditi.",
-  "loyaltyLine": "{dish} (nagrada s kartice zvestobe)"
+  "loyaltyLine": "{dish} (nagrada s kartice zvestobe)",
+  "loyaltyReward": "Nagrada s kartice zvestobe"
 }

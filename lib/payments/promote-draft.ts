@@ -579,6 +579,7 @@ export async function promoteDraft(
           items:        draft.items as never,
           deals:        (draft.deals ?? []) as never,
           discountAmt:  draft.discount_amt ?? 0,
+          discountCode: draft.discount_code ?? null,   // loyalty-rewards-3
           total:        draft.total,
           charges:      chargeSourceOf(draft as unknown as Record<string, unknown>),   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
           notes:        draft.notes ?? null,

@@ -22,5 +22,6 @@
   "testId": "測試",
   "testName": "測試廚房單",
   "testItem": "測試廚房單",
-  "loyaltySuffix": "{quantity}x {name} (獎勵)"
+  "loyaltySuffix": "{quantity}x {name} (獎勵)",
+  "loyaltyReward": "集點獎勵"
 }

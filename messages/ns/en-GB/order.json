@@ -200,6 +200,7 @@
     "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go",
     "addToUse": "🎁 {reward}: add one to use it",
     "usedFree": "Free: {item}",
-    "usedCapped": "{amount} off: {item}"
+    "usedCapped": "{amount} off: {item}",
+    "reward": "Loyalty reward"
   }
 }

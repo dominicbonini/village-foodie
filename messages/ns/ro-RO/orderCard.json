@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Taxe, comisioane și bacșiș} tax_tip {Taxe și bacșiș} fees_tip {Comisioane și bacșiș} fees {Comisioane} other {Taxe și comisioane}}",
   "reverted": "Comanda #{id}: modificare anulată",
-  "loyaltyBadge": "FIDELITATE"
+  "loyaltyBadge": "FIDELITATE",
+  "loyaltyReward": "Recompensă de pe cardul de fidelitate"
 }

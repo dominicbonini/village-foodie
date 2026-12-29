@@ -199,7 +199,8 @@
     "nextReward": "Hadiah berikutnya: {n, plural, other {# stempel}} lagi",
     "addToUse": "🎁 {reward}: tambahkan satu untuk memakainya",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "Potongan {amount}: {item}"
+    "usedCapped": "Potongan {amount}: {item}",
+    "reward": "Hadiah loyalitas"
   },
   "emailNoteLoyalty": "untuk konfirmasi dan kartu loyalitas Anda"
 }

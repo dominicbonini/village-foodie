@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Test fişi",
   "testItem": "Test fişi",
-  "loyaltySuffix": "{quantity}x {name} (ÖDÜL)"
+  "loyaltySuffix": "{quantity}x {name} (ÖDÜL)",
+  "loyaltyReward": "Sadakat ödülü"
 }

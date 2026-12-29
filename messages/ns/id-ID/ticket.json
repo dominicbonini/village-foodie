@@ -22,5 +22,6 @@
   "testId": "TES",
   "testName": "Tiket tes",
   "testItem": "Tiket tes",
-  "loyaltySuffix": "{quantity}x {name} (HADIAH)"
+  "loyaltySuffix": "{quantity}x {name} (HADIAH)",
+  "loyaltyReward": "Hadiah loyalitas"
 }

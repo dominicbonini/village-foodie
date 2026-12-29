@@ -200,7 +200,8 @@
       "nextReward": "Следваща награда: още {n, plural, one {# печат} other {# печата}}",
       "addToUse": "🎁 {reward}: добавете един, за да я използвате",
       "usedFree": "Безплатно: {item}",
-      "usedCapped": "{amount} отстъпка: {item}"
+      "usedCapped": "{amount} отстъпка: {item}",
+      "reward": "Награда за лоялност"
     },
     "emailNoteLoyalty": "за потвърждението и картата Ви за лоялност"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Поръчката Ви №{id} е променена"
     },
     "offlineRejectReason": "Фуд тръкът загуби връзка с интернет, затова поръчката не можа да бъде потвърдена.",
-    "loyaltyLine": "{dish} (награда за лоялност)"
+    "loyaltyLine": "{dish} (награда за лоялност)",
+    "loyaltyReward": "Награда за лоялност"
   },
   "eventCard": {
     "live": "Активно",
@@ -1329,7 +1331,8 @@
     "testId": "ТЕСТ",
     "testName": "Тестов бон",
     "testItem": "Тестов бон",
-    "loyaltySuffix": "{quantity}x {name} (ЛОЯЛНОСТ)"
+    "loyaltySuffix": "{quantity}x {name} (ЛОЯЛНОСТ)",
+    "loyaltyReward": "Награда за лоялност"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Данъци, такси и бакшиш} tax_tip {Данъци и бакшиш} fees_tip {Такси и бакшиш} fees {Такси} other {Данъци и такси}}",
     "reverted": "Поръчка №{id} е върната",
-    "loyaltyBadge": "ЛОЯЛНОСТ"
+    "loyaltyBadge": "ЛОЯЛНОСТ",
+    "loyaltyReward": "Награда за лоялност"
   },
   "addOrder": {
     "catClosed": "{cat}: затворено за онлайн поръчки за това събитие — скрито от клиентите. Пак можете да добавяте поръчки на място; ще бъдете помолени да потвърдите.",

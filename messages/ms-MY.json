@@ -200,7 +200,8 @@
       "nextReward": "Ganjaran seterusnya: {n, plural, other {# cop}} lagi",
       "addToUse": "🎁 {reward}: tambah satu untuk menggunakannya",
       "usedFree": "Percuma: {item}",
-      "usedCapped": "Potongan {amount}: {item}"
+      "usedCapped": "Potongan {amount}: {item}",
+      "reward": "Ganjaran kesetiaan"
     },
     "emailNoteLoyalty": "untuk pengesahan dan kad kesetiaan anda"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Pesanan anda #{id} telah dikemas kini"
     },
     "offlineRejectReason": "Van terputus sambungan internet, jadi pesanan ini tidak dapat disahkan.",
-    "loyaltyLine": "{dish} (ganjaran kesetiaan)"
+    "loyaltyLine": "{dish} (ganjaran kesetiaan)",
+    "loyaltyReward": "Ganjaran kesetiaan"
   },
   "eventCard": {
     "live": "Sedang berlangsung",
@@ -1329,7 +1331,8 @@
     "testId": "UJIAN",
     "testName": "Tiket ujian",
     "testItem": "Tiket ujian",
-    "loyaltySuffix": "{quantity}x {name} (GANJARAN)"
+    "loyaltySuffix": "{quantity}x {name} (GANJARAN)",
+    "loyaltyReward": "Ganjaran kesetiaan"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Cukai, yuran & tip} tax_tip {Cukai & tip} fees_tip {Yuran & tip} fees {Yuran} other {Cukai & yuran}}",
     "reverted": "Pesanan #{id} dikembalikan",
-    "loyaltyBadge": "GANJARAN"
+    "loyaltyBadge": "GANJARAN",
+    "loyaltyReward": "Ganjaran kesetiaan"
   },
   "addOrder": {
     "catClosed": "{cat} ditutup untuk pesanan dalam talian pada acara ini — disembunyikan daripada pelanggan. Anda masih boleh menambahnya untuk kaunter; anda akan diminta mengesahkan.",

@@ -64,6 +64,9 @@ export interface Order {
   items: OrderItem[]
   deals: { name: string; price?: number; slots: Record<string, string>; slotModifiers?: Record<string, { name: string; price: number }[]>; slotNotes?: Record<string, string> }[] | null
   total: number
+  /** loyalty-rewards-3: a money-off loyalty reward's marker and amount (major units), as `select('*')` delivers them — lib/loyalty/reward-line.ts. */
+  discount_code?: string | null
+  discount_amt?: number | null
   notes: string | null
   paid_at: string | null
   collected_at: string | null

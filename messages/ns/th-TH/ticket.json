@@ -22,5 +22,6 @@
   "testId": "ทดสอบ",
   "testName": "ใบทดสอบ",
   "testItem": "ใบทดสอบ",
-  "loyaltySuffix": "{quantity}x {name} (รางวัล)"
+  "loyaltySuffix": "{quantity}x {name} (รางวัล)",
+  "loyaltyReward": "รางวัลสะสมแต้ม"
 }

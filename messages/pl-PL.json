@@ -200,7 +200,8 @@
       "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}",
       "addToUse": "🎁 {reward}: dodaj jedną pozycję, żeby jej użyć",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} zniżki: {item}"
+      "usedCapped": "{amount} zniżki: {item}",
+      "reward": "Nagroda z karty lojalnościowej"
     },
     "emailNoteLoyalty": "do potwierdzenia i karty lojalnościowej"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Twoje zamówienie #{id} zostało zmienione"
     },
     "offlineRejectReason": "Food truck stracił połączenie z internetem, więc nie udało się potwierdzić tego zamówienia.",
-    "loyaltyLine": "{dish} (nagroda z karty lojalnościowej)"
+    "loyaltyLine": "{dish} (nagroda z karty lojalnościowej)",
+    "loyaltyReward": "Nagroda z karty lojalnościowej"
   },
   "eventCard": {
     "live": "Na żywo",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Bon testowy",
     "testItem": "Bon testowy",
-    "loyaltySuffix": "{quantity}x {name} (NAGRODA)"
+    "loyaltySuffix": "{quantity}x {name} (NAGRODA)",
+    "loyaltyReward": "Nagroda z karty lojalnościowej"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Podatek, opłaty i napiwek} tax_tip {Podatek i napiwek} fees_tip {Opłaty i napiwek} fees {Opłaty} other {Podatek i opłaty}}",
     "reverted": "Zamówienie #{id} cofnięte",
-    "loyaltyBadge": "NAGRODA"
+    "loyaltyBadge": "NAGRODA",
+    "loyaltyReward": "Nagroda z karty lojalnościowej"
   },
   "addOrder": {
     "catClosed": "Kategoria {cat} jest zamknięta dla zamówień online na tym wydarzeniu — ukryta przed klientami. Nadal możesz dodać zamówienie na miejscu; poprosimy o potwierdzenie.",

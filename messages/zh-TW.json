@@ -200,7 +200,8 @@
       "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵",
       "addToUse": "🎁 {reward}：加入一項適用品項即可使用",
       "usedFree": "免費：{item}",
-      "usedCapped": "折抵 {amount}：{item}"
+      "usedCapped": "折抵 {amount}：{item}",
+      "reward": "集點獎勵"
     },
     "emailNoteLoyalty": "用於確認信與集點卡"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
     "offlineRejectReason": "車輛的網路連線中斷，因此無法確認這筆訂單。",
-    "loyaltyLine": "{dish}（集點獎勵）"
+    "loyaltyLine": "{dish}（集點獎勵）",
+    "loyaltyReward": "集點獎勵"
   },
   "eventCard": {
     "live": "營業中",
@@ -1329,7 +1331,8 @@
     "testId": "測試",
     "testName": "測試廚房單",
     "testItem": "測試廚房單",
-    "loyaltySuffix": "{quantity}x {name} (獎勵)"
+    "loyaltySuffix": "{quantity}x {name} (獎勵)",
+    "loyaltyReward": "集點獎勵"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {稅金、費用與小費} tax_tip {稅金與小費} fees_tip {費用與小費} fees {費用} other {稅金與費用}}",
     "reverted": "訂單 #{id} 已還原",
-    "loyaltyBadge": "獎勵"
+    "loyaltyBadge": "獎勵",
+    "loyaltyReward": "集點獎勵"
   },
   "addOrder": {
     "catClosed": "此活動的線上點餐已關閉分類：{cat}（顧客看不到）。你仍可以為現場點餐加入，系統會請你確認。",

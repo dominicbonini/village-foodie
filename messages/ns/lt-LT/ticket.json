@@ -22,5 +22,6 @@
   "testId": "TESTAS",
   "testName": "Bandomasis kvitas",
   "testItem": "Bandomasis kvitas",
-  "loyaltySuffix": "{quantity}x {name} (DOVANA)"
+  "loyaltySuffix": "{quantity}x {name} (DOVANA)",
+  "loyaltyReward": "Lojalumo dovana"
 }

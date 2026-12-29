@@ -44,5 +44,6 @@
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Impostos, taxas e gorjeta} tax_tip {Impostos e gorjeta} fees_tip {Taxas e gorjeta} fees {Taxas} other {Impostos e taxas}}",
   "reverted": "Encomenda #{id} revertida",
-  "loyaltyBadge": "RECOMPENSA"
+  "loyaltyBadge": "RECOMPENSA",
+  "loyaltyReward": "Recompensa do cartão de fidelização"
 }

@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testbon",
   "testItem": "Testbon",
-  "loyaltySuffix": "{quantity}x {name} (PRÄMIE)"
+  "loyaltySuffix": "{quantity}x {name} (PRÄMIE)",
+  "loyaltyReward": "Treueprämie"
 }

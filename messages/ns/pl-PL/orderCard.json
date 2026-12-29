@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Podatek, opłaty i napiwek} tax_tip {Podatek i napiwek} fees_tip {Opłaty i napiwek} fees {Opłaty} other {Podatek i opłaty}}",
   "reverted": "Zamówienie #{id} cofnięte",
-  "loyaltyBadge": "NAGRODA"
+  "loyaltyBadge": "NAGRODA",
+  "loyaltyReward": "Nagroda z karty lojalnościowej"
 }

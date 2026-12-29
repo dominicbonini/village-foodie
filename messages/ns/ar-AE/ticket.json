@@ -22,5 +22,6 @@
   "testId": "تجربة",
   "testName": "تذكرة تجريبية",
   "testItem": "تذكرة تجريبية",
-  "loyaltySuffix": "{quantity}x {name} (ولاء)"
+  "loyaltySuffix": "{quantity}x {name} (ولاء)",
+  "loyaltyReward": "مكافأة ولاء"
 }

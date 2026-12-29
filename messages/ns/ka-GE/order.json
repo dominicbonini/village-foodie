@@ -199,7 +199,8 @@
     "nextReward": "შემდეგ ჯილდომდე დარჩა {n, plural, one {# შტამპი} other {# შტამპი}}",
     "addToUse": "🎁 {reward}: გამოსაყენებლად დაამატეთ ერთი",
     "usedFree": "უფასო: {item}",
-    "usedCapped": "{amount} ფასდაკლება: {item}"
+    "usedCapped": "{amount} ფასდაკლება: {item}",
+    "reward": "ლოიალობის ჯილდო"
   },
   "emailNoteLoyalty": "დადასტურებისა და ლოიალობის ბარათისთვის"
 }

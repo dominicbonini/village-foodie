@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Податки, збори й чайові} tax_tip {Податки й чайові} fees_tip {Збори й чайові} fees {Збори} other {Податки й збори}}",
   "reverted": "Замовлення #{id} повернуто до попереднього стану",
-  "loyaltyBadge": "НАГОРОДА"
+  "loyaltyBadge": "НАГОРОДА",
+  "loyaltyReward": "Нагорода за лояльність"
 }

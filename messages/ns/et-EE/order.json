@@ -199,7 +199,8 @@
     "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}",
     "addToUse": "🎁 {reward}: lisa üks, et seda kasutada",
     "usedFree": "Tasuta: {item}",
-    "usedCapped": "{amount} soodustust: {item}"
+    "usedCapped": "{amount} soodustust: {item}",
+    "reward": "Püsikliendipreemia"
   },
   "emailNoteLoyalty": "kinnituse ja püsikliendikaardi jaoks"
 }

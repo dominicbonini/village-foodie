@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {ພາສີ ຄ່າທຳນຽມ ແລະ ເງິນທິບ} tax_tip {ພາສີ ແລະ ເງິນທິບ} fees_tip {ຄ່າທຳນຽມ ແລະ ເງິນທິບ} fees {ຄ່າທຳນຽມ} other {ພາສີ ແລະ ຄ່າທຳນຽມ}}",
   "reverted": "ອໍເດີ້ #{id} ກັບຄືນສະຖານະເດີມແລ້ວ",
-  "loyaltyBadge": "ລາງວັນ"
+  "loyaltyBadge": "ລາງວັນ",
+  "loyaltyReward": "ລາງວັນລູກຄ້າປະຈຳ"
 }

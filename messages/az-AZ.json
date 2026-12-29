@@ -200,7 +200,8 @@
       "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}",
       "addToUse": "🎁 {reward}: istifadə etmək üçün birini əlavə edin",
       "usedFree": "Pulsuz: {item}",
-      "usedCapped": "{amount} endirim: {item}"
+      "usedCapped": "{amount} endirim: {item}",
+      "reward": "Loyallıq mükafatı"
     },
     "emailNoteLoyalty": "təsdiq və loyallıq kartınız üçün"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Sifarişiniz #{id} yeniləndi"
     },
     "offlineRejectReason": "Maşın internet bağlantısını itirdi, ona görə də bu sifarişi təsdiqləmək mümkün olmadı.",
-    "loyaltyLine": "{dish} (loyallıq mükafatı)"
+    "loyaltyLine": "{dish} (loyallıq mükafatı)",
+    "loyaltyReward": "Loyallıq mükafatı"
   },
   "eventCard": {
     "live": "Aktiv",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Test çeki",
     "testItem": "Test çeki",
-    "loyaltySuffix": "{quantity}x {name} (LOYALLIQ)"
+    "loyaltySuffix": "{quantity}x {name} (LOYALLIQ)",
+    "loyaltyReward": "Loyallıq mükafatı"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Vergi, haqlar və çaypulu} tax_tip {Vergi və çaypulu} fees_tip {Haqlar və çaypulu} fees {Haqlar} other {Vergi və haqlar}}",
     "reverted": "Sifariş #{id} geri qaytarıldı",
-    "loyaltyBadge": "LOYALLIQ"
+    "loyaltyBadge": "LOYALLIQ",
+    "loyaltyReward": "Loyallıq mükafatı"
   },
   "addOrder": {
     "catClosed": "{cat} — bu tədbirdə onlayn sifarişlər üçün bağlıdır və müştərilərdən gizlədilib. Yerində sifariş üçün yenə də əlavə edə bilərsiniz; sizdən təsdiq istəniləcək.",

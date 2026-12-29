@@ -200,7 +200,8 @@
       "nextReward": "រង្វាន់បន្ទាប់៖ នៅសល់ {n, plural, other {# ត្រា}} ទៀត",
       "addToUse": "🎁 {reward}៖ បន្ថែមមួយ ដើម្បីប្រើវា",
       "usedFree": "ឥតគិតថ្លៃ: {item}",
-      "usedCapped": "បញ្ចុះតម្លៃ {amount}: {item}"
+      "usedCapped": "បញ្ចុះតម្លៃ {amount}: {item}",
+      "reward": "រង្វាន់ភាពស្មោះត្រង់"
     },
     "emailNoteLoyalty": "សម្រាប់ការបញ្ជាក់ និងកាតភាពស្មោះត្រង់របស់អ្នក"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "ការកុម្ម៉ង់ #{id} របស់អ្នកត្រូវបានកែ"
     },
     "offlineRejectReason": "ឡានបានបាត់ការតភ្ជាប់អ៊ីនធឺណិត ដូច្នេះការកុម្ម៉ង់នេះមិនអាចបញ្ជាក់បានទេ។",
-    "loyaltyLine": "{dish} (រង្វាន់ភាពស្មោះត្រង់)"
+    "loyaltyLine": "{dish} (រង្វាន់ភាពស្មោះត្រង់)",
+    "loyaltyReward": "រង្វាន់ភាពស្មោះត្រង់"
   },
   "eventCard": {
     "live": "កំពុងដំណើរការ",
@@ -1329,7 +1331,8 @@
     "testId": "សាកល្បង",
     "testName": "បង្កាន់ដៃសាកល្បង",
     "testItem": "បង្កាន់ដៃសាកល្បង",
-    "loyaltySuffix": "{quantity}x {name} (រង្វាន់)"
+    "loyaltySuffix": "{quantity}x {name} (រង្វាន់)",
+    "loyaltyReward": "រង្វាន់ភាពស្មោះត្រង់"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {ពន្ធ ថ្លៃសេវា និងទឹកតែ} tax_tip {ពន្ធ និងទឹកតែ} fees_tip {ថ្លៃសេវា និងទឹកតែ} fees {ថ្លៃសេវា} other {ពន្ធ និងថ្លៃសេវា}}",
     "reverted": "ការកុម្ម៉ង់ #{id} ត្រូវបានត្រឡប់ទៅដូចដើមវិញ",
-    "loyaltyBadge": "រង្វាន់"
+    "loyaltyBadge": "រង្វាន់",
+    "loyaltyReward": "រង្វាន់ភាពស្មោះត្រង់"
   },
   "addOrder": {
     "catClosed": "{cat} បានបិទសម្រាប់ការកុម្ម៉ង់អនឡាញក្នុងព្រឹត្តិការណ៍នេះ — លាក់ពីអតិថិជន។ អ្នកនៅតែអាចបន្ថែមសម្រាប់ការកុម្ម៉ង់នៅនឹងកន្លែងបាន ហើយអ្នកនឹងត្រូវបញ្ជាក់។",

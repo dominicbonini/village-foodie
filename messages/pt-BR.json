@@ -200,7 +200,8 @@
       "nextReward": "Próxima recompensa: {n, plural, one {falta # carimbo} many {faltam # de carimbos} other {faltam # carimbos}}",
       "addToUse": "🎁 {reward}: adicione um para usar",
       "usedFree": "Grátis: {item}",
-      "usedCapped": "{amount} de desconto: {item}"
+      "usedCapped": "{amount} de desconto: {item}",
+      "reward": "Recompensa do cartão fidelidade"
     },
     "emailNoteLoyalty": "para a confirmação e o cartão fidelidade"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Seu pedido nº {id} foi atualizado"
     },
     "offlineRejectReason": "O food truck ficou sem internet, então não foi possível confirmar este pedido.",
-    "loyaltyLine": "{dish} (recompensa do cartão fidelidade)"
+    "loyaltyLine": "{dish} (recompensa do cartão fidelidade)",
+    "loyaltyReward": "Recompensa do cartão fidelidade"
   },
   "eventCard": {
     "live": "Aberto agora",
@@ -1329,7 +1331,8 @@
     "testId": "TESTE",
     "testName": "Comanda de teste",
     "testItem": "Comanda de teste",
-    "loyaltySuffix": "{quantity}x {name} (FIDELIDADE)"
+    "loyaltySuffix": "{quantity}x {name} (FIDELIDADE)",
+    "loyaltyReward": "Recompensa do cartão fidelidade"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Tributos, taxas e gorjeta} tax_tip {Tributos e gorjeta} fees_tip {Taxas e gorjeta} fees {Taxas} other {Tributos e taxas}}",
     "reverted": "Pedido nº {id} revertido",
-    "loyaltyBadge": "FIDELIDADE"
+    "loyaltyBadge": "FIDELIDADE",
+    "loyaltyReward": "Recompensa do cartão fidelidade"
   },
   "addOrder": {
     "catClosed": "{cat} está fechado para pedidos online neste evento — oculto para os clientes. Você ainda pode adicionar no balcão; vamos pedir sua confirmação.",

@@ -199,7 +199,8 @@
     "nextReward": "次の特典まであと{n, plural, other {スタンプ#個}}",
     "addToUse": "🎁 {reward}：対象商品を追加するとご利用いただけます",
     "usedFree": "無料：{item}",
-    "usedCapped": "{amount}引き：{item}"
+    "usedCapped": "{amount}引き：{item}",
+    "reward": "ロイヤルティ特典"
   },
   "emailNoteLoyalty": "確認メールとポイントカードに使用します"
 }

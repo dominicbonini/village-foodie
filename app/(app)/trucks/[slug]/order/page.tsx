@@ -2982,6 +2982,7 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
         cardFallbackNotice={false}
         money={confirmOrder.money ?? null}
         loyalty={(confirmOrder.loyalty ?? null) as OrderLoyaltyView | null}
+        rewardOff={Number((confirmOrder as { loyaltyRewardOff?: unknown }).loyaltyRewardOff) || 0}
         time={confirmOrder.time ?? null}
         // delivery-1: only a delivery order's response carries `delivery`; 'collected' is "Out for delivery".
         delivery={confirmOrder.order_type === 'delivery' && confirmOrder.delivery ? {
@@ -3074,6 +3075,8 @@ export default function OrderPage({ params }: { params: Promise<{ slug: string }
       money={truck?.money ?? null}
       time={pageTs}
       loyalty={submittedLoyalty}
+      // loyalty-rewards-3: the money-off reward as the checkout showed it (the basket is frozen once placed; a promo code is not a reward)
+      rewardOff={!appliedCode && loyaltyDiscount ? discountAmt : 0}
     />
   )
 
@@ -5077,7 +5080,7 @@ export interface ConfirmationDeal {
 function OrderConfirmation({
   slug, truck, truckName, orderId, autoAccepted,
   confirmedSlot, requestedSlot, slotChanged, asapEstimate, preferredSlot,
-  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time, delivery = null, loyalty = null,
+  lines, deals, total, charges, paymentStatus, email, cardFallbackNotice, money, time, delivery = null, loyalty = null, rewardOff = 0,
 }: {
   slug: string
   truck: TruckData | null
@@ -5108,6 +5111,8 @@ function OrderConfirmation({
   delivery?: { address: DeliveryAddress | null; lines?: string[] | null; mins: number; out: boolean } | null
   /** loyalty-2: the stamp card (only when the server sent one). */
   loyalty?: OrderLoyaltyView | null
+  /** loyalty-rewards-3: what a money-off loyalty reward took off (major units) — "Loyalty reward −£3.00" above Total; 0 = no line. */
+  rewardOff?: number
 }) {
   const t = useT('order')
   const tDel = useT('delivery')
@@ -5236,6 +5241,13 @@ function OrderConfirmation({
             ))}
             {/* Phase 3 screens: Subtotal, tax, fee and tip — nothing at all for a UK order. */}
             <ChargeRows charges={charges} amount={amount} />
+            {/* loyalty-rewards-3: why the total is lower than the dishes — a money-off loyalty reward (a free item shows as its own line). */}
+            {rewardOff > 0 && (
+              <div className="flex justify-between text-xs" data-loyalty-reward-line="">
+                <span className="text-green-600">{t('loyalty.reward')}</span>
+                <span className="text-green-600 font-medium whitespace-nowrap">−{amount(rewardOff)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-sm border-t border-slate-200 pt-2">
               <span className="font-black text-slate-900">{t('total')}</span>
               <span className="font-black text-slate-900">{amount(total)}</span>

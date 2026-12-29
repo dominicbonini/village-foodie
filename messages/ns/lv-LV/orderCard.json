@@ -44,5 +44,6 @@
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Nodokļi, maksas un dzeramnauda} tax_tip {Nodokļi un dzeramnauda} fees_tip {Maksas un dzeramnauda} fees {Maksas} other {Nodokļi un maksas}}",
   "reverted": "Pasūtījuma #{id} izmaiņa atsaukta",
-  "loyaltyBadge": "BALVA"
+  "loyaltyBadge": "BALVA",
+  "loyaltyReward": "Lojalitātes balva"
 }

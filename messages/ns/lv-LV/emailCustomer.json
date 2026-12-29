@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Jūsu pasūtījums #{id} ir mainīts"
   },
   "offlineRejectReason": "Busiņam pazuda interneta savienojums, tāpēc šo pasūtījumu nevarēja apstiprināt.",
-  "loyaltyLine": "{dish} (lojalitātes balva)"
+  "loyaltyLine": "{dish} (lojalitātes balva)",
+  "loyaltyReward": "Lojalitātes balva"
 }

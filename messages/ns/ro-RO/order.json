@@ -199,7 +199,8 @@
     "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}",
     "addToUse": "🎁 {reward}: adăugați unul ca s-o folosiți",
     "usedFree": "Gratuit: {item}",
-    "usedCapped": "Reducere de {amount}: {item}"
+    "usedCapped": "Reducere de {amount}: {item}",
+    "reward": "Recompensă de pe cardul de fidelitate"
   },
   "emailNoteLoyalty": "pentru confirmare și cardul de fidelitate"
 }

@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Ticket de test",
   "testItem": "Ticket de test",
-  "loyaltySuffix": "{quantity}x {name} (FIDÉLITÉ)"
+  "loyaltySuffix": "{quantity}x {name} (FIDÉLITÉ)",
+  "loyaltyReward": "Récompense fidélité"
 }

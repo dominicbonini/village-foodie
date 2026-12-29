@@ -199,7 +199,8 @@
     "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል",
     "addToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
     "usedFree": "ነፃ: {item}",
-    "usedCapped": "{amount} ቅናሽ: {item}"
+    "usedCapped": "{amount} ቅናሽ: {item}",
+    "reward": "የታማኝነት ሽልማት"
   },
   "emailNoteLoyalty": "ለማረጋገጫዎ እና ለታማኝነት ካርድዎ"
 }

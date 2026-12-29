@@ -199,7 +199,8 @@
     "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}",
     "addToUse": "🎁 {reward}: dodajte enega, da jo izkoristite",
     "usedFree": "Brezplačno: {item}",
-    "usedCapped": "{amount} popusta: {item}"
+    "usedCapped": "{amount} popusta: {item}",
+    "reward": "Nagrada s kartice zvestobe"
   },
   "emailNoteLoyalty": "za potrditev in kartico zvestobe"
 }

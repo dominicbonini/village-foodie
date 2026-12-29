@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testtšekk",
   "testItem": "Testtšekk",
-  "loyaltySuffix": "{quantity}x {name} (PREEMIA)"
+  "loyaltySuffix": "{quantity}x {name} (PREEMIA)",
+  "loyaltyReward": "Püsikliendipreemia"
 }

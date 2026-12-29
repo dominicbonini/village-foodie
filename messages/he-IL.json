@@ -200,7 +200,8 @@
       "nextReward": "ההטבה הבאה: עוד {n, plural, one {חותמת אחת} two {שתי חותמות} other {# חותמות}}",
       "addToUse": "🎁 {reward}: הוסיפו פריט כדי לממש",
       "usedFree": "חינם: {item}",
-      "usedCapped": "הנחה של {amount}: {item}"
+      "usedCapped": "הנחה של {amount}: {item}",
+      "reward": "הטבת מועדון"
     },
     "emailNoteLoyalty": "לאישור ולכרטיס המועדון שלכם"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "ההזמנה שלכם #{id} עודכנה"
     },
     "offlineRejectReason": "הרכב איבד את החיבור לאינטרנט, ולכן לא ניתן היה לאשר את ההזמנה הזו.",
-    "loyaltyLine": "{dish} (הטבת מועדון)"
+    "loyaltyLine": "{dish} (הטבת מועדון)",
+    "loyaltyReward": "הטבת מועדון"
   },
   "eventCard": {
     "live": "פעיל",
@@ -1329,7 +1331,8 @@
     "testId": "בדיקה",
     "testName": "בון בדיקה",
     "testItem": "בון בדיקה",
-    "loyaltySuffix": "{quantity}x {name} (הטבה)"
+    "loyaltySuffix": "{quantity}x {name} (הטבה)",
+    "loyaltyReward": "הטבת מועדון"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💷",
     "chargesSummary": "{parts, select, tax_fees_tip {מס, דמי שירות וטיפ} tax_tip {מס וטיפ} fees_tip {דמי שירות וטיפ} fees {דמי שירות} other {מס ודמי שירות}}",
     "reverted": "הזמנה #{id} הוחזרה למצב הקודם",
-    "loyaltyBadge": "הטבה"
+    "loyaltyBadge": "הטבה",
+    "loyaltyReward": "הטבת מועדון"
   },
   "addOrder": {
     "catClosed": "הקטגוריה {cat} סגורה להזמנות אונליין באירוע הזה — היא מוסתרת מהלקוחות. עדיין אפשר להוסיף ממנה בהזמנה במקום; תתבקשו לאשר.",

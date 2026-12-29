@@ -199,7 +199,8 @@
     "nextReward": "পরের রিওয়ার্ড: আর {n, plural, one {# স্ট্যাম্প} other {# স্ট্যাম্প}} বাকি",
     "addToUse": "🎁 {reward}: ব্যবহার করতে একটি যোগ করুন",
     "usedFree": "ফ্রি: {item}",
-    "usedCapped": "{amount} ছাড়: {item}"
+    "usedCapped": "{amount} ছাড়: {item}",
+    "reward": "লয়্যালটি রিওয়ার্ড"
   },
   "emailNoteLoyalty": "আপনার কনফার্মেশন ও লয়্যালটি কার্ডের জন্য"
 }

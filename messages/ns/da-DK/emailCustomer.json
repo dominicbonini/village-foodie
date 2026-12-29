@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Din bestilling #{id} er blevet opdateret"
   },
   "offlineRejectReason": "Foodtrucken mistede forbindelsen til internettet, så bestillingen kunne ikke bekræftes.",
-  "loyaltyLine": "{dish} (loyalitetsbelønning)"
+  "loyaltyLine": "{dish} (loyalitetsbelønning)",
+  "loyaltyReward": "Loyalitetsbelønning"
 }

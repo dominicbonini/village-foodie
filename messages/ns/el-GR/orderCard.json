@@ -44,5 +44,6 @@
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Φόροι, χρεώσεις & φιλοδώρημα} tax_tip {Φόροι & φιλοδώρημα} fees_tip {Χρεώσεις & φιλοδώρημα} fees {Χρεώσεις} other {Φόροι & χρεώσεις}}",
   "reverted": "Παραγγελία #{id}: επαναφορά",
-  "loyaltyBadge": "ΔΩΡΟ"
+  "loyaltyBadge": "ΔΩΡΟ",
+  "loyaltyReward": "Δώρο πιστότητας"
 }

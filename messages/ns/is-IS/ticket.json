@@ -22,5 +22,6 @@
   "testId": "PRÓF",
   "testName": "Prófunarmiði",
   "testItem": "Prófunarmiði",
-  "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)"
+  "loyaltySuffix": "{quantity}x {name} (VERÐLAUN)",
+  "loyaltyReward": "Vildarverðlaun"
 }

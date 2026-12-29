@@ -22,5 +22,6 @@
   "testId": "ТЕСТ",
   "testName": "Тестов бон",
   "testItem": "Тестов бон",
-  "loyaltySuffix": "{quantity}x {name} (ЛОЯЛНОСТ)"
+  "loyaltySuffix": "{quantity}x {name} (ЛОЯЛНОСТ)",
+  "loyaltyReward": "Награда за лоялност"
 }

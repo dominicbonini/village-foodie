@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Rendelése (#{id}) módosult"
   },
   "offlineRejectReason": "A food truck elvesztette az internetkapcsolatot, ezért ezt a rendelést nem lehetett megerősíteni.",
-  "loyaltyLine": "{dish} (hűségjutalom)"
+  "loyaltyLine": "{dish} (hűségjutalom)",
+  "loyaltyReward": "Hűségjutalom"
 }

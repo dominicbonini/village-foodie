@@ -200,7 +200,8 @@
       "nextReward": "Keyingi mukofotgacha yana {n, plural, one {# ta muhr} other {# ta muhr}}",
       "addToUse": "🎁 {reward}: foydalanish uchun bittasini qo‘shing",
       "usedFree": "Bepul: {item}",
-      "usedCapped": "{amount} chegirma: {item}"
+      "usedCapped": "{amount} chegirma: {item}",
+      "reward": "Sodiqlik mukofoti"
     },
     "emailNoteLoyalty": "tasdiq va sodiqlik kartangiz uchun"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Buyurtmangiz #{id} yangilandi"
     },
     "offlineRejectReason": "Furgon internet aloqasini yoʻqotdi, shuning uchun bu buyurtmani tasdiqlab boʻlmadi.",
-    "loyaltyLine": "{dish} (sodiqlik mukofoti)"
+    "loyaltyLine": "{dish} (sodiqlik mukofoti)",
+    "loyaltyReward": "Sodiqlik mukofoti"
   },
   "eventCard": {
     "live": "Faol",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Test cheki",
     "testItem": "Test cheki",
-    "loyaltySuffix": "{quantity}x {name} (MUKOFOT)"
+    "loyaltySuffix": "{quantity}x {name} (MUKOFOT)",
+    "loyaltyReward": "Sodiqlik mukofoti"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Soliq, yigʻimlar va choychaqa} tax_tip {Soliq va choychaqa} fees_tip {Yigʻimlar va choychaqa} fees {Yigʻimlar} other {Soliq va yigʻimlar}}",
     "reverted": "Buyurtma #{id}: oʻzgarish bekor qilindi",
-    "loyaltyBadge": "MUKOFOT"
+    "loyaltyBadge": "MUKOFOT",
+    "loyaltyReward": "Sodiqlik mukofoti"
   },
   "addOrder": {
     "catClosed": "{cat}: bu tadbirda onlayn buyurtmalar uchun yopiq — mijozlardan yashirilgan. Siz baribir sotuv oynasi uchun buyurtma qoʻsha olasiz; tasdiqlash soʻraladi.",

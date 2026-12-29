@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {Moms, avgifter & dricks} tax_tip {Moms & dricks} fees_tip {Avgifter & dricks} fees {Avgifter} other {Moms & avgifter}}",
   "reverted": "Beställning #{id} återställd",
-  "loyaltyBadge": "BELÖNING"
+  "loyaltyBadge": "BELÖNING",
+  "loyaltyReward": "Lojalitetsbelöning"
 }

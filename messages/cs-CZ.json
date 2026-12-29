@@ -200,7 +200,8 @@
       "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}",
       "addToUse": "🎁 {reward}: přidejte jednu položku a uplatněte ji",
       "usedFree": "Zdarma: {item}",
-      "usedCapped": "Sleva {amount}: {item}"
+      "usedCapped": "Sleva {amount}: {item}",
+      "reward": "Věrnostní odměna"
     },
     "emailNoteLoyalty": "pro potvrzení a věrnostní kartu"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Vaše objednávka #{id} byla upravena"
     },
     "offlineRejectReason": "Food truck ztratil připojení k internetu, takže tuto objednávku nebylo možné potvrdit.",
-    "loyaltyLine": "{dish} (věrnostní odměna)"
+    "loyaltyLine": "{dish} (věrnostní odměna)",
+    "loyaltyReward": "Věrnostní odměna"
   },
   "eventCard": {
     "live": "Probíhá",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testovací lístek",
     "testItem": "Testovací lístek",
-    "loyaltySuffix": "{quantity}x {name} (VĚRNOST)"
+    "loyaltySuffix": "{quantity}x {name} (VĚRNOST)",
+    "loyaltyReward": "Věrnostní odměna"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Daň, poplatky a spropitné} tax_tip {Daň a spropitné} fees_tip {Poplatky a spropitné} fees {Poplatky} other {Daň a poplatky}}",
     "reverted": "Objednávka #{id} vrácena zpět",
-    "loyaltyBadge": "VĚRNOST"
+    "loyaltyBadge": "VĚRNOST",
+    "loyaltyReward": "Věrnostní odměna"
   },
   "addOrder": {
     "catClosed": "Kategorie {cat} je pro tuto akci uzavřená pro online objednávky — zákazníci ji nevidí. Pro objednávky na místě ji přidat můžete; budete požádáni o potvrzení.",

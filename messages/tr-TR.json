@@ -200,7 +200,8 @@
       "nextReward": "Sonraki ödüle {n, plural, one {# damga} other {# damga}} kaldı",
       "addToUse": "🎁 {reward}: kullanmak için bir tane ekleyin",
       "usedFree": "Ücretsiz: {item}",
-      "usedCapped": "{amount} indirim: {item}"
+      "usedCapped": "{amount} indirim: {item}",
+      "reward": "Sadakat ödülü"
     },
     "emailNoteLoyalty": "onay ve sadakat kartınız için"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Sipariş #{id} güncellendi"
     },
     "offlineRejectReason": "Aracın internet bağlantısı koptuğu için bu sipariş onaylanamadı.",
-    "loyaltyLine": "{dish} (sadakat ödülü)"
+    "loyaltyLine": "{dish} (sadakat ödülü)",
+    "loyaltyReward": "Sadakat ödülü"
   },
   "eventCard": {
     "live": "Canlı",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Test fişi",
     "testItem": "Test fişi",
-    "loyaltySuffix": "{quantity}x {name} (ÖDÜL)"
+    "loyaltySuffix": "{quantity}x {name} (ÖDÜL)",
+    "loyaltyReward": "Sadakat ödülü"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Vergi, ücretler ve bahşiş} tax_tip {Vergi ve bahşiş} fees_tip {Ücretler ve bahşiş} fees {Ücretler} other {Vergi ve ücretler}}",
     "reverted": "Sipariş #{id} geri alındı",
-    "loyaltyBadge": "ÖDÜL"
+    "loyaltyBadge": "ÖDÜL",
+    "loyaltyReward": "Sadakat ödülü"
   },
   "addOrder": {
     "catClosed": "{cat} bu etkinlikte online siparişlere kapalı — müşterilerden gizlendi. Tezgâhtaki siparişler için yine de ekleyebilirsiniz; onaylamanız istenecek.",

@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testbon",
   "testItem": "Testbon",
-  "loyaltySuffix": "{quantity}x {name} (BELONING)"
+  "loyaltySuffix": "{quantity}x {name} (BELONING)",
+  "loyaltyReward": "Spaarbeloning"
 }

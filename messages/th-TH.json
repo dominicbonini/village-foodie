@@ -200,7 +200,8 @@
       "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}",
       "addToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
       "usedFree": "ฟรี: {item}",
-      "usedCapped": "ลด {amount}: {item}"
+      "usedCapped": "ลด {amount}: {item}",
+      "reward": "รางวัลสะสมแต้ม"
     },
     "emailNoteLoyalty": "สำหรับอีเมลยืนยันและบัตรสะสมแต้ม"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "คำสั่งซื้อ #{id} ของคุณมีการอัปเดต"
     },
     "offlineRejectReason": "รถขาดการเชื่อมต่ออินเทอร์เน็ต จึงไม่สามารถยืนยันคำสั่งซื้อนี้ได้",
-    "loyaltyLine": "{dish} (รางวัลสะสมแต้ม)"
+    "loyaltyLine": "{dish} (รางวัลสะสมแต้ม)",
+    "loyaltyReward": "รางวัลสะสมแต้ม"
   },
   "eventCard": {
     "live": "กำลังเปิดขาย",
@@ -1329,7 +1331,8 @@
     "testId": "ทดสอบ",
     "testName": "ใบทดสอบ",
     "testItem": "ใบทดสอบ",
-    "loyaltySuffix": "{quantity}x {name} (รางวัล)"
+    "loyaltySuffix": "{quantity}x {name} (รางวัล)",
+    "loyaltyReward": "รางวัลสะสมแต้ม"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {ภาษี ค่าธรรมเนียม และทิป} tax_tip {ภาษีและทิป} fees_tip {ค่าธรรมเนียมและทิป} fees {ค่าธรรมเนียม} other {ภาษีและค่าธรรมเนียม}}",
     "reverted": "ย้อนกลับออเดอร์ #{id} แล้ว",
-    "loyaltyBadge": "รางวัล"
+    "loyaltyBadge": "รางวัล",
+    "loyaltyReward": "รางวัลสะสมแต้ม"
   },
   "addOrder": {
     "catClosed": "{cat} ปิดรับออเดอร์ออนไลน์ในอีเวนต์นี้ — ลูกค้าจะไม่เห็น คุณยังเพิ่มให้ลูกค้าหน้ารถได้ แต่ระบบจะขอให้ยืนยัน",

@@ -200,7 +200,8 @@
       "nextReward": "ቀጣይ ሽልማት፦ {n, plural, one {# ማህተም} other {# ማህተሞች}} ቀርቷል",
       "addToUse": "🎁 {reward}፦ ለመጠቀም አንድ ይጨምሩ",
       "usedFree": "ነፃ: {item}",
-      "usedCapped": "{amount} ቅናሽ: {item}"
+      "usedCapped": "{amount} ቅናሽ: {item}",
+      "reward": "የታማኝነት ሽልማት"
     },
     "emailNoteLoyalty": "ለማረጋገጫዎ እና ለታማኝነት ካርድዎ"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "ትዕዛዝዎ #{id} ተሻሽሏል"
     },
     "offlineRejectReason": "ተሽከርካሪው የኢንተርኔት ግንኙነቱን ስላጣ ይህ ትዕዛዝ ሊረጋገጥ አልቻለም።",
-    "loyaltyLine": "{dish} (የታማኝነት ሽልማት)"
+    "loyaltyLine": "{dish} (የታማኝነት ሽልማት)",
+    "loyaltyReward": "የታማኝነት ሽልማት"
   },
   "eventCard": {
     "live": "በሂደት ላይ",
@@ -1329,7 +1331,8 @@
     "testId": "ሙከራ",
     "testName": "የሙከራ ወረቀት",
     "testItem": "የሙከራ ወረቀት",
-    "loyaltySuffix": "{quantity}x {name} (ታማኝነት)"
+    "loyaltySuffix": "{quantity}x {name} (ታማኝነት)",
+    "loyaltyReward": "የታማኝነት ሽልማት"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {ታክስ፣ የአገልግሎት ክፍያዎች እና ጉርሻ} tax_tip {ታክስ እና ጉርሻ} fees_tip {የአገልግሎት ክፍያዎች እና ጉርሻ} fees {የአገልግሎት ክፍያዎች} other {ታክስ እና የአገልግሎት ክፍያዎች}}",
     "reverted": "ትዕዛዝ #{id} ወደ ቀድሞው ተመልሷል",
-    "loyaltyBadge": "ታማኝነት"
+    "loyaltyBadge": "ታማኝነት",
+    "loyaltyReward": "የታማኝነት ሽልማት"
   },
   "addOrder": {
     "catClosed": "{cat} በዚህ ዝግጅት ለኦንላይን ትዕዛዞች ዝግ ነው — ከደንበኞች ተደብቋል። አሁንም በቦታው ለሚሰጥ ትዕዛዝ ማከል ይችላሉ፤ እንዲያረጋግጡ ይጠየቃሉ።",

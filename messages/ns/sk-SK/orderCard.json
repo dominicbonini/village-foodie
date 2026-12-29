@@ -44,5 +44,6 @@
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {Daň, poplatky a sprepitné} tax_tip {Daň a sprepitné} fees_tip {Poplatky a sprepitné} fees {Poplatky} other {Daň a poplatky}}",
   "reverted": "Objednávka #{id} vrátená späť",
-  "loyaltyBadge": "VERNOSŤ"
+  "loyaltyBadge": "VERNOSŤ",
+  "loyaltyReward": "Odmena z vernostnej karty"
 }

@@ -199,7 +199,8 @@
     "nextReward": "Do ďalšej odmeny: ešte {n, plural, one {# pečiatka} few {# pečiatky} many {# pečiatky} other {# pečiatok}}",
     "addToUse": "🎁 {reward}: pridajte jednu položku a uplatnite ju",
     "usedFree": "Zadarmo: {item}",
-    "usedCapped": "Zľava {amount}: {item}"
+    "usedCapped": "Zľava {amount}: {item}",
+    "reward": "Odmena z vernostnej karty"
   },
   "emailNoteLoyalty": "na potvrdenie a vernostnú kartu"
 }

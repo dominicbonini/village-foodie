@@ -199,7 +199,8 @@
     "nextReward": "Shpërblimi tjetër: edhe {n, plural, one {# vulë} other {# vula}}",
     "addToUse": "🎁 {reward}: shtoni një për ta përdorur",
     "usedFree": "Falas: {item}",
-    "usedCapped": "{amount} zbritje: {item}"
+    "usedCapped": "{amount} zbritje: {item}",
+    "reward": "Shpërblim nga karta e besnikërisë"
   },
   "emailNoteLoyalty": "për konfirmimin dhe kartën e besnikërisë"
 }

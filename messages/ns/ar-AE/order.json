@@ -199,7 +199,8 @@
     "nextReward": "المكافأة التالية: بقي {n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}}",
     "addToUse": "🎁 {reward}: أضف صنفًا لاستخدامها",
     "usedFree": "مجانًا: {item}",
-    "usedCapped": "خصم {amount}: {item}"
+    "usedCapped": "خصم {amount}: {item}",
+    "reward": "مكافأة ولاء"
   },
   "emailNoteLoyalty": "لتأكيد طلبك وبطاقة الولاء"
 }

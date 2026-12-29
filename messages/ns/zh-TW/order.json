@@ -199,7 +199,8 @@
     "nextReward": "再集 {n, plural, other {# 點}}即可兌換下一個獎勵",
     "addToUse": "🎁 {reward}：加入一項適用品項即可使用",
     "usedFree": "免費：{item}",
-    "usedCapped": "折抵 {amount}：{item}"
+    "usedCapped": "折抵 {amount}：{item}",
+    "reward": "集點獎勵"
   },
   "emailNoteLoyalty": "用於確認信與集點卡"
 }

@@ -200,7 +200,8 @@
       "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}",
       "addToUse": "🎁 {reward}: lisää yksi käyttääksesi sen",
       "usedFree": "Ilmainen: {item}",
-      "usedCapped": "{amount} alennusta: {item}"
+      "usedCapped": "{amount} alennusta: {item}",
+      "reward": "Kanta-asiakaspalkinto"
     },
     "emailNoteLoyalty": "vahvistusta ja kanta-asiakaskorttia varten"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Tilaustasi #{id} on päivitetty"
     },
     "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa.",
-    "loyaltyLine": "{dish} (kanta-asiakaspalkinto)"
+    "loyaltyLine": "{dish} (kanta-asiakaspalkinto)",
+    "loyaltyReward": "Kanta-asiakaspalkinto"
   },
   "eventCard": {
     "live": "Käynnissä",
@@ -1329,7 +1331,8 @@
     "testId": "TESTI",
     "testName": "Testilappu",
     "testItem": "Testilappu",
-    "loyaltySuffix": "{quantity}x {name} (PALKINTO)"
+    "loyaltySuffix": "{quantity}x {name} (PALKINTO)",
+    "loyaltyReward": "Kanta-asiakaspalkinto"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Verot, maksut ja juomaraha} tax_tip {Verot ja juomaraha} fees_tip {Maksut ja juomaraha} fees {Maksut} other {Verot ja maksut}}",
     "reverted": "Tilaus #{id} palautettu",
-    "loyaltyBadge": "PALKINTO"
+    "loyaltyBadge": "PALKINTO",
+    "loyaltyReward": "Kanta-asiakaspalkinto"
   },
   "addOrder": {
     "catClosed": "{cat}: suljettu verkkotilauksilta tässä tapahtumassa — piilotettu asiakkailta. Voit silti lisätä tilauksen paikan päällä; sinua pyydetään vahvistamaan.",

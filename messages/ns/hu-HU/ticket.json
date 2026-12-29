@@ -22,5 +22,6 @@
   "testId": "TESZT",
   "testName": "Tesztjegy",
   "testItem": "Tesztjegy",
-  "loyaltySuffix": "{quantity}x {name} (JUTALOM)"
+  "loyaltySuffix": "{quantity}x {name} (JUTALOM)",
+  "loyaltyReward": "Hűségjutalom"
 }

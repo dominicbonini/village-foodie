@@ -128,6 +128,8 @@ const SCENARIOS: Scenario[] = [
   // 🔴 The reprint cases. 'possible_duplicate' is what an UNKNOWN print outcome produces.
   { key: 'dup', label: 'REPRINT — after an UNKNOWN outcome (may be a duplicate)', rows: [charge(2500)], reprint: { reason: 'possible_duplicate', attempt: 2 } },
   { key: 'reprint', label: 'REPRINT — deliberate re-print', rows: [charge(2500)], reprint: { reason: 'reprint' } },
+  // loyalty-rewards-3: a money-off loyalty reward — "Loyalty reward  -£3.00" just above TOTAL (£42.50 of dishes, £39.50 to pay).
+  { key: 'loyalty', label: `Loyalty reward — ${formatMinor(300, SAMPLE_MONEY)} off`, rows: [], order: { discount_code: 'LOYALTY:r-1:preview', discount_amt: 3, total: 39.5, total_minor: 3950 } },
 ]
 
 // ── 🔴 THE FIELD-BY-FIELD ASSERTION ─────────────────────────────────────────────────────────────────
@@ -163,6 +165,8 @@ function checkMapping(
     })), mapped.deals],
     ['notes', 'order.notes', order.notes, mapped.notes],
     ['total', 'order.total', order.total, mapped.total],
+    // loyalty-rewards-3: derived here from the stored marker, not from lib/loyalty/reward-line.ts
+    ['reward', 'order.discount_amt when discount_code starts LOYALTY:', String(order.discount_code ?? '').startsWith('LOYALTY:') && Number(order.discount_amt) > 0 ? Number(order.discount_amt) : null, mapped.reward?.amount ?? null],
     ['showPaidStep', 'resolvePaidStep().showPaidStep', showPaidStep, mapped.showPaidStep],
     ['paymentStatus', 'getOrderBalance().status, or ABSENT when paid step off', showPaidStep ? bal.status : null, mapped.paymentStatus],
     ['balanceMinor', 'getOrderBalance().balanceMinor (NOT paidMinor)', showPaidStep ? bal.balanceMinor : null, mapped.balanceMinor],

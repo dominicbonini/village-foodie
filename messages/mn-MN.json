@@ -200,7 +200,8 @@
       "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}",
       "addToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
       "usedFree": "Үнэгүй: {item}",
-      "usedCapped": "{amount} хөнгөлөлт: {item}"
+      "usedCapped": "{amount} хөнгөлөлт: {item}",
+      "reward": "Лоялти бэлэг"
     },
     "emailNoteLoyalty": "баталгаажуулалт болон лоялти картад зориулж"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Таны захиалга #{id} шинэчлэгдлээ"
     },
     "offlineRejectReason": "Машины интернэт холболт тасарсан тул энэ захиалгыг баталгаажуулж чадсангүй.",
-    "loyaltyLine": "{dish} (лоялти бэлэг)"
+    "loyaltyLine": "{dish} (лоялти бэлэг)",
+    "loyaltyReward": "Лоялти бэлэг"
   },
   "eventCard": {
     "live": "Явагдаж байна",
@@ -1329,7 +1331,8 @@
     "testId": "ТУРШИЛТ",
     "testName": "Туршилтын тасалбар",
     "testItem": "Туршилтын тасалбар",
-    "loyaltySuffix": "{quantity}x {name} (БЭЛЭГ)"
+    "loyaltySuffix": "{quantity}x {name} (БЭЛЭГ)",
+    "loyaltyReward": "Лоялти бэлэг"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Татвар, хураамж ба цайны мөнгө} tax_tip {Татвар ба цайны мөнгө} fees_tip {Хураамж ба цайны мөнгө} fees {Хураамж} other {Татвар ба хураамж}}",
     "reverted": "Захиалга #{id} буцаагдлаа",
-    "loyaltyBadge": "БЭЛЭГ"
+    "loyaltyBadge": "БЭЛЭГ",
+    "loyaltyReward": "Лоялти бэлэг"
   },
   "addOrder": {
     "catClosed": "{cat} — энэ арга хэмжээнд онлайн захиалгад хаалттай, үйлчлүүлэгчдээс нуугдсан. Та фүүд трак дээрх газар дээрх захиалгад нэмж болно; баталгаажуулахыг танаас асууна.",

@@ -200,7 +200,8 @@
       "nextReward": "До следующей награды: ещё {n, plural, one {# штамп} few {# штампа} many {# штампов} other {# штампа}}",
       "addToUse": "🎁 {reward}: добавьте одну позицию, чтобы использовать",
       "usedFree": "Бесплатно: {item}",
-      "usedCapped": "Скидка {amount}: {item}"
+      "usedCapped": "Скидка {amount}: {item}",
+      "reward": "Награда по карте лояльности"
     },
     "emailNoteLoyalty": "для подтверждения и карты лояльности"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Ваш заказ №{id} изменён"
     },
     "offlineRejectReason": "Фургон потерял подключение к интернету, поэтому этот заказ не удалось подтвердить.",
-    "loyaltyLine": "{dish} (награда по карте лояльности)"
+    "loyaltyLine": "{dish} (награда по карте лояльности)",
+    "loyaltyReward": "Награда по карте лояльности"
   },
   "eventCard": {
     "live": "Идёт",
@@ -1329,7 +1331,8 @@
     "testId": "ТЕСТ",
     "testName": "Тестовый чек",
     "testItem": "Тестовый чек",
-    "loyaltySuffix": "{quantity}x {name} (НАГРАДА)"
+    "loyaltySuffix": "{quantity}x {name} (НАГРАДА)",
+    "loyaltyReward": "Награда по карте лояльности"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Налоги, сборы и чаевые} tax_tip {Налоги и чаевые} fees_tip {Сборы и чаевые} fees {Сборы} other {Налоги и сборы}}",
     "reverted": "Заказ №{id} возвращён в прежнее состояние",
-    "loyaltyBadge": "НАГРАДА"
+    "loyaltyBadge": "НАГРАДА",
+    "loyaltyReward": "Награда по карте лояльности"
   },
   "addOrder": {
     "catClosed": "Категория «{cat}» закрыта для онлайн-заказов на этом мероприятии — клиенты её не видят. Вы всё равно можете добавить её в заказ у окна; Вас попросят подтвердить.",

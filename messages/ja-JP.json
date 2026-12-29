@@ -200,7 +200,8 @@
       "nextReward": "次の特典まであと{n, plural, other {スタンプ#個}}",
       "addToUse": "🎁 {reward}：対象商品を追加するとご利用いただけます",
       "usedFree": "無料：{item}",
-      "usedCapped": "{amount}引き：{item}"
+      "usedCapped": "{amount}引き：{item}",
+      "reward": "ロイヤルティ特典"
     },
     "emailNoteLoyalty": "確認メールとポイントカードに使用します"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "ご注文 #{id} が変更されました"
     },
     "offlineRejectReason": "キッチンカーのインターネット接続が切れたため、この注文を承認できませんでした。",
-    "loyaltyLine": "{dish}（ロイヤルティ特典）"
+    "loyaltyLine": "{dish}（ロイヤルティ特典）",
+    "loyaltyReward": "ロイヤルティ特典"
   },
   "eventCard": {
     "live": "営業中",
@@ -1329,7 +1331,8 @@
     "testId": "テスト",
     "testName": "テスト伝票",
     "testItem": "テスト伝票",
-    "loyaltySuffix": "{quantity}x {name} (特典)"
+    "loyaltySuffix": "{quantity}x {name} (特典)",
+    "loyaltyReward": "ロイヤルティ特典"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💴",
     "chargesSummary": "{parts, select, tax_fees_tip {税・手数料・チップ} tax_tip {税・チップ} fees_tip {手数料・チップ} fees {手数料} other {税・手数料}}",
     "reverted": "注文#{id}を元に戻しました",
-    "loyaltyBadge": "特典"
+    "loyaltyBadge": "特典",
+    "loyaltyReward": "ロイヤルティ特典"
   },
   "addOrder": {
     "catClosed": "{cat}はこの出店ではオンライン注文を受け付けていないため、お客様には表示されません。店頭での注文としては追加できます（確認が表示されます）。",

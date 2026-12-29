@@ -199,7 +199,8 @@
     "nextReward": "Növbəti mükafat: daha {n, plural, one {# möhür} other {# möhür}}",
     "addToUse": "🎁 {reward}: istifadə etmək üçün birini əlavə edin",
     "usedFree": "Pulsuz: {item}",
-    "usedCapped": "{amount} endirim: {item}"
+    "usedCapped": "{amount} endirim: {item}",
+    "reward": "Loyallıq mükafatı"
   },
   "emailNoteLoyalty": "təsdiq və loyallıq kartınız üçün"
 }

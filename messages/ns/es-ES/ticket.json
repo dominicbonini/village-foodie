@@ -22,5 +22,6 @@
   "testId": "PRUEBA",
   "testName": "Comanda de prueba",
   "testItem": "Comanda de prueba",
-  "loyaltySuffix": "{quantity}x {name} (PREMIO)"
+  "loyaltySuffix": "{quantity}x {name} (PREMIO)",
+  "loyaltyReward": "Premio de fidelidad"
 }

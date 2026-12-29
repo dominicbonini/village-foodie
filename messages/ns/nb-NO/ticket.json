@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testbong",
   "testItem": "Testbong",
-  "loyaltySuffix": "{quantity}x {name} (LOJALITET)"
+  "loyaltySuffix": "{quantity}x {name} (LOJALITET)",
+  "loyaltyReward": "Lojalitetsbelønning"
 }

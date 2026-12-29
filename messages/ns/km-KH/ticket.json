@@ -22,5 +22,6 @@
   "testId": "សាកល្បង",
   "testName": "បង្កាន់ដៃសាកល្បង",
   "testItem": "បង្កាន់ដៃសាកល្បង",
-  "loyaltySuffix": "{quantity}x {name} (រង្វាន់)"
+  "loyaltySuffix": "{quantity}x {name} (រង្វាន់)",
+  "loyaltyReward": "រង្វាន់ភាពស្មោះត្រង់"
 }

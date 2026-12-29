@@ -22,5 +22,6 @@
   "testId": "ԹԵՍՏ",
   "testName": "Թեստային կտրոն",
   "testItem": "Թեստային կտրոն",
-  "loyaltySuffix": "{quantity}x {name} (ՊԱՐԳԵՎ)"
+  "loyaltySuffix": "{quantity}x {name} (ՊԱՐԳԵՎ)",
+  "loyaltyReward": "Հավատարմության պարգև"
 }

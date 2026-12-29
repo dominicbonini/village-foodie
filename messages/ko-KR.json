@@ -200,7 +200,8 @@
       "nextReward": "다음 리워드까지 {n, plural, other {스탬프 #개}} 남았어요",
       "addToUse": "🎁 {reward}: 해당 메뉴를 하나 담으면 사용할 수 있어요",
       "usedFree": "무료: {item}",
-      "usedCapped": "{amount} 할인: {item}"
+      "usedCapped": "{amount} 할인: {item}",
+      "reward": "단골 리워드"
     },
     "emailNoteLoyalty": "주문 확인 메일과 단골 카드에 사용돼요"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "주문 #{id} 건이 변경되었어요"
     },
     "offlineRejectReason": "푸드트럭의 인터넷 연결이 끊겨 이 주문을 확정할 수 없었어요.",
-    "loyaltyLine": "{dish} (단골 리워드)"
+    "loyaltyLine": "{dish} (단골 리워드)",
+    "loyaltyReward": "단골 리워드"
   },
   "eventCard": {
     "live": "영업 중",
@@ -1329,7 +1331,8 @@
     "testId": "테스트",
     "testName": "테스트 주문서",
     "testItem": "테스트 주문서",
-    "loyaltySuffix": "{quantity}x {name} (리워드)"
+    "loyaltySuffix": "{quantity}x {name} (리워드)",
+    "loyaltyReward": "단골 리워드"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {세금, 수수료 및 팁} tax_tip {세금 및 팁} fees_tip {수수료 및 팁} fees {수수료} other {세금 및 수수료}}",
     "reverted": "주문 #{id} 되돌림",
-    "loyaltyBadge": "리워드"
+    "loyaltyBadge": "리워드",
+    "loyaltyReward": "단골 리워드"
   },
   "addOrder": {
     "catClosed": "{cat} 카테고리는 이번 영업 일정에서 온라인 주문이 마감되어 손님에게 숨겨져 있습니다. 현장 주문으로는 계속 추가할 수 있으며, 확인 요청이 표시됩니다.",

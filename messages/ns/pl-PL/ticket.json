@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Bon testowy",
   "testItem": "Bon testowy",
-  "loyaltySuffix": "{quantity}x {name} (NAGRODA)"
+  "loyaltySuffix": "{quantity}x {name} (NAGRODA)",
+  "loyaltyReward": "Nagroda z karty lojalnościowej"
 }

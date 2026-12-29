@@ -22,5 +22,6 @@
   "testId": "TESTE",
   "testName": "Talão de teste",
   "testItem": "Talão de teste",
-  "loyaltySuffix": "{quantity}x {name} (RECOMPENSA)"
+  "loyaltySuffix": "{quantity}x {name} (RECOMPENSA)",
+  "loyaltyReward": "Recompensa do cartão de fidelização"
 }

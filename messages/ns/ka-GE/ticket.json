@@ -22,5 +22,6 @@
   "testId": "ტესტი",
   "testName": "სატესტო ჩეკი",
   "testItem": "სატესტო ჩეკი",
-  "loyaltySuffix": "{quantity}x {name} (ჯილდო)"
+  "loyaltySuffix": "{quantity}x {name} (ჯილდო)",
+  "loyaltyReward": "ლოიალობის ჯილდო"
 }

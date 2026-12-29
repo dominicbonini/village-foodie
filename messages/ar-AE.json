@@ -200,7 +200,8 @@
       "nextReward": "المكافأة التالية: بقي {n, plural, zero {# ختم} one {ختم واحد} two {ختمان} few {# أختام} many {# ختمًا} other {# ختم}}",
       "addToUse": "🎁 {reward}: أضف صنفًا لاستخدامها",
       "usedFree": "مجانًا: {item}",
-      "usedCapped": "خصم {amount}: {item}"
+      "usedCapped": "خصم {amount}: {item}",
+      "reward": "مكافأة ولاء"
     },
     "emailNoteLoyalty": "لتأكيد طلبك وبطاقة الولاء"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "تم تحديث طلبك #{id}"
     },
     "offlineRejectReason": "انقطع اتصال العربة بالإنترنت، لذا تعذّر تأكيد هذا الطلب.",
-    "loyaltyLine": "{dish} (مكافأة ولاء)"
+    "loyaltyLine": "{dish} (مكافأة ولاء)",
+    "loyaltyReward": "مكافأة ولاء"
   },
   "eventCard": {
     "live": "مباشر",
@@ -1329,7 +1331,8 @@
     "testId": "تجربة",
     "testName": "تذكرة تجريبية",
     "testItem": "تذكرة تجريبية",
-    "loyaltySuffix": "{quantity}x {name} (ولاء)"
+    "loyaltySuffix": "{quantity}x {name} (ولاء)",
+    "loyaltyReward": "مكافأة ولاء"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {الضريبة والرسوم والإكرامية} tax_tip {الضريبة والإكرامية} fees_tip {الرسوم والإكرامية} fees {الرسوم} other {الضريبة والرسوم}}",
     "reverted": "تمت إعادة الطلب #{id} إلى حالته السابقة",
-    "loyaltyBadge": "ولاء"
+    "loyaltyBadge": "ولاء",
+    "loyaltyReward": "مكافأة ولاء"
   },
   "addOrder": {
     "catClosed": "{cat}: مغلقة أمام الطلبات عبر الإنترنت في هذه الفعالية — ومخفية عن العملاء. لا يزال بإمكانك الإضافة للطلبات الحضورية، وسيُطلب منك التأكيد.",

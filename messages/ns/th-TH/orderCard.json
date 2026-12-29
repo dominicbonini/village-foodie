@@ -44,5 +44,6 @@
   "cashIcon": "💵",
   "chargesSummary": "{parts, select, tax_fees_tip {ภาษี ค่าธรรมเนียม และทิป} tax_tip {ภาษีและทิป} fees_tip {ค่าธรรมเนียมและทิป} fees {ค่าธรรมเนียม} other {ภาษีและค่าธรรมเนียม}}",
   "reverted": "ย้อนกลับออเดอร์ #{id} แล้ว",
-  "loyaltyBadge": "รางวัล"
+  "loyaltyBadge": "รางวัล",
+  "loyaltyReward": "รางวัลสะสมแต้ม"
 }

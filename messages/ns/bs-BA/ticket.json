@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testni listić",
   "testItem": "Testni listić",
-  "loyaltySuffix": "{quantity}x {name} (VJERNOST)"
+  "loyaltySuffix": "{quantity}x {name} (VJERNOST)",
+  "loyaltyReward": "Nagrada za vjernost"
 }

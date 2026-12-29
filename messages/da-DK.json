@@ -200,7 +200,8 @@
       "nextReward": "Næste belønning: {n, plural, one {# stempel} other {# stempler}} mere",
       "addToUse": "🎁 {reward}: tilføj en for at bruge den",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} i rabat: {item}"
+      "usedCapped": "{amount} i rabat: {item}",
+      "reward": "Loyalitetsbelønning"
     },
     "emailNoteLoyalty": "til din bekræftelse og dit loyalitetskort"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Din bestilling #{id} er blevet opdateret"
     },
     "offlineRejectReason": "Foodtrucken mistede forbindelsen til internettet, så bestillingen kunne ikke bekræftes.",
-    "loyaltyLine": "{dish} (loyalitetsbelønning)"
+    "loyaltyLine": "{dish} (loyalitetsbelønning)",
+    "loyaltyReward": "Loyalitetsbelønning"
   },
   "eventCard": {
     "live": "Live",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testbon",
     "testItem": "Testbon",
-    "loyaltySuffix": "{quantity}x {name} (LOYALITET)"
+    "loyaltySuffix": "{quantity}x {name} (LOYALITET)",
+    "loyaltyReward": "Loyalitetsbelønning"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Moms, gebyrer og drikkepenge} tax_tip {Moms og drikkepenge} fees_tip {Gebyrer og drikkepenge} fees {Gebyrer} other {Moms og gebyrer}}",
     "reverted": "Bestilling #{id} sat tilbage",
-    "loyaltyBadge": "LOYALITET"
+    "loyaltyBadge": "LOYALITET",
+    "loyaltyReward": "Loyalitetsbelønning"
   },
   "addOrder": {
     "catClosed": "{cat} er lukket for onlinebestilling ved dette arrangement — skjult for kunderne. Du kan stadig tilføje til salg i lugen; du bliver bedt om at bekræfte.",

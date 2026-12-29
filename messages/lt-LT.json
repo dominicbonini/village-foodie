@@ -200,7 +200,8 @@
       "nextReward": "Iki kitos dovanos liko {n, plural, one {# antspaudas} few {# antspaudai} many {# antspaudo} other {# antspaudų}}",
       "addToUse": "🎁 {reward}: pridėkite vieną, kad panaudotumėte",
       "usedFree": "Nemokamai: {item}",
-      "usedCapped": "{amount} nuolaida: {item}"
+      "usedCapped": "{amount} nuolaida: {item}",
+      "reward": "Lojalumo dovana"
     },
     "emailNoteLoyalty": "patvirtinimui ir lojalumo kortelei"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Jūsų užsakymas #{id} atnaujintas"
     },
     "offlineRejectReason": "Furgonas prarado interneto ryšį, todėl šio užsakymo nepavyko patvirtinti.",
-    "loyaltyLine": "{dish} (lojalumo dovana)"
+    "loyaltyLine": "{dish} (lojalumo dovana)",
+    "loyaltyReward": "Lojalumo dovana"
   },
   "eventCard": {
     "live": "Vyksta",
@@ -1329,7 +1331,8 @@
     "testId": "TESTAS",
     "testName": "Bandomasis kvitas",
     "testItem": "Bandomasis kvitas",
-    "loyaltySuffix": "{quantity}x {name} (DOVANA)"
+    "loyaltySuffix": "{quantity}x {name} (DOVANA)",
+    "loyaltyReward": "Lojalumo dovana"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Mokesčiai, priemokos ir arbatpinigiai} tax_tip {Mokesčiai ir arbatpinigiai} fees_tip {Priemokos ir arbatpinigiai} fees {Priemokos} other {Mokesčiai ir priemokos}}",
     "reverted": "Užsakymas #{id}: pakeitimas atšauktas",
-    "loyaltyBadge": "DOVANA"
+    "loyaltyBadge": "DOVANA",
+    "loyaltyReward": "Lojalumo dovana"
   },
   "addOrder": {
     "catClosed": "Kategorija „{cat}“ šiame renginyje uždaryta internetiniams užsakymams — klientams ji nerodoma. Užsakymą vietoje pridėti vis tiek galite; būsite paprašyti patvirtinti.",

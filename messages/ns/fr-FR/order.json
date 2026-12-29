@@ -199,7 +199,8 @@
     "nextReward": "Prochaine récompense : encore {n, plural, one {# tampon} other {# tampons}}",
     "addToUse": "🎁 {reward} : ajoutez-en un pour l’utiliser",
     "usedFree": "Offert : {item}",
-    "usedCapped": "{amount} de réduction : {item}"
+    "usedCapped": "{amount} de réduction : {item}",
+    "reward": "Récompense fidélité"
   },
   "emailNoteLoyalty": "pour votre confirmation et votre carte de fidélité"
 }

@@ -200,7 +200,8 @@
       "nextReward": "Do naslednje nagrade: še {n, plural, one {# žig} two {# žiga} few {# žigi} other {# žigov}}",
       "addToUse": "🎁 {reward}: dodajte enega, da jo izkoristite",
       "usedFree": "Brezplačno: {item}",
-      "usedCapped": "{amount} popusta: {item}"
+      "usedCapped": "{amount} popusta: {item}",
+      "reward": "Nagrada s kartice zvestobe"
     },
     "emailNoteLoyalty": "za potrditev in kartico zvestobe"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Vaše naročilo #{id} je bilo posodobljeno"
     },
     "offlineRejectReason": "Food truck je izgubil internetno povezavo, zato tega naročila ni bilo mogoče potrditi.",
-    "loyaltyLine": "{dish} (nagrada s kartice zvestobe)"
+    "loyaltyLine": "{dish} (nagrada s kartice zvestobe)",
+    "loyaltyReward": "Nagrada s kartice zvestobe"
   },
   "eventCard": {
     "live": "V teku",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testni listek",
     "testItem": "Testni listek",
-    "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)"
+    "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)",
+    "loyaltyReward": "Nagrada s kartice zvestobe"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Davek, pristojbine in napitnina} tax_tip {Davek in napitnina} fees_tip {Pristojbine in napitnina} fees {Pristojbine} other {Davek in pristojbine}}",
     "reverted": "Naročilo #{id}: razveljavljeno",
-    "loyaltyBadge": "ZVESTOBA"
+    "loyaltyBadge": "ZVESTOBA",
+    "loyaltyReward": "Nagrada s kartice zvestobe"
   },
   "addOrder": {
     "catClosed": "Kategorija {cat} je za ta dogodek zaprta za spletna naročila — strankam je skrita. Za naročilo na mestu jo lahko še vedno dodate; pozvani boste k potrditvi.",

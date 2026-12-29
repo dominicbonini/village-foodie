@@ -22,5 +22,6 @@
   "testId": "ТЕСТ",
   "testName": "Тест чегі",
   "testItem": "Тест чегі",
-  "loyaltySuffix": "{quantity}x {name} (СЫЙЛЫҚ)"
+  "loyaltySuffix": "{quantity}x {name} (СЫЙЛЫҚ)",
+  "loyaltyReward": "Жинақтау картасының сыйлығы"
 }

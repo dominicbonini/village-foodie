@@ -31,6 +31,7 @@ import { emailLogo, emailOrangeTint, withEmailDirection } from '@/lib/email-layo
 import type { ReceiptFacts } from '@/lib/receipt'   // france-receipts-1
 import { HATCHGRAB_LOGO_ORANGE_HEX } from '@/lib/brand'   // emails-i18n-1b: the one email orange (the logo's) — every button, link and accent
 import { groupDealPicks } from '@/lib/deal-slots'   // deals-1
+import { loyaltyMoneyOff } from '@/lib/loyalty/reward-line'   // loyalty-rewards-3
 
 type EmailT = ReturnType<typeof translatorFor<'emailCustomer'>>
 const emailT = (locale: string | null | undefined): EmailT => translatorFor(locale, 'emailCustomer')
@@ -289,6 +290,9 @@ export function formatConfirmationEmail(params: {
   items: EmailOrderItem[]
   deals: EmailDeal[]
   discountAmt: number
+  /** loyalty-rewards-3: the order's stored discount_code — with `discountAmt`, a money-off loyalty reward ('LOYALTY:…') draws
+   *  "Loyalty reward −£3.00" above Total (lib/loyalty/reward-line.ts). Absent, null or a promo code: no row, the email as before. */
+  discountCode?: string | null
   total: number
   /** Phase 3 screens: the order's snapshot (tax, fee, tip). Absent, or a UK order, adds no row. */
   charges?: ChargeLineSource | null
@@ -408,6 +412,13 @@ export function formatConfirmationEmail(params: {
 
   // The discount row this used to hold was emptied long ago; the tax, fee and tip rows take its place.
   const discountRow = chargeRowsHtml(params.charges, params.money, true)   // france-vat-1: one tax line per rate
+  // loyalty-rewards-3: a money-off loyalty reward — "Loyalty reward −£3.00", the last row above Total, in the charge rows' style.
+  const rewardOff = loyaltyMoneyOff({ discount_code: params.discountCode, discount_amt: params.discountAmt })
+  const rewardRow = rewardOff > 0 ? `
+      <tr>
+        <td style="padding:4px 0;color:#64748b">${escHtml(t('loyaltyReward'))}</td>
+        <td style="text-align:right;padding:4px 0;color:#64748b;white-space:nowrap">−${formatMajor(rewardOff, params.money)}</td>
+      </tr>` : ''
 
   const slotSection = (params.slot && !isReady) ? `
     <div style="background:${params.slotAdjustedFrom || !params.autoAccepted ? emailOrangeTint(8) : '#f0fdf4'};border:1px solid ${params.slotAdjustedFrom || !params.autoAccepted ? emailOrangeTint(30) : '#bbf7d0'};border-radius:10px;padding:14px 16px;margin-bottom:12px;text-align:center">
@@ -519,7 +530,7 @@ export function formatConfirmationEmail(params: {
     <p style="margin:0 0 10px;font-size:11px;color:#94a3b8;text-transform:uppercase;font-weight:700;letter-spacing:0.06em">${t('confirmation.orderNumber', { id: params.orderId })}${soldAtHtml}</p>
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       ${orderLinesHtml}
-      ${discountRow}
+      ${discountRow}${rewardRow}
       <tr style="border-top:1px solid #e2e8f0">
         <td style="padding-top:10px;font-weight:800;font-size:15px">${t('confirmation.total')}</td>
         <td style="text-align:right;padding-top:10px;font-weight:800;font-size:15px">${formatMajor(params.total, params.money)}</td>
@@ -576,6 +587,7 @@ ${businessHtml}
       return lines.join('\n')
     }).join('\n') : '',
     ...chargeTextLines(params.charges, params.money, true),   // france-vat-1: one tax line per rate
+    ...(rewardOff > 0 ? [`${t('loyaltyReward')}: −${formatMajor(rewardOff, params.money)}`] : []),   // loyalty-rewards-3
     t('confirmation.textTotal', { amount: formatMajor(params.total, params.money) }),
     ...(receipt?.franchiseNote ? [receipt.franchiseNote] : includedTaxTextLines(params.charges, params.money)),   // france-receipts-1
     receipt?.receiptNo ?? '',   // delivery-6: the receipt number after the totals, as in the HTML part

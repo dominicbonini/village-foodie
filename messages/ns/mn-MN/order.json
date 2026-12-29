@@ -199,7 +199,8 @@
     "nextReward": "Дараагийн урамшуулал: дахиад {n, plural, one {# тамга} other {# тамга}}",
     "addToUse": "🎁 {reward}: ашиглахын тулд нэгийг нэмээрэй",
     "usedFree": "Үнэгүй: {item}",
-    "usedCapped": "{amount} хөнгөлөлт: {item}"
+    "usedCapped": "{amount} хөнгөлөлт: {item}",
+    "reward": "Лоялти бэлэг"
   },
   "emailNoteLoyalty": "баталгаажуулалт болон лоялти картад зориулж"
 }

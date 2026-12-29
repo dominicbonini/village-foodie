@@ -199,7 +199,8 @@
     "nextReward": "Další odměna: ještě {n, plural, one {# razítko} few {# razítka} many {# razítka} other {# razítek}}",
     "addToUse": "🎁 {reward}: přidejte jednu položku a uplatněte ji",
     "usedFree": "Zdarma: {item}",
-    "usedCapped": "Sleva {amount}: {item}"
+    "usedCapped": "Sleva {amount}: {item}",
+    "reward": "Věrnostní odměna"
   },
   "emailNoteLoyalty": "pro potvrzení a věrnostní kartu"
 }

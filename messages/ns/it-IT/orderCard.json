@@ -44,5 +44,6 @@
   "cashIcon": "💶",
   "chargesSummary": "{parts, select, tax_fees_tip {IVA, costi di servizio e mancia} tax_tip {IVA e mancia} fees_tip {Costi di servizio e mancia} fees {Costi di servizio} other {IVA e costi di servizio}}",
   "reverted": "Ordine #{id} ripristinato",
-  "loyaltyBadge": "PREMIO"
+  "loyaltyBadge": "PREMIO",
+  "loyaltyReward": "Premio fedeltà"
 }

@@ -199,7 +199,8 @@
     "nextReward": "Prossimo premio: ancora {n, plural, one {# timbro} many {# timbri} other {# timbri}}",
     "addToUse": "🎁 {reward}: aggiungine uno per usarlo",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "{amount} di sconto: {item}"
+    "usedCapped": "{amount} di sconto: {item}",
+    "reward": "Premio fedeltà"
   },
   "emailNoteLoyalty": "per la conferma e la carta fedeltà"
 }

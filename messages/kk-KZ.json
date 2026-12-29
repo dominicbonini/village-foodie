@@ -200,7 +200,8 @@
       "nextReward": "Келесі сыйлыққа тағы {n, plural, one {# мөр} other {# мөр}}",
       "addToUse": "🎁 {reward}: пайдалану үшін біреуін қосыңыз",
       "usedFree": "Тегін: {item}",
-      "usedCapped": "{amount} жеңілдік: {item}"
+      "usedCapped": "{amount} жеңілдік: {item}",
+      "reward": "Жинақтау картасының сыйлығы"
     },
     "emailNoteLoyalty": "растау мен жинақтау картасы үшін"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Тапсырысыңыз #{id} жаңартылды"
     },
     "offlineRejectReason": "Фургонның интернет байланысы үзілді, сондықтан бұл тапсырысты растау мүмкін болмады.",
-    "loyaltyLine": "{dish} (жинақтау картасының сыйлығы)"
+    "loyaltyLine": "{dish} (жинақтау картасының сыйлығы)",
+    "loyaltyReward": "Жинақтау картасының сыйлығы"
   },
   "eventCard": {
     "live": "Жүріп жатыр",
@@ -1329,7 +1331,8 @@
     "testId": "ТЕСТ",
     "testName": "Тест чегі",
     "testItem": "Тест чегі",
-    "loyaltySuffix": "{quantity}x {name} (СЫЙЛЫҚ)"
+    "loyaltySuffix": "{quantity}x {name} (СЫЙЛЫҚ)",
+    "loyaltyReward": "Жинақтау картасының сыйлығы"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Салық, алымдар және шайпұл} tax_tip {Салық және шайпұл} fees_tip {Алымдар және шайпұл} fees {Алымдар} other {Салық және алымдар}}",
     "reverted": "#{id} тапсырысы бұрынғы күйіне қайтарылды",
-    "loyaltyBadge": "СЫЙЛЫҚ"
+    "loyaltyBadge": "СЫЙЛЫҚ",
+    "loyaltyReward": "Жинақтау картасының сыйлығы"
   },
   "addOrder": {
     "catClosed": "Санат: {cat} — бұл іс-шарада онлайн тапсырыс үшін жабық, клиенттерден жасырылған. Терезе алдындағы тапсырысқа бәрібір қоса аласыз; растау сұралады.",

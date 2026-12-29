@@ -22,5 +22,6 @@
   "testId": "PROVË",
   "testName": "Tiketë prove",
   "testItem": "Tiketë prove",
-  "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)"
+  "loyaltySuffix": "{quantity}x {name} (BESNIKËRI)",
+  "loyaltyReward": "Shpërblim nga karta e besnikërisë"
 }

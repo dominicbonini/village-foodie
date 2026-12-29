@@ -200,7 +200,8 @@
       "nextReward": "পরের রিওয়ার্ড: আর {n, plural, one {# স্ট্যাম্প} other {# স্ট্যাম্প}} বাকি",
       "addToUse": "🎁 {reward}: ব্যবহার করতে একটি যোগ করুন",
       "usedFree": "ফ্রি: {item}",
-      "usedCapped": "{amount} ছাড়: {item}"
+      "usedCapped": "{amount} ছাড়: {item}",
+      "reward": "লয়্যালটি রিওয়ার্ড"
     },
     "emailNoteLoyalty": "আপনার কনফার্মেশন ও লয়্যালটি কার্ডের জন্য"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "আপনার অর্ডার #{id} আপডেট করা হয়েছে"
     },
     "offlineRejectReason": "ট্রাকের ইন্টারনেট সংযোগ চলে গিয়েছিল, তাই এই অর্ডারটি কনফার্ম করা যায়নি।",
-    "loyaltyLine": "{dish} (লয়্যালটি রিওয়ার্ড)"
+    "loyaltyLine": "{dish} (লয়্যালটি রিওয়ার্ড)",
+    "loyaltyReward": "লয়্যালটি রিওয়ার্ড"
   },
   "eventCard": {
     "live": "লাইভ",
@@ -1329,7 +1331,8 @@
     "testId": "টেস্ট",
     "testName": "টেস্ট টিকিট",
     "testItem": "টেস্ট টিকিট",
-    "loyaltySuffix": "{quantity}x {name} (লয়্যালটি)"
+    "loyaltySuffix": "{quantity}x {name} (লয়্যালটি)",
+    "loyaltyReward": "লয়্যালটি রিওয়ার্ড"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {ট্যাক্স, ফি ও টিপ} tax_tip {ট্যাক্স ও টিপ} fees_tip {ফি ও টিপ} fees {ফি} other {ট্যাক্স ও ফি}}",
     "reverted": "অর্ডার #{id} আগের অবস্থায় ফেরানো হয়েছে",
-    "loyaltyBadge": "লয়্যালটি"
+    "loyaltyBadge": "লয়্যালটি",
+    "loyaltyReward": "লয়্যালটি রিওয়ার্ড"
   },
   "addOrder": {
     "catClosed": "{cat} — এই ইভেন্টে অনলাইন অর্ডারের জন্য বন্ধ, গ্রাহকদের কাছ থেকে লুকানো। কাউন্টারের অর্ডারে তবুও যোগ করতে পারবেন; কনফার্ম করতে বলা হবে।",

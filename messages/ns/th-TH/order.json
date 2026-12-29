@@ -199,7 +199,8 @@
     "nextReward": "รางวัลถัดไป: อีก {n, plural, other {# ดวง}}",
     "addToUse": "🎁 {reward}: เพิ่มรายการที่ร่วมรายการ 1 รายการเพื่อใช้",
     "usedFree": "ฟรี: {item}",
-    "usedCapped": "ลด {amount}: {item}"
+    "usedCapped": "ลด {amount}: {item}",
+    "reward": "รางวัลสะสมแต้ม"
   },
   "emailNoteLoyalty": "สำหรับอีเมลยืนยันและบัตรสะสมแต้ม"
 }

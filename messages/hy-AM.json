@@ -200,7 +200,8 @@
       "nextReward": "Հաջորդ պարգևը՝ ևս {n, plural, one {# կնիք} other {# կնիք}}",
       "addToUse": "🎁 {reward}՝ ավելացրեք մեկը՝ օգտագործելու համար",
       "usedFree": "Անվճար: {item}",
-      "usedCapped": "{amount} զեղչ: {item}"
+      "usedCapped": "{amount} զեղչ: {item}",
+      "reward": "Հավատարմության պարգև"
     },
     "emailNoteLoyalty": "հաստատման և հավատարմության քարտի համար"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Ձեր պատվերը՝ #{id}, թարմացվել է"
     },
     "offlineRejectReason": "Ֆուդթրաքը կորցրեց ինտերնետ կապը, ուստի այս պատվերը հնարավոր չեղավ հաստատել։",
-    "loyaltyLine": "{dish} (հավատարմության պարգև)"
+    "loyaltyLine": "{dish} (հավատարմության պարգև)",
+    "loyaltyReward": "Հավատարմության պարգև"
   },
   "eventCard": {
     "live": "Ընթացքում",
@@ -1329,7 +1331,8 @@
     "testId": "ԹԵՍՏ",
     "testName": "Թեստային կտրոն",
     "testItem": "Թեստային կտրոն",
-    "loyaltySuffix": "{quantity}x {name} (ՊԱՐԳԵՎ)"
+    "loyaltySuffix": "{quantity}x {name} (ՊԱՐԳԵՎ)",
+    "loyaltyReward": "Հավատարմության պարգև"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Հարկ, վճարներ և թեյավճար} tax_tip {Հարկ և թեյավճար} fees_tip {Վճարներ և թեյավճար} fees {Վճարներ} other {Հարկ և վճարներ}}",
     "reverted": "#{id} պատվերը վերադարձվեց նախկին վիճակին",
-    "loyaltyBadge": "ՊԱՐԳԵՎ"
+    "loyaltyBadge": "ՊԱՐԳԵՎ",
+    "loyaltyReward": "Հավատարմության պարգև"
   },
   "addOrder": {
     "catClosed": "{cat} — կատեգորիան փակ է առցանց պատվերների համար այս միջոցառման ընթացքում և թաքցված է հաճախորդներից։ Դուք դեռ կարող եք ավելացնել տեղում պատվերի համար՝ ձեզ կխնդրեն հաստատել։",

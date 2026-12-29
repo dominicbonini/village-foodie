@@ -1705,6 +1705,7 @@ export async function POST(req: NextRequest) {
         items:        pricedItems,
         deals:        pricedDeals,
         discountAmt:  serverDiscountAmt,
+        discountCode: appliedReward?.discountCode ?? discountCode ?? null,   // loyalty-rewards-3: as the order stores it
         total:        serverTotal,
         charges:      charges.snapshot,   // Phase 3 screens: tax, fee and tip rows (none for a UK order)
         notes:        notes ?? null,

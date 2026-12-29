@@ -22,5 +22,6 @@
   "testId": "בדיקה",
   "testName": "בון בדיקה",
   "testItem": "בון בדיקה",
-  "loyaltySuffix": "{quantity}x {name} (הטבה)"
+  "loyaltySuffix": "{quantity}x {name} (הטבה)",
+  "loyaltyReward": "הטבת מועדון"
 }

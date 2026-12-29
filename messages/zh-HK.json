@@ -200,7 +200,8 @@
       "nextReward": "再集 {n, plural, other {# 個印花}}即可獲得下一份獎賞",
       "addToUse": "🎁 {reward}：加入一件適用項目即可使用",
       "usedFree": "免費：{item}",
-      "usedCapped": "減 {amount}：{item}"
+      "usedCapped": "減 {amount}：{item}",
+      "reward": "會員獎賞"
     },
     "emailNoteLoyalty": "用於確認通知及獎賞卡"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "你的訂單 #{id} 已更新"
     },
     "offlineRejectReason": "美食車的網絡連線中斷，因此未能確認此訂單。",
-    "loyaltyLine": "{dish}（會員獎賞）"
+    "loyaltyLine": "{dish}（會員獎賞）",
+    "loyaltyReward": "會員獎賞"
   },
   "eventCard": {
     "live": "營業中",
@@ -1329,7 +1331,8 @@
     "testId": "測試",
     "testName": "測試單",
     "testItem": "測試單",
-    "loyaltySuffix": "{quantity}x {name} (獎賞)"
+    "loyaltySuffix": "{quantity}x {name} (獎賞)",
+    "loyaltyReward": "會員獎賞"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {稅項、費用及小費} tax_tip {稅項及小費} fees_tip {費用及小費} fees {費用} other {稅項及費用}}",
     "reverted": "訂單 #{id} 已還原",
-    "loyaltyBadge": "獎賞"
+    "loyaltyBadge": "獎賞",
+    "loyaltyReward": "會員獎賞"
   },
   "addOrder": {
     "catClosed": "{cat} 在此活動已停止接受網上訂單，顧客不會看到。你仍可為現場顧客加入，屆時須確認。",

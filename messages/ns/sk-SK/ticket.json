@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testovací bloček",
   "testItem": "Testovací bloček",
-  "loyaltySuffix": "{quantity}x {name} (VERNOSŤ)"
+  "loyaltySuffix": "{quantity}x {name} (VERNOSŤ)",
+  "loyaltyReward": "Odmena z vernostnej karty"
 }

@@ -200,7 +200,8 @@
       "nextReward": "Järgmine preemia: veel {n, plural, one {# tempel} other {# templit}}",
       "addToUse": "🎁 {reward}: lisa üks, et seda kasutada",
       "usedFree": "Tasuta: {item}",
-      "usedCapped": "{amount} soodustust: {item}"
+      "usedCapped": "{amount} soodustust: {item}",
+      "reward": "Püsikliendipreemia"
     },
     "emailNoteLoyalty": "kinnituse ja püsikliendikaardi jaoks"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Sinu tellimust #{id} on muudetud"
     },
     "offlineRejectReason": "Toiduauto kaotas internetiühenduse, seega ei saanud seda tellimust kinnitada.",
-    "loyaltyLine": "{dish} (püsikliendipreemia)"
+    "loyaltyLine": "{dish} (püsikliendipreemia)",
+    "loyaltyReward": "Püsikliendipreemia"
   },
   "eventCard": {
     "live": "Käimas",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testtšekk",
     "testItem": "Testtšekk",
-    "loyaltySuffix": "{quantity}x {name} (PREEMIA)"
+    "loyaltySuffix": "{quantity}x {name} (PREEMIA)",
+    "loyaltyReward": "Püsikliendipreemia"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💶",
     "chargesSummary": "{parts, select, tax_fees_tip {Maks, tasud ja jootraha} tax_tip {Maks ja jootraha} fees_tip {Tasud ja jootraha} fees {Tasud} other {Maks ja tasud}}",
     "reverted": "Tellimus #{id} ennistatud",
-    "loyaltyBadge": "PREEMIA"
+    "loyaltyBadge": "PREEMIA",
+    "loyaltyReward": "Püsikliendipreemia"
   },
   "addOrder": {
     "catClosed": "{cat}: sel üritusel veebitellimusteks suletud — klientide eest peidetud. Saad siiski lisada leti juures; sinult küsitakse kinnitust.",

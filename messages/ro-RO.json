@@ -200,7 +200,8 @@
       "nextReward": "Următoarea recompensă: încă {n, plural, one {# ștampilă} few {# ștampile} other {# de ștampile}}",
       "addToUse": "🎁 {reward}: adăugați unul ca s-o folosiți",
       "usedFree": "Gratuit: {item}",
-      "usedCapped": "Reducere de {amount}: {item}"
+      "usedCapped": "Reducere de {amount}: {item}",
+      "reward": "Recompensă de pe cardul de fidelitate"
     },
     "emailNoteLoyalty": "pentru confirmare și cardul de fidelitate"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Comanda dumneavoastră #{id} a fost actualizată"
     },
     "offlineRejectReason": "Food truck-ul a pierdut conexiunea la internet, așa că această comandă nu a putut fi confirmată.",
-    "loyaltyLine": "{dish} (recompensă de pe cardul de fidelitate)"
+    "loyaltyLine": "{dish} (recompensă de pe cardul de fidelitate)",
+    "loyaltyReward": "Recompensă de pe cardul de fidelitate"
   },
   "eventCard": {
     "live": "În desfășurare",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Bon de test",
     "testItem": "Bon de test",
-    "loyaltySuffix": "{quantity}x {name} (FIDELITATE)"
+    "loyaltySuffix": "{quantity}x {name} (FIDELITATE)",
+    "loyaltyReward": "Recompensă de pe cardul de fidelitate"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Taxe, comisioane și bacșiș} tax_tip {Taxe și bacșiș} fees_tip {Comisioane și bacșiș} fees {Comisioane} other {Taxe și comisioane}}",
     "reverted": "Comanda #{id}: modificare anulată",
-    "loyaltyBadge": "FIDELITATE"
+    "loyaltyBadge": "FIDELITATE",
+    "loyaltyReward": "Recompensă de pe cardul de fidelitate"
   },
   "addOrder": {
     "catClosed": "Categoria {cat} este închisă pentru comenzi online la acest eveniment — ascunsă clienților. O puteți adăuga totuși pentru o comandă la food truck; vi se va cere confirmarea.",

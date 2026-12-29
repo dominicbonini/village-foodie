@@ -200,7 +200,8 @@
       "nextReward": "До наступної нагороди: ще {n, plural, one {# штамп} few {# штампи} many {# штампів} other {# штампа}}",
       "addToUse": "🎁 {reward}: додайте одну позицію, щоб скористатися",
       "usedFree": "Безкоштовно: {item}",
-      "usedCapped": "Знижка {amount}: {item}"
+      "usedCapped": "Знижка {amount}: {item}",
+      "reward": "Нагорода за лояльність"
     },
     "emailNoteLoyalty": "для підтвердження та картки лояльності"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Ваше замовлення №{id} оновлено"
     },
     "offlineRejectReason": "Фургон втратив з’єднання з інтернетом, тож це замовлення не вдалося підтвердити.",
-    "loyaltyLine": "{dish} (нагорода за лояльність)"
+    "loyaltyLine": "{dish} (нагорода за лояльність)",
+    "loyaltyReward": "Нагорода за лояльність"
   },
   "eventCard": {
     "live": "Триває",
@@ -1329,7 +1331,8 @@
     "testId": "ТЕСТ",
     "testName": "Тестовий чек",
     "testItem": "Тестовий чек",
-    "loyaltySuffix": "{quantity}x {name} (НАГОРОДА)"
+    "loyaltySuffix": "{quantity}x {name} (НАГОРОДА)",
+    "loyaltyReward": "Нагорода за лояльність"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Податки, збори й чайові} tax_tip {Податки й чайові} fees_tip {Збори й чайові} fees {Збори} other {Податки й збори}}",
     "reverted": "Замовлення #{id} повернуто до попереднього стану",
-    "loyaltyBadge": "НАГОРОДА"
+    "loyaltyBadge": "НАГОРОДА",
+    "loyaltyReward": "Нагорода за лояльність"
   },
   "addOrder": {
     "catClosed": "Категорія «{cat}» закрита для онлайн-замовлень на цьому заході — клієнти її не бачать. Ви все одно можете додати її в замовлення біля віконця; вас попросять підтвердити.",

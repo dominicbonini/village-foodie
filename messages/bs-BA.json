@@ -200,7 +200,8 @@
       "nextReward": "Sljedeća nagrada: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}",
       "addToUse": "🎁 {reward}: dodajte jedan da je iskoristite",
       "usedFree": "Besplatno: {item}",
-      "usedCapped": "{amount} popusta: {item}"
+      "usedCapped": "{amount} popusta: {item}",
+      "reward": "Nagrada za vjernost"
     },
     "emailNoteLoyalty": "za potvrdu i vašu karticu vjernosti"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Vaša narudžba #{id} je ažurirana"
     },
     "offlineRejectReason": "Vozilo je izgubilo internet vezu, pa ovu narudžbu nije bilo moguće potvrditi.",
-    "loyaltyLine": "{dish} (nagrada za vjernost)"
+    "loyaltyLine": "{dish} (nagrada za vjernost)",
+    "loyaltyReward": "Nagrada za vjernost"
   },
   "eventCard": {
     "live": "Uživo",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testni listić",
     "testItem": "Testni listić",
-    "loyaltySuffix": "{quantity}x {name} (VJERNOST)"
+    "loyaltySuffix": "{quantity}x {name} (VJERNOST)",
+    "loyaltyReward": "Nagrada za vjernost"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Porez, naknade i napojnica} tax_tip {Porez i napojnica} fees_tip {Naknade i napojnica} fees {Naknade} other {Porez i naknade}}",
     "reverted": "Narudžba #{id}: izmjena poništena",
-    "loyaltyBadge": "VJERNOST"
+    "loyaltyBadge": "VJERNOST",
+    "loyaltyReward": "Nagrada za vjernost"
   },
   "addOrder": {
     "catClosed": "Kategorija {cat} je zatvorena za online narudžbe na ovom događaju — skrivena je od kupaca. Artikle iz nje i dalje možete dodati za narudžbu na šalteru; tražit ćemo da to potvrdite.",

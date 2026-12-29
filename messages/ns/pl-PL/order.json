@@ -199,7 +199,8 @@
     "nextReward": "Do następnej nagrody: jeszcze {n, plural, one {# pieczątka} few {# pieczątki} many {# pieczątek} other {# pieczątki}}",
     "addToUse": "🎁 {reward}: dodaj jedną pozycję, żeby jej użyć",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "{amount} zniżki: {item}"
+    "usedCapped": "{amount} zniżki: {item}",
+    "reward": "Nagroda z karty lojalnościowej"
   },
   "emailNoteLoyalty": "do potwierdzenia i karty lojalnościowej"
 }

@@ -199,7 +199,8 @@
     "nextReward": "Sljedeća nagrada: još {n, plural, one {# pečat} few {# pečata} other {# pečata}}",
     "addToUse": "🎁 {reward}: dodajte jedan da je iskoristite",
     "usedFree": "Besplatno: {item}",
-    "usedCapped": "{amount} popusta: {item}"
+    "usedCapped": "{amount} popusta: {item}",
+    "reward": "Nagrada za vjernost"
   },
   "emailNoteLoyalty": "za potvrdu i karticu vjernosti"
 }

@@ -22,5 +22,6 @@
   "testId": "ТУРШИЛТ",
   "testName": "Туршилтын тасалбар",
   "testItem": "Туршилтын тасалбар",
-  "loyaltySuffix": "{quantity}x {name} (БЭЛЭГ)"
+  "loyaltySuffix": "{quantity}x {name} (БЭЛЭГ)",
+  "loyaltyReward": "Лоялти бэлэг"
 }

@@ -199,7 +199,8 @@
     "nextReward": "Seuraava palkinto: vielä {n, plural, one {# leima} other {# leimaa}}",
     "addToUse": "🎁 {reward}: lisää yksi käyttääksesi sen",
     "usedFree": "Ilmainen: {item}",
-    "usedCapped": "{amount} alennusta: {item}"
+    "usedCapped": "{amount} alennusta: {item}",
+    "reward": "Kanta-asiakaspalkinto"
   },
   "emailNoteLoyalty": "vahvistusta ja kanta-asiakaskorttia varten"
 }

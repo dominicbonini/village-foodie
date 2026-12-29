@@ -22,5 +22,6 @@
   "testId": "TESTI",
   "testName": "Testilappu",
   "testItem": "Testilappu",
-  "loyaltySuffix": "{quantity}x {name} (PALKINTO)"
+  "loyaltySuffix": "{quantity}x {name} (PALKINTO)",
+  "loyaltyReward": "Kanta-asiakaspalkinto"
 }

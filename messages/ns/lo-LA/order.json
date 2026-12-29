@@ -199,7 +199,8 @@
     "nextReward": "ລາງວັນຕໍ່ໄປ: ອີກ {n, plural, other {# ສະແຕມ}}",
     "addToUse": "🎁 {reward}: ເພີ່ມໜຶ່ງລາຍການເພື່ອໃຊ້",
     "usedFree": "ຟຣີ: {item}",
-    "usedCapped": "ຫຼຸດ {amount}: {item}"
+    "usedCapped": "ຫຼຸດ {amount}: {item}",
+    "reward": "ລາງວັນລູກຄ້າປະຈຳ"
   },
   "emailNoteLoyalty": "ສຳລັບການຢືນຢັນ ແລະ ບັດລູກຄ້າປະຈຳຂອງທ່ານ"
 }

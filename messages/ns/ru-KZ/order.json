@@ -199,7 +199,8 @@
     "nextReward": "До следующей награды: ещё {n, plural, one {# штамп} few {# штампа} many {# штампов} other {# штампа}}",
     "addToUse": "🎁 {reward}: добавьте одну позицию, чтобы использовать",
     "usedFree": "Бесплатно: {item}",
-    "usedCapped": "Скидка {amount}: {item}"
+    "usedCapped": "Скидка {amount}: {item}",
+    "reward": "Награда по карте лояльности"
   },
   "emailNoteLoyalty": "для подтверждения и карты лояльности"
 }

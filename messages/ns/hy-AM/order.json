@@ -199,7 +199,8 @@
     "nextReward": "Հաջորդ պարգևը՝ ևս {n, plural, one {# կնիք} other {# կնիք}}",
     "addToUse": "🎁 {reward}՝ ավելացրեք մեկը՝ օգտագործելու համար",
     "usedFree": "Անվճար: {item}",
-    "usedCapped": "{amount} զեղչ: {item}"
+    "usedCapped": "{amount} զեղչ: {item}",
+    "reward": "Հավատարմության պարգև"
   },
   "emailNoteLoyalty": "հաստատման և հավատարմության քարտի համար"
 }

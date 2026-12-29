@@ -199,7 +199,8 @@
     "nextReward": "Próximo premio: te faltan {n, plural, one {# sello} other {# sellos}}",
     "addToUse": "🎁 {reward}: añade uno para usarlo",
     "usedFree": "Gratis: {item}",
-    "usedCapped": "{amount} de descuento: {item}"
+    "usedCapped": "{amount} de descuento: {item}",
+    "reward": "Premio de fidelidad"
   },
   "emailNoteLoyalty": "para tu confirmación y tu tarjeta de fidelidad"
 }

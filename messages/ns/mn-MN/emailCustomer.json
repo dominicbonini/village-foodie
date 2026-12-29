@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Таны захиалга #{id} шинэчлэгдлээ"
   },
   "offlineRejectReason": "Машины интернэт холболт тасарсан тул энэ захиалгыг баталгаажуулж чадсангүй.",
-  "loyaltyLine": "{dish} (лоялти бэлэг)"
+  "loyaltyLine": "{dish} (лоялти бэлэг)",
+  "loyaltyReward": "Лоялти бэлэг"
 }

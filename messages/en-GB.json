@@ -201,7 +201,8 @@
       "nextReward": "Next reward: {n, plural, one {# stamp} other {# stamps}} to go",
       "addToUse": "🎁 {reward}: add one to use it",
       "usedFree": "Free: {item}",
-      "usedCapped": "{amount} off: {item}"
+      "usedCapped": "{amount} off: {item}",
+      "reward": "Loyalty reward"
     }
   },
   "plansPdf": {
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Your order #{id} has been updated"
     },
     "offlineRejectReason": "The van lost its internet connection, so this order could not be confirmed.",
-    "loyaltyLine": "{dish} (loyalty reward)"
+    "loyaltyLine": "{dish} (loyalty reward)",
+    "loyaltyReward": "Loyalty reward"
   },
   "eventCard": {
     "live": "Live",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Test ticket",
     "testItem": "Test ticket",
-    "loyaltySuffix": "{quantity}x {name} (LOYALTY)"
+    "loyaltySuffix": "{quantity}x {name} (LOYALTY)",
+    "loyaltyReward": "Loyalty reward"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💷",
     "chargesSummary": "{parts, select, tax_fees_tip {Tax, fees & tip} tax_tip {Tax & tip} fees_tip {Fees & tip} fees {Fees} other {Tax & fees}}",
     "reverted": "Order #{id} reverted",
-    "loyaltyBadge": "LOYALTY"
+    "loyaltyBadge": "LOYALTY",
+    "loyaltyReward": "Loyalty reward"
   },
   "addOrder": {
     "catClosed": "{cat} is closed for online orders this event — hidden from customers. You can still add for the hatch; you’ll be asked to confirm.",

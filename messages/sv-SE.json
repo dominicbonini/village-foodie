@@ -200,7 +200,8 @@
       "nextReward": "Nästa belöning: {n, plural, one {# stämpel} other {# stämplar}} kvar",
       "addToUse": "🎁 {reward}: lägg till en för att använda den",
       "usedFree": "Gratis: {item}",
-      "usedCapped": "{amount} i rabatt: {item}"
+      "usedCapped": "{amount} i rabatt: {item}",
+      "reward": "Lojalitetsbelöning"
     },
     "emailNoteLoyalty": "för din bekräftelse och ditt lojalitetskort"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Din beställning #{id} har ändrats"
     },
     "offlineRejectReason": "Foodtrucken tappade internetanslutningen, så beställningen kunde inte bekräftas.",
-    "loyaltyLine": "{dish} (lojalitetsbelöning)"
+    "loyaltyLine": "{dish} (lojalitetsbelöning)",
+    "loyaltyReward": "Lojalitetsbelöning"
   },
   "eventCard": {
     "live": "Öppet nu",
@@ -1329,7 +1331,8 @@
     "testId": "TEST",
     "testName": "Testbong",
     "testItem": "Testbong",
-    "loyaltySuffix": "{quantity}x {name} (BELÖNING)"
+    "loyaltySuffix": "{quantity}x {name} (BELÖNING)",
+    "loyaltyReward": "Lojalitetsbelöning"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Moms, avgifter & dricks} tax_tip {Moms & dricks} fees_tip {Avgifter & dricks} fees {Avgifter} other {Moms & avgifter}}",
     "reverted": "Beställning #{id} återställd",
-    "loyaltyBadge": "BELÖNING"
+    "loyaltyBadge": "BELÖNING",
+    "loyaltyReward": "Lojalitetsbelöning"
   },
   "addOrder": {
     "catClosed": "{cat} är stängd för onlinebeställningar under det här evenemanget — dold för kunderna. Du kan fortfarande lägga till beställningar i luckan; du får bekräfta först.",

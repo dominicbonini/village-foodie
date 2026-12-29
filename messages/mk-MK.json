@@ -200,7 +200,8 @@
       "nextReward": "Следна награда: уште {n, plural, one {# печат} other {# печати}}",
       "addToUse": "🎁 {reward}: додадете еден за да ја искористите",
       "usedFree": "Бесплатно: {item}",
-      "usedCapped": "{amount} попуст: {item}"
+      "usedCapped": "{amount} попуст: {item}",
+      "reward": "Награда за лојалност"
     },
     "emailNoteLoyalty": "за потврдата и картичката за лојалност"
   },
@@ -1082,7 +1083,8 @@
       "subjectSlotMoved": "Вашата нарачка #{id} е ажурирана"
     },
     "offlineRejectReason": "Возилото ја изгуби интернет-врската, па оваа нарачка не можеше да се потврди.",
-    "loyaltyLine": "{dish} (награда за лојалност)"
+    "loyaltyLine": "{dish} (награда за лојалност)",
+    "loyaltyReward": "Награда за лојалност"
   },
   "eventCard": {
     "live": "Во тек",
@@ -1329,7 +1331,8 @@
     "testId": "ТЕСТ",
     "testName": "Тест листиче",
     "testItem": "Тест листиче",
-    "loyaltySuffix": "{quantity}x {name} (НАГРАДА)"
+    "loyaltySuffix": "{quantity}x {name} (НАГРАДА)",
+    "loyaltyReward": "Награда за лојалност"
   },
   "printing": {
     "say": {
@@ -1856,7 +1859,8 @@
     "cashIcon": "💵",
     "chargesSummary": "{parts, select, tax_fees_tip {Данок, надоместоци и бакшиш} tax_tip {Данок и бакшиш} fees_tip {Надоместоци и бакшиш} fees {Надоместоци} other {Данок и надоместоци}}",
     "reverted": "Промените на нарачката #{id} се поништени",
-    "loyaltyBadge": "НАГРАДА"
+    "loyaltyBadge": "НАГРАДА",
+    "loyaltyReward": "Награда за лојалност"
   },
   "addOrder": {
     "catClosed": "Категоријата {cat} е затворена за онлајн нарачки на овој настан — скриена е од клиентите. Сè уште можете да додадете нарачка на лице место; ќе треба да потврдите.",

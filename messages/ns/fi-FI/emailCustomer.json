@@ -136,5 +136,6 @@
     "subjectSlotMoved": "Tilaustasi #{id} on päivitetty"
   },
   "offlineRejectReason": "Ruokarekan internetyhteys katkesi, joten tilausta ei voitu vahvistaa.",
-  "loyaltyLine": "{dish} (kanta-asiakaspalkinto)"
+  "loyaltyLine": "{dish} (kanta-asiakaspalkinto)",
+  "loyaltyReward": "Kanta-asiakaspalkinto"
 }

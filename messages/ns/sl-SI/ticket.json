@@ -22,5 +22,6 @@
   "testId": "TEST",
   "testName": "Testni listek",
   "testItem": "Testni listek",
-  "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)"
+  "loyaltySuffix": "{quantity}x {name} (ZVESTOBA)",
+  "loyaltyReward": "Nagrada s kartice zvestobe"
 }

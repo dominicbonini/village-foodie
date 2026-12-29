@@ -22,5 +22,6 @@
   "testId": "ሙከራ",
   "testName": "የሙከራ ወረቀት",
   "testItem": "የሙከራ ወረቀት",
-  "loyaltySuffix": "{quantity}x {name} (ታማኝነት)"
+  "loyaltySuffix": "{quantity}x {name} (ታማኝነት)",
+  "loyaltyReward": "የታማኝነት ሽልማት"
 }
