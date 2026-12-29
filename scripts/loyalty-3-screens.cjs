@@ -109,7 +109,7 @@ function customer(id, st) {
 const LOOKUP = {
   'new@example.com': { state: 'new' },
   'found@example.com': { state: 'found', cardId: CARD.bob, stamps: 3, target: 8, alreadyThisVisit: false, ready: null },
-  'ready@example.com': { state: 'found', cardId: CARD.ann, stamps: 0, target: 8, alreadyThisVisit: false, ready: { rewardId: '00000000-0000-4000-8000-0000000000e1', label: 'Free Margherita', type: 'free_item', dish: 'Margherita', dishVisible: true } },
+  'ready@example.com': { state: 'found', cardId: CARD.ann, stamps: 0, target: 8, alreadyThisVisit: false, ready: { rewardId: '00000000-0000-4000-8000-0000000000e1', label: 'Free Margherita', type: 'free_item', covered: ['Margherita'], single: 'Margherita', capMinor: null, amountMinor: null, fallback: false } },   // ⚠️ RE-PINNED (loyalty-rewards-1): the dishes it covers, not one dish
   'again@example.com': { state: 'found', cardId: CARD.bob, stamps: 4, target: 8, alreadyThisVisit: true, ready: null },
   '07700 900777': { state: 'found', cardId: CARD.bob, stamps: 3, target: 8, alreadyThisVisit: false, ready: null },
 }
@@ -323,8 +323,10 @@ async function line(browser, size) {
     await shot(page, '5-line-ready', size, 'details[open]')
     await page.locator('[data-loyalty-line-use]:visible').click(); await page.waitForTimeout(500)
     const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
-    t(`${W} Use it: Margherita at £0 with the LOYALTY badge in the basket; the line reads "✓ Free Margherita added" with "Undo"`, (await state()) === 'added' && (await lineTxt()).startsWith('✓ Free Margherita added') && (await txtOf(page, '[data-loyalty-line-undo]:visible')) === 'Undo'
-      && (await page.locator('[data-basket-loyalty]:visible').count()) >= 1 && (await txtOf(page, '[data-basket-loyalty]:visible')).includes('LOYALTY') && /£0\.00/.test(await txtOf(page, '[data-basket-loyalty]:visible')), body.slice(0, 400))
+    // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026): Use adds the one ticked dish to the basket and marks it free — "✓ Free: Margherita",
+    // the LOYALTY badge with its price crossed out and "Free" under the line (docs/loyalty-rewards-1-report.md)
+    t(`${W} Use it: Margherita in the basket with the LOYALTY badge, its price crossed out and "Free"; the line reads "✓ Free: Margherita" with "Undo"`, (await state()) === 'added' && (await lineTxt()).startsWith('✓ Free: Margherita') && (await txtOf(page, '[data-loyalty-line-undo]:visible')) === 'Undo'
+      && (await page.locator('[data-basket-loyalty]:visible').count()) >= 1 && (await txtOf(page, '[data-basket-loyalty]:visible')).includes('LOYALTY') && /Free/.test(await txtOf(page, '[data-basket-loyalty]:visible')), body.slice(0, 400))
     await shot(page, '6-line-added', size)
     await page.locator('[data-loyalty-line-undo]:visible').click(); await page.waitForTimeout(400)
     t(`${W} Undo: the free dish leaves the basket; "Use it" again`, (await page.locator('[data-basket-loyalty]:visible').count()) === 0 && (await state()) === 'ready')
@@ -388,7 +390,8 @@ async function hidden(browser, size) {
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date())
 const [yy, mm, dd] = today.split('-')
 const EVENT = { id: '00000000-0000-4000-8000-00000000a301', date: `${dd}/${mm}/${yy}`, date_iso: today, date_friendly: 'Today', start_time: '00:00', end_time: '23:59', venue_name: 'Screens Market', village: 'Cambridge', postcode: 'CB2 3NJ', notes: '', status: 'open', collection_interval_mins: 5 }
-const OFFER = { type: 'free_item', label: 'Free Margherita', dish: { name: 'Margherita', price: 10, visible: true }, amountMinor: null, capMinor: 1000 }
+// ⚠️ RE-PINNED (loyalty-rewards-1): the lookup's new shape — the dishes it covers, the one dish (Use adds it), the cap
+const OFFER = { type: 'free_item', label: 'Free Margherita', covered: ['Margherita'], single: 'Margherita', capMinor: 1000, amountMinor: null, fallback: false }
 const ORDER_KEY = 'l3screensorderkey01'
 const confirmation = () => ({ id: 41, status: 'confirmed', truck_name: 'Pizza Kitchen', truck_logo: null, slot: '18:30', requested_slot: '18:30', asap_estimate: null,
   items: [{ name: 'Garlic bread', quantity: 1, unit_price: 3.5, modifiers: [] }], deals: [], total: 3.5, charges: null, payment_status: 'unpaid', customer_email: 'sam@example.com',
@@ -435,7 +438,8 @@ async function checkout(browser, size) {
     await shot(page, '8-checkout-ready', size, '[data-loyalty-box]')
     await page.locator('[data-loyalty-use]').click(); await page.waitForTimeout(600)
     const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
-    t(`${W} Use it: the green row "✓ Free Margherita added" with "Undo"`, (await txtOf(page, '[data-loyalty-added]')).startsWith('✓ Free Margherita added') && (await txtOf(page, '[data-loyalty-remove]')) === 'Undo'
+    // ⚠️ RE-PINNED (loyalty-rewards-1): the used row names the free item — "Free: Margherita"
+    t(`${W} Use it: the green row "Free: Margherita" with "Undo"`, (await txtOf(page, '[data-loyalty-added]')).startsWith('Free: Margherita') && (await txtOf(page, '[data-loyalty-remove]')) === 'Undo'
       && /\bbg-green-50\b/.test(await page.locator('[data-loyalty-added]').getAttribute('class')))
     t(`${W} …and in the order summary at the top ("2 ITEMS"): "Margherita (loyalty reward)" priced "Free"`, /\b2 items\b/i.test(body) && (await txtOf(page, '[data-loyalty-line]')).includes('Margherita (loyalty reward)') && (await txtOf(page, '[data-loyalty-line]')).includes('Free'), body.slice(0, 500))
     await shot(page, '9-checkout-added', size)

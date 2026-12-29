@@ -323,7 +323,8 @@ const TRUCK_ROW = { id: TRUCK, name: 'Forno Test', plan: 'pro', country: 'GB', t
     }
     lookups = 0; rlKeys.length = 0
     const byPhone = await call({ phone: '+44 7700 900444' })
-    t('the checkout finds a ready reward by phone number alone', byPhone.reward?.label === 'Free Margherita' && byPhone.reward.dish?.name === 'Margherita', byPhone)
+    // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026, docs/loyalty-rewards-1-report.md): the reward names the dishes it covers, not one `dish`
+    t('the checkout finds a ready reward by phone number alone', byPhone.reward?.label === 'Free Margherita' && J(byPhone.reward.covered) === J(['Margherita']), byPhone)
     const none = await call({ phone: '07700 900555' })
     t('…a number with no card: { reward: null }, the same as a card with no reward (no "card exists")', J(none) === J({ reward: null }))
     for (let i = 0; i < 4; i++) await call({ email: 'x@example.com' })
@@ -331,7 +332,8 @@ const TRUCK_ROW = { id: TRUCK, name: 'Forno Test', plan: 'pro', country: 'GB', t
     const limited = await call({ phone: '07700 900444' })
     t('🔴 phone lookups count toward the same limit as email (one key per IP): the 11th, mixed, is silently nothing', J(limited) === J({ reward: null }) && lookups === 11 && new Set(rlKeys).size === 1, { lookups, keys: [...new Set(rlKeys)] })
     const ask = await L.resolveCheckoutReward({ db, req: null, truck: { id: TRUCK, currency: 'GBP', country: 'GB' }, email: null, phone: '07700 900444', discountCode: null, request: { use: true, ref: 'checkout-ph001' }, now: new Date(NOW) })
-    t('placing the order with the phone only: the free line "Margherita" at 0 with loyalty: true', ask.ok && ask.reward?.freeLine?.name === 'Margherita' && ask.reward.freeLine.unit_price === 0 && ask.reward.freeLine.loyalty === true, ask)
+    // ⚠️ RE-PINNED (loyalty-rewards-1): the reward gives a plan; the free unit is split from the priced basket (scripts/loyalty-rewards-1.cjs)
+    t('placing the order with the phone only: a free-item plan covering "Margherita", claimed', ask.ok && J([...(ask.reward?.freeItem?.covered ?? [])]) === J(['Margherita']) && ask.reward.freeItem.single === 'Margherita', ask)
     const src = read('app/(app)/trucks/[slug]/order/page.tsx')
     const at = src.indexOf("fetch('/api/orders/loyalty-reward'")
     t('the page asks with the email and/or the phone (and only when a full one is typed)', /loyaltyPhone\(/.test(src) && /phone/.test(src.slice(at, at + 600)), src.slice(at, at + 400))
@@ -353,7 +355,8 @@ const TRUCK_ROW = { id: TRUCK, name: 'Forno Test', plan: 'pro', country: 'GB', t
     t('"already got a stamp for this visit" (the same event)', already?.alreadyThisVisit === true)
     db.T.orders.push(order('lee@example.com', '07700 900666', 30)); await job(db)
     const ready = await P.addOrderLookup(db, TRUCK_ROW, state, { phone: '07700 900666', eventId: 'evZ' })
-    t('found by the phone just typed: "🎁 Free Margherita ready" with the dish (visible → Use it)', ready?.state === 'found' && ready.ready?.label === 'Free Margherita' && ready.ready.dish === 'Margherita' && ready.ready.dishVisible === true, ready)
+    // ⚠️ RE-PINNED (loyalty-rewards-1): the dishes it covers (visible ones; one here → `single`, so Use adds it), no dish/dishVisible
+    t('found by the phone just typed: "🎁 Free Margherita ready" covering the dish (visible → Use)', ready?.state === 'found' && ready.ready?.label === 'Free Margherita' && J(ready.ready.covered) === J(['Margherita']) && ready.ready.single === 'Margherita' && ready.ready.fallback === false, ready)
     t('not a full email or number → no line (null)', (await P.addOrderLookup(db, TRUCK_ROW, state, { email: 'lee@', phone: '0770' })) === null)
     const ui = read('components/dashboard/AddOrderPanel.tsx')
     t('the line\'s five states, Use it, Undo, and tapping it opens the panel for that customer', ['new', 'found', 'ready', 'added', 'already'].every(st => ui.includes(`'${st}'`)) && /data-loyalty-line-open/.test(ui) && /data-loyalty-line-use/.test(ui) && /data-loyalty-line-undo/.test(ui) && /onOpenLoyalty\?\.\(/.test(ui))

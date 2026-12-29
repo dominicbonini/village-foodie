@@ -211,7 +211,7 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     "export { readyReward, cardForOrder, openRewardsForItem, writeSettings, claimReward } from '@/lib/loyalty/service'",
     "export { supabaseLoyaltyStore } from '@/lib/loyalty/store'",
     "export { purgeOldLoyalty, cardCutoffOf } from '@/lib/loyalty/retention'",
-    "export { resolveCheckoutReward, finaliseRedemption, rewardOnOrder, isLoyaltyCode } from '@/lib/loyalty/checkout'",
+    "export { resolveCheckoutReward, finaliseRedemption, rewardOnOrder, isLoyaltyCode, finishFreeLine } from '@/lib/loyalty/checkout'",
     "export { loyaltySwitchOn, resetLoyaltySwitchCache, localOverrideOn } from '@/lib/loyalty/gate'",
     "export { rewardReadyEmail } from '@/lib/loyalty/email'",
     "export * as Mark from '@/lib/loyalty/mark'",
@@ -339,7 +339,9 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     await job(db)
     const card = cardOf(db, 'carl@example.com'), rw = rewardsOf(db, 'carl@example.com')
     t('3 needed, 4 stamps → one reward and 1 carried over', rw.length === 1 && card.stamps === 1, { card, n: rw.length })
-    t('the reward keeps its terms: free Margherita, dish id + name, its price then (900), the words', rw[0].reward_type === 'free_item' && rw[0].reward_menu_item_id === DISH && rw[0].reward_item_name === 'Margherita' && rw[0].reward_value_minor === 900 && rw[0].reward_label === 'Free Margherita')
+    // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026, docs/loyalty-rewards-1-report.md): the old one-dish setting is read as a list of
+    // one, so the reward copies reward_item_ids [dish] (reward_menu_item_id stays empty); the name (one dish covered), the highest price, the words
+    t('the reward keeps its terms: free Margherita, the dish as a list of one + name, its price then (900), the words', rw[0].reward_type === 'free_item' && rw[0].reward_menu_item_id === null && J(rw[0].reward_item_ids) === J([DISH]) && J(rw[0].reward_category_ids) === J([]) && rw[0].reward_cap_minor === null && rw[0].reward_item_name === 'Margherita' && rw[0].reward_value_minor === 900 && rw[0].reward_label === 'Free Margherita', rw[0])
     // lowered: card at 2 of target 4, setting now 2 → the next stamp gives the reward
     const db2 = world({ orders: [order('low@example.com', 10), order('low@example.com', 20)], settings: [settingsRow(TRUCK, { stamps_required: 4 })] })
     await job(db2)
@@ -428,7 +430,12 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     const ask = (db, o = {}) => L.resolveCheckoutReward({ db, req, truck: { id: TRUCK, currency: 'GBP' }, email: 'cora@example.com', discountCode: null, request: { use: true, ref: 'checkout-aaaa1', ...o.request }, now: new Date(NOW), ...o })
     let db = useDb(world()); seedReady(db, 'cora@example.com')
     let r = await ask(db)
-    t('a free item: ONE ordinary line of the dish at 0 with loyalty: true and the reward\'s words; claimed for this checkout', r.ok && r.reward.freeLine?.name === 'Margherita' && r.reward.freeLine.unit_price === 0 && r.reward.freeLine.loyalty === true && r.reward.freeLine.loyalty_label === 'Free Margherita' && db.T.loyalty_rewards[0].claim_ref === 'checkout-aaaa1', r)
+    // ⚠️ RE-PINNED (loyalty-rewards-1): the reward no longer adds its own line — it gives a PLAN (the dishes it covers, the cap, the one dish
+    // Use adds), and the free unit is split from the priced basket (finishFreeLine; scripts/loyalty-rewards-1.cjs tests the picking)
+    t('a free item: a plan covering Margherita (the one dish, no cap), no discount; claimed for this checkout', r.ok && J([...(r.reward.freeItem?.covered ?? [])]) === J(['Margherita']) && r.reward.freeItem.single === 'Margherita' && r.reward.freeItem.capMinor === null && !r.reward.discount && db.T.loyalty_rewards[0].claim_ref === 'checkout-aaaa1', r)
+    const calc9 = { itemsTotal: 9, dealsTotal: 0, dealSavings: 0, subtotal: 9, discountAmt: 0, total: 9 }
+    const freeLine = L.finishFreeLine({ items: [{ name: 'Margherita', quantity: 1, unit_price: 9 }], calculation: calc9 }, { key: '0', name: 'Margherita', itemMinor: 900, savingMinor: 900, capped: false }, r.reward, 'GBP').items[0]
+    t('…the priced line marked as the reward: Margherita at 0, loyalty: true, the words, loyalty_value 9', freeLine.unit_price === 0 && freeLine.loyalty === true && freeLine.loyalty_label === 'Free Margherita' && freeLine.loyalty_value === 9 && freeLine.loyalty_reward_id === uuid(61), freeLine)
     t('…the same checkout asking again reuses its own claim', (await ask(db)).ok)
     t('another checkout meanwhile: refused (one reward per order, never twice)', (await ask(db, { request: { use: true, ref: 'checkout-bbbb2' } })).code === 'loyalty_reward_unavailable')
     t('with a promo code: "Rewards can\'t be used with a promo code." (loyalty_promo_clash)', (await ask(db, { discountCode: 'SUMMER10' })).code === 'loyalty_promo_clash')
@@ -436,19 +443,24 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     t('demo truck: refused', (await L.resolveCheckoutReward({ db, req, truck: { id: DEMO }, email: 'cora@example.com', discountCode: null, request: { use: true, ref: 'checkout-aaaa1' }, now: new Date(NOW) })).ok === false)
     // redemption after the order exists
     db.T.orders.push(order('cora@example.com', 500, { order_key: uuid(600) }))
-    const fin = await L.finaliseRedemption(db, uuid(600), [r.reward.freeLine], null)
-    t('after the order is placed: redeemed against it; a second run says already_redeemed_here (idempotent)', fin === 'redeemed' && (await L.finaliseRedemption(db, uuid(600), [r.reward.freeLine], null)) === 'already_redeemed_here' && !!cardOf(db, 'cora@example.com').last_redeemed_at)
+    const fin = await L.finaliseRedemption(db, uuid(600), [freeLine], null)
+    t('after the order is placed: redeemed against it; a second run says already_redeemed_here (idempotent)', fin === 'redeemed' && (await L.finaliseRedemption(db, uuid(600), [freeLine], null)) === 'already_redeemed_here' && !!cardOf(db, 'cora@example.com').last_redeemed_at)
     t('…and it is no longer offered', (await L.readyReward(store(db), TRUCK, EK('cora@example.com', TRUCK), new Date(NOW))) === null)
-    // hidden dish → any visible dish up to its old price
+    // ⚠️ RE-PINNED (loyalty-rewards-1): nothing it covers left on the menu (hidden or deleted) → money off up to the highest price it
+    // copied (£9) — never a swap for a dish the customer names; the browser's `dish` is ignored
     db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db.find(m => m.id === DISH).is_available = false
     r = await ask(db, { request: { use: true, ref: 'checkout-cccc3', dish: 'Garlic bread' } })
-    t('the reward dish hidden from the menu: the customer may choose any dish up to its old price (Garlic bread £4.50 ≤ £9)', r.ok && r.reward.freeLine.name === 'Garlic bread' && r.reward.freeLine.unit_price === 0, r)
+    t('the reward dish hidden from the menu: money off up to its price then (£9), not a dish the customer names', r.ok && !r.reward.freeItem && r.reward.discount?.type === 'fixed' && r.reward.discount.value === 9 && r.reward.discountCode === `LOYALTY:${uuid(61)}:checkout-cccc3`, r)
     db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db.find(m => m.id === DISH).is_available = false
-    t('…but not one above it (Calzone £12): refused', (await ask(db, { request: { use: true, ref: 'checkout-dddd4', dish: 'Calzone' } })).ok === false)
+    r = await ask(db, { request: { use: true, ref: 'checkout-dddd4', dish: 'Calzone' } })
+    t('…naming a dearer dish (Calzone £12) changes nothing: still £9 off', r.ok && r.reward.discount?.value === 9 && !r.reward.freeItem, r)
     db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db = db.T.menu_items_db.filter(m => m.id !== DISH)
-    t('the dish deleted outright: the same rule (the stored price is the cap)', (await ask(db, { request: { use: true, ref: 'checkout-eeee5', dish: 'Garlic bread' } })).ok)
+    t('the dish deleted outright: the same rule (£9 off)', (await ask(db, { request: { use: true, ref: 'checkout-eeee5', dish: 'Garlic bread' } })).reward?.discount?.value === 9)
     db = useDb(world()); seedReady(db, 'cora@example.com')
-    t('the dish still on the menu: another dish can\'t be swapped in', (await ask(db, { request: { use: true, ref: 'checkout-ffff6', dish: 'Garlic bread' } })).ok === false)
+    r = await ask(db, { request: { use: true, ref: 'checkout-ffff6', dish: 'Garlic bread' } })
+    t('the dish still on the menu: another dish can\'t be swapped in (the plan still covers Margherita only)', r.ok && J([...(r.reward.freeItem?.covered ?? [])]) === J(['Margherita']), r)
+    db = useDb(world()); seedReady(db, 'cora@example.com'); db.T.menu_items_db.find(m => m.id === DISH).is_available = false
+    t('+ Add order (free items only) refuses the money-off fallback', (await ask(db, { request: { use: true, ref: 'checkout-gggg7' }, freeItemOnly: true })).code === 'loyalty_reward_unavailable')
     // money off
     db = useDb(world()); seedReady(db, 'cora@example.com', { reward_type: 'amount_off', reward_menu_item_id: null, reward_item_name: null, reward_amount_minor: 300, reward_value_minor: null, reward_label: '£3 off' })
     r = await ask(db)
@@ -457,13 +469,14 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     // sold out is a client message: check the page has it, with the brief's words
     const page = read('app/(app)/trucks/[slug]/order/page.tsx')
     t('the checkout box: shown only with a ready reward; "Use it"; sold out → "{dish} is sold out…"; promo clash; removing gives it back', /\(loyaltyOffer \|\| loyaltyMsg\) && loyaltyBox\(\)/.test(page) && /loyalty\.useIt/.test(page) && /loyalty\.soldOut/.test(page) && /loyalty\.promoClash/.test(page) && /function removeLoyalty\(\)/.test(page))
-    t('submit sends only the intent ({ use, dish, ref }); the free line is never priced by the browser', /loyaltyReward: \{ use: true, dish: loyaltyUsed\.dish, ref: loyaltyRef\.current \}/.test(page) && /LOYALTY_LINE_FIELDS/.test(read('app/api/orders/submit/route.ts')))
+    // ⚠️ RE-PINNED (loyalty-rewards-1): no dish in the intent — the server picks the free item from the basket
+    t('submit sends only the intent ({ use, ref }); the free line is never priced by the browser', /loyaltyReward: \{ use: true, ref: loyaltyRef\.current \}/.test(page) && /LOYALTY_LINE_FIELDS/.test(read('app/api/orders/submit/route.ts')))
     t('a card can\'t be charged nothing: a wholly free card order is refused and the claim released', /appliedReward && payByCard === true && serverTotalMinor <= 0/.test(read('app/api/orders/submit/route.ts')))
     t('the card path redeems when the paid draft is promoted', /finaliseRedemption\(supabase, orderKey, draft\.items, draft\.discount_code\)/.test(read('lib/payments/promote-draft.ts')))
   }
 
   // ══ 10 ══
-  head('10 · the reward dish can\'t be deleted while an unexpired earned reward refers to it')
+  head('10 · deleting a reward dish (blocked until loyalty-rewards-1; now allowed)')
   {
     const db = world()
     db.T.loyalty_rewards.push(
@@ -473,12 +486,11 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
       { id: uuid(34), card_id: 'c4', truck_id: TRUCK, reward_menu_item_id: DISH, expires_at: null, redeemed_at: iso(NOW), voided_at: null })
     const n = await L.openRewardsForItem(store(db), TRUCK, DISH, new Date(NOW))
     t('counts unexpired unused rewards only (2: expired and redeemed ones don\'t block)', n === 2, n)
+    // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026): the delete block is GONE — an earned reward never stops working (nothing it
+    // covers left → money off up to the highest price it copied, §9), so a dish can be deleted like any other. openRewardsForItem stays
+    // (counted above), unused by the menu.
     const route = read('app/api/manage/route.ts')
-    t('delete_item and bulk_delete_items refuse with loyalty_reward_dish {n} (409) — hiding stays allowed', /action === 'delete_item'[\s\S]{0,200}loyaltyRewardsHolding\(\[String\(id \?\? ''\)\]\); if \(n > 0\) return refuse\('loyalty_reward_dish', 409, \{ n \}\)/.test(route)
-      && /action === 'bulk_delete_items'[\s\S]{0,600}refuse\('loyalty_reward_dish', 409, \{ n \}\)/.test(route) && !/action === 'toggle_item'[\s\S]{0,300}loyalty/.test(route))
-    const en = JSON.parse(read('messages/en-GB.json'))
-    const tm = L.translatorFor('en-GB', 'errorsManage')
-    t('the words: "2 customers have this as a reward. Hide it from the menu instead." (and "1 customer has…")', tm('loyalty_reward_dish', { n: 2 }) === '2 customers have this as a reward. Hide it from the menu instead.' && tm('loyalty_reward_dish', { n: 1 }).startsWith('1 customer has'), [tm('loyalty_reward_dish', { n: 2 }), en.errorsManage.loyalty_reward_dish])
+    t('delete_item and bulk_delete_items no longer refuse for a reward (no loyaltyRewardsHolding, no loyalty_reward_dish)', !/loyaltyRewardsHolding/.test(route) && !/refuse\('loyalty_reward_dish'/.test(route))
   }
 
   // ══ 11 ══
@@ -531,7 +543,8 @@ const refund = (o, minor) => ({ order_key: o.order_key, kind: 'refund', amount_m
     t('a card with stamps but no reward and no card at all give the same answer ({ reward: null }) — no count, no "card exists"', J(withCard) === J({ reward: null }) && J(noCard) === J({ reward: null }), { withCard, noCard })
     db.T.loyalty_rewards.push({ id: uuid(41), card_id: uuid(40), truck_id: TRUCK, earned_at: ON_AT, expires_at: null, redeemed_at: null, voided_at: null, reward_type: 'free_item', reward_menu_item_id: DISH, reward_item_name: 'Margherita', reward_value_minor: 900, reward_label: 'Free Margherita' })
     const ready = await call('look@example.com')
-    t('a ready reward: its words and dish only (type, label, dish name/price/visible, cap)', ready.reward?.label === 'Free Margherita' && ready.reward.dish?.name === 'Margherita' && !('stamps' in ready.reward) && !J(ready).includes('stamps'), ready)
+    // ⚠️ RE-PINNED (loyalty-rewards-1): the reward's words and the dishes it covers (one here, so `single`), its cap — never stamps
+    t('a ready reward: its words and the dishes it covers only (type, label, covered, single, cap)', ready.reward?.label === 'Free Margherita' && J(ready.reward.covered) === J(['Margherita']) && ready.reward.single === 'Margherita' && ready.reward.fallback === false && !('stamps' in ready.reward) && !J(ready).includes('stamps'), ready)
     for (let i = 0; i < 7; i++) await call('look@example.com')
     const limited = await call('look@example.com')
     t('the 11th lookup from one IP in the window: silently nothing', J(limited) === J({ reward: null }) && lookups === 11, { lookups, limited })

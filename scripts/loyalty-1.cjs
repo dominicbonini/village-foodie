@@ -31,7 +31,7 @@ function fakeDb(seed) {
   for (const k of ['loyalty_cards', 'loyalty_stamps', 'loyalty_rewards', 'truck_loyalty_settings']) T[k] ??= []
   // ⚠️ RE-PINNED (loyalty-2): a free-item reward is stamped with its dish's name and price, so the reward dish must exist
   T.menu_items_db ??= [{ id: uuid(900), truck_id: 'loyalty-fixture-truck', name: 'Coffee', price: 3 }, { id: uuid(901), truck_id: 'loyalty-other-truck', name: 'Tea', price: 2 }]
-  for (const m of T.menu_items_db) { m.name ??= 'Coffee'; m.price ??= 3 }
+  for (const m of T.menu_items_db) { m.name ??= 'Coffee'; m.price ??= 3; m.is_active ??= true }   // ⚠️ RE-PINNED (loyalty-rewards-1): the menu is read active-only (is_active, the soft delete)
   const calls = []
   let n = 1000
   const id = () => uuid(++n)
@@ -237,9 +237,11 @@ function world(over = {}) {
   const db = fakeDb({
     platform_switches: [{ id: true, review_requests_enabled: false, weather_enabled: false, loyalty_enabled: true }],
     trucks: [{ id: TRUCK, active: true }, { id: OTHER, active: true }, { id: DEMO, active: true }],
-    truck_loyalty_settings: [settingsRow(TRUCK), settingsRow(OTHER, { enabled: false, enabled_at: null }), settingsRow(DEMO)],
+    // ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026): a free item's reward is read from the truck's OWN menu, so the demo truck gets
+    // a dish of its own (it pointed at TRUCK's Coffee, which the old by-id read accepted)
+    truck_loyalty_settings: [settingsRow(TRUCK), settingsRow(OTHER, { enabled: false, enabled_at: null }), settingsRow(DEMO, { reward_menu_item_id: uuid(902) })],
     orders: Object.values(orders), order_payments: payments,
-    menu_items_db: [{ id: uuid(900), truck_id: TRUCK }, { id: uuid(901), truck_id: OTHER }],
+    menu_items_db: [{ id: uuid(900), truck_id: TRUCK }, { id: uuid(901), truck_id: OTHER }, { id: uuid(902), truck_id: DEMO }],
     ...over,
   })
   return { db, orders }

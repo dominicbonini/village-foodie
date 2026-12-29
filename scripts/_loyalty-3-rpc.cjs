@@ -113,6 +113,15 @@ function add(RPC, T, id, expiryAt, live30) {
     addKey(card.id, a.p_truck_id, 'email', a.p_email_key)
     return card.id
   }
+  // loyalty-rewards-1 (29 December 2026, docs/loyalty-rewards-1-report.md): migration 20261195's two wrappers — the same call, then the
+  // earned reward copies the free item's scope (categories, items, cap).
+  const scope = (rid, a) => {
+    if (!rid) return
+    const r = T.loyalty_rewards.find(x => x.id === rid)
+    if (r) Object.assign(r, { reward_category_ids: a.p_reward_categories ?? null, reward_item_ids: a.p_reward_items ?? null, reward_cap_minor: a.p_reward_cap ?? null })
+  }
+  RPC.loyalty_apply_stamp_4 = a => { const out = RPC.loyalty_apply_stamp_3(a); scope(out[0] && out[0].out_reward_id, a); return out }
+  RPC.loyalty_manual_stamp_2 = a => { const out = RPC.loyalty_manual_stamp(a); scope(out[0] && out[0].out_reward_id, a); return out }
   void live30
   return RPC
 }

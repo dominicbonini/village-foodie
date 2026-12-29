@@ -42,7 +42,9 @@ const TIME = { timeZone: TZ, locale: 'en-GB', timeFormat: '24h', dateOrder: 'dmy
 const TOKEN = 'l2-test-kitchen-fixture'
 const TRUCK_ID = 'l2-truck'
 const GB_SETTINGS = require('./_europe-settings-fixtures.cjs').LIVE().find(r => r.countryCode === 'GB')
-const ITEMS = [{ id: 'i-marg', name: 'Margherita', price: 10, visible: true }, { id: 'i-pep', name: 'Pepperoni', price: 12, visible: true }, { id: 'i-gb', name: 'Garlic bread', price: 3.5, visible: true }]
+// ⚠️ RE-PINNED (loyalty-rewards-1, 29 December 2026): dishes carry their category; the page lists the categories (the scope picker)
+const ITEMS = [{ id: 'i-marg', name: 'Margherita', price: 10, visible: true, categoryId: 'c-pizza' }, { id: 'i-pep', name: 'Pepperoni', price: 12, visible: true, categoryId: 'c-pizza' }, { id: 'i-gb', name: 'Garlic bread', price: 3.5, visible: true, categoryId: 'c-sides' }]
+const CATEGORIES = [{ id: 'c-pizza', name: 'Pizza' }, { id: 'c-sides', name: 'Sides' }]
 const COLOUR = '#B4412A'
 function truck(plan) {
   return { id: TRUCK_ID, name: 'Test Kitchen (loyalty-2)', slug: 'l2-test-kitchen', dashboard_token: TOKEN, country: 'GB', currency: 'GBP',
@@ -51,11 +53,11 @@ function truck(plan) {
     plan, trial_expires_at: null, feature_overrides: null, truck_emoji: '🍕', sound_config: { new_orders: 'off', order_due: false }, timezone: TZ,
     phone: { phoneCountry: 'GB', short_name: 'UK', phone_example: '07700 900123' }, add_order_layout: 'tabs', events: [], plan_status: 'active' }
 }
-const SETTINGS = { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: 'i-marg', rewardAmountMinor: null, rewardLabel: 'Free Margherita', rewardExpiry: '12m', stampStyle: 'logo' }
+const SETTINGS = { enabled: true, stampsRequired: 8, rewardType: 'free_item', rewardMenuItemId: null, rewardCategoryIds: [], rewardItemIds: ['i-marg'], rewardCapMinor: null, rewardAmountMinor: null, rewardLabel: 'Free Margherita', rewardExpiry: '12m', stampStyle: 'logo' }
 const MARK_URL = `/api/loyalty/mark/${TRUCK_ID}?v=fixture`
 function loyaltyPage(kind) {
   const look = { truckName: 'Test Kitchen (loyalty-2)', colour: COLOUR, stamp: kind === 'fallback' ? { kind: 'icon', icon: 'pizza' } : { kind: 'logo', url: MARK_URL }, logoFallback: kind === 'fallback' }
-  return { available: true, planAllows: kind !== 'payg', settings: { ...SETTINGS }, items: ITEMS, look, logoMark: kind === 'fallback' ? null : MARK_URL, cuisineIcon: 'pizza' }
+  return { available: true, planAllows: kind !== 'payg', settings: { ...SETTINGS }, items: ITEMS, categories: CATEGORIES, look, logoMark: kind === 'fallback' ? null : MARK_URL, cuisineIcon: 'pizza' }
 }
 /** A made-up truck mark: what lib/loyalty/mark.ts serves — white where the ink is, transparent elsewhere (the CSS mask). */
 let markPng = null
@@ -155,8 +157,10 @@ async function manage(browser, width, kind) {
       await shot('3-payg-locked')
     } else {
       t(`${W} ${kind}: "Stamps for a reward" − 8 + with the note beside it`, txt.includes('Stamps for a reward') && (await page.locator('[data-loyalty-stamps-value]').innerText()).trim() === '8' && txt.includes('If you change this, customers part-way through keep their current target.'))
-      t(`${W} ${kind}: "Reward": A free item (chosen) / Money off, the dish picker on Margherita`, txt.includes('A free item') && txt.includes('Money off') && (await page.locator('[data-type="free_item"]').getAttribute('aria-checked')) === 'true' && (await page.inputValue('[data-loyalty-dish]')) === 'i-marg')
-      t(`${W} ${kind}: "What customers see (filled in for you)" with "Free Margherita"`, txt.includes('What customers see (filled in for you)') && (await page.inputValue('[data-loyalty-label]')) === 'Free Margherita')
+      // ⚠️ RE-PINNED (loyalty-rewards-1): the one-dish picker became "Which items count?" — Margherita alone is Pizza part-ticked ("1 of 2")
+      t(`${W} ${kind}: "Reward": A free item (chosen) / Money off; "Which items count?" with Pizza part-ticked ("1 of 2"), Sides not`, txt.includes('A free item') && txt.includes('Money off') && (await page.locator('[data-type="free_item"]').getAttribute('aria-checked')) === 'true' && txt.includes('Which items count?')
+        && (await page.locator('[data-loyalty-cat="c-pizza"]').getAttribute('data-state')) === 'part' && (await page.locator('[data-loyalty-cat="c-pizza"] [data-loyalty-cat-count]').innerText()).trim() === '1 of 2' && (await page.locator('[data-loyalty-cat="c-sides"]').getAttribute('data-state')) === 'off')
+      t(`${W} ${kind}: "Customers see" with "Free Margherita"`, txt.includes('Customers see') && (await page.inputValue('[data-loyalty-label]')) === 'Free Margherita')
       t(`${W} ${kind}: "Reward lasts": 3 months / 6 months / 12 months (chosen) / No expiry`, ['3 months', '6 months', '12 months', 'No expiry'].every(s => txt.includes(s)) && (await page.locator('[data-expiry="12m"]').getAttribute('aria-checked')) === 'true')
       t(`${W} ${kind}: "Stamps show": Your logo / Pizza / Coffee / Star / More ▾`, txt.includes('Stamps show') && ['Your logo', 'Pizza', 'Coffee', 'Star', 'More'].every(s => txt.includes(s)) && await page.locator('[data-style="more"]').count() === 1)
       t(`${W} ${kind}: the preview — "WHAT CUSTOMERS SEE", the card in the truck's colour, 8 circles (5 earned, 3 to go), "3 more for a free Margherita", the note`,
@@ -216,7 +220,8 @@ async function manage(browser, width, kind) {
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date())
 const [yy, mm, dd] = today.split('-')
 const EVENT = { id: '00000000-0000-4000-8000-00000000a201', date: `${dd}/${mm}/${yy}`, date_iso: today, date_friendly: 'Today', start_time: '00:00', end_time: '23:59', venue_name: 'Screens Market', village: 'Cambridge', postcode: 'CB2 3NJ', notes: '', status: 'open', collection_interval_mins: 5 }
-const OFFER = { type: 'free_item', label: 'Free Margherita', dish: { name: 'Margherita', price: 10, visible: true }, amountMinor: null, capMinor: 1000 }
+// ⚠️ RE-PINNED (loyalty-rewards-1): the lookup's new shape — the dishes it covers, the one dish (Use adds it), the cap
+const OFFER = { type: 'free_item', label: 'Free Margherita', covered: ['Margherita'], single: 'Margherita', capMinor: 1000, amountMinor: null, fallback: false }
 const ORDER_KEY = 'l2screensorderkey01'
 function confirmation(ready) {
   return { id: 41, status: 'confirmed', truck_name: 'Pizza Kitchen', truck_logo: null, slot: '18:30', requested_slot: '18:30', asap_estimate: null,
@@ -270,7 +275,8 @@ async function customer(browser, width) {
     await page.locator('[data-loyalty-use]').click(); await page.waitForTimeout(600)
     const body = (await page.evaluate(() => document.body.innerText)).replace(/\s+/g, ' ')
     // ⚠️ RE-PINNED (loyalty-3): "{dish} (loyalty reward)" priced "Free"; the green "✓ … added" row with Undo
-    t(`${W} Use it: "Margherita (loyalty reward)" priced "Free" in the order, "✓ Free Margherita added", the total still £3.50`, body.includes('Margherita (loyalty reward)') && (await page.locator('[data-loyalty-line]').innerText()).includes('Free') && body.includes('✓ Free Margherita added') && /£3\.50/.test(body), body.slice(-500))
+    // ⚠️ RE-PINNED (loyalty-rewards-1): Use adds the one ticked dish; the row reads "Free: Margherita"
+    t(`${W} Use it: "Margherita (loyalty reward)" priced "Free" in the order, "Free: Margherita", the total still £3.50`, body.includes('Margherita (loyalty reward)') && (await page.locator('[data-loyalty-line]').innerText()).includes('Free') && body.includes('Free: Margherita') && /£3\.50/.test(body), body.slice(-500))
     t(`${W} Use it: the count includes the free dish ("2 items")`, /\b2 items\b/i.test(body), body.slice(0, 300))
     await hidePortal(page); await page.screenshot({ path: path.join(OUT, `screens-7-checkout-used-${W}.png`) })
     await page.locator('[data-loyalty-remove]').click(); await page.waitForTimeout(500)   // ⚠️ RE-PINNED (loyalty-3): Undo
