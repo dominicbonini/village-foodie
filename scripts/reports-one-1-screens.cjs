@@ -404,6 +404,15 @@ async function run() {
         await shot(page, '11-other-plan-download', { full: !phone })
         await ctx.close()
       }
+      {
+        // Production without the Xero / Intuit keys answers get_accounting_settings { available: false } — the dev switch "off" gives that same answer
+        const { ctx, page } = await open({ cookies: [['hg-accounting-preview', 'off']] })
+        await page.waitForSelector('[data-reports-totals]', { timeout: 60000 }); await page.waitForTimeout(800)
+        t(`${W} no Xero/QuickBooks keys (as production): no corner, no status column, no banner, no Accounting link`, (await page.locator('[data-byday-corner]').count()) === 0 && (await page.locator('[data-status-column="0"]').count()) === 1 && (await page.locator('[data-reports-banner]').count()) === 0 && (await page.locator('[data-reports-accounting-link]').count()) === 0)
+        await page.locator(vis('[data-download-button]')).click(); await page.waitForSelector(vis('[data-download-menu]')); await page.waitForTimeout(300)
+        t(`${W} …Download still has every file (the import files need no keys) and no "· Pro" row`, (await page.locator(vis('[data-download-item="xero"]')).count()) === 1 && (await page.locator(vis('[data-download-upsell]')).count()) === 0)
+        await ctx.close()
+      }
 
       head(`OLD LINKS — ${W}`)
       for (const q of ['?tab=settings&section=accounting', '?tab=reports&panel=accounting']) {

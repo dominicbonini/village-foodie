@@ -1,5 +1,5 @@
 {
-  "pass": 104,
+  "pass": 108,
   "fail": 0,
   "results": [
     {
@@ -196,6 +196,14 @@
     },
     {
       "name": "laptop …Download keeps every file and one quiet row \"Send to Xero or QuickBooks automatically · Pro\"",
+      "ok": true
+    },
+    {
+      "name": "laptop no Xero/QuickBooks keys (as production): no corner, no status column, no banner, no Accounting link",
+      "ok": true
+    },
+    {
+      "name": "laptop …Download still has every file (the import files need no keys) and no \"· Pro\" row",
       "ok": true
     },
     {
@@ -404,6 +412,14 @@
     },
     {
       "name": "phone …Download keeps every file and one quiet row \"Send to Xero or QuickBooks automatically · Pro\"",
+      "ok": true
+    },
+    {
+      "name": "phone no Xero/QuickBooks keys (as production): no corner, no status column, no banner, no Accounting link",
+      "ok": true
+    },
+    {
+      "name": "phone …Download still has every file (the import files need no keys) and no \"· Pro\" row",
       "ok": true
     },
     {
