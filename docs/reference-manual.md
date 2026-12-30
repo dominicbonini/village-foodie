@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.28
+HatchGrab Engineering Reference Manual · V17.29
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.28**
+**Version 17.29**
 
 December 2026
 
@@ -142,7 +142,7 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.28, 30 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.29, 30 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
@@ -391,10 +391,12 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     immediate refresh when prices or FAQ text change in admin; Vercel **Ignored Build Step** for pushes that only touch `docs/`,
     `supabase/migrations` or `*.md` (a dashboard setting, no deploy). Check Vercel → Usage first to see which charge dominates.~~
     **V16.43:** after the deploy, Vercel → Usage after a week — the comparison cache (compare-cache-1) should remove most per-visit cost.
-    Optional: a Spend Management **notification-only** alert (never "pause production deployments"). Vercel Ignored Build Step for
-    docs-only pushes is still open (a dashboard setting).
-    **V16.44:** the **Observability decision** from old item 56 is still open: Vercel's Observability Plus / Web Analytics / Speed Insights
-    cost about $0.13–0.31 a day; switch off whichever charges, unless used (basic Observability stays free, 3 days of history).
+    ~~Optional: a Spend Management **notification-only** alert (never "pause production deployments").~~ ⛔ **V17.29: decided** — a $30
+    alert, notifications only (# 49, "Vercel dashboard settings and hosting"). Vercel Ignored Build Step for docs-only pushes is still
+    open (a dashboard setting). ~~"Vercel → Usage after a week"~~ → replaced by item 204 (the next billing cycle).
+    ~~**V16.44:** the **Observability decision** from old item 56 is still open: Vercel's Observability Plus / Web Analytics / Speed Insights
+    cost about $0.13–0.31 a day; switch off whichever charges, unless used (basic Observability stays free, 3 days of history).~~
+    ⛔ **V17.29: decided** — Observability Plus off (Dominic; # 49). **Left in item 35: only the Ignored Build Step.**
 36. **FAQ translations after 1 Dec:** run the translator until done; check /tz/faq, /ad/faq, the four new answers in fr-FR and
     es-MX, and /br …0002. Optional: raise the Anthropic monthly spend limit instead of waiting. (OBSERVED 23 Nov: /al, /mk, /ba
     and /lk/faq also answer 404; their locales have 14 FAQ translation rows each.)
@@ -1314,12 +1316,21 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 201. **(V17.27) Privacy wording for the demo email stop list** — the draft in followups-28dec §3 ("…we keep a scrambled version of your
     email address on a stop list so we don't email you again"), to go with item 178's loyalty wording; then the 54 translations,
     `PRIVACY_UPDATED` and `TERMS_VERSION`.
-202. **(V17.28) vercel-usage-1 + vercel-usage-2 are built on `batch-2`, NOT DEPLOYED** (docs/vercel-usage-1-report.md,
+202. **(V17.28; V17.29: goes out with the next real release, not on its own — Dominic) vercel-usage-1 + vercel-usage-2 are built on `batch-2`, NOT DEPLOYED** (docs/vercel-usage-1-report.md,
     docs/vercel-usage-2-report.md): flags as static files (`/flags/3x2/<CC>.svg`), the FAQ-links tag (`marketing-faq-links`), the
     235-page warm-up, per-table migration refresh, trace trims. After the deploy: open the country picker on www.hatchgrab.com/uk (flags
     appear at once, `/flags/…` answers with `max-age=604800`), and a FAQ admin save should log `[revalidate] … marketing-faq` only.
-203. **(V17.28) Vercel dashboard settings — Dominic:** Observability Plus off (events at $1.20/M), deployment retention (904 kept), a
-    spend alert (vercel-usage-1 C1–C3).
+203. ⛔ **V17.29: decided — Dominic is making them** (recorded in # 49, "Vercel dashboard settings and hosting"): Observability Plus
+    off (logs 1 day instead of 30, no alerts; on for a few days when investigating), retention previews 1 week / production 1 month, a
+    $30 spend alert with no pausing. Nothing left for Claude. ~~**(V17.28) Vercel dashboard settings — Dominic:** Observability Plus off
+    (events at $1.20/M), deployment retention (904 kept), a spend alert (vercel-usage-1 C1–C3).~~
+204. **(V17.29) Watch the next Vercel billing cycle (from 13 January 2027)** against the estimate of about **$8–10 a month** once the cost
+    fixes (item 202) and the dashboard settings (203) are in. If it is well above, look at Vercel → Usage by charge (Runtime Cache, ISR
+    writes, Fast Origin Transfer, function CPU, Observability) before changing anything.
+205. **(V17.29) The delivery driver role** — being reviewed in a separate chat; nothing built or decided here.
+206. **(V17.29) `scripts/landing-i18n-2-check.cjs` timed out in vercel-usage-2** (cut off at 10 minutes after 82 passes, with
+    `INVALID_MESSAGE` errors in the "what it does" copy) and **was not judged**. Not in `scripts/harnesses.json`. Run it on its own
+    with a longer limit, compare with HEAD, and fix or retire it.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -2436,6 +2447,25 @@ Written after Dominic received two demo-link emails and the founder email for on
   characters, then each call's answer) is saved, not run (Open items 197).
 
 # Changelog
+
+## V17.29 — 30 December 2026 — **QR CODES SHARP AT ANY SIZE (QR-CRISP-1, NOT DEPLOYED); A STANDING RULE ON VERCEL COST; DOMINIC'S VERCEL DASHBOARD SETTINGS; NO SEPARATE VERCEL PROJECTS; THE EXTRA RELEASE STEP APPROVED (REFMAN-NEXT-3)**
+
+- **QR codes (qr-crisp-1, `9f5614d7`, on `batch-2`, not deployed):** recorded in **# 4 › Branded QR code**, new subsection "How every
+  logo QR code is drawn": the full-screen code as SVG, the poster download as a 2000 px PNG (and why not SVG), the private link at
+  1200 px, previews at 192 px, logos fitted inside the plate in their own proportions, stored logos never shrunk on upload, `jsqr` as a
+  dev-only check dependency.
+- **# 49:**
+  - new **"🔴 STANDING RULE — VERCEL COST"**: avoid needless cache writes, wide revalidation, big inline assets, per-request logging
+    and polling where a cheaper option exists; every report states the Vercel cost effect (also added to the standing rules for
+    Claude's prompts);
+  - new **"Vercel dashboard settings and hosting"**: Observability Plus off, retention (previews 1 week, production 1 month), a $30
+    spend alert with no pausing; the cost fixes go with the next real release; **decided: no separate Vercel projects and no other
+    hosting for the marketing pages** (about $0.50 a month against weeks of risk);
+  - the release rule's step 3 (refresh printed tags once, before the warm-up) is marked approved;
+  - the V17.27 posture notes what has been built since.
+- **Open items:** 35 (the spend alert and the Observability decision decided; only the Ignored Build Step left), 202 (goes with the
+  next real release) and 203 (decided, Dominic making the settings) updated; new 204 (the billing cycle from 13 January), 205 (the
+  delivery driver role, reviewed elsewhere), 206 (landing-i18n-2-check not judged).
 
 ## V17.28 — 30 December 2026 — **VERCEL COSTS (VERCEL-USAGE-1 AND -2, NOT DEPLOYED): FLAGS AS STATIC FILES, THE FOOTER'S FAQ LINK ON ITS OWN TAG, A 235-PAGE WARM-UP, PER-TABLE MIGRATION REFRESH; THE RELEASE RULE IS NOW DEPLOY → MIGRATE (--no-revalidate) → WARM UP → THE TRANSLATOR**
 
@@ -14396,6 +14426,38 @@ is below. Report: `docs/loyalty-1-report.md`.
 
 ⛔ **Corrected V16.53:** branded QR is on **Pro and Unlimited only** (and the trial, Demo, Tester) once migration `20261160` runs — a
 `payg` row switches it off; a printed code keeps working (§81.9). ~~⛔ **Corrected V16.2:** branded QR is on **every** plan (`branded_qr_code` has no `plan_features` row).~~ trucks.qr_code_style column ('standard'|'branded' default 'standard') controls whether the public QR composites the truck logo into the centre (error-correction level H). ~~The Pro feature row in lib/plan-features.ts is "Branded QR code".~~ The row is `branded_qr_code` in `lib/feature-table.ts`.
+
+### How every logo QR code is drawn (V17.29 — qr-crisp-1, 30 December 2026; on `batch-2`, not deployed)
+
+*Code `9f5614d7`, docs/qr-crisp-1-report.md. Branded logo codes were soft on Retina screens and logos that weren't square were squashed.
+The stored logos were never the cause: Manage › Settings › `uploadLogo` PUTs the chosen file as it is (signed URL from
+`get_upload_url`), `truck.logo` is the plain public object URL (`lib/truck-logo.ts`, no image transform), and **stored logos are never
+shrunk or recompressed on upload — keep it that way**. The blur came from drawing a small PNG and enlarging it.* All in
+`lib/generateQRCode.ts`:
+
+- **The dashboard's full-screen code is an SVG** (`generateQRWithLogoSVG`, called by `handleShowQR`). It is `qrcode`'s own SVG
+  (error correction H, margin 2, #0f172a on white), plus the same white rounded plate as before (`qrCentrePlate`: logo box 29% of the
+  code), with the logo embedded as an `<image>` from a `data:` URL of the original (a `data:` URL is not a fetch, so an SVG in an
+  `<img>` may show it). The original bytes are embedded unless they are over 2 MB or over 2048 px on the long side; then the logo is
+  redrawn once at 1024 px as PNG. The demo's "Your logo here" is SVG text. A logo that won't load → the plain code, never an empty
+  plate. Shown in the same `<img>` at 85vmin, so it is drawn at the screen's own size and density.
+- **The Settings poster download is a PNG at 4×: 2000 × 2008** (`generateQRCodePNG({ …, scale })`, `QR_POSTER_PRINT_SCALE`; was
+  500 × 502), logo box 464 px; the enlarged pop-up shows the same image. **PNG, not SVG, on purpose:** a PNG opens everywhere the
+  poster is used (Photos, WhatsApp, Word, Canva, print shops), many of which won't open an SVG; an SVG poster would still carry the
+  logo as a raster image, and its two text lines would depend on Arial being installed wherever it is opened. 2000 px is ~250–300 dpi
+  on A5/A4. The `QR_POSTER` layout and `posterLogoRect()` are unchanged.
+- **The Settings previews are drawn at 192 px** (was 128; `PREVIEW_PX`), shown at 64 CSS px (3×, sharp on a 3× phone), shrunk with
+  high-quality smoothing. The "not printable" rule still holds: a saved preview prints at about 16 mm.
+- **The private link's code is 1200 px** (`components/manage/PrivateLinkPanel.tsx`, was 600): ~590 dpi on the 52 mm A6 table cards.
+  It is the only other caller of the logo generators.
+- **Logos keep their proportions:** every logo is fitted inside its box at its own aspect ratio and centred (`fitInside`; in the SVG
+  also `preserveAspectRatio="xMidYMid meet"`). A square logo fills the box as before; Gusto's 1600 × 1280 is no longer printed as an oval.
+- **The check:** `scripts/qr-crisp-1.cjs` (headless browser, `needs_a_browser` in `scripts/harnesses.json`; 62/0 in Chromium and in
+  WebKit) decodes every code from 120 to 2400 px with **`jsqr` 1.4.0, an exact dev-only dependency** — used by the check, never by the
+  app. Screens: `scripts/qr-crisp-1-screens.cjs`.
+- **Worth knowing:** Playwright's WebKit won't decode a logo from a `blob:` URL there, so the loader falls back to a `data:` URL. The
+  full-screen SVG is about as large as the logo (Mondo's ≈ 2.3 MB of `data:` URL), built once per dashboard visit when the QR is first
+  opened.
 
 ## No premium badges on customer surfaces
 
@@ -35884,6 +35946,8 @@ deploy-30dec): then fast-forward only, never force. The next deploy's order is t
   previous production deployment (`33f540c3`) — Dominic. `hotfix/payments-owner-message` was not pushed (its changes are in batch-2).
 - Items 149 / 150 are live and the release rule was followed (warm-up → 20261184 / 87 / 90 → 20261192 → FAQ translate re-enabled 00:53).
 - Every migration in `supabase/migrations` is run (checked by its effects; there is no run ledger).
+- **(V17.29) Built since, on `batch-2` = local main, not pushed:** qr-crisp-1 (`9f5614d7`), vercel-usage-1 (`536ebb81`),
+  vercel-usage-2 (`663b6879`) and the V17.28 / V17.29 manuals. They go out with the next real release, by the release rule below.
 - The V17.27 manual commit comes after the deploy and is docs only (see the deploy-30dec report for whether it was pushed: a push to
   `main` rebuilds production and empties the data cache, so it needs the warm-up again).
 
@@ -35899,6 +35963,35 @@ deploy-30dec): then fast-forward only, never force. The next deploy's order is t
 - **One prompt at a time.**
 - **UI changes need a mockup first.**
 - **Manage › Settings holds only things a truck owner understands** (accountant settings live in the Accounting panel, not Settings).
+- **Every report states the Vercel cost effect** of what it built (V17.29; the cost rule below).
+
+### 🔴 STANDING RULE — VERCEL COST (V17.29, Dominic, 30 December 2026)
+
+*Written after vercel-usage-1 and -2 (the December bill: an oversized cache entry, every marketing page refreshed by every FAQ edit,
+~380 KB of inline flags in every page, a 2,400-page warm-up).* New features must avoid, wherever a cheaper option exists:
+- **needless cache writes** — don't cache what is read once, don't put large or per-visitor values in the shared data cache (every
+  8 KB of an entry is billed on each read and write);
+- **wide revalidation** — refresh the narrowest tag that covers the change; a new kind of data gets its own tag rather than joining a
+  tag every page carries (the FAQ-links precedent, vercel-usage-2);
+- **big inline assets in pages** — images, flags, fonts and long data go in `public/` (or another static file) and are referenced,
+  not inlined as data URIs into cached HTML;
+- **per-request logging** — no debug `console.log` on hot paths (each line is a billed Observability event); one error line is enough;
+- **polling** — prefer a push, a longer interval, or polling only while the screen is visible.
+**Every report states the feature's Vercel cost effect** (more, less or none, and roughly how much), the way vercel-usage-1/-2 did.
+
+### Vercel dashboard settings and hosting (V17.29, Dominic, 30 December 2026)
+
+- **Dashboard settings Dominic is making** (vercel-usage-1 C1–C3):
+  - **Observability Plus off.** Logs are then kept 1 day instead of 30 and alerts stop. When investigating something, switch it on for
+    a few days, then off again.
+  - **Deployment retention:** previews 1 week, production 1 month (904 deployments were kept).
+  - **A $30 spend alert, notifications only — no pausing** (a pause would take every page down, live trucks included).
+- **The cost fixes go out with the next real release, not on their own** (a deploy rebuilds and refills the caches, which itself
+  costs money). Until then they wait on `batch-2` (Open item 202).
+- **Decided: no separate Vercel projects, and the marketing pages stay on Vercel** (vercel-usage-1 §8). A split (marketing /
+  Manage + dashboard + KDS / Village Foodie) or moving the marketing pages to other hosting would save about **$0.50 a month**, against
+  weeks of work and real risk to routing on the one domain, sign-in and cookies across projects, custom truck domains and SEO. Revisit
+  only if the bill changes a lot.
 
 ### 📱 STANDING NOTE — TROUBLESHOOTING FROM THE PHONE (V17.18, Dominic, 23 December 2026)
 
@@ -35933,7 +36026,7 @@ written, and the warm-up fetched all ~2,400 sitemap addresses). Every release go
    (`npx -y -p pg@8.13.1 node scripts/db-migrate.cjs --no-revalidate <file>`). Nothing is cached on the new deployment yet, so there is
    nothing to refresh. Each one prints "revalidate later: <tags>" when its tables feed cached pages (db-migrate refreshes only the tags of
    the tables a migration names — vercel-usage-1).
-3. **If any tags were printed, refresh them once:** `REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs <tags>` (no `--now`). The
+3. **If any tags were printed, refresh them once** (added by vercel-usage-2; **approved by Dominic, V17.29**): `REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs <tags>` (no `--now`). The
    data cache outlives a deployment, so a page opened between Ready and the migrations could otherwise keep pre-migration data. Do it
    before the warm-up, so the warm-up writes the new data.
 4. **Warm the cache:** `node scripts/warm-cache.cjs` — the **235 core pages** (every country's landing page, plus features, FAQ and
