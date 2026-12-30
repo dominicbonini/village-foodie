@@ -8,6 +8,8 @@
 //        run that file as ONE transaction that stops on the first error (and rolls back), then verify read-only (the MCP)
 //   … <file>.sql --no-revalidate
 //        db-load-fixes: the same, but the site is NOT asked to refresh — prints "revalidate later: <tags>" (a migration right after a deploy)
+//   … <file>.sql --revalidate-all
+//        vercel-usage-1: refresh every marketing tag whatever tables the file names (by default only the tags of the tables it names)
 //
 // The `pg` driver comes from npx's cache (-p pg@8.13.1) and is NEVER added to the project's package.json or node_modules.
 // The connection string is SUPABASE_DB_URL, read from .env.local (git-ignored) by this script alone: it is never printed, never
@@ -81,7 +83,7 @@ async function main() {
   const approved = args.includes('--approved-by-dominic')
   const noRevalidate = args.includes('--no-revalidate')
   const files = args.filter(a => !a.startsWith('--'))
-  if (probe === (files.length === 1) || files.length > 1) die('usage: --probe | <one supabase/migrations/*.sql file> [--approved-by-dominic] [--no-revalidate]')
+  if (probe === (files.length === 1) || files.length > 1) die('usage: --probe | <one supabase/migrations/*.sql file> [--approved-by-dominic] [--no-revalidate] [--revalidate-all]')
 
   let sql = null, rel = null
   if (!probe) {
@@ -126,13 +128,47 @@ async function main() {
   if (!probe && !process.exitCode) await refreshAfterApply(rel, { noRevalidate })
 }
 
-/** After a migration APPLIED: ask the site to refresh (stale-while-revalidate), or — `--no-revalidate` (db-load-fixes) — print the tags to
- *  refresh later and ask nothing. Never throws. Exported so scripts/db-load-fixes.cjs can prove the flag without running a migration. */
-async function refreshAfterApply(rel, { noRevalidate = false, log = m => console.log(`db-migrate: ${m}`), revalidate } = {}) {
+/** vercel-usage-1 (30 December 2026, docs/vercel-usage-1-report.md): WHICH MARKETING TAGS A MIGRATION CAN CHANGE, from the tables its
+ *  SQL names (comments left out). Refreshing a tag regenerates every marketing page that carries it on its next visit (each ~135 ISR
+ *  write units) and rewrites its data-cache entries — and every marketing page carries all three tags (the footer reads the country
+ *  list, the plans and the FAQ) — so a migration that touches none of their tables (orders, loyalty, trucks …: most of them) now
+ *  refreshes nothing. Tables a marketing page reads WITHOUT a tag of their own (card terminal brands, the mail aliases in
+ *  outreach_settings, platform switches, the comparison tables) refresh every tag, as before. Returns the tags (possibly none). */
+const TAG_TABLES = {
+  'marketing-countries': ['country_settings', 'comparison_publish'],
+  'marketing-plans': ['plans', 'plan_prices', 'plan_features'],
+  'marketing-faq': ['faq_sections', 'faq_items', 'faq_translations'],
+}
+const EVERY_TAG_TABLES = ['card_terminal_brands', 'outreach_settings', 'platform_switches', 'country_benchmarks', /^competitor_\w+$/, /^comparison_\w+$/, /^faq_\w+$/]
+function migrationTags(sql) {
   const rp = require('./revalidate-pages.cjs')
-  if (noRevalidate) {
-    log(`revalidate later: ${rp.TAGS.join(', ')} (--no-revalidate; after the warm-up run: REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs)`)
+  const code = String(sql).replace(/--[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').toLowerCase()
+  const named = new Set([...code.matchAll(/(?:^|[^a-z0-9_])(?:public\.)?"?([a-z_][a-z0-9_]*)"?/g)].map(m => m[1]))
+  if (EVERY_TAG_TABLES.some(t => [...named].some(n => (typeof t === 'string' ? n === t : t.test(n)) && !Object.values(TAG_TABLES).flat().includes(n)))) return [...rp.TAGS]
+  return rp.TAGS.filter(tag => (TAG_TABLES[tag] || []).some(t => named.has(t)))
+}
+/** The committed file's SQL, or null when it cannot be read (then every tag is refreshed, as before). */
+function migrationSql(rel) { try { return fs.readFileSync(path.join(REPO, rel), 'utf8') } catch { return null } }
+
+/** After a migration APPLIED: ask the site to refresh (stale-while-revalidate), or — `--no-revalidate` (db-load-fixes) — print the tags to
+ *  refresh later and ask nothing. Never throws. Exported so scripts/db-load-fixes.cjs can prove the flag without running a migration.
+ *  vercel-usage-1: only the tags of the tables the file names (migrationTags); none → nothing is asked. `--revalidate-all`, or a file
+ *  that cannot be read, → every tag, as before. */
+async function refreshAfterApply(rel, { noRevalidate = false, log = m => console.log(`db-migrate: ${m}`), revalidate, all = process.argv.includes('--revalidate-all') } = {}) {
+  const rp = require('./revalidate-pages.cjs')
+  const sql = all ? null : migrationSql(rel)
+  const tags = sql === null ? null : migrationTags(sql)
+  if (tags && !tags.length) {
+    log(`no marketing table named in ${rel} — the pages are not refreshed (to refresh anyway: --revalidate-all, or node scripts/revalidate-pages.cjs)`)
     return false
+  }
+  if (noRevalidate) {
+    log(`revalidate later: ${(tags || rp.TAGS).join(', ')} (--no-revalidate; after the warm-up run: REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs${tags && tags.length < rp.TAGS.length ? ` ${tags.join(' ')}` : ''})`)
+    return false
+  }
+  if (tags && tags.length < rp.TAGS.length) {
+    try { return await (revalidate || rp.revalidatePages)(tags, { why: `migration ${rel}`, log }) }
+    catch (e) { log(`WARNING — the pages could not be told about ${rel}: ${e && e.message ? e.message : e}`); return false }
   }
   try { return await (revalidate || rp.revalidatePages)(undefined, { why: `migration ${rel}`, log }) }
   catch (e) { log(`WARNING — the pages could not be told about ${rel}: ${e && e.message ? e.message : e}`); return false }
@@ -140,5 +176,5 @@ async function refreshAfterApply(rel, { noRevalidate = false, log = m => console
 
 // france-records-1 (24 November 2026): the connection helpers, for scripts/db-rollback-proofs.cjs (the one other operational script
 // that connects — every transaction it opens ends in ROLLBACK). Run as a command, this file behaves exactly as before.
-module.exports = { dbUrl, scrub, loadPg, withoutSslmode, refreshAfterApply }
+module.exports = { dbUrl, scrub, loadPg, withoutSslmode, refreshAfterApply, migrationTags }
 if (require.main === module) main().catch(e => { console.error(`db-migrate: ${e && e.message ? e.message.replace(/postgres(ql)?:\/\/\S+/g, '[redacted]') : e}`); process.exit(1) })

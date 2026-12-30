@@ -30,6 +30,9 @@ export async function GET() {
   const gb = all.find(c => c.countryCode === MARKETING_COUNTRY && c.enabled)
   const faq = gb ? await landingFaq(gb) : null
   return new Response(llmsText(countries, catalog, await liveComparisonPages(), faq, { connection: await accountingConnectionShown() }), {
-    headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
+    // vercel-usage-1 (30 December 2026, docs/vercel-usage-1-report.md): s-maxage too — max-age alone is the browser's, so Vercel's CDN
+    // answered MISS and ran this function (and sent ~300 KB from the origin) on every request. The CDN now keeps it an hour, per host
+    // (HatchGrab and Village Foodie answer differently; Vercel's cache key includes the host). Same text, at most an hour old.
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600, s-maxage=3600' },
   })
 }

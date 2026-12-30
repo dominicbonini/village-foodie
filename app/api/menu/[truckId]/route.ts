@@ -67,7 +67,6 @@ export async function GET(
   const { truckId } = await params
   const isDashboard = req.nextUrl.searchParams.get('dashboard') === '1'
 
-  console.log('[MENU API] Looking up truck:', truckId)
   
   // Try slug first (customer-facing URLs use slug), then fall back to ID
   // Note: we don't filter by active here — if truck exists, show menu
@@ -89,7 +88,6 @@ export async function GET(
   const truck = truckQuery.data
   const truckError = truckQuery.error
 
-  console.log('[MENU API] Truck found:', truck?.name, 'Error:', truckError)
 
   if (truckError || !truck) {
     // A refusal carries a code and its values (Language Phase 1a); en-GB, as no truck is known.
@@ -192,12 +190,10 @@ export async function GET(
   // then sort_order, then name (lib/menu-order.ts). Every reader of this payload keeps the order: the customer page (list and tabs),
   // Add order, Menu & Stock, the edit-order list and the deal pickers.
   const items = itemsUnsorted ? sortMenuItemsLikeManage(itemsUnsorted, categories || [], subcategories || []) : itemsUnsorted
+  // vercel-usage-1 (30 December 2026): the per-request debug lines (the whole items array on every customer poll) are gone; a failed read
+  // still leaves one line.
+  if (catError || itemsError) console.error('[MENU API] menu read failed:', catError?.message ?? itemsError?.message)
 
-  console.log('[MENU API] Query results:')
-  console.log('  categories:', categories?.length || 0, catError)
-  console.log('  items:', items?.length || 0, itemsError)
-  console.log('  items data:', items)
-  console.log('  bundles:', bundles?.length || 0)
 
   // Filter bundles by event_deals: use explicit event_id param, or auto-detect the current open/confirmed event
   let filteredBundles = bundles || []
@@ -835,7 +831,6 @@ export async function GET(
     menu.bundles = menu.bundles.filter((_, k) => keep[k])
   }
 
-  console.log('[MENU API] Returning menu with', menu.items.length, 'items')
 
   // Logo: operator upload → Village Foodie discovery fallback (shared resolver, Section 14/27).
   const logo = await resolveTruckLogo(supabase, truck.id, truck.logo_storage_path)

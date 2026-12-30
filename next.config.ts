@@ -37,6 +37,13 @@ const nextConfig: NextConfig = {
     '/api/wallet/apple': ['./public/loyalty-emoji/**'],
     '/api/wallet/apple/v1/[...path]': ['./public/loyalty-emoji/**'],
   },
+  /* vercel-usage-1 (30 December 2026, docs/vercel-usage-1-report.md): THE TYPESCRIPT COMPILER IS NEVER NEEDED AT RUN TIME. puppeteer's
+   * cosmiconfig names it for a .ts config file (node_modules/cosmiconfig/dist/loaders.js, a lazy require inside loadTs — there is no
+   * such file here), so the tracer put 19.8 MB of `typescript` into each PDF/Chromium function (features PDF, Admin inbox and
+   * attachments, verify-schedule-url). Function Storage is billed per deployment kept. */
+  outputFileTracingExcludes: {
+    '/**': ['node_modules/typescript/**'],
+  },
   /* compare-de-1 (24 October 2026): a comparison page's Markdown and JSON twins — /de/vergleich/foodtruck-bestellsystem.md
    * and .json — are served by app/api/compare/[country]/[section]/[slug]/[format]/route.ts. afterFiles is checked before
    * the dynamic routes, so the twin never reaches app/[country]/[section]/[slug] as a slug with a dot in it. The route

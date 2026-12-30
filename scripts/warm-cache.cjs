@@ -18,7 +18,8 @@
 // HOW TO RUN IT, RIGHT AFTER A DEPLOY (reference manual §49, the release rule):
 //   1. Deploy at a quiet hour. Wait until Vercel shows the deployment Ready.
 //   2. node scripts/warm-cache.cjs --dry-run --limit 20      ← optional: shows what it will fetch (reads the sitemap only)
-//   3. node scripts/warm-cache.cjs                           ← ~2,200 pages at 5 a second ≈ 7–8 minutes; watch the progress line
+//   3. node scripts/warm-cache.cjs                           ← vercel-usage-1: the CORE pages only (~240 at 5 a second ≈ 1 minute)
+//      node scripts/warm-cache.cjs --all                     ← the old run: every sitemap address (~2,400 ≈ 8 minutes)
 //   4. Only when it has finished: run any post-deploy migrations (node scripts/db-migrate.cjs …), then
 //   5. about 15–20 minutes later, re-enable the FAQ translator (GitHub Actions › faq-translate) if it was disabled.
 //   If it stops on errors: check Supabase (Reports › Database, Logs), wait, then run it again — the pages it already warmed are hits.
@@ -33,6 +34,20 @@
 //   --timeout=<ms>        per request (default 30000)
 //   --rebase              rewrite the sitemap's origin to --base (to try it against a local dev server)
 //   --dry-run             read the sitemap and list the addresses it WOULD fetch; requests no page
+//   --all                 every sitemap address, as before vercel-usage-1 (default: the core pages only — see CORE below)
+//
+// vercel-usage-1 (30 December 2026, docs/vercel-usage-1-report.md): THE CORE PAGES BY DEFAULT. Every warmed page is a full render and an
+// ISR write (a marketing page is ~730 KB of HTML + ~350 KB of RSC ≈ 135 write units of 8 KB), so warming all ~2,400 sitemap addresses
+// cost ~250k–320k ISR write units a deploy, mostly for pages nobody opens before the next deploy. The data cache the warm-up exists
+// for (the 23 Dec stampede) is filled by far fewer pages: every country's landing page reads the shared country list, plan catalogue,
+// comparison switches and that country's FAQ entry (its footer link) — so the default warms:
+//   • every country's landing page (/<segment>, ~215) — the data cache, the landing (pricing is on it) for every market;
+//   • /features, /faq and /product-information of the built-ahead countries (lib/built-ahead-countries.ts: GB US IE AU NZ CA FR DE);
+//   • /de/tse-kasse-foodtruck.
+// DROPPED (they fill on their first visit, as any page did before db-load-fixes): the food-truck-* solution pages, the guides, the
+// other countries' features / faq / product-information, the comparison pages (30-day ISR) and the legal pages — those are rendered
+// on every request (force-dynamic), so warming them cached nothing at all. Truck ordering pages are never warmed (refused below; they
+// are dynamic, and a warm-up must never touch a live truck).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS operational script, like every scripts/*.cjs */
 'use strict'
 const fs = require('node:fs')
@@ -56,8 +71,19 @@ function refuse(address, base) {
   return null
 }
 
+/** vercel-usage-1: the built-ahead countries' address segments (lib/built-ahead-countries.ts BUILT_AHEAD_COUNTRIES through
+ *  lib/marketing-country.ts COUNTRY_PATH_SEGMENTS — checked by scripts/vercel-usage-1.cjs). */
+const CORE_SEGMENTS = ['uk', 'us', 'ie', 'au', 'nz', 'ca', 'fr', 'de']
+/** vercel-usage-1: the core pages the default run warms (see the header). */
+const CORE = [
+  /^\/[a-z]{2}$/,                                                                         // every country's landing page
+  new RegExp(`^/(${CORE_SEGMENTS.join('|')})/(features|faq|product-information)$`),      // the busiest countries' main pages
+  /^\/de\/tse-kasse-foodtruck$/,
+]
+const isCore = address => { try { return CORE.some(re => re.test(new URL(address).pathname)) } catch { return false } }
+
 function parseArgs(argv) {
-  const o = { base: DEFAULT_BASE, sitemap: null, rate: 5, concurrency: 1, limit: Infinity, maxErrors: 10, timeout: 30000, rebase: false, dryRun: false }
+  const o = { base: DEFAULT_BASE, sitemap: null, rate: 5, concurrency: 1, limit: Infinity, maxErrors: 10, timeout: 30000, rebase: false, dryRun: false, all: false }
   const VALUED = ['--base', '--sitemap', '--rate', '--concurrency', '--limit', '--max-errors', '--timeout']
   for (let n = 0; n < argv.length; n++) {
     const a = argv[n]
@@ -73,6 +99,7 @@ function parseArgs(argv) {
     else if (k === '--timeout') o.timeout = Number(v)
     else if (k === '--rebase') o.rebase = true
     else if (k === '--dry-run') o.dryRun = true
+    else if (k === '--all') o.all = true
     else throw new Error(`unknown option ${a}`)
   }
   if (!/^https?:\/\/[^/]+$/.test(o.base)) throw new Error(`--base must be an origin like ${DEFAULT_BASE}`)
@@ -106,15 +133,19 @@ async function sitemapAddresses(where, timeout) {
   return [...new Set(out)]
 }
 
-/** What will be fetched: the sitemap's addresses (rebased if asked), minus refused ones, up to --limit. */
+/** What will be fetched: the sitemap's addresses (rebased if asked), minus refused ones, then (vercel-usage-1) only the core pages
+ *  unless --all, up to --limit. `skipped` counts the public pages left to fill on their first visit. */
 function plan(addresses, o) {
   const keep = [], refused = []
+  let skipped = 0
   for (const raw of addresses) {
     const a = o.rebase ? (() => { const u = new URL(raw); return o.base + u.pathname })() : raw
     const why = refuse(a, o.base)
-    if (why) refused.push({ address: a, why }); else keep.push(a)
+    if (why) refused.push({ address: a, why })
+    else if (!o.all && !isCore(a)) skipped++
+    else keep.push(a)
   }
-  return { urls: keep.slice(0, o.limit), total: keep.length, refused }
+  return { urls: keep.slice(0, o.limit), total: keep.length, refused, skipped }
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms))
@@ -167,8 +198,8 @@ async function main() {
   try { o = parseArgs(process.argv.slice(2)) } catch (e) { console.error(`warm-cache: ${e.message}`); process.exit(2) }
   console.log(`warm-cache: sitemap ${o.sitemap}${o.rebase ? ` (rebased to ${o.base})` : ''}`)
   const addresses = await sitemapAddresses(o.sitemap, o.timeout)
-  const { urls, total, refused } = plan(addresses, o)
-  console.log(`warm-cache: ${addresses.length} addresses in the sitemap · ${total} public pages on ${o.base} · ${refused.length} refused · ${urls.length} to fetch`)
+  const { urls, total, refused, skipped } = plan(addresses, o)
+  console.log(`warm-cache: ${addresses.length} addresses in the sitemap · ${total} ${o.all ? 'public' : 'core'} pages on ${o.base}${o.all ? '' : ` (${skipped} others fill on their first visit; --all warms them too)`} · ${refused.length} refused · ${urls.length} to fetch`)
   for (const r of refused.slice(0, 10)) console.log(`  refused (${r.why}): ${r.address}`)
   const minutes = urls.length / o.rate / 60
   if (o.dryRun) {
@@ -182,5 +213,5 @@ async function main() {
   if (r.stopped) process.exitCode = 1
 }
 
-module.exports = { parseArgs, refuse, plan, locs, warm, sitemapAddresses, DEFAULT_BASE, UA }
+module.exports = { parseArgs, refuse, plan, locs, warm, sitemapAddresses, isCore, CORE_SEGMENTS, DEFAULT_BASE, UA }
 if (require.main === module) main().catch(e => { console.error(`warm-cache: ${e && e.message || e}`); process.exit(1) })

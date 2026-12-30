@@ -237,7 +237,9 @@ function resolveFaqPage(settings: CountrySettings, rows: Published, w: FaqWorld)
   for (const section of rows.sections) {
     const items: FaqPair[] = []
     for (const item of rows.items.filter(i => i.sectionId === section.id)) {
-      if (!shownIn(item.showIn, country, w)) { console.info(`[faq] ${code}: "${item.questionEn}" (${item.id}) is hidden here by show_in '${item.showIn}'`); continue }
+      // vercel-usage-1: no log line here — a question hidden by its own show_in is the intended answer, and the line was written once per
+      // hidden question per country on every FAQ computation (210 countries at a time). Real problems below still log.
+      if (!shownIn(item.showIn, country, w)) continue
       const check = checkItem(item, w)
       if (!check.ok) { console.warn(`[faq] ${code}: "${item.questionEn}" (${item.id}) is left out — it fails the check: ${check.sentences.join(' ')}`); continue }
       // faq-2: the text in the page's language — the English, or a fresh translation; none fresh → hidden here.
