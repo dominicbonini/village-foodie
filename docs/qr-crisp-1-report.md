@@ -1,6 +1,6 @@
 # qr-crisp-1 — sharp QR codes
 
-**30 December 2026 · branch `batch-2` · code commit `9f5614d7` · not pushed, not deployed · no SQL run, no database rows changed.**
+**30 December 2026 · branch `batch-2` · code commit `9f5614d7` · not pushed, not deployed · read-only SQL only (§1), no database rows changed.**
 
 Every QR code that carries a truck logo is now sharp at any size:
 - **The dashboard's full-screen code** is now an SVG, with the original logo embedded inside it.
@@ -24,6 +24,20 @@ The logo now **fits inside** its white plate in its own proportions instead of b
 - Manage › Settings › `uploadLogo` gets a signed URL (`get_upload_url`) and PUTs the file exactly as chosen.
 - The dashboard's `truck.logo` is the plain public object URL (`lib/truck-logo.ts`). It is not an image-transform URL.
 - The bytes I downloaded match the sizes stored in storage, so the files are served unchanged.
+
+Read-only queries run (Supabase MCP, which is read-only):
+
+```sql
+select column_name from information_schema.columns where table_schema='public' and table_name='trucks' and (column_name ilike '%logo%' or column_name ilike '%qr%' or column_name ilike '%image%' or column_name ilike '%photo%');
+
+select t.id, t.name, t.slug, t.logo_storage_path, t.qr_code_style, o.metadata->>'size' as bytes, o.metadata->>'mimetype' as mime, o.created_at, o.updated_at
+from public.trucks t left join storage.objects o on o.bucket_id='truck-media' and o.name=t.logo_storage_path
+where t.name ilike '%mondo%' or t.name ilike '%gusto%' or t.id='test-truck';
+
+select name, metadata->>'size' as bytes, metadata->>'mimetype' as mime, created_at from storage.objects where bucket_id='truck-media' and (name like 'pizza-pasta-mondo-on-tour/%' or name like 'pizzeria-gusto/%') order by name;
+```
+
+(A first attempt that selected a `logo` column failed: `trucks` has no such column.) The pixel sizes came from downloading the three public logo files into the scratchpad and reading them with `sips`.
 
 **The originals are not gone.** Mondo also has an earlier, unused upload in its folder: `…/1797256443760-pizza_pasta_mondo_on_tour_logo.png`, 2480 × 3507, 6.7 MB.
 
@@ -161,7 +175,7 @@ The old codes decode too, at the two sizes tried. The whole check passes in **Ch
   - Real devices decode `blob:` URLs, as the soft logos you saw show.
 - **Size of the full-screen code:** about as large as the logo, since the original is embedded. Mondo's would be about 2.3 MB of `data:` URL inside the `<img>`. It is built once per dashboard visit, when the QR is first opened.
 - **No visual check on a real Mondo or Gusto code.** I did not generate a code with their logos for screenshots, because the brief says not to test against or screenshot them. Their real files' sizes are in §1. The made-up logos have the same sizes and shapes.
-- **Not done:** no SQL, no database changes, no push, no deploy.
+- **Not done:** no SQL that writes, no database changes, no push, no deploy.
 
 ## Undo (only if Dominic asks)
 
