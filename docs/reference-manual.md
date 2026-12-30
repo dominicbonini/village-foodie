@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.26
+HatchGrab Engineering Reference Manual · V17.27
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.26**
+**Version 17.27**
 
 December 2026
 
@@ -142,12 +142,17 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.26, 26 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.27, 30 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
 
-**🔴 POST-DEPLOY SEQUENCE FOR THE NEXT DEPLOY OF `batch-2` (V17.26, 26 December 2026) — IN THIS ORDER, NOTHING SKIPPED:**
+**✅ DONE V17.27 (deploy-30dec, 30 December 2026) — every step below was done, in order:** `batch-2` → `main` = `0528f49d`, pushed
+00:18:06 UTC, production Ready 00:22:37 UTC; `warm-cache.cjs` 00:22:51–00:37:52 (2,390 of 2,391 pages 200); 20261184 00:38:09, 20261187
+00:38:20, 20261190 00:38:27, 20261192 00:38:41; FAQ translate re-enabled 00:53:49; Supabase watched 00:33–00:53 (no 5xx). Item 152's
+checks and the Manage smoke tests are item 198. Kept below as the record of the order:
+
+~~**🔴 POST-DEPLOY SEQUENCE FOR THE NEXT DEPLOY OF `batch-2` (V17.26, 26 December 2026) — IN THIS ORDER, NOTHING SKIPPED:**~~
 1. **Deploy at a quiet hour** (Dominic deploys; Claude never pushes — a push to `main` deploys).
 2. **Run `node scripts/warm-cache.cjs`** as soon as the deployment is Ready (the release rule in # 49; db-load-fixes items 149/150 go
    out in this deploy).
@@ -165,7 +170,7 @@ start another "open items" list elsewhere. Lists inside older changelog entries 
 the global review switch `review_requests_enabled` (item 165) and `loyalty_enabled` (# Loyalty cards). Both were `false` on 26 Dec.
 The Xero / QuickBooks connection and Apple / Google Wallet are switched on by their **environment variables** instead (items 173–176).
 
-**🔴 BEFORE THE NEXT DEPLOY (V17.18) — items 149 and 150 MUST be built, tested and deployed first** (the 23 Dec outage, **# Database
+✅ **V17.27: done — 149 and 150 went live on 30 Dec (`0528f49d`) and the release rule was followed.** ~~**🔴 BEFORE THE NEXT DEPLOY (V17.18) — items 149 and 150 MUST be built, tested and deployed first**~~ (the 23 Dec outage, **# Database
 outage, 23 December 2026**). Until both are live: keep the **FAQ translate** workflow disabled (item 151 — **disabled manually**, as checked at 01:54 GMT on
 24 Dec; it was still active at 22:19 GMT on 23 Dec), don't run a cache-refreshing migration in the minutes after a deploy, and deploy at a quiet hour.
 **(V17.19, 24 December 2026) 149 and 150 are BUILT on `batch-2` — NOT DEPLOYED** (db-load-fixes, docs/db-load-fixes-report.md), with
@@ -1109,7 +1114,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 148. **(V17.17; V17.18 result below) The 22:00 demo sweep failed** (522 while the database was down; logged 22:05:27, its alert email went to the team).
     Check that the 23:00 run on the new code is ok (`demo_cleanup_log`).
     **V17.18:** the next runs were all **ok** — 23 Dec **23:00:31** (gap_mins 120, because the 22:00 run had failed), 24 Dec 00:00:31 and 01:00:31 (gap 60); each 0 expired, 0 orphans, 0 files deleted, **0 follow-ups sent**. The hourly sweep runs normally on the new code (checked read-only 24 Dec 01:54 GMT; no email triggered by Claude).
-149. **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — no wholesale data-cache expiry straight after a deploy or a migration's
+149. ✅ **DONE V17.27 — deployed 30 Dec 2026 (`0528f49d`).** **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — no wholesale data-cache expiry straight after a deploy or a migration's
     refresh.** Today `scripts/db-migrate.cjs` → `scripts/revalidate-pages.cjs` → `/api/revalidate` expires `marketing-countries`,
     `marketing-plans`, `marketing-faq` with `revalidateTag(tag, { expire: 0 })` (`lib/marketing-cache.ts` `revalidateMarketing`), so
     every marketing page's next request re-reads the database; right after a deploy every entry is already cold (DEPLOYMENT_KEY).
@@ -1122,7 +1127,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     body, `node scripts/revalidate-pages.cjs --now <tags>` (off by default — for an admin price/FAQ fix that must show at once).
     `/api/revalidate` answers `{"revalidated": […], "mode": "stale-while-revalidate" | "now"}`. `db-migrate.cjs … --no-revalidate`
     prints `revalidate later: marketing-countries, marketing-plans, marketing-faq` and asks the site nothing.
-150. **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — the FAQ reads only the page's own language, and caches it.** Today
+150. ✅ **DONE V17.27 — deployed 30 Dec 2026 (`0528f49d`).** **(V17.18) 🔴 MUST BE DONE BEFORE THE NEXT DEPLOY — the FAQ reads only the page's own language, and caches it.** Today
     `lib/faq/public.ts` `readPublished` reads every row of `faq_translations` (2,679 rows, 87 locales, ~1.9 MB of JSON; ~2.07 MB as
     stored by Next — at Vercel's 2 MB data-cache item limit) for every FAQ render. Fix: read `.in('locale', [locale, its parent])`
     (about 30 KB) through a per-locale shared-cache entry (`marketingFaqRows(locale)`); the sitemap's `faq-countries` keeps its own
@@ -1138,7 +1143,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     locale once, four page locales at a time): ~1.95 MB in ~108 small reads when everything is cold, then cached.
     **V17.20: Dominic confirmed (Q2 = A)** this reading of "the sitemap's faq-countries keeps its own light read": its own cached
     result (`faq-countries`), built from the per-locale reads, each read once.
-151. **(V17.18) FAQ translator (GitHub workflow "FAQ translate", `.github/workflows/faq-translate.yml`, hourly at :25, fired
+151. ✅ **DONE V17.27 — re-enabled 00:53:49 UTC on 30 Dec, 15 minutes after 20261192 (state `active`; next run 01:25).** **(V17.18) FAQ translator (GitHub workflow "FAQ translate", `.github/workflows/faq-translate.yml`, hourly at :25, fired
     irregularly by GitHub):** state checked read-only with `gh workflow list --all` (id 404642957): **active** at 23 Dec 22:19 GMT,
     **`disabled_manually`** at 24 Dec 01:54 GMT (Dominic disabled it; Claude changed nothing). Last run 23 Dec 17:59 GMT, success; none
     since the outage. **Re-enable it only after 149 and 150 are deployed** (GitHub → Actions → FAQ translate → Enable workflow, or the
@@ -1159,7 +1164,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     **✅ DONE V17.20 (24 Dec, Dominic Q1 = A):** seven re-pinned to the new code (perf-1 ×4, vercel-cost-1 ×3, each marked "RE-PINNED
     (db-load-fixes …)"); the eighth (vercel-cost-1 "only its own files") failed only while the work was uncommitted and passes as it
     is. perf-1 46/5 and vercel-cost-1 27/3 — exactly the failures they already had at `df427ee8`, none new.
-154. **(V17.19) `scripts/warm-cache.cjs` has never run against production** (dry-run against a local copy of the sitemap only: 2,181
+154. ✅ **DONE V17.27 — first production run 30 Dec 00:22:51–00:37:52 UTC: 2,391 pages, 2,390 × 200, 1 timeout (fine on retry).** **(V17.19) `scripts/warm-cache.cjs` has never run against production** (dry-run against a local copy of the sitemap only: 2,181
     public addresses, 0 refused). First real run: straight after the deploy of 149/150 (# 49, the release rule).
 155. **(V17.22) The Hatches Up answer (…5012) is hidden on the Thailand, Laos and Sri Lanka pages** until the first translator run
     after the deploy (item 151). Its th-TH, lo-LA and si-LK rows are stored `failed` (23 Dec 18:01 UTC run): in those languages the
@@ -1171,7 +1176,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
     Dominic):** `scripts/faq-1.cjs` ×4 (the exact `ORDINARY_WORDS` line ×2; the summary's "59 languages" and the indicators),
     `scripts/faq-2.cjs` ×4 (the "n/59" indicators and the "59 languages" summary), `scripts/import-and-cs-fix.cjs` ×1 ("Czech is the
     only language with an ordinary word"). Every other failure in faq-1/2/3/4 was there before (docs/faq-fixes-1-report.md §4).
-157. **(V17.23) Run migration `20261184_forecast_ui_1_plans.sql` straight AFTER the deploy of forecast-ui-1** (not before: the live
+157. ✅ **DONE V17.27 — run 30 Dec 00:38:09 UTC, after the warm-up.** **(V17.23) Run migration `20261184_forecast_ui_1_plans.sql` straight AFTER the deploy of forecast-ui-1** (not before: the live
     code would otherwise switch forecasting off for pay-as-you-go while the old screens are up). It inserts `('payg', 'forecasting',
     false)`; Pro, Unlimited and the trial keep it. `20261183` (snapshots table + view) is already run.
     **V17.26:** step 3 of the 🔴 POST-DEPLOY SEQUENCE at the top of this list (with 20261187 and 20261190).
@@ -1244,7 +1249,7 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 181. **(V17.26) The harness clean-up pass:** the ~76–103 harnesses that were already failing before loyalty-2 … website-features-2 (each
     round compared its failures line by line with its base: no new failure), and the **broken till-pack-2 undo patch** (2 of 17 hunks no
     longer apply to `app/api/dashboard/action/route.ts`; breaks loyalty-1 §13's and costs-accounts-1's byte-compare checks). A round of its own.
-182. **(V17.26) Later — not now (Dominic):** money-off rewards at the hatch (+ Add order has no "Use it" for them; staff use the Loyalty
+182. ✅ **DONE — built in loyalty-rewards-2 (29 Dec), live V17.27: money off is used in + Add order.** **(V17.26) Later — not now (Dominic):** money-off rewards at the hatch (+ Add order has no "Use it" for them; staff use the Loyalty
     panel); merging two loyalty cards; Sage and FreeAgent direct connections; MYOB, Pennylane; US local sales tax; the glossary's old
     "Loyalty stamp card" concept entries (`lib/i18n/glossary/*.json`).
 183. **(V17.26) The native app's Connect Xero / QuickBooks button is unchecked** (accounting-1 F10): the OAuth start reads the cookie
@@ -1258,6 +1263,51 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 186. **(V17.26) Event left open = its accounting day waits:** a day whose event was opened by hand (auto-close off) or has no end time is
     not closed, filed or posted until the truck closes the event. Now shown: "Waiting — close {event} to finish this day" (Reports ›
     Accounting) and "{day} is waiting for {event} to be closed." (Settings › Accounting). No further action unless trucks are confused.
+187. **(V17.27) CSV downloads don't work in the iPhone / Android apps** — neither Capacitor shell handles a download (no WKDownload
+    delegate, no Android DownloadListener), so All orders, the Xero / QuickBooks / Sage files, the Accountant report and Daily VAT totals
+    do nothing there. The Sales summary PDF works (share sheet, else a short private link). The PDF's way out would serve the CSVs too
+    (reports-one-2 §9.1).
+188. **(V17.27) One tap of Reports › Sales › Download › Sales summary (PDF) in each app** to confirm: the iOS app should open the share
+    sheet; the Android app should open the PDF in Chrome through the 15-minute link. Reasoned from the Capacitor source, not tried on a device.
+189. **(V17.27) Kenya, Ghana, Rwanda, the Philippines and Vietnam have no `country_settings` row**, so their tax word (VAT) can't be set
+    until they are added in Admin › Countries (20261198 had nothing to update for them).
+190. **(V17.27) A harness round:** the 8 checks that fail on batch-2 but not on the old main (reports-one-2 §8.1 — delivery-1,
+    demo-claim-2, deploy-prep-1, forecast-3, import-and-cs-fix, inbox-2, outreach-reply-attach, reviews-1; all from earlier batch-2
+    rounds), money-sweep-parity's 182 (GB) / 151 (USD) older differences and language-phase-1d2's 478 drift lines need named changes or
+    re-pins. Full sweep at reports-one-2: 288 checks, 180 passed, 108 failed (old main: 270 checks, 145 / 125).
+191. **(V17.27) Switch on sign-in enforcement** (`requireMember` AUTH_MODE, `log` for every group today) only once `action_audit_log`
+    shows app users recognised: the `auth_shadow:*` rows with `caller_kind = token_only` should drop for app users now that the apps'
+    calls carry the Bearer (# App sign-in, link checks and geocode).
+192. **(V17.27) The global switches — Dominic's decision, later:** `platform_switches.loyalty_enabled` and `review_requests_enabled` are
+    both `false` (read 30 Dec). The website and the FAQ (20261192, published 30 Dec) already describe both features. Item 165 is the reviews
+    switch; loyalty's is in # Loyalty cards.
+193. **(V17.27) Later (Dominic):** an "invite your accountant" link, an optional monthly email to the accountant, and a repeat-customers
+    figure in Reports.
+194. **(V17.27) Native-speaker checks:** ja "各月の全日" (reports-one-1), the possessives in mn and bn; with item 180's list and
+    security-tidy-1's `link_invalid` / `geocode_limit`.
+195. **(V17.27) The test truck's plan after its trial ends on 31 Dec 2026 23:59 UTC — undecided.** It falls back to Pay as you go:
+    forecasting, loyalty and the connection lock (20261184/87/90 are now run) and its delivery stops (google-key-check-1). Extend the trial
+    or choose a plan before testing Pro features on it.
+196. **(V17.27) privacy-stop-admin-1 — written, not run** (as Dominic's deploy-30dec brief records it; no file or commit of that name was
+    found in the repo on 30 Dec).
+197. **(V17.27) Dominic's outside tasks:** the Xero app and a Demo Company test (item 173), the Intuit sandbox and questionnaire (174), the
+    Apple Pass Type ID (175), the Google Wallet issuer (176), an accountant checking a Xero file (177), and the Google Maps key check with
+    `scripts/google-key-check.cjs` (by hand — it loads the key; then the key on Vercel and a redeploy; # Smaller rounds 26–28 December).
+198. **(V17.27) Production checks left from deploy-30dec:** Manage on the test truck (Reports › Sales chips, the Download menu with "Your
+    accountant uses", the Sales summary PDF; Forecasts; Settings sub-tabs and the old Accounting link; Loyalty hidden), the kitchen screen
+    and a test checkout up to the payment page were **not** run — the Manage link token can't be read without printing it (the no-key
+    rule), and the test truck's order page said "Orders not open yet" (its event is unconfirmed). Vercel's runtime logs were not read
+    (the Vercel CLI's saved login has expired; Supabase's were). Plus item 152's checks from 23 Dec.
+199. **(V17.27) Loyalty choices awaiting Dominic's look:** loyalty-rewards-1 §3 (required pick-one options count towards the free item's
+    value; "🎁 {reward}: add one to use it"; the fallback = money off of min(value, cap)) and loyalty-rewards-3's "Loyalty reward" line on
+    the KDS (keep, or Orders cards only).
+200. **(V17.27) After this deploy:** ask Pizza Pasta Mondo to retry Manage › Payments in the app (mondo-payments-1); confirm Upstash is
+    set in production and save an event with a postcode twice on the test truck — the second answer should come from the geocode cache
+    (security-tidy-1 §6); other bad-link refusals still say "Invalid token" / "Token required" / "Truck not found"; the test truck's
+    order page still shows the old "VILLAGE FOODIE" logo (review-shots-26dec).
+201. **(V17.27) Privacy wording for the demo email stop list** — the draft in followups-28dec §3 ("…we keep a scrambled version of your
+    email address on a stop list so we don't email you again"), to go with item 178's loyalty wording; then the 54 translations,
+    `PRIVACY_UPDATED` and `TERMS_VERSION`.
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -1939,6 +1989,38 @@ docs/loyalty-3-report.md (26 Dec 2026; migration commit `838e5968` … `ca196fe6
 code keeps working. **🔴 Switched off:** `platform_switches.loyalty_enabled` is `false` (read 26 Dec). Nothing changes for any truck until
 Dominic switches it on (🔴 POST-DEPLOY SEQUENCE, "Switches").
 
+**V17.27 update (26–29 December 2026 — review-fixes-1, loyalty-polish-1, loyalty-rewards-1/2/3, stamps-colour-1; LIVE in code since the
+30 Dec deploy; 🔴 still switched off globally, `loyalty_enabled = false`; 20261187 run, so Pay as you go is locked):**
+- **Colour stamps (stamps-colour-1):** "Stamps show" offers five choices — **Your logo** (only with a usable logo; it fills the circle:
+  up to 1.2 : 1 cropped, wider fitted; `lib/loyalty/mark.ts`, a 256 px circle at `/api/loyalty/stamp/<truckId>?v=<hash>`), **Your
+  emoji** (`trucks.truck_emoji`, else the first cuisine's emoji, else 🍕), **Star**, **Heart**, **Flame**. **Noto Color Emoji is
+  bundled** as 109 SVGs in `public/loyalty-emoji/` (OFL 1.1 / Apache 2.0; `THIRD_PARTY_NOTICES.md`; `scripts/fetch-stamp-emoji.cjs`
+  regenerates them); a missing picture falls back to the star. Earned = a white circle with a 2 px ring (logo 100%, the others 70%); to
+  go = dashed, the picture greyscale at 28%; 44 px; the same look in the Settings preview, the confirmation, the Loyalty panel and the
+  Wallet strip. Old food values are read as "Your emoji"; nothing chosen = the logo, else the emoji. 20261197 RUN 29 Dec.
+- **The free item (loyalty-rewards-1):** "Which items count?" — tick **categories** (covering dishes added later) and/or **single items**
+  ("Choose items ›"); an optional **"Worth up to"** cap ("Empty = any price. Extras and toppings are charged as normal."); the words
+  fill in ("Free Margherita" for one item; "A free pizza, Carbonara or sides"; over 80 characters "A free item"). **The rule
+  (`lib/loyalty/free-item.ts`; the same at checkout, in + Add order and on the server): the covered line that saves most is free** —
+  saving = the item's value, or the cap if lower; **a tie → the dearer item** (then the first in the basket); value = the dish's **event
+  price** plus its **required pick-one options** (Size, Base…); **extras are charged**; **deal items and hand-priced lines are never
+  free**; one free unit per order; never with a promo code; the server re-prices everything (the browser sends only `{use, ref}`). One
+  ticked item not in the basket: "Use it" adds it. The menu's delete block for reward dishes is gone. 20261195 RUN 29 Dec.
+- **A filled card always earns its reward (loyalty-rewards-2):** the value copied is the highest covered price now, else the last known
+  one (`reward_last_value_minor`, kept by DB triggers), else the cap. **The money-off fallback:** with nothing covered left on the menu the
+  reward becomes money off of min(that value, cap). 20261196 RUN 29 Dec.
+- **Money off in + Add order (loyalty-rewards-2):** "✓ £3 off added" / "✓ £6.50 off: A free dessert" + Undo and the row "£3 off (loyalty
+  reward) −£3.00"; `discount_code = LOYALTY:<id>:dash-<key>` (offline `LOYALTY:offline:<ref>`).
+- **"Loyalty reward −£3.00" (loyalty-rewards-3):** when the order's `discount_code` starts `LOYALTY:` and money came off — on the kitchen
+  card (Orders), the **KDS Orders view (not the Cook view)**, the printed ticket just above TOTAL (an ASCII "-"; wraps on 58 mm), the
+  confirmation page (green; `/api/orders/[id]` sends only `loyaltyRewardOff`) and the customer emails (all 7 send sites). Never for promo
+  codes or free items (they keep "(LOYALTY)" and the badge). `lib/loyalty/reward-line.ts`.
+- **Polish (review-fixes-1, loyalty-polish-1):** Loyalty is in the **? menu at every width** (hidden on demos), no longer in the link row;
+  the LOYALTY badge sits straight after the free dish on Orders and in all four KDS modes; the checkout lists the free dish under its own
+  category, indented, "Free" in green; the closed contact row in + Add order reads "{email or phone} · ✓ New loyalty card / 🎁 {reward}
+  added / 🎁 {reward} ready / ✓ Loyalty {n} of {target}".
+- **Open:** item 199 (Claude's choices for Dominic's look). Where the lines below disagree, this block wins.
+
 **Dominic's decisions (25–26 Dec 2026, final):**
 - **The name is "Loyalty card(s)" everywhere** — screens, emails, Wallet labels, tickets, every language; **"stamps"** is the word for what
   customers collect. (Internal keys such as the plan row `loyalty_stamp_cards` keep their names: renaming them would break stored rows.)
@@ -1958,9 +2040,12 @@ Dominic switches it on (🔴 POST-DEPLOY SEQUENCE, "Switches").
   loyalty-2's `#C2410C`). **Stamps are the truck's logo in black and white** (converted on the server with `sharp`, cached), or an icon
   (cuisine icon, else a star; ten original icons) when the logo doesn't work small. Stamp rows: up to 4 per row, 5 for targets 10/15/20,
   balanced (`lib/loyalty/rows.ts`, shared by the Settings preview, the confirmation and the Wallet strip).
+  ⛔ **V17.27:** the black-and-white logo and the icons are replaced by colour stamps (stamps-colour-1, the V17.27 update above).
 - **The Loyalty panel** opens from the **link row** (laptop / iPad landscape, from 1024 px), the **? menu** (phone and iPad portrait — the
   link row would overflow by 51 px) or the **loyalty line in + Add order** (straight to that customer). **No new dashboard tab.**
+  ⛔ **V17.27 (loyalty-polish-1):** no longer in the link row — the ? menu at every width (not on demos), and the loyalty line.
 - **Money-off rewards have no "Use it" in + Add order yet** (nor a hidden / sold-out reward dish): staff use the panel (Open items 182).
+  ⛔ **V17.27 (loyalty-rewards-2):** money off is used in + Add order; a reward whose dishes are all hidden becomes money off.
 - **One offer per order:** a reward and a promo code never combine (refused on the server too).
 - **Wallet:** Apple Wallet and Google Wallet passes are built **behind environment variables**; a pass is **created only when tapped**;
   **HatchGrab is the only source of truth** (a pass is rebuilt from the card every time).
@@ -1975,6 +2060,7 @@ Dominic switches it on (🔴 POST-DEPLOY SEQUENCE, "Switches").
   tied to a checkout (`/api/orders/loyalty-reward`), ~10 per IP per 10 minutes, returns a READY reward only; no public lookup.
 - **Confirmation card:** the stamp card; with a ready reward "Your reward is ready: {reward}" then "Next reward: {n} stamps to go".
 - **Kitchen and tickets:** the "LOYALTY" badge on a free dish; "(LOYALTY)" on printed tickets; the free dish is added plain (no extras).
+  ⛔ **V17.27:** the free item keeps its required pick-one options (loyalty-rewards-1); money off shows "Loyalty reward −£x" (loyalty-rewards-3).
 - **Editing an order with a reward line:** its price can't change; removing it asks "Remove the free {dish}? The customer gets their reward
   back." and restores the reward.
 - **The Loyalty panel** (dashboard): a 460 px panel from the right (phone: bottom sheet); search name / email / phone, chips Today (default) /
@@ -2009,7 +2095,7 @@ set: the buttons are hidden, the routes answer 404 and nothing is pushed. Steps:
   only).
 - **20261191_loyalty_3.sql — RUN** (26 Dec): `loyalty_card_keys`, `loyalty_card_events`, `loyalty_apply_stamp_3`, `loyalty_manual_stamp`,
   `loyalty_use_reward_now`, `loyalty_card_for_pass_2` (security invoker, `search_path` pinned, service role only).
-- **20261187_loyalty_2_plans.sql — PENDING, straight after the deploy** (`('payg', 'loyalty', false)`; step 3 of the sequence).
+- **20261187_loyalty_2_plans.sql — ✅ RUN 30 Dec 2026 00:38:20 UTC (deploy-30dec)** (`('payg', 'loyalty', false)`; step 3 of the sequence).
 - All loyalty tables were empty on 26 Dec (no check wrote to the shared database).
 
 **🔴 Do not undo:** no email or phone number is ever stored for loyalty (hashed keys only); never merge cards automatically; never call
@@ -2058,6 +2144,9 @@ every posting check ran against mocks** (Open items 173–174).
   part goes" (eight dropdowns from the truck's chart of accounts and tax rates; defaults picked; "Create these for me"), the drafts switch
   (Xero only), "See what's been sent ›" (to Reports › Accounting), the Stripe side note; locked on Pay as you go. **"Send now" is on Reports ›
   Accounting only** (removed from Settings in loyalty-3 item 9b).
+  ⛔ **SUPERSEDED V17.27 (reports-one-1, reports-one-2): Settings › Accounting is removed.** The connection, drafts and accountant
+  settings are the **Accounting panel** opened from Reports › Sales; the files are in **Reports › Sales › Download** (with "Your
+  accountant uses"); Reports › Accounting and "See what's been sent" became the By day status column. # Reports › Sales.
 - **Posting** (`post.ts`, `service.ts`, `providers/{xero,quickbooks}.ts`): the hourly cron **`/api/cron/accounting-post` at :20**
   (vercel.json; answers `{enabled:false}` without the variables); each completed day is sent from **05:00** on the truck's clock. Retries
   with backoff (5 min doubling, ≤ 6 h, Retry-After honoured); after a day of failures one email to the truck; a revoked connection, a
@@ -2068,7 +2157,8 @@ every posting check ran against mocks** (Open items 173–174).
   deletion all revoke the token at the provider first, then remove the row** (`lib/accounting/revoke.ts`; never throws, logs failures;
   `lib/delete-truck.ts`, `lib/account-deletion.ts` step 3d). Day summaries and documents stay as accounting records (no customer data).
 - **Routes:** `app/api/accounting/connect/[provider]`, `app/api/accounting/callback/[provider]`, `app/api/cron/accounting-post`, six actions
-  in `app/api/manage/route.ts`. Screens `components/manage/AccountingSettings.tsx`, `AccountingDownloads.tsx`.
+  in `app/api/manage/route.ts`. Screens ~~`components/manage/AccountingSettings.tsx`, `AccountingDownloads.tsx`~~ (⛔ V17.27: deleted in reports-one-1; now
+  `components/manage/reports/AccountingPanel.tsx` and `ReportsSales.tsx`).
 
 **Environment variables (Vercel, Production; then deploy):** `ACCOUNTING_TOKEN_KEY` (32 random bytes, hex or base64 — **nothing shows without
 it; never change it once trucks have connected**, or they must reconnect), `XERO_CLIENT_ID` / `XERO_CLIENT_SECRET`, `QUICKBOOKS_CLIENT_ID` /
@@ -2081,16 +2171,20 @@ provider configured; dev also honours the cookie `hg-accounting-connection=on|of
 - **20261189_accounting_1.sql — RUN** (25 Dec): `accounting_days`, `accounting_documents`, `accounting_order_snapshots`,
   `accounting_connections`; functions `accounting_close_day`, `accounting_claim_refresh`, `accounting_save_tokens` (RLS on, service role
   only). Empty on 26 Dec.
-- **20261190_accounting_1_plans.sql — PENDING, straight after the deploy** (`('payg', 'accounting_connection', false)`; step 3 of the
+- **20261190_accounting_1_plans.sql — ✅ RUN 30 Dec 2026 00:38:27 UTC (deploy-30dec)** (`('payg', 'accounting_connection', false)`; step 3 of the
   sequence). Until then Pay as you go would see the connection unlocked — only if the variables are set.
 
 **🔴 Do not undo:** a sent day is never changed; tax is never recalculated; Stripe fees are never sent; never substitute an account; never
 change `ACCOUNTING_TOKEN_KEY` after trucks connect; a download only ever closes completed days; deletion revokes before removing.
 
-**Checks:** `scripts/accounting-1.cjs` 153/0, `accounting-1-screens.cjs` 108/0; named undo chain `_named-accounting-1.cjs`
+**Checks:** `scripts/accounting-1.cjs` 153/0, `accounting-1-screens.cjs` 108/0 (⛔ V17.27: archived in `scripts/archive/`; reports-one-1-screens covers it); named undo chain `_named-accounting-1.cjs`
 (+ `fixtures/accounting-1-edits.json`).
 
 # Reports layout 1 — three Reports sub-tabs, Forecasts and the accounting history (V17.26)
+
+⛔ **SUPERSEDED V17.27** — the three sub-tabs became two, **Sales** and **Forecasts** (reports-sales-1), and Sales became one report
+with the Accounting panel (reports-one-1, reports-one-2): **# Reports › Sales**. Still true from this section: the dashboard is for live
+service only, and Forecasts as described below. The Accounting sub-tab, its Daily summaries list and Settings › Accounting are gone.
 
 **Source:** docs/reports-layout-1-report.md (26 Dec 2026; commits `2c96cb43` code, `2b7fdeab` report), and loyalty-3 item 9. Built on
 `batch-2`, **NOT deployed**. **No database change.**
@@ -2177,7 +2271,188 @@ variables are set; Sage only in GB / IE; the loyalty page's pricing line never n
 **Checks:** `scripts/website-features-1.cjs` 98/0, `website-features-1-screens.cjs` 100/0, `scripts/website-features-2.cjs` 27/0; re-pins
 listed in website-features-1 §9.
 
+# Reports › Sales as one report — reports-sales-1, reports-one-1 and reports-one-2 (V17.27)
+
+**Sources:** docs/reports-sales-1-report.md (27 Dec 2026; `f351ba34`, addendum `a0c85c45`), docs/reports-one-1-report.md (29 Dec;
+`5d7a66c2` migration, `b7fee286`) and docs/reports-one-2-report.md (29 Dec; `3e1f062f` and `374f24f2` migrations, `482a6806`,
+`83746973`, `79112472`, `1eddd78f`). **LIVE since the 30 Dec deploy** (`0528f49d`). Supersedes # Reports layout 1's three sub-tabs and the
+Settings › Accounting parts of # Accounting 1. **Sending to Xero / QuickBooks is unchanged** (# Accounting 1: one invoice per trading day,
+the 04:00 cut-off, credit notes, drafts).
+
+**Where:** Manage › Reports has two pills, **Sales** (default) and **Forecasts** (as in # Reports layout 1). **Settings › Reviews** is its
+own sub-tab (the Google reviews card, moved out of Order settings unchanged). **Settings › Accounting is removed**; its old links
+(`?section=accounting`, `?tab=settings&section=accounting`, `?tab=settings#accounting`, `?tab=reports&panel=accounting`) open Reports ›
+Sales with the Accounting panel open.
+
+**Sales — one report** (`components/manage/reports/ReportsSales.tsx`, `lib/reports/sales-view.ts`):
+- **Top bar — day chips:** **Today · Yesterday · This week · Last week · This month · Last month · Choose dates**, one row that scrolls
+  sideways on a phone. **Today and Yesterday are trading days** (the 04:00 cut-off, `tradingDayOf`; at 01:30 "Today" is still last night's
+  market). **Exactly one chip is selected**: typed dates select Choose dates, or the preset they match exactly (the first in the row when
+  two match). Default **Today** on a truck's first visit, then the last choice (remembered per truck in the browser). Then "All markets ▾",
+  the van filter (more than one van), one orange **Download ▾**, and the dates in words; everything updates at once.
+- **Banners only when something needs the truck** (connected only, one at a time): amber "{day} didn't send to Xero." (Try again, See
+  why); red "Xero is disconnected. Sales aren't being sent." (Reconnect).
+- **Four tiles:** Sales · **Profit on items** · Orders · Average order. Sales and Orders carry "▲ 12% on the week before" (or month /
+  N days) — **not on Today or Yesterday**. Profit shows "% of sales" and "Sales minus item costs. Not fuel, pitches or wages."; "Only
+  items with a cost are counted." / "Add item costs to see profit ›". Under them "Also: £6.00 tips · £5.50 refunded".
+- **By day, with the status column** ("Draft in Xero", "✓ In Xero", "Sends tomorrow", "! Needs attention") whenever a connection exists;
+  footer "4 trading days · 3 days closed" (en-US "4 days open · 3 days closed"); a sheet per day (markets, payment split, Xero reference,
+  orders); a list on a phone.
+- **What sold** (top 6, 4 on a phone, "All N items ›") and **How customers paid** (Card online · Card at the truck · Cash · Not recorded;
+  `order_payments.method`); "See all N orders ›" opens the orders list with Export CSV.
+- **No sales:** "No sales yet today" (keeping "Your last sales were on …" and its button), "No sales yesterday", otherwise "No sales from …
+  to …".
+- Gone from the page: the Money card, revenue by category, Deals, Customisations, the "Sent to Xero" card.
+
+**Download ▾:** FOR YOU — Sales summary (PDF), All orders (CSV). FOR YOUR ACCOUNTANT — first the row **"Your accountant uses: [Xero ▾]"**
+(Xero · QuickBooks · Sage where its file is offered · FreeAgent in the UK · Other / not sure; "Choose…" until set; saved at once by
+`set_accountant_software` into `truck_accounting_prefs`, refused for staff and demos; **works with or without the Xero / Intuit keys**),
+then the Xero / QuickBooks / Sage import files, Accountant report (CSV) and Daily VAT totals (CSV). The chosen program's file goes first,
+"· your software" (FreeAgent and Other put the Accountant report first); Sage and FreeAgent hide the connect prompt. Pay as you go adds
+"Send to Xero or QuickBooks automatically · Pro". The server files cover all markets; Daily VAT totals widen to whole periods.
+
+**Sales summary (PDF):** in a browser, a printable page printed through `print()`. **In the iPhone / Android apps** — neither Capacitor
+shell acts on `window.print()` or handles a download — a **real PDF made on the phone** (`lib/reports/summary-pdf-canvas.ts`: A4 at 150 dpi
+with the phone's own fonts, so every script and right-to-left; `lib/reports/pdf-from-jpegs.ts`), handed to the **share sheet** where the web
+view can share a file (iOS), else sent with the Manage action **`summary_pdf_link`** (owners and managers, not demos; a real PDF of up to
+3 MB) to the **private bucket `report-pdfs`** and opened in the phone's browser by a **15-minute signed link** (Android). A truck's
+hour-old files go with each new one, and the daily order-retention cron sweeps the bucket. **Not yet tapped on a device** (Open items 188);
+**CSV downloads don't work in the apps** (187).
+
+**The Accounting panel** (from the report; `components/manage/reports/AccountingPanel.tsx`): the connection (Connect Xero / QuickBooks; "Needs
+the Xero app keys" / "Needs the Intuit app keys" without keys), "Save as drafts in Xero" ("Approve each day in Xero before it's final."),
+Send now · What's been sent · Disconnect, and **Accountant settings** (collapsed, "Set up for you. Only change these if your accountant
+asks."): where each part goes, **YOUR VAT RATES** (stamps-colour-1's "{tax} rates" — "Match each rate you charge to the same rate in
+{program}."), the payouts note. Missing clearing accounts are created on connect ("Create these for me" is gone).
+
+**Dev preview — localhost only** (`NODE_ENV === 'development'` and a request; a production build has none of it, and never on demos): the ?
+menu's amber **Dev preview** section — **Loyalty** (cookie `hg-loyalty-local`, on by default), **Accounting connection**
+(`hg-accounting-connection`), **Pretend Xero is connected** (`hg-accounting-preview=connected`; the default is the real not-connected
+state), and with it **Pretend a day didn't send** / **Pretend Xero is disconnected** (`hg-accounting-preview-trouble`).
+
+**Tax words — 20261198 RUN 29 Dec** (`--approved-by-dominic`): `country_settings.tax_label` set to the local word on 68 rows that still
+said exactly "Tax" (IVA, IGV, ITBIS, PDV, ДДВ, KDV, GST, 부가세, 營業稅, PPN, מע״מ, VAT, TVA …; with reports-one-2's additions only ET changed
+— MY already said SST and TH VAT; KE, GH, RW, PH and VN have no row, Open items 189). 94 enabled countries still say "Tax" (was 162). A
+receipt already issued keeps its label. The wording "{tax} rates" reads it.
+
+**Database:** 20261199 (`truck_accounting_prefs`) RUN 29 Dec; 20261198 RUN 29 Dec; **20261200** (`report-pdfs`: private, 3,145,728 bytes,
+`application/pdf` only, no storage policy) RUN 29 Dec with `--no-revalidate`.
+
+**🔴 Do not undo:** Today / Yesterday are trading days (the same 04:00 rule as the accounting); exactly one chip selected; the app PDF is
+made on the phone (the server's PDF Chromium has only Latin / Greek / Cyrillic fonts); `report-pdfs` stays private with no policy (signed
+links only); Settings holds no accountant settings.
+
+**Checks:** `scripts/reports-one-1.cjs` 71/0 and `reports-one-2.cjs` 56/0 (in the sweep); `reports-one-1-screens.cjs` 163/0 and
+`reports-one-2-pdf.cjs` 20/0 (browser, by hand). The five superseded screens checks are in `scripts/archive/` (README). **Harness note:** the
+render kit and money-sweep-parity stub `lib/i18n/dev-files` — since i18n-dev-reload (10 Dec) every kit render showed messages with arguments
+as raw keys; `HG_KIT_DEV_FILES=on` restores the old behaviour. `HG_SWEEP_OUT=<dir>` keeps every check's output of a sweep.
+
+# App sign-in, link checks and geocode — mondo-payments-1, app-token-gap-1, security-tidy-1 (V17.27)
+
+**Sources:** docs/mondo-payments-1-report.md (29 Dec 2026; hotfix `87873c90`, on batch-2 `f2084fb1`), docs/app-token-gap-1-report.md (29
+Dec; hotfix `51864e2d`, on batch-2 `fbe2a05c`), docs/security-tidy-1-report.md (29 Dec; `2dee4805`, `d94593bf`). **LIVE since 30 Dec** —
+the branch `hotfix/payments-owner-message` was never pushed; the same changes went out inside batch-2. No migration.
+
+**🔴 STANDING RULE — THE APPS SIGN IN WITH A BEARER HEADER, NOT A COOKIE (V17.27).** The iPhone and Android apps are Capacitor shells around
+the live site and have no cookie: their login travels as `Authorization: Bearer` (`nativeAuthHeader()`, `lib/native/session.ts`). **Every
+Manage and dashboard call to our API goes through `staffFetch` (`lib/native/staffFetch.ts`) or adds `nativeAuthHeader()`, and every route
+that reads a sign-in uses `resolveCallerId(supabase, req)`** (`lib/truck-access.ts`: the cookie, then the Bearer) — or `resolveTruckAccess*`
+/ `requireMember`, which read both. A cookie-only `auth.getUser()` in a route is a bug: it refused Pizza Pasta Mondo's owner on Payments.
+`scripts/app-token-gap.cjs` (in the sweep, 91/0) audits every call. **Sign-in enforcement is still in log mode** (`requireMember` AUTH_MODE
+`log` for every group): link-only callers pass and are logged in `action_audit_log` (`auth_shadow:*`, `caller_kind = token_only`); switch
+enforcement on only once those rows show app users recognised (Open items 191).
+
+- **Payments (mondo-payments-1):** the Stripe connect route's owner check uses `resolveCallerId`; its refusal is "Only the truck’s owner can
+  set up payments" (the truck's language, names no one, 403). The tab sends the Bearer, shows no button while the permission box shows, and
+  the box says "Only the owner ({email}) can set up payments. Sign in with that email." with the email masked (`lib/mask-email.ts`, e.g.
+  `piz•••1@gmail.com`). `scripts/payments-owner-message.cjs` is run by hand (it names the payment provider). A web deploy fixes the apps (no
+  App Store release). Dominic: ask Mondo to retry (Open items 200).
+- **app-token-gap-1:** 38 calls moved to `staffFetch`; `app/api/setup`, `app/api/native/bind-device` and `app/api/manage/commit-menu` use
+  `resolveCallerId`. Fixed in the apps: a new private link (was 401), the dashboard name save (a swallowed 401), the `?import=demo` menu
+  carry; the owner is no longer logged as a link holder on bind-device, commit-menu, events, process-*, event-types, WhatsApp and weekly
+  posts. No change to who may do what.
+- **Geocode locked (security-tidy-1):** `/api/manage/geocode` needs a **valid Manage link** (401 `link_invalid`, whatever AUTH_MODE says),
+  then `requireMember` (log), then a **30-day cache** (Upstash, `hg_geo:` + a hash; found pins only; answered free), then **300 lookups a
+  day per truck** (429 `geocode_limit`: "You've reached today's limit of 300 address lookups. Events still save without a map pin — try
+  again tomorrow."), then Gemini as before. It fails open if Redis is down. Manage's `geocodeLocation(token, …)` sends the link through
+  `staffFetch`.
+- **"This link is no longer valid. Open Manage from your latest link."** (`link_invalid` in errorsManage and errorsKitchen, 54 bases)
+  replaces a bare "Unauthorised" for a missing or unknown link on commit-menu, process-allergens / -menu / -schedule, events/affected-orders,
+  bind-device, whatsapp-preview / -signup, printing, dashboard/action and till/archive (statuses unchanged). The refusal's language comes
+  from **`X-HG-Locale`** (`lib/i18n/caller-locale.ts`; sent by `staffFetch` once a page has set one) — **a label, never a credential**.
+  `/api/auth/update-profile` says "Not logged in".
+- **Open:** Open items 200 (Upstash in production, the cache test, the other "Invalid token" refusals).
+
+# Demo emails once — demo-emails-dedupe-1 and -2 (V17.27)
+
+**Sources:** docs/demo-emails-dedupe-1-report.md (27 Dec 2026; `a32cec91`) and docs/demo-emails-dedupe-2-report.md (28 Dec; `e176bb83`).
+**LIVE since 30 Dec.** Migrations **20261193** (`demo_link_emails`) and **20261194** (`demo_email_stops`) RUN 28 Dec (`--no-revalidate`).
+Written after Dominic received two demo-link emails and the founder email for one demo on 27 Dec, though he already had an account.
+
+- **One demo-link email per (demo, address)** (`lib/demo-email-once.ts` `claimDemoLinkEmail`; primary key in `demo_link_emails`): claim →
+  save → send; a Brevo 4xx releases the claim, a 5xx keeps it (a missing link is better than a second copy). A second capture answers
+  `alreadySent: true`.
+- **One template** (`lib/demo-link-email.ts`; `demoSaveEmail` deleted): subject "Your HatchGrab demo link", heading "Your demo is ready",
+  button "Open my demo", and `keepUntil` "We’ll keep your demo until **{date}**, then delete it and your menu. To keep your menu, tap
+  “Start free” in the demo: it moves into your own account. No card needed." The key is `keepUntil`, not the retired `deletion` — **a
+  retired key never comes back** (`scripts/_dk2-named.cjs` `V31_RETIRED`). 54 bases and the regional variants.
+- **No demo emails after sign-up:** both sweeps skip an address that has an account (`hasAccountFor`); the founder email goes **once per
+  person** (while a demo exists); the day-11 reminder once per person per 72 h, never in the same sweep as the founder email.
+- **"Stop these emails":** a small link at the foot of the founder email and the day-11 reminder →
+  `/api/demo/email-stop?h=<sha256>&s=<hmac>&l=<locale>` ("You won’t get any more demo emails."; a forged link → 404), plus RFC 8058
+  one-click (`List-Unsubscribe` headers, POST); one row in `demo_email_stops` (the hash only). Admin › Demos: "No more demo emails" →
+  "Demo emails stopped". `DEMO_EMAIL_STOP_SECRET` is optional (else keyed with the service-role key — rotating that key voids links already
+  sent). The demo-link email itself has no stop link.
+- **Open:** the privacy wording for the stop list (Open items 201); followups-28dec's Admin layout points (phone "18 items" breaking,
+  Refresh over the header, the desktop table wider than the window — all older).
+
+# Smaller rounds 26–28 December — review shots, review fixes, the Google key (V17.27)
+
+- **review-shots-26dec** (26 Dec; report not committed, on purpose): 98 screenshots of the loyalty, reports and website screens in
+  `~/Downloads/hatchgrab-review-26dec/` with an index.html; its nine "looks wrong" points went to review-fixes-1.
+- **review-fixes-1** (26 Dec; `c025584f`, `d16434af`): feature names never break at a hyphen (a word joiner U+2060 at render time,
+  `keepHyphens` in FeaturesPlanTable); typed email / phone / notes in + Add order no longer pale; "⏱ Add extra wait" shows whole
+  (`md:min-w-40`); `formatYmdRange` (`lib/time-utils.ts`) for date ranges ("1–31 Dec 2026"); Reports says "Pay at the truck"; **on the KDS
+  from 1024 to 1279 px, "Screen off" shows 🌙 only and the truck name may end in "…" — in that band only**. Still open: the old "VILLAGE
+  FOODIE" logo on the test truck's order page (Open items 200); the Google reviews address cut on a phone (deliberate).
+- **google-key-check-1** (28 Dec, read-only) and **followups-28dec** (`c000ea09`): one server key, **`GOOGLE_MAPS_API_KEY`**, serves three
+  uses — Geocoding (delivery outside GB, `lib/delivery/geo.ts`), Places API (New) autocomplete (the sign-up town, `lib/places.ts`) and
+  Places API (New) Text Search ("Find my business", `lib/reviews/settings.ts`). **Restrict it to exactly the Geocoding API and Places API
+  (New), with no application restriction**, plus a quota and a budget alert (supersedes delivery-2's "Geocoding only", which would break the
+  other two). With the key in production and a redeploy, delivery opens in the 209 enabled countries besides GB that have
+  `delivery_available` (MX is off). `scripts/google-key-check.cjs` (by hand, `operational_read_only`; it prints set / not set with the last 4
+  characters, then each call's answer) is saved, not run (Open items 197).
+
 # Changelog
+
+## V17.27 — 30 December 2026 — **BATCH-2 LIVE (DEPLOY-30DEC): MAIN = `0528f49d`, PRODUCTION READY 00:22:37 UTC; THE WARM-UP, THEN MIGRATIONS 20261184 / 20261187 / 20261190 AND 20261192, THEN FAQ TRANSLATE RE-ENABLED; RECORDED: REPORTS › SALES AS ONE REPORT, LOYALTY REWARDS AND COLOUR STAMPS, APP SIGN-IN AND LINK CHECKS, DEMO EMAILS ONCE, TAX WORDS, THE STANDING RULES**
+
+- **Deployed:** `batch-2` fast-forwarded into `main` and pushed by Claude at Dominic's request, 00:18:06 UTC on 30 Dec 2026
+  (`33f540c3..0528f49d`, 97 commits); `batch-2` pushed too; `hotfix/payments-owner-message` not pushed (its changes are in batch-2). GitHub
+  deployment 8945981616 success 00:22:37 UTC. Rollback target: the previous production deployment (`33f540c3`).
+- **The post-deploy sequence, in order:** `scripts/warm-cache.cjs` 00:22:51–00:37:52 (2,391 pages; 2,390 × 200; one 30 s timeout on
+  /sb/guides/food-truck-pre-orders, 0.25 s on retry); **20261184** 00:38:09, **20261187** 00:38:20, **20261190** 00:38:27, **20261192**
+  00:38:41 — each "applied — one transaction, no error", self-checks passed; the three `payg` rows read back `false`, the four FAQs
+  `published`, on /uk/faq from the second request (stale-while-revalidate); **FAQ translate re-enabled** 00:53:49 (`active`).
+- **Watch:** Supabase 00:05–00:53 — no 5xx; peak 1,570 requests/min at the end of the warm-up (the 23 Dec stall began at 662), back to
+  35–160 by 00:50; no new Postgres errors (only the long-standing `outreach_settings_pkey` duplicate every 15 minutes and older ones); no
+  query over 3 s; 20 connections, none waiting. Vercel's runtime logs were not read (the CLI's saved login has expired).
+- **Smoke (production, GB, public):** /uk, /uk/features, /uk/faq, /uk/food-truck-loyalty-program, /us 200; the Pro card adds "Loyalty
+  cards" and "Sales forecasts & prep lists", Pay as you go neither. The test truck's order page says "Orders not open yet". **Not run:**
+  Manage / KDS on the test truck and a test checkout (Open items 198). Schedule's event types at 390 px: the pending-card-buttons
+  difference is the screen around the cards (the Events / Regular pitches / Event types bar and the header), not the cards (heights at 390
+  px equal BEFORE; no overlap, no sideways scroll).
+- **Recorded:** new **# Reports › Sales as one report**, **# App sign-in, link checks and geocode** (🔴 the Bearer standing rule), **# Demo
+  emails once**, **# Smaller rounds 26–28 December**; **# Loyalty cards** gains its V17.27 update (colour stamps, the free-item rule, the
+  fallback, money off in + Add order, "Loyalty reward −£x") with superseded lines marked; **# Reports layout 1** and the Settings › Accounting
+  parts of **# Accounting 1** marked ⛔ superseded; notes in **# 4** and **# 19**; **# 49** gains the V17.27 posture and **🔴 STANDING RULES FOR
+  CLAUDE'S PROMPTS** (release prompts only when asked; never test against live trucks; memory limits; never open .env files; SQL shown in
+  the chat reply; one prompt at a time; UI changes need a mockup first; Manage › Settings holds only what a truck owner understands); the
+  release-prompt rule notes that Claude pushes only when Dominic's own release brief asks.
+- **Reports read in full for this version:** review-shots-26dec, review-fixes-1, loyalty-polish-1, reports-sales-1, demo-emails-dedupe-1,
+  demo-emails-dedupe-2, google-key-check-1, followups-28dec, mondo-payments-1, app-token-gap-1, security-tidy-1, stamps-colour-1,
+  loyalty-rewards-1, loyalty-rewards-2, loyalty-rewards-3, reports-one-1, reports-one-2. Already covered: mondo-account-1, mondo-account-2.
+- **Open items:** the V17.26 post-deploy sequence and items 149, 150, 151, 154, 157 and 182 closed; **187–201** added.
 
 ## V17.26 — 26 December 2026 — **LOYALTY CARDS (LOYALTY-2, LOYALTY-3), ACCOUNTING 1 (DAILY SUMMARIES, IMPORT FILES, XERO / QUICKBOOKS), REPORTS LAYOUT 1 (THREE SUB-TABS; THE DASHBOARD FOR LIVE SERVICE ONLY), WEBSITE FEATURES 1 AND 2 (8 LANDING CARDS, FEATURES ROWS, PRO BULLETS, /food-truck-loyalty-program, FAQ 20261192); THE POST-DEPLOY SEQUENCE; DECISIONS OF 25–26 DECEMBER (ALL ON `batch-2`, NOT DEPLOYED; MANUAL ONLY)**
 
@@ -13411,6 +13686,10 @@ until then no `plan_features` row means "on". Gate: `truckCan(truck, catalog, fe
 Pro and Unlimited". **Every plan:** Google review requests and the accounting import files. The pricing bullets for the three come from
 the plan switches (`ADDED_FEATURE_BULLETS`), never typed (# Website features 1 and 2).
 
+**V17.27 (30 December 2026):** 20261184 / 20261187 / 20261190 **ran after the deploy** (00:38 UTC) — the three `payg` rows are `false`,
+so Pay as you go sees forecasting, loyalty and the connection locked; the live Pro card lists "Loyalty cards" and "Sales forecasts &
+prep lists".
+
 ⛔ **SUPERSEDED V16.2 (20 October 2026).** Plans are data (§81). There are no feature tiers in code; Starter and Max are retired; the plans are Pay as you go / Pro / Unlimited, plus internal trial / demo / tester. The subsections below describe the pre-V16.2 tier model and are kept as history where marked; every statement in them that a reader could act on today is corrected in place.
 
 ## Six plans (was "Five" — CORRECTED V11)
@@ -18852,6 +19131,9 @@ messages is a log; messages.order_id stores the display id as plain text with NO
 
 **V17.26 (reports-layout-1, decided 26 December 2026):** Manage › Reports has **three sub-tabs — Sales & profit / Forecasts / Accounting**
 (`?section=forecasts|accounting`). **Settings is for setting up; Reports is for everything you look at.** Details: # Reports layout 1.
+
+**V17.27:** ⛔ the three sub-tabs above are superseded — Reports has **Sales** (one report: chips, tiles, By day, Download, the
+Accounting panel) and **Forecasts**; Settings › Accounting is gone. Details: **# Reports › Sales**.
 
 The operator's reconciliation and analytics surface in the Manage page. Tier-gated.
 
@@ -35552,7 +35834,33 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 ### 🔴 STANDING RULE — RELEASE PROMPTS ONLY WHEN ASKED (V17.26, Dominic, 26 December 2026)
 
 Deploy / release prompts (and release checklists written as a brief) are given **only when Dominic asks for one**. Claude never deploys
-and never pushes (a push to `main` deploys). The next deploy's order is the 🔴 POST-DEPLOY SEQUENCE at the top of Open items.
+and never pushes (a push to `main` deploys) — **except when Dominic's own release brief asks for it** (deploy-17, release-batch-2,
+deploy-30dec): then fast-forward only, never force. The next deploy's order is the release rule below ("🔴 RELEASE RULE — DEPLOY, WARM
+UP, THEN MIGRATE, THEN THE TRANSLATOR"); the V17.26 POST-DEPLOY SEQUENCE is done.
+
+### 🔴 DEPLOY POSTURE AT V17.27 — `batch-2` LIVE AT `0528f49d` (30 December 2026)
+
+*Current; the postures further down are dated history.*
+- `origin/main` = `origin/batch-2` = **`0528f49d`**, pushed 00:18:06 UTC by Claude at Dominic's request (the deploy-30dec brief;
+  `33f540c3..0528f49d`, 97 commits). GitHub deployment 8945981616 Ready 00:22:37 UTC. **Rollback:** Vercel's Instant Rollback to the
+  previous production deployment (`33f540c3`) — Dominic. `hotfix/payments-owner-message` was not pushed (its changes are in batch-2).
+- Items 149 / 150 are live and the release rule was followed (warm-up → 20261184 / 87 / 90 → 20261192 → FAQ translate re-enabled 00:53).
+- Every migration in `supabase/migrations` is run (checked by its effects; there is no run ledger).
+- The V17.27 manual commit comes after the deploy and is docs only (see the deploy-30dec report for whether it was pushed: a push to
+  `main` rebuilds production and empties the data cache, so it needs the warm-up again).
+
+### 🔴 STANDING RULES FOR CLAUDE'S PROMPTS (confirmed V17.27, Dominic, 30 December 2026)
+
+- **Release prompts only when Dominic asks** (the rule above).
+- **Never test against live trucks** — never test against, sign in as, screenshot or trigger anything on **Pizza Pasta Mondo On Tour** or
+  **Pizzeria Gusto**; the test truck (Pizza Kitchen, `test-truck`) and public pages only; checks and screenshots in GB.
+- **Memory limits in every prompt:** `caffeinate -dims &` (PID noted, killed at the end); one headless browser at a time, closed after each
+  check; never a second dev server; nothing in parallel; no local production build; leave nothing running.
+- **Never open or read any `.env*` file** (no set/missing checks; a key is shown by its last 4 characters at most).
+- **SQL that was run is shown in the chat reply** (undo SQL only in the report, under "Undo (only if Dominic asks)").
+- **One prompt at a time.**
+- **UI changes need a mockup first.**
+- **Manage › Settings holds only things a truck owner understands** (accountant settings live in the Accounting panel, not Settings).
 
 ### 📱 STANDING NOTE — TROUBLESHOOTING FROM THE PHONE (V17.18, Dominic, 23 December 2026)
 
@@ -35570,6 +35878,8 @@ and never pushes (a push to `main` deploys). The next deploy's order is the 🔴
   dynamic URL that reads the database), so an outage is noticed without someone visiting the site.
 
 ### 🔴 STANDING RULE — NO WHOLESALE CACHE EXPIRY RIGHT AFTER A DEPLOY (V17.18)
+
+✅ **V17.27:** 149 and 150 are live (30 Dec); from now on the release rule below applies (warm up, then migrate, then the translator).
 
 Until open items 149 and 150 are live: never run a cache-refreshing migration (db-migrate revalidates the marketing tags) in the minutes
 after a deploy; keep the FAQ translate workflow disabled; deploy at a quiet hour and watch Supabase's per-minute API requests for the
