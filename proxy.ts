@@ -687,7 +687,9 @@ export const config = {
   // 24 May 2026 (`69faf282 login build`) — so EVERY /_next/static/* and /_next/image request ran this proxy, including
   // its `supabase.auth.getUser()` session call. Static assets and the image optimiser now skip it, as intended; every
   // page and API path still runs it (and the auth guards above), exactly as before.
+  // vercel-usage-2 (30 December 2026): `flags/` too — the country picker's static flag files (public/flags/3x2/<CODE>.svg); without it
+  // each of the 211 flags would run this proxy (a billed function call) the first time the picker is hovered.
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|logos|photos|sw.js|manifest.json|offline.html).*)',
+    '/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|logos|photos|flags/|sw.js|manifest.json|offline.html).*)',
   ],
 }

@@ -21,6 +21,7 @@ import { submitIndexNow, faqUrlsFor } from '@/lib/indexnow'
 import { listCountrySettingsCached } from '@/lib/country-settings'
 import { keepAlive } from '@/lib/runtime/after-response'
 import { revalidateMarketing } from '@/lib/marketing-cache'   // perf-1: the marketing pages' cached data, expired on a write
+import { refreshFaqLinksIfChanged } from '@/lib/faq/public-cache'   // vercel-usage-2: the FAQ link's own tag
 import { MARKETING_TAGS } from '@/lib/marketing-tags'
 
 export const dynamic = 'force-dynamic'
@@ -61,6 +62,9 @@ export async function POST(req: NextRequest) {
     // perf-1: every Admin › FAQ write (a save, a publish, an unpublish, a move, a delete) — the FAQ pages, their hreflang and the
     // landing page's FAQ read it on the very next request. Harmless after a refused or failed write (the data is re-read, unchanged).
     revalidateMarketing([MARKETING_TAGS.faq], 'admin/faq')
+    // vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): marketing-faq now reaches only the FAQ pages (and the sitemap);
+    // the other pages' Help / FAQ link is refreshed only if this write changed which countries have a FAQ — worked out after the answer.
+    keepAlive(() => refreshFaqLinksIfChanged('admin/faq'), 'faq links')
     if (publicChange && process.env.VERCEL_ENV === 'production') {
       keepAlive(async () => {
         // faq-4: the FAQ pages — after the clear above, only the countries whose /faq still has a question to show (never a 404).

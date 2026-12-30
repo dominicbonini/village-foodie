@@ -10,7 +10,10 @@
 // Closes with ×, Escape, or a click/tap outside; focus moves into the box and returns to the trigger.
 // 🔴 THE PAGE ALREADY RENDERED IN THE RIGHT COUNTRY — on the server (lib/visitor-country.ts). Choosing one here
 // keeps it in the hg_country cookie and asks the server for the page again; nothing is priced in the browser.
-// Flags are small images (country-flag-icons SVGs as data URIs, from the server), never emoji.
+// Flags are small images (country-flag-icons SVGs, never emoji). vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): as
+// STATIC FILES (/flags/3x2/<CODE>.svg, lib/flags.ts flagPath), no longer data URIs — 211 of those were half of every marketing page's
+// HTML and RSC payload. Each <img> is `loading="lazy"`, so the closed (hidden) dialog fetches none of them on page load; the first
+// hover, focus or touch of the trigger button (and its click) starts fetching them all, so they are ready when the box opens.
 // 🔴 seo-fixes M1 (20 October 2026, docs/seo-fixes-report.md): CRAWLABLE. Each country is a real <a href> to that
 // country's equivalent page (switchCountryPath: /uk/features → /us/features; a page with no country address links to
 // the country's landing page), and the dialog is ALWAYS in the server-rendered HTML — closed, it is hidden by CSS
@@ -53,7 +56,7 @@ const Tick = () => (
 )
 const Flag = ({ src }: { src: string | null }) => (src
   // eslint-disable-next-line @next/next/no-img-element
-  ? <img className="cc-flag" src={src} alt="" width={21} height={14} />
+  ? <img className="cc-flag" src={src} alt="" width={21} height={14} loading="lazy" />
   : <span className="cc-flag cc-flag-none" aria-hidden="true" />)
 
 export function CountryMenu({ menu }: { menu: VisitorCountryMenu }) {
@@ -76,6 +79,13 @@ export function CountryMenu({ menu }: { menu: VisitorCountryMenu }) {
   const home: RegionKey = regions.includes(regionOfCountry(current.code)) ? regionOfCountry(current.code) : (regions[0] ?? 'europe')
   const [region, setRegion] = useState<RegionKey>(home)
   const tabsId = useId()
+  // vercel-usage-2: fetch every flag once, ahead of the box opening (the browser then draws them from its cache, no pop-in).
+  const flagsFetched = useRef(false)
+  const fetchFlags = () => {
+    if (flagsFetched.current) return
+    flagsFetched.current = true
+    for (const o of menu.options) if (o.flag) { const img = new Image(); img.src = o.flag }
+  }
 
   // ?country=XX chose this page's country — keep it, so the next page (and the next visit) agrees.
   useEffect(() => { if (remember) keepCountry(remember) }, [remember])
@@ -123,7 +133,8 @@ export function CountryMenu({ menu }: { menu: VisitorCountryMenu }) {
   return (
     <span className="cc cc-foot">
       <button ref={button} type="button" className="cc-btn" aria-haspopup="dialog" aria-expanded={open} aria-controls={dialogId}
-        aria-label={t('country.button', { name: current.ownName })} onClick={() => { setRegion(home); setOpen(true) }}>
+        aria-label={t('country.button', { name: current.ownName })} onClick={() => { fetchFlags(); setRegion(home); setOpen(true) }}
+        onPointerEnter={fetchFlags} onFocus={fetchFlags} onTouchStart={fetchFlags}>
         <Globe />
         <Flag src={current.flag} />
         <span className="cc-code">{current.code}</span>

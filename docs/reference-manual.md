@@ -1,4 +1,4 @@
-HatchGrab Engineering Reference Manual · V17.27
+HatchGrab Engineering Reference Manual · V17.28
 
 **HatchGrab**
 
@@ -6,7 +6,7 @@ Engineering Reference Manual
 
 *Village Foodie · Food Truck Ordering Platform*
 
-**Version 17.27**
+**Version 17.28**
 
 December 2026
 
@@ -142,10 +142,15 @@ from the plan data at render time — never kept by hand**: `lib/plan-offer.ts` 
 `lib/comparison.ts` `comparisonAvailability`). No renderer sorts a feature list itself. **Any new feature, and any new list, must
 follow this;** `scripts/plan-features-1.cjs` §3–§4 fail if a list breaks it (§81.9).
 
-# Open items (V17.27, 30 December 2026) — THE ONLY CURRENT LIST
+# Open items (V17.28, 30 December 2026) — THE ONLY CURRENT LIST
 
 **This is the one list of what is still to do.** Update it in place: strike an item when it's done, add new ones here. Never
 start another "open items" list elsewhere. Lists inside older changelog entries are dated history, not current.
+
+**🔴 THE NEXT DEPLOY'S ORDER (V17.28, vercel-usage-2):** deploy → post-deploy migrations straight away with `--no-revalidate` → if any
+printed "revalidate later: <tags>", `revalidate-pages.cjs <tags>` once → `node scripts/warm-cache.cjs` (the 235 core pages, about a
+minute; `--all` = the old ~2,400) → re-enable the FAQ translator if it is disabled. The full rule: **# 49, "🔴 RELEASE RULE — DEPLOY,
+MIGRATE (--no-revalidate), WARM UP, THEN THE TRANSLATOR"**. It replaces the V17.19 order (warm up first, migrate after) used on 30 Dec.
 
 **✅ DONE V17.27 (deploy-30dec, 30 December 2026) — every step below was done, in order:** `batch-2` → `main` = `0528f49d`, pushed
 00:18:06 UTC, production Ready 00:22:37 UTC; `warm-cache.cjs` 00:22:51–00:37:52 (2,390 of 2,391 pages 200); 20261184 00:38:09, 20261187
@@ -175,8 +180,9 @@ outage, 23 December 2026**). Until both are live: keep the **FAQ translate** wor
 24 Dec; it was still active at 22:19 GMT on 23 Dec), don't run a cache-refreshing migration in the minutes after a deploy, and deploy at a quiet hour.
 **(V17.19, 24 December 2026) 149 and 150 are BUILT on `batch-2` — NOT DEPLOYED** (db-load-fixes, docs/db-load-fixes-report.md), with
 fixes #4 (the warm-up script) and #5 (coalescing). They still have to be deployed before anything else, by **the release rule in # 49**
-("🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR"): quiet hour → `node scripts/warm-cache.cjs` as soon as the
-deploy is Ready → post-deploy migrations only after the warm-up → re-enable FAQ translate about 15–20 minutes later.
+(then "🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR"): quiet hour → `node scripts/warm-cache.cjs` as soon as the
+deploy is Ready → post-deploy migrations only after the warm-up → re-enable FAQ translate about 15–20 minutes later. **Superseded V17.28**
+by the order above (migrations with `--no-revalidate` first, then the warm-up).
 
 **✅ DEPLOYED (V17.17, release-batch-2):** `batch-2` fast-forwarded into `main` and pushed on **23 Dec 2026 at 21:30:57 GMT** —
 main = `33f540c3` (from `f9c711fa`, 51 commits; batch-2 not pushed). GitHub/Vercel production deployment `8804206115` **success at
@@ -1308,6 +1314,12 @@ applied, by design — steps 1–2.~~ ✅ **V17.3: all three run on 17 Dec after
 201. **(V17.27) Privacy wording for the demo email stop list** — the draft in followups-28dec §3 ("…we keep a scrambled version of your
     email address on a stop list so we don't email you again"), to go with item 178's loyalty wording; then the 54 translations,
     `PRIVACY_UPDATED` and `TERMS_VERSION`.
+202. **(V17.28) vercel-usage-1 + vercel-usage-2 are built on `batch-2`, NOT DEPLOYED** (docs/vercel-usage-1-report.md,
+    docs/vercel-usage-2-report.md): flags as static files (`/flags/3x2/<CC>.svg`), the FAQ-links tag (`marketing-faq-links`), the
+    235-page warm-up, per-table migration refresh, trace trims. After the deploy: open the country picker on www.hatchgrab.com/uk (flags
+    appear at once, `/flags/…` answers with `max-age=604800`), and a FAQ admin save should log `[revalidate] … marketing-faq` only.
+203. **(V17.28) Vercel dashboard settings — Dominic:** Observability Plus off (events at $1.20/M), deployment retention (904 kept), a
+    spend alert (vercel-usage-1 C1–C3).
 
 **Not re-verified in this pass:** the engineering notes in §36's "Still open on Android (V11.43)" (`hg_device_id` on
 `localStorage`, back-handler overlays, deep links, the splash colour). Check them against the code before acting on them.
@@ -2424,6 +2436,32 @@ Written after Dominic received two demo-link emails and the founder email for on
   characters, then each call's answer) is saved, not run (Open items 197).
 
 # Changelog
+
+## V17.28 — 30 December 2026 — **VERCEL COSTS (VERCEL-USAGE-1 AND -2, NOT DEPLOYED): FLAGS AS STATIC FILES, THE FOOTER'S FAQ LINK ON ITS OWN TAG, A 235-PAGE WARM-UP, PER-TABLE MIGRATION REFRESH; THE RELEASE RULE IS NOW DEPLOY → MIGRATE (--no-revalidate) → WARM UP → THE TRANSLATOR**
+
+- **vercel-usage-1** (`536ebb81`, docs/vercel-usage-1-report.md): `scripts/warm-cache.cjs` warms the 235 core pages by default (`--all` =
+  every sitemap address, as before); `scripts/db-migrate.cjs` refreshes only the tags of the tables a migration names (none → no refresh;
+  `--revalidate-all` forces all); the about photo is checked with a literal path (52 MB of public images out of 12 functions); typescript
+  excluded from function traces; the menu API's per-request debug logs and the FAQ's per-question log removed; llms.txt kept by the CDN
+  for an hour. Checks: `scripts/vercel-usage-1.cjs`.
+- **vercel-usage-2** (docs/vercel-usage-2-report.md):
+  - **Flags as static files.** The country picker's 211 flags were inline data URIs (~378 KB of every marketing page's HTML + RSC).
+    They are now `public/flags/3x2/<CC>.svg` (257 files, byte-identical to `country-flag-icons/string/3x2`, pinned 1.6.20), `loading="lazy"`,
+    fetched when the picker's button is hovered, focused or touched (so they don't pop in), outside the proxy matcher, and cached a week
+    (`vercel.json`). `lib/flags.ts` `flagPath`; `flagDataUri` stays for the sign-up and Admin pickers. The 10 vercel-usage-1 pages:
+    4,938,190 → 2,615,155 bytes (−47%); everything else in the HTML identical.
+  - **The footer's FAQ link has its own tag, `marketing-faq-links`** (`lib/marketing-tags.ts`; `lib/faq/public-cache.ts`
+    `marketingFaqLinks`). Non-FAQ marketing pages no longer carry `marketing-faq`, so a FAQ admin save or a FAQ translate run
+    (both still refresh `marketing-faq`) regenerates only the FAQ pages and the sitemap. `refreshFaqLinksIfChanged` refreshes
+    `marketing-faq-links` only when the set of countries with a FAQ changes (after a save in `/api/admin/faq`, and in `/api/revalidate`
+    when `marketing-faq` is asked for). `scripts/revalidate-pages.cjs` and the `/api/revalidate` allow-list know the fourth tag.
+  - **Release rule** (# 49): deploy → migrations with `--no-revalidate` → refresh any printed tags once → warm-up (235) → the translator.
+    The help text in `scripts/warm-cache.cjs` and `scripts/db-migrate.cjs` says the same.
+  - Checks: `scripts/vercel-usage-2.cjs`.
+- **Open items:** the next deploy's order at the top; new 202 (built, not deployed; checks after the deploy), 203 (Vercel dashboard
+  settings for Dominic).
+- **Operations:** **# 49** gains "🔴 RELEASE RULE — DEPLOY, MIGRATE (--no-revalidate), WARM UP, THEN THE TRANSLATOR"; the V17.19 rule is
+  struck and kept as history.
 
 ## V17.27 — 30 December 2026 — **BATCH-2 LIVE (DEPLOY-30DEC): MAIN = `0528f49d`, PRODUCTION READY 00:22:37 UTC; THE WARM-UP, THEN MIGRATIONS 20261184 / 20261187 / 20261190 AND 20261192, THEN FAQ TRANSLATE RE-ENABLED; RECORDED: REPORTS › SALES AS ONE REPORT, LOYALTY REWARDS AND COLOUR STAMPS, APP SIGN-IN AND LINK CHECKS, DEMO EMAILS ONCE, TAX WORDS, THE STANDING RULES**
 
@@ -35835,8 +35873,8 @@ Armenian; .5rem minimum gap below 360 px); the bottom line and the country pill 
 
 Deploy / release prompts (and release checklists written as a brief) are given **only when Dominic asks for one**. Claude never deploys
 and never pushes (a push to `main` deploys) — **except when Dominic's own release brief asks for it** (deploy-17, release-batch-2,
-deploy-30dec): then fast-forward only, never force. The next deploy's order is the release rule below ("🔴 RELEASE RULE — DEPLOY, WARM
-UP, THEN MIGRATE, THEN THE TRANSLATOR"); the V17.26 POST-DEPLOY SEQUENCE is done.
+deploy-30dec): then fast-forward only, never force. The next deploy's order is the release rule below ("🔴 RELEASE RULE — DEPLOY, MIGRATE
+(--no-revalidate), WARM UP, THEN THE TRANSLATOR", V17.28); the V17.26 POST-DEPLOY SEQUENCE is done.
 
 ### 🔴 DEPLOY POSTURE AT V17.27 — `batch-2` LIVE AT `0528f49d` (30 December 2026)
 
@@ -35879,17 +35917,43 @@ UP, THEN MIGRATE, THEN THE TRANSLATOR"); the V17.26 POST-DEPLOY SEQUENCE is done
 
 ### 🔴 STANDING RULE — NO WHOLESALE CACHE EXPIRY RIGHT AFTER A DEPLOY (V17.18)
 
-✅ **V17.27:** 149 and 150 are live (30 Dec); from now on the release rule below applies (warm up, then migrate, then the translator).
+✅ **V17.27:** 149 and 150 are live (30 Dec); from now on the release rule below applies (**V17.28:** migrate with `--no-revalidate`,
+then warm up, then the translator).
 
 Until open items 149 and 150 are live: never run a cache-refreshing migration (db-migrate revalidates the marketing tags) in the minutes
 after a deploy; keep the FAQ translate workflow disabled; deploy at a quiet hour and watch Supabase's per-minute API requests for the
 first ten minutes. On 23 Dec the deploy + a migration refresh one minute later stalled the database for ~25 minutes.
 
-### 🔴 RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR (V17.19, 24 December 2026)
+### 🔴 RELEASE RULE — DEPLOY, MIGRATE (--no-revalidate), WARM UP, THEN THE TRANSLATOR (V17.28, vercel-usage-2, 30 December 2026)
+
+Replaces the V17.19 rule below (which warmed first and migrated after: the migrations' refresh then re-staled what the warm-up had just
+written, and the warm-up fetched all ~2,400 sitemap addresses). Every release goes in this order:
+1. **Deploy at a quiet hour** (Dominic deploys; Claude never pushes).
+2. **As soon as the deployment is Ready, run the post-deploy migrations with `--no-revalidate`**
+   (`npx -y -p pg@8.13.1 node scripts/db-migrate.cjs --no-revalidate <file>`). Nothing is cached on the new deployment yet, so there is
+   nothing to refresh. Each one prints "revalidate later: <tags>" when its tables feed cached pages (db-migrate refreshes only the tags of
+   the tables a migration names — vercel-usage-1).
+3. **If any tags were printed, refresh them once:** `REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs <tags>` (no `--now`). The
+   data cache outlives a deployment, so a page opened between Ready and the migrations could otherwise keep pre-migration data. Do it
+   before the warm-up, so the warm-up writes the new data.
+4. **Warm the cache:** `node scripts/warm-cache.cjs` — the **235 core pages** (every country's landing page, plus features, FAQ and
+   product-information for GB, US, IE, AU, NZ, CA, FR and DE, plus /de/tse-kasse-foodtruck), GET only, 5 a second, at most 2 at once,
+   no retries, stops after 10 errors (`--max-errors`); about a minute. `--all` fetches the old list (every sitemap address, ~2,400,
+   ~8 minutes). `--dry-run --limit 20` first shows what it will fetch. It never requests /api, /trucks, /o/, order, checkout, dashboard,
+   manage, admin, login, auth, embed or demo addresses. If it stops on errors: look at Supabase (Reports › Database, Logs), wait, run it
+   again.
+5. **Re-enable the FAQ translator** if it is disabled (GitHub → Actions → FAQ translate → Enable workflow). It refreshes only
+   `marketing-faq` now (the FAQ pages and the sitemap); the footer's FAQ link has its own tag, `marketing-faq-links`, refreshed only when
+   the set of countries with a FAQ changes (vercel-usage-2) — so a translation run no longer regenerates the landing, features or
+   pricing pages.
+An immediate refresh (`revalidate-pages.cjs --now`, `"now": true`) is only for an admin price/FAQ fix that must show at once — never
+right after a deploy.
+
+### ~~RELEASE RULE — DEPLOY, WARM UP, THEN MIGRATE, THEN THE TRANSLATOR (V17.19, 24 December 2026)~~ — superseded V17.28 by the rule above; kept as history
 
 From the deploy of items 149/150 on (db-load-fixes), every release goes in this order:
 1. **Deploy at a quiet hour** (Dominic deploys).
-2. **Straight after the deployment is Ready, warm the cache gradually:** `node scripts/warm-cache.cjs` — every public address in the
+2. ~~**Straight after the deployment is Ready, warm the cache gradually:**~~ (V17.19 wording) `node scripts/warm-cache.cjs` then warmed every public address in the
    production sitemap, GET only, 5 a second, one at a time (`--rate`, `--concurrency 2` at most), no retries, and it stops by itself
    after 10 errors (`--max-errors`). ~2,200 pages ≈ 7–8 minutes; a progress line every 25 pages. `--dry-run --limit 20` first shows
    what it will fetch (it reads only the sitemap). It never requests /api, /trucks, /o/, order, checkout, dashboard, manage, admin,

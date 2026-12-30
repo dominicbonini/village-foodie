@@ -15,13 +15,17 @@
 // 🔴 IT STOPS ON ITS OWN when the errors (5xx, 429, timeouts, network failures) pass --max-errors — a struggling database shows up as
 //    exactly those, and the warm-up must never be what pushes it over.
 //
-// HOW TO RUN IT, RIGHT AFTER A DEPLOY (reference manual §49, the release rule):
+// HOW TO RUN IT, RIGHT AFTER A DEPLOY (reference manual # 49, the release rule — vercel-usage-2, 30 December 2026: MIGRATIONS FIRST):
 //   1. Deploy at a quiet hour. Wait until Vercel shows the deployment Ready.
-//   2. node scripts/warm-cache.cjs --dry-run --limit 20      ← optional: shows what it will fetch (reads the sitemap only)
-//   3. node scripts/warm-cache.cjs                           ← vercel-usage-1: the CORE pages only (~240 at 5 a second ≈ 1 minute)
+//   2. Run the post-deploy migrations straight away, each with --no-revalidate (npx -y -p pg@8.13.1 node scripts/db-migrate.cjs <file>
+//      --no-revalidate): almost nothing is cached yet, so there is nothing to refresh. If any printed "revalidate later: <tags>", refresh
+//      those tags once now (REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs <tags>) — only the few pages opened since Ready.
+//   3. node scripts/warm-cache.cjs --dry-run --limit 20      ← optional: shows what it will fetch (reads the sitemap only)
+//   4. node scripts/warm-cache.cjs                           ← vercel-usage-1: the 235 CORE pages (≈ 1 minute at 5 a second)
 //      node scripts/warm-cache.cjs --all                     ← the old run: every sitemap address (~2,400 ≈ 8 minutes)
-//   4. Only when it has finished: run any post-deploy migrations (node scripts/db-migrate.cjs …), then
-//   5. about 15–20 minutes later, re-enable the FAQ translator (GitHub Actions › faq-translate) if it was disabled.
+//      It warms the pages with the migrated data, so nothing it writes is re-staled afterwards (the old order — warm up, then migrate —
+//      threw the warm-up away: each migration's refresh re-staled every page it had just written).
+//   5. Then re-enable the FAQ translator (GitHub Actions › faq-translate) if it was disabled.
 //   If it stops on errors: check Supabase (Reports › Database, Logs), wait, then run it again — the pages it already warmed are hits.
 //
 // OPTIONS

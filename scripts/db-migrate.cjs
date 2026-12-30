@@ -7,7 +7,8 @@
 //   npx -y -p pg@8.13.1 node scripts/db-migrate.cjs supabase/migrations/<file>.sql
 //        run that file as ONE transaction that stops on the first error (and rolls back), then verify read-only (the MCP)
 //   … <file>.sql --no-revalidate
-//        db-load-fixes: the same, but the site is NOT asked to refresh — prints "revalidate later: <tags>" (a migration right after a deploy)
+//        db-load-fixes: the same, but the site is NOT asked to refresh — prints "revalidate later: <tags>" (a migration right after a deploy;
+//        vercel-usage-2: the release order is deploy → these migrations with --no-revalidate → refresh any printed tags → warm-up)
 //   … <file>.sql --revalidate-all
 //        vercel-usage-1: refresh every marketing tag whatever tables the file names (by default only the tags of the tables it names)
 //
@@ -26,7 +27,8 @@
 // perf-1 (5 November 2026): after a file APPLIES, it asks the site to refresh the marketing pages' cached data
 // (scripts/revalidate-pages.cjs, REVALIDATE_SECRET from process.env). Missing or unreachable → a WARNING line; it never fails a run.
 // db-load-fixes (24 December 2026, docs/db-load-fixes-report.md): the refresh is stale-while-revalidate now; `--no-revalidate` skips it
-// and prints "revalidate later: <tags>" — for a migration run soon after a deploy (run scripts/revalidate-pages.cjs after the warm-up).
+// and prints "revalidate later: <tags>" — for a migration run soon after a deploy (vercel-usage-2: run scripts/revalidate-pages.cjs with those
+// tags straight after the migrations, BEFORE the warm-up).
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS operational script, like every scripts/*.cjs */
 'use strict'
 const fs = require('fs')
@@ -163,7 +165,7 @@ async function refreshAfterApply(rel, { noRevalidate = false, log = m => console
     return false
   }
   if (noRevalidate) {
-    log(`revalidate later: ${(tags || rp.TAGS).join(', ')} (--no-revalidate; after the warm-up run: REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs${tags && tags.length < rp.TAGS.length ? ` ${tags.join(' ')}` : ''})`)
+    log(`revalidate later: ${(tags || rp.TAGS).join(', ')} (--no-revalidate; right after a deploy, refresh them BEFORE the warm-up: REVALIDATE_SECRET=… node scripts/revalidate-pages.cjs${tags && tags.length < rp.TAGS.length ? ` ${tags.join(' ')}` : ''})`)
     return false
   }
   if (tags && tags.length < rp.TAGS.length) {

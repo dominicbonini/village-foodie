@@ -283,6 +283,8 @@
     "demo-emails-dedupe-2.cjs",
     "country-detection.cjs",
     "db-load-fixes.cjs",
+    "vercel-usage-1.cjs",
+    "vercel-usage-2.cjs",
     "reviews-1.cjs",
     "loyalty-2.cjs",
     "loyalty-2-wallet.cjs",

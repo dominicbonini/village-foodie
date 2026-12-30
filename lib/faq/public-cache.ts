@@ -38,6 +38,35 @@ export const marketingFaqPage = shared('faq-page', ALL, async (code: string, loc
   return computeFaqPage(code, locale)
 })
 
+/** vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): THE COUNTRIES WHOSE FAQ PAGE SHOWS SOMETHING — their codes, sorted.
+ *  What every non-FAQ marketing page reads for its Help / FAQ link (lib/faq/public.ts faqHrefFor), instead of that country's whole
+ *  resolved FAQ page. Tagged countries + plans (what decides a country's FAQ besides the FAQ itself) and marketing-faq-links — NOT
+ *  marketing-faq, so a FAQ edit no longer re-stales the landing, features, pricing and solution pages. Strict. */
+export const marketingFaqLinks = shared('faq-links', [MARKETING_TAGS.countries, MARKETING_TAGS.plans, MARKETING_TAGS.faqLinks], async (): Promise<string[]> => {
+  const { computeFaqCountries } = await import('@/lib/faq/public')
+  return (await computeFaqCountries()).map(c => c.code).sort()
+})
+
+/** vercel-usage-2: after a FAQ change (marketing-faq refreshed — an Admin › FAQ save, the translator, a FAQ migration through
+ *  /api/revalidate): work the set of countries out again from the DATABASE (computeFaqCountries fresh — never the FAQ entries just
+ *  marked stale) and compare it with the cached one; only when they differ refresh marketing-faq-links, so a country's link appears or
+ *  goes everywhere. A failed compare refreshes it anyway (never a missing or dead link kept). Run after the response (keepAlive).
+ *  Returns what it did, for the log and the check. */
+export async function refreshFaqLinksIfChanged(why: string, opts: { now?: boolean } = {}): Promise<'unchanged' | 'changed' | 'refreshed-after-error'> {
+  const { revalidateMarketing } = await import('@/lib/marketing-cache')
+  try {
+    const { computeFaqCountries } = await import('@/lib/faq/public')
+    const [cached, fresh] = await Promise.all([marketingFaqLinks(), computeFaqCountries({ fresh: true }).then(l => l.map(c => c.code).sort())])
+    if (JSON.stringify(cached) === JSON.stringify(fresh)) return 'unchanged'
+    revalidateMarketing([MARKETING_TAGS.faqLinks], `${why}: the FAQ countries changed (${cached.length} → ${fresh.length})`, opts)
+    return 'changed'
+  } catch (e) {
+    console.error(`[faq] could not compare the FAQ countries after ${why} — refreshing the links to be safe:`, e instanceof Error ? e.message : e)
+    revalidateMarketing([MARKETING_TAGS.faqLinks], `${why}: compare failed`, opts)
+    return 'refreshed-after-error'
+  }
+}
+
 /** The FAQ pages' hreflang set and the sitemap's FAQ list: every switched-on country whose FAQ has content. Strict. */
 export const marketingFaqCountries = shared('faq-countries', ALL, async () => {
   const { computeFaqCountries } = await import('@/lib/faq/public')

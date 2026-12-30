@@ -162,6 +162,8 @@ async function main() {
   const report = await runTranslator(deps, { dryRun, maxUsd, limit })
   // perf-1 (5 November 2026, docs/perf-1-report.md): a run that wrote or removed a translation asks the site to refresh the FAQ's
   // cached data (POST /api/revalidate, REVALIDATE_SECRET from process.env). Missing or unreachable → one WARNING line; never a failure.
+  // vercel-usage-2 (30 December 2026): marketing-faq ONLY — it now reaches the FAQ pages (and the sitemap), not every marketing page; the
+  // site itself refreshes marketing-faq-links (the other pages' FAQ link) if this run changed which countries have a FAQ.
   if (!dryRun && !fixtures && (report.done > 0 || report.removed > 0)) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports -- a CommonJS helper shared with scripts/db-migrate.cjs
     const { revalidatePages } = require('../revalidate-pages.cjs') as { revalidatePages: (tags: string[], o: { why: string; log: (m: string) => void }) => Promise<boolean> }

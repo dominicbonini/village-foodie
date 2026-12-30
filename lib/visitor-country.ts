@@ -21,7 +21,7 @@ import { notFound, redirect } from 'next/navigation'
 import { listCountrySettingsCached } from '@/lib/country-settings'
 import { markBuiltAheadRender } from '@/lib/marketing-render'
 import type { CountrySettings } from '@/lib/country-settings-types'
-import { flagDataUri } from '@/lib/flags'
+import { flagPath } from '@/lib/flags'   // vercel-usage-2: static files, not data URIs
 import { isHatchGrabHost } from '@/lib/brand'
 import {
   MARKETING_COUNTRY, COUNTRY_PATH_SEGMENTS, ROUTER_PATH, countryOfSegment, countryPagePath, marketingRedirect,
@@ -58,7 +58,7 @@ function ownNameOf(c: CountrySettings): string {
 }
 
 const optionOf = (c: CountrySettings): VisitorCountryOption =>
-  ({ code: c.countryCode, name: c.name, shortName: c.shortName ?? c.name, ownName: ownNameOf(c), lang: c.locale, flag: flagDataUri(c.countryCode) })
+  ({ code: c.countryCode, name: c.name, shortName: c.shortName ?? c.name, ownName: ownNameOf(c), lang: c.locale, flag: flagPath(c.countryCode) })
 
 /**
  * The visitor's country for this request. `query` is the page's ?country value (pages pass their searchParams;

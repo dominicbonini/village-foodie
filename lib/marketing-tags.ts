@@ -3,11 +3,16 @@
 //   marketing-countries  country_settings — the country list, its switches (on/off), locales, comparison status and app flags
 //   marketing-plans      plans, plan_prices, plan_features — the plan catalogue
 //   marketing-faq        faq_sections, faq_items, faq_translations — the published FAQ and its translations
+//   marketing-faq-links  vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): WHICH COUNTRIES' FAQ PAGES SHOW ANYTHING — the
+//                        one FAQ fact every other marketing page needs (the header's Help and the footer's FAQ link). It has its own
+//                        tag so a FAQ edit or translation run (marketing-faq) refreshes the FAQ pages only, not every page; it is
+//                        refreshed only when that set of countries actually changes (lib/faq/public-cache.ts refreshFaqLinksIfChanged).
 // A resolved FAQ page (per country) and the FAQ pages' hreflang set depend on all three, so they carry all three.
 export const MARKETING_TAGS = {
   countries: 'marketing-countries',
   plans: 'marketing-plans',
   faq: 'marketing-faq',
+  faqLinks: 'marketing-faq-links',
 } as const
 export type MarketingTag = (typeof MARKETING_TAGS)[keyof typeof MARKETING_TAGS]
 export const MARKETING_TAG_LIST: readonly MarketingTag[] = Object.values(MARKETING_TAGS)

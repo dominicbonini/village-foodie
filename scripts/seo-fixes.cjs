@@ -105,7 +105,8 @@ export function permanentRedirect(to) { const e = new Error('redirect'); e.to = 
   head('2 · M4 — the proxy matcher')
   const src = /matcher: \[\s*'([^']+)'/.exec(read('proxy.ts'))[1]
   const re = new RegExp('^' + src + '$')
-  t(`matcher is ${src}`, src === '/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|logos|photos|sw.js|manifest.json|offline.html).*)')
+  // vercel-usage-2 (30 Dec 2026): + `flags/` — the country picker's flags are static files now (public/flags/3x2), no proxy call per flag
+  t(`matcher is ${src}`, src === '/((?!_next/static|_next/image|favicon.ico|apple-touch-icon.png|logos|photos|flags/|sw.js|manifest.json|offline.html).*)')
   t('static assets and the image optimiser SKIP the proxy', ['/_next/static/chunks/a.js', '/_next/static/css/b.css', '/_next/static/media/c.woff2', '/_next/image'].every(p => !re.test(p)))
   t('every page and API path still RUNS it (so the session check and auth guards run)', ['/manage/tok', '/dashboard', '/dashboard/x', '/login', '/admin', '/api/manage', '/uk', '/', '/robots.txt', '/sitemap.xml', '/privacy'].every(p => re.test(p)))
   t('the auth guards are unchanged (/dashboard and /manage protected)', /pathname\.startsWith\('\/dashboard'\) && !isDemoDashboard\(pathname\)\) \|\|\s*pathname\.startsWith\('\/manage'\)/.test(read('proxy.ts')))

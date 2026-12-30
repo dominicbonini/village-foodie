@@ -199,10 +199,13 @@ export async function computeFaqPage(code: string, locale: string): Promise<FaqP
 
 /** Everything resolveFaqPage needs, for computeFaqPage and computeFaqCountries (site-accuracy-fixes: one function, so the two cannot
  *  differ). */
-async function strictFaqInputs(): Promise<{ countries: CountrySettings[]; rowsFor: (locale: string) => Promise<Published>; w: FaqWorld }> {
+async function strictFaqInputs(opts: { fresh?: boolean } = {}): Promise<{ countries: CountrySettings[]; rowsFor: (locale: string) => Promise<Published>; w: FaqWorld }> {
   // 🔴 EVERY input read STRICTLY (each throws on a failed read): through published()/world() a failure would come back as a degraded
   // answer (no translations, every comparison switch off) and the resolved page would be cached with it (proved by scripts/perf-1-local.cjs §5).
-  const [mc, fc] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
+  const [mc, shared] = await Promise.all([import('@/lib/marketing-cache'), import('@/lib/faq/public-cache')])
+  // vercel-usage-2: `fresh` (refreshFaqLinksIfChanged, right after a FAQ change) reads the FAQ rows from the database itself — the shared
+  // FAQ entries were just marked stale and would still answer with the old rows. Same strict reads, same shapes.
+  const fc = opts.fresh ? { marketingFaqEnglish: () => readFaqEnglish(), marketingFaqLocale: (l: string) => readFaqTranslations(true, [l]) } : shared
   // faq-email-1: the mail aliases for {email}, read strictly too (a failure throws, so a page saying hello@ by mistake is never kept).
   // db-load-fixes: the rows are read per locale, by the caller, through rowsFor below.
   const [countries, catalog, flags, aliases, terminals] = await Promise.all([mc.marketingCountryList(), mc.marketingPlanCatalog(), mc.marketingComparisonEntries(), readMailAliases(), readCardTerminalBrands(true)])
@@ -272,7 +275,15 @@ export async function landingFaq(settings: CountrySettings): Promise<PublicFaq |
 /** faq-4: the footer's FAQ link for a country's pages — its /faq address, only when that page has a question to show. */
 export async function faqHrefFor(settings: CountrySettings): Promise<string | undefined> {
   const path = countryPagePath(settings.countryCode, 'faq')
-  return path && (await faqPage(settings)) ? path : undefined
+  if (!path) return undefined
+  // vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): a marketing page's render asks the small "which countries have a
+  // FAQ" entry (tag marketing-faq-links), not the country's whole FAQ page (tag marketing-faq) — so this page no longer carries the
+  // FAQ's tag and a FAQ edit does not regenerate it. The same answer: that list is computeFaqCountries, the countries whose
+  // resolveFaqPage shows something. A failed read falls through to the read below, as before (never on a built-ahead page).
+  if (isMarketingRender()) {
+    try { return (await (await import('@/lib/faq/public-cache')).marketingFaqLinks()).includes(settings.countryCode) ? path : undefined } catch (e) { if (isBuiltAheadRender()) throw e /* cwv-2: never stored with a built-ahead page */ }
+  }
+  return (await faqPage(settings)) ? path : undefined
 }
 
 /** faq-4: every switched-on country (with an address) whose FAQ page has content, with its locale and lastmod — the sitemap and the
@@ -293,14 +304,14 @@ export async function faqCountries(): Promise<{ code: string; locale: string; up
 }
 
 /** perf-1: the same list for the shared cache. Strict: a failed read of the countries or of any country's FAQ THROWS (never kept). */
-export async function computeFaqCountries(): Promise<{ code: string; locale: string; updatedAt: string | null }[]> {
+export async function computeFaqCountries(opts: { fresh?: boolean } = {}): Promise<{ code: string; locale: string; updatedAt: string | null }[]> {
   // site-accuracy-fixes (21 December 2026): the inputs read ONCE and every country resolved from them — the same answer computeFaqPage
   // gives each country (the same reads, the same resolveFaqPage), without 210 reads of the mail aliases one country after another (the
   // sitemap waited a minute on them).
   // db-load-fixes (24 December 2026): each country resolved from ITS locale's rows — the same small shared-cache entries the FAQ
   // pages read (lib/faq/public-cache.ts: the English once, each translation locale once), so a warm site answers from them; on a miss
   // they are fetched a few page locales at a time, never all at once, and each locale's rows only once.
-  const { countries, rowsFor, w } = await strictFaqInputs()
+  const { countries, rowsFor, w } = await strictFaqInputs(opts)
   const listed = countries.filter(x => x.enabled && countryPagePath(x.countryCode, 'faq'))
   const byLocale = new Map<string, Published>()
   const locales = [...new Set(listed.map(c => c.locale))]

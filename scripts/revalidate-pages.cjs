@@ -13,7 +13,7 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- a CommonJS module, like every scripts/*.cjs */
 'use strict'
 
-const TAGS = ['marketing-countries', 'marketing-plans', 'marketing-faq']   // lib/marketing-tags.ts MARKETING_TAG_LIST (checked by scripts/perf-1.cjs)
+const TAGS = ['marketing-countries', 'marketing-plans', 'marketing-faq', 'marketing-faq-links']   // lib/marketing-tags.ts MARKETING_TAG_LIST (checked by scripts/perf-1.cjs)
 const DEFAULT_BASE = 'https://www.hatchgrab.com'
 const TIMEOUT_MS = 10_000
 

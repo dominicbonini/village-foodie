@@ -37,7 +37,8 @@ export function revalidateTag(tag, profile) { calls.revalidateTag.push([tag, pro
 export function unstable_cache(fn, keyParts, opts) { calls.unstable_cache.push({ keyParts, opts }); return fn }`
 const NEXT_SERVER = `
 export class NextResponse { static json(body, init) { return { status: (init && init.status) || 200, body } } }
-export class NextRequest {}`
+export class NextRequest {}
+export function after(task) { (globalThis.__dlfAfter ??= []).push(task) }   // vercel-usage-2: the revalidate route now schedules the FAQ-links check after its answer`
 const STUBS = { 'next/cache': NEXT_CACHE, 'next/server': NEXT_SERVER }
 
 ;(async () => {

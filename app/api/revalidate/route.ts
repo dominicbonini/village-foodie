@@ -15,10 +15,12 @@
 //     STALE (`revalidateTag(tag, 'max')`, stale-while-revalidate): visitors keep the old page while one render refreshes it. Only a body
 //     with `"now": true` (scripts/revalidate-pages.cjs --now — an explicit admin price/FAQ fix) expires them at once, as before.
 //     The answer names the mode: {"revalidated": [...], "mode": "stale-while-revalidate" | "now"}.
-// It returns no data and reads nothing from the database.
+// It returns no data. vercel-usage-2: after a marketing-faq refresh it reads the FAQ once more, after the answer (refreshFaqLinksIfChanged).
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidateTag } from 'next/cache'
-import { isMarketingTag, isRefreshTag, MARKETING_TAG_LIST, MAX_REFRESH_TAGS } from '@/lib/marketing-tags'
+import { isMarketingTag, isRefreshTag, MARKETING_TAG_LIST, MARKETING_TAGS, MAX_REFRESH_TAGS } from '@/lib/marketing-tags'
+import { refreshFaqLinksIfChanged } from '@/lib/faq/public-cache'   // vercel-usage-2
+import { keepAlive } from '@/lib/runtime/after-response'
 import { revalidateMarketing, refreshProfile } from '@/lib/marketing-cache'
 import { secretMatches } from '@/lib/revalidate-secret'
 
@@ -35,6 +37,12 @@ export async function POST(req: NextRequest) {
   }
   const unique = [...new Set(tags)]
   revalidateMarketing(unique.filter(isMarketingTag), 'api/revalidate', { now })
+  // vercel-usage-2 (30 December 2026, docs/vercel-usage-2-report.md): the FAQ translator and a FAQ migration send marketing-faq, which now
+  // reaches only the FAQ pages; the other pages' FAQ link (marketing-faq-links) is refreshed only if the set of countries with a FAQ
+  // changed — worked out after this answer. Named explicitly (revalidate-pages.cjs's default sends every tag), it is refreshed as asked.
+  if (unique.includes(MARKETING_TAGS.faq) && !unique.includes(MARKETING_TAGS.faqLinks)) {
+    keepAlive(async () => console.log(`[revalidate] FAQ links: ${await refreshFaqLinksIfChanged('api/revalidate', { now })}`), 'faq links')
+  }
   // compare-cache-1: a country's comparison page and its twins — refreshed the same way as the marketing tags (db-load-fixes:
   // stale-while-revalidate unless "now").
   const profile = refreshProfile(now)
