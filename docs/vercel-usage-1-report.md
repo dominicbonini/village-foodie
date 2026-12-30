@@ -426,7 +426,7 @@ Assumptions:
 
 ---
 
-## 9. Files changed (commit on batch-2)
+## 9. Files changed (commit 536ebb81 on batch-2; local main fast-forwarded; not pushed)
 
 - `scripts/warm-cache.cjs`: core pages by default, `--all`, `isCore`/`CORE_SEGMENTS` exported.
 - `scripts/db-migrate.cjs`: `migrationTags`, per-table refresh, `--revalidate-all`.
@@ -476,7 +476,7 @@ select log_attributes['request.path'] as path, count(*) as n from logs where sou
 
 ## Undo (only if Dominic asks)
 
-No database change was made. The code change is one commit: `git revert <the vercel-usage-1 commit>`.
+No database change was made. The code change is one commit: `git revert 536ebb81`.
 
 Sources:
 - [Vercel: Data Cache is moving to Runtime Cache](https://vercel.com/changelog/data-cache-is-moving-to-runtime-cache)
