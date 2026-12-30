@@ -643,6 +643,10 @@ const NAMED = [
     what: '⚠️ RE-PINNED (mondo-payments-1, 29 December 2026): Manage hands PaymentsTab `ownerEmail` (the truck owner’s email from GET /api/manage), right after `showToast`; the shell fixture has none, so it records as null. PRECISE.',
     views: id => /^shell\/(GB|US)\|/.test(id),
     expect: b => mapStrings(b, x => stProps(x, 'PaymentsTab', p => ('showToast' in p && !('ownerEmail' in p) ? Object.fromEntries(Object.entries(p).flatMap(([k, v]) => (k === 'showToast' ? [[k, v], ['ownerEmail', null]] : [[k, v]]))) : p))) },
+  // ── ⚠️ RE-PINNED (qr-crisp-1, 30 December 2026, docs/qr-crisp-1-report.md) ─────────────────────────────────────────────────
+  //    The QR poster drawn at 4× for print (PRECISE); generateQRWithLogo's plate scaled from the 600 px design (STRUCTURAL, at 320);
+  //    the dashboard's full-screen code through generateQRWithLogoSVG, without the 600 px size (PRECISE). scripts/_named-qr-crisp-1.cjs.
+  ...require('./_named-qr-crisp-1.cjs').ENTRIES_1D2,
 ]
 
 const SMOKE_SHARED = [

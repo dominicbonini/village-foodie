@@ -6,9 +6,9 @@
 // "This event" card. Both render this; neither has its own copy of a QR code or a print sheet.
 //
 // ⚠️ THE QR LIBRARY IS THE ONE THIS PRODUCT ALREADY USES. `qrcode` (package.json) through
-// `lib/generateQRCode.ts`'s `generateQRWithLogo` — the same function the customer-facing QR modal and
-// the Settings poster call, so the truck's logo lands in the middle of this code exactly as it does
-// on their hatch poster. ⛔ NO NEW DEPENDENCY WAS ADDED.
+// `lib/generateQRCode.ts`'s `generateQRWithLogo` — the same plate as the customer-facing QR modal (its SVG twin,
+// `generateQRWithLogoSVG`, since qr-crisp-1) and the Settings poster, so the truck's logo lands in the middle of this
+// code exactly as it does on their hatch poster. ⛔ NO NEW DEPENDENCY WAS ADDED.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { generateQRWithLogo } from '@/lib/generateQRCode'
@@ -115,7 +115,9 @@ export function PrivateLinkPanel({
     ;(async () => {
       if (!data.url) { if (live) setQr(null); return }
       try {
-        const png = await generateQRWithLogo(data.url, logoUrl ?? null, 600)
+        /* qr-crisp-1 (30 December 2026): 1200 px, was 600 — the same PNG is downloaded and printed at 52 mm on the table cards,
+         * where 1200 px is ~590 dpi (600 was ~290) and the logo is 348 px, fitted inside its box in its own proportions. */
+        const png = await generateQRWithLogo(data.url, logoUrl ?? null, 1200)
         if (live) setQr(png)
       } catch { if (live) setQr(null) }
     })()

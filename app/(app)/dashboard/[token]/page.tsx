@@ -2092,15 +2092,17 @@ export default function DashboardPage({params,demoWalk}:{params:Promise<{token:s
     if(qrFullscreenDataUrl) return
     if(!truck) return
     try{
-      const{generateQRWithLogo}=await import('@/lib/generateQRCode')
+      const{generateQRWithLogoSVG}=await import('@/lib/generateQRCode')
       const showBrandedQr=features.can('branded_qr_code')&&truck.qr_code_style==='branded'
       // FIX 4 — DEMO renders the BRANDED composite with placeholder text where the logo would sit. It
       // shows the branded-QR feature working and hints at what signing up adds, without faking a logo the
       // visitor hasn't given us. Real trucks are unaffected (placeholder is ignored when a logo exists).
-      setQrFullscreenDataUrl(await generateQRWithLogo(
+      // qr-crisp-1 (30 December 2026): an SVG, not a 600 px PNG — it is shown at 85vmin, which enlarged the PNG about 3× on a
+      // Retina tablet and blurred the logo. The SVG is drawn at the screen's own size and density, with the ORIGINAL logo
+      // embedded and fitted inside the plate (lib/generateQRCode.ts). Same look; the truck name and "Powered by" lines are below.
+      setQrFullscreenDataUrl(await generateQRWithLogoSVG(
         orderUrl,
         showBrandedQr?truck.logo:null,
-        600,
         isDemo?tDash('qr.logoPlaceholder'):null,
       ))
     }catch(err){

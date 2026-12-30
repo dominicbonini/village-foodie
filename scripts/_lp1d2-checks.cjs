@@ -392,7 +392,9 @@ async function run(ctx) {
       const aChanged = []
       for (const id of list) {
         if (same(BEFORE[id], F[id])) fSame++
-        else { const n = NAMED_MOD.apply(id, BEFORE[id]); if (!n.listed && n.touched.length && same(n.expected, F[id])) fNamed++ }
+        // ⚠️ RE-PINNED (qr-crisp-1, 30 December 2026): an entry with a STRUCTURAL proof (proveWith) counts when its proof passes —
+        // the rule the main comparison already follows (applyNamed's `matches`); before, only PRECISE `expect` entries could count here.
+        else { const n = NAMED_MOD.apply(id, BEFORE[id]); if (!n.listed && n.touched.length && (n.matches ? n.matches(F[id], F).ok : same(n.expected, F[id]))) fNamed++ }
         if (same(F[id], A[id])) aSame++; else aChanged.push(id)
       }
       const named = aChanged.filter(id => ctx.hunkKeys.has(id))

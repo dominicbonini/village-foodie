@@ -762,6 +762,13 @@ function ie1Visit(b, id) {
       views: id => /^1c\/auth\/(GB|US)\|signup\|/.test(id) || /^1c\/demo\/(GB|US)\|(gs\|details(\||$)|press\|wizard\|)/.test(id), proveWith: (exp, f) => P2.proveCodeField(exp, f) })
 }
 
+// ⚠️ RE-PINNED (qr-crisp-1, 30 December 2026, docs/qr-crisp-1-report.md): the dashboard's full-screen code is
+// generateQRWithLogoSVG(url, logo, placeholder) — the same call without the 600 px size an SVG does not have. PRECISE
+// (scripts/_named-qr-crisp-1.cjs showQrExpect). The 1b views only: language-phase-1d2's smoke-dash twin is its own entry.
+NAMED.push(
+  { id: 'qr-crisp-1-show-qr', country: 'both', agent: 'qr-crisp-1 (30 Dec 2026)', what: 'the full-screen code through generateQRWithLogoSVG, without the 600 px size',
+    views: id => /^1b\/dashboard\/(GB|US)\|handler\|showQr(\|demo)?$/.test(id), expect: b => require('./_named-qr-crisp-1.cjs').showQrExpect(b) })
+
 function apply(id, before) {
   return applyNamed(NAMED, countryOf(id) === 'US', id, before)
 }

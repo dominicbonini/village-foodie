@@ -270,7 +270,7 @@ const PROD = { define: { 'process.env.NODE_ENV': '"production"' } }
   t('the print watcher runs only when the plan allows (canPrint) — off, it does not run at all: no error, no ticket, nothing on screen',
     /const canPrintTickets = features\.can\('ticket_printing'\)/.test(dash) && /canPrint: canPrintTickets/.test(dash) && /const active = isNativeApp\(\) && canPrint && enabled && ready && guardOk/.test(up))
   t('the dashboard\'s fullscreen code: the logo only while branded codes are allowed — same ordering link either way',
-    /const showBrandedQr=features\.can\('branded_qr_code'\)&&truck\.qr_code_style==='branded'/.test(dash) && /generateQRWithLogo\(\s*orderUrl,\s*showBrandedQr\?truck\.logo:null/.test(dash))
+    /const showBrandedQr=features\.can\('branded_qr_code'\)&&truck\.qr_code_style==='branded'/.test(dash) && /generateQRWithLogo(?:SVG)?\(\s*orderUrl,\s*showBrandedQr\?truck\.logo:null/.test(dash))   // qr-crisp-1: the SVG twin since 30 Dec 2026
   const mg = codeOf(read('app/(app)/manage/[token]/page.tsx'))
   t('Manage › QR: a truck that lost branded codes sees Standard selected (display only — the stored choice is not written)',
     /if \(stored === 'branded' && !canBrand\) return 'standard'/.test(mg))
@@ -283,7 +283,7 @@ const PROD = { define: { 'process.env.NODE_ENV': '"production"' } }
     /logoUrl=\{truck\.logo_storage_path && features\.can\('branded_qr_code'\)/.test(mg))
   const gq = codeOf(read('lib/generateQRCode.ts'))
   t('every code is drawn from the URL it is given and the logo is laid on top — no plan in the QR module, nothing that changes the link',
-    /export async function generateQRWithLogo\(/.test(gq) && !/branded_qr_code|plan/.test(gq))
+    /export async function generateQRWithLogo\(/.test(gq) && /export async function generateQRWithLogoSVG\(/.test(gq) && !/branded_qr_code|plan/.test(gq))   // qr-crisp-1: + the SVG twin
   t('the Manage QR cards draw both styles from the same orderUrl', (mg.match(/buildQr\(/g) || []).length >= 1 && !/brandedUrl|orderUrlBranded/.test(mg))
 
   // ══ §7 ══════════════════════════════════════════════════════════════════════════════════════════════════════════════

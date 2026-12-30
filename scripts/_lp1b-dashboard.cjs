@@ -108,7 +108,7 @@ async function views(ctx) {
       ...HANDLERS.map(hd => { const name = hd.split('=')[0]; return { file: F, from: `const ${hd}`, to: `const ${name}=(globalThis.__msH||={}).${name}=${hd.slice(name.length + 1)}` } }),
     ],
     // the QR builder records what it was asked to draw (the page's demo placeholder words among it)
-    stubs: { ...componentStubs(ctx.read(F)), '@/lib/generateQRCode': 'export async function generateQRWithLogo(...a) { if (globalThis.__msQr) globalThis.__msQr.push(a); return "data:image/png;base64,QR" }' },
+    stubs: { ...componentStubs(ctx.read(F)), '@/lib/generateQRCode': 'export async function generateQRWithLogo(...a) { if (globalThis.__msQr) globalThis.__msQr.push(a); return "data:image/png;base64,QR" }\nexport async function generateQRWithLogoSVG(...a) { if (globalThis.__msQr) globalThis.__msQr.push(a); return "data:image/svg+xml,QR" }' },
   })
   const out = {}
   const unhandled = []

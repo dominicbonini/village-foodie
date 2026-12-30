@@ -11994,10 +11994,14 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
    * ⚠️ `logoUrl` is the ONLY thing that differs between the two styles, which is what makes "same code,
    * two looks" true rather than a claim.
    */
-  const buildQr = useCallback(async (style: 'standard' | 'branded') => {
+  /* qr-crisp-1 (30 December 2026): `scale` is pixels per poster unit — 4 (2000×2008, the generator's default) for the enlarged
+   * view and the download, so the printed file holds the logo at 464 px; 1 (500×502) for the two previews, which are shrunk to
+   * PREVIEW_PX anyway and would only cost time at 4×. Same layout either way (QR_POSTER). */
+  const buildQr = useCallback(async (style: 'standard' | 'branded', scale?: number) => {
     if (!orderUrl) return null
     const { generateQRCodePNG } = await import('@/lib/generateQRCode')
     return generateQRCodePNG({
+      scale,
       url: orderUrl,
       logoUrl: style === 'branded' && truck.logo_storage_path
         ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/truck-media/${truck.logo_storage_path}`
@@ -12009,11 +12013,11 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
 
   /**
    * ── 🔴 THE PREVIEW IS A DOWNSCALED COPY, AND THE SIZE IS A SECURITY DECISION. ────────────────────
-   * The generator emits 500x502. Rendering that at 64 CSS pixels would put the FULL-RESOLUTION image in
+   * The previews are built at 500x502 (scale 1; the download is 2000x2008 since qr-crisp-1). Rendering that at 64 CSS pixels would put the FULL-RESOLUTION image in
    * the DOM, where "save image as" retrieves it at printable quality — so a truck below the branded
    * plan could see, save and print the branded code the plan is meant to gate.
-   * 🔴 SO THE PREVIEW IS RE-DRAWN ONTO A 128x128 CANVAS AND THAT COPY IS WHAT REACHES THE PAGE. Saving
-   * it yields 128px, which prints as a blurred square at any usable size.
+   * 🔴 SO THE PREVIEW IS RE-DRAWN ONTO A PREVIEW_PX (192, was 128) SQUARE CANVAS AND THAT COPY IS WHAT REACHES THE PAGE.
+   * Saving it yields 192px, which prints as a blurred square at any usable size.
    * ⚠️ IT IS A DETERRENT, NOT THE CONTROL. The control is that the enlarged view and the download are
    * refused for branded when it is switched off — see the modal. This only removes the easy route.
    */
@@ -12048,7 +12052,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
    * nobody may be handed a file with "Your logo here" printed on their hatch board.
    *
    * ⚠️ AND AT THIS SIZE THE WORDS ARE NOT READABLE, WHICH IS ARITHMETIC RATHER THAN AN OVERSIGHT. The
-   * box is 128/500 of the width — about 33px on a 128px preview, ~16px as displayed — so the text
+   * box is 128/500 of the width — about 49px on a 192px preview, ~16px as displayed — so the text
    * inside it lands near 4px. What reads is the RESERVED SPACE, correctly sized; the line beneath the
    * option carries the words. Making them legible needs a bigger preview, which §5 exists to prevent.
    */
@@ -12073,7 +12077,10 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
     ctx.fillText(line2, x + w / 2, y + h * 0.66)
   }
 
-  const PREVIEW_PX = 128
+  /* qr-crisp-1 (30 December 2026): 192, was 128. The preview shows at 64 CSS px, so 128 was 2× — sharp on a Retina Mac but
+   * enlarged 1.5× on a 3× phone, which is where Manage is mostly used. 192 is 3×. ⚠️ THE DETERRENT ABOVE STILL HOLDS: a saved
+   * 192 px copy prints at 16 mm at 300 dpi — a blur at any size a hatch board needs. */
+  const PREVIEW_PX = 192
 
   /**
    * ── ONE COMPOSITOR FOR BOTH SIZES. ───────────────────────────────────────────────────────────────
@@ -12092,6 +12099,8 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
         c.width = cw; c.height = ch
         const ctx = c.getContext('2d')
         if (!ctx) { resolve(dataUrl); return }
+        ctx.imageSmoothingEnabled = true
+        ctx.imageSmoothingQuality = 'high'   // qr-crisp-1: a smooth shrink, not a jagged one
         ctx.drawImage(img, 0, 0, cw, ch)
         if (placeholder) withLogoPlaceholder(cw, ch, ctx)
         resolve(c.toDataURL('image/png'))
@@ -12120,7 +12129,7 @@ function SettingsTab({ userRole, truck, isAdmin = false, whatsappConnection, wha
       qrPreviewsRequested.current = true
       io.disconnect()
       try {
-        const [std, brand] = await Promise.all([buildQr('standard'), buildQr('branded')])
+        const [std, brand] = await Promise.all([buildQr('standard', 1), buildQr('branded', 1)])
         const [stdSmall, brandSmall] = await Promise.all([
           std ? downscale(std) : Promise.resolve(undefined),
           // 🔴 THE PLACEHOLDER IS DRAWN ONLY WHEN THERE IS NO LOGO, and only on the preview copy.
